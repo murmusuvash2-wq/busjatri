@@ -1,9 +1,33 @@
 {
  "state": "jharkhand",
  "operator": "Janta Bus Service (private)",
- "fetched_at": "2026-11-30T02:49:18+00:00",
+ "fetched_at": "2026-12-01T10:02:49+00:00",
  "source_url": "https://www.jantabus.in/schedules.html",
  "rows": [
+  {
+   "service": "Ranchi- Varanasi (01)",
+   "route": "Ranchi to Varanasi",
+   "coach": "2+1, Sleeper/Seater, AC (38 seats)",
+   "fare": "₹ 700/ 1050/ 900/ 800/ 800",
+   "departure": "17:00",
+   "journey": "12:30hrs"
+  },
+  {
+   "service": "Ranchi- Varanasi (01)",
+   "route": "Hazaribagh to Varanasi",
+   "coach": "2+1, Sleeper/Seater, AC (38 seats)",
+   "fare": "₹ 700/ 1050/ 900/ 800/ 800",
+   "departure": "20:00",
+   "journey": "09:30hrs"
+  },
+  {
+   "service": "Ranchi- Varanasi (01)",
+   "route": "Ramgarah to Varanasi",
+   "coach": "2+1, Sleeper/Seater, AC (38 seats)",
+   "fare": "₹ 700/ 1050/ 900/ 800/ 800",
+   "departure": "20:45",
+   "journey": "08:45hrs"
+  },
   {
    "service": "Varanasi - Ranchi (01)",
    "route": "Varanasi to Ranchi",
@@ -77,5 +101,5 @@
    "journey": "08:45hrs"
   }
  ],
- "sha256": "acc2772843ff5fab"
+ "sha256": "6e7be25176c8f9a7"
 }

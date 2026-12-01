@@ -1013,5 +1013,19 @@
   "rows": 9,
   "sha256": "acc2772843ff5fab",
   "changed": true
+ },
+ {
+  "ts": "2026-12-01T10:02:49+00:00",
+  "source": "bihar/bsrtc",
+  "rows": 323,
+  "sha256": "92a7bb7fd39295e4",
+  "changed": true
+ },
+ {
+  "ts": "2026-12-01T10:02:49+00:00",
+  "source": "jharkhand/jantabus",
+  "rows": 12,
+  "sha256": "6e7be25176c8f9a7",
+  "changed": true
  }
 ]
