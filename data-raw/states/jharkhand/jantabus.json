@@ -1,7 +1,7 @@
 {
  "state": "jharkhand",
  "operator": "Janta Bus Service (private)",
- "fetched_at": "2026-12-03T21:04:17+00:00",
+ "fetched_at": "2026-12-04T10:43:44+00:00",
  "source_url": "https://www.jantabus.in/schedules.html",
  "rows": [
   {
@@ -101,5 +101,5 @@
    "journey": "08:45hrs"
   }
  ],
- "sha256": "ec51e231e47c8fb4"
+ "sha256": "a7c55614e689e4f3"
 }
