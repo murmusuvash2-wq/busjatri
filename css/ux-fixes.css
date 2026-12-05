@@ -7,6 +7,7 @@
 .ac-item{padding:11px 14px;font-size:14px;cursor:pointer;border-bottom:1px solid var(--line,rgba(33,28,22,.13))}
 .ac-item:last-child{border-bottom:0}
 .ac-item:hover,.ac-item:active{background:rgba(184,121,31,.12)}
+.ac-item.is-active{background:rgba(184,121,31,.16);outline:2px solid rgba(184,121,31,.22);outline-offset:-2px}
 
 /* Background stats strip softly fades & blurs while user types or suggestions are open */
 .stats-inline{transition:opacity .25s ease,filter .25s ease;will-change:opacity,filter}
