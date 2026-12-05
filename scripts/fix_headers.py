@@ -34,10 +34,12 @@ def fix_header(h):
 
 def main():
     pages = []
-    for pat in ('*.html', 'bus-time-table/*.html', 'via/*.html', 'blog/*.html'):
+    for pat in ('*.html', 'bus-time-table/*.html', 'via/*.html'):
         pages += list(ROOT.glob(pat))
     n = 0
     for p in pages:
+        if p.name == 'index.html' and p.parent == ROOT:
+            continue
         s = p.read_text(encoding='utf-8')
         m = HDR.search(s)
         if not m:

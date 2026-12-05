@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   var OVERRIDES = {};
-  var ready = fetch('data/time-overrides.json', { cache: 'no-cache' })
+  var ready = fetch('/data/time-overrides.json', { cache: 'no-cache' })
     .then(function (r) { return r.ok ? r.json() : {}; })
     .then(function (o) { OVERRIDES = o || {}; })
     .catch(function () { OVERRIDES = {}; });

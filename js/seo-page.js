@@ -110,7 +110,7 @@
       if (!row) continue;
       var isFrom = txt.indexOf('More Routes from') === 0;
       var sl = slug(m[1]);
-      var target = isFrom ? 'buses-from-' + sl + '.html' : '../via/' + sl + '.html';
+      var target = isFrom ? 'buses-from-' + sl : '../via/' + sl;
       var has = isFrom ? STAND.has(sl) : VIA.has(sl);
       if (!has || row.querySelector('a[href="' + target + '"]')) continue;
       var a = document.createElement('a');

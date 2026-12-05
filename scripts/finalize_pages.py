@@ -84,6 +84,7 @@ subprocess.run([sys.executable, str(ROOT / 'scripts' / 'add_ga4.py')], check=Tru
 
 # --- Data-driven FAQ (visible + JSON-LD) on every route page (idempotent) ---
 subprocess.run([sys.executable, str(ROOT / 'scripts' / 'add_faq.py')], check=True)
+subprocess.run([sys.executable, str(ROOT / 'scripts' / 'strip_bilingual_faq.py')], check=True)
 
 # --- Bus-row links + dark-mode toggle on every route page (idempotent) ---
 subprocess.run([sys.executable, str(ROOT / 'scripts' / 'polish_route_pages.py')], check=True)
@@ -102,3 +103,9 @@ subprocess.run([sys.executable, str(ROOT / 'scripts' / 'add_related_links.py')],
 #     "Popular Operators" block. Rank Math flagged a 191-char description and a
 #     page with no H2. Idempotent. ---
 subprocess.run([sys.executable, str(ROOT / 'scripts' / 'patch_home_seo_20261009.py')], check=True)
+
+# --- Keep headers, cookie-consent, clean URLs and cache-busters synced ---
+subprocess.run([sys.executable, str(ROOT / 'scripts' / 'unify_header_20261002.py')], check=True)
+subprocess.run([sys.executable, str(ROOT / 'scripts' / 'add_consent_banner.py'), '--write'], check=True)
+subprocess.run([sys.executable, str(ROOT / 'scripts' / 'fix_clean_urls.py')], check=True)
+subprocess.run([sys.executable, str(ROOT / 'scripts' / 'bump_asset_versions.py')], check=True)

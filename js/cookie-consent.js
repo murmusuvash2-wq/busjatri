@@ -2,8 +2,13 @@
 (function () {
   try {
     var KEY = 'bj-consent';
-    if (localStorage.getItem(KEY)) {
-      if (localStorage.getItem(KEY) === 'rejected') window['ga-disable-G-L4E3D1YX9X'] = true;
+    var saved = localStorage.getItem(KEY);
+    if (saved) {
+      if (saved === 'rejected') {
+        window['ga-disable-G-L4E3D1YX9X'] = true;
+      } else if (saved === 'accepted' && typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', { analytics_storage: 'granted' });
+      }
       return;
     }
     var css = document.createElement('style');
@@ -19,8 +24,14 @@
     document.head.appendChild(css);
     function decide(v) {
       localStorage.setItem(KEY, v);
-      if (v === 'rejected') window['ga-disable-G-L4E3D1YX9X'] = true;
+      if (v === 'rejected') {
+        window['ga-disable-G-L4E3D1YX9X'] = true;
+        if (typeof window.gtag === 'function') window.gtag('consent', 'update', { analytics_storage: 'denied' });
+      } else if (typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', { analytics_storage: 'granted' });
+      }
       bar.remove();
+      try { document.dispatchEvent(new CustomEvent('bj:consent', { detail: { value: v } })); } catch (e) {}
     }
     var bar = document.createElement('div');
     bar.className = 'bj-consent';

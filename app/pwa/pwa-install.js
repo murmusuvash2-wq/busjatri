@@ -25,13 +25,14 @@
 
   function show() {
     if (document.getElementById('pwaInstall')) return;
+    if (document.querySelector('.bj-consent')) return;
     var d = document.createElement('div');
     d.id = 'pwaInstall';
     d.setAttribute('role', 'dialog');
     d.setAttribute('aria-label', 'Install BusJatri');
     d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:14px;z-index:9999;display:flex;align-items:center;gap:12px;background:#211c16;color:#fffcf4;border:1px solid rgba(255,252,244,.15);border-radius:16px;padding:12px 14px;box-shadow:0 10px 34px rgba(0,0,0,.4);font-family:inherit';
     d.innerHTML =
-      '<img src="icons/icon-192.png" alt="" width="44" height="44" style="width:44px;height:44px;border-radius:12px;flex:0 0 auto">' +
+      '<img src="/icons/icon-192.png" alt="" width="44" height="44" style="width:44px;height:44px;border-radius:12px;flex:0 0 auto">' +
       '<div style="flex:1;min-width:0">' +
       '<div style="font-weight:700;font-size:14px;line-height:1.25"><span class="label-en">Install BusJatri</span><span class="label-bn">BusJatri ইনস্টল করুন</span></div>' +
       '<div style="font-size:12px;opacity:.82;line-height:1.35"><span class="label-en">Works offline - one tap from your home screen</span><span class="label-bn">অফলাইনেও চলবে - হোম স্ক্রিন থেকে এক ট্যাপে</span></div>' +
@@ -46,6 +47,9 @@
     deferred = e;
     if (standalone() || dismissed()) return;
     show();
+  });
+  document.addEventListener('bj:consent', function () {
+    if (deferred && !standalone() && !dismissed()) show();
   });
 
   document.addEventListener('click', function (ev) {

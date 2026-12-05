@@ -7,8 +7,7 @@ name: Scrape states (raw data)
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "30 21 * * *"  # 03:00 IST daily
+  # Daily schedule paused so data-raw/ commits don't trigger daily Cloudflare rebuilds.
 
 permissions:
   contents: write

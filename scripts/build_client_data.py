@@ -69,7 +69,7 @@ _ROUTES = {((x.get("origin") or "").strip(), (x.get("destination") or "").strip(
            for x in _B if (x.get("origin") or "").strip() and (x.get("destination") or "").strip()}
 index = {
     "meta": {**source["meta"], "total_buses": len(_B),
-             "total_routes": len(_ROUTES), "total_stops": 30000},
+             "total_routes": len(_ROUTES), "total_stops": len(stops)},
     "sn": sn,
     "buses": search_buses,
     "routes": source["routes"],

@@ -7,14 +7,14 @@
    "bus": {
     "id": "wbbus-in-nbstc-913",
     "bus_name": "NBSTC",
-    "reg_no": "",
+    "reg_no": "GOVTB4",
     "operator": "—",
     "bus_type": "Government - NON AC",
     "origin": "Kharagpur",
     "destination": "Baharampur",
     "departure_time": "5:00 AM",
     "arrival_time": "5:00 AM",
-    "contact_number": "Not Available !",
+    "contact_number": "+919679963388",
     "depot_name": "Kharagpur",
     "route": "Kharagpur - Baharampur",
     "stoppages": [
@@ -189,7 +189,7 @@
    }
   },
   {
-   "seq": 3257,
+   "seq": 3256,
    "bus": {
     "id": "kbop-d7",
     "bus_name": "D7",
@@ -279,7 +279,7 @@
    }
   },
   {
-   "seq": 3258,
+   "seq": 3257,
    "bus": {
     "id": "kbop-d9",
     "bus_name": "D9",
@@ -375,7 +375,7 @@
    }
   },
   {
-   "seq": 3259,
+   "seq": 3258,
    "bus": {
     "id": "kbop-d26",
     "bus_name": "D26",
@@ -489,7 +489,7 @@
    }
   },
   {
-   "seq": 3260,
+   "seq": 3259,
    "bus": {
     "id": "kbop-d31",
     "bus_name": "D31",
@@ -597,7 +597,7 @@
    }
   },
   {
-   "seq": 3261,
+   "seq": 3260,
    "bus": {
     "id": "nbstc-in-mathabhanga-sitai-0",
     "bus_name": "NBSTC Mathabhanga-Sitai",
@@ -640,7 +640,7 @@
    }
   },
   {
-   "seq": 3262,
+   "seq": 3261,
    "bus": {
     "id": "nbstc-in-mathabhanga-sitai-1",
     "bus_name": "NBSTC Mathabhanga-Sitai",
@@ -649,7 +649,7 @@
     "bus_type": "Government",
     "origin": "Mathabhanga",
     "destination": "Sitai",
-    "departure_time": "12:00 Noon",
+    "departure_time": "12:00 PM",
     "arrival_time": "12:50 PM",
     "contact_number": "03582-222576",
     "depot_name": "Mathabhanga",
@@ -658,7 +658,7 @@
      {
       "no": 1,
       "name": "Mathabhanga",
-      "up_time": "12:00 Noon",
+      "up_time": "12:00 PM",
       "down_time": ""
      },
      {
@@ -682,7 +682,7 @@
    }
   },
   {
-   "seq": 3263,
+   "seq": 3262,
    "bus": {
     "id": "nbstc-in-siliguri-jiyaganj-68",
     "bus_name": "NBSTC Siliguri-Jiyaganj",
@@ -746,7 +746,7 @@
    }
   },
   {
-   "seq": 3264,
+   "seq": 3263,
    "bus": {
     "id": "nbstc-in-jalpaiguri-tncbt-siliguri-74",
     "bus_name": "NBSTC Jalpaiguri-TNCBT Siliguri",
@@ -810,7 +810,7 @@
    }
   },
   {
-   "seq": 3265,
+   "seq": 3264,
    "bus": {
     "id": "nbstc-in-jalpaiguri-tncbt-siliguri-75",
     "bus_name": "NBSTC Jalpaiguri-TNCBT Siliguri",
@@ -874,7 +874,7 @@
    }
   },
   {
-   "seq": 3266,
+   "seq": 3265,
    "bus": {
     "id": "nbstc-in-jalpaiguri-tncbt-siliguri-76",
     "bus_name": "NBSTC Jalpaiguri-TNCBT Siliguri",
@@ -938,7 +938,7 @@
    }
   },
   {
-   "seq": 3267,
+   "seq": 3266,
    "bus": {
     "id": "nbstc-in-jalpaiguri-tncbt-siliguri-77",
     "bus_name": "NBSTC Jalpaiguri-TNCBT Siliguri",
@@ -1002,7 +1002,7 @@
    }
   },
   {
-   "seq": 3268,
+   "seq": 3267,
    "bus": {
     "id": "nbstc-in-jalpaiguri-tncbt-siliguri-78",
     "bus_name": "NBSTC Jalpaiguri-TNCBT Siliguri",
@@ -1066,7 +1066,7 @@
    }
   },
   {
-   "seq": 3535,
+   "seq": 3534,
    "bus": {
     "id": "nbstc-siliguri-kalyani-4130",
     "bus_name": "NBSTC Siliguri-Kalyani",
@@ -1137,7 +1137,7 @@
    }
   },
   {
-   "seq": 3536,
+   "seq": 3535,
    "bus": {
     "id": "nbstc-siliguri-balurghat-4131",
     "bus_name": "NBSTC Siliguri-Balurghat",
@@ -1208,7 +1208,7 @@
    }
   },
   {
-   "seq": 3537,
+   "seq": 3536,
    "bus": {
     "id": "nbstc-siliguri-bagdogra-4160",
     "bus_name": "NBSTC Siliguri-Bagdogra",
@@ -1255,7 +1255,7 @@
    }
   },
   {
-   "seq": 3538,
+   "seq": 3537,
    "bus": {
     "id": "nbstc-siliguri-dhapra-4161",
     "bus_name": "NBSTC Siliguri-Dhapra",
@@ -1292,7 +1292,7 @@
    }
   },
   {
-   "seq": 3539,
+   "seq": 3538,
    "bus": {
     "id": "nbstc-salugara-njp-4162",
     "bus_name": "NBSTC Salugara-NJP",
@@ -1351,7 +1351,7 @@
    }
   },
   {
-   "seq": 3540,
+   "seq": 3539,
    "bus": {
     "id": "nbstc-salugara-njp-4163",
     "bus_name": "NBSTC Salugara-NJP",
@@ -1410,7 +1410,7 @@
    }
   },
   {
-   "seq": 3541,
+   "seq": 3540,
    "bus": {
     "id": "nbstc-njp-salugara-4164",
     "bus_name": "NBSTC NJP-Salugara",
@@ -1469,7 +1469,7 @@
    }
   },
   {
-   "seq": 3542,
+   "seq": 3541,
    "bus": {
     "id": "nbstc-njp-salugara-4165",
     "bus_name": "NBSTC NJP-Salugara",
@@ -1528,7 +1528,7 @@
    }
   },
   {
-   "seq": 3543,
+   "seq": 3542,
    "bus": {
     "id": "nbstc-milan-more-njp-4166",
     "bus_name": "NBSTC Milan More-NJP",
@@ -1593,7 +1593,7 @@
    }
   },
   {
-   "seq": 3544,
+   "seq": 3543,
    "bus": {
     "id": "nbstc-milan-more-njp-4167",
     "bus_name": "NBSTC Milan More-NJP",
@@ -1658,7 +1658,7 @@
    }
   },
   {
-   "seq": 3545,
+   "seq": 3544,
    "bus": {
     "id": "nbstc-milan-more-njp-4168",
     "bus_name": "NBSTC Milan More-NJP",
@@ -1723,7 +1723,7 @@
    }
   },
   {
-   "seq": 3546,
+   "seq": 3545,
    "bus": {
     "id": "nbstc-njp-milan-more-4169",
     "bus_name": "NBSTC NJP-Milan More",
@@ -1788,7 +1788,7 @@
    }
   },
   {
-   "seq": 3547,
+   "seq": 3546,
    "bus": {
     "id": "nbstc-njp-milan-more-4170",
     "bus_name": "NBSTC NJP-Milan More",
@@ -1853,7 +1853,7 @@
    }
   },
   {
-   "seq": 3548,
+   "seq": 3547,
    "bus": {
     "id": "nbstc-njp-milan-more-4171",
     "bus_name": "NBSTC NJP-Milan More",
@@ -1918,7 +1918,7 @@
    }
   },
   {
-   "seq": 3928,
+   "seq": 3927,
    "bus": {
     "id": "nbstc-blg-coochbehar-520am",
     "bus_name": "NBSTC Balurghat-Cooch Behar",
@@ -2012,7 +2012,7 @@
    }
   },
   {
-   "seq": 3930,
+   "seq": 3929,
    "bus": {
     "id": "nbstc-blg-ranaghat-600am",
     "bus_name": "NBSTC Balurghat-Ranaghat",
@@ -2088,7 +2088,7 @@
    }
   },
   {
-   "seq": 3932,
+   "seq": 3931,
    "bus": {
     "id": "nbstc-blg-farakka-1240pm",
     "bus_name": "NBSTC Balurghat-Farakka",
@@ -2158,7 +2158,7 @@
    }
   },
   {
-   "seq": 3934,
+   "seq": 3933,
    "bus": {
     "id": "nbstc-blg-farakka-1250pm",
     "bus_name": "NBSTC Balurghat-Farakka",
@@ -2228,7 +2228,7 @@
    }
   },
   {
-   "seq": 3936,
+   "seq": 3935,
    "bus": {
     "id": "nbstc-blg-farakka-100pm",
     "bus_name": "NBSTC Balurghat-Farakka",
@@ -2298,7 +2298,7 @@
    }
   },
   {
-   "seq": 3938,
+   "seq": 3937,
    "bus": {
     "id": "nbstc-blg-farakka-150pm",
     "bus_name": "NBSTC Balurghat-Farakka",
@@ -2368,7 +2368,7 @@
    }
   },
   {
-   "seq": 3940,
+   "seq": 3939,
    "bus": {
     "id": "nbstc-blg-farakka-200pm",
     "bus_name": "NBSTC Balurghat-Farakka",
@@ -2438,7 +2438,7 @@
    }
   },
   {
-   "seq": 3942,
+   "seq": 3941,
    "bus": {
     "id": "nbstc-blg-jalpaiguri-900am",
     "bus_name": "NBSTC Balurghat-Jalpaiguri",
@@ -2514,7 +2514,7 @@
    }
   },
   {
-   "seq": 4064,
+   "seq": 4063,
    "bus": {
     "id": "wbbustime-nbstc-coochbehar-depot--",
     "bus_name": "NBSTC COOCHBEHAR DEPOT",
@@ -2523,8 +2523,8 @@
     "bus_type": "Government - NON AC",
     "origin": "কোচবিহার বাসস্ট্যান্ড",
     "destination": "ধর্মতলা সরকারি বাসস্ট্যান্ড",
-    "departure_time": "03:00 PM",
-    "arrival_time": "00:00 AM",
+    "departure_time": "3:00 PM",
+    "arrival_time": "",
     "contact_number": "Not Available !",
     "depot_name": "",
     "route": "কোচবিহার বাসস্ট্যান্ড - ধর্মতলা সরকারি বাসস্ট্যান্ড",
@@ -2532,236 +2532,236 @@
      {
       "no": 1,
       "name": "কোচবিহার বাসস্ট্যান্ড",
-      "up_time": "03:00 PM",
-      "down_time": "00:00 AM"
+      "up_time": "3:00 PM",
+      "down_time": ""
      },
      {
       "no": 2,
       "name": "খাগড়াবাড়ি চৌপথী",
-      "up_time": "00:00 AM",
-      "down_time": "00:00 AM"
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 3,
       "name": "পুণ্ডিবাড়ি",
-      "up_time": "00:00 AM",
-      "down_time": "00:00 AM"
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 4,
       "name": "ঘোষকাডাঙ্গা",
-      "up_time": "00:00 AM",
-      "down_time": "00:00 AM"
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 5,
       "name": "ফালাকাটা",
-      "up_time": "03:40 PM",
-      "down_time": "00:00 AM"
+      "up_time": "3:40 PM",
+      "down_time": ""
      },
      {
       "no": 6,
       "name": "মোরাঙ্গা চৌপথী",
-      "up_time": "00:00 AM",
-      "down_time": "00:00 AM"
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 7,
       "name": "ধূপগুড়ি বাসস্ট্যান্ড",
-      "up_time": "04:00 PM",
-      "down_time": "00:00 AM"
+      "up_time": "4:00 PM",
+      "down_time": ""
      },
      {
       "no": 8,
       "name": "ময়নাগুড়ি বাইপাস",
-      "up_time": "00:00 AM",
-      "down_time": "00:00 AM"
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 9,
       "name": "গোশালা মোড়",
-      "up_time": "04:30 PM",
-      "down_time": "00:00 AM"
+      "up_time": "4:30 PM",
+      "down_time": ""
      },
      {
       "no": 10,
       "name": "ফাটাপুকুর",
-      "up_time": "00:00 AM",
-      "down_time": "00:00 AM"
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 11,
       "name": "ফুলবাড়ি",
-      "up_time": "00:00 AM",
-      "down_time": "00:00 AM"
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 12,
       "name": "এয়ার ভিউ মোড়",
-      "up_time": "00:00 AM",
-      "down_time": "00:00 AM"
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 13,
       "name": "শিলিগুড়ি TNCBT বাসস্ট্যান্ড",
-      "up_time": "06:50 PM",
-      "down_time": "00:00 AM"
+      "up_time": "6:50 PM",
+      "down_time": ""
      },
      {
       "no": 14,
       "name": "ইসলামপুর",
-      "up_time": "00:00 AM",
-      "down_time": "00:00 AM"
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 15,
       "name": "ডালখোলা",
-      "up_time": "00:00 AM",
-      "down_time": "00:00 AM"
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 16,
       "name": "রায়গঞ্জ",
-      "up_time": "00:00 AM",
-      "down_time": "00:00 AM"
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 17,
       "name": "গাজোল",
-      "up_time": "00:00 AM",
-      "down_time": "00:00 AM"
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 18,
       "name": "মালদা",
-      "up_time": "00:00 AM",
-      "down_time": "00:00 AM"
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 19,
       "name": "ফারাক্কা",
-      "up_time": "00:00 AM",
-      "down_time": "00:00 AM"
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 20,
       "name": "ওমরপুর",
-      "up_time": "00:00 AM",
-      "down_time": "00:00 AM"
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 21,
       "name": "মোড়গ্রাম",
-      "up_time": "00:00 AM",
-      "down_time": "00:00 AM"
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 22,
       "name": "বহরমপুর",
-      "up_time": "00:00 AM",
-      "down_time": "00:00 AM"
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 23,
       "name": "বেলডাঙ্গা",
-      "up_time": "00:00 AM",
-      "down_time": "00:00 AM"
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 24,
       "name": "পলাশী",
-      "up_time": "00:00 AM",
-      "down_time": "00:00 AM"
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 25,
       "name": "দেবগ্রাম",
-      "up_time": "00:00 AM",
-      "down_time": "00:00 AM"
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 26,
       "name": "বেথুয়াডহরি",
-      "up_time": "00:00 AM",
-      "down_time": "00:00 AM"
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 27,
       "name": "ধুবুলিয়া",
-      "up_time": "00:00 AM",
-      "down_time": "00:00 AM"
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 28,
       "name": "কৃষ্ণনগর পান্থতীর্থ হোটেল",
-      "up_time": "00:00 AM",
+      "up_time": "",
       "down_time": "10:20 PM"
      },
      {
       "no": 29,
       "name": "শান্তিপুর বাইপাস",
-      "up_time": "00:00 AM",
-      "down_time": "00:00 AM"
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 30,
       "name": "ফুলিয়া",
-      "up_time": "00:00 AM",
-      "down_time": "00:00 AM"
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 31,
       "name": "রানাঘাট প্রামানিক মোড়",
-      "up_time": "00:00 AM",
-      "down_time": "00:00 AM"
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 32,
       "name": "চাকদা চৌমাথা",
-      "up_time": "00:00 AM",
-      "down_time": "00:00 AM"
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 33,
       "name": "কল্যাণী মোড়",
-      "up_time": "00:00 AM",
-      "down_time": "00:00 AM"
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 34,
       "name": "জাগুলি",
-      "up_time": "00:00 AM",
-      "down_time": "00:00 AM"
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 35,
       "name": "আওয়ালশিদ্ধী",
-      "up_time": "00:00 AM",
-      "down_time": "00:00 AM"
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 36,
       "name": "বারাসাত",
-      "up_time": "00:00 AM",
-      "down_time": "08:05 PM"
+      "up_time": "",
+      "down_time": "8:05 PM"
      },
      {
       "no": 37,
       "name": "মধ্যমগ্রাম",
-      "up_time": "00:00 AM",
-      "down_time": "07:55 PM"
+      "up_time": "",
+      "down_time": "7:55 PM"
      },
      {
       "no": 38,
       "name": "এয়ারপোর্ট",
-      "up_time": "00:00 AM",
-      "down_time": "07:35 PM"
+      "up_time": "",
+      "down_time": "7:35 PM"
      },
      {
       "no": 39,
       "name": "ধর্মতলা সরকারি বাসস্ট্যান্ড",
-      "up_time": "00:00 AM",
-      "down_time": "06:50 PM"
+      "up_time": "",
+      "down_time": "6:50 PM"
      }
     ],
     "distance_km": null,
@@ -2770,7 +2770,7 @@
    }
   },
   {
-   "seq": 4084,
+   "seq": 4083,
    "bus": {
     "id": "nbstc-official-cooch-behar-siliguri-1",
     "bus_name": "NBSTC Cooch Behar-Siliguri",
@@ -2843,7 +2843,7 @@
    }
   },
   {
-   "seq": 4085,
+   "seq": 4084,
    "bus": {
     "id": "nbstc-official-cooch-behar-siliguri-2",
     "bus_name": "NBSTC Cooch Behar-Siliguri",
@@ -2916,7 +2916,7 @@
    }
   },
   {
-   "seq": 4086,
+   "seq": 4085,
    "bus": {
     "id": "nbstc-official-cooch-behar-siliguri-3",
     "bus_name": "NBSTC Cooch Behar-Siliguri",
@@ -2989,7 +2989,7 @@
    }
   },
   {
-   "seq": 4087,
+   "seq": 4086,
    "bus": {
     "id": "nbstc-official-cooch-behar-siliguri-4",
     "bus_name": "NBSTC Cooch Behar-Siliguri",
@@ -3062,7 +3062,7 @@
    }
   },
   {
-   "seq": 4088,
+   "seq": 4087,
    "bus": {
     "id": "nbstc-official-cooch-behar-siliguri-5",
     "bus_name": "NBSTC Cooch Behar-Siliguri",
@@ -3135,7 +3135,7 @@
    }
   },
   {
-   "seq": 4089,
+   "seq": 4088,
    "bus": {
     "id": "nbstc-official-cooch-behar-siliguri-6",
     "bus_name": "NBSTC Cooch Behar-Siliguri",
@@ -3208,7 +3208,7 @@
    }
   },
   {
-   "seq": 4090,
+   "seq": 4089,
    "bus": {
     "id": "nbstc-official-cooch-behar-siliguri-7",
     "bus_name": "NBSTC Cooch Behar-Siliguri",
@@ -3281,7 +3281,7 @@
    }
   },
   {
-   "seq": 4091,
+   "seq": 4090,
    "bus": {
     "id": "nbstc-official-cooch-behar-siliguri-8",
     "bus_name": "NBSTC Cooch Behar-Siliguri",
@@ -3354,7 +3354,7 @@
    }
   },
   {
-   "seq": 4092,
+   "seq": 4091,
    "bus": {
     "id": "nbstc-official-cooch-behar-siliguri-9",
     "bus_name": "NBSTC Cooch Behar-Siliguri",
@@ -3427,7 +3427,7 @@
    }
   },
   {
-   "seq": 4093,
+   "seq": 4092,
    "bus": {
     "id": "nbstc-official-cooch-behar-siliguri-10",
     "bus_name": "NBSTC Cooch Behar-Siliguri",
@@ -3500,7 +3500,7 @@
    }
   },
   {
-   "seq": 4094,
+   "seq": 4093,
    "bus": {
     "id": "nbstc-official-cooch-behar-siliguri-11",
     "bus_name": "NBSTC Cooch Behar-Siliguri",
@@ -3573,7 +3573,7 @@
    }
   },
   {
-   "seq": 4095,
+   "seq": 4094,
    "bus": {
     "id": "nbstc-official-cooch-behar-siliguri-12",
     "bus_name": "NBSTC Cooch Behar-Siliguri",
@@ -3646,7 +3646,7 @@
    }
   },
   {
-   "seq": 4096,
+   "seq": 4095,
    "bus": {
     "id": "nbstc-official-cooch-behar-siliguri-13",
     "bus_name": "NBSTC Cooch Behar-Siliguri",
@@ -3719,7 +3719,7 @@
    }
   },
   {
-   "seq": 4097,
+   "seq": 4096,
    "bus": {
     "id": "nbstc-official-cooch-behar-siliguri-14",
     "bus_name": "NBSTC Cooch Behar-Siliguri",
@@ -3792,7 +3792,7 @@
    }
   },
   {
-   "seq": 4098,
+   "seq": 4097,
    "bus": {
     "id": "nbstc-official-cooch-behar-siliguri-15",
     "bus_name": "NBSTC Cooch Behar-Siliguri",
@@ -3865,7 +3865,7 @@
    }
   },
   {
-   "seq": 4099,
+   "seq": 4098,
    "bus": {
     "id": "nbstc-official-cooch-behar-siliguri-16",
     "bus_name": "NBSTC Cooch Behar-Siliguri",
@@ -3938,7 +3938,7 @@
    }
   },
   {
-   "seq": 4100,
+   "seq": 4099,
    "bus": {
     "id": "nbstc-official-cooch-behar-siliguri-17",
     "bus_name": "NBSTC Cooch Behar-Siliguri",
@@ -4011,7 +4011,7 @@
    }
   },
   {
-   "seq": 4101,
+   "seq": 4100,
    "bus": {
     "id": "nbstc-official-cooch-behar-siliguri-18",
     "bus_name": "NBSTC Cooch Behar-Siliguri",
@@ -4084,7 +4084,7 @@
    }
   },
   {
-   "seq": 4102,
+   "seq": 4101,
    "bus": {
     "id": "nbstc-official-cooch-behar-siliguri-19",
     "bus_name": "NBSTC Cooch Behar-Siliguri",
@@ -4157,7 +4157,7 @@
    }
   },
   {
-   "seq": 4103,
+   "seq": 4102,
    "bus": {
     "id": "nbstc-official-cooch-behar-siliguri-20",
     "bus_name": "NBSTC Cooch Behar-Siliguri",
@@ -4230,7 +4230,7 @@
    }
   },
   {
-   "seq": 4104,
+   "seq": 4103,
    "bus": {
     "id": "nbstc-official-cooch-behar-siliguri-21",
     "bus_name": "NBSTC Cooch Behar-Siliguri",
@@ -4303,7 +4303,7 @@
    }
   },
   {
-   "seq": 4105,
+   "seq": 4104,
    "bus": {
     "id": "nbstc-official-cooch-behar-siliguri-22",
     "bus_name": "NBSTC Cooch Behar-Siliguri",
@@ -4376,7 +4376,7 @@
    }
   },
   {
-   "seq": 4106,
+   "seq": 4105,
    "bus": {
     "id": "nbstc-official-cooch-behar-siliguri-23",
     "bus_name": "NBSTC Cooch Behar-Siliguri",
@@ -4449,7 +4449,7 @@
    }
   },
   {
-   "seq": 4107,
+   "seq": 4106,
    "bus": {
     "id": "nbstc-official-cooch-behar-siliguri-24",
     "bus_name": "NBSTC Cooch Behar-Siliguri",
@@ -4522,7 +4522,7 @@
    }
   },
   {
-   "seq": 4108,
+   "seq": 4107,
    "bus": {
     "id": "nbstc-official-cooch-behar-siliguri-25",
     "bus_name": "NBSTC Cooch Behar-Siliguri",
@@ -4595,7 +4595,7 @@
    }
   },
   {
-   "seq": 4109,
+   "seq": 4108,
    "bus": {
     "id": "nbstc-official-cooch-behar-siliguri-26",
     "bus_name": "NBSTC Cooch Behar-Siliguri",
@@ -4668,7 +4668,7 @@
    }
   },
   {
-   "seq": 4110,
+   "seq": 4109,
    "bus": {
     "id": "nbstc-official-cooch-behar-siliguri-27",
     "bus_name": "NBSTC Cooch Behar-Siliguri",
@@ -4741,7 +4741,7 @@
    }
   },
   {
-   "seq": 4111,
+   "seq": 4110,
    "bus": {
     "id": "nbstc-official-cooch-behar-siliguri-28",
     "bus_name": "NBSTC Cooch Behar-Siliguri",
@@ -4814,7 +4814,7 @@
    }
   },
   {
-   "seq": 4112,
+   "seq": 4111,
    "bus": {
     "id": "nbstc-official-cooch-behar-siliguri-29",
     "bus_name": "NBSTC Cooch Behar-Siliguri",
@@ -4887,7 +4887,7 @@
    }
   },
   {
-   "seq": 4113,
+   "seq": 4112,
    "bus": {
     "id": "nbstc-official-cooch-behar-beldanga-1",
     "bus_name": "NBSTC Cooch Behar-Beldanga",
@@ -4930,7 +4930,7 @@
    }
   },
   {
-   "seq": 4114,
+   "seq": 4113,
    "bus": {
     "id": "nbstc-official-cooch-behar-balurghat-1",
     "bus_name": "NBSTC Cooch Behar-Balurghat",
@@ -4973,7 +4973,7 @@
    }
   },
   {
-   "seq": 4115,
+   "seq": 4114,
    "bus": {
     "id": "nbstc-official-cooch-behar-krishnagar-1",
     "bus_name": "NBSTC Cooch Behar-Krishnagar",
@@ -5016,7 +5016,7 @@
    }
   },
   {
-   "seq": 4116,
+   "seq": 4115,
    "bus": {
     "id": "nbstc-official-cooch-behar-gazole-1",
     "bus_name": "NBSTC Cooch Behar-Gazole",
@@ -5059,7 +5059,7 @@
    }
   },
   {
-   "seq": 4117,
+   "seq": 4116,
    "bus": {
     "id": "nbstc-official-cooch-behar-buniadpur-1",
     "bus_name": "NBSTC Cooch Behar-Buniadpur",
@@ -5102,7 +5102,7 @@
    }
   },
   {
-   "seq": 4118,
+   "seq": 4117,
    "bus": {
     "id": "nbstc-official-cooch-behar-kolkata-1",
     "bus_name": "NBSTC Cooch Behar-Kolkata",
@@ -5145,7 +5145,7 @@
    }
   },
   {
-   "seq": 4119,
+   "seq": 4118,
    "bus": {
     "id": "nbstc-official-cooch-behar-kolkata-2",
     "bus_name": "NBSTC Cooch Behar-Kolkata",
@@ -5163,7 +5163,7 @@
      {
       "no": 1,
       "name": "Cooch Behar",
-      "up_time": "1:30 PM",
+      "up_time": "1:30 AM",
       "down_time": ""
      },
      {
@@ -5188,7 +5188,7 @@
    }
   },
   {
-   "seq": 4120,
+   "seq": 4119,
    "bus": {
     "id": "nbstc-official-cooch-behar-haldibari-1",
     "bus_name": "NBSTC Cooch Behar-Haldibari",
@@ -5231,7 +5231,7 @@
    }
   },
   {
-   "seq": 4121,
+   "seq": 4120,
    "bus": {
     "id": "nbstc-official-cooch-behar-berhampur-1",
     "bus_name": "NBSTC Cooch Behar-Berhampur",
@@ -5274,7 +5274,7 @@
    }
   },
   {
-   "seq": 4122,
+   "seq": 4121,
    "bus": {
     "id": "nbstc-official-tufanganj-balurghat-1",
     "bus_name": "NBSTC Tufanganj-Balurghat",
@@ -5317,7 +5317,7 @@
    }
   },
   {
-   "seq": 4123,
+   "seq": 4122,
    "bus": {
     "id": "nbstc-official-tufanganj-kaliyaganj-1",
     "bus_name": "NBSTC Tufanganj-Kaliyaganj",
@@ -5360,7 +5360,7 @@
    }
   },
   {
-   "seq": 4124,
+   "seq": 4123,
    "bus": {
     "id": "nbstc-official-tufanganj-raiganj-1",
     "bus_name": "NBSTC Tufanganj-Raiganj",
@@ -5403,7 +5403,7 @@
    }
   },
   {
-   "seq": 4125,
+   "seq": 4124,
    "bus": {
     "id": "nbstc-official-tufanganj-siliguri-1",
     "bus_name": "NBSTC Tufanganj-Siliguri",
@@ -5446,7 +5446,7 @@
    }
   },
   {
-   "seq": 4126,
+   "seq": 4125,
    "bus": {
     "id": "nbstc-official-tufanganj-siliguri-2",
     "bus_name": "NBSTC Tufanganj-Siliguri",
@@ -5489,7 +5489,7 @@
    }
   },
   {
-   "seq": 4127,
+   "seq": 4126,
    "bus": {
     "id": "nbstc-official-tufanganj-siliguri-3",
     "bus_name": "NBSTC Tufanganj-Siliguri",
@@ -5532,7 +5532,7 @@
    }
   },
   {
-   "seq": 4128,
+   "seq": 4127,
    "bus": {
     "id": "nbstc-official-tufanganj-siliguri-4",
     "bus_name": "NBSTC Tufanganj-Siliguri",
@@ -5575,7 +5575,7 @@
    }
   },
   {
-   "seq": 4129,
+   "seq": 4128,
    "bus": {
     "id": "nbstc-official-alipurduar-kolkata-1",
     "bus_name": "NBSTC Alipurduar-Kolkata",
@@ -5618,7 +5618,7 @@
    }
   },
   {
-   "seq": 4130,
+   "seq": 4129,
    "bus": {
     "id": "nbstc-official-alipurduar-gangarampur-1",
     "bus_name": "NBSTC Alipurduar-Gangarampur",
@@ -5661,7 +5661,7 @@
    }
   },
   {
-   "seq": 4131,
+   "seq": 4130,
    "bus": {
     "id": "nbstc-official-alipurduar-raiganj-1",
     "bus_name": "NBSTC Alipurduar-Raiganj",
@@ -5704,7 +5704,7 @@
    }
   },
   {
-   "seq": 4132,
+   "seq": 4131,
    "bus": {
     "id": "nbstc-official-alipurduar-bongaigaon-1",
     "bus_name": "NBSTC Alipurduar-Bongaigaon",
@@ -5747,7 +5747,7 @@
    }
   },
   {
-   "seq": 4133,
+   "seq": 4132,
    "bus": {
     "id": "nbstc-official-alipurduar-dhubri-1",
     "bus_name": "NBSTC Alipurduar-Dhubri",
@@ -5790,7 +5790,7 @@
    }
   },
   {
-   "seq": 4134,
+   "seq": 4133,
    "bus": {
     "id": "nbstc-official-alipurduar-dhubri-2",
     "bus_name": "NBSTC Alipurduar-Dhubri",
@@ -5833,7 +5833,7 @@
    }
   },
   {
-   "seq": 4135,
+   "seq": 4134,
    "bus": {
     "id": "nbstc-official-alipurduar-bagdogra-1",
     "bus_name": "NBSTC Alipurduar-Bagdogra",
@@ -5876,7 +5876,7 @@
    }
   },
   {
-   "seq": 4136,
+   "seq": 4135,
    "bus": {
     "id": "nbstc-official-alipurduar-siliguri-1",
     "bus_name": "NBSTC Alipurduar-Siliguri",
@@ -5919,7 +5919,7 @@
    }
   },
   {
-   "seq": 4137,
+   "seq": 4136,
    "bus": {
     "id": "nbstc-official-alipurduar-siliguri-2",
     "bus_name": "NBSTC Alipurduar-Siliguri",
@@ -5962,7 +5962,7 @@
    }
   },
   {
-   "seq": 4138,
+   "seq": 4137,
    "bus": {
     "id": "nbstc-official-alipurduar-siliguri-3",
     "bus_name": "NBSTC Alipurduar-Siliguri",
@@ -6005,7 +6005,7 @@
    }
   },
   {
-   "seq": 4139,
+   "seq": 4138,
    "bus": {
     "id": "nbstc-official-alipurduar-siliguri-4",
     "bus_name": "NBSTC Alipurduar-Siliguri",
@@ -6048,7 +6048,7 @@
    }
   },
   {
-   "seq": 4140,
+   "seq": 4139,
    "bus": {
     "id": "nbstc-official-alipurduar-siliguri-5",
     "bus_name": "NBSTC Alipurduar-Siliguri",
@@ -6091,7 +6091,7 @@
    }
   },
   {
-   "seq": 4141,
+   "seq": 4140,
    "bus": {
     "id": "nbstc-official-alipurduar-siliguri-6",
     "bus_name": "NBSTC Alipurduar-Siliguri",
@@ -6134,7 +6134,7 @@
    }
   },
   {
-   "seq": 4142,
+   "seq": 4141,
    "bus": {
     "id": "nbstc-official-alipurduar-siliguri-7",
     "bus_name": "NBSTC Alipurduar-Siliguri",
@@ -6177,7 +6177,7 @@
    }
   },
   {
-   "seq": 4143,
+   "seq": 4142,
    "bus": {
     "id": "nbstc-official-alipurduar-siliguri-8",
     "bus_name": "NBSTC Alipurduar-Siliguri",
@@ -6220,7 +6220,7 @@
    }
   },
   {
-   "seq": 4144,
+   "seq": 4143,
    "bus": {
     "id": "nbstc-official-mathabhanga-farakka-1",
     "bus_name": "NBSTC Mathabhanga-Farakka",
@@ -6263,7 +6263,7 @@
    }
   },
   {
-   "seq": 4145,
+   "seq": 4144,
    "bus": {
     "id": "nbstc-official-mathabhanga-gangarampur-1",
     "bus_name": "NBSTC Mathabhanga-Gangarampur",
@@ -6306,7 +6306,7 @@
    }
   },
   {
-   "seq": 4146,
+   "seq": 4145,
    "bus": {
     "id": "nbstc-official-mathabhanga-harirampur-1",
     "bus_name": "NBSTC Mathabhanga-Harirampur",
@@ -6349,7 +6349,7 @@
    }
   },
   {
-   "seq": 4147,
+   "seq": 4146,
    "bus": {
     "id": "nbstc-official-mathabhanga-malda-1",
     "bus_name": "NBSTC Mathabhanga-Malda",
@@ -6392,7 +6392,7 @@
    }
   },
   {
-   "seq": 4148,
+   "seq": 4147,
    "bus": {
     "id": "nbstc-official-mathabhanga-islampur-1",
     "bus_name": "NBSTC Mathabhanga-Islampur",
@@ -6435,7 +6435,7 @@
    }
   },
   {
-   "seq": 4149,
+   "seq": 4148,
    "bus": {
     "id": "nbstc-official-mathabhanga-siliguri-1",
     "bus_name": "NBSTC Mathabhanga-Siliguri",
@@ -6478,7 +6478,7 @@
    }
   },
   {
-   "seq": 4150,
+   "seq": 4149,
    "bus": {
     "id": "nbstc-official-mathabhanga-siliguri-2",
     "bus_name": "NBSTC Mathabhanga-Siliguri",
@@ -6521,7 +6521,7 @@
    }
   },
   {
-   "seq": 4151,
+   "seq": 4150,
    "bus": {
     "id": "nbstc-official-mathabhanga-siliguri-3",
     "bus_name": "NBSTC Mathabhanga-Siliguri",
@@ -6564,7 +6564,7 @@
    }
   },
   {
-   "seq": 4152,
+   "seq": 4151,
    "bus": {
     "id": "nbstc-official-mathabhanga-siliguri-4",
     "bus_name": "NBSTC Mathabhanga-Siliguri",
@@ -6607,7 +6607,7 @@
    }
   },
   {
-   "seq": 4153,
+   "seq": 4152,
    "bus": {
     "id": "nbstc-official-mathabhanga-siliguri-5",
     "bus_name": "NBSTC Mathabhanga-Siliguri",
@@ -6650,7 +6650,7 @@
    }
   },
   {
-   "seq": 4154,
+   "seq": 4153,
    "bus": {
     "id": "nbstc-official-mathabhanga-siliguri-6",
     "bus_name": "NBSTC Mathabhanga-Siliguri",
@@ -6693,7 +6693,7 @@
    }
   },
   {
-   "seq": 4155,
+   "seq": 4154,
    "bus": {
     "id": "nbstc-official-mathabhanga-siliguri-7",
     "bus_name": "NBSTC Mathabhanga-Siliguri",
@@ -6736,7 +6736,7 @@
    }
   },
   {
-   "seq": 4156,
+   "seq": 4155,
    "bus": {
     "id": "nbstc-official-mathabhanga-siliguri-8",
     "bus_name": "NBSTC Mathabhanga-Siliguri",
@@ -6779,7 +6779,7 @@
    }
   },
   {
-   "seq": 4157,
+   "seq": 4156,
    "bus": {
     "id": "nbstc-official-mathabhanga-siliguri-10",
     "bus_name": "NBSTC Mathabhanga-Siliguri",
@@ -6822,7 +6822,7 @@
    }
   },
   {
-   "seq": 4158,
+   "seq": 4157,
    "bus": {
     "id": "nbstc-official-mathabhanga-siliguri-11",
     "bus_name": "NBSTC Mathabhanga-Siliguri",
@@ -6865,7 +6865,7 @@
    }
   },
   {
-   "seq": 4159,
+   "seq": 4158,
    "bus": {
     "id": "nbstc-official-mathabhanga-siliguri-12",
     "bus_name": "NBSTC Mathabhanga-Siliguri",
@@ -6908,7 +6908,7 @@
    }
   },
   {
-   "seq": 4160,
+   "seq": 4159,
    "bus": {
     "id": "nbstc-official-mathabhanga-siliguri-13",
     "bus_name": "NBSTC Mathabhanga-Siliguri",
@@ -6951,7 +6951,7 @@
    }
   },
   {
-   "seq": 4161,
+   "seq": 4160,
    "bus": {
     "id": "nbstc-official-mathabhanga-siliguri-14",
     "bus_name": "NBSTC Mathabhanga-Siliguri",
@@ -6994,7 +6994,7 @@
    }
   },
   {
-   "seq": 4162,
+   "seq": 4161,
    "bus": {
     "id": "nbstc-official-mathabhanga-sitai-siliguri-1",
     "bus_name": "NBSTC Mathabhanga-Sitai - Siliguri",
@@ -7046,7 +7046,7 @@
    }
   },
   {
-   "seq": 4163,
+   "seq": 4162,
    "bus": {
     "id": "nbstc-official-mathabhanga-sitai-siliguri-2",
     "bus_name": "NBSTC Mathabhanga-Sitai - Siliguri",
@@ -7098,7 +7098,7 @@
    }
   },
   {
-   "seq": 4164,
+   "seq": 4163,
    "bus": {
     "id": "nbstc-official-mathabhanga-siliguri-sitai-1",
     "bus_name": "NBSTC Mathabhanga-Siliguri - Sitai",
@@ -7150,7 +7150,7 @@
    }
   },
   {
-   "seq": 4165,
+   "seq": 4164,
    "bus": {
     "id": "nbstc-official-mathabhanga-barobisha-1",
     "bus_name": "NBSTC Mathabhanga-Barobisha",
@@ -7193,7 +7193,7 @@
    }
   },
   {
-   "seq": 4166,
+   "seq": 4165,
    "bus": {
     "id": "nbstc-official-mathabhanga-barobisha-2",
     "bus_name": "NBSTC Mathabhanga-Barobisha",
@@ -7236,7 +7236,7 @@
    }
   },
   {
-   "seq": 4167,
+   "seq": 4166,
    "bus": {
     "id": "nbstc-official-mathabhanga-alipurduar-1",
     "bus_name": "NBSTC Mathabhanga-Alipurduar",
@@ -7279,7 +7279,7 @@
    }
   },
   {
-   "seq": 4168,
+   "seq": 4167,
    "bus": {
     "id": "nbstc-official-mathabhanga-alipurduar-2",
     "bus_name": "NBSTC Mathabhanga-Alipurduar",
@@ -7322,7 +7322,7 @@
    }
   },
   {
-   "seq": 4169,
+   "seq": 4168,
    "bus": {
     "id": "nbstc-official-dinhata-nalagola-1",
     "bus_name": "NBSTC Dinhata-Nalagola",
@@ -7365,7 +7365,7 @@
    }
   },
   {
-   "seq": 4170,
+   "seq": 4169,
    "bus": {
     "id": "nbstc-official-dinhata-tapan-1",
     "bus_name": "NBSTC Dinhata-Tapan",
@@ -7408,7 +7408,7 @@
    }
   },
   {
-   "seq": 4171,
+   "seq": 4170,
    "bus": {
     "id": "nbstc-official-dinhata-chanchal-1",
     "bus_name": "NBSTC Dinhata-Chanchal",
@@ -7451,7 +7451,7 @@
    }
   },
   {
-   "seq": 4172,
+   "seq": 4171,
    "bus": {
     "id": "nbstc-official-dinhata-kaliyaganj-1",
     "bus_name": "NBSTC Dinhata-Kaliyaganj",
@@ -7494,7 +7494,7 @@
    }
   },
   {
-   "seq": 4173,
+   "seq": 4172,
    "bus": {
     "id": "nbstc-official-dinhata-raiganj-1",
     "bus_name": "NBSTC Dinhata-Raiganj",
@@ -7537,7 +7537,7 @@
    }
   },
   {
-   "seq": 4174,
+   "seq": 4173,
    "bus": {
     "id": "nbstc-official-dinhata-siliguri-1",
     "bus_name": "NBSTC Dinhata-Siliguri",
@@ -7580,7 +7580,7 @@
    }
   },
   {
-   "seq": 4175,
+   "seq": 4174,
    "bus": {
     "id": "nbstc-official-dinhata-siliguri-2",
     "bus_name": "NBSTC Dinhata-Siliguri",
@@ -7623,7 +7623,7 @@
    }
   },
   {
-   "seq": 4176,
+   "seq": 4175,
    "bus": {
     "id": "nbstc-official-dinhata-siliguri-3",
     "bus_name": "NBSTC Dinhata-Siliguri",
@@ -7666,7 +7666,7 @@
    }
   },
   {
-   "seq": 4177,
+   "seq": 4176,
    "bus": {
     "id": "nbstc-official-dinhata-siliguri-4",
     "bus_name": "NBSTC Dinhata-Siliguri",
@@ -7709,7 +7709,7 @@
    }
   },
   {
-   "seq": 4178,
+   "seq": 4177,
    "bus": {
     "id": "nbstc-official-dinhata-siliguri-5",
     "bus_name": "NBSTC Dinhata-Siliguri",
@@ -7752,7 +7752,7 @@
    }
   },
   {
-   "seq": 4179,
+   "seq": 4178,
    "bus": {
     "id": "nbstc-official-dinhata-siliguri-6",
     "bus_name": "NBSTC Dinhata-Siliguri",
@@ -7795,7 +7795,7 @@
    }
   },
   {
-   "seq": 4180,
+   "seq": 4179,
    "bus": {
     "id": "nbstc-official-dinhata-siliguri-7",
     "bus_name": "NBSTC Dinhata-Siliguri",
@@ -7838,7 +7838,7 @@
    }
   },
   {
-   "seq": 4181,
+   "seq": 4180,
    "bus": {
     "id": "nbstc-official-dinhata-cooch-behar-1",
     "bus_name": "NBSTC Dinhata-Cooch Behar",
@@ -7881,7 +7881,7 @@
    }
   },
   {
-   "seq": 4182,
+   "seq": 4181,
    "bus": {
     "id": "nbstc-official-dinhata-cooch-behar-2",
     "bus_name": "NBSTC Dinhata-Cooch Behar",
@@ -7924,7 +7924,7 @@
    }
   },
   {
-   "seq": 4183,
+   "seq": 4182,
    "bus": {
     "id": "nbstc-official-dinhata-cooch-behar-3",
     "bus_name": "NBSTC Dinhata-Cooch Behar",
@@ -7967,7 +7967,7 @@
    }
   },
   {
-   "seq": 4184,
+   "seq": 4183,
    "bus": {
     "id": "nbstc-official-dinhata-cooch-behar-4",
     "bus_name": "NBSTC Dinhata-Cooch Behar",
@@ -8010,7 +8010,7 @@
    }
   },
   {
-   "seq": 4185,
+   "seq": 4184,
    "bus": {
     "id": "nbstc-official-dinhata-cooch-behar-5",
     "bus_name": "NBSTC Dinhata-Cooch Behar",
@@ -8053,7 +8053,7 @@
    }
   },
   {
-   "seq": 4186,
+   "seq": 4185,
    "bus": {
     "id": "nbstc-official-dinhata-cooch-behar-6",
     "bus_name": "NBSTC Dinhata-Cooch Behar",
@@ -8096,7 +8096,7 @@
    }
   },
   {
-   "seq": 4187,
+   "seq": 4186,
    "bus": {
     "id": "nbstc-official-dinhata-cooch-behar-7",
     "bus_name": "NBSTC Dinhata-Cooch Behar",
@@ -8139,7 +8139,7 @@
    }
   },
   {
-   "seq": 4188,
+   "seq": 4187,
    "bus": {
     "id": "nbstc-official-dinhata-alipurduar-1",
     "bus_name": "NBSTC Dinhata-Alipurduar",
@@ -8182,7 +8182,7 @@
    }
   },
   {
-   "seq": 4189,
+   "seq": 4188,
    "bus": {
     "id": "nbstc-official-dinhata-alipurduar-2",
     "bus_name": "NBSTC Dinhata-Alipurduar",
@@ -8225,7 +8225,7 @@
    }
   },
   {
-   "seq": 4190,
+   "seq": 4189,
    "bus": {
     "id": "nbstc-official-dinhata-choudhuri-hat-1",
     "bus_name": "NBSTC Dinhata-Choudhuri Hat",
@@ -8268,7 +8268,7 @@
    }
   },
   {
-   "seq": 4191,
+   "seq": 4190,
    "bus": {
     "id": "nbstc-official-siliguri-jalpaiguri-1",
     "bus_name": "NBSTC Siliguri-Jalpaiguri",
@@ -8332,7 +8332,7 @@
    }
   },
   {
-   "seq": 4192,
+   "seq": 4191,
    "bus": {
     "id": "nbstc-official-siliguri-jalpaiguri-2",
     "bus_name": "NBSTC Siliguri-Jalpaiguri",
@@ -8396,7 +8396,7 @@
    }
   },
   {
-   "seq": 4193,
+   "seq": 4192,
    "bus": {
     "id": "nbstc-official-siliguri-jalpaiguri-3",
     "bus_name": "NBSTC Siliguri-Jalpaiguri",
@@ -8460,7 +8460,7 @@
    }
   },
   {
-   "seq": 4194,
+   "seq": 4193,
    "bus": {
     "id": "nbstc-official-siliguri-jalpaiguri-4",
     "bus_name": "NBSTC Siliguri-Jalpaiguri",
@@ -8524,7 +8524,7 @@
    }
   },
   {
-   "seq": 4195,
+   "seq": 4194,
    "bus": {
     "id": "nbstc-official-siliguri-jalpaiguri-5",
     "bus_name": "NBSTC Siliguri-Jalpaiguri",
@@ -8588,7 +8588,7 @@
    }
   },
   {
-   "seq": 4196,
+   "seq": 4195,
    "bus": {
     "id": "nbstc-official-siliguri-jalpaiguri-6",
     "bus_name": "NBSTC Siliguri-Jalpaiguri",
@@ -8652,7 +8652,7 @@
    }
   },
   {
-   "seq": 4197,
+   "seq": 4196,
    "bus": {
     "id": "nbstc-official-siliguri-jalpaiguri-7",
     "bus_name": "NBSTC Siliguri-Jalpaiguri",
@@ -8716,7 +8716,7 @@
    }
   },
   {
-   "seq": 4198,
+   "seq": 4197,
    "bus": {
     "id": "nbstc-official-siliguri-jalpaiguri-8",
     "bus_name": "NBSTC Siliguri-Jalpaiguri",
@@ -8780,7 +8780,7 @@
    }
   },
   {
-   "seq": 4199,
+   "seq": 4198,
    "bus": {
     "id": "nbstc-official-siliguri-jalpaiguri-9",
     "bus_name": "NBSTC Siliguri-Jalpaiguri",
@@ -8844,7 +8844,7 @@
    }
   },
   {
-   "seq": 4200,
+   "seq": 4199,
    "bus": {
     "id": "nbstc-official-siliguri-jalpaiguri-10",
     "bus_name": "NBSTC Siliguri-Jalpaiguri",
@@ -8908,7 +8908,7 @@
    }
   },
   {
-   "seq": 4201,
+   "seq": 4200,
    "bus": {
     "id": "nbstc-official-siliguri-jalpaiguri-11",
     "bus_name": "NBSTC Siliguri-Jalpaiguri",
@@ -8972,7 +8972,7 @@
    }
   },
   {
-   "seq": 4202,
+   "seq": 4201,
    "bus": {
     "id": "nbstc-official-siliguri-jalpaiguri-12",
     "bus_name": "NBSTC Siliguri-Jalpaiguri",
@@ -9036,7 +9036,7 @@
    }
   },
   {
-   "seq": 4203,
+   "seq": 4202,
    "bus": {
     "id": "nbstc-official-siliguri-cooch-behar-1",
     "bus_name": "NBSTC Siliguri-Cooch Behar",
@@ -9109,7 +9109,7 @@
    }
   },
   {
-   "seq": 4204,
+   "seq": 4203,
    "bus": {
     "id": "nbstc-official-siliguri-cooch-behar-2",
     "bus_name": "NBSTC Siliguri-Cooch Behar",
@@ -9182,7 +9182,7 @@
    }
   },
   {
-   "seq": 4205,
+   "seq": 4204,
    "bus": {
     "id": "nbstc-official-siliguri-cooch-behar-3",
     "bus_name": "NBSTC Siliguri-Cooch Behar",
@@ -9255,7 +9255,7 @@
    }
   },
   {
-   "seq": 4206,
+   "seq": 4205,
    "bus": {
     "id": "nbstc-official-siliguri-cooch-behar-4",
     "bus_name": "NBSTC Siliguri-Cooch Behar",
@@ -9328,7 +9328,7 @@
    }
   },
   {
-   "seq": 4207,
+   "seq": 4206,
    "bus": {
     "id": "nbstc-official-siliguri-cooch-behar-5",
     "bus_name": "NBSTC Siliguri-Cooch Behar",
@@ -9401,7 +9401,7 @@
    }
   },
   {
-   "seq": 4208,
+   "seq": 4207,
    "bus": {
     "id": "nbstc-official-siliguri-cooch-behar-6",
     "bus_name": "NBSTC Siliguri-Cooch Behar",
@@ -9474,7 +9474,7 @@
    }
   },
   {
-   "seq": 4209,
+   "seq": 4208,
    "bus": {
     "id": "nbstc-official-siliguri-cooch-behar-7",
     "bus_name": "NBSTC Siliguri-Cooch Behar",
@@ -9547,7 +9547,7 @@
    }
   },
   {
-   "seq": 4210,
+   "seq": 4209,
    "bus": {
     "id": "nbstc-official-siliguri-cooch-behar-8",
     "bus_name": "NBSTC Siliguri-Cooch Behar",
@@ -9620,7 +9620,7 @@
    }
   },
   {
-   "seq": 4211,
+   "seq": 4210,
    "bus": {
     "id": "nbstc-official-siliguri-cooch-behar-9",
     "bus_name": "NBSTC Siliguri-Cooch Behar",
@@ -9693,7 +9693,7 @@
    }
   },
   {
-   "seq": 4212,
+   "seq": 4211,
    "bus": {
     "id": "nbstc-official-siliguri-cooch-behar-10",
     "bus_name": "NBSTC Siliguri-Cooch Behar",
@@ -9766,7 +9766,7 @@
    }
   },
   {
-   "seq": 4213,
+   "seq": 4212,
    "bus": {
     "id": "nbstc-official-siliguri-alipurduar-1",
     "bus_name": "NBSTC Siliguri-Alipurduar",
@@ -9842,7 +9842,7 @@
    }
   },
   {
-   "seq": 4214,
+   "seq": 4213,
    "bus": {
     "id": "nbstc-official-siliguri-alipurduar-2",
     "bus_name": "NBSTC Siliguri-Alipurduar",
@@ -9918,7 +9918,7 @@
    }
   },
   {
-   "seq": 4215,
+   "seq": 4214,
    "bus": {
     "id": "nbstc-official-siliguri-alipurduar-3",
     "bus_name": "NBSTC Siliguri-Alipurduar",
@@ -9994,7 +9994,7 @@
    }
   },
   {
-   "seq": 4216,
+   "seq": 4215,
    "bus": {
     "id": "nbstc-official-siliguri-kharibari-1",
     "bus_name": "NBSTC Siliguri-Kharibari",
@@ -10046,7 +10046,7 @@
    }
   },
   {
-   "seq": 4217,
+   "seq": 4216,
    "bus": {
     "id": "nbstc-official-siliguri-islampur-1",
     "bus_name": "NBSTC Siliguri-Islampur",
@@ -10104,7 +10104,7 @@
    }
   },
   {
-   "seq": 4218,
+   "seq": 4217,
    "bus": {
     "id": "nbstc-official-siliguri-islampur-2",
     "bus_name": "NBSTC Siliguri-Islampur",
@@ -10162,7 +10162,7 @@
    }
   },
   {
-   "seq": 4219,
+   "seq": 4218,
    "bus": {
     "id": "nbstc-official-siliguri-islampur-3",
     "bus_name": "NBSTC Siliguri-Islampur",
@@ -10220,7 +10220,7 @@
    }
   },
   {
-   "seq": 4220,
+   "seq": 4219,
    "bus": {
     "id": "nbstc-official-siliguri-islampur-4",
     "bus_name": "NBSTC Siliguri-Islampur",
@@ -10278,7 +10278,7 @@
    }
   },
   {
-   "seq": 4221,
+   "seq": 4220,
    "bus": {
     "id": "nbstc-official-siliguri-islampur-5",
     "bus_name": "NBSTC Siliguri-Islampur",
@@ -10336,7 +10336,7 @@
    }
   },
   {
-   "seq": 4222,
+   "seq": 4221,
    "bus": {
     "id": "nbstc-official-siliguri-islampur-6",
     "bus_name": "NBSTC Siliguri-Islampur",
@@ -10394,7 +10394,7 @@
    }
   },
   {
-   "seq": 4223,
+   "seq": 4222,
    "bus": {
     "id": "nbstc-official-siliguri-islampur-7",
     "bus_name": "NBSTC Siliguri-Islampur",
@@ -10452,7 +10452,7 @@
    }
   },
   {
-   "seq": 4224,
+   "seq": 4223,
    "bus": {
     "id": "nbstc-official-siliguri-islampur-8",
     "bus_name": "NBSTC Siliguri-Islampur",
@@ -10510,7 +10510,7 @@
    }
   },
   {
-   "seq": 4225,
+   "seq": 4224,
    "bus": {
     "id": "nbstc-official-siliguri-islampur-9",
     "bus_name": "NBSTC Siliguri-Islampur",
@@ -10568,7 +10568,7 @@
    }
   },
   {
-   "seq": 4226,
+   "seq": 4225,
    "bus": {
     "id": "nbstc-official-siliguri-darjeeling-1",
     "bus_name": "NBSTC Siliguri-Darjeeling",
@@ -10638,7 +10638,7 @@
    }
   },
   {
-   "seq": 4227,
+   "seq": 4226,
    "bus": {
     "id": "nbstc-official-siliguri-darjeeling-2",
     "bus_name": "NBSTC Siliguri-Darjeeling",
@@ -10708,7 +10708,7 @@
    }
   },
   {
-   "seq": 4228,
+   "seq": 4227,
    "bus": {
     "id": "nbstc-official-siliguri-darjeeling-3",
     "bus_name": "NBSTC Siliguri-Darjeeling",
@@ -10778,7 +10778,7 @@
    }
   },
   {
-   "seq": 4229,
+   "seq": 4228,
    "bus": {
     "id": "nbstc-official-siliguri-darjeeling-4",
     "bus_name": "NBSTC Siliguri-Darjeeling",
@@ -10848,7 +10848,7 @@
    }
   },
   {
-   "seq": 4230,
+   "seq": 4229,
    "bus": {
     "id": "nbstc-official-siliguri-darjeeling-5",
     "bus_name": "NBSTC Siliguri-Darjeeling",
@@ -10918,7 +10918,7 @@
    }
   },
   {
-   "seq": 4231,
+   "seq": 4230,
    "bus": {
     "id": "nbstc-official-siliguri-darjeeling-6",
     "bus_name": "NBSTC Siliguri-Darjeeling",
@@ -10988,7 +10988,7 @@
    }
   },
   {
-   "seq": 4232,
+   "seq": 4231,
    "bus": {
     "id": "nbstc-official-siliguri-darjeeling-7",
     "bus_name": "NBSTC Siliguri-Darjeeling",
@@ -11058,7 +11058,7 @@
    }
   },
   {
-   "seq": 4233,
+   "seq": 4232,
    "bus": {
     "id": "nbstc-official-siliguri-darjeeling-8",
     "bus_name": "NBSTC Siliguri-Darjeeling",
@@ -11128,7 +11128,7 @@
    }
   },
   {
-   "seq": 4234,
+   "seq": 4233,
    "bus": {
     "id": "nbstc-official-siliguri-darjeeling-9",
     "bus_name": "NBSTC Siliguri-Darjeeling",
@@ -11198,7 +11198,7 @@
    }
   },
   {
-   "seq": 4235,
+   "seq": 4234,
    "bus": {
     "id": "nbstc-official-siliguri-kalimpong-1",
     "bus_name": "NBSTC Siliguri-Kalimpong",
@@ -11250,7 +11250,7 @@
    }
   },
   {
-   "seq": 4236,
+   "seq": 4235,
    "bus": {
     "id": "nbstc-official-siliguri-kalimpong-2",
     "bus_name": "NBSTC Siliguri-Kalimpong",
@@ -11302,7 +11302,7 @@
    }
   },
   {
-   "seq": 4237,
+   "seq": 4236,
    "bus": {
     "id": "nbstc-official-siliguri-courtmore-bijanbari-1",
     "bus_name": "NBSTC Siliguri-Courtmore-Bijanbari",
@@ -11354,7 +11354,7 @@
    }
   },
   {
-   "seq": 4238,
+   "seq": 4237,
    "bus": {
     "id": "nbstc-official-siliguri-courtmore-belgachi-1",
     "bus_name": "NBSTC Siliguri-Courtmore-Belgachi",
@@ -11390,7 +11390,7 @@
    }
   },
   {
-   "seq": 4239,
+   "seq": 4238,
    "bus": {
     "id": "nbstc-official-siliguri-courtmore-panighata-1",
     "bus_name": "NBSTC Siliguri-Courtmore-Panighata",
@@ -11442,7 +11442,7 @@
    }
   },
   {
-   "seq": 4240,
+   "seq": 4239,
    "bus": {
     "id": "nbstc-official-siliguri-courtmore-sukna-1",
     "bus_name": "NBSTC Siliguri-Courtmore-Sukna",
@@ -11488,7 +11488,7 @@
    }
   },
   {
-   "seq": 4241,
+   "seq": 4240,
    "bus": {
     "id": "nbstc-official-siliguri-courtmore-airport-1",
     "bus_name": "NBSTC Siliguri-Courtmore-Airport",
@@ -11540,7 +11540,7 @@
    }
   },
   {
-   "seq": 4242,
+   "seq": 4241,
    "bus": {
     "id": "nbstc-official-siliguri-courtmore-pahargumia-1",
     "bus_name": "NBSTC Siliguri-Courtmore-Pahargumia",
@@ -11576,7 +11576,7 @@
    }
   },
   {
-   "seq": 4243,
+   "seq": 4242,
    "bus": {
     "id": "nbstc-official-siliguri-courtmore-panitanki-1-1",
     "bus_name": "NBSTC Siliguri-Courtmore-Panitanki-1",
@@ -11646,7 +11646,7 @@
    }
   },
   {
-   "seq": 4244,
+   "seq": 4243,
    "bus": {
     "id": "nbstc-official-siliguri-courtmore-panitanki-2-1",
     "bus_name": "NBSTC Siliguri-Courtmore-Panitanki-2",
@@ -11716,7 +11716,7 @@
    }
   },
   {
-   "seq": 4245,
+   "seq": 4244,
    "bus": {
     "id": "nbstc-official-siliguri-courtmore-panitanki-3-1",
     "bus_name": "NBSTC Siliguri-Courtmore-Panitanki-3",
@@ -11786,7 +11786,7 @@
    }
   },
   {
-   "seq": 4246,
+   "seq": 4245,
    "bus": {
     "id": "nbstc-official-siliguri-courtmore-panitanki-4-1",
     "bus_name": "NBSTC Siliguri-Courtmore-Panitanki-4",
@@ -11856,7 +11856,7 @@
    }
   },
   {
-   "seq": 4247,
+   "seq": 4246,
    "bus": {
     "id": "nbstc-official-siliguri-courtmore-panitanki-5-1",
     "bus_name": "NBSTC Siliguri-Courtmore-Panitanki-5",
@@ -11926,7 +11926,7 @@
    }
   },
   {
-   "seq": 4248,
+   "seq": 4247,
    "bus": {
     "id": "nbstc-official-siliguri-courtmore-panitanki-6-1",
     "bus_name": "NBSTC Siliguri-Courtmore-Panitanki-6",
@@ -11996,7 +11996,7 @@
    }
   },
   {
-   "seq": 4249,
+   "seq": 4248,
    "bus": {
     "id": "nbstc-official-siliguri-courtmore-panitanki-7-1",
     "bus_name": "NBSTC Siliguri-Courtmore-Panitanki-7",
@@ -12066,7 +12066,7 @@
    }
   },
   {
-   "seq": 4250,
+   "seq": 4249,
    "bus": {
     "id": "nbstc-official-siliguri-courtmore-panitanki-8-1",
     "bus_name": "NBSTC Siliguri-Courtmore-Panitanki-8",
@@ -12136,7 +12136,7 @@
    }
   },
   {
-   "seq": 4251,
+   "seq": 4250,
    "bus": {
     "id": "nbstc-official-siliguri-courtmore-panitanki-9-1",
     "bus_name": "NBSTC Siliguri-Courtmore-Panitanki-9",
@@ -12206,7 +12206,7 @@
    }
   },
   {
-   "seq": 4252,
+   "seq": 4251,
    "bus": {
     "id": "nbstc-official-siliguri-courtmore-panitanki-10-1",
     "bus_name": "NBSTC Siliguri-Courtmore-Panitanki-10",
@@ -12276,7 +12276,7 @@
    }
   },
   {
-   "seq": 4253,
+   "seq": 4252,
    "bus": {
     "id": "nbstc-official-siliguri-courtmore-panitanki-11-1",
     "bus_name": "NBSTC Siliguri-Courtmore-Panitanki-11",
@@ -12346,7 +12346,7 @@
    }
   },
   {
-   "seq": 4254,
+   "seq": 4253,
    "bus": {
     "id": "nbstc-official-siliguri-courtmore-panitanki-12-1",
     "bus_name": "NBSTC Siliguri-Courtmore-Panitanki-12",
@@ -12416,7 +12416,7 @@
    }
   },
   {
-   "seq": 4255,
+   "seq": 4254,
    "bus": {
     "id": "nbstc-official-siliguri-courtmore-naxalbari-1-1",
     "bus_name": "NBSTC Siliguri-Courtmore-Naxalbari-1",
@@ -12452,7 +12452,7 @@
    }
   },
   {
-   "seq": 4256,
+   "seq": 4255,
    "bus": {
     "id": "nbstc-official-siliguri-njp-suriyapark-1",
     "bus_name": "NBSTC Siliguri NJP-Suriyapark",
@@ -12534,7 +12534,7 @@
    }
   },
   {
-   "seq": 4257,
+   "seq": 4256,
    "bus": {
     "id": "nbstc-official-siliguri-mm-city-1-1",
     "bus_name": "NBSTC Siliguri MM-City 1",
@@ -12570,7 +12570,7 @@
    }
   },
   {
-   "seq": 4258,
+   "seq": 4257,
    "bus": {
     "id": "nbstc-official-siliguri-mm-city-2-1",
     "bus_name": "NBSTC Siliguri MM-City 2",
@@ -12606,7 +12606,7 @@
    }
   },
   {
-   "seq": 4259,
+   "seq": 4258,
    "bus": {
     "id": "nbstc-official-siliguri-mm-city-3-1",
     "bus_name": "NBSTC Siliguri MM-City 3",
@@ -12642,7 +12642,7 @@
    }
   },
   {
-   "seq": 4260,
+   "seq": 4259,
    "bus": {
     "id": "nbstc-official-siliguri-mm-city-4-1",
     "bus_name": "NBSTC Siliguri MM-City 4",
@@ -12678,7 +12678,7 @@
    }
   },
   {
-   "seq": 4261,
+   "seq": 4260,
    "bus": {
     "id": "nbstc-official-siliguri-njp-city-1-1",
     "bus_name": "NBSTC Siliguri NJP-City 1",
@@ -12714,7 +12714,7 @@
    }
   },
   {
-   "seq": 4262,
+   "seq": 4261,
    "bus": {
     "id": "nbstc-official-njp-gb-mm-city-2-1",
     "bus_name": "NBSTC NJP-GB-MM-City 2",
@@ -12750,7 +12750,7 @@
    }
   },
   {
-   "seq": 4263,
+   "seq": 4262,
    "bus": {
     "id": "nbstc-official-njp-gb-mm-city-3-1",
     "bus_name": "NBSTC NJP-GB-MM-City 3",
@@ -12786,7 +12786,7 @@
    }
   },
   {
-   "seq": 4264,
+   "seq": 4263,
    "bus": {
     "id": "nbstc-official-njp-gb-mm-city-4-1",
     "bus_name": "NBSTC NJP-GB-MM-City 4",
@@ -12822,7 +12822,7 @@
    }
   },
   {
-   "seq": 4265,
+   "seq": 4264,
    "bus": {
     "id": "nbstc-official-siliguri-mirik-1",
     "bus_name": "NBSTC Siliguri-Mirik",
@@ -12858,7 +12858,7 @@
    }
   },
   {
-   "seq": 4266,
+   "seq": 4265,
    "bus": {
     "id": "nbstc-official-siliguri-garu-bathan-1",
     "bus_name": "NBSTC Siliguri-Garu Bathan",
@@ -12893,7 +12893,7 @@
    }
   },
   {
-   "seq": 4267,
+   "seq": 4266,
    "bus": {
     "id": "nbstc-official-siliguri-bindu-1",
     "bus_name": "NBSTC Siliguri-Bindu",
@@ -12957,7 +12957,7 @@
    }
   },
   {
-   "seq": 4268,
+   "seq": 4267,
    "bus": {
     "id": "nbstc-official-siliguri-bindu-2",
     "bus_name": "NBSTC Siliguri-Bindu",
@@ -13021,7 +13021,7 @@
    }
   },
   {
-   "seq": 4269,
+   "seq": 4268,
    "bus": {
     "id": "nbstc-official-siliguri-cooch-behar-non-ac-1",
     "bus_name": "NBSTC Siliguri-Cooch Behar (Non-AC)",
@@ -13085,7 +13085,7 @@
    }
   },
   {
-   "seq": 4270,
+   "seq": 4269,
    "bus": {
     "id": "nbstc-official-siliguri-cooch-behar-ac-1",
     "bus_name": "NBSTC Siliguri-Cooch Behar (AC)",
@@ -13149,7 +13149,7 @@
    }
   },
   {
-   "seq": 4271,
+   "seq": 4270,
    "bus": {
     "id": "nbstc-official-siliguri-farakka-1",
     "bus_name": "NBSTC Siliguri-Farakka",
@@ -13201,7 +13201,7 @@
    }
   },
   {
-   "seq": 4272,
+   "seq": 4271,
    "bus": {
     "id": "nbstc-official-siliguri-farakka-2",
     "bus_name": "NBSTC Siliguri-Farakka",
@@ -13253,7 +13253,7 @@
    }
   },
   {
-   "seq": 4273,
+   "seq": 4272,
    "bus": {
     "id": "nbstc-official-siliguri-gangtok-1",
     "bus_name": "NBSTC Siliguri-Gangtok",
@@ -13323,7 +13323,7 @@
    }
   },
   {
-   "seq": 4274,
+   "seq": 4273,
    "bus": {
     "id": "nbstc-official-siliguri-gangtok-2",
     "bus_name": "NBSTC Siliguri-Gangtok",
@@ -13393,7 +13393,7 @@
    }
   },
   {
-   "seq": 4275,
+   "seq": 4274,
    "bus": {
     "id": "nbstc-official-siliguri-hili-hili-1",
     "bus_name": "NBSTC Siliguri-Hili-Hili",
@@ -13429,7 +13429,7 @@
    }
   },
   {
-   "seq": 4276,
+   "seq": 4275,
    "bus": {
     "id": "nbstc-official-siliguri-kaliaganj-1",
     "bus_name": "NBSTC Siliguri-Kaliaganj",
@@ -13465,7 +13465,7 @@
    }
   },
   {
-   "seq": 4277,
+   "seq": 4276,
    "bus": {
     "id": "nbstc-official-siliguri-mekhliganj-1",
     "bus_name": "NBSTC Siliguri-Mekhliganj",
@@ -13501,7 +13501,7 @@
    }
   },
   {
-   "seq": 4278,
+   "seq": 4277,
    "bus": {
     "id": "nbstc-official-siliguri-delo-1",
     "bus_name": "NBSTC Siliguri-Delo",
@@ -13537,7 +13537,7 @@
    }
   },
   {
-   "seq": 4279,
+   "seq": 4278,
    "bus": {
     "id": "nbstc-official-siliguri-kolkata-rocket-1",
     "bus_name": "NBSTC Siliguri-Kolkata (Rocket)",
@@ -13573,7 +13573,7 @@
    }
   },
   {
-   "seq": 4280,
+   "seq": 4279,
    "bus": {
     "id": "nbstc-official-siliguri-kolkata-ac-1",
     "bus_name": "NBSTC Siliguri-Kolkata (AC)",
@@ -13609,7 +13609,7 @@
    }
   },
   {
-   "seq": 4281,
+   "seq": 4280,
    "bus": {
     "id": "nbstc-official-siliguri-krishnanagar-1",
     "bus_name": "NBSTC Siliguri-Krishnanagar",
@@ -13679,7 +13679,7 @@
    }
   },
   {
-   "seq": 4282,
+   "seq": 4281,
    "bus": {
     "id": "nbstc-official-siliguri-krishnanagar-2",
     "bus_name": "NBSTC Siliguri-Krishnanagar",
@@ -13749,7 +13749,7 @@
    }
   },
   {
-   "seq": 4283,
+   "seq": 4282,
    "bus": {
     "id": "nbstc-official-siliguri-krishnanagar-3",
     "bus_name": "NBSTC Siliguri-Krishnanagar",
@@ -13819,7 +13819,7 @@
    }
   },
   {
-   "seq": 4284,
+   "seq": 4283,
    "bus": {
     "id": "nbstc-official-siliguri-omarpur-1",
     "bus_name": "NBSTC Siliguri-Omarpur",
@@ -13883,7 +13883,7 @@
    }
   },
   {
-   "seq": 4285,
+   "seq": 4284,
    "bus": {
     "id": "nbstc-official-siliguri-omarpur-2",
     "bus_name": "NBSTC Siliguri-Omarpur",
@@ -13947,7 +13947,7 @@
    }
   },
   {
-   "seq": 4286,
+   "seq": 4285,
    "bus": {
     "id": "nbstc-official-siliguri-omarpur-3",
     "bus_name": "NBSTC Siliguri-Omarpur",
@@ -14011,7 +14011,7 @@
    }
   },
   {
-   "seq": 4287,
+   "seq": 4286,
    "bus": {
     "id": "nbstc-official-siliguri-raghunathganj-1",
     "bus_name": "NBSTC Siliguri-Raghunathganj",
@@ -14047,7 +14047,7 @@
    }
   },
   {
-   "seq": 4288,
+   "seq": 4287,
    "bus": {
     "id": "nbstc-official-siliguri-raiganj-1",
     "bus_name": "NBSTC Siliguri-Raiganj",
@@ -14117,7 +14117,7 @@
    }
   },
   {
-   "seq": 4289,
+   "seq": 4288,
    "bus": {
     "id": "nbstc-official-siliguri-ranchi-1",
     "bus_name": "NBSTC Siliguri-Ranchi",
@@ -14153,7 +14153,7 @@
    }
   },
   {
-   "seq": 4290,
+   "seq": 4289,
    "bus": {
     "id": "nbstc-official-siliguri-sitai-1",
     "bus_name": "NBSTC Siliguri-Sitai",
@@ -14211,7 +14211,7 @@
    }
   },
   {
-   "seq": 4291,
+   "seq": 4290,
    "bus": {
     "id": "nbstc-official-siliguri-sitai-2",
     "bus_name": "NBSTC Siliguri-Sitai",
@@ -14269,7 +14269,7 @@
    }
   },
   {
-   "seq": 4292,
+   "seq": 4291,
    "bus": {
     "id": "nbstc-official-siliguri-sitai-3",
     "bus_name": "NBSTC Siliguri-Sitai",
@@ -14327,7 +14327,7 @@
    }
   },
   {
-   "seq": 4293,
+   "seq": 4292,
    "bus": {
     "id": "nbstc-official-siliguri-sitai-4",
     "bus_name": "NBSTC Siliguri-Sitai",
@@ -14385,7 +14385,7 @@
    }
   },
   {
-   "seq": 4294,
+   "seq": 4293,
    "bus": {
     "id": "nbstc-official-siliguri-dinhata-1",
     "bus_name": "NBSTC Siliguri-Dinhata",
@@ -14449,7 +14449,7 @@
    }
   },
   {
-   "seq": 4295,
+   "seq": 4294,
    "bus": {
     "id": "nbstc-official-siliguri-dinhata-2",
     "bus_name": "NBSTC Siliguri-Dinhata",
@@ -14513,7 +14513,7 @@
    }
   },
   {
-   "seq": 4296,
+   "seq": 4295,
    "bus": {
     "id": "nbstc-official-siliguri-jiaganj-1",
     "bus_name": "NBSTC Siliguri-Jiaganj",
@@ -14549,7 +14549,7 @@
    }
   },
   {
-   "seq": 4297,
+   "seq": 4296,
    "bus": {
     "id": "nbstc-official-siliguri-beldanga-1",
     "bus_name": "NBSTC Siliguri-Beldanga",
@@ -14613,7 +14613,7 @@
    }
   },
   {
-   "seq": 4298,
+   "seq": 4297,
    "bus": {
     "id": "nbstc-official-siliguri-beldanga-2",
     "bus_name": "NBSTC Siliguri-Beldanga",
@@ -14677,7 +14677,7 @@
    }
   },
   {
-   "seq": 4299,
+   "seq": 4298,
    "bus": {
     "id": "nbstc-official-siliguri-sagardighi-1",
     "bus_name": "NBSTC Siliguri-Sagardighi",
@@ -14713,7 +14713,7 @@
    }
   },
   {
-   "seq": 4300,
+   "seq": 4299,
    "bus": {
     "id": "nbstc-official-siliguri-tarapith-1",
     "bus_name": "NBSTC Siliguri-Tarapith",
@@ -14749,7 +14749,7 @@
    }
   },
   {
-   "seq": 4301,
+   "seq": 4300,
    "bus": {
     "id": "nbstc-official-siliguri-harishchandrapur-1",
     "bus_name": "NBSTC Siliguri-Harishchandrapur",
@@ -14785,7 +14785,7 @@
    }
   },
   {
-   "seq": 4302,
+   "seq": 4301,
    "bus": {
     "id": "nbstc-official-jalpaiguri-siliguri-tncbt-1",
     "bus_name": "NBSTC Jalpaiguri-Siliguri (TNCBT)",
@@ -14849,7 +14849,7 @@
    }
   },
   {
-   "seq": 4303,
+   "seq": 4302,
    "bus": {
     "id": "nbstc-official-jalpaiguri-siliguri-tncbt-2",
     "bus_name": "NBSTC Jalpaiguri-Siliguri (TNCBT)",
@@ -14913,7 +14913,7 @@
    }
   },
   {
-   "seq": 4304,
+   "seq": 4303,
    "bus": {
     "id": "nbstc-official-jalpaiguri-siliguri-tncbt-3",
     "bus_name": "NBSTC Jalpaiguri-Siliguri (TNCBT)",
@@ -14977,7 +14977,7 @@
    }
   },
   {
-   "seq": 4305,
+   "seq": 4304,
    "bus": {
     "id": "nbstc-official-jalpaiguri-siliguri-tncbt-4",
     "bus_name": "NBSTC Jalpaiguri-Siliguri (TNCBT)",
@@ -15041,7 +15041,7 @@
    }
   },
   {
-   "seq": 4306,
+   "seq": 4305,
    "bus": {
     "id": "nbstc-official-jalpaiguri-siliguri-tncbt-5",
     "bus_name": "NBSTC Jalpaiguri-Siliguri (TNCBT)",
@@ -15105,7 +15105,7 @@
    }
   },
   {
-   "seq": 4307,
+   "seq": 4306,
    "bus": {
     "id": "nbstc-official-jalpaiguri-siliguri-tncbt-6",
     "bus_name": "NBSTC Jalpaiguri-Siliguri (TNCBT)",
@@ -15169,7 +15169,7 @@
    }
   },
   {
-   "seq": 4308,
+   "seq": 4307,
    "bus": {
     "id": "nbstc-official-jalpaiguri-siliguri-tncbt-7",
     "bus_name": "NBSTC Jalpaiguri-Siliguri (TNCBT)",
@@ -15233,7 +15233,7 @@
    }
   },
   {
-   "seq": 4309,
+   "seq": 4308,
    "bus": {
     "id": "nbstc-official-jalpaiguri-siliguri-tncbt-8",
     "bus_name": "NBSTC Jalpaiguri-Siliguri (TNCBT)",
@@ -15297,7 +15297,7 @@
    }
   },
   {
-   "seq": 4310,
+   "seq": 4309,
    "bus": {
     "id": "nbstc-official-jalpaiguri-siliguri-tncbt-9",
     "bus_name": "NBSTC Jalpaiguri-Siliguri (TNCBT)",
@@ -15361,7 +15361,7 @@
    }
   },
   {
-   "seq": 4311,
+   "seq": 4310,
    "bus": {
     "id": "nbstc-official-jalpaiguri-siliguri-tncbt-10",
     "bus_name": "NBSTC Jalpaiguri-Siliguri (TNCBT)",
@@ -15425,7 +15425,7 @@
    }
   },
   {
-   "seq": 4312,
+   "seq": 4311,
    "bus": {
     "id": "nbstc-official-jalpaiguri-siliguri-tncbt-11",
     "bus_name": "NBSTC Jalpaiguri-Siliguri (TNCBT)",
@@ -15489,7 +15489,7 @@
    }
   },
   {
-   "seq": 4313,
+   "seq": 4312,
    "bus": {
     "id": "nbstc-official-jalpaiguri-siliguri-tncbt-12",
     "bus_name": "NBSTC Jalpaiguri-Siliguri (TNCBT)",
@@ -15553,7 +15553,7 @@
    }
   },
   {
-   "seq": 4314,
+   "seq": 4313,
    "bus": {
     "id": "nbstc-official-jalpaiguri-malbazar-depot-1",
     "bus_name": "NBSTC Jalpaiguri-Malbazar Depot",
@@ -15605,7 +15605,7 @@
    }
   },
   {
-   "seq": 4315,
+   "seq": 4314,
    "bus": {
     "id": "nbstc-official-jalpaiguri-malbazar-depot-2",
     "bus_name": "NBSTC Jalpaiguri-Malbazar Depot",
@@ -15657,7 +15657,7 @@
    }
   },
   {
-   "seq": 4316,
+   "seq": 4315,
    "bus": {
     "id": "nbstc-official-jalpaiguri-malbazar-depot-3",
     "bus_name": "NBSTC Jalpaiguri-Malbazar Depot",
@@ -15709,7 +15709,7 @@
    }
   },
   {
-   "seq": 4317,
+   "seq": 4316,
    "bus": {
     "id": "nbstc-official-jalpaiguri-malbazar-depot-4",
     "bus_name": "NBSTC Jalpaiguri-Malbazar Depot",
@@ -15761,7 +15761,7 @@
    }
   },
   {
-   "seq": 4318,
+   "seq": 4317,
    "bus": {
     "id": "nbstc-official-jalpaiguri-malbazar-depot-5",
     "bus_name": "NBSTC Jalpaiguri-Malbazar Depot",
@@ -15813,7 +15813,7 @@
    }
   },
   {
-   "seq": 4319,
+   "seq": 4318,
    "bus": {
     "id": "nbstc-official-jalpaiguri-malbazar-depot-6",
     "bus_name": "NBSTC Jalpaiguri-Malbazar Depot",
@@ -15865,7 +15865,7 @@
    }
   },
   {
-   "seq": 4320,
+   "seq": 4319,
    "bus": {
     "id": "nbstc-official-jalpaiguri-malbazar-depot-7",
     "bus_name": "NBSTC Jalpaiguri-Malbazar Depot",
@@ -15917,7 +15917,7 @@
    }
   },
   {
-   "seq": 4321,
+   "seq": 4320,
    "bus": {
     "id": "nbstc-official-jalpaiguri-dewanganj-1",
     "bus_name": "NBSTC Jalpaiguri-Dewanganj",
@@ -15953,7 +15953,7 @@
    }
   },
   {
-   "seq": 4322,
+   "seq": 4321,
    "bus": {
     "id": "nbstc-official-jalpaiguri-haldibari-1",
     "bus_name": "NBSTC Jalpaiguri-Haldibari",
@@ -15993,7 +15993,7 @@
    }
   },
   {
-   "seq": 4323,
+   "seq": 4322,
    "bus": {
     "id": "nbstc-official-jalpaiguri-haldibari-2",
     "bus_name": "NBSTC Jalpaiguri-Haldibari",
@@ -16033,7 +16033,7 @@
    }
   },
   {
-   "seq": 4324,
+   "seq": 4323,
    "bus": {
     "id": "nbstc-official-jalpaiguri-haldibari-3",
     "bus_name": "NBSTC Jalpaiguri-Haldibari",
@@ -16073,7 +16073,7 @@
    }
   },
   {
-   "seq": 4325,
+   "seq": 4324,
    "bus": {
     "id": "nbstc-official-jalpaiguri-haldibari-4",
     "bus_name": "NBSTC Jalpaiguri-Haldibari",
@@ -16113,7 +16113,7 @@
    }
   },
   {
-   "seq": 4326,
+   "seq": 4325,
    "bus": {
     "id": "nbstc-official-jalpaiguri-haldibari-5",
     "bus_name": "NBSTC Jalpaiguri-Haldibari",
@@ -16153,7 +16153,7 @@
    }
   },
   {
-   "seq": 4327,
+   "seq": 4326,
    "bus": {
     "id": "nbstc-official-jalpaiguri-haldibari-6",
     "bus_name": "NBSTC Jalpaiguri-Haldibari",
@@ -16193,7 +16193,7 @@
    }
   },
   {
-   "seq": 4328,
+   "seq": 4327,
    "bus": {
     "id": "nbstc-official-jalpaiguri-satkura-1",
     "bus_name": "NBSTC Jalpaiguri-Satkura",
@@ -16229,7 +16229,7 @@
    }
   },
   {
-   "seq": 4329,
+   "seq": 4328,
    "bus": {
     "id": "nbstc-official-jalpaiguri-chaulhati-1",
     "bus_name": "NBSTC Jalpaiguri-Chaulhati",
@@ -16269,7 +16269,7 @@
    }
   },
   {
-   "seq": 4330,
+   "seq": 4329,
    "bus": {
     "id": "nbstc-official-jalpaiguri-chaulhati-2",
     "bus_name": "NBSTC Jalpaiguri-Chaulhati",
@@ -16309,7 +16309,7 @@
    }
   },
   {
-   "seq": 4331,
+   "seq": 4330,
    "bus": {
     "id": "nbstc-official-jalpaiguri-tapan-1",
     "bus_name": "NBSTC Jalpaiguri-Tapan",
@@ -16345,7 +16345,7 @@
    }
   },
   {
-   "seq": 4332,
+   "seq": 4331,
    "bus": {
     "id": "nbstc-official-jalpaiguri-kardaha-1",
     "bus_name": "NBSTC Jalpaiguri-Kardaha",
@@ -16381,7 +16381,7 @@
    }
   },
   {
-   "seq": 4333,
+   "seq": 4332,
    "bus": {
     "id": "nbstc-official-jalpaiguri-balurghat-1",
     "bus_name": "NBSTC Jalpaiguri-Balurghat",
@@ -16457,7 +16457,7 @@
    }
   },
   {
-   "seq": 4334,
+   "seq": 4333,
    "bus": {
     "id": "nbstc-official-jalpaiguri-malda-1",
     "bus_name": "NBSTC Jalpaiguri-Malda",
@@ -16515,7 +16515,7 @@
    }
   },
   {
-   "seq": 4335,
+   "seq": 4334,
    "bus": {
     "id": "nbstc-official-jalpaiguri-malda-2",
     "bus_name": "NBSTC Jalpaiguri-Malda",
@@ -16573,7 +16573,7 @@
    }
   },
   {
-   "seq": 4336,
+   "seq": 4335,
    "bus": {
     "id": "nbstc-official-jalpaiguri-farakka-1",
     "bus_name": "NBSTC Jalpaiguri-Farakka",
@@ -16609,7 +16609,7 @@
    }
   },
   {
-   "seq": 4337,
+   "seq": 4336,
    "bus": {
     "id": "nbstc-official-jalpaiguri-gangarampur-1",
     "bus_name": "NBSTC Jalpaiguri-Gangarampur",
@@ -16645,7 +16645,7 @@
    }
   },
   {
-   "seq": 4338,
+   "seq": 4337,
    "bus": {
     "id": "nbstc-official-jalpaiguri-berhampur-1",
     "bus_name": "NBSTC Jalpaiguri-Berhampur",
@@ -16681,7 +16681,7 @@
    }
   },
   {
-   "seq": 4339,
+   "seq": 4338,
    "bus": {
     "id": "nbstc-official-jalpaiguri-jorai-1",
     "bus_name": "NBSTC Jalpaiguri-Jorai",
@@ -16717,7 +16717,7 @@
    }
   },
   {
-   "seq": 4340,
+   "seq": 4339,
    "bus": {
     "id": "nbstc-official-jalpaiguri-odlabari-1",
     "bus_name": "NBSTC Jalpaiguri-Odlabari",
@@ -16753,7 +16753,7 @@
    }
   },
   {
-   "seq": 4341,
+   "seq": 4340,
    "bus": {
     "id": "nbstc-official-jalpaiguri-cooch-behar-1",
     "bus_name": "NBSTC Jalpaiguri-Cooch Behar",
@@ -16811,7 +16811,7 @@
    }
   },
   {
-   "seq": 4342,
+   "seq": 4341,
    "bus": {
     "id": "nbstc-official-jalpaiguri-cooch-behar-2",
     "bus_name": "NBSTC Jalpaiguri-Cooch Behar",
@@ -16869,7 +16869,7 @@
    }
   },
   {
-   "seq": 4343,
+   "seq": 4342,
    "bus": {
     "id": "nbstc-official-jalpaiguri-dhumpara-1",
     "bus_name": "NBSTC Jalpaiguri-Dhumpara",
@@ -16905,7 +16905,7 @@
    }
   },
   {
-   "seq": 4344,
+   "seq": 4343,
    "bus": {
     "id": "nbstc-official-jalpaiguri-birpara-1",
     "bus_name": "NBSTC Jalpaiguri-Birpara",
@@ -16941,7 +16941,7 @@
    }
   },
   {
-   "seq": 4345,
+   "seq": 4344,
    "bus": {
     "id": "nbstc-official-jalpaiguri-siliguri-1",
     "bus_name": "NBSTC Jalpaiguri-Siliguri",
@@ -17005,7 +17005,7 @@
    }
   },
   {
-   "seq": 4346,
+   "seq": 4345,
    "bus": {
     "id": "nbstc-official-jalpaiguri-siliguri-2",
     "bus_name": "NBSTC Jalpaiguri-Siliguri",
@@ -17069,7 +17069,7 @@
    }
   },
   {
-   "seq": 4347,
+   "seq": 4346,
    "bus": {
     "id": "nbstc-official-malbazar-balurghat-1",
     "bus_name": "NBSTC Malbazar-Balurghat",
@@ -17105,7 +17105,7 @@
    }
   },
   {
-   "seq": 4348,
+   "seq": 4347,
    "bus": {
     "id": "nbstc-official-malbazar-malda-1",
     "bus_name": "NBSTC Malbazar-Malda",
@@ -17141,7 +17141,7 @@
    }
   },
   {
-   "seq": 4349,
+   "seq": 4348,
    "bus": {
     "id": "nbstc-official-malbazar-islampur-1",
     "bus_name": "NBSTC Malbazar-Islampur",
@@ -17177,7 +17177,7 @@
    }
   },
   {
-   "seq": 4350,
+   "seq": 4349,
    "bus": {
     "id": "nbstc-official-malbazar-jorai-1",
     "bus_name": "NBSTC Malbazar-Jorai",
@@ -17213,7 +17213,7 @@
    }
   },
   {
-   "seq": 4351,
+   "seq": 4350,
    "bus": {
     "id": "nbstc-official-malbazar-medical-more-1",
     "bus_name": "NBSTC Malbazar-Medical More",
@@ -17249,7 +17249,7 @@
    }
   },
   {
-   "seq": 4352,
+   "seq": 4351,
    "bus": {
     "id": "nbstc-official-malbazar-jalpaiguri-1",
     "bus_name": "NBSTC Malbazar-Jalpaiguri",
@@ -17301,7 +17301,7 @@
    }
   },
   {
-   "seq": 4353,
+   "seq": 4352,
    "bus": {
     "id": "nbstc-official-malbazar-jalpaiguri-2",
     "bus_name": "NBSTC Malbazar-Jalpaiguri",
@@ -17353,7 +17353,7 @@
    }
   },
   {
-   "seq": 4354,
+   "seq": 4353,
    "bus": {
     "id": "nbstc-official-malbazar-jalpaiguri-3",
     "bus_name": "NBSTC Malbazar-Jalpaiguri",
@@ -17405,7 +17405,7 @@
    }
   },
   {
-   "seq": 4355,
+   "seq": 4354,
    "bus": {
     "id": "nbstc-official-malbazar-jalpaiguri-4",
     "bus_name": "NBSTC Malbazar-Jalpaiguri",
@@ -17457,7 +17457,7 @@
    }
   },
   {
-   "seq": 4356,
+   "seq": 4355,
    "bus": {
     "id": "nbstc-official-malbazar-jalpaiguri-5",
     "bus_name": "NBSTC Malbazar-Jalpaiguri",
@@ -17509,7 +17509,7 @@
    }
   },
   {
-   "seq": 4357,
+   "seq": 4356,
    "bus": {
     "id": "nbstc-official-malbazar-jalpaiguri-6",
     "bus_name": "NBSTC Malbazar-Jalpaiguri",
@@ -17561,7 +17561,7 @@
    }
   },
   {
-   "seq": 4358,
+   "seq": 4357,
    "bus": {
     "id": "nbstc-official-malbazar-siliguri-1",
     "bus_name": "NBSTC Malbazar-Siliguri",
@@ -17597,7 +17597,7 @@
    }
   },
   {
-   "seq": 4359,
+   "seq": 4358,
    "bus": {
     "id": "nbstc-official-maynaguri-farakka-1",
     "bus_name": "NBSTC Maynaguri-Farakka",
@@ -17661,7 +17661,7 @@
    }
   },
   {
-   "seq": 4360,
+   "seq": 4359,
    "bus": {
     "id": "nbstc-official-maynaguri-farakka-2",
     "bus_name": "NBSTC Maynaguri-Farakka",
@@ -17725,7 +17725,7 @@
    }
   },
   {
-   "seq": 4361,
+   "seq": 4360,
    "bus": {
     "id": "nbstc-official-maynaguri-omarpur-1",
     "bus_name": "NBSTC Maynaguri-Omarpur",
@@ -17761,7 +17761,7 @@
    }
   },
   {
-   "seq": 4362,
+   "seq": 4361,
    "bus": {
     "id": "nbstc-official-maynaguri-cooch-behar-1",
     "bus_name": "NBSTC Maynaguri-Cooch Behar",
@@ -17813,7 +17813,7 @@
    }
   },
   {
-   "seq": 4363,
+   "seq": 4362,
    "bus": {
     "id": "nbstc-official-maynaguri-cooch-behar-2",
     "bus_name": "NBSTC Maynaguri-Cooch Behar",
@@ -17865,7 +17865,7 @@
    }
   },
   {
-   "seq": 4364,
+   "seq": 4363,
    "bus": {
     "id": "nbstc-official-darjeeling-jaigaon-1",
     "bus_name": "NBSTC Darjeeling-Jaigaon",
@@ -17901,7 +17901,7 @@
    }
   },
   {
-   "seq": 4365,
+   "seq": 4364,
    "bus": {
     "id": "nbstc-official-darjeeling-siliguri-1",
     "bus_name": "NBSTC Darjeeling-Siliguri",
@@ -17971,7 +17971,7 @@
    }
   },
   {
-   "seq": 4366,
+   "seq": 4365,
    "bus": {
     "id": "nbstc-official-darjeeling-siliguri-2",
     "bus_name": "NBSTC Darjeeling-Siliguri",
@@ -18041,7 +18041,7 @@
    }
   },
   {
-   "seq": 4367,
+   "seq": 4366,
    "bus": {
     "id": "nbstc-official-darjeeling-siliguri-3",
     "bus_name": "NBSTC Darjeeling-Siliguri",
@@ -18111,7 +18111,7 @@
    }
   },
   {
-   "seq": 4368,
+   "seq": 4367,
    "bus": {
     "id": "nbstc-official-darjeeling-islampur-1",
     "bus_name": "NBSTC Darjeeling-Islampur",
@@ -18147,7 +18147,7 @@
    }
   },
   {
-   "seq": 4369,
+   "seq": 4368,
    "bus": {
     "id": "nbstc-official-darjeeling-siliguri-4",
     "bus_name": "NBSTC Darjeeling-Siliguri",
@@ -18217,7 +18217,7 @@
    }
   },
   {
-   "seq": 4370,
+   "seq": 4369,
    "bus": {
     "id": "nbstc-official-islampur-balurghat-1",
     "bus_name": "NBSTC Islampur-Balurghat",
@@ -18275,7 +18275,7 @@
    }
   },
   {
-   "seq": 4371,
+   "seq": 4370,
    "bus": {
     "id": "nbstc-official-islampur-balurghat-2",
     "bus_name": "NBSTC Islampur-Balurghat",
@@ -18333,7 +18333,7 @@
    }
   },
   {
-   "seq": 4372,
+   "seq": 4371,
    "bus": {
     "id": "nbstc-official-islampur-malda-1",
     "bus_name": "NBSTC Islampur-Malda",
@@ -18369,7 +18369,7 @@
    }
   },
   {
-   "seq": 4373,
+   "seq": 4372,
    "bus": {
     "id": "nbstc-official-islampur-raiganj-1",
     "bus_name": "NBSTC Islampur-Raiganj",
@@ -18412,7 +18412,7 @@
    }
   },
   {
-   "seq": 4374,
+   "seq": 4373,
    "bus": {
     "id": "nbstc-official-islampur-hili-1",
     "bus_name": "NBSTC Islampur-Hili",
@@ -18455,7 +18455,7 @@
    }
   },
   {
-   "seq": 4375,
+   "seq": 4374,
    "bus": {
     "id": "nbstc-official-islampur-siliguri-1",
     "bus_name": "NBSTC Islampur-Siliguri",
@@ -18513,7 +18513,7 @@
    }
   },
   {
-   "seq": 4376,
+   "seq": 4375,
    "bus": {
     "id": "nbstc-official-islampur-siliguri-2",
     "bus_name": "NBSTC Islampur-Siliguri",
@@ -18571,7 +18571,7 @@
    }
   },
   {
-   "seq": 4377,
+   "seq": 4376,
    "bus": {
     "id": "nbstc-official-islampur-siliguri-3",
     "bus_name": "NBSTC Islampur-Siliguri",
@@ -18629,7 +18629,7 @@
    }
   },
   {
-   "seq": 4378,
+   "seq": 4377,
    "bus": {
     "id": "nbstc-official-islampur-siliguri-4",
     "bus_name": "NBSTC Islampur-Siliguri",
@@ -18687,7 +18687,7 @@
    }
   },
   {
-   "seq": 4379,
+   "seq": 4378,
    "bus": {
     "id": "nbstc-official-islampur-siliguri-5",
     "bus_name": "NBSTC Islampur-Siliguri",
@@ -18745,7 +18745,7 @@
    }
   },
   {
-   "seq": 4380,
+   "seq": 4379,
    "bus": {
     "id": "nbstc-official-islampur-siliguri-6",
     "bus_name": "NBSTC Islampur-Siliguri",
@@ -18803,7 +18803,7 @@
    }
   },
   {
-   "seq": 4381,
+   "seq": 4380,
    "bus": {
     "id": "nbstc-official-islampur-siliguri-7",
     "bus_name": "NBSTC Islampur-Siliguri",
@@ -18861,7 +18861,7 @@
    }
   },
   {
-   "seq": 4382,
+   "seq": 4381,
    "bus": {
     "id": "nbstc-official-raiganj-barasat-1",
     "bus_name": "NBSTC Raiganj-Barasat",
@@ -18897,7 +18897,7 @@
    }
   },
   {
-   "seq": 4383,
+   "seq": 4382,
    "bus": {
     "id": "nbstc-official-raiganj-kolkata-1",
     "bus_name": "NBSTC Raiganj-Kolkata",
@@ -18961,7 +18961,7 @@
    }
   },
   {
-   "seq": 4384,
+   "seq": 4383,
    "bus": {
     "id": "nbstc-official-raiganj-kolkata-2",
     "bus_name": "NBSTC Raiganj-Kolkata",
@@ -19025,7 +19025,7 @@
    }
   },
   {
-   "seq": 4385,
+   "seq": 4384,
    "bus": {
     "id": "nbstc-official-raiganj-kolkata-3",
     "bus_name": "NBSTC Raiganj-Kolkata",
@@ -19068,7 +19068,7 @@
    }
   },
   {
-   "seq": 4386,
+   "seq": 4385,
    "bus": {
     "id": "nbstc-official-raiganj-kolkata-4",
     "bus_name": "NBSTC Raiganj-Kolkata",
@@ -19132,7 +19132,7 @@
    }
   },
   {
-   "seq": 4387,
+   "seq": 4386,
    "bus": {
     "id": "nbstc-official-raiganj-alipurduar-1",
     "bus_name": "NBSTC Raiganj-Alipurduar",
@@ -19169,7 +19169,7 @@
    }
   },
   {
-   "seq": 4388,
+   "seq": 4387,
    "bus": {
     "id": "nbstc-official-raiganj-falakata-1",
     "bus_name": "NBSTC Raiganj-Falakata",
@@ -19205,7 +19205,7 @@
    }
   },
   {
-   "seq": 4389,
+   "seq": 4388,
    "bus": {
     "id": "nbstc-official-raiganj-dhupguri-1",
     "bus_name": "NBSTC Raiganj-Dhupguri",
@@ -19263,7 +19263,7 @@
    }
   },
   {
-   "seq": 4390,
+   "seq": 4389,
    "bus": {
     "id": "nbstc-official-raiganj-dhupguri-2",
     "bus_name": "NBSTC Raiganj-Dhupguri",
@@ -19321,7 +19321,7 @@
    }
   },
   {
-   "seq": 4391,
+   "seq": 4390,
    "bus": {
     "id": "nbstc-official-raiganj-berhampur-1",
     "bus_name": "NBSTC Raiganj-Berhampur",
@@ -19385,7 +19385,7 @@
    }
   },
   {
-   "seq": 4392,
+   "seq": 4391,
    "bus": {
     "id": "nbstc-official-raiganj-berhampur-2",
     "bus_name": "NBSTC Raiganj-Berhampur",
@@ -19449,7 +19449,7 @@
    }
   },
   {
-   "seq": 4393,
+   "seq": 4392,
    "bus": {
     "id": "nbstc-official-raiganj-berhampur-3",
     "bus_name": "NBSTC Raiganj-Berhampur",
@@ -19513,7 +19513,7 @@
    }
   },
   {
-   "seq": 4394,
+   "seq": 4393,
    "bus": {
     "id": "nbstc-official-raiganj-siliguri-1",
     "bus_name": "NBSTC Raiganj-Siliguri",
@@ -19583,7 +19583,7 @@
    }
   },
   {
-   "seq": 4395,
+   "seq": 4394,
    "bus": {
     "id": "nbstc-official-raiganj-siliguri-2",
     "bus_name": "NBSTC Raiganj-Siliguri",
@@ -19653,7 +19653,7 @@
    }
   },
   {
-   "seq": 4396,
+   "seq": 4395,
    "bus": {
     "id": "nbstc-official-raiganj-siliguri-3",
     "bus_name": "NBSTC Raiganj-Siliguri",
@@ -19723,7 +19723,7 @@
    }
   },
   {
-   "seq": 4397,
+   "seq": 4396,
    "bus": {
     "id": "nbstc-official-raiganj-siliguri-4",
     "bus_name": "NBSTC Raiganj-Siliguri",
@@ -19793,7 +19793,7 @@
    }
   },
   {
-   "seq": 4398,
+   "seq": 4397,
    "bus": {
     "id": "nbstc-official-raiganj-balurghat-1",
     "bus_name": "NBSTC Raiganj-Balurghat",
@@ -19857,7 +19857,7 @@
    }
   },
   {
-   "seq": 4399,
+   "seq": 4398,
    "bus": {
     "id": "nbstc-official-raiganj-balurghat-2",
     "bus_name": "NBSTC Raiganj-Balurghat",
@@ -19921,7 +19921,7 @@
    }
   },
   {
-   "seq": 4400,
+   "seq": 4399,
    "bus": {
     "id": "nbstc-official-raiganj-balurghat-3",
     "bus_name": "NBSTC Raiganj-Balurghat",
@@ -19985,7 +19985,7 @@
    }
   },
   {
-   "seq": 4401,
+   "seq": 4400,
    "bus": {
     "id": "nbstc-official-raiganj-balurghat-4",
     "bus_name": "NBSTC Raiganj-Balurghat",
@@ -20049,7 +20049,7 @@
    }
   },
   {
-   "seq": 4402,
+   "seq": 4401,
    "bus": {
     "id": "nbstc-official-raiganj-balurghat-5",
     "bus_name": "NBSTC Raiganj-Balurghat",
@@ -20113,7 +20113,7 @@
    }
   },
   {
-   "seq": 4403,
+   "seq": 4402,
    "bus": {
     "id": "nbstc-official-raiganj-balurghat-6",
     "bus_name": "NBSTC Raiganj-Balurghat",
@@ -20177,7 +20177,7 @@
    }
   },
   {
-   "seq": 4404,
+   "seq": 4403,
    "bus": {
     "id": "nbstc-official-raiganj-balurghat-7",
     "bus_name": "NBSTC Raiganj-Balurghat",
@@ -20241,7 +20241,7 @@
    }
   },
   {
-   "seq": 4405,
+   "seq": 4404,
    "bus": {
     "id": "nbstc-official-raiganj-balurghat-8",
     "bus_name": "NBSTC Raiganj-Balurghat",
@@ -20305,7 +20305,7 @@
    }
   },
   {
-   "seq": 4406,
+   "seq": 4405,
    "bus": {
     "id": "nbstc-official-raiganj-balurghat-9",
     "bus_name": "NBSTC Raiganj-Balurghat",
@@ -20369,7 +20369,7 @@
    }
   },
   {
-   "seq": 4407,
+   "seq": 4406,
    "bus": {
     "id": "nbstc-official-raiganj-balurghat-10",
     "bus_name": "NBSTC Raiganj-Balurghat",
@@ -20433,7 +20433,7 @@
    }
   },
   {
-   "seq": 4408,
+   "seq": 4407,
    "bus": {
     "id": "nbstc-official-raiganj-balurghat-11",
     "bus_name": "NBSTC Raiganj-Balurghat",
@@ -20497,7 +20497,7 @@
    }
   },
   {
-   "seq": 4409,
+   "seq": 4408,
    "bus": {
     "id": "nbstc-official-raiganj-balurghat-12",
     "bus_name": "NBSTC Raiganj-Balurghat",
@@ -20561,7 +20561,7 @@
    }
   },
   {
-   "seq": 4410,
+   "seq": 4409,
    "bus": {
     "id": "nbstc-official-raiganj-hili-1",
     "bus_name": "NBSTC Raiganj-Hili",
@@ -20619,7 +20619,7 @@
    }
   },
   {
-   "seq": 4411,
+   "seq": 4410,
    "bus": {
     "id": "nbstc-official-raiganj-hili-2",
     "bus_name": "NBSTC Raiganj-Hili",
@@ -20677,7 +20677,7 @@
    }
   },
   {
-   "seq": 4412,
+   "seq": 4411,
    "bus": {
     "id": "nbstc-official-raiganj-dhubri-1",
     "bus_name": "NBSTC Raiganj-Dhubri",
@@ -20720,7 +20720,7 @@
    }
   },
   {
-   "seq": 4413,
+   "seq": 4412,
    "bus": {
     "id": "nbstc-official-raiganj-chanchal-1",
     "bus_name": "NBSTC Raiganj-Chanchal",
@@ -20760,7 +20760,7 @@
    }
   },
   {
-   "seq": 4414,
+   "seq": 4413,
    "bus": {
     "id": "nbstc-official-raiganj-chanchal-2",
     "bus_name": "NBSTC Raiganj-Chanchal",
@@ -20800,7 +20800,7 @@
    }
   },
   {
-   "seq": 4415,
+   "seq": 4414,
    "bus": {
     "id": "nbstc-official-raiganj-rasakhawa-1",
     "bus_name": "NBSTC Raiganj-Rasakhawa",
@@ -20846,7 +20846,7 @@
    }
   },
   {
-   "seq": 4416,
+   "seq": 4415,
    "bus": {
     "id": "nbstc-official-raiganj-rasakhawa-2",
     "bus_name": "NBSTC Raiganj-Rasakhawa",
@@ -20892,7 +20892,7 @@
    }
   },
   {
-   "seq": 4417,
+   "seq": 4416,
    "bus": {
     "id": "nbstc-official-raiganj-malda-1",
     "bus_name": "NBSTC Raiganj-Malda",
@@ -20935,7 +20935,7 @@
    }
   },
   {
-   "seq": 4418,
+   "seq": 4417,
    "bus": {
     "id": "nbstc-official-raiganj-bharatpur-1",
     "bus_name": "NBSTC Raiganj-Bharatpur",
@@ -20993,7 +20993,7 @@
    }
   },
   {
-   "seq": 4419,
+   "seq": 4418,
    "bus": {
     "id": "nbstc-official-raiganj-bharatpur-2",
     "bus_name": "NBSTC Raiganj-Bharatpur",
@@ -21051,7 +21051,7 @@
    }
   },
   {
-   "seq": 4420,
+   "seq": 4419,
    "bus": {
     "id": "nbstc-official-malda-kolkata-1",
     "bus_name": "NBSTC Malda-Kolkata",
@@ -21121,7 +21121,7 @@
    }
   },
   {
-   "seq": 4421,
+   "seq": 4420,
    "bus": {
     "id": "nbstc-official-malda-kolkata-2",
     "bus_name": "NBSTC Malda-Kolkata",
@@ -21191,7 +21191,7 @@
    }
   },
   {
-   "seq": 4422,
+   "seq": 4421,
    "bus": {
     "id": "nbstc-official-malda-kolkata-3",
     "bus_name": "NBSTC Malda-Kolkata",
@@ -21261,7 +21261,7 @@
    }
   },
   {
-   "seq": 4423,
+   "seq": 4422,
    "bus": {
     "id": "nbstc-official-malda-joygaon-1",
     "bus_name": "NBSTC Malda-Joygaon",
@@ -21297,7 +21297,7 @@
    }
   },
   {
-   "seq": 4424,
+   "seq": 4423,
    "bus": {
     "id": "nbstc-official-malda-dhupguri-1",
     "bus_name": "NBSTC Malda-Dhupguri",
@@ -21333,7 +21333,7 @@
    }
   },
   {
-   "seq": 4425,
+   "seq": 4424,
    "bus": {
     "id": "nbstc-official-malda-siliguri-1",
     "bus_name": "NBSTC Malda-Siliguri",
@@ -21403,7 +21403,7 @@
    }
   },
   {
-   "seq": 4426,
+   "seq": 4425,
    "bus": {
     "id": "nbstc-official-malda-siliguri-2",
     "bus_name": "NBSTC Malda-Siliguri",
@@ -21473,7 +21473,7 @@
    }
   },
   {
-   "seq": 4427,
+   "seq": 4426,
    "bus": {
     "id": "nbstc-official-malda-balurghat-1",
     "bus_name": "NBSTC Malda-Balurghat",
@@ -21531,7 +21531,7 @@
    }
   },
   {
-   "seq": 4428,
+   "seq": 4427,
    "bus": {
     "id": "nbstc-official-malda-balurghat-2",
     "bus_name": "NBSTC Malda-Balurghat",
@@ -21589,7 +21589,7 @@
    }
   },
   {
-   "seq": 4429,
+   "seq": 4428,
    "bus": {
     "id": "nbstc-official-malda-balurghat-3",
     "bus_name": "NBSTC Malda-Balurghat",
@@ -21647,7 +21647,7 @@
    }
   },
   {
-   "seq": 4430,
+   "seq": 4429,
    "bus": {
     "id": "nbstc-official-malda-balurghat-4",
     "bus_name": "NBSTC Malda-Balurghat",
@@ -21705,7 +21705,7 @@
    }
   },
   {
-   "seq": 4431,
+   "seq": 4430,
    "bus": {
     "id": "nbstc-official-malda-balurghat-5",
     "bus_name": "NBSTC Malda-Balurghat",
@@ -21763,7 +21763,7 @@
    }
   },
   {
-   "seq": 4432,
+   "seq": 4431,
    "bus": {
     "id": "nbstc-official-malda-balurghat-6",
     "bus_name": "NBSTC Malda-Balurghat",
@@ -21821,7 +21821,7 @@
    }
   },
   {
-   "seq": 4433,
+   "seq": 4432,
    "bus": {
     "id": "nbstc-official-malda-balurghat-7",
     "bus_name": "NBSTC Malda-Balurghat",
@@ -21879,7 +21879,7 @@
    }
   },
   {
-   "seq": 4434,
+   "seq": 4433,
    "bus": {
     "id": "nbstc-official-malda-balurghat-8",
     "bus_name": "NBSTC Malda-Balurghat",
@@ -21937,7 +21937,7 @@
    }
   },
   {
-   "seq": 4435,
+   "seq": 4434,
    "bus": {
     "id": "nbstc-official-malda-mahadebpur-1",
     "bus_name": "NBSTC Malda-Mahadebpur",
@@ -21980,7 +21980,7 @@
    }
   },
   {
-   "seq": 4436,
+   "seq": 4435,
    "bus": {
     "id": "nbstc-official-malda-mahadebpur-2",
     "bus_name": "NBSTC Malda-Mahadebpur",
@@ -22023,7 +22023,7 @@
    }
   },
   {
-   "seq": 4437,
+   "seq": 4436,
    "bus": {
     "id": "nbstc-official-malda-balurghat-9",
     "bus_name": "NBSTC Malda-Balurghat",
@@ -22066,7 +22066,7 @@
    }
   },
   {
-   "seq": 4438,
+   "seq": 4437,
    "bus": {
     "id": "nbstc-official-malda-balurghat-10",
     "bus_name": "NBSTC Malda-Balurghat",
@@ -22109,7 +22109,7 @@
    }
   },
   {
-   "seq": 4439,
+   "seq": 4438,
    "bus": {
     "id": "nbstc-official-malda-hili-1",
     "bus_name": "NBSTC Malda-Hili",
@@ -22167,7 +22167,7 @@
    }
   },
   {
-   "seq": 4440,
+   "seq": 4439,
    "bus": {
     "id": "nbstc-official-malda-hili-2",
     "bus_name": "NBSTC Malda-Hili",
@@ -22225,7 +22225,7 @@
    }
   },
   {
-   "seq": 4441,
+   "seq": 4440,
    "bus": {
     "id": "nbstc-official-malda-hili-3",
     "bus_name": "NBSTC Malda-Hili",
@@ -22283,7 +22283,7 @@
    }
   },
   {
-   "seq": 4442,
+   "seq": 4441,
    "bus": {
     "id": "nbstc-official-malda-hili-4",
     "bus_name": "NBSTC Malda-Hili",
@@ -22341,7 +22341,7 @@
    }
   },
   {
-   "seq": 4443,
+   "seq": 4442,
    "bus": {
     "id": "nbstc-official-malda-raiganj-1",
     "bus_name": "NBSTC Malda-Raiganj",
@@ -22393,7 +22393,7 @@
    }
   },
   {
-   "seq": 4444,
+   "seq": 4443,
    "bus": {
     "id": "nbstc-official-malda-raiganj-3",
     "bus_name": "NBSTC Malda-Raiganj",
@@ -22445,7 +22445,7 @@
    }
   },
   {
-   "seq": 4445,
+   "seq": 4444,
    "bus": {
     "id": "nbstc-official-malda-raiganj-4",
     "bus_name": "NBSTC Malda-Raiganj",
@@ -22497,7 +22497,7 @@
    }
   },
   {
-   "seq": 4446,
+   "seq": 4445,
    "bus": {
     "id": "nbstc-official-malda-raiganj-5",
     "bus_name": "NBSTC Malda-Raiganj",
@@ -22549,7 +22549,7 @@
    }
   },
   {
-   "seq": 4447,
+   "seq": 4446,
    "bus": {
     "id": "nbstc-official-malda-raiganj-6",
     "bus_name": "NBSTC Malda-Raiganj",
@@ -22601,7 +22601,7 @@
    }
   },
   {
-   "seq": 4448,
+   "seq": 4447,
    "bus": {
     "id": "nbstc-official-malda-raiganj-7",
     "bus_name": "NBSTC Malda-Raiganj",
@@ -22644,7 +22644,7 @@
    }
   },
   {
-   "seq": 4449,
+   "seq": 4448,
    "bus": {
     "id": "nbstc-official-malda-raiganj-8",
     "bus_name": "NBSTC Malda-Raiganj",
@@ -22687,7 +22687,7 @@
    }
   },
   {
-   "seq": 4450,
+   "seq": 4449,
    "bus": {
     "id": "nbstc-official-malda-berhampur-1",
     "bus_name": "NBSTC Malda-Berhampur",
@@ -22745,7 +22745,7 @@
    }
   },
   {
-   "seq": 4451,
+   "seq": 4450,
    "bus": {
     "id": "nbstc-official-malda-berhampur-2",
     "bus_name": "NBSTC Malda-Berhampur",
@@ -22803,7 +22803,7 @@
    }
   },
   {
-   "seq": 4452,
+   "seq": 4451,
    "bus": {
     "id": "nbstc-official-balurghat-kolkata-1",
     "bus_name": "NBSTC Balurghat-Kolkata",
@@ -22846,7 +22846,7 @@
    }
   },
   {
-   "seq": 4453,
+   "seq": 4452,
    "bus": {
     "id": "nbstc-official-balurghat-kolkata-2",
     "bus_name": "NBSTC Balurghat-Kolkata",
@@ -22928,7 +22928,7 @@
    }
   },
   {
-   "seq": 4454,
+   "seq": 4453,
    "bus": {
     "id": "nbstc-official-balurghat-kolkata-3",
     "bus_name": "NBSTC Balurghat-Kolkata",
@@ -23010,7 +23010,7 @@
    }
   },
   {
-   "seq": 4455,
+   "seq": 4454,
    "bus": {
     "id": "nbstc-official-balurghat-siliguri-1",
     "bus_name": "NBSTC Balurghat-Siliguri",
@@ -23080,7 +23080,7 @@
    }
   },
   {
-   "seq": 4456,
+   "seq": 4455,
    "bus": {
     "id": "nbstc-official-balurghat-kolkata-4",
     "bus_name": "NBSTC Balurghat-Kolkata",
@@ -23123,7 +23123,7 @@
    }
   },
   {
-   "seq": 4457,
+   "seq": 4456,
    "bus": {
     "id": "nbstc-official-balurghat-asansol-1",
     "bus_name": "NBSTC Balurghat-Asansol",
@@ -23159,7 +23159,7 @@
    }
   },
   {
-   "seq": 4458,
+   "seq": 4457,
    "bus": {
     "id": "nbstc-official-balurghat-krishnanagar-1",
     "bus_name": "NBSTC Balurghat-Krishnanagar",
@@ -23195,7 +23195,7 @@
    }
   },
   {
-   "seq": 4459,
+   "seq": 4458,
    "bus": {
     "id": "nbstc-official-balurghat-malda-1",
     "bus_name": "NBSTC Balurghat-Malda",
@@ -23238,7 +23238,7 @@
    }
   },
   {
-   "seq": 4460,
+   "seq": 4459,
    "bus": {
     "id": "nbstc-official-balurghat-malda-2",
     "bus_name": "NBSTC Balurghat-Malda",
@@ -23296,7 +23296,7 @@
    }
   },
   {
-   "seq": 4461,
+   "seq": 4460,
    "bus": {
     "id": "nbstc-official-balurghat-malda-3",
     "bus_name": "NBSTC Balurghat-Malda",
@@ -23354,7 +23354,7 @@
    }
   },
   {
-   "seq": 4462,
+   "seq": 4461,
    "bus": {
     "id": "nbstc-official-balurghat-malda-4",
     "bus_name": "NBSTC Balurghat-Malda",
@@ -23412,7 +23412,7 @@
    }
   },
   {
-   "seq": 4463,
+   "seq": 4462,
    "bus": {
     "id": "nbstc-official-balurghat-malda-5",
     "bus_name": "NBSTC Balurghat-Malda",
@@ -23470,7 +23470,7 @@
    }
   },
   {
-   "seq": 4464,
+   "seq": 4463,
    "bus": {
     "id": "nbstc-official-balurghat-malda-6",
     "bus_name": "NBSTC Balurghat-Malda",
@@ -23528,7 +23528,7 @@
    }
   },
   {
-   "seq": 4465,
+   "seq": 4464,
    "bus": {
     "id": "nbstc-official-balurghat-malda-7",
     "bus_name": "NBSTC Balurghat-Malda",
@@ -23586,7 +23586,7 @@
    }
   },
   {
-   "seq": 4466,
+   "seq": 4465,
    "bus": {
     "id": "nbstc-official-balurghat-malda-8",
     "bus_name": "NBSTC Balurghat-Malda",
@@ -23644,7 +23644,7 @@
    }
   },
   {
-   "seq": 4467,
+   "seq": 4466,
    "bus": {
     "id": "nbstc-official-balurghat-malda-9",
     "bus_name": "NBSTC Balurghat-Malda",
@@ -23702,7 +23702,7 @@
    }
   },
   {
-   "seq": 4468,
+   "seq": 4467,
    "bus": {
     "id": "nbstc-official-balurghat-malda-10",
     "bus_name": "NBSTC Balurghat-Malda",
@@ -23760,7 +23760,7 @@
    }
   },
   {
-   "seq": 4469,
+   "seq": 4468,
    "bus": {
     "id": "nbstc-official-balurghat-malda-11",
     "bus_name": "NBSTC Balurghat-Malda",
@@ -23818,7 +23818,7 @@
    }
   },
   {
-   "seq": 4470,
+   "seq": 4469,
    "bus": {
     "id": "nbstc-official-balurghat-malda-12",
     "bus_name": "NBSTC Balurghat-Malda",
@@ -23876,7 +23876,7 @@
    }
   },
   {
-   "seq": 4471,
+   "seq": 4470,
    "bus": {
     "id": "nbstc-official-balurghat-raiganj-1",
     "bus_name": "NBSTC Balurghat-Raiganj",
@@ -23940,7 +23940,7 @@
    }
   },
   {
-   "seq": 4472,
+   "seq": 4471,
    "bus": {
     "id": "nbstc-official-balurghat-raiganj-2",
     "bus_name": "NBSTC Balurghat-Raiganj",
@@ -24004,7 +24004,7 @@
    }
   },
   {
-   "seq": 4473,
+   "seq": 4472,
    "bus": {
     "id": "nbstc-official-balurghat-raiganj-3",
     "bus_name": "NBSTC Balurghat-Raiganj",
@@ -24068,7 +24068,7 @@
    }
   },
   {
-   "seq": 4474,
+   "seq": 4473,
    "bus": {
     "id": "nbstc-official-balurghat-raiganj-4",
     "bus_name": "NBSTC Balurghat-Raiganj",
@@ -24132,7 +24132,7 @@
    }
   },
   {
-   "seq": 4475,
+   "seq": 4474,
    "bus": {
     "id": "nbstc-official-balurghat-raiganj-5",
     "bus_name": "NBSTC Balurghat-Raiganj",
@@ -24196,7 +24196,7 @@
    }
   },
   {
-   "seq": 4476,
+   "seq": 4475,
    "bus": {
     "id": "nbstc-official-chanchal-kolkata-1",
     "bus_name": "NBSTC Chanchal-Kolkata",
@@ -24232,7 +24232,7 @@
    }
   },
   {
-   "seq": 4477,
+   "seq": 4476,
    "bus": {
     "id": "nbstc-official-chanchal-siliguri-1",
     "bus_name": "NBSTC Chanchal-Siliguri",
@@ -24268,7 +24268,7 @@
    }
   },
   {
-   "seq": 4478,
+   "seq": 4477,
    "bus": {
     "id": "nbstc-official-chanchal-asansol-1",
     "bus_name": "NBSTC Chanchal-Asansol",
@@ -24304,7 +24304,7 @@
    }
   },
   {
-   "seq": 4479,
+   "seq": 4478,
    "bus": {
     "id": "nbstc-official-chanchal-kalna-1",
     "bus_name": "NBSTC Chanchal-Kalna",
@@ -24340,7 +24340,7 @@
    }
   },
   {
-   "seq": 4480,
+   "seq": 4479,
    "bus": {
     "id": "nbstc-official-chanchal-berhampur-1",
     "bus_name": "NBSTC Chanchal-Berhampur",
@@ -24376,7 +24376,7 @@
    }
   },
   {
-   "seq": 4481,
+   "seq": 4480,
    "bus": {
     "id": "nbstc-official-chanchal-raiganj-1",
     "bus_name": "NBSTC Chanchal-Raiganj",
@@ -24416,7 +24416,7 @@
    }
   },
   {
-   "seq": 4482,
+   "seq": 4481,
    "bus": {
     "id": "nbstc-official-chanchal-raiganj-2",
     "bus_name": "NBSTC Chanchal-Raiganj",
@@ -24456,7 +24456,7 @@
    }
   },
   {
-   "seq": 4483,
+   "seq": 4482,
    "bus": {
     "id": "nbstc-official-chanchal-balurghat-1",
     "bus_name": "NBSTC Chanchal-Balurghat",
@@ -24492,7 +24492,7 @@
    }
   },
   {
-   "seq": 4484,
+   "seq": 4483,
    "bus": {
     "id": "nbstc-official-chanchal-malda-1",
     "bus_name": "NBSTC Chanchal-Malda",
@@ -24528,7 +24528,7 @@
    }
   },
   {
-   "seq": 4485,
+   "seq": 4484,
    "bus": {
     "id": "nbstc-official-farakka-siliguri-1",
     "bus_name": "NBSTC Farakka-Siliguri",
@@ -24580,7 +24580,7 @@
    }
   },
   {
-   "seq": 4486,
+   "seq": 4485,
    "bus": {
     "id": "nbstc-official-farakka-kolkata-1",
     "bus_name": "NBSTC Farakka-Kolkata",
@@ -24623,7 +24623,7 @@
    }
   },
   {
-   "seq": 4487,
+   "seq": 4486,
    "bus": {
     "id": "nbstc-official-farakka-kolkata-2",
     "bus_name": "NBSTC Farakka-Kolkata",
@@ -24660,7 +24660,7 @@
    }
   },
   {
-   "seq": 4488,
+   "seq": 4487,
    "bus": {
     "id": "nbstc-official-farakka-siliguri-2",
     "bus_name": "NBSTC Farakka-Siliguri",
@@ -24712,7 +24712,7 @@
    }
   },
   {
-   "seq": 4489,
+   "seq": 4488,
    "bus": {
     "id": "nbstc-official-farakka-balurghat-1",
     "bus_name": "NBSTC Farakka-Balurghat",
@@ -24782,7 +24782,7 @@
    }
   },
   {
-   "seq": 4490,
+   "seq": 4489,
    "bus": {
     "id": "nbstc-official-farakka-balurghat-2",
     "bus_name": "NBSTC Farakka-Balurghat",
@@ -24852,7 +24852,7 @@
    }
   },
   {
-   "seq": 4491,
+   "seq": 4490,
    "bus": {
     "id": "nbstc-official-farakka-balurghat-3",
     "bus_name": "NBSTC Farakka-Balurghat",
@@ -24922,7 +24922,7 @@
    }
   },
   {
-   "seq": 4492,
+   "seq": 4491,
    "bus": {
     "id": "nbstc-official-farakka-balurghat-4",
     "bus_name": "NBSTC Farakka-Balurghat",
@@ -24992,7 +24992,7 @@
    }
   },
   {
-   "seq": 4493,
+   "seq": 4492,
    "bus": {
     "id": "nbstc-official-farakka-raiganj-1",
     "bus_name": "NBSTC Farakka-Raiganj",
@@ -25028,7 +25028,7 @@
    }
   },
   {
-   "seq": 4494,
+   "seq": 4493,
    "bus": {
     "id": "nbstc-official-berhampur-cooch-behar-1",
     "bus_name": "NBSTC Berhampur-Cooch Behar",
@@ -25065,7 +25065,7 @@
    }
   },
   {
-   "seq": 4495,
+   "seq": 4494,
    "bus": {
     "id": "nbstc-official-berhampur-dhupguri-1",
     "bus_name": "NBSTC Berhampur-Dhupguri",
@@ -25101,7 +25101,7 @@
    }
   },
   {
-   "seq": 4496,
+   "seq": 4495,
    "bus": {
     "id": "nbstc-official-berhampur-dewanganj-1",
     "bus_name": "NBSTC Berhampur-Dewanganj",
@@ -25137,7 +25137,7 @@
    }
   },
   {
-   "seq": 4497,
+   "seq": 4496,
    "bus": {
     "id": "nbstc-official-berhampur-haldibari-1",
     "bus_name": "NBSTC Berhampur-Haldibari",
@@ -25173,7 +25173,7 @@
    }
   },
   {
-   "seq": 4498,
+   "seq": 4497,
    "bus": {
     "id": "nbstc-official-berhampur-malbazar-1",
     "bus_name": "NBSTC Berhampur-Malbazar",
@@ -25209,7 +25209,7 @@
    }
   },
   {
-   "seq": 4499,
+   "seq": 4498,
    "bus": {
     "id": "nbstc-official-berhampur-siliguri-1",
     "bus_name": "NBSTC Berhampur-Siliguri",
@@ -25291,7 +25291,7 @@
    }
   },
   {
-   "seq": 4500,
+   "seq": 4499,
    "bus": {
     "id": "nbstc-official-berhampur-siliguri-2",
     "bus_name": "NBSTC Berhampur-Siliguri",
@@ -25373,7 +25373,7 @@
    }
   },
   {
-   "seq": 4501,
+   "seq": 4500,
    "bus": {
     "id": "nbstc-official-berhampur-siliguri-3",
     "bus_name": "NBSTC Berhampur-Siliguri",
@@ -25455,7 +25455,7 @@
    }
   },
   {
-   "seq": 4502,
+   "seq": 4501,
    "bus": {
     "id": "nbstc-official-berhampur-siliguri-4",
     "bus_name": "NBSTC Berhampur-Siliguri",
@@ -25537,7 +25537,7 @@
    }
   },
   {
-   "seq": 4503,
+   "seq": 4502,
    "bus": {
     "id": "nbstc-official-berhampur-siliguri-5",
     "bus_name": "NBSTC Berhampur-Siliguri",
@@ -25619,7 +25619,7 @@
    }
   },
   {
-   "seq": 4504,
+   "seq": 4503,
    "bus": {
     "id": "nbstc-official-berhampur-siliguri-6",
     "bus_name": "NBSTC Berhampur-Siliguri",
@@ -25701,7 +25701,7 @@
    }
   },
   {
-   "seq": 4505,
+   "seq": 4504,
    "bus": {
     "id": "nbstc-official-berhampur-dalkhola-1",
     "bus_name": "NBSTC Berhampur-Dalkhola",
@@ -25737,7 +25737,7 @@
    }
   },
   {
-   "seq": 4506,
+   "seq": 4505,
    "bus": {
     "id": "nbstc-official-berhampur-balurghat-1",
     "bus_name": "NBSTC Berhampur-Balurghat",
@@ -25773,7 +25773,7 @@
    }
   },
   {
-   "seq": 4507,
+   "seq": 4506,
    "bus": {
     "id": "nbstc-official-berhampur-rasakhawa-1",
     "bus_name": "NBSTC Berhampur-Rasakhawa",
@@ -25825,7 +25825,7 @@
    }
   },
   {
-   "seq": 4508,
+   "seq": 4507,
    "bus": {
     "id": "nbstc-official-berhampur-rasakhawa-2",
     "bus_name": "NBSTC Berhampur-Rasakhawa",
@@ -25877,7 +25877,7 @@
    }
   },
   {
-   "seq": 4509,
+   "seq": 4508,
    "bus": {
     "id": "nbstc-official-berhampur-islampur-1",
     "bus_name": "NBSTC Berhampur-Islampur",
@@ -25947,7 +25947,7 @@
    }
   },
   {
-   "seq": 4510,
+   "seq": 4509,
    "bus": {
     "id": "nbstc-official-berhampur-islampur-2",
     "bus_name": "NBSTC Berhampur-Islampur",
@@ -26017,7 +26017,7 @@
    }
   },
   {
-   "seq": 4511,
+   "seq": 4510,
    "bus": {
     "id": "nbstc-official-berhampur-sahapur-1",
     "bus_name": "NBSTC Berhampur-Sahapur",
@@ -26053,7 +26053,7 @@
    }
   },
   {
-   "seq": 4512,
+   "seq": 4511,
    "bus": {
     "id": "nbstc-official-berhampur-chakulia-1",
     "bus_name": "NBSTC Berhampur-Chakulia",
@@ -26089,7 +26089,7 @@
    }
   },
   {
-   "seq": 4513,
+   "seq": 4512,
    "bus": {
     "id": "nbstc-official-berhampur-krishnanagar-1",
     "bus_name": "NBSTC Berhampur-Krishnanagar",
@@ -26132,7 +26132,7 @@
    }
   },
   {
-   "seq": 4514,
+   "seq": 4513,
    "bus": {
     "id": "nbstc-official-berhampur-kolkata-1",
     "bus_name": "NBSTC Berhampur-Kolkata",
@@ -26175,7 +26175,7 @@
    }
   },
   {
-   "seq": 4515,
+   "seq": 4514,
    "bus": {
     "id": "nbstc-official-berhampur-kolkata-2",
     "bus_name": "NBSTC Berhampur-Kolkata",
@@ -26218,7 +26218,7 @@
    }
   },
   {
-   "seq": 4516,
+   "seq": 4515,
    "bus": {
     "id": "nbstc-official-berhampur-kolkata-3",
     "bus_name": "NBSTC Berhampur-Kolkata",
@@ -26261,7 +26261,7 @@
    }
   },
   {
-   "seq": 4517,
+   "seq": 4516,
    "bus": {
     "id": "nbstc-official-berhampur-kharagpur-1",
     "bus_name": "NBSTC Berhampur-Kharagpur",
@@ -26297,7 +26297,7 @@
    }
   },
   {
-   "seq": 4518,
+   "seq": 4517,
    "bus": {
     "id": "nbstc-official-berhampur-pachthupi-1",
     "bus_name": "NBSTC Berhampur-Pachthupi",
@@ -26340,7 +26340,7 @@
    }
   },
   {
-   "seq": 4519,
+   "seq": 4518,
    "bus": {
     "id": "nbstc-official-berhampur-raiganj-1",
     "bus_name": "NBSTC Berhampur-Raiganj",
@@ -26404,7 +26404,7 @@
    }
   },
   {
-   "seq": 4520,
+   "seq": 4519,
    "bus": {
     "id": "nbstc-official-suri-kolkata-1",
     "bus_name": "NBSTC Suri-Kolkata",
@@ -26466,7 +26466,7 @@
    }
   },
   {
-   "seq": 4521,
+   "seq": 4520,
    "bus": {
     "id": "nbstc-official-suri-siliguri-1",
     "bus_name": "NBSTC Suri-Siliguri",
@@ -26548,7 +26548,7 @@
    }
   },
   {
-   "seq": 4522,
+   "seq": 4521,
    "bus": {
     "id": "nbstc-official-suri-siliguri-2",
     "bus_name": "NBSTC Suri-Siliguri",
@@ -26630,7 +26630,7 @@
    }
   },
   {
-   "seq": 4523,
+   "seq": 4522,
    "bus": {
     "id": "nbstc-official-suri-islampur-1",
     "bus_name": "NBSTC Suri-Islampur",
@@ -26666,7 +26666,7 @@
    }
   },
   {
-   "seq": 4524,
+   "seq": 4523,
    "bus": {
     "id": "nbstc-official-suri-balurghat-1",
     "bus_name": "NBSTC Suri-Balurghat",
@@ -26748,7 +26748,7 @@
    }
   },
   {
-   "seq": 4525,
+   "seq": 4524,
    "bus": {
     "id": "nbstc-official-suri-balurghat-2",
     "bus_name": "NBSTC Suri-Balurghat",
@@ -26830,7 +26830,7 @@
    }
   },
   {
-   "seq": 4526,
+   "seq": 4525,
    "bus": {
     "id": "nbstc-official-suri-balurghat-3",
     "bus_name": "NBSTC Suri-Balurghat",
@@ -26912,7 +26912,7 @@
    }
   },
   {
-   "seq": 4527,
+   "seq": 4526,
    "bus": {
     "id": "nbstc-official-suri-hili-1",
     "bus_name": "NBSTC Suri-Hili",
@@ -26948,7 +26948,7 @@
    }
   },
   {
-   "seq": 4528,
+   "seq": 4527,
    "bus": {
     "id": "nbstc-official-suri-patharchapri-1",
     "bus_name": "NBSTC Suri-Patharchapri",
@@ -26991,7 +26991,7 @@
    }
   },
   {
-   "seq": 4529,
+   "seq": 4528,
    "bus": {
     "id": "nbstc-official-ultadanga-balurghat-1",
     "bus_name": "NBSTC Ultadanga-Balurghat",
@@ -27027,7 +27027,7 @@
    }
   },
   {
-   "seq": 4530,
+   "seq": 4529,
    "bus": {
     "id": "nbstc-official-ultadanga-tapan-1",
     "bus_name": "NBSTC Ultadanga-Tapan",
@@ -27063,7 +27063,7 @@
    }
   },
   {
-   "seq": 4531,
+   "seq": 4530,
    "bus": {
     "id": "nbstc-official-ultadanga-malda-1",
     "bus_name": "NBSTC Ultadanga-Malda",
@@ -27106,7 +27106,7 @@
    }
   },
   {
-   "seq": 4532,
+   "seq": 4531,
    "bus": {
     "id": "nbstc-official-ultadanga-malda-2",
     "bus_name": "NBSTC Ultadanga-Malda",
@@ -27170,7 +27170,7 @@
    }
   },
   {
-   "seq": 4533,
+   "seq": 4532,
    "bus": {
     "id": "nbstc-official-ultadanga-malda-3",
     "bus_name": "NBSTC Ultadanga-Malda",
@@ -27234,7 +27234,7 @@
    }
   },
   {
-   "seq": 4534,
+   "seq": 4533,
    "bus": {
     "id": "nbstc-official-ultadanga-kandi-1",
     "bus_name": "NBSTC Ultadanga-Kandi",
@@ -27270,7 +27270,7 @@
    }
   },
   {
-   "seq": 4535,
+   "seq": 4534,
    "bus": {
     "id": "nbstc-official-ultadanga-nagar-1",
     "bus_name": "NBSTC Ultadanga-Nagar",
@@ -27306,7 +27306,7 @@
    }
   },
   {
-   "seq": 4536,
+   "seq": 4535,
    "bus": {
     "id": "nbstc-official-ultadanga-shibaldaha-1",
     "bus_name": "NBSTC Ultadanga-Shibaldaha",

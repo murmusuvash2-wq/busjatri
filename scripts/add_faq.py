@@ -76,7 +76,9 @@ if sb.exists():
 FAQ_CSS = '<style>.bj-faq{margin:26px 0 6px}.bj-faq h2{font-size:1.12rem;margin:0 0 10px}.bj-faq details{border:1px solid var(--line,rgba(33,28,22,.13));border-radius:10px;margin:8px 0;background:var(--surface,#fffdf7)}.bj-faq summary{padding:10px 14px;cursor:pointer;font-weight:600;font-size:.92rem;list-style:none;color:var(--ink,#211c16)}.bj-faq summary::-webkit-details-marker{display:none}.bj-faq summary::after{content:"+";float:right;color:var(--amber,#b8791f);font-weight:700}.bj-faq details[open] summary::after{content:"\\2013"}.bj-faq .bjfa{padding:0 14px 12px;color:var(--ink-dim,#6f6653);font-size:.88rem;line-height:1.55}</style>'
 
 JSONLD_RE = re.compile(r'<script type="application/ld\+json">\{"@context": "https://schema\.org", "@type": "FAQPage".*?</script>', re.S)
-FAQ_SECTION_RE = re.compile(r'<section class="bj-faq".*?</section>', re.S)
+FAQ_SECTION_RE = re.compile(r'<section class="bj-faq".*?</section>\s*', re.S)
+DIV_FAQ_RE = re.compile(r'<div class="bj-faq">.*?</div>\s*', re.S)
+FAQ_STYLE_RE = re.compile(r'<style>\.bj-faq\{.*?</style>\s*', re.S)
 # the generator's own (smaller, plain) FAQ section — superseded by bj-faq
 OLD_FAQ_RE = re.compile(r'<section class="seo-section">\s*<h3 class="section-title">FAQ</h3>.*?</section>', re.S)
 
@@ -209,26 +211,87 @@ def render(qa, fr_t, to_t):
               '"@type": "FAQPage", "mainEntity": ' + mainentity + '}</script>')
     return sec, jsonld
 
+def _clean_tags(txt):
+    return re.sub(r'<[^>]+>', '', txt or '').strip()
+
+def _extract_dom_buses(s, fr_t, to_t):
+    """Fallback for reverse/pass-through pages whose buses aren't under ROUTES[key]."""
+    out = []
+    # 1) Try bus IDs linked right inside the HTML
+    seen = set()
+    for bid in re.findall(r'href="\.\./#/bus/([^"#?]+)"', s):
+        if bid in BUSES_BY_ID and bid not in seen:
+            seen.add(bid)
+            out.append(BUSES_BY_ID[bid])
+    if out:
+        return out
+    # 2) Fallback: parse .bus-row items directly from HTML (e.g. reverse pages linking to forward slug)
+    for m in re.finditer(r'class="bus-row"[^>]*>.*?<div class="dep"[^>]*>(.*?)</div>.*?<div class="op"[^>]*>(.*?)</div>', s, re.S):
+        dep_block, op_txt = m.group(1), _clean_tags(m.group(2))
+        dep_t = _clean_tags(dep_block.split('<small')[0])
+        out.append({
+            'id': '',
+            'bus_name': op_txt.split('·')[0].strip(),
+            'bus_type': 'Government' if 'badge-gov' in m.group(0) else ('AC' if 'badge-ac' in m.group(0) else 'Private'),
+            'origin': fr_t,
+            'destination': to_t,
+            'departure_time': dep_t,
+            'arrival_time': '',
+            'stoppages': [],
+            'fare': '',
+        })
+    return out
+
 def main():
-    n_ok = n_skip = 0
+    n_ok = n_skip = n_via = 0
     for p in sorted(PAGES.glob('*.html')):
         if p.name == 'index.html':
             continue
         s = p.read_text(encoding='utf-8')
         if 'cstc-city.css' in s:
             # Kolkata city route pages are managed by build_city_route_pages.py and have their own dedicated FAQ.
-            if '<section class="bj-faq"' in s:
+            if '<section class="bj-faq"' in s or '<div class="bj-faq"' in s:
                 s = FAQ_SECTION_RE.sub('', s)
-                s = s.replace(FAQ_CSS + '\n', '').replace(FAQ_CSS, '')
+                s = DIV_FAQ_RE.sub('', s)
+                s = FAQ_STYLE_RE.sub('', s)
                 p.write_text(s, encoding='utf-8')
             n_skip += 1
             continue
-        # route names: try ROUTES first, else from the h1
         key = p.stem
+        if key.startswith('buses-from-') or key.endswith('-buses'):
+            n_skip += 1
+            continue
+        # route-via-stoppages pages (*-via-*.html) without a Bus Route Guide carry their own custom FAQ <details>
+        if '-via-' in key and 'Bus Route Guide' not in s:
+            s2 = FAQ_SECTION_RE.sub('', s)
+            s2 = DIV_FAQ_RE.sub('', s2)
+            s2 = FAQ_STYLE_RE.sub('', s2)
+            qa_pairs = []
+            for dm in re.finditer(r'<details[^>]*>\s*<summary[^>]*>(.*?)</summary>\s*<p[^>]*>(.*?)</p>\s*</details>', s2, re.S):
+                q_t = _clean_tags(dm.group(1))
+                a_t = _clean_tags(dm.group(2))
+                if q_t and a_t:
+                    qa_pairs.append((q_t, a_t))
+            if qa_pairs:
+                me = json.dumps([
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                    for q, a in qa_pairs
+                ], ensure_ascii=False)
+                jld = ('<script type="application/ld+json">{"@context": "https://schema.org", '
+                       '"@type": "FAQPage", "mainEntity": ' + me + '}</script>')
+                if JSONLD_RE.search(s2):
+                    s2 = JSONLD_RE.sub(lambda _: jld, s2)
+                elif '</head>' in s2:
+                    s2 = s2.replace('</head>', jld + '\n</head>', 1)
+            if s2 != s:
+                p.write_text(s2, encoding='utf-8')
+            n_via += 1
+            continue
+        # route names: try ROUTES first, else from the h1 (including bilingual .label-en)
         r = ROUTES.get(key) or {}
         fr, to = r.get('from'), r.get('to')
         if not fr:
-            m = re.search(r'<h1>([^<]+?)\s*<span[^>]*>.*?</span>\s*([^<]+?)</h1>', s)
+            m = re.search(r'<h1>(?:<span class="label-en">)?([^<]+?)\s*<span[^>]*class="arr"[^>]*>.*?</span>\s*([^<]+?)(?:</span>|</h1>)', s)
             if m:
                 fr, to = m.group(1).strip(), m.group(2).strip()
         if not fr:
@@ -236,15 +299,20 @@ def main():
             if m2:
                 fr = m2.group(1).replace('-', ' ').title()
                 to = m2.group(2).replace('-', ' ').title()
-        buses = slug_buses.get(key) or []
         if not fr or not to:
             n_skip += 1
             continue
+        buses = slug_buses.get(key) or _extract_dom_buses(s, fr, to)
         qa = build_qa(fr, to, buses)
         sec, jsonld = render(qa, fr, to)
         s = FAQ_SECTION_RE.sub('', s)
+        s = DIV_FAQ_RE.sub('', s)
+        s = FAQ_STYLE_RE.sub('', s)
         s = OLD_FAQ_RE.sub('', s)
-        s = JSONLD_RE.sub(jsonld, s)
+        if JSONLD_RE.search(s):
+            s = JSONLD_RE.sub(lambda _: jsonld, s)
+        elif '</head>' in s:
+            s = s.replace('</head>', jsonld + '\n</head>', 1)
         if '</main>' in s:
             s = s.replace('</main>', sec + '\n</main>', 1)
         elif '</body>' in s:
@@ -254,7 +322,7 @@ def main():
             continue
         p.write_text(s, encoding='utf-8')
         n_ok += 1
-    print(f'FAQ added to {n_ok} route pages ({n_skip} skipped)')
+    print(f'FAQ added to {n_ok} route pages, {n_via} via-route pages cleaned ({n_skip} skipped)')
 
 if __name__ == '__main__':
     main()

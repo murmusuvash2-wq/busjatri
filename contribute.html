@@ -14,26 +14,27 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;900&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1c2333;--mut:#5b6472;--line:#e5e9f2;--acc:#b8791f;--bg:#fbfcfe}
+:root{--ink:#1c2333;--mut:#5b6472;--line:#e5e9f2;--acc:#b8791f;--bg:#fbfcfe;--surface:#fff;--surface-2:#fff6e9;--border-warm:#f0e0c2;--amber-soft:rgba(184,121,31,.14)}
+[data-theme="dark"],body.dark{--ink:#f1ead8;--mut:#a89b87;--line:rgba(241,234,216,.14);--acc:#eda94a;--bg:#15121d;--surface:#201c2b;--surface-2:#292435;--border-warm:rgba(237,169,74,.28);--amber-soft:rgba(237,169,74,.16)}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'IBM Plex Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
 .wrap{max-width:640px;margin:0 auto;padding:30px 20px 70px}
 header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px}
-.logo{font-weight:700;font-size:15px;color:var(--mut);letter-spacing:.02em;text-decoration:none}
-.logo b{color:var(--acc)}
+.logo{font-weight:700;font-size:15px;color:var(--mut);letter-spacing:.02em;text-decoration:none;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.logo b,.logo span{color:var(--acc)}
 h1{font-family:'Fraunces',serif;font-size:clamp(26px,5vw,34px);margin:14px 0 4px}
 .meta{color:var(--mut);font-size:14px}
-.lead{font-size:14.5px;color:var(--mut);margin-bottom:24px;background:#fff6e9;border:1px solid #f0e0c2;border-radius:12px;padding:12px 14px}
-form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 18px;box-shadow:0 6px 24px rgba(28,35,51,.05)}
+.lead{font-size:14.5px;color:var(--mut);margin-bottom:24px;background:var(--surface-2);border:1px solid var(--border-warm);border-radius:12px;padding:12px 14px}
+form{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 18px;box-shadow:0 6px 24px rgba(28,35,51,.05)}
 .field{margin-bottom:15px}
 label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
 label small{display:block;font-weight:400;color:var(--mut);font-size:12px}
-input,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-family:inherit;font-size:15px;background:#fff;color:var(--ink)}
+input,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-family:inherit;font-size:15px;background:var(--surface);color:var(--ink)}
 input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(184,121,31,.14)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .stoprow{display:grid;grid-template-columns:1fr 130px 34px;gap:8px;margin-bottom:8px;align-items:center}
-.stoprow button{border:1px solid var(--line);background:#fff;border-radius:10px;height:42px;font-size:16px;color:#c0392b;cursor:pointer}
-.addstop{border:1px dashed #cbb894;background:#fffdf7;color:var(--acc);border-radius:10px;padding:10px;width:100%;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;margin-top:4px}
+.stoprow button{border:1px solid var(--line);background:var(--surface);border-radius:10px;height:42px;font-size:16px;color:#c0392b;cursor:pointer}
+.addstop{border:1px dashed var(--border-warm);background:var(--surface-2);color:var(--acc);border-radius:10px;padding:10px;width:100%;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;margin-top:4px}
 .send{width:100%;background:linear-gradient(135deg,#c78a2b,#b8791f);color:#fff;border:none;border-radius:12px;padding:14px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px}
 .send:active{transform:scale(.99)}
 .err{color:#c0392b;font-size:13px;margin-top:10px;display:none}
@@ -48,6 +49,11 @@ footer a{color:var(--acc);text-decoration:none}
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  try{
+    var _c=localStorage.getItem('bj-consent');
+    gtag('consent','default',{analytics_storage:_c==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    if(_c==='rejected')window['ga-disable-G-L4E3D1YX9X']=true;
+  }catch(e){}
   gtag('js', new Date());
   gtag('config', 'G-L4E3D1YX9X');
 </script>
@@ -201,7 +207,7 @@ function submitBus(ev) {
   return false;
 }
 </script>
-<script defer src="js/hdr.js?v=b8a36609"></script>
-<script defer src="/js/cookie-consent.js?v=9788dec7"></script>
+<script defer src="js/hdr.js?v=7d23deaf"></script>
+<script defer src="/js/cookie-consent.js?v=31140e7f"></script>
 </body>
 </html>

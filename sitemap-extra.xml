@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://busjatri.in/about</loc><lastmod>2026-09-18</lastmod><priority>0.5</priority></url>
-<url><loc>https://busjatri.in/contact</loc><lastmod>2026-09-18</lastmod><priority>0.5</priority></url>
-<url><loc>https://busjatri.in/privacy-policy</loc><lastmod>2026-09-18</lastmod><priority>0.3</priority></url>
-<url><loc>https://busjatri.in/bus-time-table/buses-from-barasat</loc><lastmod>2026-09-18</lastmod><priority>0.6</priority></url>
-<url><loc>https://busjatri.in/bus-time-table/buses-from-manbazar</loc><lastmod>2026-09-18</lastmod><priority>0.6</priority></url>
-<url><loc>https://busjatri.in/sbstc-timetable.pdf</loc><lastmod>2026-10-01</lastmod><priority>0.6</priority></url>
+<url><loc>https://busjatri.in/kolkata-city-bus-timetable</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
+<url><loc>https://busjatri.in/kolkata-city-routes</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
+<url><loc>https://busjatri.in/about</loc><lastmod>2026-12-05</lastmod><priority>0.5</priority></url>
+<url><loc>https://busjatri.in/contact</loc><lastmod>2026-12-05</lastmod><priority>0.5</priority></url>
+<url><loc>https://busjatri.in/privacy-policy</loc><lastmod>2026-12-05</lastmod><priority>0.3</priority></url>
+<url><loc>https://busjatri.in/disclaimer</loc><lastmod>2026-12-05</lastmod><priority>0.3</priority></url>
+<url><loc>https://busjatri.in/terms</loc><lastmod>2026-12-05</lastmod><priority>0.3</priority></url>
+<url><loc>https://busjatri.in/sbstc-timetable.pdf</loc><lastmod>2026-12-05</lastmod><priority>0.6</priority></url>
 </urlset>

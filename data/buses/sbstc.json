@@ -1,6 +1,6 @@
 {
  "operator": "SBSTC",
- "count": 434,
+ "count": 444,
  "buses": [
   {
    "seq": 851,
@@ -403,10 +403,8 @@
      {
       "no": 2,
       "name": "Raniganj",
-      "up_time": "6:20 AM",
-      "down_time": "2:25 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 3,
@@ -423,18 +421,14 @@
      {
       "no": 5,
       "name": "Barjora",
-      "up_time": "7:35 AM",
-      "down_time": "1:10 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 6,
       "name": "Beliator",
-      "up_time": "7:50 AM",
-      "down_time": "1:15 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 7,
@@ -445,26 +439,20 @@
      {
       "no": 8,
       "name": "Dhaldanga",
-      "up_time": "8:20 AM",
-      "down_time": "12:05 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 9,
       "name": "Onda",
-      "up_time": "8:30 AM",
-      "down_time": "12:10 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 10,
       "name": "Ramsagar",
-      "up_time": "8:40 AM",
-      "down_time": "12:15 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 11,
@@ -481,17 +469,14 @@
      {
       "no": 13,
       "name": "Dhadika",
-      "up_time": "9:20 AM",
-      "down_time": "10:55 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 14,
       "name": "Garhbeta",
       "up_time": "9:30 AM",
-      "down_time": "11:00 AM",
-      "is_est_down": true
+      "down_time": ""
      },
      {
       "no": 15,
@@ -502,18 +487,14 @@
      {
       "no": 16,
       "name": "Salboni",
-      "up_time": "10:35 AM",
-      "down_time": "10:10 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 17,
       "name": "Bhadutala",
-      "up_time": "10:45 AM",
-      "down_time": "10:15 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 18,
@@ -524,10 +505,8 @@
      {
       "no": 19,
       "name": "Kharagpur Chowringhee",
-      "up_time": "11:30 AM",
-      "down_time": "8:55 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 20,
@@ -538,26 +517,20 @@
      {
       "no": 21,
       "name": "Makrampur",
-      "up_time": "12:15 PM",
-      "down_time": "7:55 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 22,
       "name": "Narayangarh",
-      "up_time": "12:30 PM",
-      "down_time": "8:00 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 23,
       "name": "Bakhrabad",
-      "up_time": "12:45 PM",
-      "down_time": "8:05 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 24,
@@ -568,41 +541,32 @@
      {
       "no": 25,
       "name": "Thakurchak",
-      "up_time": "1:10 PM",
-      "down_time": "8:00 AM",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": "8:00 AM"
      },
      {
       "no": 26,
       "name": "Khakurda",
-      "up_time": "1:15 PM",
-      "down_time": "7:05 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 27,
       "name": "Sauri",
-      "up_time": "1:20 PM",
-      "down_time": "7:10 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 28,
       "name": "Jahalda",
-      "up_time": "1:30 PM",
-      "down_time": "7:15 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 29,
       "name": "Lalat",
-      "up_time": "1:40 PM",
-      "down_time": "7:20 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 30,
@@ -613,50 +577,38 @@
      {
       "no": 31,
       "name": "Dobadhi",
-      "up_time": "1:50 PM",
-      "down_time": "6:20 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 32,
       "name": "Balighai",
-      "up_time": "2:00 PM",
-      "down_time": "6:25 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 33,
       "name": "Tajpur",
-      "up_time": "2:05 PM",
-      "down_time": "6:30 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 34,
       "name": "Bhabanichak",
-      "up_time": "2:10 PM",
-      "down_time": "6:35 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 35,
       "name": "Satmile",
-      "up_time": "2:15 PM",
-      "down_time": "6:40 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 36,
       "name": "Rautara",
-      "up_time": "2:25 PM",
-      "down_time": "6:45 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 37,
@@ -667,82 +619,62 @@
      {
       "no": 38,
       "name": "Ghatua",
-      "up_time": "2:35 PM",
-      "down_time": "4:50 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 39,
       "name": "Pichaboni",
-      "up_time": "2:40 PM",
-      "down_time": "4:55 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 40,
       "name": "Chaulkhola",
-      "up_time": "2:45 PM",
-      "down_time": "5:00 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 41,
       "name": "Balisai",
-      "up_time": "2:50 PM",
-      "down_time": "5:05 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 42,
       "name": "Chouddodomile",
-      "up_time": "2:55 PM",
-      "down_time": "5:10 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 43,
       "name": "Ramnagar",
-      "up_time": "3:05 PM",
-      "down_time": "5:15 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 44,
       "name": "Thikra More",
-      "up_time": "3:10 PM",
-      "down_time": "5:20 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 45,
       "name": "Old Digha",
-      "up_time": "3:15 PM",
-      "down_time": "5:25 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 46,
       "name": "New Digha",
-      "up_time": "3:20 PM",
-      "down_time": "5:30 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 47,
       "name": "Digha Border",
-      "up_time": "3:25 PM",
-      "down_time": "5:35 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 48,
@@ -10154,111 +10086,97 @@
      {
       "no": 1,
       "name": "Bankura",
-      "up_time": "6:00 AM",
+      "up_time": "",
       "down_time": ""
      },
      {
       "no": 2,
       "name": "Makurgram",
-      "up_time": "6:10 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 3,
       "name": "Beliatore",
-      "up_time": "6:20 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 4,
       "name": "Barjora",
-      "up_time": "6:30 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 5,
       "name": "Durgapur Station",
-      "up_time": "6:40 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 6,
       "name": "Durgapur City Centre",
-      "up_time": "6:50 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 7,
       "name": "DVC More",
-      "up_time": "7:00 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 8,
       "name": "Muchipara",
-      "up_time": "7:10 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 9,
       "name": "Panagarh Bypass",
-      "up_time": "7:20 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 10,
       "name": "Burdwan Bypass",
-      "up_time": "7:30 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 11,
       "name": "Shaktigarh",
-      "up_time": "7:40 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 12,
       "name": "Dankuni",
-      "up_time": "7:50 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 13,
       "name": "Salap",
-      "up_time": "8:00 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 14,
       "name": "Santragachi",
-      "up_time": "8:10 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 15,
       "name": "Toll Plaza",
-      "up_time": "8:20 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 16,
       "name": "Kolkata",
-      "up_time": "8:30 AM",
+      "up_time": "",
       "down_time": ""
      }
     ],
@@ -10289,111 +10207,97 @@
      {
       "no": 1,
       "name": "Bankura",
-      "up_time": "7:05 AM",
+      "up_time": "",
       "down_time": ""
      },
      {
       "no": 2,
       "name": "Makurgram",
-      "up_time": "7:15 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 3,
       "name": "Beliatore",
-      "up_time": "7:25 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 4,
       "name": "Barjora",
-      "up_time": "7:35 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 5,
       "name": "Durgapur Station",
-      "up_time": "7:45 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 6,
       "name": "Durgapur City Centre",
-      "up_time": "7:55 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 7,
       "name": "DVC More",
-      "up_time": "8:05 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 8,
       "name": "Muchipara",
-      "up_time": "8:15 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 9,
       "name": "Panagarh Bypass",
-      "up_time": "8:25 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 10,
       "name": "Burdwan Bypass",
-      "up_time": "8:35 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 11,
       "name": "Shaktigarh",
-      "up_time": "8:45 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 12,
       "name": "Dankuni",
-      "up_time": "8:55 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 13,
       "name": "Salap",
-      "up_time": "9:05 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 14,
       "name": "Santragachi",
-      "up_time": "9:15 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 15,
       "name": "Toll Plaza",
-      "up_time": "9:25 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 16,
       "name": "Kolkata",
-      "up_time": "9:35 AM",
+      "up_time": "",
       "down_time": ""
      }
     ],
@@ -10424,111 +10328,97 @@
      {
       "no": 1,
       "name": "Kolkata",
-      "up_time": "2:15 PM",
+      "up_time": "",
       "down_time": ""
      },
      {
       "no": 2,
       "name": "Toll Plaza",
-      "up_time": "2:25 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 3,
       "name": "Santragachi",
-      "up_time": "2:35 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 4,
       "name": "Salap",
-      "up_time": "2:45 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 5,
       "name": "Dankuni",
-      "up_time": "2:55 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 6,
       "name": "Shaktigarh",
-      "up_time": "3:05 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 7,
       "name": "Burdwan Bypass",
-      "up_time": "3:15 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 8,
       "name": "Panagarh Bypass",
-      "up_time": "3:25 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 9,
       "name": "Muchipara",
-      "up_time": "3:35 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 10,
       "name": "DVC More",
-      "up_time": "3:45 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 11,
       "name": "Durgapur City Centre",
-      "up_time": "3:55 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 12,
       "name": "Durgapur Station",
-      "up_time": "4:05 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 13,
       "name": "Barjora",
-      "up_time": "4:15 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 14,
       "name": "Beliatore",
-      "up_time": "4:25 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 15,
       "name": "Makurgram",
-      "up_time": "4:35 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 16,
       "name": "Bankura",
-      "up_time": "4:45 PM",
+      "up_time": "",
       "down_time": ""
      }
     ],
@@ -10559,111 +10449,97 @@
      {
       "no": 1,
       "name": "Kolkata",
-      "up_time": "3:30 PM",
+      "up_time": "",
       "down_time": ""
      },
      {
       "no": 2,
       "name": "Toll Plaza",
-      "up_time": "3:40 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 3,
       "name": "Santragachi",
-      "up_time": "3:50 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 4,
       "name": "Salap",
-      "up_time": "4:00 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 5,
       "name": "Dankuni",
-      "up_time": "4:10 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 6,
       "name": "Shaktigarh",
-      "up_time": "4:20 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 7,
       "name": "Burdwan Bypass",
-      "up_time": "4:30 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 8,
       "name": "Panagarh Bypass",
-      "up_time": "4:40 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 9,
       "name": "Muchipara",
-      "up_time": "4:50 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 10,
       "name": "DVC More",
-      "up_time": "5:00 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 11,
       "name": "Durgapur City Centre",
-      "up_time": "5:10 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 12,
       "name": "Durgapur Station",
-      "up_time": "5:20 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 13,
       "name": "Barjora",
-      "up_time": "5:30 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 14,
       "name": "Beliatore",
-      "up_time": "5:40 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 15,
       "name": "Makurgram",
-      "up_time": "5:50 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 16,
       "name": "Bankura",
-      "up_time": "6:00 PM",
+      "up_time": "",
       "down_time": ""
      }
     ],
@@ -11410,34 +11286,26 @@
      {
       "no": 2,
       "name": "Ladhurka",
-      "up_time": "4:35 AM",
-      "down_time": "8:20 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 3,
       "name": "Lakshanpur",
-      "up_time": "4:45 AM",
-      "down_time": "8:25 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 4,
       "name": "Lalpur",
-      "up_time": "5:00 AM",
-      "down_time": "8:30 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 5,
       "name": "Hura",
-      "up_time": "5:10 AM",
-      "down_time": "8:35 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 6,
@@ -11454,10 +11322,8 @@
      {
       "no": 8,
       "name": "Chhatna",
-      "up_time": "6:05 AM",
-      "down_time": "7:15 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 9,
@@ -11468,18 +11334,14 @@
      {
       "no": 10,
       "name": "Beliator",
-      "up_time": "6:50 AM",
-      "down_time": "5:45 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 11,
       "name": "Barjora",
-      "up_time": "7:10 AM",
-      "down_time": "5:50 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 12,
@@ -11496,66 +11358,50 @@
      {
       "no": 14,
       "name": "Muchipara",
-      "up_time": "8:35 AM",
-      "down_time": "12:50 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 15,
       "name": "Panagarh Bypass",
-      "up_time": "8:55 AM",
-      "down_time": "12:55 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 16,
       "name": "Bardhaman Bypass",
-      "up_time": "9:20 AM",
-      "down_time": "1:00 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 17,
       "name": "Shaktigarh",
-      "up_time": "9:45 AM",
-      "down_time": "1:05 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 18,
       "name": "Dankuni",
-      "up_time": "10:05 AM",
-      "down_time": "1:10 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 19,
       "name": "Salap",
-      "up_time": "10:30 AM",
-      "down_time": "1:15 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 20,
       "name": "Santragachi",
-      "up_time": "10:55 AM",
-      "down_time": "1:20 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 21,
       "name": "2nd Hooghly Bridge",
-      "up_time": "11:15 AM",
-      "down_time": "1:25 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 22,
@@ -21652,259 +21498,223 @@
      {
       "no": 2,
       "name": "Old Digha",
-      "up_time": "1:50 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 3,
       "name": "Ramnagar",
-      "up_time": "2:00 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 4,
       "name": "Balisai",
-      "up_time": "2:05 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 5,
       "name": "Chaulkhola",
-      "up_time": "2:15 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 6,
       "name": "Pichabani",
-      "up_time": "2:20 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 7,
       "name": "Contai",
-      "up_time": "2:25 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 8,
       "name": "Nachinda",
-      "up_time": "2:35 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 9,
       "name": "Heria",
-      "up_time": "2:40 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 10,
       "name": "Bazkul",
-      "up_time": "2:50 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 11,
       "name": "Chandipur",
-      "up_time": "2:55 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 12,
       "name": "Norghat",
-      "up_time": "3:00 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 13,
       "name": "Nandakumar",
-      "up_time": "3:10 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 14,
       "name": "Nimtauri",
-      "up_time": "3:15 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 15,
       "name": "Radhamoni",
-      "up_time": "3:25 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 16,
       "name": "Mecheda",
-      "up_time": "3:30 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 17,
       "name": "Kolaghat",
-      "up_time": "3:35 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 18,
       "name": "Bagnan",
-      "up_time": "3:45 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 19,
       "name": "Uluberia Checkpost",
-      "up_time": "3:50 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 20,
       "name": "Panchla",
-      "up_time": "4:00 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 21,
       "name": "Ranihati",
-      "up_time": "4:05 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 22,
       "name": "Dhulagarh",
-      "up_time": "4:15 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 23,
       "name": "Santragachi",
-      "up_time": "4:20 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 24,
       "name": "Vidyasagar Setu Toll Plaza",
-      "up_time": "4:25 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 25,
       "name": "2nd Hooghly Bridge",
-      "up_time": "4:35 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 26,
       "name": "Esplanade",
-      "up_time": "4:40 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 27,
       "name": "Park Street",
-      "up_time": "4:50 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 28,
       "name": "Exide",
-      "up_time": "4:55 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 29,
       "name": "Bhowanipore",
-      "up_time": "5:00 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 30,
       "name": "Hazra",
-      "up_time": "5:10 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 31,
       "name": "Kalighat",
-      "up_time": "5:15 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 32,
       "name": "Rashbehari",
-      "up_time": "5:25 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 33,
       "name": "Tollygunge",
-      "up_time": "5:30 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 34,
       "name": "Ranikuthi",
-      "up_time": "5:35 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 35,
       "name": "Netaji Nagar",
-      "up_time": "5:45 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 36,
       "name": "Bansdroni",
-      "up_time": "5:50 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 37,
       "name": "Naktala",
-      "up_time": "6:00 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 38,
       "name": "Garia",
-      "up_time": "6:05 PM",
+      "up_time": "",
       "down_time": ""
      }
     ],
@@ -24889,107 +24699,6 @@
   {
    "seq": 1349,
    "bus": {
-    "id": "sbstc-digha-barasat-0",
-    "bus_name": "SBSTC Digha-Barasat",
-    "reg_no": "",
-    "operator": "SBSTC",
-    "bus_type": "Government - SBSTC",
-    "origin": "Digha",
-    "destination": "Barasat",
-    "departure_time": "6:20 AM",
-    "arrival_time": "11:10 AM",
-    "contact_number": "Not Available !",
-    "depot_name": "Digha",
-    "route": "Digha - Barasat",
-    "stoppages": [
-     {
-      "no": 1,
-      "name": "Digha",
-      "up_time": "6:20 AM",
-      "down_time": ""
-     },
-     {
-      "no": 2,
-      "name": "Ramnagar",
-      "up_time": "6:44 AM",
-      "down_time": ""
-     },
-     {
-      "no": 3,
-      "name": "Mandarmani",
-      "up_time": "7:08 AM",
-      "down_time": ""
-     },
-     {
-      "no": 4,
-      "name": "Contai (Kanthi)",
-      "up_time": "7:32 AM",
-      "down_time": ""
-     },
-     {
-      "no": 5,
-      "name": "Henria",
-      "up_time": "7:57 AM",
-      "down_time": ""
-     },
-     {
-      "no": 6,
-      "name": "Nandakumar",
-      "up_time": "8:21 AM",
-      "down_time": ""
-     },
-     {
-      "no": 7,
-      "name": "Mecheda",
-      "up_time": "8:45 AM",
-      "down_time": ""
-     },
-     {
-      "no": 8,
-      "name": "Kolaghat",
-      "up_time": "9:09 AM",
-      "down_time": ""
-     },
-     {
-      "no": 9,
-      "name": "Santragachi",
-      "up_time": "9:33 AM",
-      "down_time": ""
-     },
-     {
-      "no": 10,
-      "name": "Dunlop",
-      "up_time": "9:58 AM",
-      "down_time": ""
-     },
-     {
-      "no": 11,
-      "name": "Kolkata Airport",
-      "up_time": "10:22 AM",
-      "down_time": ""
-     },
-     {
-      "no": 12,
-      "name": "Madhyamgram",
-      "up_time": "10:46 AM",
-      "down_time": ""
-     },
-     {
-      "no": 13,
-      "name": "Barasat",
-      "up_time": "11:10 AM",
-      "down_time": ""
-     }
-    ],
-    "source": "SBSTC (govt)",
-    "total_stoppages": 13,
-    "fare": "Rs. 140",
-    "detail_url": "https://transport.wb.gov.in/wp-content/uploads/2016/09/RouteTimeTableFareSBSTC.pdf"
-   }
-  },
-  {
-   "seq": 1350,
-   "bus": {
     "id": "sbstc-digha-barasat-1",
     "bus_name": "SBSTC Digha-Barasat",
     "reg_no": "",
@@ -25089,7 +24798,7 @@
    }
   },
   {
-   "seq": 1351,
+   "seq": 1350,
    "bus": {
     "id": "sbstc-digha-barasat-2",
     "bus_name": "SBSTC Digha-Barasat",
@@ -25190,7 +24899,7 @@
    }
   },
   {
-   "seq": 1352,
+   "seq": 1351,
    "bus": {
     "id": "sbstc-digha-barasat-3",
     "bus_name": "SBSTC Digha-Barasat",
@@ -25291,7 +25000,7 @@
    }
   },
   {
-   "seq": 1353,
+   "seq": 1352,
    "bus": {
     "id": "sbstc-barasat-digha-0",
     "bus_name": "SBSTC Barasat-Digha",
@@ -25392,7 +25101,7 @@
    }
   },
   {
-   "seq": 1354,
+   "seq": 1353,
    "bus": {
     "id": "sbstc-barasat-digha-1",
     "bus_name": "SBSTC Barasat-Digha",
@@ -25493,7 +25202,7 @@
    }
   },
   {
-   "seq": 1355,
+   "seq": 1354,
    "bus": {
     "id": "sbstc-barasat-digha-2",
     "bus_name": "SBSTC Barasat-Digha",
@@ -25594,7 +25303,7 @@
    }
   },
   {
-   "seq": 1356,
+   "seq": 1355,
    "bus": {
     "id": "sbstc-barasat-digha-3",
     "bus_name": "SBSTC Barasat-Digha",
@@ -25695,7 +25404,7 @@
    }
   },
   {
-   "seq": 1357,
+   "seq": 1356,
    "bus": {
     "id": "sbstc-digha-goyespur-0",
     "bus_name": "SBSTC Digha-Goyespur",
@@ -25760,7 +25469,7 @@
    }
   },
   {
-   "seq": 1358,
+   "seq": 1357,
    "bus": {
     "id": "sbstc-goyespur-digha-0",
     "bus_name": "SBSTC Goyespur-Digha",
@@ -25825,7 +25534,7 @@
    }
   },
   {
-   "seq": 1359,
+   "seq": 1358,
    "bus": {
     "id": "sbstc-digha-kakdwip-0",
     "bus_name": "SBSTC Digha-Kakdwip",
@@ -25896,7 +25605,7 @@
    }
   },
   {
-   "seq": 1360,
+   "seq": 1359,
    "bus": {
     "id": "sbstc-kakdwip-digha-0",
     "bus_name": "SBSTC Kakdwip-Digha",
@@ -25967,7 +25676,7 @@
    }
   },
   {
-   "seq": 1361,
+   "seq": 1360,
    "bus": {
     "id": "sbstc-digha-nagar-0",
     "bus_name": "SBSTC Digha-Nagar",
@@ -26032,7 +25741,7 @@
    }
   },
   {
-   "seq": 1362,
+   "seq": 1361,
    "bus": {
     "id": "sbstc-nagar-digha-0",
     "bus_name": "SBSTC Nagar-Digha",
@@ -26097,7 +25806,7 @@
    }
   },
   {
-   "seq": 1363,
+   "seq": 1362,
    "bus": {
     "id": "sbstc-digha-salar-0",
     "bus_name": "SBSTC Digha-Salar",
@@ -26156,7 +25865,7 @@
    }
   },
   {
-   "seq": 1364,
+   "seq": 1363,
    "bus": {
     "id": "sbstc-salar-digha-0",
     "bus_name": "SBSTC Salar-Digha",
@@ -26215,7 +25924,7 @@
    }
   },
   {
-   "seq": 1365,
+   "seq": 1364,
    "bus": {
     "id": "sbstc-digha-durgapur-0",
     "bus_name": "SBSTC Digha-Durgapur",
@@ -26310,7 +26019,7 @@
    }
   },
   {
-   "seq": 1366,
+   "seq": 1365,
    "bus": {
     "id": "sbstc-durgapur-digha-0",
     "bus_name": "SBSTC Durgapur-Digha",
@@ -26405,7 +26114,7 @@
    }
   },
   {
-   "seq": 1367,
+   "seq": 1366,
    "bus": {
     "id": "sbstc-digha-kirnahar-0",
     "bus_name": "SBSTC Digha-Kirnahar",
@@ -26470,7 +26179,7 @@
    }
   },
   {
-   "seq": 1368,
+   "seq": 1367,
    "bus": {
     "id": "sbstc-kirnahar-digha-0",
     "bus_name": "SBSTC Kirnahar-Digha",
@@ -26535,7 +26244,7 @@
    }
   },
   {
-   "seq": 1369,
+   "seq": 1368,
    "bus": {
     "id": "sbstc-digha-lalgola-0",
     "bus_name": "SBSTC Digha-Lalgola",
@@ -26642,7 +26351,7 @@
    }
   },
   {
-   "seq": 1370,
+   "seq": 1369,
    "bus": {
     "id": "sbstc-lalgola-digha-0",
     "bus_name": "SBSTC Lalgola-Digha",
@@ -26749,7 +26458,7 @@
    }
   },
   {
-   "seq": 1371,
+   "seq": 1370,
    "bus": {
     "id": "sbstc-digha-falta-0",
     "bus_name": "SBSTC Digha-Falta",
@@ -26793,7 +26502,7 @@
    }
   },
   {
-   "seq": 1372,
+   "seq": 1371,
    "bus": {
     "id": "sbstc-falta-digha-0",
     "bus_name": "SBSTC Falta-Digha",
@@ -26837,7 +26546,7 @@
    }
   },
   {
-   "seq": 1373,
+   "seq": 1372,
    "bus": {
     "id": "sbstc-digha-asansol-a-c-0",
     "bus_name": "SBSTC Digha-Asansol A.C. (AC)",
@@ -26944,7 +26653,7 @@
    }
   },
   {
-   "seq": 1374,
+   "seq": 1373,
    "bus": {
     "id": "sbstc-asansol-a-c-digha-0",
     "bus_name": "SBSTC Asansol A.C.-Digha (AC)",
@@ -27051,7 +26760,7 @@
    }
   },
   {
-   "seq": 1375,
+   "seq": 1374,
    "bus": {
     "id": "sbstc-digha-suri-0",
     "bus_name": "SBSTC Digha-Suri",
@@ -27095,7 +26804,7 @@
    }
   },
   {
-   "seq": 1376,
+   "seq": 1375,
    "bus": {
     "id": "sbstc-digha-suri-1",
     "bus_name": "SBSTC Digha-Suri",
@@ -27139,7 +26848,7 @@
    }
   },
   {
-   "seq": 1377,
+   "seq": 1376,
    "bus": {
     "id": "sbstc-suri-digha-0",
     "bus_name": "SBSTC Suri-Digha",
@@ -27183,7 +26892,7 @@
    }
   },
   {
-   "seq": 1378,
+   "seq": 1377,
    "bus": {
     "id": "sbstc-suri-digha-1",
     "bus_name": "SBSTC Suri-Digha",
@@ -27227,7 +26936,7 @@
    }
   },
   {
-   "seq": 1379,
+   "seq": 1378,
    "bus": {
     "id": "sbstc-falta-digha-1",
     "bus_name": "SBSTC Falta-Digha",
@@ -27271,7 +26980,7 @@
    }
   },
   {
-   "seq": 1380,
+   "seq": 1379,
    "bus": {
     "id": "sbstc-digha-baruipur-a-c-0",
     "bus_name": "SBSTC Digha-Baruipur A.C (AC)",
@@ -27336,7 +27045,7 @@
    }
   },
   {
-   "seq": 1381,
+   "seq": 1380,
    "bus": {
     "id": "sbstc-baruipur-a-c-digha-0",
     "bus_name": "SBSTC Baruipur A.C-Digha (AC)",
@@ -27401,7 +27110,7 @@
    }
   },
   {
-   "seq": 1382,
+   "seq": 1381,
    "bus": {
     "id": "sbstc-digha-thakurpukur-0",
     "bus_name": "SBSTC Digha-Thakurpukur",
@@ -27496,7 +27205,7 @@
    }
   },
   {
-   "seq": 1383,
+   "seq": 1382,
    "bus": {
     "id": "sbstc-digha-thakurpukur-1",
     "bus_name": "SBSTC Digha-Thakurpukur",
@@ -27591,7 +27300,7 @@
    }
   },
   {
-   "seq": 1384,
+   "seq": 1383,
    "bus": {
     "id": "sbstc-thakurpukur-digha-0",
     "bus_name": "SBSTC Thakurpukur-Digha",
@@ -27686,7 +27395,7 @@
    }
   },
   {
-   "seq": 1385,
+   "seq": 1384,
    "bus": {
     "id": "sbstc-thakurpukur-digha-1",
     "bus_name": "SBSTC Thakurpukur-Digha",
@@ -27781,7 +27490,7 @@
    }
   },
   {
-   "seq": 1386,
+   "seq": 1385,
    "bus": {
     "id": "sbstc-digha-nandigram-0",
     "bus_name": "SBSTC Digha-Nandigram",
@@ -27852,7 +27561,7 @@
    }
   },
   {
-   "seq": 1387,
+   "seq": 1386,
    "bus": {
     "id": "sbstc-nandigram-digha-0",
     "bus_name": "SBSTC Nandigram-Digha",
@@ -27923,7 +27632,7 @@
    }
   },
   {
-   "seq": 1388,
+   "seq": 1387,
    "bus": {
     "id": "sbstc-digha-garia-0",
     "bus_name": "SBSTC Digha-Garia",
@@ -27947,259 +27656,223 @@
      {
       "no": 2,
       "name": "Old Digha",
-      "up_time": "5:25 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 3,
       "name": "Ramnagar",
-      "up_time": "5:35 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 4,
       "name": "Balisai",
-      "up_time": "5:40 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 5,
       "name": "Chaulkhola",
-      "up_time": "5:50 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 6,
       "name": "Pichabani",
-      "up_time": "5:55 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 7,
       "name": "Contai",
-      "up_time": "6:00 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 8,
       "name": "Nachinda",
-      "up_time": "6:10 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 9,
       "name": "Heria",
-      "up_time": "6:15 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 10,
       "name": "Bazkul",
-      "up_time": "6:25 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 11,
       "name": "Chandipur",
-      "up_time": "6:30 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 12,
       "name": "Norghat",
-      "up_time": "6:35 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 13,
       "name": "Nandakumar",
-      "up_time": "6:45 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 14,
       "name": "Nimtauri",
-      "up_time": "6:50 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 15,
       "name": "Radhamoni",
-      "up_time": "7:00 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 16,
       "name": "Mecheda",
-      "up_time": "7:05 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 17,
       "name": "Kolaghat",
-      "up_time": "7:10 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 18,
       "name": "Bagnan",
-      "up_time": "7:20 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 19,
       "name": "Uluberia Checkpost",
-      "up_time": "7:25 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 20,
       "name": "Panchla",
-      "up_time": "7:35 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 21,
       "name": "Ranihati",
-      "up_time": "7:40 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 22,
       "name": "Dhulagarh",
-      "up_time": "7:50 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 23,
       "name": "Santragachi",
-      "up_time": "7:55 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 24,
       "name": "Vidyasagar Setu Toll Plaza",
-      "up_time": "8:00 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 25,
       "name": "2nd Hooghly Bridge",
-      "up_time": "8:10 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 26,
       "name": "Esplanade",
-      "up_time": "8:15 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 27,
       "name": "Park Street",
-      "up_time": "8:25 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 28,
       "name": "Exide",
-      "up_time": "8:30 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 29,
       "name": "Bhowanipore",
-      "up_time": "8:35 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 30,
       "name": "Hazra",
-      "up_time": "8:45 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 31,
       "name": "Kalighat",
-      "up_time": "8:50 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 32,
       "name": "Rashbehari",
-      "up_time": "9:00 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 33,
       "name": "Tollygunge",
-      "up_time": "9:05 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 34,
       "name": "Ranikuthi",
-      "up_time": "9:10 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 35,
       "name": "Netaji Nagar",
-      "up_time": "9:20 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 36,
       "name": "Bansdroni",
-      "up_time": "9:25 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 37,
       "name": "Naktala",
-      "up_time": "9:35 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 38,
       "name": "Garia",
-      "up_time": "9:40 AM",
+      "up_time": "",
       "down_time": ""
      }
     ],
@@ -28213,7 +27886,7 @@
    }
   },
   {
-   "seq": 1389,
+   "seq": 1388,
    "bus": {
     "id": "sbstc-digha-garia-1",
     "bus_name": "SBSTC Digha-Garia",
@@ -28237,259 +27910,223 @@
      {
       "no": 2,
       "name": "Old Digha",
-      "up_time": "9:30 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 3,
       "name": "Ramnagar",
-      "up_time": "9:40 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 4,
       "name": "Balisai",
-      "up_time": "9:45 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 5,
       "name": "Chaulkhola",
-      "up_time": "9:55 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 6,
       "name": "Pichabani",
-      "up_time": "10:00 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 7,
       "name": "Contai",
-      "up_time": "10:05 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 8,
       "name": "Nachinda",
-      "up_time": "10:15 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 9,
       "name": "Heria",
-      "up_time": "10:20 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 10,
       "name": "Bazkul",
-      "up_time": "10:30 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 11,
       "name": "Chandipur",
-      "up_time": "10:35 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 12,
       "name": "Norghat",
-      "up_time": "10:40 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 13,
       "name": "Nandakumar",
-      "up_time": "10:50 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 14,
       "name": "Nimtauri",
-      "up_time": "10:55 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 15,
       "name": "Radhamoni",
-      "up_time": "11:05 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 16,
       "name": "Mecheda",
-      "up_time": "11:10 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 17,
       "name": "Kolaghat",
-      "up_time": "11:15 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 18,
       "name": "Bagnan",
-      "up_time": "11:25 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 19,
       "name": "Uluberia Checkpost",
-      "up_time": "11:30 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 20,
       "name": "Panchla",
-      "up_time": "11:40 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 21,
       "name": "Ranihati",
-      "up_time": "11:45 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 22,
       "name": "Dhulagarh",
-      "up_time": "11:55 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 23,
       "name": "Santragachi",
-      "up_time": "12:00 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 24,
       "name": "Vidyasagar Setu Toll Plaza",
-      "up_time": "12:05 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 25,
       "name": "2nd Hooghly Bridge",
-      "up_time": "12:15 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 26,
       "name": "Esplanade",
-      "up_time": "12:20 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 27,
       "name": "Park Street",
-      "up_time": "12:30 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 28,
       "name": "Exide",
-      "up_time": "12:35 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 29,
       "name": "Bhowanipore",
-      "up_time": "12:40 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 30,
       "name": "Hazra",
-      "up_time": "12:50 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 31,
       "name": "Kalighat",
-      "up_time": "12:55 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 32,
       "name": "Rashbehari",
-      "up_time": "1:05 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 33,
       "name": "Tollygunge",
-      "up_time": "1:10 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 34,
       "name": "Ranikuthi",
-      "up_time": "1:15 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 35,
       "name": "Netaji Nagar",
-      "up_time": "1:25 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 36,
       "name": "Bansdroni",
-      "up_time": "1:30 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 37,
       "name": "Naktala",
-      "up_time": "1:40 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 38,
       "name": "Garia",
-      "up_time": "1:45 PM",
+      "up_time": "",
       "down_time": ""
      }
     ],
@@ -28503,7 +28140,7 @@
    }
   },
   {
-   "seq": 1390,
+   "seq": 1389,
    "bus": {
     "id": "sbstc-digha-garia-2",
     "bus_name": "SBSTC Digha-Garia",
@@ -28527,259 +28164,223 @@
      {
       "no": 2,
       "name": "Old Digha",
-      "up_time": "12:55 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 3,
       "name": "Ramnagar",
-      "up_time": "1:05 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 4,
       "name": "Balisai",
-      "up_time": "1:10 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 5,
       "name": "Chaulkhola",
-      "up_time": "1:20 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 6,
       "name": "Pichabani",
-      "up_time": "1:25 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 7,
       "name": "Contai",
-      "up_time": "1:30 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 8,
       "name": "Nachinda",
-      "up_time": "1:40 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 9,
       "name": "Heria",
-      "up_time": "1:45 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 10,
       "name": "Bazkul",
-      "up_time": "1:55 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 11,
       "name": "Chandipur",
-      "up_time": "2:00 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 12,
       "name": "Norghat",
-      "up_time": "2:05 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 13,
       "name": "Nandakumar",
-      "up_time": "2:15 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 14,
       "name": "Nimtauri",
-      "up_time": "2:20 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 15,
       "name": "Radhamoni",
-      "up_time": "2:30 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 16,
       "name": "Mecheda",
-      "up_time": "2:35 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 17,
       "name": "Kolaghat",
-      "up_time": "2:40 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 18,
       "name": "Bagnan",
-      "up_time": "2:50 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 19,
       "name": "Uluberia Checkpost",
-      "up_time": "2:55 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 20,
       "name": "Panchla",
-      "up_time": "3:05 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 21,
       "name": "Ranihati",
-      "up_time": "3:10 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 22,
       "name": "Dhulagarh",
-      "up_time": "3:20 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 23,
       "name": "Santragachi",
-      "up_time": "3:25 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 24,
       "name": "Vidyasagar Setu Toll Plaza",
-      "up_time": "3:30 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 25,
       "name": "2nd Hooghly Bridge",
-      "up_time": "3:40 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 26,
       "name": "Esplanade",
-      "up_time": "3:45 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 27,
       "name": "Park Street",
-      "up_time": "3:55 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 28,
       "name": "Exide",
-      "up_time": "4:00 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 29,
       "name": "Bhowanipore",
-      "up_time": "4:05 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 30,
       "name": "Hazra",
-      "up_time": "4:15 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 31,
       "name": "Kalighat",
-      "up_time": "4:20 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 32,
       "name": "Rashbehari",
-      "up_time": "4:30 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 33,
       "name": "Tollygunge",
-      "up_time": "4:35 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 34,
       "name": "Ranikuthi",
-      "up_time": "4:40 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 35,
       "name": "Netaji Nagar",
-      "up_time": "4:50 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 36,
       "name": "Bansdroni",
-      "up_time": "4:55 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 37,
       "name": "Naktala",
-      "up_time": "5:05 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 38,
       "name": "Garia",
-      "up_time": "5:10 PM",
+      "up_time": "",
       "down_time": ""
      }
     ],
@@ -28793,7 +28394,7 @@
    }
   },
   {
-   "seq": 1391,
+   "seq": 1390,
    "bus": {
     "id": "sbstc-digha-garia-3",
     "bus_name": "SBSTC Digha-Garia",
@@ -28817,259 +28418,223 @@
      {
       "no": 2,
       "name": "Old Digha",
-      "up_time": "2:45 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 3,
       "name": "Ramnagar",
-      "up_time": "2:55 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 4,
       "name": "Balisai",
-      "up_time": "3:00 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 5,
       "name": "Chaulkhola",
-      "up_time": "3:10 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 6,
       "name": "Pichabani",
-      "up_time": "3:15 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 7,
       "name": "Contai",
-      "up_time": "3:20 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 8,
       "name": "Nachinda",
-      "up_time": "3:30 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 9,
       "name": "Heria",
-      "up_time": "3:35 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 10,
       "name": "Bazkul",
-      "up_time": "3:45 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 11,
       "name": "Chandipur",
-      "up_time": "3:50 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 12,
       "name": "Norghat",
-      "up_time": "3:55 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 13,
       "name": "Nandakumar",
-      "up_time": "4:05 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 14,
       "name": "Nimtauri",
-      "up_time": "4:10 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 15,
       "name": "Radhamoni",
-      "up_time": "4:20 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 16,
       "name": "Mecheda",
-      "up_time": "4:25 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 17,
       "name": "Kolaghat",
-      "up_time": "4:30 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 18,
       "name": "Bagnan",
-      "up_time": "4:40 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 19,
       "name": "Uluberia Checkpost",
-      "up_time": "4:45 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 20,
       "name": "Panchla",
-      "up_time": "4:55 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 21,
       "name": "Ranihati",
-      "up_time": "5:00 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 22,
       "name": "Dhulagarh",
-      "up_time": "5:10 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 23,
       "name": "Santragachi",
-      "up_time": "5:15 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 24,
       "name": "Vidyasagar Setu Toll Plaza",
-      "up_time": "5:20 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 25,
       "name": "2nd Hooghly Bridge",
-      "up_time": "5:30 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 26,
       "name": "Esplanade",
-      "up_time": "5:35 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 27,
       "name": "Park Street",
-      "up_time": "5:45 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 28,
       "name": "Exide",
-      "up_time": "5:50 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 29,
       "name": "Bhowanipore",
-      "up_time": "5:55 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 30,
       "name": "Hazra",
-      "up_time": "6:05 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 31,
       "name": "Kalighat",
-      "up_time": "6:10 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 32,
       "name": "Rashbehari",
-      "up_time": "6:20 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 33,
       "name": "Tollygunge",
-      "up_time": "6:25 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 34,
       "name": "Ranikuthi",
-      "up_time": "6:30 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 35,
       "name": "Netaji Nagar",
-      "up_time": "6:40 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 36,
       "name": "Bansdroni",
-      "up_time": "6:45 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 37,
       "name": "Naktala",
-      "up_time": "6:55 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 38,
       "name": "Garia",
-      "up_time": "7:00 PM",
+      "up_time": "",
       "down_time": ""
      }
     ],
@@ -29083,7 +28648,7 @@
    }
   },
   {
-   "seq": 1392,
+   "seq": 1391,
    "bus": {
     "id": "sbstc-digha-garia-4",
     "bus_name": "SBSTC Digha-Garia",
@@ -29107,259 +28672,223 @@
      {
       "no": 2,
       "name": "Old Digha",
-      "up_time": "4:05 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 3,
       "name": "Ramnagar",
-      "up_time": "4:15 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 4,
       "name": "Balisai",
-      "up_time": "4:20 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 5,
       "name": "Chaulkhola",
-      "up_time": "4:30 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 6,
       "name": "Pichabani",
-      "up_time": "4:35 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 7,
       "name": "Contai",
-      "up_time": "4:40 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 8,
       "name": "Nachinda",
-      "up_time": "4:50 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 9,
       "name": "Heria",
-      "up_time": "4:55 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 10,
       "name": "Bazkul",
-      "up_time": "5:05 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 11,
       "name": "Chandipur",
-      "up_time": "5:10 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 12,
       "name": "Norghat",
-      "up_time": "5:15 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 13,
       "name": "Nandakumar",
-      "up_time": "5:25 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 14,
       "name": "Nimtauri",
-      "up_time": "5:30 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 15,
       "name": "Radhamoni",
-      "up_time": "5:40 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 16,
       "name": "Mecheda",
-      "up_time": "5:45 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 17,
       "name": "Kolaghat",
-      "up_time": "5:50 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 18,
       "name": "Bagnan",
-      "up_time": "6:00 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 19,
       "name": "Uluberia Checkpost",
-      "up_time": "6:05 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 20,
       "name": "Panchla",
-      "up_time": "6:15 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 21,
       "name": "Ranihati",
-      "up_time": "6:20 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 22,
       "name": "Dhulagarh",
-      "up_time": "6:30 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 23,
       "name": "Santragachi",
-      "up_time": "6:35 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 24,
       "name": "Vidyasagar Setu Toll Plaza",
-      "up_time": "6:40 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 25,
       "name": "2nd Hooghly Bridge",
-      "up_time": "6:50 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 26,
       "name": "Esplanade",
-      "up_time": "6:55 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 27,
       "name": "Park Street",
-      "up_time": "7:05 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 28,
       "name": "Exide",
-      "up_time": "7:10 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 29,
       "name": "Bhowanipore",
-      "up_time": "7:15 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 30,
       "name": "Hazra",
-      "up_time": "7:25 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 31,
       "name": "Kalighat",
-      "up_time": "7:30 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 32,
       "name": "Rashbehari",
-      "up_time": "7:40 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 33,
       "name": "Tollygunge",
-      "up_time": "7:45 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 34,
       "name": "Ranikuthi",
-      "up_time": "7:50 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 35,
       "name": "Netaji Nagar",
-      "up_time": "8:00 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 36,
       "name": "Bansdroni",
-      "up_time": "8:05 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 37,
       "name": "Naktala",
-      "up_time": "8:15 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 38,
       "name": "Garia",
-      "up_time": "8:20 PM",
+      "up_time": "",
       "down_time": ""
      }
     ],
@@ -29373,7 +28902,7 @@
    }
   },
   {
-   "seq": 1393,
+   "seq": 1392,
    "bus": {
     "id": "sbstc-digha-garia-5",
     "bus_name": "SBSTC Digha-Garia",
@@ -29397,259 +28926,223 @@
      {
       "no": 2,
       "name": "Old Digha",
-      "up_time": "11:20 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 3,
       "name": "Ramnagar",
-      "up_time": "11:25 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 4,
       "name": "Balisai",
-      "up_time": "11:30 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 5,
       "name": "Chaulkhola",
-      "up_time": "11:35 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 6,
       "name": "Pichabani",
-      "up_time": "11:40 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 7,
       "name": "Contai",
-      "up_time": "11:45 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 8,
       "name": "Nachinda",
-      "up_time": "11:50 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 9,
       "name": "Heria",
-      "up_time": "11:55 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 10,
       "name": "Bazkul",
-      "up_time": "12:00 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 11,
       "name": "Chandipur",
-      "up_time": "12:05 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 12,
       "name": "Norghat",
-      "up_time": "12:10 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 13,
       "name": "Nandakumar",
-      "up_time": "12:15 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 14,
       "name": "Nimtauri",
-      "up_time": "12:20 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 15,
       "name": "Radhamoni",
-      "up_time": "12:25 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 16,
       "name": "Mecheda",
-      "up_time": "12:30 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 17,
       "name": "Kolaghat",
-      "up_time": "12:35 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 18,
       "name": "Bagnan",
-      "up_time": "12:40 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 19,
       "name": "Uluberia Checkpost",
-      "up_time": "12:45 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 20,
       "name": "Panchla",
-      "up_time": "12:50 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 21,
       "name": "Ranihati",
-      "up_time": "12:55 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 22,
       "name": "Dhulagarh",
-      "up_time": "1:00 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 23,
       "name": "Santragachi",
-      "up_time": "1:05 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 24,
       "name": "Vidyasagar Setu Toll Plaza",
-      "up_time": "1:10 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 25,
       "name": "2nd Hooghly Bridge",
-      "up_time": "1:15 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 26,
       "name": "Esplanade",
-      "up_time": "1:20 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 27,
       "name": "Park Street",
-      "up_time": "1:25 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 28,
       "name": "Exide",
-      "up_time": "1:30 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 29,
       "name": "Bhowanipore",
-      "up_time": "1:35 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 30,
       "name": "Hazra",
-      "up_time": "1:40 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 31,
       "name": "Kalighat",
-      "up_time": "1:45 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 32,
       "name": "Rashbehari",
-      "up_time": "1:50 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 33,
       "name": "Tollygunge",
-      "up_time": "1:55 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 34,
       "name": "Ranikuthi",
-      "up_time": "2:00 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 35,
       "name": "Netaji Nagar",
-      "up_time": "2:05 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 36,
       "name": "Bansdroni",
-      "up_time": "2:10 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 37,
       "name": "Naktala",
-      "up_time": "2:15 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 38,
       "name": "Garia",
-      "up_time": "2:20 AM",
+      "up_time": "",
       "down_time": ""
      }
     ],
@@ -29663,7 +29156,7 @@
    }
   },
   {
-   "seq": 1394,
+   "seq": 1393,
    "bus": {
     "id": "sbstc-garia-digha-0",
     "bus_name": "SBSTC Garia-Digha",
@@ -29764,7 +29257,7 @@
    }
   },
   {
-   "seq": 1395,
+   "seq": 1394,
    "bus": {
     "id": "sbstc-garia-digha-1",
     "bus_name": "SBSTC Garia-Digha",
@@ -29865,7 +29358,7 @@
    }
   },
   {
-   "seq": 1396,
+   "seq": 1395,
    "bus": {
     "id": "sbstc-garia-digha-2",
     "bus_name": "SBSTC Garia-Digha",
@@ -29966,7 +29459,7 @@
    }
   },
   {
-   "seq": 1397,
+   "seq": 1396,
    "bus": {
     "id": "sbstc-garia-digha-3",
     "bus_name": "SBSTC Garia-Digha",
@@ -30067,7 +29560,7 @@
    }
   },
   {
-   "seq": 1398,
+   "seq": 1397,
    "bus": {
     "id": "sbstc-garia-digha-4",
     "bus_name": "SBSTC Garia-Digha",
@@ -30168,7 +29661,7 @@
    }
   },
   {
-   "seq": 1399,
+   "seq": 1398,
    "bus": {
     "id": "sbstc-garia-digha-5",
     "bus_name": "SBSTC Garia-Digha",
@@ -30269,7 +29762,7 @@
    }
   },
   {
-   "seq": 1400,
+   "seq": 1399,
    "bus": {
     "id": "sbstc-digha-dhamakhali-0",
     "bus_name": "SBSTC Digha-Dhamakhali",
@@ -30352,7 +29845,7 @@
    }
   },
   {
-   "seq": 1401,
+   "seq": 1400,
    "bus": {
     "id": "sbstc-digha-dhamakhali-1",
     "bus_name": "SBSTC Digha-Dhamakhali",
@@ -30435,7 +29928,7 @@
    }
   },
   {
-   "seq": 1402,
+   "seq": 1401,
    "bus": {
     "id": "sbstc-dhamakhali-digha-0",
     "bus_name": "SBSTC Dhamakhali-Digha",
@@ -30518,7 +30011,7 @@
    }
   },
   {
-   "seq": 1403,
+   "seq": 1402,
    "bus": {
     "id": "sbstc-dhamakhali-digha-1",
     "bus_name": "SBSTC Dhamakhali-Digha",
@@ -30601,7 +30094,7 @@
    }
   },
   {
-   "seq": 1404,
+   "seq": 1403,
    "bus": {
     "id": "sbstc-digha-naihati-0",
     "bus_name": "SBSTC Digha-Naihati",
@@ -30660,7 +30153,7 @@
    }
   },
   {
-   "seq": 1405,
+   "seq": 1404,
    "bus": {
     "id": "sbstc-naihati-digha-0",
     "bus_name": "SBSTC Naihati-Digha",
@@ -30719,7 +30212,7 @@
    }
   },
   {
-   "seq": 1406,
+   "seq": 1405,
    "bus": {
     "id": "sbstc-digha-haldia-via-kolkata-0",
     "bus_name": "SBSTC Digha-Haldia Via-Kolkata",
@@ -30802,7 +30295,7 @@
    }
   },
   {
-   "seq": 1407,
+   "seq": 1406,
    "bus": {
     "id": "sbstc-digha-haldia-via-kolkata-1",
     "bus_name": "SBSTC Digha-Haldia Via-Kolkata",
@@ -30885,7 +30378,7 @@
    }
   },
   {
-   "seq": 1408,
+   "seq": 1407,
    "bus": {
     "id": "sbstc-haldia-via-kolkata-digha-0",
     "bus_name": "SBSTC Haldia Via-Kolkata-Digha",
@@ -30968,7 +30461,7 @@
    }
   },
   {
-   "seq": 1409,
+   "seq": 1408,
    "bus": {
     "id": "sbstc-haldia-via-kolkata-digha-1",
     "bus_name": "SBSTC Haldia Via-Kolkata-Digha",
@@ -31051,7 +30544,7 @@
    }
   },
   {
-   "seq": 1410,
+   "seq": 1409,
    "bus": {
     "id": "sbstc-midnapur-kolkata-0",
     "bus_name": "SBSTC Midnapur-Kolkata",
@@ -31122,7 +30615,7 @@
    }
   },
   {
-   "seq": 1411,
+   "seq": 1410,
    "bus": {
     "id": "sbstc-midnapur-kolkata-1",
     "bus_name": "SBSTC Midnapur-Kolkata",
@@ -31193,7 +30686,7 @@
    }
   },
   {
-   "seq": 1412,
+   "seq": 1411,
    "bus": {
     "id": "sbstc-midnapur-kolkata-2",
     "bus_name": "SBSTC Midnapur-Kolkata",
@@ -31264,7 +30757,7 @@
    }
   },
   {
-   "seq": 1413,
+   "seq": 1412,
    "bus": {
     "id": "sbstc-midnapur-kolkata-3",
     "bus_name": "SBSTC Midnapur-Kolkata",
@@ -31335,7 +30828,7 @@
    }
   },
   {
-   "seq": 1414,
+   "seq": 1413,
    "bus": {
     "id": "sbstc-midnapur-kolkata-4",
     "bus_name": "SBSTC Midnapur-Kolkata",
@@ -31406,7 +30899,7 @@
    }
   },
   {
-   "seq": 1415,
+   "seq": 1414,
    "bus": {
     "id": "sbstc-midnapur-kolkata-5",
     "bus_name": "SBSTC Midnapur-Kolkata",
@@ -31477,7 +30970,7 @@
    }
   },
   {
-   "seq": 1416,
+   "seq": 1415,
    "bus": {
     "id": "sbstc-kolkata-midnapur-0",
     "bus_name": "SBSTC Kolkata-Midnapur",
@@ -31548,7 +31041,7 @@
    }
   },
   {
-   "seq": 1417,
+   "seq": 1416,
    "bus": {
     "id": "sbstc-kolkata-midnapur-1",
     "bus_name": "SBSTC Kolkata-Midnapur",
@@ -31619,7 +31112,7 @@
    }
   },
   {
-   "seq": 1418,
+   "seq": 1417,
    "bus": {
     "id": "sbstc-kolkata-midnapur-2",
     "bus_name": "SBSTC Kolkata-Midnapur",
@@ -31690,7 +31183,7 @@
    }
   },
   {
-   "seq": 1419,
+   "seq": 1418,
    "bus": {
     "id": "sbstc-kolkata-midnapur-3",
     "bus_name": "SBSTC Kolkata-Midnapur",
@@ -31761,7 +31254,7 @@
    }
   },
   {
-   "seq": 1420,
+   "seq": 1419,
    "bus": {
     "id": "sbstc-kolkata-midnapur-4",
     "bus_name": "SBSTC Kolkata-Midnapur",
@@ -31832,7 +31325,7 @@
    }
   },
   {
-   "seq": 1421,
+   "seq": 1420,
    "bus": {
     "id": "sbstc-kolkata-midnapur-5",
     "bus_name": "SBSTC Kolkata-Midnapur",
@@ -31903,7 +31396,7 @@
    }
   },
   {
-   "seq": 1422,
+   "seq": 1421,
    "bus": {
     "id": "sbstc-midnapur-karunamoyee-0",
     "bus_name": "SBSTC Midnapur-Karunamoyee",
@@ -31961,7 +31454,7 @@
    }
   },
   {
-   "seq": 1423,
+   "seq": 1422,
    "bus": {
     "id": "sbstc-midnapur-karunamoyee-1",
     "bus_name": "SBSTC Midnapur-Karunamoyee",
@@ -32038,7 +31531,7 @@
    }
   },
   {
-   "seq": 1424,
+   "seq": 1423,
    "bus": {
     "id": "sbstc-karunamoyee-midnapur-0",
     "bus_name": "SBSTC Karunamoyee-Midnapur",
@@ -32115,7 +31608,7 @@
    }
   },
   {
-   "seq": 1425,
+   "seq": 1424,
    "bus": {
     "id": "sbstc-karunamoyee-midnapur-1",
     "bus_name": "SBSTC Karunamoyee-Midnapur",
@@ -32192,7 +31685,7 @@
    }
   },
   {
-   "seq": 1426,
+   "seq": 1425,
    "bus": {
     "id": "sbstc-midnapur-kharika-mathani-0",
     "bus_name": "SBSTC Midnapur-Kharika Mathani",
@@ -32236,7 +31729,7 @@
    }
   },
   {
-   "seq": 1427,
+   "seq": 1426,
    "bus": {
     "id": "sbstc-kharika-mathani-midnapur-0",
     "bus_name": "SBSTC Kharika Mathani-Midnapur",
@@ -32280,7 +31773,7 @@
    }
   },
   {
-   "seq": 1428,
+   "seq": 1427,
    "bus": {
     "id": "sbstc-midnapur-namkhana-0",
     "bus_name": "SBSTC Midnapur-Namkhana",
@@ -32345,7 +31838,7 @@
    }
   },
   {
-   "seq": 1429,
+   "seq": 1428,
    "bus": {
     "id": "sbstc-namkhana-midnapur-0",
     "bus_name": "SBSTC Namkhana-Midnapur",
@@ -32410,7 +31903,7 @@
    }
   },
   {
-   "seq": 1430,
+   "seq": 1429,
    "bus": {
     "id": "sbstc-midnapur-dhamakhali-0",
     "bus_name": "SBSTC Midnapur-Dhamakhali",
@@ -32481,7 +31974,7 @@
    }
   },
   {
-   "seq": 1431,
+   "seq": 1430,
    "bus": {
     "id": "sbstc-midnapur-dhamakhali-1",
     "bus_name": "SBSTC Midnapur-Dhamakhali",
@@ -32552,7 +32045,7 @@
    }
   },
   {
-   "seq": 1432,
+   "seq": 1431,
    "bus": {
     "id": "sbstc-dhamakhali-midnapur-0",
     "bus_name": "SBSTC Dhamakhali-Midnapur",
@@ -32623,7 +32116,7 @@
    }
   },
   {
-   "seq": 1433,
+   "seq": 1432,
    "bus": {
     "id": "sbstc-dhamakhali-midnapur-1",
     "bus_name": "SBSTC Dhamakhali-Midnapur",
@@ -32694,7 +32187,7 @@
    }
   },
   {
-   "seq": 1434,
+   "seq": 1433,
    "bus": {
     "id": "sbstc-midnapur-mohar-0",
     "bus_name": "SBSTC Midnapur-Mohar",
@@ -32738,7 +32231,7 @@
    }
   },
   {
-   "seq": 1435,
+   "seq": 1434,
    "bus": {
     "id": "sbstc-mohar-midnapur-0",
     "bus_name": "SBSTC Mohar-Midnapur",
@@ -32782,7 +32275,7 @@
    }
   },
   {
-   "seq": 1436,
+   "seq": 1435,
    "bus": {
     "id": "sbstc-midnapur-indus-via-kolkata-0",
     "bus_name": "SBSTC Midnapur-Indus Via-Kolkata",
@@ -32853,7 +32346,7 @@
    }
   },
   {
-   "seq": 1437,
+   "seq": 1436,
    "bus": {
     "id": "sbstc-indus-via-kolkata-midnapur-0",
     "bus_name": "SBSTC Indus Via-Kolkata-Midnapur",
@@ -32924,7 +32417,7 @@
    }
   },
   {
-   "seq": 1438,
+   "seq": 1437,
    "bus": {
     "id": "sbstc-haldia-kolkata-1",
     "bus_name": "SBSTC Haldia-Kolkata",
@@ -33007,7 +32500,7 @@
    }
   },
   {
-   "seq": 1439,
+   "seq": 1438,
    "bus": {
     "id": "sbstc-haldia-kolkata-2",
     "bus_name": "SBSTC Haldia-Kolkata",
@@ -33090,7 +32583,7 @@
    }
   },
   {
-   "seq": 1440,
+   "seq": 1439,
    "bus": {
     "id": "sbstc-haldia-kolkata-3",
     "bus_name": "SBSTC Haldia-Kolkata",
@@ -33173,7 +32666,7 @@
    }
   },
   {
-   "seq": 1441,
+   "seq": 1440,
    "bus": {
     "id": "sbstc-haldia-kolkata-4",
     "bus_name": "SBSTC Haldia-Kolkata",
@@ -33256,7 +32749,7 @@
    }
   },
   {
-   "seq": 1442,
+   "seq": 1441,
    "bus": {
     "id": "sbstc-haldia-kolkata-5",
     "bus_name": "SBSTC Haldia-Karunamoyee",
@@ -33314,7 +32807,7 @@
    }
   },
   {
-   "seq": 1443,
+   "seq": 1442,
    "bus": {
     "id": "sbstc-haldia-kolkata-6",
     "bus_name": "SBSTC Haldia-Kolkata",
@@ -33397,7 +32890,7 @@
    }
   },
   {
-   "seq": 1444,
+   "seq": 1443,
    "bus": {
     "id": "sbstc-haldia-kolkata-7",
     "bus_name": "SBSTC Haldia-Kolkata",
@@ -33480,7 +32973,7 @@
    }
   },
   {
-   "seq": 1445,
+   "seq": 1444,
    "bus": {
     "id": "sbstc-haldia-kolkata-8",
     "bus_name": "SBSTC Haldia-Falta (Nonstop)",
@@ -33524,7 +33017,7 @@
    }
   },
   {
-   "seq": 1446,
+   "seq": 1445,
    "bus": {
     "id": "sbstc-haldia-kolkata-9",
     "bus_name": "SBSTC Haldia-Kolkata",
@@ -33607,7 +33100,7 @@
    }
   },
   {
-   "seq": 1447,
+   "seq": 1446,
    "bus": {
     "id": "sbstc-haldia-kolkata-10",
     "bus_name": "SBSTC Haldia-Kolkata",
@@ -33690,7 +33183,7 @@
    }
   },
   {
-   "seq": 1448,
+   "seq": 1447,
    "bus": {
     "id": "sbstc-haldia-kolkata-11",
     "bus_name": "SBSTC Haldia-Kolkata",
@@ -33773,7 +33266,7 @@
    }
   },
   {
-   "seq": 1449,
+   "seq": 1448,
    "bus": {
     "id": "sbstc-kolkata-haldia-2",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -33856,7 +33349,7 @@
    }
   },
   {
-   "seq": 1450,
+   "seq": 1449,
    "bus": {
     "id": "sbstc-kolkata-haldia-3",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -33939,7 +33432,7 @@
    }
   },
   {
-   "seq": 1451,
+   "seq": 1450,
    "bus": {
     "id": "sbstc-kolkata-haldia-4",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -34022,7 +33515,7 @@
    }
   },
   {
-   "seq": 1452,
+   "seq": 1451,
    "bus": {
     "id": "sbstc-kolkata-haldia-5",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -34105,7 +33598,7 @@
    }
   },
   {
-   "seq": 1453,
+   "seq": 1452,
    "bus": {
     "id": "sbstc-kolkata-haldia-6",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -34188,7 +33681,7 @@
    }
   },
   {
-   "seq": 1454,
+   "seq": 1453,
    "bus": {
     "id": "sbstc-kolkata-haldia-7",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -34271,7 +33764,7 @@
    }
   },
   {
-   "seq": 1455,
+   "seq": 1454,
    "bus": {
     "id": "sbstc-kolkata-haldia-8",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -34354,7 +33847,7 @@
    }
   },
   {
-   "seq": 1456,
+   "seq": 1455,
    "bus": {
     "id": "sbstc-kolkata-haldia-9",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -34437,7 +33930,7 @@
    }
   },
   {
-   "seq": 1457,
+   "seq": 1456,
    "bus": {
     "id": "sbstc-kolkata-haldia-10",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -34520,7 +34013,7 @@
    }
   },
   {
-   "seq": 1458,
+   "seq": 1457,
    "bus": {
     "id": "sbstc-kolkata-haldia-11",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -34603,7 +34096,7 @@
    }
   },
   {
-   "seq": 1459,
+   "seq": 1458,
    "bus": {
     "id": "sbstc-kolkata-haldia-12",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -34686,7 +34179,7 @@
    }
   },
   {
-   "seq": 3023,
+   "seq": 3022,
    "bus": {
     "id": "ktr-government-sbstc-katwa-to-asansol",
     "bus_name": "SBSTC Katwa to Asansol",
@@ -34824,7 +34317,7 @@
    }
   },
   {
-   "seq": 3024,
+   "seq": 3023,
    "bus": {
     "id": "ktr-government-sbstc-katwa-to-asansol-1",
     "bus_name": "SBSTC Katwa to Asansol",
@@ -34962,7 +34455,7 @@
    }
   },
   {
-   "seq": 3025,
+   "seq": 3024,
    "bus": {
     "id": "ktr-government-sbstc-asansol-to-nabadwip",
     "bus_name": "SBSTC Asansol to Nabadwip",
@@ -35136,7 +34629,7 @@
    }
   },
   {
-   "seq": 3026,
+   "seq": 3025,
    "bus": {
     "id": "ktr-government-sbstc-asansol-to-nabadwip-1",
     "bus_name": "SBSTC Asansol to Nabadwip",
@@ -35310,7 +34803,7 @@
    }
   },
   {
-   "seq": 3849,
+   "seq": 3848,
    "bus": {
     "id": "wbbus-in-sbstc-durgapur-city-center-purulia-4312",
     "bus_name": "SBSTC Durgapur-Purulia",
@@ -35382,42 +34875,32 @@
      {
       "no": 10,
       "name": "Hura",
-      "up_time": "12:30 PM",
-      "down_time": "3:15 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 11,
       "name": "Lalpur",
-      "up_time": "12:40 PM",
-      "down_time": "3:20 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 12,
       "name": "Lakshanpur",
-      "up_time": "12:50 PM",
-      "down_time": "3:25 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 13,
       "name": "Ladhurka",
-      "up_time": "1:05 PM",
-      "down_time": "3:30 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 14,
       "name": "Joynagar",
-      "up_time": "1:20 PM",
-      "down_time": "3:35 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 15,
@@ -35433,7 +34916,7 @@
    }
   },
   {
-   "seq": 3850,
+   "seq": 3849,
    "bus": {
     "id": "wbbus-in-sbstc-durgapur-city-center-gopiballabpur-4313",
     "bus_name": "SBSTC Durgapur-Gopiballabpur",
@@ -35463,18 +34946,14 @@
      {
       "no": 3,
       "name": "Barjora",
-      "up_time": "6:05 AM",
-      "down_time": "5:05 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 4,
       "name": "Beliator",
-      "up_time": "6:25 AM",
-      "down_time": "5:10 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 5,
@@ -35485,26 +34964,20 @@
      {
       "no": 6,
       "name": "Dhaldanga",
-      "up_time": "7:00 AM",
-      "down_time": "4:20 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 7,
       "name": "Nutangram",
-      "up_time": "7:10 AM",
-      "down_time": "4:25 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 8,
       "name": "Ratanpur",
-      "up_time": "7:20 AM",
-      "down_time": "4:30 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 9,
@@ -35515,25 +34988,20 @@
      {
       "no": 10,
       "name": "Simlapal",
-      "up_time": "7:45 AM",
-      "down_time": "3:35 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 11,
       "name": "Bikrampur",
-      "up_time": "8:00 AM",
-      "down_time": "3:40 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 12,
       "name": "P More",
       "up_time": "8:10 AM",
-      "down_time": "3:45 PM",
-      "is_est_down": true
+      "down_time": ""
      },
      {
       "no": 13,
@@ -35544,18 +35012,14 @@
      {
       "no": 14,
       "name": "Phulkushma",
-      "up_time": "8:40 AM",
-      "down_time": "3:05 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 15,
       "name": "Mandalkuli",
-      "up_time": "8:55 AM",
-      "down_time": "3:10 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 16,
@@ -35566,34 +35030,26 @@
      {
       "no": 17,
       "name": "Kanko",
-      "up_time": "9:20 AM",
-      "down_time": "2:00 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 18,
       "name": "Binpur",
-      "up_time": "9:35 AM",
-      "down_time": "2:05 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 19,
       "name": "Andharia",
-      "up_time": "9:45 AM",
-      "down_time": "2:10 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 20,
       "name": "Dahijuri",
-      "up_time": "10:00 AM",
-      "down_time": "2:15 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 21,
@@ -35604,34 +35060,26 @@
      {
       "no": 22,
       "name": "Lodhasuli",
-      "up_time": "10:25 AM",
-      "down_time": "12:55 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 23,
       "name": "Fekoghat",
-      "up_time": "10:35 AM",
-      "down_time": "1:00 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 24,
       "name": "Tapsia",
-      "up_time": "10:50 AM",
-      "down_time": "1:05 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 25,
       "name": "Rontua",
-      "up_time": "11:00 AM",
-      "down_time": "1:10 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 26,
@@ -35647,7 +35095,7 @@
    }
   },
   {
-   "seq": 3851,
+   "seq": 3850,
    "bus": {
     "id": "wbbus-in-sbstc-jhargram-durgapur-city-center-4314",
     "bus_name": "SBSTC",
@@ -35723,7 +35171,7 @@
    }
   },
   {
-   "seq": 3852,
+   "seq": 3851,
    "bus": {
     "id": "wbbus-in-sbstc-bankura-kolkata-esplanade-4315",
     "bus_name": "SBSTC",
@@ -35794,7 +35242,7 @@
    }
   },
   {
-   "seq": 3853,
+   "seq": 3852,
    "bus": {
     "id": "wbbus-in-sbstc-arambagh-purulia-4316",
     "bus_name": "SBSTC",
@@ -35859,7 +35307,7 @@
    }
   },
   {
-   "seq": 3854,
+   "seq": 3853,
    "bus": {
     "id": "wbbus-in-sbstc-purulia-durgapur-station-4317",
     "bus_name": "SBSTC",
@@ -35920,7 +35368,7 @@
    }
   },
   {
-   "seq": 3855,
+   "seq": 3854,
    "bus": {
     "id": "wbbus-in-sbstc-bankura-asansol-4318",
     "bus_name": "SBSTC",
@@ -35979,7 +35427,7 @@
    }
   },
   {
-   "seq": 3856,
+   "seq": 3855,
    "bus": {
     "id": "wbbus-in-sbstc-bardhaman-manbazar-4319",
     "bus_name": "SBSTC",
@@ -36038,7 +35486,7 @@
    }
   },
   {
-   "seq": 3857,
+   "seq": 3856,
    "bus": {
     "id": "wbbus-in-sbstc-bolpur-digha-4320",
     "bus_name": "SBSTC Bolpur-Digha",
@@ -36062,23 +35510,20 @@
      {
       "no": 2,
       "name": "Rajatpur",
-      "up_time": "5:40 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 3,
       "name": "Bhedia",
-      "up_time": "5:50 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 4,
       "name": "Gobindapur",
-      "up_time": "6:00 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 5,
@@ -36089,9 +35534,8 @@
      {
       "no": 6,
       "name": "Haldi",
-      "up_time": "6:45 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 7,
@@ -36102,72 +35546,62 @@
      {
       "no": 8,
       "name": "Bardhaman Rail Station",
-      "up_time": "7:30 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 9,
       "name": "Bardhaman Alisha Bus Stand",
-      "up_time": "7:35 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 10,
       "name": "Telipukur",
-      "up_time": "7:45 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 11,
       "name": "Bankura More",
-      "up_time": "7:55 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 12,
       "name": "Seherabazar",
-      "up_time": "8:00 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 13,
       "name": "Moglamari",
-      "up_time": "8:10 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 14,
       "name": "Mirepota",
-      "up_time": "8:15 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 15,
       "name": "Uchalan",
-      "up_time": "8:25 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 16,
       "name": "Bulchandpur",
-      "up_time": "8:35 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 17,
       "name": "Naisharai",
-      "up_time": "8:40 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 18,
@@ -36178,206 +35612,163 @@
      {
       "no": 19,
       "name": "Goghat",
-      "up_time": "5:20 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 20,
       "name": "Kamarpukur",
-      "up_time": "5:25 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 21,
       "name": "Ramjibanpur",
-      "up_time": "5:30 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 22,
       "name": "Srinagar",
-      "up_time": "5:35 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 23,
       "name": "Jara",
-      "up_time": "5:40 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 24,
       "name": "Khirpai",
-      "up_time": "5:45 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 25,
       "name": "Radhanagar",
-      "up_time": "5:50 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 26,
       "name": "Ghatal",
-      "up_time": "5:55 AM",
-      "down_time": "11:40 AM",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": "11:40 AM"
      },
      {
       "no": 27,
       "name": "Daspur",
-      "up_time": "6:00 AM",
-      "down_time": "9:20 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 28,
       "name": "Mechogram",
-      "up_time": "6:05 AM",
-      "down_time": "9:25 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 29,
       "name": "Deulia Bazar",
-      "up_time": "6:10 AM",
-      "down_time": "9:30 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 30,
       "name": "Mecheda",
-      "up_time": "6:15 AM",
-      "down_time": "9:35 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 31,
       "name": "Radhamoni",
-      "up_time": "6:20 AM",
-      "down_time": "9:40 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 32,
       "name": "Nimtouri",
-      "up_time": "6:25 AM",
-      "down_time": "9:45 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 33,
       "name": "Nandakumar",
-      "up_time": "6:30 AM",
-      "down_time": "9:50 AM",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": "9:50 AM"
      },
      {
       "no": 34,
       "name": "Narghat",
-      "up_time": "6:35 AM",
-      "down_time": "6:35 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 35,
       "name": "Chandipur",
-      "up_time": "6:40 AM",
-      "down_time": "6:40 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 36,
       "name": "Bajkul",
-      "up_time": "6:45 AM",
-      "down_time": "6:45 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 37,
       "name": "Nachinda",
-      "up_time": "6:50 AM",
-      "down_time": "6:50 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 38,
       "name": "Contai",
-      "up_time": "6:55 AM",
-      "down_time": "6:55 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 39,
       "name": "Pichaboni",
-      "up_time": "7:00 AM",
-      "down_time": "7:00 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 40,
       "name": "Chaulkhola",
-      "up_time": "7:05 AM",
-      "down_time": "7:05 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 41,
       "name": "Balisai",
-      "up_time": "7:10 AM",
-      "down_time": "7:10 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 42,
       "name": "Ramnagar",
-      "up_time": "7:15 AM",
-      "down_time": "7:15 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 43,
       "name": "Old Digha",
-      "up_time": "7:20 AM",
-      "down_time": "7:20 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 44,
       "name": "New Digha",
-      "up_time": "7:25 AM",
-      "down_time": "7:25 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 45,
       "name": "Digha",
-      "up_time": "7:30 AM",
+      "up_time": "",
       "down_time": "7:30 AM"
      }
     ],
@@ -36388,7 +35779,7 @@
    }
   },
   {
-   "seq": 3858,
+   "seq": 3857,
    "bus": {
     "id": "wbbus-in-sbstc-kharagpur-manbazar-4321",
     "bus_name": "SBSTC Kharagpur-Manbazar",
@@ -36412,10 +35803,8 @@
      {
       "no": 2,
       "name": "Kharagpur Chowringhee",
-      "up_time": "6:30 AM",
-      "down_time": "5:55 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 3,
@@ -36426,18 +35815,14 @@
      {
       "no": 4,
       "name": "Bhadutala",
-      "up_time": "7:10 AM",
-      "down_time": "5:00 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 5,
       "name": "Godapiashal",
-      "up_time": "7:20 AM",
-      "down_time": "5:05 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 6,
@@ -36448,10 +35833,8 @@
      {
       "no": 7,
       "name": "Sijua",
-      "up_time": "8:00 AM",
-      "down_time": "4:00 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 8,
@@ -36498,10 +35881,8 @@
      {
       "no": 15,
       "name": "Supur",
-      "up_time": "11:10 AM",
-      "down_time": "1:25 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 16,
@@ -36512,10 +35893,8 @@
      {
       "no": 17,
       "name": "Pairachali",
-      "up_time": "11:30 AM",
-      "down_time": "12:45 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 18,
@@ -36531,7 +35910,7 @@
    }
   },
   {
-   "seq": 3859,
+   "seq": 3858,
    "bus": {
     "id": "wbbus-in-sbstc-nabadwip-manbazar-4322",
     "bus_name": "SBSTC",
@@ -36596,7 +35975,7 @@
    }
   },
   {
-   "seq": 3860,
+   "seq": 3859,
    "bus": {
     "id": "wbbus-in-sbstc-baghmundi-kolkata-esplanade-4323",
     "bus_name": "SBSTC",
@@ -36661,7 +36040,7 @@
    }
   },
   {
-   "seq": 3861,
+   "seq": 3860,
    "bus": {
     "id": "wbbus-in-sbstc-bardhaman-purulia-4324",
     "bus_name": "SBSTC",
@@ -36720,7 +36099,7 @@
    }
   },
   {
-   "seq": 3862,
+   "seq": 3861,
    "bus": {
     "id": "wbbus-in-sbstc-purulia-ajodhya-hills-4325",
     "bus_name": "SBSTC",
@@ -36773,7 +36152,7 @@
    }
   },
   {
-   "seq": 3863,
+   "seq": 3862,
    "bus": {
     "id": "wbbus-in-sbstc-karunamoyee-bandwan-4326",
     "bus_name": "SBSTC",
@@ -36844,7 +36223,7 @@
    }
   },
   {
-   "seq": 3864,
+   "seq": 3863,
    "bus": {
     "id": "wbbus-in-sbstc-manbazar-durgapur-city-center-4327",
     "bus_name": "SBSTC",
@@ -36903,7 +36282,7 @@
    }
   },
   {
-   "seq": 3970,
+   "seq": 3969,
    "bus": {
     "id": "wbbustime-sbstc-bolpur-digha-bolpur-new-digha",
     "bus_name": "SBSTC BOLPUR-DIGHA",
@@ -36912,8 +36291,8 @@
     "bus_type": "Government - NON AC",
     "origin": "Bolpur",
     "destination": "New Digha",
-    "departure_time": "05:30 PM",
-    "arrival_time": "03:15 PM",
+    "departure_time": "5:30 PM",
+    "arrival_time": "3:15 PM",
     "contact_number": "Not Available !",
     "depot_name": "",
     "route": "Bolpur - New Digha",
@@ -36922,289 +36301,289 @@
       "no": 1,
       "name": "Bolpur",
       "up_time": "5:30 AM",
-      "down_time": "06:30 PM"
+      "down_time": "6:30 PM"
      },
      {
       "no": 2,
       "name": "Rajatpur",
-      "up_time": "05:45 AM",
-      "down_time": "06:15 PM"
+      "up_time": "5:45 AM",
+      "down_time": "6:15 PM"
      },
      {
       "no": 3,
       "name": "Bhedia",
-      "up_time": "05:55 AM",
-      "down_time": "06:05 PM"
+      "up_time": "5:55 AM",
+      "down_time": "6:05 PM"
      },
      {
       "no": 4,
       "name": "Guskara",
-      "up_time": "06:10 AM",
-      "down_time": "05:50 PM"
+      "up_time": "6:10 AM",
+      "down_time": "5:50 PM"
      },
      {
       "no": 5,
       "name": "Haldi",
-      "up_time": "06:30 AM",
-      "down_time": "05:30 PM"
+      "up_time": "6:30 AM",
+      "down_time": "5:30 PM"
      },
      {
       "no": 6,
       "name": "Bardhaman Nababhat",
-      "up_time": "06:45 AM",
-      "down_time": "05:15 PM"
+      "up_time": "6:45 AM",
+      "down_time": "5:15 PM"
      },
      {
       "no": 7,
       "name": "Bardhaman Station",
-      "up_time": "07:05 AM",
-      "down_time": "05:00 PM"
+      "up_time": "7:05 AM",
+      "down_time": "5:00 PM"
      },
      {
       "no": 8,
       "name": "Alisha",
-      "up_time": "07:25 AM",
-      "down_time": "03:10 PM"
+      "up_time": "7:25 AM",
+      "down_time": "3:10 PM"
      },
      {
       "no": 9,
       "name": "Bankura More",
-      "up_time": "07:45 AM",
-      "down_time": "02:50 PM"
+      "up_time": "7:45 AM",
+      "down_time": "2:50 PM"
      },
      {
       "no": 10,
       "name": "Badulia",
-      "up_time": "07:55 AM",
-      "down_time": "02:40 PM"
+      "up_time": "7:55 AM",
+      "down_time": "2:40 PM"
      },
      {
       "no": 11,
       "name": "Sehara Bazar",
-      "up_time": "08:05 AM",
-      "down_time": "02:30 PM"
+      "up_time": "8:05 AM",
+      "down_time": "2:30 PM"
      },
      {
       "no": 12,
       "name": "Moghalmari",
-      "up_time": "08:15 AM",
-      "down_time": "02:20 PM"
+      "up_time": "8:15 AM",
+      "down_time": "2:20 PM"
      },
      {
       "no": 13,
       "name": "Mirepota",
-      "up_time": "08:20 AM",
-      "down_time": "02:15 PM"
+      "up_time": "8:20 AM",
+      "down_time": "2:15 PM"
      },
      {
       "no": 14,
       "name": "Uchalan",
-      "up_time": "08:30 AM",
-      "down_time": "02:05 PM"
+      "up_time": "8:30 AM",
+      "down_time": "2:05 PM"
      },
      {
       "no": 15,
       "name": "Bulchand",
-      "up_time": "08:40 AM",
-      "down_time": "01:55 PM"
+      "up_time": "8:40 AM",
+      "down_time": "1:55 PM"
      },
      {
       "no": 16,
       "name": "Naisharai",
-      "up_time": "08:45 AM",
-      "down_time": "01:50 PM"
+      "up_time": "8:45 AM",
+      "down_time": "1:50 PM"
      },
      {
       "no": 17,
       "name": "Arambagh",
-      "up_time": "08:50 AM",
-      "down_time": "01:10 PM"
+      "up_time": "8:50 AM",
+      "down_time": "1:10 PM"
      },
      {
       "no": 18,
       "name": "Goghat",
-      "up_time": "09:05 AM",
+      "up_time": "9:05 AM",
       "down_time": "12:55 PM"
      },
      {
       "no": 19,
       "name": "Kamarpukur Chati",
-      "up_time": "09:15 AM",
+      "up_time": "9:15 AM",
       "down_time": "12:45 PM"
      },
      {
       "no": 20,
       "name": "Hajipur",
-      "up_time": "09:25 AM",
+      "up_time": "9:25 AM",
       "down_time": "12:35 PM"
      },
      {
       "no": 21,
       "name": "Ramjibanpur",
-      "up_time": "09:35 AM",
+      "up_time": "9:35 AM",
       "down_time": "12:25 PM"
      },
      {
       "no": 22,
       "name": "Jara",
-      "up_time": "09:40 AM",
+      "up_time": "9:40 AM",
       "down_time": "12:20 PM"
      },
      {
       "no": 23,
       "name": "Khirpai",
-      "up_time": "09:50 AM",
+      "up_time": "9:50 AM",
       "down_time": "12:00 PM"
      },
      {
       "no": 24,
       "name": "Radhanagar",
       "up_time": "10:05 AM",
-      "down_time": "11:50"
+      "down_time": "11:50 AM"
      },
      {
       "no": 25,
       "name": "Ghatal",
       "up_time": "10:20 AM",
-      "down_time": "11:40"
+      "down_time": "11:40 AM"
      },
      {
       "no": 26,
       "name": "Daspur",
       "up_time": "10:45 AM",
-      "down_time": "11:20"
+      "down_time": "11:20 AM"
      },
      {
       "no": 27,
       "name": "Mechogram",
       "up_time": "11:15 AM",
-      "down_time": "10:55"
+      "down_time": "10:55 AM"
      },
      {
       "no": 28,
       "name": "Deulia Bazar",
       "up_time": "11:35 AM",
-      "down_time": "10:45"
+      "down_time": "10:45 AM"
      },
      {
       "no": 29,
       "name": "Mecheda",
       "up_time": "11:55 AM",
-      "down_time": "10:20"
+      "down_time": "10:20 AM"
      },
      {
       "no": 30,
       "name": "Radhamoni",
       "up_time": "12:15 PM",
-      "down_time": "10:10"
+      "down_time": "10:10 AM"
      },
      {
       "no": 31,
       "name": "Nimtouri",
       "up_time": "12:25 PM",
-      "down_time": "10:00"
+      "down_time": "10:00 AM"
      },
      {
       "no": 32,
       "name": "Nandakumar",
       "up_time": "12:35 PM",
-      "down_time": "09:50"
+      "down_time": "9:50 AM"
      },
      {
       "no": 33,
       "name": "Norghat",
       "up_time": "12:45 PM",
-      "down_time": "09:40"
+      "down_time": "9:40 AM"
      },
      {
       "no": 34,
       "name": "Chandipur",
       "up_time": "12:55 PM",
-      "down_time": "09:35"
+      "down_time": "9:35 AM"
      },
      {
       "no": 35,
       "name": "Bajkul",
-      "up_time": "01:05 PM",
-      "down_time": "09:25"
+      "up_time": "1:05 PM",
+      "down_time": "9:25 AM"
      },
      {
       "no": 36,
       "name": "Heria",
-      "up_time": "01:15 PM",
-      "down_time": "09:10"
+      "up_time": "1:15 PM",
+      "down_time": "9:10 AM"
      },
      {
       "no": 37,
       "name": "Kalinagar",
-      "up_time": "01:25 PM",
-      "down_time": "08:55"
+      "up_time": "1:25 PM",
+      "down_time": "8:55 AM"
      },
      {
       "no": 38,
       "name": "Nachinda",
-      "up_time": "01:35 PM",
-      "down_time": "08:45"
+      "up_time": "1:35 PM",
+      "down_time": "8:45 AM"
      },
      {
       "no": 39,
       "name": "Marishda",
-      "up_time": "01:45 PM",
-      "down_time": "08:40"
+      "up_time": "1:45 PM",
+      "down_time": "8:40 AM"
      },
      {
       "no": 40,
       "name": "Contai",
-      "up_time": "01:55 PM",
-      "down_time": "08:30"
+      "up_time": "1:55 PM",
+      "down_time": "8:30 AM"
      },
      {
       "no": 41,
       "name": "Pichaboni",
-      "up_time": "02:05 PM",
-      "down_time": "08:20"
+      "up_time": "2:05 PM",
+      "down_time": "8:20 AM"
      },
      {
       "no": 42,
       "name": "Chaulkhola",
-      "up_time": "02:15 PM",
-      "down_time": "08:10"
+      "up_time": "2:15 PM",
+      "down_time": "8:10 AM"
      },
      {
       "no": 43,
       "name": "Balisai",
-      "up_time": "02:25 PM",
-      "down_time": "08:00"
+      "up_time": "2:25 PM",
+      "down_time": "8:00 AM"
      },
      {
       "no": 44,
       "name": "Choddomail",
-      "up_time": "02:35 PM",
-      "down_time": "07:55"
+      "up_time": "2:35 PM",
+      "down_time": "7:55 AM"
      },
      {
       "no": 45,
       "name": "Alankarpur",
-      "up_time": "02:45 PM",
-      "down_time": "07:45"
+      "up_time": "2:45 PM",
+      "down_time": "7:45 AM"
      },
      {
       "no": 46,
       "name": "Ramnagar",
-      "up_time": "02:55 PM",
-      "down_time": "07:40"
+      "up_time": "2:55 PM",
+      "down_time": "7:40 AM"
      },
      {
       "no": 47,
       "name": "Old Digha",
-      "up_time": "03:05 PM",
-      "down_time": "07:35"
+      "up_time": "3:05 PM",
+      "down_time": "7:35 AM"
      },
      {
       "no": 48,
       "name": "New Digha",
-      "up_time": "03:15 PM",
-      "down_time": "07:30"
+      "up_time": "3:15 PM",
+      "down_time": "7:30 AM"
      }
     ],
     "distance_km": null,
@@ -37213,7 +36592,7 @@
    }
   },
   {
-   "seq": 4687,
+   "seq": 4686,
    "bus": {
     "id": "sbstc-kolkata-rampurhat-4624",
     "bus_name": "SBSTC Kolkata-Rampurhat",
@@ -37417,7 +36796,7 @@
    }
   },
   {
-   "seq": 4688,
+   "seq": 4687,
    "bus": {
     "id": "sbstc-rampurhat-kolkata-4625",
     "bus_name": "SBSTC Rampurhat-Kolkata",
@@ -37621,7 +37000,7 @@
    }
   },
   {
-   "seq": 4689,
+   "seq": 4688,
    "bus": {
     "id": "sbstc-midnapur-digha-4626",
     "bus_name": "SBSTC Midnapur-Digha via Kolkata",
@@ -37916,7 +37295,7 @@
    }
   },
   {
-   "seq": 4690,
+   "seq": 4689,
    "bus": {
     "id": "sbstc-digha-midnapur-4627",
     "bus_name": "SBSTC Digha-Digha via Kolkata",
@@ -38205,6 +37584,1120 @@
     ],
     "source": "SBSTC Midnapore Depot (operator route chart)",
     "time_source": "SBSTC operator route chart",
+    "total_stoppages": 39,
+    "detail_url": "",
+    "service_note": ""
+   }
+  },
+  {
+   "seq": 4951,
+   "bus": {
+    "id": "wbbus-in-sbstc-bankura-chittaranjan-4953",
+    "bus_name": "SBSTC",
+    "reg_no": "",
+    "operator": "SBSTC",
+    "bus_type": "Government - SBSTC",
+    "origin": "Bankura",
+    "destination": "Chittaranjan",
+    "departure_time": "6:20 AM",
+    "arrival_time": "10:30 AM",
+    "contact_number": "Not Available !",
+    "depot_name": "Bankura",
+    "route": "Bankura - Chittaranjan",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Bankura",
+      "up_time": "6:20 AM",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Chittaranjan",
+      "up_time": "10:30 AM",
+      "down_time": ""
+     }
+    ],
+    "source": "wbbus.in",
+    "total_stoppages": 2,
+    "detail_url": "https://wbbus.in/bus/sbstc-bankura-chittaranjan-72"
+   }
+  },
+  {
+   "seq": 4952,
+   "bus": {
+    "id": "wbbus-in-sbstc-jhargram-durgapur-station-4954",
+    "bus_name": "SBSTC",
+    "reg_no": "",
+    "operator": "SBSTC",
+    "bus_type": "Government - SBSTC",
+    "origin": "Jhargram",
+    "destination": "Durgapur (Station)",
+    "departure_time": "5:50 AM",
+    "arrival_time": "",
+    "contact_number": "Not Available !",
+    "depot_name": "Jhargram",
+    "route": "Jhargram - Durgapur (Station)",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Jhargram",
+      "up_time": "5:50 AM",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Durgapur (Station)",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "source": "wbbus.in",
+    "total_stoppages": 2,
+    "detail_url": "https://wbbus.in/bus/sbstc-jhargram-durgapur-station-249"
+   }
+  },
+  {
+   "seq": 4953,
+   "bus": {
+    "id": "wbbus-in-sbstc-purulia-kolkata-esplanade-4955",
+    "bus_name": "SBSTC",
+    "reg_no": "",
+    "operator": "SBSTC",
+    "bus_type": "Government - SBSTC",
+    "origin": "Purulia",
+    "destination": "Kolkata (Esplanade)",
+    "departure_time": "6:30 AM",
+    "arrival_time": "",
+    "contact_number": "Not Available !",
+    "depot_name": "Purulia",
+    "route": "Purulia - Kolkata (Esplanade)",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Purulia",
+      "up_time": "6:30 AM",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Kolkata (Esplanade)",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "source": "wbbus.in",
+    "total_stoppages": 2,
+    "detail_url": "https://wbbus.in/bus/sbstc-vadu-express-purulia-kolkata-esplaned-517"
+   }
+  },
+  {
+   "seq": 4954,
+   "bus": {
+    "id": "wbbus-in-sbstc-durgapur-city-center-tatanagar-4956",
+    "bus_name": "SBSTC",
+    "reg_no": "",
+    "operator": "SBSTC",
+    "bus_type": "Government - SBSTC",
+    "origin": "Durgapur (City Center)",
+    "destination": "Tatanagar",
+    "departure_time": "6:00 AM",
+    "arrival_time": "12:50 PM",
+    "contact_number": "Not Available !",
+    "depot_name": "Durgapur (City Center)",
+    "route": "Durgapur (City Center) - Tatanagar",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Durgapur (City Center)",
+      "up_time": "6:00 AM",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Tatanagar",
+      "up_time": "12:50 PM",
+      "down_time": ""
+     }
+    ],
+    "source": "wbbus.in",
+    "total_stoppages": 2,
+    "detail_url": "https://wbbus.in/bus/sbstc--durgapur-city-center-tatanagar-598"
+   }
+  },
+  {
+   "seq": 4955,
+   "bus": {
+    "id": "wbbus-in-sbstc-kharagpur-manbazar-4957",
+    "bus_name": "SBSTC",
+    "reg_no": "",
+    "operator": "SBSTC",
+    "bus_type": "Government - SBSTC",
+    "origin": "Kharagpur",
+    "destination": "Manbazar",
+    "departure_time": "6:00 AM",
+    "arrival_time": "11:50 AM",
+    "contact_number": "Not Available !",
+    "depot_name": "Kharagpur",
+    "route": "Kharagpur - Manbazar",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Kharagpur",
+      "up_time": "6:00 AM",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Manbazar",
+      "up_time": "11:50 AM",
+      "down_time": ""
+     }
+    ],
+    "source": "wbbus.in",
+    "total_stoppages": 2,
+    "detail_url": "https://wbbus.in/bus/sbstc-kharagpur-manbazar-817"
+   }
+  },
+  {
+   "seq": 4956,
+   "bus": {
+    "id": "wbbus-in-sbstc-durgapur-city-center-purulia-4958",
+    "bus_name": "SBSTC",
+    "reg_no": "",
+    "operator": "SBSTC",
+    "bus_type": "Government - SBSTC",
+    "origin": "Durgapur (City Center)",
+    "destination": "Purulia",
+    "departure_time": "6:30 AM",
+    "arrival_time": "10:30 AM",
+    "contact_number": "Not Available !",
+    "depot_name": "Durgapur (City Center)",
+    "route": "Durgapur (City Center) - Purulia",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Durgapur (City Center)",
+      "up_time": "6:30 AM",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Purulia",
+      "up_time": "10:30 AM",
+      "down_time": ""
+     }
+    ],
+    "source": "wbbus.in",
+    "total_stoppages": 2,
+    "detail_url": "https://wbbus.in/bus/sbstc-durgapur-city-center-purulia-1010"
+   }
+  },
+  {
+   "seq": 4957,
+   "bus": {
+    "id": "wbbus-in-sbstc-purulia-ajodhya-hills-4959",
+    "bus_name": "SBSTC",
+    "reg_no": "",
+    "operator": "SBSTC",
+    "bus_type": "Government - SBSTC",
+    "origin": "Purulia",
+    "destination": "Ajodhya Hills",
+    "departure_time": "1:30 PM",
+    "arrival_time": "3:30 PM",
+    "contact_number": "Not Available !",
+    "depot_name": "Purulia",
+    "route": "Purulia - Ajodhya Hills",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Purulia",
+      "up_time": "1:30 PM",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Ajodhya Hills",
+      "up_time": "3:30 PM",
+      "down_time": ""
+     }
+    ],
+    "source": "wbbus.in",
+    "total_stoppages": 2,
+    "detail_url": "https://wbbus.in/bus/sbstc-purulia-ajodhya-hills-1110"
+   }
+  },
+  {
+   "seq": 4970,
+   "bus": {
+    "id": "sbstc-kolkata-rampurhat-4971",
+    "bus_name": "SBSTC Kolkata-Rampurhat",
+    "reg_no": "WB 39E 7659",
+    "operator": "SBSTC",
+    "bus_type": "Government - SBSTC",
+    "origin": "Kolkata",
+    "destination": "Rampurhat",
+    "departure_time": "",
+    "arrival_time": "",
+    "contact_number": "",
+    "depot_name": "Rampurhat",
+    "route": "Kolkata - Toll Plaza - Santragachi - Salap - Dankuni - Shaktigarh - Burdwan Station - Dewandighi - Norja More - Muratipur - Natunhat - Palitpur - Nutangram - Pirtala - Futisanko - Sundarpur - Bahadurpur - Koralitala More - Kuli - Khargram - Eroali - Parulia - Budhigram - Tarapith - Barshal - Rampurhat",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Kolkata",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Toll Plaza",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Santragachi",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 4,
+      "name": "Salap",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 5,
+      "name": "Dankuni",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 6,
+      "name": "Shaktigarh",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 7,
+      "name": "Burdwan Station",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 8,
+      "name": "Dewandighi",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 9,
+      "name": "Norja More",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 10,
+      "name": "Muratipur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 11,
+      "name": "Natunhat",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 12,
+      "name": "Palitpur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 13,
+      "name": "Nutangram",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 14,
+      "name": "Pirtala",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 15,
+      "name": "Futisanko",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 16,
+      "name": "Sundarpur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 17,
+      "name": "Bahadurpur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 18,
+      "name": "Koralitala More",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 19,
+      "name": "Kuli",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 20,
+      "name": "Khargram",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 21,
+      "name": "Eroali",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 22,
+      "name": "Parulia",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 23,
+      "name": "Budhigram",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 24,
+      "name": "Tarapith",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 25,
+      "name": "Barshal",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 26,
+      "name": "Rampurhat",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "source": "SBSTC Rampurhat Depot (operator route chart)",
+    "time_source": "SBSTC Rampurhat Depot (operator route chart)",
+    "total_stoppages": 26,
+    "detail_url": "",
+    "service_note": ""
+   }
+  },
+  {
+   "seq": 4971,
+   "bus": {
+    "id": "sbstc-rampurhat-kolkata-4972",
+    "bus_name": "SBSTC Rampurhat-Kolkata",
+    "reg_no": "WB 39E 7659",
+    "operator": "SBSTC",
+    "bus_type": "Government - SBSTC",
+    "origin": "Rampurhat",
+    "destination": "Kolkata",
+    "departure_time": "",
+    "arrival_time": "",
+    "contact_number": "",
+    "depot_name": "Rampurhat",
+    "route": "Rampurhat - Barshal - Tarapith - Budhigram - Parulia - Eroali - Khargram - Kuli - Koralitala More - Bahadurpur - Sundarpur - Futisanko - Pirtala - Nutangram - Palitpur - Natunhat - Muratipur - Norja More - Dewandighi - Burdwan Station - Shaktigarh - Dankuni - Salap - Santragachi - Toll Plaza - Kolkata",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Rampurhat",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Barshal",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Tarapith",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 4,
+      "name": "Budhigram",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 5,
+      "name": "Parulia",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 6,
+      "name": "Eroali",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 7,
+      "name": "Khargram",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 8,
+      "name": "Kuli",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 9,
+      "name": "Koralitala More",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 10,
+      "name": "Bahadurpur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 11,
+      "name": "Sundarpur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 12,
+      "name": "Futisanko",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 13,
+      "name": "Pirtala",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 14,
+      "name": "Nutangram",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 15,
+      "name": "Palitpur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 16,
+      "name": "Natunhat",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 17,
+      "name": "Muratipur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 18,
+      "name": "Norja More",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 19,
+      "name": "Dewandighi",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 20,
+      "name": "Burdwan Station",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 21,
+      "name": "Shaktigarh",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 22,
+      "name": "Dankuni",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 23,
+      "name": "Salap",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 24,
+      "name": "Santragachi",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 25,
+      "name": "Toll Plaza",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 26,
+      "name": "Kolkata",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "source": "SBSTC Rampurhat Depot (operator route chart)",
+    "time_source": "SBSTC Rampurhat Depot (operator route chart)",
+    "total_stoppages": 26,
+    "detail_url": "",
+    "service_note": ""
+   }
+  },
+  {
+   "seq": 4972,
+   "bus": {
+    "id": "sbstc-midnapur-digha-4973",
+    "bus_name": "SBSTC Midnapur-Digha via Kolkata",
+    "reg_no": "WB 39E 5641",
+    "operator": "SBSTC",
+    "bus_type": "Government - SBSTC",
+    "origin": "Midnapur",
+    "destination": "Digha",
+    "departure_time": "",
+    "arrival_time": "",
+    "contact_number": "",
+    "depot_name": "Midnapore",
+    "route": "Midnapur - Chowringhee More - Basantapur - Debra - Ashari - Panshkura Bypass - Mechogram - Kolaghat - Bagnan - Uluberia Checkpost - Panchla - Ranihati - Dhulagarh - Santragachi - Toll Plaza - Esplanade (Halt) - Toll Plaza - Santragachi - Dhulagarh - Ranihati - Panchla - Uluberia Checkpost - Bagnan - Kolaghat - Mecheda - Radhamoni - Nimtauri - Nandakumar - Norghat - Chandipur - Bajkul - Henria - Nachinda - Contai - Pichaboni - Chaulkhola - Balisai - Ramnagar - Old Digha",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Midnapur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Chowringhee More",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Basantapur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 4,
+      "name": "Debra",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 5,
+      "name": "Ashari",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 6,
+      "name": "Panshkura Bypass",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 7,
+      "name": "Mechogram",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 8,
+      "name": "Kolaghat",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 9,
+      "name": "Bagnan",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 10,
+      "name": "Uluberia Checkpost",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 11,
+      "name": "Panchla",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 12,
+      "name": "Ranihati",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 13,
+      "name": "Dhulagarh",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 14,
+      "name": "Santragachi",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 15,
+      "name": "Toll Plaza",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 16,
+      "name": "Esplanade (Halt)",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 17,
+      "name": "Toll Plaza",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 18,
+      "name": "Santragachi",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 19,
+      "name": "Dhulagarh",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 20,
+      "name": "Ranihati",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 21,
+      "name": "Panchla",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 22,
+      "name": "Uluberia Checkpost",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 23,
+      "name": "Bagnan",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 24,
+      "name": "Kolaghat",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 25,
+      "name": "Mecheda",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 26,
+      "name": "Radhamoni",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 27,
+      "name": "Nimtauri",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 28,
+      "name": "Nandakumar",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 29,
+      "name": "Norghat",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 30,
+      "name": "Chandipur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 31,
+      "name": "Bajkul",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 32,
+      "name": "Henria",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 33,
+      "name": "Nachinda",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 34,
+      "name": "Contai",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 35,
+      "name": "Pichaboni",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 36,
+      "name": "Chaulkhola",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 37,
+      "name": "Balisai",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 38,
+      "name": "Ramnagar",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 39,
+      "name": "Old Digha",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "source": "SBSTC Midnapore Depot (operator route chart)",
+    "time_source": "SBSTC Midnapore Depot (operator route chart)",
+    "total_stoppages": 39,
+    "detail_url": "",
+    "service_note": ""
+   }
+  },
+  {
+   "seq": 4973,
+   "bus": {
+    "id": "sbstc-digha-midnapur-4974",
+    "bus_name": "SBSTC Digha-Digha via Kolkata",
+    "reg_no": "WB 39E 5641",
+    "operator": "SBSTC",
+    "bus_type": "Government - SBSTC",
+    "origin": "Digha",
+    "destination": "Midnapur",
+    "departure_time": "",
+    "arrival_time": "",
+    "contact_number": "",
+    "depot_name": "Midnapore",
+    "route": "Old Digha - Ramnagar - Balisai - Chaulkhola - Pichaboni - Contai - Nachinda - Henria - Bajkul - Chandipur - Norghat - Nandakumar - Nimtauri - Radhamoni - Mecheda - Kolaghat - Bagnan - Uluberia Checkpost - Panchla - Ranihati - Dhulagarh - Santragachi - Toll Plaza - Esplanade (Halt) - Toll Plaza - Santragachi - Dhulagarh - Ranihati - Panchla - Uluberia Checkpost - Bagnan - Kolaghat - Mechogram - Panshkura Bypass - Ashari - Debra - Basantapur - Chowringhee More - Midnapur",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Old Digha",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Ramnagar",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Balisai",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 4,
+      "name": "Chaulkhola",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 5,
+      "name": "Pichaboni",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 6,
+      "name": "Contai",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 7,
+      "name": "Nachinda",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 8,
+      "name": "Henria",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 9,
+      "name": "Bajkul",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 10,
+      "name": "Chandipur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 11,
+      "name": "Norghat",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 12,
+      "name": "Nandakumar",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 13,
+      "name": "Nimtauri",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 14,
+      "name": "Radhamoni",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 15,
+      "name": "Mecheda",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 16,
+      "name": "Kolaghat",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 17,
+      "name": "Bagnan",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 18,
+      "name": "Uluberia Checkpost",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 19,
+      "name": "Panchla",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 20,
+      "name": "Ranihati",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 21,
+      "name": "Dhulagarh",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 22,
+      "name": "Santragachi",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 23,
+      "name": "Toll Plaza",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 24,
+      "name": "Esplanade (Halt)",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 25,
+      "name": "Toll Plaza",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 26,
+      "name": "Santragachi",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 27,
+      "name": "Dhulagarh",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 28,
+      "name": "Ranihati",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 29,
+      "name": "Panchla",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 30,
+      "name": "Uluberia Checkpost",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 31,
+      "name": "Bagnan",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 32,
+      "name": "Kolaghat",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 33,
+      "name": "Mechogram",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 34,
+      "name": "Panshkura Bypass",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 35,
+      "name": "Ashari",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 36,
+      "name": "Debra",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 37,
+      "name": "Basantapur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 38,
+      "name": "Chowringhee More",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 39,
+      "name": "Midnapur",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "source": "SBSTC Midnapore Depot (operator route chart)",
+    "time_source": "SBSTC Midnapore Depot (operator route chart)",
     "total_stoppages": 39,
     "detail_url": "",
     "service_note": ""

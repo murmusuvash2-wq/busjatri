@@ -18,9 +18,9 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="stylesheet" href="../css/seo.css?v=rt20260920">
-<link rel="stylesheet" href="../css/extras.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://busjatri.in/"}, {"@type": "ListItem", "position": 2, "name": "Bus Timetable", "item": "https://busjatri.in/bus-time-table/"}, {"@type": "ListItem", "position": 3, "name": "Buses from Haroa Bridge", "item": "https://busjatri.in/bus-time-table/buses-from-haroa-bridge.html"}]}</script>
+<link rel="stylesheet" href="../css/seo.css?v=c9519e9e">
+<link rel="stylesheet" href="../css/extras.css?v=20b1bc75">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://busjatri.in/"}, {"@type": "ListItem", "position": 2, "name": "Bus Timetable", "item": "https://busjatri.in/bus-time-table/"}, {"@type": "ListItem", "position": 3, "name": "Buses from Haroa Bridge", "item": "https://busjatri.in/bus-time-table/buses-from-haroa-bridge"}]}</script>
 <style id="busjatri-ux-polish">
 .trust-note{margin:12px 0;padding:10px 14px;border:1px solid color-mix(in srgb,var(--accent,#b8791f) 35%,transparent);border-radius:12px;background:color-mix(in srgb,var(--accent,#b8791f) 8%,transparent);color:var(--ink-dim,#665);font-size:.82rem;line-height:1.5}.trust-note strong{color:var(--ink,#222)}
 .no-results,.empty-state{display:none}.bus-card{transition:transform .18s ease,box-shadow .18s ease}.bus-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(50,35,10,.10)}.bus-card .dep{font-variant-numeric:tabular-nums;white-space:nowrap}.missing-data{color:var(--ink-dim,#777);font-style:italic}
@@ -31,6 +31,11 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  try{
+    var _c=localStorage.getItem('bj-consent');
+    gtag('consent','default',{analytics_storage:_c==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    if(_c==='rejected')window['ga-disable-G-L4E3D1YX9X']=true;
+  }catch(e){}
   gtag('js', new Date());
   gtag('config', 'G-L4E3D1YX9X');
 </script>
@@ -102,7 +107,7 @@
   </h2>
 
   <div class="op-grid">
-    <a href="haroa-bridge-to-shyambazar.html" class="op-card"><span class="rt"><span class="label-en">Haroa Bridge <span class="arr">→</span> Shyambazar</span><span class="label-bn">Haroa ব্রিজ <span class="arr">→</span> শ্যামবাজার</span></span><span class="meta">🚌 <span class="label-en">1 bus</span><span class="label-bn">১টি বাস</span></span><span class="go"><span class="label-en">View Schedule ›</span><span class="label-bn">সময়সূচী দেখুন ›</span></span></a><a href="haroa-bridge-to-dankuni-housing.html" class="op-card"><span class="rt"><span class="label-en">Haroa Bridge <span class="arr">→</span> Dankuni Housing</span><span class="label-bn">Haroa ব্রিজ <span class="arr">→</span> Dankuni Housing</span></span><span class="meta">🚌 <span class="label-en">1 bus</span><span class="label-bn">১টি বাস</span></span><span class="go"><span class="label-en">View Schedule ›</span><span class="label-bn">সময়সূচী দেখুন ›</span></span></a>
+    <a href="haroa-bridge-to-shyambazar" class="op-card"><span class="rt"><span class="label-en">Haroa Bridge <span class="arr">→</span> Shyambazar</span><span class="label-bn">Haroa ব্রিজ <span class="arr">→</span> শ্যামবাজার</span></span><span class="meta">🚌 <span class="label-en">1 bus</span><span class="label-bn">১টি বাস</span></span><span class="go"><span class="label-en">View Schedule ›</span><span class="label-bn">সময়সূচী দেখুন ›</span></span></a><a href="haroa-bridge-to-dankuni-housing" class="op-card"><span class="rt"><span class="label-en">Haroa Bridge <span class="arr">→</span> Dankuni Housing</span><span class="label-bn">Haroa ব্রিজ <span class="arr">→</span> Dankuni Housing</span></span><span class="meta">🚌 <span class="label-en">1 bus</span><span class="label-bn">১টি বাস</span></span><span class="go"><span class="label-en">View Schedule ›</span><span class="label-bn">সময়সূচী দেখুন ›</span></span></a>
   </div>
 
 </section>
@@ -135,7 +140,7 @@
         <span class="label-bn">পশ্চিমবঙ্গ বাস সময়সূচি ও রুট গাইড</span>
       </p>
     </div>
-    <div class="footer-cols"><div class="fcol"><h4><span class="label-en">Explore</span><span class="label-bn">এক্সপ্লোর</span></h4><div class="fcol-links"><a href="../bus-time-table/"><span class="label-en">All Bus Timetables</span><span class="label-bn">সব বাস টাইমটেবিল</span></a> <a href="../contribute"><span class="label-en">Bus Contribution</span><span class="label-bn">বাস তথ্য যোগ করুন</span></a></div></div><div class="fcol"><h4><span class="label-en">Company</span><span class="label-bn">কোম্পানি</span></h4><div class="fcol-links"><a href="../about"><span class="label-en">About Us</span><span class="label-bn">আমাদের সম্পর্কে</span></a> <a href="../contact"><span class="label-en">Contact Us</span><span class="label-bn">যোগাযোগ</span></a> <a href="../about#credits"><span class="label-en">Credits</span><span class="label-bn">কৃতজ্ঞতা</span></a></div></div><div class="fcol"><h4><span class="label-en">Legal</span><span class="label-bn">আইনি তথ্য</span></h4><div class="fcol-links"><a href="../privacy-policy"><span class="label-en">Privacy Policy</span><span class="label-bn">গোপনীয়তা নীতি</span></a> <a href="../disclaimer"><span class="label-en">Disclaimer</span><span class="label-bn">দাবিত্যাগ</span></a> <a href="../terms"><span class="label-en">Terms of Use</span><span class="label-bn">ব্যবহারের শর্তাবলী</span></a></div></div></div>
+    <div class="footer-cols"><div class="fcol"><h4><span class="label-en">Explore</span><span class="label-bn">এক্সপ্লোর</span></h4><div class="fcol-links"><a href="../bus-time-table/"><span class="label-en">All Bus Timetables</span><span class="label-bn">সব বাস টাইমটেবিল</span></a> <a href="../via/"><span class="label-en">Bus Stops A–Z</span><span class="label-bn">সব বাস স্টপ</span></a> <a href="../kolkata-city-routes"><span class="label-en">Kolkata City Routes</span><span class="label-bn">কলকাতা সিটি রুট</span></a> <a href="../contribute"><span class="label-en">Bus Contribution</span><span class="label-bn">বাস তথ্য যোগ করুন</span></a></div></div><div class="fcol"><h4><span class="label-en">Company</span><span class="label-bn">কোম্পানি</span></h4><div class="fcol-links"><a href="../about"><span class="label-en">About Us</span><span class="label-bn">আমাদের সম্পর্কে</span></a> <a href="../contact"><span class="label-en">Contact Us</span><span class="label-bn">যোগাযোগ</span></a> <a href="../about#credits"><span class="label-en">Credits</span><span class="label-bn">কৃতজ্ঞতা</span></a></div></div><div class="fcol"><h4><span class="label-en">Legal</span><span class="label-bn">আইনি তথ্য</span></h4><div class="fcol-links"><a href="../privacy-policy"><span class="label-en">Privacy Policy</span><span class="label-bn">গোপনীয়তা নীতি</span></a> <a href="../disclaimer"><span class="label-en">Disclaimer</span><span class="label-bn">দাবিত্যাগ</span></a> <a href="../terms"><span class="label-en">Terms of Use</span><span class="label-bn">ব্যবহারের শর্তাবলী</span></a></div></div></div>
     <div class="footer-bottom">
       <p><strong>BusJatri</strong> — <span class="label-en">West Bengal Bus Timetable</span><span class="label-bn">পশ্চিমবঙ্গ বাস টাইমটেবিল</span><br>
       <span class="label-en">Not affiliated with any transport corporation</span><span class="label-bn">কোনও পরিবহন সংস্থার সঙ্গে অনুমোদিত সম্পর্ক নেই</span><br>
@@ -143,9 +148,10 @@
     </div>
   </div>
 </footer>
-<script defer src="../js/lang.js?v=lang20261005c"></script>
-<script defer src="../js/hdr.js?v=hdrunify20261002"></script>
-<script defer src="../js/route-slider.js"></script>
-<script>(function(){try{var b=document.getElementById("bjThemeBtn");if(!b)return;if(localStorage.getItem("seo-theme")==="dark"){document.body.classList.add("dark");b.textContent="\u2600";}b.addEventListener("click",function(){var d=document.body.classList.toggle("dark");localStorage.setItem("seo-theme",d?"dark":"light");b.textContent=d?"\u2600":"\u25d0";});}catch(e){}})();</script>
+<script defer src="../js/lang.js?v=aa56435f"></script>
+<script defer src="../js/hdr.js?v=7d23deaf"></script>
+<script defer src="../js/route-slider.js?v=cf7aeeea"></script>
+
+<script defer src="/js/cookie-consent.js?v=31140e7f"></script>
 </body>
 </html>

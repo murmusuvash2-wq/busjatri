@@ -12,8 +12,10 @@ Credits is merged into the Company group (no lone Credits column).
 # {p} is replaced with the page prefix: "" at the root, "../" on sub-pages.
 GROUPS = [
     ("Explore", [
-        ("All Bus Timetables", "{p}bus-time-table/", True),
-        ("Bus Contribution",   "{p}contribute",      True),
+        ("All Bus Timetables",   "{p}bus-time-table/",     True),
+        ("Bus Stops A–Z",        "{p}via/",                True),
+        ("Kolkata City Routes",  "{p}kolkata-city-routes", True),
+        ("Bus Contribution",     "{p}contribute",          True),
     ]),
     ("Company", [
         ("About Us",   "{p}about",          True),
@@ -36,6 +38,9 @@ BN_TITLES = {
 # Bengali labels for footer links
 BN = {
     "All Bus Timetables": "সব বাস টাইমটেবিল",
+    "Bus Stops A–Z": "সব বাস স্টপ",
+    "Kolkata City Routes": "কলকাতা সিটি রুট",
+    "Travel Guides": "ভ্রমণ গাইড",
     "Blog": "ব্লগ",
     "Bus Contribution": "বাস তথ্য যোগ করুন",
     "About Us": "আমাদের সম্পর্কে",
@@ -107,7 +112,7 @@ if __name__ == "__main__":
     for u in links:
         print("   ", u)
     assert groups == ["Explore", "Company", "Legal"], groups
-    assert len(links) == 8, len(links)
+    assert len(links) == 10, len(links)
     assert "fcol" in root and "footer-cols" in root
     assert 'href="../about"' in sub and 'href="about"' in root
     print("OK")

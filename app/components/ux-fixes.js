@@ -82,9 +82,9 @@
     document.querySelectorAll('.lv-clock-label .ldot').forEach(function (d) { d.remove(); });
   }
 
-  /* ---- 2. Remove "Browse all timetables" under search ---- */
+  /* ---- 2. Keep "Browse all timetables" link stable (no post-paint DOM removal / CLS) ---- */
   function removeBrowseBtn() {
-    document.querySelectorAll('.search-actions .browse-btn').forEach(function (b) { b.remove(); });
+    /* intentionally left as a no-op to prevent layout shift (CLS) */
   }
 
   /* ---- 3. Autocomplete ownership moved to stop-search-all.js ----
@@ -534,15 +534,16 @@
         (function () {
           var allDeps = [];
           buses.forEach(function (b) {
-            var m = null;
-            (b.stoppages || []).forEach(function (s) { if (!m && slug(s.name) === slugKey) m = s; });
-            var tU = m ? bjFromStop(m, 'up') : null;
+            var m = null, mIdx = -1;
+            (b.stoppages || []).forEach(function (s, k) { if (!m && slug(s.name) === slugKey) { m = s; mIdx = k; } });
+            var tuObj = mIdx >= 0 ? bjStopTime(b, mIdx, 'up') : null;
+            var tU = tuObj ? tuObj.t : null;
             var tD = m ? bjFromStop(m, 'down') : null;
             if (slug(b.origin) === slugKey) {
               var dO = parseTime(b.departure_time);
-              if (dO != null) tU = dO;
+              if (dO != null) { tU = dO; tuObj = null; }
             }
-            if (tU != null) allDeps.push({ b: b, t: tU, fwd: true, approx: !!(typeof tuObj !== 'undefined' && tuObj && tuObj.approx) });
+            if (tU != null) allDeps.push({ b: b, t: tU, fwd: true, approx: !!(tuObj && tuObj.approx) });
             if (tD != null) allDeps.push({ b: b, t: tD, fwd: false });
             if (tU == null && tD == null) allDeps.push({ b: b, t: null, fwd: true });
           });

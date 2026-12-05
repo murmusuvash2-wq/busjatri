@@ -1,7 +1,336 @@
 {
  "operator": "COMMUNITY",
- "count": 199,
+ "count": 217,
  "buses": [
+  {
+   "seq": 156,
+   "bus": {
+    "id": "wbbus-in-krishnagopal-1344",
+    "bus_name": "KRISHNAGOPAL",
+    "reg_no": "WB41E3984",
+    "operator": "—",
+    "bus_type": "Private - NON AC",
+    "origin": "Bardhaman",
+    "destination": "Suri",
+    "departure_time": "8:00 AM",
+    "arrival_time": "11:15 AM",
+    "contact_number": "+919679963388",
+    "depot_name": "Bardhaman",
+    "route": "Bardhaman - Suri",
+    "stoppages": [
+     {
+      "name": "Bardhaman Nababhat Bus Stand",
+      "up_time": "8:00 AM",
+      "down_time": "4:10 PM"
+     },
+     {
+      "name": "108 Shiv Mandir",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Haldi",
+      "up_time": "8:20 AM",
+      "down_time": "3:50 PM"
+     },
+     {
+      "name": "Kayrapur",
+      "up_time": "8:30 AM",
+      "down_time": "3:40 PM"
+     },
+     {
+      "name": "Orgram",
+      "up_time": "8:40 AM",
+      "down_time": "3:30 PM"
+     },
+     {
+      "name": "Guskara Bus Stand",
+      "up_time": "9:00 AM",
+      "down_time": "3:10 PM"
+     },
+     {
+      "name": "Ausgram",
+      "up_time": "9:15 AM",
+      "down_time": "2:40 PM"
+     },
+     {
+      "name": "Morebandh",
+      "up_time": "9:30 AM",
+      "down_time": "2:20 PM"
+     },
+     {
+      "name": "Egaro Mile",
+      "up_time": "9:50 AM",
+      "down_time": "2:00 PM"
+     },
+     {
+      "name": "Illambazar",
+      "up_time": "10:00 AM",
+      "down_time": "1:50 PM"
+     },
+     {
+      "name": "Dubrajpur Power House More",
+      "up_time": "10:40 AM",
+      "down_time": "1:10 PM"
+     },
+     {
+      "name": "Suri Bus Stand",
+      "up_time": "11:15 AM",
+      "down_time": "12:30 PM"
+     }
+    ],
+    "source": "facebook (community report)",
+    "total_stoppages": 12,
+    "detail_url": "https://wbbus.in/bus/krishnagopal-wb41e3984-bardhaman-suri-1363",
+    "service_note": "Krishna Gopal (WB-41E-3984, Tata LP 1512 Euro-2) — Bardhaman to Suri. Guskara 8:50 in / 9:00 out. Return: Suri 12:30 PM, Illambazar 1:45 in / 1:50 out, Guskara 2:55 in / 3:10 out, Bardhaman 4:10 PM. Connects for Dumka / Deoghar, Rampurhat and Nalhati mail."
+   }
+  },
+  {
+   "seq": 215,
+   "bus": {
+    "id": "bussathi-amit-0",
+    "bus_name": "AMIT",
+    "reg_no": "WB41N1213",
+    "operator": "AMIT TRAVELS",
+    "bus_type": "Private - NON AC",
+    "origin": "Bardhaman",
+    "destination": "Shikarpur",
+    "departure_time": "4:55 AM",
+    "arrival_time": "11:00 AM",
+    "contact_number": "8250980060",
+    "depot_name": "Bardhaman",
+    "route": "Bardhaman - Shikarpur",
+    "stoppages": [
+     {
+      "name": "Bardhaman",
+      "up_time": "4:55 AM",
+      "down_time": "6:10 PM"
+     },
+     {
+      "name": "Golapbag",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Station More",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Dewandighi More",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Kurmun",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Bhandardihi",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Malamba",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Kusumgram",
+      "up_time": "6:15 AM",
+      "down_time": "4:40 PM"
+     },
+     {
+      "name": "Nadanghat",
+      "up_time": "6:40 AM",
+      "down_time": "3:30 PM"
+     },
+     {
+      "name": "Nadanghat More",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Nabadwip",
+      "up_time": "7:00 AM",
+      "down_time": "3:35 PM"
+     },
+     {
+      "name": "Krishnanagar",
+      "up_time": "8:08 AM",
+      "down_time": "2:20 PM"
+     },
+     {
+      "name": "Chapra",
+      "up_time": "8:40 AM",
+      "down_time": "1:25 PM"
+     },
+     {
+      "name": "Tehatta",
+      "up_time": "9:10 AM",
+      "down_time": "1:30 PM"
+     },
+     {
+      "name": "Betai",
+      "up_time": "9:30 AM",
+      "down_time": "12:55 PM"
+     },
+     {
+      "name": "Nazipur",
+      "up_time": "9:50 AM",
+      "down_time": "1:00 PM"
+     },
+     {
+      "name": "Mahish Bathan",
+      "up_time": "10:05 AM",
+      "down_time": "12:25 PM"
+     },
+     {
+      "name": "Karimpur",
+      "up_time": "10:20 AM",
+      "down_time": "12:30 PM"
+     },
+     {
+      "name": "Shikarpur",
+      "up_time": "11:00 AM",
+      "down_time": "11:40 AM"
+     }
+    ],
+    "source": "facebook (community report)",
+    "total_stoppages": 19,
+    "detail_url": "https://bussathi.in/bus/29",
+    "service_note": "Amit Super (Maa Tara) — Bardhaman-Krishnanagar-Karimpur-Shikarpur. Reg WB-41N-1213, Tata LP 1618/53 BS-6. Last bus of the day from Karimpur and Krishnanagar to Bardhaman. Return: Shikarpur 11:40 AM, Karimpur 12:30 PM, Tehatta 1:30 PM, Krishnanagar 2:20 PM, Nabadwip 3:35 PM, Kusumgram 4:40 PM, Bardhaman Nababhat 6:10 PM."
+   }
+  },
+  {
+   "seq": 414,
+   "bus": {
+    "id": "bussathi-gurukripa-244",
+    "bus_name": "GURUKRIPA",
+    "reg_no": "WB37D1548",
+    "operator": "—",
+    "bus_type": "Private - NON AC",
+    "origin": "Barakar",
+    "destination": "Katwa",
+    "departure_time": "4:45 AM",
+    "arrival_time": "10:15 AM",
+    "contact_number": "8157351024",
+    "depot_name": "Barakar",
+    "route": "Barakar - Katwa",
+    "stoppages": [
+     {
+      "name": "Barakar Bus Stand",
+      "up_time": "4:45 AM",
+      "down_time": "4:10 PM"
+     },
+     {
+      "name": "Kulti",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Asansol Bus Stand",
+      "up_time": "5:50 AM",
+      "down_time": "3:35 PM"
+     },
+     {
+      "name": "Raniganj Punjabi More",
+      "up_time": "6:15 AM",
+      "down_time": "2:55 PM"
+     },
+     {
+      "name": "Andal",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Durgapur City Center",
+      "up_time": "6:50 AM",
+      "down_time": "2:25 PM"
+     },
+     {
+      "name": "Rajbandh",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Panagarh Bazar",
+      "up_time": "7:25 AM",
+      "down_time": "1:50 PM"
+     },
+     {
+      "name": "Budbud Bazar",
+      "up_time": "7:45 AM",
+      "down_time": "1:35 PM"
+     },
+     {
+      "name": "Mankar Hattala More",
+      "up_time": "7:55 AM",
+      "down_time": "1:25 PM"
+     },
+     {
+      "name": "Jamtara",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Abhirampur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Guskara Bus Stand",
+      "up_time": "8:40 AM",
+      "down_time": "12:45 PM"
+     },
+     {
+      "name": "Debpur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Muratipur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Bolgona More",
+      "up_time": "9:15 AM",
+      "down_time": "12:00 PM"
+     },
+     {
+      "name": "Nigan",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Koichor",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Srikhanda",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Katwa Station",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Katwa Bus Stand",
+      "up_time": "10:15 AM",
+      "down_time": "11:05 AM"
+     }
+    ],
+    "source": "facebook (community report)",
+    "total_stoppages": 21,
+    "detail_url": "https://bussathi.in/bus/322",
+    "service_note": "Gurukripa — Barakar to Katwa. Asansol 5:40 in / 5:50 out; Durgapur City Center 6:45 in / 6:50 out; Panagarh 7:20 in / 7:25 out; Guskara 8:35 in / 8:40 out. Return: Katwa 11:05 AM, Guskara 12:45 PM, Asansol 3:35 PM, Barakar 4:10 PM."
+   }
+  },
   {
    "seq": 485,
    "bus": {
@@ -27,10 +356,8 @@
      {
       "no": 2,
       "name": "Simulia",
-      "up_time": "5:15 AM",
-      "down_time": "5:05 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 3,
@@ -83,10 +410,8 @@
      {
       "no": 11,
       "name": "Haludkanali",
-      "up_time": "9:00 AM",
-      "down_time": "12:45 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 12,
@@ -108,9 +433,112 @@
      }
     ],
     "source": "facebook (community report)",
-    "total_stoppages": 13,
+    "total_stoppages": 14,
     "detail_url": "https://bussathi.in/bus/421",
     "service_note": "Kalika. Replacement vehicle for WB 55A 1329 (new bus in service); listed reg is the older vehicle. Regular service, all seasons."
+   }
+  },
+  {
+   "seq": 559,
+   "bus": {
+    "id": "bussathi-maa-jagaddhatri-388",
+    "bus_name": "MAA JAGADDHATRI",
+    "reg_no": "WB41G8623",
+    "operator": "MAA JOGODDHATRI BUS SERVICE",
+    "bus_type": "Private - NON AC",
+    "origin": "Dainhat",
+    "destination": "Asansol",
+    "departure_time": "5:15 AM",
+    "arrival_time": "10:40 AM",
+    "contact_number": "8157351024",
+    "depot_name": "Dainhat",
+    "route": "Dainhat - Asansol",
+    "stoppages": [
+     {
+      "name": "Dainhat Bus Stand",
+      "up_time": "5:15 AM",
+      "down_time": "4:35 PM"
+     },
+     {
+      "name": "Katwa Bus Stand",
+      "up_time": "5:55 AM",
+      "down_time": "4:10 PM"
+     },
+     {
+      "name": "Srikhanda",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Koichor",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Bolgona Mach Bazar More",
+      "up_time": "6:50 AM",
+      "down_time": "2:45 PM"
+     },
+     {
+      "name": "Muratipur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Debpur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Guskara Bus Stand",
+      "up_time": "7:40 AM",
+      "down_time": "2:05 PM"
+     },
+     {
+      "name": "Abhirampur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Mankar Hattala More",
+      "up_time": "8:25 AM",
+      "down_time": "1:10 PM"
+     },
+     {
+      "name": "Budbud Bazar",
+      "up_time": "8:40 AM",
+      "down_time": "12:55 PM"
+     },
+     {
+      "name": "Panagarh Bazar",
+      "up_time": "9:00 AM",
+      "down_time": "12:30 PM"
+     },
+     {
+      "name": "Durgapur City Center",
+      "up_time": "9:40 AM",
+      "down_time": "12:00 PM"
+     },
+     {
+      "name": "Andal",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Raniganj Punjabi More",
+      "up_time": "10:10 AM",
+      "down_time": "11:25 AM"
+     },
+     {
+      "name": "Asansol Bus Stand",
+      "up_time": "10:40 AM",
+      "down_time": "10:55 AM"
+     }
+    ],
+    "source": "facebook (community report)",
+    "total_stoppages": 16,
+    "detail_url": "https://bussathi.in/bus/539",
+    "service_note": "Maa Jagadhatri (WB-41G-8623) — Dainhat to Asansol. Katwa 5:35 in / 5:55 out; Guskara 7:30 in / 7:40 out; Durgapur City Center 9:30 in / 9:40 out. Return: Asansol 10:55 AM, Guskara 1:50 in / 2:05 out, Katwa 3:45 in / 4:10 out, Dainhat 4:35 PM."
    }
   },
   {
@@ -315,6 +743,207 @@
    }
   },
   {
+   "seq": 668,
+   "bus": {
+    "id": "bussathi-mousumi-509",
+    "bus_name": "MOUSUMI",
+    "reg_no": "WB67B5428",
+    "operator": "—",
+    "bus_type": "Private - NON AC",
+    "origin": "Baidyanathpur",
+    "destination": "Purulia",
+    "departure_time": "6:50 AM",
+    "arrival_time": "10:50 AM",
+    "contact_number": "8170973102 / 8391909096",
+    "depot_name": "Baidyanathpur",
+    "route": "Baidyanathpur - Purulia",
+    "stoppages": [
+     {
+      "name": "Baidyanathpur",
+      "up_time": "6:50 AM",
+      "down_time": "5:50 PM"
+     },
+     {
+      "name": "Arkama",
+      "up_time": "7:10 AM",
+      "down_time": "5:35 PM"
+     },
+     {
+      "name": "Khatra",
+      "up_time": "7:50 AM",
+      "down_time": "5:00 PM"
+     },
+     {
+      "name": "Supur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Hatirampur",
+      "up_time": "8:05 AM",
+      "down_time": "4:25 PM"
+     },
+     {
+      "name": "Payrachali",
+      "up_time": "8:40 AM",
+      "down_time": "3:55 PM"
+     },
+     {
+      "name": "Manbazar",
+      "up_time": "9:10 AM",
+      "down_time": "3:30 PM"
+     },
+     {
+      "name": "Gopalnagar",
+      "up_time": "9:40 AM",
+      "down_time": "2:40 PM"
+     },
+     {
+      "name": "Kenda",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Chakaltore",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Simulia",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Purulia",
+      "up_time": "10:50 AM",
+      "down_time": "1:20 PM"
+     }
+    ],
+    "source": "facebook (community report)",
+    "total_stoppages": 12,
+    "detail_url": "https://bussathi.in/bus/719",
+    "service_note": "Mousumi / Disha — Baidyanathpur-Khatra-Manbazar-Purulia. Service restarted; times confirmed by the operator. Driver 8170973102, conductor 8391909096. Return: Purulia 1:20 PM, Gopalnagar 2:40 PM, Manbazar 3:30 PM, Payrachali 3:55 PM, Hatirampur 4:25 PM, Khatra 5:00 PM, Arkama 5:35 PM, Baidyanathpur 5:50 PM."
+   }
+  },
+  {
+   "seq": 770,
+   "bus": {
+    "id": "bussathi-rajaram-616",
+    "bus_name": "RAJARAM",
+    "reg_no": "WB 41H 2900",
+    "operator": "RAJARAM BUS SERVICE",
+    "bus_type": "Private - NON AC",
+    "origin": "Bandwan",
+    "destination": "Bardhaman",
+    "departure_time": "4:50 AM",
+    "arrival_time": "11:10 AM",
+    "contact_number": "8157351024",
+    "depot_name": "Bandwan",
+    "route": "Bandwan - Bardhaman",
+    "stoppages": [
+     {
+      "name": "Bandwan",
+      "up_time": "4:50 AM",
+      "down_time": "3:50 PM"
+     },
+     {
+      "name": "Manbazar",
+      "up_time": "6:10 AM",
+      "down_time": "2:40 PM"
+     },
+     {
+      "name": "Hatirampur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Bangla",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Indpur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Sunukpahari",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Puabagan",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Damodarpur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Dhaldanga",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Bankura",
+      "up_time": "7:55 AM",
+      "down_time": "12:30 PM"
+     },
+     {
+      "name": "Beliatore",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Barjora",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Durgapur (Station)",
+      "up_time": "9:20 AM",
+      "down_time": "11:10 AM"
+     },
+     {
+      "name": "Muchipara",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Rajbandh",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Panagarh",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Budbud",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Galsi",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Bardhaman",
+      "up_time": "11:10 AM",
+      "down_time": "9:15 AM"
+     }
+    ],
+    "source": "facebook (community report)",
+    "total_stoppages": 19,
+    "detail_url": "https://bussathi.in/bus/881",
+    "service_note": "Rajaram Bus Service — second bus of the day from Bandwan to Bardhaman. Reg WB-41H-2900, Tata LP 1512C BS-3; alternates with WB-41H-0047. Return: Bardhaman Nababhat 9:15 AM, Durgapur Station 11:10 AM, Bankura 12:30 PM, Manbazar 2:40 PM, Bandwan 3:50 PM."
+   }
+  },
+  {
    "seq": 808,
    "bus": {
     "id": "bussathi-s-travels-661",
@@ -362,27 +991,21 @@
      },
      {
       "name": "Hutmura",
-      "up_time": "6:50 AM",
-      "down_time": "2:10 PM",
-      "no": 6,
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": "",
+      "no": 6
      },
      {
       "name": "Ladhurka",
-      "up_time": "7:05 AM",
-      "down_time": "2:15 PM",
-      "no": 7,
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": "",
+      "no": 7
      },
      {
       "name": "Lakshanpur",
-      "up_time": "7:20 AM",
-      "down_time": "2:20 PM",
-      "no": 8,
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": "",
+      "no": 8
      },
      {
       "name": "Lalpur",
@@ -410,11 +1033,9 @@
      },
      {
       "name": "Kharbona",
-      "up_time": "8:25 AM",
-      "down_time": "1:10 PM",
-      "no": 13,
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": "",
+      "no": 13
      },
      {
       "name": "Chhatna",
@@ -563,6 +1184,262 @@
    }
   },
   {
+   "seq": 859,
+   "bus": {
+    "id": "bussathi-shanti-1",
+    "bus_name": "SHANTI",
+    "reg_no": "WB47B6229",
+    "operator": "SHANTI TRAVELS",
+    "bus_type": "Private - NON AC",
+    "origin": "Bolpur",
+    "destination": "Bishnupur",
+    "departure_time": "6:20 AM",
+    "arrival_time": "11:05 AM",
+    "contact_number": "Not Available !",
+    "depot_name": "Bolpur",
+    "route": "Bolpur - Bishnupur",
+    "stoppages": [
+     {
+      "name": "Bolpur",
+      "up_time": "6:20 AM",
+      "down_time": "5:10 PM"
+     },
+     {
+      "name": "Kashipur Bypass",
+      "up_time": "6:35 AM",
+      "down_time": "5:00 PM"
+     },
+     {
+      "name": "Illambazar",
+      "up_time": "7:10 AM",
+      "down_time": "4:30 PM"
+     },
+     {
+      "name": "11 Mile",
+      "up_time": "7:20 AM",
+      "down_time": "4:10 PM"
+     },
+     {
+      "name": "Trilokchandrapur",
+      "up_time": "7:40 AM",
+      "down_time": "3:50 PM"
+     },
+     {
+      "name": "Panagarh",
+      "up_time": "7:50 AM",
+      "down_time": "3:35 PM"
+     },
+     {
+      "name": "Durgapur (Muchipara)",
+      "up_time": "8:05 AM",
+      "down_time": "3:05 PM"
+     },
+     {
+      "name": "Durgapur (Station)",
+      "up_time": "8:25 AM",
+      "down_time": "2:50 PM"
+     },
+     {
+      "name": "Barjora",
+      "up_time": "8:45 AM",
+      "down_time": "2:15 PM"
+     },
+     {
+      "name": "Asuria More",
+      "up_time": "8:50 AM",
+      "down_time": "1:30 PM"
+     },
+     {
+      "name": "Sahebdihi",
+      "up_time": "9:00 AM",
+      "down_time": "1:35 PM"
+     },
+     {
+      "name": "Katabandh",
+      "up_time": "9:10 AM",
+      "down_time": "1:40 PM"
+     },
+     {
+      "name": "Pakhanna",
+      "up_time": "9:15 AM",
+      "down_time": "1:45 PM"
+     },
+     {
+      "name": "Sahapur",
+      "up_time": "9:30 AM",
+      "down_time": "1:00 PM"
+     },
+     {
+      "name": "Nachanhati",
+      "up_time": "9:50 AM",
+      "down_time": "1:05 PM"
+     },
+     {
+      "name": "Sonamukhi",
+      "up_time": "10:05 AM",
+      "down_time": "1:10 PM"
+     },
+     {
+      "name": "Radha Nagar",
+      "up_time": "10:40 AM",
+      "down_time": "12:20 PM"
+     },
+     {
+      "name": "Jaykrishnapur",
+      "up_time": "10:55 AM",
+      "down_time": "12:10 PM"
+     },
+     {
+      "name": "Bishnupur",
+      "up_time": "11:05 AM",
+      "down_time": "11:55 AM"
+     }
+    ],
+    "source": "facebook (community report)",
+    "total_stoppages": 19,
+    "detail_url": "https://bussathi.in/bus/1023",
+    "service_note": "Shanti Travels (Raju) — the only direct Bolpur/Santiniketan to Bishnupur express, STA permit. Reg WB-47B-6229, Tata LP 916/52 BS-6. Illambazar 7:00 in / 7:10 out; Durgapur Station 8:15 in / 8:25 out; Sonamukhi 9:55 in / 10:05 out. Return: Bishnupur 11:55 AM, Sonamukhi 1:10 PM, Durgapur Station 2:50 PM, Illambazar 4:30 PM, Bolpur 5:10 PM."
+   }
+  },
+  {
+   "seq": 1015,
+   "bus": {
+    "id": "bussathi-krishna-sarathi-868",
+    "bus_name": "KRISHNA SARATHI",
+    "reg_no": "WB39D0880",
+    "operator": "—",
+    "bus_type": "Private - NON AC",
+    "origin": "Joydeb",
+    "destination": "Nabadwip",
+    "departure_time": "7:50 AM",
+    "arrival_time": "12:40 PM",
+    "contact_number": "Not Available !",
+    "depot_name": "",
+    "route": "Joydeb - Nabadwip",
+    "stoppages": [
+     {
+      "name": "Joydeb Bus Stand",
+      "up_time": "7:50 AM",
+      "down_time": "5:25 PM"
+     },
+     {
+      "name": "Junbazar",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Payer",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Dumrut",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Illambazar",
+      "up_time": "8:20 AM",
+      "down_time": "5:00 PM"
+     },
+     {
+      "name": "11 Mile",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Chhora",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Morebandh",
+      "up_time": "9:05 AM",
+      "down_time": "4:20 PM"
+     },
+     {
+      "name": "Ausgram",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Guskara Bus Stand",
+      "up_time": "10:10 AM",
+      "down_time": "3:45 PM"
+     },
+     {
+      "name": "Debpur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Muratipur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Bolgona",
+      "up_time": "10:45 AM",
+      "down_time": "3:00 PM"
+     },
+     {
+      "name": "Bhatakul",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Chandrapur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Maldanga",
+      "up_time": "11:25 AM",
+      "down_time": "2:10 PM"
+     },
+     {
+      "name": "Monteswar",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Kusumgram",
+      "up_time": "11:40 AM",
+      "down_time": "1:55 PM"
+     },
+     {
+      "name": "Nadanghat",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Nadanghat More",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Heyamtpur More",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Nabadwip Station",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Nabadwip Bus Stand",
+      "up_time": "12:40 PM",
+      "down_time": "12:55 PM"
+     }
+    ],
+    "source": "facebook (community report)",
+    "total_stoppages": 23,
+    "detail_url": "https://bussathi.in/bus/1247",
+    "service_note": "Krishna Sarathi superfast — Joydeb (Kenduli) to Nabadwip Dham, the only direct service. Tata Motors Ultra Prime 44+D LPO 11.6/54 BS-6, reg WB-39D-0880. Guskara stop is 20 min (in 9:50, out 10:10 up / in 3:30, out 3:45 down). Return: Nabadwip 12:55 PM, Kusumgram 1:55 PM, Maldanga 2:10 PM, Bolgona 3:00 PM, Guskara 3:45 PM, Morebandh 4:20 PM, Illambazar 5:00 PM, Joydeb 5:25 PM."
+   }
+  },
+  {
    "seq": 1042,
    "bus": {
     "id": "bussathi-maa-laxmi-892",
@@ -639,7 +1516,135 @@
    }
   },
   {
-   "seq": 3549,
+   "seq": 3204,
+   "bus": {
+    "id": "ktr-private-shyamsundar-kalna-to-bolpur-9155",
+    "bus_name": "Shyamsundar Kalna To Bolpur 9155",
+    "reg_no": "WB-39-9155",
+    "operator": "Private",
+    "bus_type": "Private - NON AC",
+    "origin": "Kalna",
+    "destination": "Bolpur",
+    "departure_time": "5:20 AM",
+    "arrival_time": "10:30 AM",
+    "contact_number": "Not Available !",
+    "depot_name": "",
+    "route": "Kalna - Bolpur",
+    "stoppages": [
+     {
+      "name": "Kalna",
+      "up_time": "5:20 AM",
+      "down_time": "5:20 PM"
+     },
+     {
+      "name": "Dhatrigram More",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Samudragarh",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Nadanghat More",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Nadanghat",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Kusumgram",
+      "up_time": "6:40 AM",
+      "down_time": "4:05 PM"
+     },
+     {
+      "name": "Manteswar",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Maldanga",
+      "up_time": "7:00 AM",
+      "down_time": "3:30 PM"
+     },
+     {
+      "name": "Chandrapur More",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Bhatakul",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Bolgona More",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Muratipur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Mangalkot",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Palitpur More",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Banshapara",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Khujutipara",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Baliguni",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Nanoor",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Sian Hospital",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Nutanhat",
+      "up_time": "8:50 AM",
+      "down_time": "1:50 PM"
+     },
+     {
+      "name": "Bolpur Jambuni Bus Stand",
+      "up_time": "10:30 AM",
+      "down_time": "12:15 PM"
+     }
+    ],
+    "source": "facebook (community report)",
+    "total_stoppages": 21,
+    "detail_url": "https://busjatri.in/",
+    "service_note": "Madhumira Travels (Pinky) — Kalna to Bolpur super service. Nutanhat 8:50 AM up, 1:50 PM down. Return: Bolpur 12:15 PM, Maldanga 3:30 PM, Kusumgram 4:05 PM, Kalna 5:20 PM."
+   }
+  },
+  {
+   "seq": 3548,
    "bus": {
     "id": "sbstc-egra-kolkata-4173",
     "bus_name": "SBSTC Egra-Kolkata (Bhagwanpur-Manglamaro)",
@@ -895,7 +1900,7 @@
    }
   },
   {
-   "seq": 3550,
+   "seq": 3549,
    "bus": {
     "id": "aradhana-travels-berhampore-kolkata-4174",
     "bus_name": "Aradhana Travels Berhampore-Kolkata (AC)",
@@ -1016,7 +2021,7 @@
    }
   },
   {
-   "seq": 3551,
+   "seq": 3550,
    "bus": {
     "id": "shree-krishna-travels-khatra-medinipur-4175",
     "bus_name": "Shree Krishna Travels Khatra-Medinipur",
@@ -1195,7 +2200,7 @@
    }
   },
   {
-   "seq": 3552,
+   "seq": 3551,
    "bus": {
     "id": "snemita-paribahan-kolkata-dharmatala-digha-border-udaypur-4008",
     "bus_name": "Snemita Paribahan Kolkata-Digha Border (AC Coach)",
@@ -1509,7 +2514,7 @@
    }
   },
   {
-   "seq": 3553,
+   "seq": 3552,
    "bus": {
     "id": "ayan-express-jhargram-digha-4009",
     "bus_name": "Ayan Express Jhargram-Digha (Super Fast)",
@@ -1606,7 +2611,7 @@
    }
   },
   {
-   "seq": 3554,
+   "seq": 3553,
    "bus": {
     "id": "ayush-riya-berhampore-digha-4010",
     "bus_name": "Ayush Riya (Devi Maa Bargabhima) Berhampore-Digha AC Sleeper",
@@ -1844,7 +2849,7 @@
    }
   },
   {
-   "seq": 3555,
+   "seq": 3554,
    "bus": {
     "id": "maa-kajal-travels-digha-medinipur-4011",
     "bus_name": "Maa Kajal Travels Digha-Medinipur",
@@ -1917,7 +2922,7 @@
    }
   },
   {
-   "seq": 3556,
+   "seq": 3555,
    "bus": {
     "id": "shinjini-paribahan-kolkata-dharmatala-digha-border-udaypur-4012",
     "bus_name": "Shinjini Paribahan Kolkata-Digha Border (AC Coach)",
@@ -2231,7 +3236,7 @@
    }
   },
   {
-   "seq": 3557,
+   "seq": 3556,
    "bus": {
     "id": "droupadi-travels-durgachak-medinipur-4013",
     "bus_name": "Droupadi Travels (Baba Lokenath) Durgachak-Medinipur",
@@ -2469,7 +3474,7 @@
    }
   },
   {
-   "seq": 3558,
+   "seq": 3557,
    "bus": {
     "id": "krishna-supa-baruipur-4014",
     "bus_name": "Krishna Supa-Baruipur (Super Fast)",
@@ -2660,7 +3665,7 @@
    }
   },
   {
-   "seq": 3559,
+   "seq": 3558,
    "bus": {
     "id": "sbstc-kalna-digha-4015",
     "bus_name": "SBSTC Kalna-Bardhaman-Digha",
@@ -3081,7 +4086,7 @@
    }
   },
   {
-   "seq": 3560,
+   "seq": 3559,
    "bus": {
     "id": "bishwabharati-ray-travels-bolpur-bardhaman-4015",
     "bus_name": "Bishwabharati Ray Travels Bolpur-Bardhaman",
@@ -3318,7 +4323,7 @@
    }
   },
   {
-   "seq": 3561,
+   "seq": 3560,
    "bus": {
     "id": "mdg-paribahan-bishnupur-karunamoyee-4016",
     "bus_name": "MDG Paribahan Bishnupur-Karunamoyee",
@@ -3577,7 +4582,7 @@
    }
   },
   {
-   "seq": 3562,
+   "seq": 3561,
    "bus": {
     "id": "x-kulpi-newtown-shapoorji-4017",
     "bus_name": "Kulpi-Newtown (Shapoorji) New BS6 Bus",
@@ -3813,7 +4818,7 @@
    }
   },
   {
-   "seq": 3563,
+   "seq": 3562,
    "bus": {
     "id": "express-line-kolkata-karunamoyee-bangalore-4021",
     "bus_name": "Express Line Kolkata-Bangalore (Volvo AC Sleeper)",
@@ -3823,7 +4828,7 @@
     "origin": "Kolkata (Karunamoyee)",
     "destination": "Bangalore",
     "departure_time": "5:30 PM",
-    "arrival_time": "8:20 AM (2nd day)",
+    "arrival_time": "8:20 AM",
     "contact_number": "9088900002, 9088900003, 9088811120",
     "depot_name": "",
     "route": "Kolkata - Kharagpur - Bhubaneswar - Visakhapatnam - Tirupati - Bangalore",
@@ -4028,7 +5033,7 @@
    }
   },
   {
-   "seq": 3564,
+   "seq": 3563,
    "bus": {
     "id": "ishika-traders-asansol-digha-4022",
     "bus_name": "Ishika Traders Asansol-Digha (AC Sleeper)",
@@ -4407,7 +5412,7 @@
    }
   },
   {
-   "seq": 3565,
+   "seq": 3564,
    "bus": {
     "id": "baba-baidyanath-junput-baligeria-4010",
     "bus_name": "BABA BAIDYANATH",
@@ -4460,11 +5465,11 @@
    }
   },
   {
-   "seq": 3566,
+   "seq": 3565,
    "bus": {
     "id": "maa-binapani-kantakhali-jhargram-4011",
     "bus_name": "MAA BINAPANI",
-    "reg_no": "",
+    "reg_no": "WB11C5248",
     "operator": "Maa Binapani",
     "bus_type": "Private - Non AC",
     "origin": "Kantakhali",
@@ -4598,7 +5603,7 @@
    }
   },
   {
-   "seq": 3567,
+   "seq": 3566,
    "bus": {
     "id": "sbstc-purulia-durgapur-4012",
     "bus_name": "SBSTC Purulia-Durgapur",
@@ -4659,7 +5664,7 @@
    }
   },
   {
-   "seq": 3568,
+   "seq": 3567,
    "bus": {
     "id": "sbstc-durgapur-balrampur-4013",
     "bus_name": "SBSTC Durgapur-Balrampur",
@@ -4800,7 +5805,7 @@
    }
   },
   {
-   "seq": 3569,
+   "seq": 3568,
    "bus": {
     "id": "gobinda-aishani-medinipur-contai-4014",
     "bus_name": "GOBINDA AISHANI",
@@ -4867,7 +5872,7 @@
    }
   },
   {
-   "seq": 3570,
+   "seq": 3569,
    "bus": {
     "id": "madhusudan-khatra-kharagpur-4015",
     "bus_name": "APURBA",
@@ -4952,7 +5957,7 @@
    }
   },
   {
-   "seq": 3571,
+   "seq": 3570,
    "bus": {
     "id": "priyanka-bhutshahar-bankura-4016",
     "bus_name": "SHIVAM (PRIYANKA)",
@@ -5031,7 +6036,7 @@
    }
   },
   {
-   "seq": 3572,
+   "seq": 3571,
    "bus": {
     "id": "rbn-travels-barabazar-bishnupur-4017",
     "bus_name": "RBN TRAVELS",
@@ -5138,7 +6143,7 @@
    }
   },
   {
-   "seq": 3573,
+   "seq": 3572,
    "bus": {
     "id": "monikanchan-bus-service-egra-karunamoyee-4018",
     "bus_name": "Monikanchan Bus Service",
@@ -5324,7 +6329,7 @@
    }
   },
   {
-   "seq": 3574,
+   "seq": 3573,
    "bus": {
     "id": "sao-travels-purulia-lalgola-4019",
     "bus_name": "SAO Travels (Pari Pallabi)",
@@ -5499,7 +6504,7 @@
    }
   },
   {
-   "seq": 3575,
+   "seq": 3574,
    "bus": {
     "id": "sbstc-fb-midnapur-kolkata-530am",
     "bus_name": "SBSTC Midnapur-Kolkata",
@@ -5542,7 +6547,7 @@
    }
   },
   {
-   "seq": 3576,
+   "seq": 3575,
    "bus": {
     "id": "sbstc-fb-midnapur-kolkata-730am-ac",
     "bus_name": "SBSTC Midnapur-Kolkata (AC)",
@@ -5585,7 +6590,7 @@
    }
   },
   {
-   "seq": 3577,
+   "seq": 3576,
    "bus": {
     "id": "sbstc-fb-midnapur-kolkata-800am-ac",
     "bus_name": "SBSTC Midnapur-Kolkata (AC)",
@@ -5628,7 +6633,7 @@
    }
   },
   {
-   "seq": 3578,
+   "seq": 3577,
    "bus": {
     "id": "sbstc-fb-midnapur-kolkata-1130am",
     "bus_name": "SBSTC Midnapur-Kolkata",
@@ -5671,7 +6676,7 @@
    }
   },
   {
-   "seq": 3579,
+   "seq": 3578,
    "bus": {
     "id": "sbstc-fb-midnapur-karunamoyee-305pm",
     "bus_name": "SBSTC Midnapur-Karunamoyee",
@@ -5721,7 +6726,7 @@
    }
   },
   {
-   "seq": 3580,
+   "seq": 3579,
    "bus": {
     "id": "sbstc-fb-midnapur-karunamoyee-440pm",
     "bus_name": "SBSTC Midnapur-Karunamoyee",
@@ -5771,7 +6776,7 @@
    }
   },
   {
-   "seq": 3581,
+   "seq": 3580,
    "bus": {
     "id": "sbstc-fb-midnapore-garia-1220pm",
     "bus_name": "SBSTC Midnapore-Garia",
@@ -5821,7 +6826,7 @@
    }
   },
   {
-   "seq": 3582,
+   "seq": 3581,
    "bus": {
     "id": "sbstc-fb-midnapore-garia-330pm",
     "bus_name": "SBSTC Midnapore-Garia",
@@ -5871,7 +6876,7 @@
    }
   },
   {
-   "seq": 3583,
+   "seq": 3582,
    "bus": {
     "id": "sbstc-fb-midnapore-habra-200pm",
     "bus_name": "SBSTC Midnapore-Habra",
@@ -5928,7 +6933,7 @@
    }
   },
   {
-   "seq": 3584,
+   "seq": 3583,
    "bus": {
     "id": "sbstc-fb-medinipur-barasat-400pm",
     "bus_name": "SBSTC Medinipur-Barasat",
@@ -5985,7 +6990,7 @@
    }
   },
   {
-   "seq": 3585,
+   "seq": 3584,
    "bus": {
     "id": "sbstc-fb-kolkata-midnapur-600am",
     "bus_name": "SBSTC Kolkata-Midnapur",
@@ -6028,7 +7033,7 @@
    }
   },
   {
-   "seq": 3586,
+   "seq": 3585,
    "bus": {
     "id": "sbstc-fb-kolkata-midnapur-700am",
     "bus_name": "SBSTC Kolkata-Midnapur",
@@ -6071,7 +7076,7 @@
    }
   },
   {
-   "seq": 3587,
+   "seq": 3586,
    "bus": {
     "id": "sbstc-fb-kolkata-midnapur-845am",
     "bus_name": "SBSTC Kolkata-Midnapur",
@@ -6114,7 +7119,7 @@
    }
   },
   {
-   "seq": 3588,
+   "seq": 3587,
    "bus": {
     "id": "sbstc-fb-kolkata-midnapur-130pm-ac",
     "bus_name": "SBSTC Kolkata-Midnapur (AC)",
@@ -6157,7 +7162,7 @@
    }
   },
   {
-   "seq": 3589,
+   "seq": 3588,
    "bus": {
     "id": "sbstc-fb-kolkata-midnapur-200pm",
     "bus_name": "SBSTC Kolkata-Midnapur",
@@ -6200,7 +7205,7 @@
    }
   },
   {
-   "seq": 3590,
+   "seq": 3589,
    "bus": {
     "id": "sbstc-fb-kolkata-midnapur-350pm",
     "bus_name": "SBSTC Kolkata-Midnapur",
@@ -6243,7 +7248,7 @@
    }
   },
   {
-   "seq": 3591,
+   "seq": 3590,
    "bus": {
     "id": "sbstc-fb-kolkata-midnapur-400pm",
     "bus_name": "SBSTC Kolkata-Midnapur",
@@ -6286,7 +7291,7 @@
    }
   },
   {
-   "seq": 3592,
+   "seq": 3591,
    "bus": {
     "id": "sbstc-fb-kolkata-midnapur-430pm-ac",
     "bus_name": "SBSTC Kolkata-Midnapur (AC)",
@@ -6329,7 +7334,7 @@
    }
   },
   {
-   "seq": 3593,
+   "seq": 3592,
    "bus": {
     "id": "sbstc-fb-kolkata-jhargram-630am",
     "bus_name": "SBSTC Kolkata-Jhargram",
@@ -6379,7 +7384,7 @@
    }
   },
   {
-   "seq": 3594,
+   "seq": 3593,
    "bus": {
     "id": "sbstc-fb-kolkata-jhargram-730am",
     "bus_name": "SBSTC Kolkata-Jhargram",
@@ -6429,7 +7434,7 @@
    }
   },
   {
-   "seq": 3595,
+   "seq": 3594,
    "bus": {
     "id": "sbstc-fb-kolkata-jhargram-825am",
     "bus_name": "SBSTC Kolkata-Jhargram",
@@ -6479,7 +7484,7 @@
    }
   },
   {
-   "seq": 3596,
+   "seq": 3595,
    "bus": {
     "id": "sbstc-fb-kolkata-jhargram-925am",
     "bus_name": "SBSTC Kolkata-Jhargram",
@@ -6529,7 +7534,7 @@
    }
   },
   {
-   "seq": 3597,
+   "seq": 3596,
    "bus": {
     "id": "sbstc-fb-kolkata-jhargram-245pm",
     "bus_name": "SBSTC Kolkata-Jhargram",
@@ -6579,7 +7584,7 @@
    }
   },
   {
-   "seq": 3598,
+   "seq": 3597,
    "bus": {
     "id": "sbstc-fb-kolkata-jhargram-315pm",
     "bus_name": "SBSTC Kolkata-Jhargram",
@@ -6629,7 +7634,7 @@
    }
   },
   {
-   "seq": 3599,
+   "seq": 3598,
    "bus": {
     "id": "sbstc-fb-haldia-kolkata-910am",
     "bus_name": "SBSTC Haldia-Kolkata",
@@ -6679,7 +7684,7 @@
    }
   },
   {
-   "seq": 3600,
+   "seq": 3599,
    "bus": {
     "id": "sbstc-fb-haldia-kolkata-1200pm",
     "bus_name": "SBSTC Haldia-Kolkata",
@@ -6729,7 +7734,7 @@
    }
   },
   {
-   "seq": 3601,
+   "seq": 3600,
    "bus": {
     "id": "sbstc-fb-haldia-kolkata-1220pm",
     "bus_name": "SBSTC Haldia-Kolkata",
@@ -6779,7 +7784,7 @@
    }
   },
   {
-   "seq": 3602,
+   "seq": 3601,
    "bus": {
     "id": "sbstc-fb-haldia-kolkata-100pm",
     "bus_name": "SBSTC Haldia-Kolkata",
@@ -6829,7 +7834,7 @@
    }
   },
   {
-   "seq": 3603,
+   "seq": 3602,
    "bus": {
     "id": "sbstc-fb-haldia-kolkata-300pm",
     "bus_name": "SBSTC Haldia-Kolkata",
@@ -6879,7 +7884,7 @@
    }
   },
   {
-   "seq": 3604,
+   "seq": 3603,
    "bus": {
     "id": "sbstc-fb-haldia-kolkata-430pm",
     "bus_name": "SBSTC Haldia-Kolkata",
@@ -6929,7 +7934,7 @@
    }
   },
   {
-   "seq": 3605,
+   "seq": 3604,
    "bus": {
     "id": "sbstc-fb-haldia-chittaranjan-500am",
     "bus_name": "SBSTC Haldia-Chittaranjan",
@@ -6952,129 +7957,111 @@
      },
      {
       "name": "Ranichak",
-      "up_time": "5:10 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 2,
-      "is_est_up": true
+      "no": 2
      },
      {
       "name": "City Centre",
-      "up_time": "5:25 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 3,
-      "is_est_up": true
+      "no": 3
      },
      {
       "name": "Brajlalchak",
-      "up_time": "5:35 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 4,
-      "is_est_up": true
+      "no": 4
      },
      {
       "name": "Kapsaria",
-      "up_time": "5:45 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 5,
-      "is_est_up": true
+      "no": 5
      },
      {
       "name": "Nandakumar",
-      "up_time": "6:00 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 6,
-      "is_est_up": true
+      "no": 6
      },
      {
       "name": "Nimtauri",
-      "up_time": "6:10 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 7,
-      "is_est_up": true
+      "no": 7
      },
      {
       "name": "Radhamoni",
-      "up_time": "6:25 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 8,
-      "is_est_up": true
+      "no": 8
      },
      {
       "name": "Mecheda",
-      "up_time": "6:35 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 9,
-      "is_est_up": true
+      "no": 9
      },
      {
       "name": "Kolaghat",
-      "up_time": "6:45 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 10,
-      "is_est_up": true
+      "no": 10
      },
      {
       "name": "Bagnan",
-      "up_time": "7:00 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 11,
-      "is_est_up": true
+      "no": 11
      },
      {
       "name": "Birshibpur",
-      "up_time": "7:10 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 12,
-      "is_est_up": true
+      "no": 12
      },
      {
       "name": "Uluberia Checkpost",
-      "up_time": "7:20 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 13,
-      "is_est_up": true
+      "no": 13
      },
      {
       "name": "Nimdighi",
-      "up_time": "7:35 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 14,
-      "is_est_up": true
+      "no": 14
      },
      {
       "name": "Panchla",
-      "up_time": "7:45 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 15,
-      "is_est_up": true
+      "no": 15
      },
      {
       "name": "Ranihati",
-      "up_time": "8:00 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 16,
-      "is_est_up": true
+      "no": 16
      },
      {
       "name": "Dhulagarh",
-      "up_time": "8:10 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 17,
-      "is_est_up": true
+      "no": 17
      },
      {
       "name": "Santragachi",
-      "up_time": "8:20 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 18,
-      "is_est_up": true
+      "no": 18
      },
      {
       "name": "2nd Hooghly Bridge",
-      "up_time": "8:35 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 19,
-      "is_est_up": true
+      "no": 19
      },
      {
       "name": "Kolkata (Dharmatala)",
@@ -7084,59 +8071,45 @@
      },
      {
       "name": "Salap",
-      "up_time": "9:10 AM",
-      "down_time": "7:45 AM",
-      "no": 21,
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": "",
+      "no": 21
      },
      {
       "name": "Dankuni",
-      "up_time": "9:40 AM",
-      "down_time": "7:50 AM",
-      "no": 22,
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": "",
+      "no": 22
      },
      {
       "name": "Shaktigarh",
-      "up_time": "10:05 AM",
-      "down_time": "7:55 AM",
-      "no": 23,
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": "",
+      "no": 23
      },
      {
       "name": "Bardhaman Bypass",
-      "up_time": "10:30 AM",
-      "down_time": "8:00 AM",
-      "no": 24,
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": "",
+      "no": 24
      },
      {
       "name": "Panagarh Bypass",
-      "up_time": "10:55 AM",
-      "down_time": "8:05 AM",
-      "no": 25,
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": "",
+      "no": 25
      },
      {
       "name": "Muchipara",
-      "up_time": "11:20 AM",
-      "down_time": "8:10 AM",
-      "no": 26,
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": "",
+      "no": 26
      },
      {
       "name": "DVC More",
-      "up_time": "11:50 AM",
-      "down_time": "8:15 AM",
-      "no": 27,
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": "",
+      "no": 27
      },
      {
       "name": "Durgapur City Centre",
@@ -7146,19 +8119,15 @@
      },
      {
       "name": "Andal",
-      "up_time": "12:30 PM",
-      "down_time": "7:00 AM",
-      "no": 29,
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": "",
+      "no": 29
      },
      {
       "name": "Raniganj Panjabi More",
-      "up_time": "12:45 PM",
-      "down_time": "7:05 AM",
-      "no": 30,
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": "",
+      "no": 30
      },
      {
       "name": "Asansol",
@@ -7168,31 +8137,25 @@
      },
      {
       "name": "Salanpur",
-      "up_time": "1:10 PM",
-      "down_time": "5:25 AM",
-      "no": 32,
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": "",
+      "no": 32
      },
      {
       "name": "Dendua",
-      "up_time": "1:25 PM",
-      "down_time": "5:30 AM",
-      "no": 33,
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": "",
+      "no": 33
      },
      {
       "name": "Rupnarayanpur",
-      "up_time": "1:40 PM",
-      "down_time": "5:35 AM",
-      "no": 34,
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": "",
+      "no": 34
      },
      {
       "name": "Chittaranjan",
-      "up_time": "1:50 PM",
+      "up_time": "",
       "down_time": "5:40 AM",
       "no": 35
      }
@@ -7203,7 +8166,7 @@
    }
   },
   {
-   "seq": 3606,
+   "seq": 3605,
    "bus": {
     "id": "sbstc-fb-haldia-dhamakhali-600am",
     "bus_name": "SBSTC Haldia-Dhamakhali",
@@ -7260,7 +8223,7 @@
    }
   },
   {
-   "seq": 3607,
+   "seq": 3606,
    "bus": {
     "id": "sbstc-fb-haldia-karunamoyee-715am-ns",
     "bus_name": "SBSTC Haldia-Karunamoyee (Nonstop)",
@@ -7303,7 +8266,7 @@
    }
   },
   {
-   "seq": 3608,
+   "seq": 3607,
    "bus": {
     "id": "sbstc-fb-haldia-township-asansol-930am",
     "bus_name": "SBSTC Haldia-Asansol",
@@ -7360,7 +8323,7 @@
    }
   },
   {
-   "seq": 3609,
+   "seq": 3608,
    "bus": {
     "id": "sbstc-fb-haldia-tarapith-1025am",
     "bus_name": "SBSTC Haldia-Tarapith",
@@ -7417,7 +8380,7 @@
    }
   },
   {
-   "seq": 3610,
+   "seq": 3609,
    "bus": {
     "id": "sbstc-fb-haldia-kuli-1050am",
     "bus_name": "SBSTC Haldia-Kuli",
@@ -7474,7 +8437,7 @@
    }
   },
   {
-   "seq": 3611,
+   "seq": 3610,
    "bus": {
     "id": "sbstc-fb-haldia-barakar-1130am",
     "bus_name": "SBSTC Haldia-Barakar",
@@ -7531,7 +8494,7 @@
    }
   },
   {
-   "seq": 3612,
+   "seq": 3611,
    "bus": {
     "id": "sbstc-fb-haldia-township-asansol-1240pm",
     "bus_name": "SBSTC Haldia-Asansol",
@@ -7588,7 +8551,7 @@
    }
   },
   {
-   "seq": 3613,
+   "seq": 3612,
    "bus": {
     "id": "sbstc-fb-haldia-diamond-harbour-400pm",
     "bus_name": "SBSTC Haldia-Diamond Harbour",
@@ -7645,7 +8608,7 @@
    }
   },
   {
-   "seq": 3614,
+   "seq": 3613,
    "bus": {
     "id": "sbstc-fb-kolkata-haldia-600am",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -7695,7 +8658,7 @@
    }
   },
   {
-   "seq": 3615,
+   "seq": 3614,
    "bus": {
     "id": "sbstc-fb-kolkata-haldia-630am",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -7745,7 +8708,7 @@
    }
   },
   {
-   "seq": 3616,
+   "seq": 3615,
    "bus": {
     "id": "sbstc-fb-kolkata-haldia-800am",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -7795,7 +8758,7 @@
    }
   },
   {
-   "seq": 3617,
+   "seq": 3616,
    "bus": {
     "id": "sbstc-fb-kolkata-haldia-900am-ns",
     "bus_name": "SBSTC Kolkata-Haldia (Nonstop)",
@@ -7867,7 +8830,7 @@
    }
   },
   {
-   "seq": 3618,
+   "seq": 3617,
    "bus": {
     "id": "sbstc-fb-kolkata-haldia-930am-ns",
     "bus_name": "SBSTC Kolkata-Haldia (Nonstop)",
@@ -7939,7 +8902,7 @@
    }
   },
   {
-   "seq": 3619,
+   "seq": 3618,
    "bus": {
     "id": "sbstc-fb-kolkata-haldia-1000am",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -7989,7 +8952,7 @@
    }
   },
   {
-   "seq": 3620,
+   "seq": 3619,
    "bus": {
     "id": "sbstc-fb-kolkata-haldia-1015am",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -8039,7 +9002,7 @@
    }
   },
   {
-   "seq": 3621,
+   "seq": 3620,
    "bus": {
     "id": "sbstc-fb-kolkata-haldia-1030am",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -8089,7 +9052,7 @@
    }
   },
   {
-   "seq": 3622,
+   "seq": 3621,
    "bus": {
     "id": "sbstc-fb-kolkata-haldia-1200pm",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -8139,7 +9102,7 @@
    }
   },
   {
-   "seq": 3623,
+   "seq": 3622,
    "bus": {
     "id": "sbstc-fb-kolkata-haldia-100pm",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -8189,7 +9152,7 @@
    }
   },
   {
-   "seq": 3624,
+   "seq": 3623,
    "bus": {
     "id": "sbstc-fb-kolkata-haldia-130pm",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -8239,7 +9202,7 @@
    }
   },
   {
-   "seq": 3625,
+   "seq": 3624,
    "bus": {
     "id": "sbstc-fb-kolkata-haldia-300pm",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -8289,7 +9252,7 @@
    }
   },
   {
-   "seq": 3626,
+   "seq": 3625,
    "bus": {
     "id": "sbstc-fb-kolkata-haldia-330pm-ns",
     "bus_name": "SBSTC Kolkata-Haldia (Nonstop)",
@@ -8361,7 +9324,7 @@
    }
   },
   {
-   "seq": 3627,
+   "seq": 3626,
    "bus": {
     "id": "sbstc-fb-kolkata-haldia-400pm",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -8411,7 +9374,7 @@
    }
   },
   {
-   "seq": 3628,
+   "seq": 3627,
    "bus": {
     "id": "sbstc-fb-kolkata-haldia-430pm",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -8461,7 +9424,7 @@
    }
   },
   {
-   "seq": 3629,
+   "seq": 3628,
    "bus": {
     "id": "sbstc-fb-bankura-kolkata-500am",
     "bus_name": "SBSTC Harkusum Express",
@@ -8562,7 +9525,7 @@
    }
   },
   {
-   "seq": 3630,
+   "seq": 3629,
    "bus": {
     "id": "sbstc-fb-bankura-kolkata-450am-arambag",
     "bus_name": "SBSTC Bankura-Kolkata (via Arambag)",
@@ -8605,7 +9568,7 @@
    }
   },
   {
-   "seq": 3631,
+   "seq": 3630,
    "bus": {
     "id": "sbstc-fb-bankura-karunamoyee-515am-ac",
     "bus_name": "SBSTC Bankura-Karunamoyee (AC)",
@@ -8707,7 +9670,7 @@
    }
   },
   {
-   "seq": 3632,
+   "seq": 3631,
    "bus": {
     "id": "sbstc-fb-bankura-karunamoyee-1015am",
     "bus_name": "SBSTC Bankura-Karunamoyee",
@@ -8809,7 +9772,7 @@
    }
   },
   {
-   "seq": 3633,
+   "seq": 3632,
    "bus": {
     "id": "sbstc-fb-bankura-karunamoyee-320pm-ac",
     "bus_name": "SBSTC Bankura-Karunamoyee (AC)",
@@ -8911,7 +9874,7 @@
    }
   },
   {
-   "seq": 3634,
+   "seq": 3633,
    "bus": {
     "id": "sbstc-fb-bankura-malda-515am",
     "bus_name": "SBSTC Bankura-Malda",
@@ -8947,7 +9910,7 @@
    }
   },
   {
-   "seq": 3635,
+   "seq": 3634,
    "bus": {
     "id": "sbstc-fb-bankura-ramganj-615am",
     "bus_name": "SBSTC Bankura-Ramganj",
@@ -8983,7 +9946,7 @@
    }
   },
   {
-   "seq": 3636,
+   "seq": 3635,
    "bus": {
     "id": "sbstc-fb-bankura-kabilepur-830am",
     "bus_name": "SBSTC Bankura-Kabilepur",
@@ -9019,7 +9982,7 @@
    }
   },
   {
-   "seq": 3637,
+   "seq": 3636,
    "bus": {
     "id": "sbstc-fb-bankura-lalgola-900am",
     "bus_name": "SBSTC Bankura-Lalgola",
@@ -9055,7 +10018,7 @@
    }
   },
   {
-   "seq": 3638,
+   "seq": 3637,
    "bus": {
     "id": "sbstc-fb-bankura-siliguri-500pm",
     "bus_name": "SBSTC Bankura-Siliguri",
@@ -9078,17 +10041,15 @@
      },
      {
       "name": "Beliatore",
-      "up_time": "3:45 PM",
+      "up_time": "",
       "down_time": "",
-      "no": 2,
-      "is_est_up": true
+      "no": 2
      },
      {
       "name": "Barjora",
-      "up_time": "4:30 PM",
+      "up_time": "",
       "down_time": "",
-      "no": 3,
-      "is_est_up": true
+      "no": 3
      },
      {
       "name": "Durgapur City Centre",
@@ -9098,140 +10059,121 @@
      },
      {
       "name": "Muchipara",
-      "up_time": "3:55 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 5,
-      "is_est_up": true
+      "no": 5
      },
      {
       "name": "Panagarh",
-      "up_time": "4:00 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 6,
-      "is_est_up": true
+      "no": 6
      },
      {
       "name": "Ilambazar",
-      "up_time": "4:05 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 7,
-      "is_est_up": true
+      "no": 7
      },
      {
       "name": "Bolpur",
-      "up_time": "4:10 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 8,
-      "is_est_up": true
+      "no": 8
      },
      {
       "name": "Siuri",
-      "up_time": "4:15 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 9,
-      "is_est_up": true
+      "no": 9
      },
      {
       "name": "Rampurhat",
-      "up_time": "4:20 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 10,
-      "is_est_up": true
+      "no": 10
      },
      {
       "name": "Nalhati",
-      "up_time": "4:25 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 11,
-      "is_est_up": true
+      "no": 11
      },
      {
       "name": "Morgram",
-      "up_time": "4:30 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 12,
-      "is_est_up": true
+      "no": 12
      },
      {
       "name": "Umrapur",
-      "up_time": "4:35 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 13,
-      "is_est_up": true
+      "no": 13
      },
      {
       "name": "Dhuliyan",
-      "up_time": "4:40 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 14,
-      "is_est_up": true
+      "no": 14
      },
      {
       "name": "Farakka",
-      "up_time": "4:45 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 15,
-      "is_est_up": true
+      "no": 15
      },
      {
       "name": "Malda",
-      "up_time": "4:50 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 16,
-      "is_est_up": true
+      "no": 16
      },
      {
       "name": "Gazole",
-      "up_time": "4:55 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 17,
-      "is_est_up": true
+      "no": 17
      },
      {
       "name": "Itahar",
-      "up_time": "5:00 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 18,
-      "is_est_up": true
+      "no": 18
      },
      {
       "name": "Raiganj",
-      "up_time": "5:05 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 19,
-      "is_est_up": true
+      "no": 19
      },
      {
       "name": "Dalkhola",
-      "up_time": "5:10 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 20,
-      "is_est_up": true
+      "no": 20
      },
      {
       "name": "Kishanganj",
-      "up_time": "5:15 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 21,
-      "is_est_up": true
+      "no": 21
      },
      {
       "name": "Islampur",
-      "up_time": "5:20 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 22,
-      "is_est_up": true
+      "no": 22
      },
      {
       "name": "Bagdogra",
-      "up_time": "5:25 AM",
+      "up_time": "",
       "down_time": "",
-      "no": 23,
-      "is_est_up": true
+      "no": 23
      },
      {
       "name": "Siliguri",
-      "up_time": "5:30 AM",
+      "up_time": "",
       "down_time": "4:00 PM",
       "no": 24
      }
@@ -9245,7 +10187,7 @@
    }
   },
   {
-   "seq": 3639,
+   "seq": 3638,
    "bus": {
     "id": "sbstc-fb-bankura-durgapur-640am",
     "bus_name": "SBSTC Bankura-Durgapur",
@@ -9322,7 +10264,7 @@
    }
   },
   {
-   "seq": 3640,
+   "seq": 3639,
    "bus": {
     "id": "sbstc-fb-bankura-durgapur-715am",
     "bus_name": "SBSTC Bankura-Durgapur",
@@ -9399,7 +10341,7 @@
    }
   },
   {
-   "seq": 3641,
+   "seq": 3640,
    "bus": {
     "id": "sbstc-fb-bankura-durgapur-740am-ac",
     "bus_name": "SBSTC Bankura-Durgapur (AC)",
@@ -9417,20 +10359,19 @@
      {
       "no": 1,
       "name": "Bankura",
-      "up_time": "7:40 AM",
+      "up_time": "",
       "down_time": ""
      },
      {
       "no": 2,
       "name": "Barjora",
-      "up_time": "8:25 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 3,
       "name": "Durgapur",
-      "up_time": "9:10 AM",
+      "up_time": "",
       "down_time": ""
      }
     ],
@@ -9443,7 +10384,7 @@
    }
   },
   {
-   "seq": 3642,
+   "seq": 3641,
    "bus": {
     "id": "sbstc-fb-bankura-durgapur-315pm",
     "bus_name": "SBSTC Bankura-Durgapur",
@@ -9520,7 +10461,7 @@
    }
   },
   {
-   "seq": 3643,
+   "seq": 3642,
    "bus": {
     "id": "sbstc-fb-bankura-durgapur-400pm-ac",
     "bus_name": "SBSTC Bankura-Durgapur (AC)",
@@ -9538,20 +10479,19 @@
      {
       "no": 1,
       "name": "Bankura",
-      "up_time": "4:00 PM",
+      "up_time": "",
       "down_time": ""
      },
      {
       "no": 2,
       "name": "Barjora",
-      "up_time": "4:45 PM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 3,
       "name": "Durgapur",
-      "up_time": "5:30 PM",
+      "up_time": "",
       "down_time": ""
      }
     ],
@@ -9564,7 +10504,7 @@
    }
   },
   {
-   "seq": 3644,
+   "seq": 3643,
    "bus": {
     "id": "sbstc-fb-bankura-durgapur-430pm",
     "bus_name": "SBSTC Bankura-Durgapur",
@@ -9641,7 +10581,7 @@
    }
   },
   {
-   "seq": 3645,
+   "seq": 3644,
    "bus": {
     "id": "sbstc-fb-bankura-city-centre-600am",
     "bus_name": "SBSTC Bankura-City Centre",
@@ -9683,7 +10623,7 @@
    }
   },
   {
-   "seq": 3646,
+   "seq": 3645,
    "bus": {
     "id": "sbstc-fb-bankura-city-centre-815am-via-mejia",
     "bus_name": "SBSTC Bankura-City Centre (via Mejia)",
@@ -9733,7 +10673,7 @@
    }
   },
   {
-   "seq": 3647,
+   "seq": 3646,
    "bus": {
     "id": "sbstc-fb-bankura-city-centre-130pm",
     "bus_name": "SBSTC Bankura-City Centre",
@@ -9775,7 +10715,282 @@
    }
   },
   {
-   "seq": 3944,
+   "seq": 3653,
+   "bus": {
+    "id": "wbbus-in-biswas-illambazar-bowaichandi-4109",
+    "bus_name": "BISWAS",
+    "reg_no": "WB41J3173",
+    "operator": "—",
+    "bus_type": "Private - NON AC",
+    "origin": "Illambazar",
+    "destination": "Bowaichandi",
+    "departure_time": "6:10 AM",
+    "arrival_time": "10:30 AM",
+    "contact_number": "Not Available !",
+    "depot_name": "Illambazar",
+    "route": "Illambazar - Bowaichandi",
+    "stoppages": [
+     {
+      "name": "Illambazar Bus Stop",
+      "up_time": "6:10 AM",
+      "down_time": "3:50 PM"
+     },
+     {
+      "name": "Basudha",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Egaro Mile",
+      "up_time": "6:30 AM",
+      "down_time": "3:35 PM"
+     },
+     {
+      "name": "Panrijangal",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Hedogora",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Akulia",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Morebandh",
+      "up_time": "6:55 AM",
+      "down_time": "3:15 PM"
+     },
+     {
+      "name": "Bannabagram",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Ausgram",
+      "up_time": "7:15 AM",
+      "down_time": "2:50 PM"
+     },
+     {
+      "name": "Somaipur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Alutia",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Guskara Station",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Guskara Bus Stand",
+      "up_time": "7:50 AM",
+      "down_time": "2:25 PM"
+     },
+     {
+      "name": "Shibda",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Jharna",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Orgram",
+      "up_time": "8:05 AM",
+      "down_time": "1:55 PM"
+     },
+     {
+      "name": "Bora Choumatha",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Koyrapur",
+      "up_time": "8:20 AM",
+      "down_time": "1:40 PM"
+     },
+     {
+      "name": "Mahinagar",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Haldi",
+      "up_time": "8:30 AM",
+      "down_time": "1:30 PM"
+     },
+     {
+      "name": "Talit",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Bardhaman Nababhat",
+      "up_time": "8:50 AM",
+      "down_time": "1:10 PM"
+     },
+     {
+      "name": "Bardhaman Bypass",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Telipukur",
+      "up_time": "",
+      "down_time": "12:30 PM"
+     },
+     {
+      "name": "Bankura More",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Sograi",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Sehara Bazar",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Mogalmari",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Akui",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Bowaichandi",
+      "up_time": "10:30 AM",
+      "down_time": "11:30 AM"
+     }
+    ],
+    "source": "facebook (community report)",
+    "time_source": "wbbus.in",
+    "total_stoppages": 30,
+    "detail_url": "https://wbbus.in/bus/biswas-wb41j3173-illambazar-bowaichondi-1415",
+    "service_note": "Biswas Travels — Illambazar to Bowaichandi via Guskara and Bardhaman. Guskara 7:40 in / 7:50 out; Bardhaman Alisha 9:20 in / 9:30 out. Return: Bowaichandi 11:30 AM, Bardhaman 1:10 PM, Guskara 2:25 PM, Illambazar 3:50 PM."
+   }
+  },
+  {
+   "seq": 3902,
+   "bus": {
+    "id": "wbbus-in-sweety-manihara-bardhaman-4367",
+    "bus_name": "SWEETY",
+    "reg_no": "WB39B4536",
+    "operator": "—",
+    "bus_type": "Private - NON AC",
+    "origin": "Manihara",
+    "destination": "Bardhaman",
+    "departure_time": "6:05 AM",
+    "arrival_time": "10:30 AM",
+    "contact_number": "Not Available !",
+    "depot_name": "Manihara",
+    "route": "Manihara - Bardhaman",
+    "stoppages": [
+     {
+      "name": "Manihara",
+      "up_time": "6:05 AM",
+      "down_time": "6:00 PM"
+     },
+     {
+      "name": "Jorhira",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Dhaban",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Shaltora",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Kusthal",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "G Ghati",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Durlavpur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Maliara",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Borjora",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Durgapur Station",
+      "up_time": "8:55 AM",
+      "down_time": "2:45 PM"
+     },
+     {
+      "name": "Muchipara",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Panagarh",
+      "up_time": "9:20 AM",
+      "down_time": "1:35 PM"
+     },
+     {
+      "name": "Budbud",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Galsi",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Barddhaman Nawabhat Bus Stand",
+      "up_time": "10:30 AM",
+      "down_time": "12:25 PM"
+     }
+    ],
+    "source": "facebook (community report)",
+    "time_source": "wbbus.in",
+    "total_stoppages": 15,
+    "detail_url": "https://wbbus.in/bus/sweety-wb39b4536-manihara-bardhaman-867",
+    "is_estimated_arrival": true,
+    "arrival_estimate_method": "coord_distance",
+    "service_note": "Sweety superfast, Manihara-Durgapur-Bardhaman. Ashok Leyland Cheetah BS-IV. Reaches Durgapur Station bus stand 8:50 AM and leaves 8:55 AM. Return: Bardhaman Nababhat 12:25 PM, Panagarh 1:35 PM, Durgapur Station 2:10 PM (leaves 2:45 PM), Manihara 6:00 PM."
+   }
+  },
+  {
+   "seq": 3943,
    "bus": {
     "id": "golden-mecheda-station-tarakeswar-4363",
     "bus_name": "Golden Mecheda-Tarakeswar",
@@ -9976,7 +11191,7 @@
    }
   },
   {
-   "seq": 3946,
+   "seq": 3945,
    "bus": {
     "id": "madan-mohan-bandwan-durgapur-station-4364",
     "bus_name": "MADANMOHAN",
@@ -10148,7 +11363,7 @@
    }
   },
   {
-   "seq": 3948,
+   "seq": 3947,
    "bus": {
     "id": "didibhai-suri-katwa-4365",
     "bus_name": "Didibhai Suri-Katwa",
@@ -10285,7 +11500,7 @@
    }
   },
   {
-   "seq": 3950,
+   "seq": 3949,
    "bus": {
     "id": "didibhai-katwa-suri-4366",
     "bus_name": "Didibhai Suri-Katwa",
@@ -10422,7 +11637,7 @@
    }
   },
   {
-   "seq": 3952,
+   "seq": 3951,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-kolkata-1",
     "bus_name": "SBSTC Jhargram-Kolkata",
@@ -10466,7 +11681,7 @@
    }
   },
   {
-   "seq": 3954,
+   "seq": 3953,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-kolkata-2",
     "bus_name": "SBSTC Jhargram-Kolkata",
@@ -10510,7 +11725,7 @@
    }
   },
   {
-   "seq": 3956,
+   "seq": 3955,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-kolkata-3",
     "bus_name": "SBSTC Jhargram-Kolkata",
@@ -10554,7 +11769,7 @@
    }
   },
   {
-   "seq": 3958,
+   "seq": 3957,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-kolkata-4",
     "bus_name": "SBSTC Jhargram-Kolkata",
@@ -10598,7 +11813,7 @@
    }
   },
   {
-   "seq": 3960,
+   "seq": 3959,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-kolkata-5",
     "bus_name": "SBSTC Jhargram-Kolkata",
@@ -10649,7 +11864,7 @@
    }
   },
   {
-   "seq": 3962,
+   "seq": 3961,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-kolkata-6",
     "bus_name": "SBSTC Jhargram-Kolkata",
@@ -10693,7 +11908,7 @@
    }
   },
   {
-   "seq": 3964,
+   "seq": 3963,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-kolkata-7",
     "bus_name": "SBSTC Jhargram-Kolkata",
@@ -10737,7 +11952,7 @@
    }
   },
   {
-   "seq": 3966,
+   "seq": 3965,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-kolkata-8",
     "bus_name": "SBSTC Jhargram-Kolkata",
@@ -10781,7 +11996,7 @@
    }
   },
   {
-   "seq": 3968,
+   "seq": 3967,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-kolkata-9",
     "bus_name": "SBSTC Jhargram-Kolkata",
@@ -10832,7 +12047,7 @@
    }
   },
   {
-   "seq": 3971,
+   "seq": 3970,
    "bus": {
     "id": "sbstc-jhrdep-belpahari-kolkata-11",
     "bus_name": "SBSTC Belpahari-Kolkata",
@@ -10883,7 +12098,7 @@
    }
   },
   {
-   "seq": 3973,
+   "seq": 3972,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-garia-12",
     "bus_name": "SBSTC Jhargram-Garia",
@@ -10927,7 +12142,7 @@
    }
   },
   {
-   "seq": 3975,
+   "seq": 3974,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-garia-13",
     "bus_name": "SBSTC Jhargram-Garia",
@@ -10971,7 +12186,7 @@
    }
   },
   {
-   "seq": 3977,
+   "seq": 3976,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-karunamoyee-14",
     "bus_name": "SBSTC Jhargram-Karunamoyee",
@@ -11015,7 +12230,7 @@
    }
   },
   {
-   "seq": 3979,
+   "seq": 3978,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-medinipur-15",
     "bus_name": "SBSTC Jhargram-Medinipur",
@@ -11059,7 +12274,7 @@
    }
   },
   {
-   "seq": 3981,
+   "seq": 3980,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-medinipur-16",
     "bus_name": "SBSTC Jhargram-Medinipur",
@@ -11103,7 +12318,7 @@
    }
   },
   {
-   "seq": 3983,
+   "seq": 3982,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-medinipur-17",
     "bus_name": "SBSTC Jhargram-Medinipur",
@@ -11147,7 +12362,7 @@
    }
   },
   {
-   "seq": 3985,
+   "seq": 3984,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-medinipur-18",
     "bus_name": "SBSTC Jhargram-Medinipur",
@@ -11191,7 +12406,7 @@
    }
   },
   {
-   "seq": 3987,
+   "seq": 3986,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-medinipur-19",
     "bus_name": "SBSTC Jhargram-Medinipur",
@@ -11235,7 +12450,7 @@
    }
   },
   {
-   "seq": 3989,
+   "seq": 3988,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-medinipur-20",
     "bus_name": "SBSTC Jhargram-Medinipur",
@@ -11279,7 +12494,7 @@
    }
   },
   {
-   "seq": 3991,
+   "seq": 3990,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-medinipur-21",
     "bus_name": "SBSTC Jhargram-Medinipur",
@@ -11323,7 +12538,7 @@
    }
   },
   {
-   "seq": 3993,
+   "seq": 3992,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-medinipur-22",
     "bus_name": "SBSTC Jhargram-Medinipur",
@@ -11367,7 +12582,7 @@
    }
   },
   {
-   "seq": 3995,
+   "seq": 3994,
    "bus": {
     "id": "sbstc-jhrdep-medinipur-jhargram-23",
     "bus_name": "SBSTC Jhargram-Medinipur",
@@ -11411,7 +12626,7 @@
    }
   },
   {
-   "seq": 3997,
+   "seq": 3996,
    "bus": {
     "id": "sbstc-jhrdep-medinipur-jhargram-24",
     "bus_name": "SBSTC Jhargram-Medinipur",
@@ -11455,7 +12670,7 @@
    }
   },
   {
-   "seq": 3999,
+   "seq": 3998,
    "bus": {
     "id": "sbstc-jhrdep-medinipur-jhargram-25",
     "bus_name": "SBSTC Jhargram-Medinipur",
@@ -11499,7 +12714,7 @@
    }
   },
   {
-   "seq": 4001,
+   "seq": 4000,
    "bus": {
     "id": "sbstc-jhrdep-medinipur-jhargram-26",
     "bus_name": "SBSTC Jhargram-Medinipur",
@@ -11543,7 +12758,7 @@
    }
   },
   {
-   "seq": 4003,
+   "seq": 4002,
    "bus": {
     "id": "sbstc-jhrdep-medinipur-jhargram-27",
     "bus_name": "SBSTC Jhargram-Medinipur",
@@ -11587,7 +12802,7 @@
    }
   },
   {
-   "seq": 4005,
+   "seq": 4004,
    "bus": {
     "id": "sbstc-jhrdep-medinipur-jhargram-28",
     "bus_name": "SBSTC Jhargram-Medinipur",
@@ -11631,7 +12846,7 @@
    }
   },
   {
-   "seq": 4007,
+   "seq": 4006,
    "bus": {
     "id": "sbstc-jhrdep-medinipur-jhargram-29",
     "bus_name": "SBSTC Jhargram-Medinipur",
@@ -11675,7 +12890,7 @@
    }
   },
   {
-   "seq": 4009,
+   "seq": 4008,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-durgapur-30",
     "bus_name": "SBSTC Jhargram-Durgapur",
@@ -11753,7 +12968,7 @@
    }
   },
   {
-   "seq": 4011,
+   "seq": 4010,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-durgapur-31",
     "bus_name": "SBSTC Jhargram-Durgapur",
@@ -11831,7 +13046,7 @@
    }
   },
   {
-   "seq": 4013,
+   "seq": 4012,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-durgapur-32",
     "bus_name": "SBSTC Jhargram-Durgapur",
@@ -11909,7 +13124,7 @@
    }
   },
   {
-   "seq": 4015,
+   "seq": 4014,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-durgapur-33",
     "bus_name": "SBSTC Jhargram-Durgapur",
@@ -11987,7 +13202,7 @@
    }
   },
   {
-   "seq": 4017,
+   "seq": 4016,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-durgapur-34",
     "bus_name": "SBSTC Jhargram-Durgapur",
@@ -12065,7 +13280,7 @@
    }
   },
   {
-   "seq": 4019,
+   "seq": 4018,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-durgapur-35",
     "bus_name": "SBSTC Jhargram-Durgapur",
@@ -12143,7 +13358,7 @@
    }
   },
   {
-   "seq": 4021,
+   "seq": 4020,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-durgapur-36",
     "bus_name": "SBSTC Jhargram-Durgapur",
@@ -12221,7 +13436,7 @@
    }
   },
   {
-   "seq": 4023,
+   "seq": 4022,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-durgapur-37",
     "bus_name": "SBSTC Jhargram-Durgapur",
@@ -12299,7 +13514,7 @@
    }
   },
   {
-   "seq": 4025,
+   "seq": 4024,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-purulia-38",
     "bus_name": "SBSTC Jhargram-Purulia",
@@ -12397,7 +13612,7 @@
    }
   },
   {
-   "seq": 4027,
+   "seq": 4026,
    "bus": {
     "id": "sbstc-jhrdep-medinipur-purulia-39",
     "bus_name": "SBSTC Medinipur-Purulia",
@@ -12441,7 +13656,7 @@
    }
   },
   {
-   "seq": 4029,
+   "seq": 4028,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-suri-40",
     "bus_name": "SBSTC Jhargram-Suri",
@@ -12478,7 +13693,7 @@
    }
   },
   {
-   "seq": 4031,
+   "seq": 4030,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-bandwan-41",
     "bus_name": "SBSTC Jhargram-Bandwan",
@@ -12515,7 +13730,7 @@
    }
   },
   {
-   "seq": 4033,
+   "seq": 4032,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-belpahari-42",
     "bus_name": "SBSTC Jhargram-Belpahari",
@@ -12552,7 +13767,7 @@
    }
   },
   {
-   "seq": 4035,
+   "seq": 4034,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-belpahari-43",
     "bus_name": "SBSTC Jhargram-Belpahari",
@@ -12589,7 +13804,7 @@
    }
   },
   {
-   "seq": 4037,
+   "seq": 4036,
    "bus": {
     "id": "sbstc-jhrdep-kolkata-jhargram-44",
     "bus_name": "SBSTC Kolkata-Jhargram",
@@ -12633,7 +13848,7 @@
    }
   },
   {
-   "seq": 4039,
+   "seq": 4038,
    "bus": {
     "id": "sbstc-jhrdep-kolkata-jhargram-45",
     "bus_name": "SBSTC Kolkata-Jhargram",
@@ -12677,7 +13892,7 @@
    }
   },
   {
-   "seq": 4041,
+   "seq": 4040,
    "bus": {
     "id": "sbstc-jhrdep-kolkata-jhargram-46",
     "bus_name": "SBSTC Kolkata-Jhargram",
@@ -12721,7 +13936,7 @@
    }
   },
   {
-   "seq": 4043,
+   "seq": 4042,
    "bus": {
     "id": "sbstc-jhrdep-kolkata-jhargram-47",
     "bus_name": "SBSTC Kolkata-Jhargram",
@@ -12765,7 +13980,7 @@
    }
   },
   {
-   "seq": 4045,
+   "seq": 4044,
    "bus": {
     "id": "sbstc-jhrdep-kolkata-jhargram-48",
     "bus_name": "SBSTC Kolkata-Jhargram",
@@ -12809,7 +14024,7 @@
    }
   },
   {
-   "seq": 4047,
+   "seq": 4046,
    "bus": {
     "id": "sbstc-jhrdep-kolkata-jhargram-49",
     "bus_name": "SBSTC Kolkata-Jhargram",
@@ -12853,7 +14068,7 @@
    }
   },
   {
-   "seq": 4049,
+   "seq": 4048,
    "bus": {
     "id": "sbstc-jhrdep-kolkata-jhargram-50",
     "bus_name": "SBSTC Kolkata-Jhargram",
@@ -12897,7 +14112,7 @@
    }
   },
   {
-   "seq": 4051,
+   "seq": 4050,
    "bus": {
     "id": "sbstc-jhrdep-kolkata-jhargram-51",
     "bus_name": "SBSTC Kolkata-Jhargram",
@@ -12941,7 +14156,7 @@
    }
   },
   {
-   "seq": 4053,
+   "seq": 4052,
    "bus": {
     "id": "sbstc-jhrdep-kolkata-dhumsai-52",
     "bus_name": "SBSTC Kolkata-Dhumsai",
@@ -12992,7 +14207,7 @@
    }
   },
   {
-   "seq": 4055,
+   "seq": 4054,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-dhumsai-53",
     "bus_name": "SBSTC Jhargram-Dhumsai",
@@ -13029,7 +14244,7 @@
    }
   },
   {
-   "seq": 4057,
+   "seq": 4056,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-dhumsai-54",
     "bus_name": "SBSTC Jhargram-Dhumsai",
@@ -13066,7 +14281,7 @@
    }
   },
   {
-   "seq": 4059,
+   "seq": 4058,
    "bus": {
     "id": "sbstc-jhrdep-jhargram-dhumsai-55",
     "bus_name": "SBSTC Jhargram-Dhumsai",
@@ -13103,7 +14318,7 @@
    }
   },
   {
-   "seq": 4061,
+   "seq": 4060,
    "bus": {
     "id": "sbstc-jhrdep-dhumsai-jhargram-56",
     "bus_name": "SBSTC Jhargram-Dhumsai",
@@ -13140,7 +14355,7 @@
    }
   },
   {
-   "seq": 4063,
+   "seq": 4062,
    "bus": {
     "id": "sbstc-jhrdep-dhumsai-jhargram-57",
     "bus_name": "SBSTC Jhargram-Dhumsai",
@@ -13177,7 +14392,7 @@
    }
   },
   {
-   "seq": 4065,
+   "seq": 4064,
    "bus": {
     "id": "sbstc-jhrdep-dhumsai-jhargram-58",
     "bus_name": "SBSTC Jhargram-Dhumsai",
@@ -13214,7 +14429,7 @@
    }
   },
   {
-   "seq": 4067,
+   "seq": 4066,
    "bus": {
     "id": "sbstc-jhilimili-kolkata-4426",
     "bus_name": "SBSTC Jhilimili-Kolkata",
@@ -13236,17 +14451,13 @@
      },
      {
       "name": "Jabla",
-      "up_time": "4:35 AM",
-      "down_time": "8:15 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "name": "Khejuria",
-      "up_time": "4:40 AM",
-      "down_time": "8:20 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "name": "Ranibandh",
@@ -13255,24 +14466,18 @@
      },
      {
       "name": "Akkhuta More",
-      "up_time": "4:55 AM",
-      "down_time": "7:50 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "name": "Ambikanagar",
-      "up_time": "5:00 AM",
-      "down_time": "7:55 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "name": "Mukutmanipur",
-      "up_time": "5:10 AM",
-      "down_time": "8:00 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "name": "Khatra",
@@ -13281,38 +14486,28 @@
      },
      {
       "name": "Supur",
-      "up_time": "5:25 AM",
-      "down_time": "6:50 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "name": "Hatirampur",
-      "up_time": "5:35 AM",
-      "down_time": "6:55 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "name": "Bangla",
-      "up_time": "5:45 AM",
-      "down_time": "7:00 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "name": "Puabagan",
-      "up_time": "5:55 AM",
-      "down_time": "7:05 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "name": "Dhaldanga",
-      "up_time": "6:05 AM",
-      "down_time": "7:10 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "name": "Bankura Bypass",
@@ -13321,23 +14516,18 @@
      },
      {
       "name": "Beliator",
-      "up_time": "6:35 AM",
-      "down_time": "4:55 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "name": "Barjora",
-      "up_time": "6:50 AM",
-      "down_time": "5:00 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "name": "Durgapur",
       "up_time": "7:10 AM",
-      "down_time": "5:05 PM",
-      "is_est_down": true
+      "down_time": null
      },
      {
       "name": "Bardhaman Bypass",
@@ -13346,28 +14536,22 @@
      },
      {
       "name": "Shaktigarh",
-      "up_time": "8:55 AM",
-      "down_time": "2:55 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "name": "Dankuni",
-      "up_time": "9:25 AM",
-      "down_time": "3:00 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "name": "Salap",
-      "up_time": "9:55 AM",
-      "down_time": "3:05 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "name": "Kolkata (Dharmatala)",
-      "up_time": "10:25 AM",
+      "up_time": null,
       "down_time": "3:10 PM"
      }
     ],
@@ -13378,7 +14562,7 @@
    }
   },
   {
-   "seq": 4069,
+   "seq": 4068,
    "bus": {
     "id": "sbstc-kudghat-manbazar-4427",
     "bus_name": "SBSTC Kudghat-Manbazar",
@@ -13402,30 +14586,26 @@
      {
       "no": 2,
       "name": "Tollygunge",
-      "up_time": "5:30 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 3,
       "name": "Rashbehari",
-      "up_time": "5:40 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 4,
       "name": "Hazra",
-      "up_time": "5:55 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 5,
       "name": "Esplanade",
-      "up_time": "6:05 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 6,
@@ -13436,86 +14616,74 @@
      {
       "no": 7,
       "name": "Santragachi",
-      "up_time": "6:35 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 8,
       "name": "Dhulagarh",
-      "up_time": "6:55 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 9,
       "name": "Ranihati",
-      "up_time": "7:15 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 10,
       "name": "Bagnan",
-      "up_time": "7:30 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 11,
       "name": "Kolaghat",
-      "up_time": "7:50 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 12,
       "name": "Mechogram",
-      "up_time": "8:10 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 13,
       "name": "Panskura Bypass",
-      "up_time": "8:30 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 14,
       "name": "Chourangi More",
-      "up_time": "8:50 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 15,
       "name": "Kharagpur Bypass",
-      "up_time": "9:10 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 16,
       "name": "Kalaikunda",
-      "up_time": "9:25 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 17,
       "name": "Guptamoni",
-      "up_time": "9:45 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 18,
       "name": "Lodhasuli",
-      "up_time": "10:05 AM",
-      "down_time": "",
-      "is_est_up": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 19,
@@ -13526,17 +14694,14 @@
      {
       "no": 20,
       "name": "Binpur",
-      "up_time": "10:50 AM",
-      "down_time": "1:10 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 21,
       "name": "Silda",
       "up_time": "11:15 AM",
-      "down_time": "1:15 PM",
-      "is_est_down": true
+      "down_time": ""
      },
      {
       "no": 22,
@@ -13547,10 +14712,8 @@
      {
       "no": 23,
       "name": "Paradi",
-      "up_time": "12:00 PM",
-      "down_time": "12:15 PM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 24,
@@ -13561,10 +14724,8 @@
      {
       "no": 25,
       "name": "Boro",
-      "up_time": "12:55 PM",
-      "down_time": "11:15 AM",
-      "is_est_up": true,
-      "is_est_down": true
+      "up_time": "",
+      "down_time": ""
      },
      {
       "no": 26,
@@ -13581,7 +14742,7 @@
    }
   },
   {
-   "seq": 4071,
+   "seq": 4070,
    "bus": {
     "id": "sbstc-purulia-lalgola-4428",
     "bus_name": "SBSTC Purulia-Lalgola",
@@ -13742,7 +14903,7 @@
    }
   },
   {
-   "seq": 4073,
+   "seq": 4072,
    "bus": {
     "id": "sbstc-durgapur-city-center-santaldihi-4429",
     "bus_name": "SBSTC Durgapur-Santaldihi",
@@ -13861,7 +15022,7 @@
    }
   },
   {
-   "seq": 4074,
+   "seq": 4073,
    "bus": {
     "id": "nbstc-malda-dinhata-4431",
     "bus_name": "NBSTC Malda-Dinhata",
@@ -14281,7 +15442,7 @@
    }
   },
   {
-   "seq": 4075,
+   "seq": 4074,
    "bus": {
     "id": "sbstc-kolkata-medinipur-4432",
     "bus_name": "SBSTC Kolkata-Medinipur",
@@ -14318,7 +15479,7 @@
    }
   },
   {
-   "seq": 4076,
+   "seq": 4075,
    "bus": {
     "id": "sbstc-kolkata-medinipur-4433",
     "bus_name": "SBSTC Kolkata-Medinipur",
@@ -14355,7 +15516,7 @@
    }
   },
   {
-   "seq": 4077,
+   "seq": 4076,
    "bus": {
     "id": "sbstc-kolkata-medinipur-4434",
     "bus_name": "SBSTC Kolkata-Medinipur",
@@ -14392,7 +15553,7 @@
    }
   },
   {
-   "seq": 4078,
+   "seq": 4077,
    "bus": {
     "id": "sbstc-kolkata-medinipur-4435",
     "bus_name": "SBSTC Kolkata-Medinipur",
@@ -14429,7 +15590,7 @@
    }
   },
   {
-   "seq": 4079,
+   "seq": 4078,
    "bus": {
     "id": "sbstc-medinipur-kolkata-4436",
     "bus_name": "SBSTC Medinipur-Kolkata",
@@ -14466,7 +15627,7 @@
    }
   },
   {
-   "seq": 4080,
+   "seq": 4079,
    "bus": {
     "id": "sbstc-medinipur-kolkata-4437",
     "bus_name": "SBSTC Medinipur-Kolkata",
@@ -14503,7 +15664,7 @@
    }
   },
   {
-   "seq": 4081,
+   "seq": 4080,
    "bus": {
     "id": "sbstc-medinipur-kolkata-4438",
     "bus_name": "SBSTC Medinipur-Kolkata",
@@ -14540,7 +15701,7 @@
    }
   },
   {
-   "seq": 4082,
+   "seq": 4081,
    "bus": {
     "id": "sbstc-medinipur-kolkata-4439",
     "bus_name": "SBSTC Medinipur-Kolkata",
@@ -14577,7 +15738,7 @@
    }
   },
   {
-   "seq": 4083,
+   "seq": 4082,
    "bus": {
     "id": "sbstc-suri-digha-4440",
     "bus_name": "SBSTC Suri-Digha",
@@ -14994,7 +16155,7 @@
    }
   },
   {
-   "seq": 4537,
+   "seq": 4536,
    "bus": {
     "id": "nbstc-coochbehar-kolkata-4734",
     "bus_name": "NBSTC Coochbehar-Kolkata",
@@ -15293,7 +16454,7 @@
    }
   },
   {
-   "seq": 4538,
+   "seq": 4537,
    "bus": {
     "id": "subarna-paribahan-ranibandh-siliguri-4735",
     "bus_name": "Subarna Paribahan Ranibandh-Siliguri (AC Seater/Sleeper)",
@@ -15449,7 +16610,7 @@
    }
   },
   {
-   "seq": 4539,
+   "seq": 4538,
    "bus": {
     "id": "atithi-kharagpur-manbazar-4719",
     "bus_name": "Atithi Kharagpur-Manbazar",
@@ -15604,7 +16765,7 @@
    }
   },
   {
-   "seq": 4540,
+   "seq": 4539,
    "bus": {
     "id": "aditi-travel-s-saluka-baksi-4720",
     "bus_name": "Aditi Travel's Bappa Saluka-Baksi (1st trip)",
@@ -15722,7 +16883,7 @@
    }
   },
   {
-   "seq": 4541,
+   "seq": 4540,
    "bus": {
     "id": "aditi-travel-s-saluka-baksi-4721",
     "bus_name": "Aditi Travel's Titali Saluka-Baksi (2nd trip)",
@@ -15841,7 +17002,7 @@
    }
   },
   {
-   "seq": 4542,
+   "seq": 4541,
    "bus": {
     "id": "avinandan-kharagpur-durgapur-city-center-4722",
     "bus_name": "Avinandan Kharagpur-Durgapur (Ayan)",
@@ -15994,7 +17155,7 @@
    }
   },
   {
-   "seq": 4543,
+   "seq": 4542,
    "bus": {
     "id": "chandni-sonaraithari-asansol-4721",
     "bus_name": "Chandni Asansol-Sonaraithari",
@@ -16071,7 +17232,7 @@
    }
   },
   {
-   "seq": 4544,
+   "seq": 4543,
    "bus": {
     "id": "partha-sarathi-bargaria-purulia-4721",
     "bus_name": "Partha Sarathi Bargaria-Purulia",
@@ -16180,7 +17341,7 @@
    }
   },
   {
-   "seq": 4545,
+   "seq": 4544,
    "bus": {
     "id": "monami-travels-rohini-manbazar-4721",
     "bus_name": "Monami Rohini-Manbazar",
@@ -16308,7 +17469,7 @@
    }
   },
   {
-   "seq": 4546,
+   "seq": 4545,
    "bus": {
     "id": "sbstc-digha-garia-4722",
     "bus_name": "SBSTC Digha-Garia Express",
@@ -16597,7 +17758,7 @@
    }
   },
   {
-   "seq": 4547,
+   "seq": 4546,
    "bus": {
     "id": "nbstc-kolkata-kandi-4723",
     "bus_name": "NBSTC Kolkata-Kandi",
@@ -16746,7 +17907,7 @@
    }
   },
   {
-   "seq": 4548,
+   "seq": 4547,
    "bus": {
     "id": "sbstc-karunamoyee-haldia-4724",
     "bus_name": "SBSTC Karunamoyee-Haldia",
@@ -17045,7 +18206,7 @@
    }
   },
   {
-   "seq": 4549,
+   "seq": 4548,
    "bus": {
     "id": "nbstc-kolkata-siliguri-4725",
     "bus_name": "NBSTC Kolkata-Siliguri Volvo",
@@ -17301,7 +18462,7 @@
    }
   },
   {
-   "seq": 4550,
+   "seq": 4549,
    "bus": {
     "id": "sbstc-kolkata-kadra-4726",
     "bus_name": "SBSTC Kolkata-Kadra",
@@ -17422,7 +18583,7 @@
    }
   },
   {
-   "seq": 4686,
+   "seq": 4685,
    "bus": {
     "id": "wbtc-kolkata-digha-4623",
     "bus_name": "WBTC Kolkata-Digha",
@@ -17530,7 +18691,7 @@
    }
   },
   {
-   "seq": 4904,
+   "seq": 4903,
    "bus": {
     "id": "sbstc-bandwan-kolkata-4922",
     "bus_name": "SBSTC Bandwan-Kolkata",
@@ -17799,7 +18960,7 @@
    }
   },
   {
-   "seq": 4905,
+   "seq": 4904,
    "bus": {
     "id": "sbstc-medinipur-malda-4916",
     "bus_name": "SBSTC Medinipur-Malda (via Bishnupur-Bankura-Durgapur)",
@@ -18011,7 +19172,7 @@
    }
   },
   {
-   "seq": 4906,
+   "seq": 4905,
    "bus": {
     "id": "gurunank-intercity-asansol-aska-4916",
     "bus_name": "Gurunank Intercity Asansol-ASKA",
@@ -18161,7 +19322,7 @@
    }
   },
   {
-   "seq": 4907,
+   "seq": 4906,
    "bus": {
     "id": "bhabani-travels-digha-durgapur-4917",
     "bus_name": "Bhabani Travels Digha-Durgapur",
@@ -18299,7 +19460,7 @@
    }
   },
   {
-   "seq": 4908,
+   "seq": 4907,
    "bus": {
     "id": "shiv-shakti-tata-durgapur-4918",
     "bus_name": "Shiv Shakti Tata-Durgapur",
@@ -18432,6 +19593,1021 @@
     "total_stoppages": 16,
     "detail_url": "",
     "service_note": "Shiv Shakti interstate service, restarted after a long gap. Tata Marcopolo Ultra BS-III. Departs from Tata Mango Bus Stand Gate 5."
+   }
+  },
+  {
+   "seq": 4965,
+   "bus": {
+    "id": "monika-travels-ramharipur-purulia-4966",
+    "bus_name": "Monika Travels Ramharipur-Purulia",
+    "reg_no": "WB 67 9660",
+    "operator": "Monika Travels",
+    "bus_type": "Private - Non AC",
+    "origin": "Ramharipur",
+    "destination": "Purulia",
+    "departure_time": "6:30 AM",
+    "arrival_time": "1:25 PM",
+    "contact_number": "",
+    "depot_name": "",
+    "route": "Ramharipur - Purulia",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Ramharipur",
+      "up_time": "6:30 AM",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Ji Ghati",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Amarakanan",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 4,
+      "name": "Bankura",
+      "up_time": "9:00 AM",
+      "down_time": "5:45 PM"
+     },
+     {
+      "no": 5,
+      "name": "Chhatna",
+      "up_time": "9:15 AM",
+      "down_time": "3:45 PM"
+     },
+     {
+      "no": 6,
+      "name": "Kharbona",
+      "up_time": "9:30 AM",
+      "down_time": "3:35 PM"
+     },
+     {
+      "no": 7,
+      "name": "Kamalpur",
+      "up_time": "9:50 AM",
+      "down_time": "3:15 PM"
+     },
+     {
+      "no": 8,
+      "name": "Hura",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 9,
+      "name": "Purulia",
+      "up_time": "",
+      "down_time": "1:25 PM"
+     }
+    ],
+    "source": "facebook (community report)",
+    "time_source": "facebook (community report)",
+    "total_stoppages": 9,
+    "detail_url": "",
+    "service_note": ""
+   }
+  },
+  {
+   "seq": 4966,
+   "bus": {
+    "id": "rbn-travels-kharagpur-barabazar-4967",
+    "bus_name": "RBN Travels Kharagpur-Barabazar",
+    "reg_no": "WB 55B 7065",
+    "operator": "RBN Travels",
+    "bus_type": "Private",
+    "origin": "Kharagpur",
+    "destination": "Barabazar",
+    "departure_time": "4:40 AM",
+    "arrival_time": "11:20 AM",
+    "contact_number": "7584871470",
+    "depot_name": "",
+    "route": "Kharagpur - Barabazar",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Kharagpur Station",
+      "up_time": "4:40 AM",
+      "down_time": "8:00 PM"
+     },
+     {
+      "no": 2,
+      "name": "Chowringhee",
+      "up_time": "4:50 AM",
+      "down_time": "7:50 PM"
+     },
+     {
+      "no": 3,
+      "name": "Lodhashuli",
+      "up_time": "5:40 AM",
+      "down_time": "6:55 PM"
+     },
+     {
+      "no": 4,
+      "name": "Jhargram Central Bus Stand",
+      "up_time": "6:20 AM",
+      "down_time": ""
+     },
+     {
+      "no": 5,
+      "name": "Jhargram Panch Mathar More",
+      "up_time": "",
+      "down_time": "6:30 PM"
+     },
+     {
+      "no": 6,
+      "name": "Binpur",
+      "up_time": "7:00 AM",
+      "down_time": "5:55 PM"
+     },
+     {
+      "no": 7,
+      "name": "Shilda",
+      "up_time": "7:30 AM",
+      "down_time": "5:35 PM"
+     },
+     {
+      "no": 8,
+      "name": "Fulkusma",
+      "up_time": "7:55 AM",
+      "down_time": "5:05 PM"
+     },
+     {
+      "no": 9,
+      "name": "Raipur",
+      "up_time": "8:20 AM",
+      "down_time": "4:30 PM"
+     },
+     {
+      "no": 10,
+      "name": "Haludkanali",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 11,
+      "name": "Ankukhuta More",
+      "up_time": "9:00 AM",
+      "down_time": "3:30 PM"
+     },
+     {
+      "no": 12,
+      "name": "Khatra",
+      "up_time": "9:20 AM",
+      "down_time": "3:05 PM"
+     },
+     {
+      "no": 13,
+      "name": "Hatirampur",
+      "up_time": "9:40 AM",
+      "down_time": "2:40 PM"
+     },
+     {
+      "no": 14,
+      "name": "Payrachali",
+      "up_time": "10:00 AM",
+      "down_time": "2:15 PM"
+     },
+     {
+      "no": 15,
+      "name": "Manbazar",
+      "up_time": "10:20 AM",
+      "down_time": "1:45 PM"
+     },
+     {
+      "no": 16,
+      "name": "Sindri",
+      "up_time": "10:50 AM",
+      "down_time": "1:10 PM"
+     },
+     {
+      "no": 17,
+      "name": "Barabazar",
+      "up_time": "11:20 AM",
+      "down_time": "12:45 PM"
+     }
+    ],
+    "source": "facebook (community report)",
+    "time_source": "facebook (community report)",
+    "total_stoppages": 17,
+    "detail_url": "",
+    "service_note": ""
+   }
+  },
+  {
+   "seq": 4967,
+   "bus": {
+    "id": "samrat-bolpur-dumka-4968",
+    "bus_name": "Samrat Bolpur-Suri-Dumka (Priti Coach)",
+    "reg_no": "WB 53C 5564",
+    "operator": "Samrat",
+    "bus_type": "Private",
+    "origin": "Bolpur",
+    "destination": "Dumka",
+    "departure_time": "6:50 AM",
+    "arrival_time": "10:40 AM",
+    "contact_number": "9294700029, 9933178823, 6294700092",
+    "depot_name": "",
+    "route": "Bolpur - Suri - Dumka",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Bolpur (Jambuni)",
+      "up_time": "6:50 AM",
+      "down_time": "3:30 PM"
+     },
+     {
+      "no": 2,
+      "name": "Sriniketan",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Debgram",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 4,
+      "name": "Pandui",
+      "up_time": "7:30 AM",
+      "down_time": "3:10 PM"
+     },
+     {
+      "no": 5,
+      "name": "Purandpur",
+      "up_time": "7:45 AM",
+      "down_time": "2:50 PM"
+     },
+     {
+      "no": 6,
+      "name": "Suri",
+      "up_time": "8:15 AM",
+      "down_time": "2:30 PM"
+     },
+     {
+      "no": 7,
+      "name": "Tilpara Barrage",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 8,
+      "name": "Khoyrakuri",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 9,
+      "name": "Shyorakuri",
+      "up_time": "8:45 AM",
+      "down_time": "1:55 PM"
+     },
+     {
+      "no": 10,
+      "name": "Hingla",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 11,
+      "name": "Sukjora",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 12,
+      "name": "Ranishwar",
+      "up_time": "9:15 AM",
+      "down_time": "1:30 PM"
+     },
+     {
+      "no": 13,
+      "name": "Kumirdah",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 14,
+      "name": "Ranibahal",
+      "up_time": "9:40 AM",
+      "down_time": "1:05 PM"
+     },
+     {
+      "no": 15,
+      "name": "Nadatala",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 16,
+      "name": "Massanjore",
+      "up_time": "9:50 AM",
+      "down_time": "12:55 PM"
+     },
+     {
+      "no": 17,
+      "name": "Jitpur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 18,
+      "name": "Chaklota",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 19,
+      "name": "Indrabani",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 20,
+      "name": "Patabari",
+      "up_time": "10:15 AM",
+      "down_time": "12:45 PM"
+     },
+     {
+      "no": 21,
+      "name": "Katijdiya",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 22,
+      "name": "Karmatar",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 23,
+      "name": "Gidhni Pahar",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 24,
+      "name": "Dumka",
+      "up_time": "10:40 AM",
+      "down_time": "11:45 AM"
+     }
+    ],
+    "source": "facebook (community report)",
+    "time_source": "facebook (community report)",
+    "total_stoppages": 24,
+    "detail_url": "",
+    "service_note": ""
+   }
+  },
+  {
+   "seq": 4968,
+   "bus": {
+    "id": "promila-bolpur-barakar-4969",
+    "bus_name": "Promila Bolpur-Barakar",
+    "reg_no": "WB 53B 5780",
+    "operator": "Promila",
+    "bus_type": "Private",
+    "origin": "Bolpur",
+    "destination": "Barakar",
+    "departure_time": "6:20 AM",
+    "arrival_time": "10:15 AM",
+    "contact_number": "",
+    "depot_name": "",
+    "route": "Bolpur - Ilambazar - Panagarh - Durgapur - Asansol - Barakar",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Bolpur (Jambuni)",
+      "up_time": "6:20 AM",
+      "down_time": "4:20 PM"
+     },
+     {
+      "no": 2,
+      "name": "Suratheswar",
+      "up_time": "6:32 AM",
+      "down_time": "4:12 PM"
+     },
+     {
+      "no": 3,
+      "name": "Ilambazar",
+      "up_time": "6:55 AM",
+      "down_time": "3:40 PM"
+     },
+     {
+      "no": 4,
+      "name": "11 Mile",
+      "up_time": "7:10 AM",
+      "down_time": "3:30 PM"
+     },
+     {
+      "no": 5,
+      "name": "Panagarh",
+      "up_time": "7:40 AM",
+      "down_time": "2:55 PM"
+     },
+     {
+      "no": 6,
+      "name": "Darjiling More",
+      "up_time": "7:47 AM",
+      "down_time": "3:02 PM"
+     },
+     {
+      "no": 7,
+      "name": "Muchipara",
+      "up_time": "8:05 AM",
+      "down_time": "2:35 PM"
+     },
+     {
+      "no": 8,
+      "name": "Durgapur (City Center)",
+      "up_time": "8:15 AM",
+      "down_time": "2:20 PM"
+     },
+     {
+      "no": 9,
+      "name": "Raniganj More",
+      "up_time": "8:50 AM",
+      "down_time": "1:50 PM"
+     },
+     {
+      "no": 10,
+      "name": "Andal",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 11,
+      "name": "Asansol",
+      "up_time": "9:20 AM",
+      "down_time": "1:05 PM"
+     },
+     {
+      "no": 12,
+      "name": "Barakar",
+      "up_time": "10:15 AM",
+      "down_time": "12:25 PM"
+     }
+    ],
+    "source": "facebook (community report)",
+    "time_source": "facebook (community report)",
+    "total_stoppages": 12,
+    "detail_url": "",
+    "service_note": ""
+   }
+  },
+  {
+   "seq": 4969,
+   "bus": {
+    "id": "swapnamay-travels-haldia-durgapur-city-center-4970",
+    "bus_name": "Swapnamay Travels Haldia-Durgapur",
+    "reg_no": "WB 29H 4087",
+    "operator": "Swapnamay Travels",
+    "bus_type": "Private - Non AC Pushback (Air Suspension)",
+    "origin": "Haldia",
+    "destination": "Durgapur (City Center)",
+    "departure_time": "12:05 AM",
+    "arrival_time": "8:35 AM",
+    "contact_number": "7478294087 / 9679133932",
+    "depot_name": "",
+    "route": "Haldia - Durgapur (City Center)",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Haldia",
+      "up_time": "12:05 AM",
+      "down_time": "8:35 PM"
+     },
+     {
+      "no": 2,
+      "name": "Durgachak",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Sutahata",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 4,
+      "name": "Chaitanyapur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 5,
+      "name": "Mahishadal",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 6,
+      "name": "Tamluk",
+      "up_time": "1:45 AM",
+      "down_time": "6:50 PM"
+     },
+     {
+      "no": 7,
+      "name": "Mecheda",
+      "up_time": "2:15 AM",
+      "down_time": "6:10 PM"
+     },
+     {
+      "no": 8,
+      "name": "Mechogram",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 9,
+      "name": "Keshapat",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 10,
+      "name": "Khukur Daha",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 11,
+      "name": "Goura",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 12,
+      "name": "Sultannagar",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 13,
+      "name": "Bakultala",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 14,
+      "name": "Daspur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 15,
+      "name": "Ghatal",
+      "up_time": "3:45 AM",
+      "down_time": "4:35 PM"
+     },
+     {
+      "no": 16,
+      "name": "Barada Chaukun",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 17,
+      "name": "Radhanagar",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 18,
+      "name": "Khirpai",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 19,
+      "name": "Kalikapur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 20,
+      "name": "Chandrakona Town",
+      "up_time": "4:30 AM",
+      "down_time": "3:45 PM"
+     },
+     {
+      "no": 21,
+      "name": "Bahrashol",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 22,
+      "name": "Andarnayan",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 23,
+      "name": "Dabcha",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 24,
+      "name": "Chandrakona Road",
+      "up_time": "5:05 AM",
+      "down_time": "3:15 PM"
+     },
+     {
+      "no": 25,
+      "name": "Kadamdiha",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 26,
+      "name": "Kiyabani",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 27,
+      "name": "Garhbeta",
+      "up_time": "5:25 AM",
+      "down_time": "2:50 PM"
+     },
+     {
+      "no": 28,
+      "name": "Dadhika",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 29,
+      "name": "Bankadah",
+      "up_time": "5:45 AM",
+      "down_time": "2:25 PM"
+     },
+     {
+      "no": 30,
+      "name": "Bishnupur Bypass",
+      "up_time": "6:15 AM",
+      "down_time": "2:00 PM"
+     },
+     {
+      "no": 31,
+      "name": "Ramsagar",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 32,
+      "name": "Onda",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 33,
+      "name": "Dhaladanga",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 34,
+      "name": "Bankura Bypass",
+      "up_time": "7:10 AM",
+      "down_time": "12:50 PM"
+     },
+     {
+      "no": 35,
+      "name": "Beliatore",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 36,
+      "name": "Barjora",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 37,
+      "name": "Durgapur Station",
+      "up_time": "8:15 AM",
+      "down_time": "11:50 AM"
+     },
+     {
+      "no": 38,
+      "name": "Durgapur (City Center)",
+      "up_time": "8:35 AM",
+      "down_time": "11:10 AM"
+     }
+    ],
+    "source": "facebook (community report)",
+    "time_source": "facebook (community report)",
+    "total_stoppages": 38,
+    "detail_url": "",
+    "service_note": ""
+   }
+  },
+  {
+   "seq": 4974,
+   "bus": {
+    "id": "biswas-travels-illambazar-nabadwip-4975",
+    "bus_name": "BISWAS",
+    "reg_no": "WB 41K 2961",
+    "operator": "BISWAS TRAVELS",
+    "bus_type": "Private - NON AC",
+    "origin": "Illambazar",
+    "destination": "Nabadwip",
+    "departure_time": "4:30 AM",
+    "arrival_time": "9:35 AM",
+    "contact_number": "Not Available !",
+    "depot_name": "",
+    "route": "Illambazar - Guskara - Bardhaman - Nabadwip",
+    "stoppages": [
+     {
+      "name": "Illambazar",
+      "up_time": "4:30 AM",
+      "down_time": "6:10 PM"
+     },
+     {
+      "name": "11 Mile",
+      "up_time": "4:45 AM",
+      "down_time": "5:50 PM"
+     },
+     {
+      "name": "Chora Hattala",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Morebandh",
+      "up_time": "5:05 AM",
+      "down_time": "5:30 PM"
+     },
+     {
+      "name": "Bononabagram",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Ausgram",
+      "up_time": "5:25 AM",
+      "down_time": "5:10 PM"
+     },
+     {
+      "name": "Somaipur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Alutia",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Guskara Station",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Guskara Bus Stand",
+      "up_time": "5:50 AM",
+      "down_time": "4:50 PM"
+     },
+     {
+      "name": "Shibda",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Jharna",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Oorgaram",
+      "up_time": "6:05 AM",
+      "down_time": "4:35 PM"
+     },
+     {
+      "name": "Bara Choumata",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Kayrapur",
+      "up_time": "6:15 AM",
+      "down_time": "4:20 PM"
+     },
+     {
+      "name": "Mahinagar",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Haldi",
+      "up_time": "6:25 AM",
+      "down_time": "4:10 PM"
+     },
+     {
+      "name": "Talit",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Bardhaman Nababhat",
+      "up_time": "7:10 AM",
+      "down_time": "3:50 PM"
+     },
+     {
+      "name": "Bardhaman Station",
+      "up_time": "7:30 AM",
+      "down_time": "3:10 PM"
+     },
+     {
+      "name": "Dewandighi More",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Kurmun",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Bhandardihi",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Malamba",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Kusumgram",
+      "up_time": "8:35 AM",
+      "down_time": "2:10 PM"
+     },
+     {
+      "name": "Nadanghat",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Nadanghat More",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "name": "Heyamtpur More",
+      "up_time": "9:25 AM",
+      "down_time": "1:20 PM"
+     },
+     {
+      "name": "Nabadwip",
+      "up_time": "9:35 AM",
+      "down_time": "1:00 PM"
+     }
+    ],
+    "source": "facebook (community report)",
+    "time_source": "facebook (community report)",
+    "total_stoppages": 29,
+    "detail_url": "",
+    "service_note": "Biswas Travels — first bus from Illambazar to Nabadwip via Guskara and Bardhaman. Reg WB-41K-2961, Tata LP 916 BS-6 Phase-2. Operator note: the bus does NOT go to Krishnanagar at present. Guskara 5:45 in / 5:50 out; Bardhaman Nababhat 6:50 in / 7:10 out. Return: Nabadwip 1:00 PM, Kusumgram 2:10 PM, Bardhaman 3:50 PM, Guskara 4:50 PM, Illambazar 6:10 PM."
+   }
+  },
+  {
+   "seq": 4975,
+   "bus": {
+    "id": "madhumira-travels-guskara-illambazar-4976",
+    "bus_name": "PINKY",
+    "reg_no": "WB 41G 6349",
+    "operator": "Madhumira Travels",
+    "bus_type": "Private - NON AC",
+    "origin": "Guskara",
+    "destination": "Illambazar",
+    "departure_time": "5:10 AM",
+    "arrival_time": "7:10 AM",
+    "contact_number": "Not Available !",
+    "depot_name": "",
+    "route": "Guskara - Ausgram - Morebandh - Illambazar",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Guskara Bus Stand",
+      "up_time": "5:10 AM",
+      "down_time": "10:30 AM"
+     },
+     {
+      "no": 2,
+      "name": "Alutia",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Somaipur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 4,
+      "name": "Ausgram",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 5,
+      "name": "Bannabagram",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 6,
+      "name": "Morebandh",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 7,
+      "name": "Uttar Ramnagar",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 8,
+      "name": "Dinnathpur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 9,
+      "name": "Panduk Danga",
+      "up_time": "6:20 AM",
+      "down_time": "9:30 AM"
+     },
+     {
+      "no": 10,
+      "name": "Chhora Hattala",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 11,
+      "name": "Akulia",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 12,
+      "name": "Hedogora",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 13,
+      "name": "Panrijangal",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 14,
+      "name": "Egaro Mile",
+      "up_time": "7:00 AM",
+      "down_time": "8:45 AM"
+     },
+     {
+      "no": 15,
+      "name": "Dangal",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 16,
+      "name": "Basudha",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 17,
+      "name": "Illambazar Bus Stop",
+      "up_time": "7:10 AM",
+      "down_time": "8:30 AM"
+     }
+    ],
+    "source": "facebook (community report)",
+    "time_source": "facebook (community report)",
+    "total_stoppages": 17,
+    "detail_url": "",
+    "service_note": ""
    }
   }
  ]

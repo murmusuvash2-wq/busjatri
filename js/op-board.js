@@ -50,12 +50,26 @@
   window.bjSearchGo = function () {
     var f = fromI ? fromI.value.trim() : '';
     var t = toI ? toI.value.trim() : '';
-    if (!f && !t) { alert(document.body.classList.contains('lang-bn') ? '\u09b6\u09c1\u09b0\u09c1 \u09ac\u09be \u0997\u09a8\u09cd\u09a4\u09ac\u09cd\u09af \u09aa\u09c2\u09b0\u09a3 \u0995\u09b0\u09c1\u09a8' : 'Fill From or To'); return; }
+    if (!f && !t) {
+      var errEl = document.getElementById('bjOpSearchErr');
+      if (!errEl && fromI && fromI.closest) {
+        var card = fromI.closest('.search-box') || fromI.parentElement;
+        if (card) {
+          errEl = document.createElement('div');
+          errEl.id = 'bjOpSearchErr';
+          errEl.style.cssText = 'color:var(--maroon,#a13b2e);font-size:12.5px;font-weight:600;margin-top:8px;text-align:center';
+          card.appendChild(errEl);
+        }
+      }
+      if (errEl) errEl.textContent = document.body.classList.contains('lang-bn') ? '\u09b6\u09c1\u09b0\u09c1 \u09ac\u09be \u0997\u09a8\u09cd\u09a4\u09ac\u09cd\u09af \u09aa\u09c2\u09b0\u09a3 \u0995\u09b0\u09c1\u09a8' : 'Please enter From or To';
+      if (fromI) fromI.focus();
+      return;
+    }
     var cfgNow = window.bjOpCfg || {};
     var opToken = cfgNow.token || '';
     var q = '?from=' + encodeURIComponent(f) + '&to=' + encodeURIComponent(t);
     if (opToken) q += '&op=' + encodeURIComponent(opToken);
-    location.href = '../index.html#/search' + q;
+    location.href = '/#/search' + q;
   };
 
   /* ---- autocomplete suggestions on From / To (this operator's own places) ---- */
@@ -191,7 +205,7 @@
     '<div class="lv-tabs" id="bjLvTabs"></div>' +
     '<div id="lvRows"></div>' +
     '<div style="border-top:1px dashed var(--line-strong,rgba(33,28,22,.2));margin-top:10px;padding-top:11px;text-align:center">' +
-    '<a href="../index.html#/search?op=' + encodeURIComponent(OP_TOKEN) + '" style="color:var(--amber,#b8791f);font-weight:800;text-decoration:none;font-size:13.5px">' +
+    '<a href="/#/search?op=' + encodeURIComponent(OP_TOKEN) + '" style="color:var(--amber,#b8791f);font-weight:800;text-decoration:none;font-size:13.5px">' +
     '<span class="label-en">View all ' + OP_COUNT + ' ' + esc(OP_NAME) + ' buses</span><span class="label-bn">সব ' + OP_COUNT + ' ' + esc(OP_NAME_BN) + ' বাস দেখুন</span> ↗</a></div></div>';
   function lvTag(t, now) {
     if (t < now) return '';
@@ -220,7 +234,7 @@
       .slice(0, 9);
     var el2 = document.getElementById('lvRows');
     if (el2) el2.innerHTML = rows.length ? rows.map(function (r) {
-      return '<div class="lv-row" onclick="location.href=' + Q + '../index.html#/bus/' + encodeURIComponent(r.b[0]) + Q + '">' +
+      return '<div class="lv-row" onclick="location.href=' + Q + '/#/bus/' + encodeURIComponent(r.b[0]) + Q + '">' +
         '<span class="lt">' + fmtTime(r.t).replace(' ', '') + '</span>' +
         '<span class="lnm">' + esc(bnName(r.b[1])) + '</span>' +
         '<span class="ldst">' + String.fromCharCode(8594) + ' ' + esc(bnName(r.b[3])) + '</span>' +

@@ -331,6 +331,7 @@
 
       var titleTxt = routeMode ? canonName(from) + ' → ' + canonName(to)
         : (stop ? canonName(stop) : (from || to || (opq ? opq.toUpperCase() : '')));
+      if (titleTxt) document.title = titleTxt + ' Bus Timetable | BusJatri';
       var viaHtml = '';
       if (routeMode) {
         var viaCount = {};

@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://www.googletagmanager.com" />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;0,900;1,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Bengali:wght@400;500;600;700&family=IBM+Plex+Sans+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;0,900;1,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Bengali:wght@400;500;600;700&family=IBM+Plex+Sans+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="css/style.css?v=3a7d2855" />
+  <link rel="stylesheet" href="css/style.css?v=80f9e672" />
   <link rel="stylesheet" href="css/extras.css?v=20b1bc75" />
   <link rel="stylesheet" href="css/bus-page.css?v=575a590d" />
   <link rel="stylesheet" href="css/ux-fixes.css?v=bb3a32c6" />
@@ -40,6 +40,11 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  try{
+    var _c=localStorage.getItem('bj-consent');
+    gtag('consent','default',{analytics_storage:_c==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    if(_c==='rejected')window['ga-disable-G-L4E3D1YX9X']=true;
+  }catch(e){}
   gtag('js', new Date());
   gtag('config', 'G-L4E3D1YX9X');
 </script>
@@ -82,11 +87,6 @@
 .chip-ic{width:15px;height:15px;flex:0 0 auto}
 @media(min-width:760px){.bus-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.bus-card{height:fit-content}.search-panel,.search-box{position:sticky;top:10px;z-index:4}.letter-nav{position:sticky;top:0;z-index:3;background:var(--paper,#fbf7ee);padding:8px 0}}
 @media(max-width:759px){.bus-card{border-radius:14px}.trust-note{font-size:.76rem}.letter-nav{overflow-x:auto;white-space:nowrap}}
-<style id="busjatri-ux-polish">
-.trust-note{margin:12px 0;padding:10px 14px;border:1px solid color-mix(in srgb,var(--accent,#b8791f) 35%,transparent);border-radius:12px;background:color-mix(in srgb,var(--accent,#b8791f) 8%,transparent);color:var(--ink-dim,#665);font-size:.82rem;line-height:1.5}.trust-note strong{color:var(--ink,#222)}
-.no-results,.empty-state{display:none}.bus-card{transition:transform .18s ease,box-shadow .18s ease}.bus-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(50,35,10,.10)}.bus-card .dep{font-variant-numeric:tabular-nums;white-space:nowrap}.missing-data{color:var(--ink-dim,#777);font-style:italic}
-@media(min-width:760px){.bus-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.bus-card{height:fit-content}.search-panel,.search-box{position:sticky;top:10px;z-index:4}.letter-nav{position:sticky;top:0;z-index:3;background:var(--paper,#fbf7ee);padding:8px 0}}
-@media(max-width:759px){.bus-card{border-radius:14px}.trust-note{font-size:.76rem}.letter-nav{overflow-x:auto;white-space:nowrap}}
 </style></head>
 <body>
   <header class="header">
@@ -96,8 +96,11 @@
         Bus<span>Jatri</span>
       </div>
     <style id="bjHdrCss">.label-bn{display:none!important}body.lang-bn .label-en{display:none!important}body.lang-bn .label-bn{display:inline!important}</style>
-<nav class="bj-nav" style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px;margin-left:auto;justify-content:flex-end">
-      
+<nav class="bj-nav" style="display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px;margin-left:auto;justify-content:flex-end">
+      <a href="bus-time-table/" class="bj-navlink" style="color:var(--ink-dim,#6b6257);text-decoration:none;font-weight:600;white-space:nowrap"><span class="label-en">Routes</span><span class="label-bn">রুট</span></a>
+      <a href="via/" class="bj-navlink" style="color:var(--ink-dim,#6b6257);text-decoration:none;font-weight:600;white-space:nowrap"><span class="label-en">Stops</span><span class="label-bn">স্টপ</span></a>
+      <a href="kolkata-city-bus-timetable" class="bj-navlink" style="color:var(--ink-dim,#6b6257);text-decoration:none;font-weight:600;white-space:nowrap"><span class="label-en">Kolkata City</span><span class="label-bn">কলকাতা সিটি</span></a>
+      <a href="contribute" class="bj-navlink" style="color:var(--ink-dim,#6b6257);text-decoration:none;font-weight:600;white-space:nowrap"><span class="label-en">Add Bus</span><span class="label-bn">বাস যোগ</span></a>
       <span class="bj-lang" style="display:flex;gap:4px;margin-left:2px">
         <button type="button" id="langEn" class="bj-langbtn" style="background:var(--amber-soft,#f6e7c6);border:1px solid var(--line,#d8cfc0);border-radius:999px;padding:3px 10px;font-weight:700;font-size:12px;cursor:pointer;color:var(--ink,#2b2118);font-family:inherit;line-height:1.2;white-space:nowrap;flex:0 0 auto">EN</button>
         <button type="button" id="langBn" class="bj-langbtn" style="background:transparent;border:1px solid var(--line,#d8cfc0);border-radius:999px;padding:3px 10px;font-weight:700;font-size:12px;cursor:pointer;color:var(--ink,#2b2118);font-family:inherit;line-height:1.2;white-space:nowrap;flex:0 0 auto">বাংলা</button>
@@ -139,21 +142,21 @@
         </div>
         <div class="stats-inline stats-strip" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.12));border-radius:12px;padding:9px 4px;margin:14px auto 0;max-width:460px;box-shadow:0 1px 4px rgba(0,0,0,.03);text-align:center;align-items:center">
           <div class="stat-col" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 2px">
-            <div class="stat-num" style="font-family:var(--font-mono,monospace);font-size:15px;font-weight:700;color:var(--amber-ink,#6b4610);line-height:1.2;white-space:nowrap">4,910+</div>
+            <div class="stat-num" style="font-family:var(--font-mono,monospace);font-size:15px;font-weight:700;color:var(--amber-ink,#6b4610);line-height:1.2;white-space:nowrap">4,970+</div>
             <div class="stat-lbl" style="font-size:11px;color:var(--ink-dim,#6f6653);margin-top:2px;font-weight:600;white-space:nowrap;letter-spacing:.02em"><span class="label-en">Buses</span><span class="label-bn">টি বাস</span></div>
           </div>
           <div class="stat-col" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 2px;border-left:1px solid var(--line,rgba(33,28,22,.15));border-right:1px solid var(--line,rgba(33,28,22,.15))">
-            <div class="stat-num" style="font-family:var(--font-mono,monospace);font-size:15px;font-weight:700;color:var(--amber-ink,#6b4610);line-height:1.2;white-space:nowrap">3,000+</div>
+            <div class="stat-num" style="font-family:var(--font-mono,monospace);font-size:15px;font-weight:700;color:var(--amber-ink,#6b4610);line-height:1.2;white-space:nowrap">3,015+</div>
             <div class="stat-lbl" style="font-size:11px;color:var(--ink-dim,#6f6653);margin-top:2px;font-weight:600;white-space:nowrap;letter-spacing:.02em"><span class="label-en">Routes</span><span class="label-bn">টি রুট</span></div>
           </div>
           <div class="stat-col" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 2px">
-            <div class="stat-num" style="font-family:var(--font-mono,monospace);font-size:15px;font-weight:700;color:var(--amber-ink,#6b4610);line-height:1.2;white-space:nowrap">30,000+</div>
-            <div class="stat-lbl" style="font-size:11px;color:var(--ink-dim,#6f6653);margin-top:2px;font-weight:600;white-space:nowrap;letter-spacing:.02em"><span class="label-en">Stoppages</span><span class="label-bn">টি স্টপেজ</span></div>
+            <div class="stat-num" style="font-family:var(--font-mono,monospace);font-size:15px;font-weight:700;color:var(--amber-ink,#6b4610);line-height:1.2;white-space:nowrap">4,250+</div>
+            <div class="stat-lbl" style="font-size:11px;color:var(--ink-dim,#6f6653);margin-top:2px;font-weight:600;white-space:nowrap;letter-spacing:.02em"><span class="label-en">Stops</span><span class="label-bn">টি স্টপ</span></div>
           </div>
         </div>
       </div>
     </div>
-  <section class="home-ops" data-keep="1" style="max-width:720px;margin:10px auto 16px;padding:0 16px">
+  <section class="home-ops" data-keep="1" style="max-width:1160px;margin:10px auto 16px;padding:0 18px">
     <div class="home-ops-head" style="text-align:center;margin-bottom:10px">
       <h2 style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber-ink,#6b4610);font-weight:700;margin:0;text-align:center"><span class="label-en">Popular Operators &amp; Services</span><span class="label-bn">জনপ্রিয় বাস ও পরিষেবা</span></h2>
     </div>
@@ -204,7 +207,7 @@
           <span class="label-bn">পশ্চিমবঙ্গ বাস সময়সূচি ও রুট গাইড</span>
         </p>
       </div>
-      <div class="footer-cols"><div class="fcol"><h4><span class="label-en">Explore</span><span class="label-bn">এক্সপ্লোর</span></h4><div class="fcol-links"><a href="bus-time-table/"><span class="label-en">All Bus Timetables</span><span class="label-bn">সব বাস টাইমটেবিল</span></a><a href="contribute"><span class="label-en">Bus Contribution</span><span class="label-bn">বাস তথ্য যোগ করুন</span></a></div></div><div class="fcol"><h4><span class="label-en">Company</span><span class="label-bn">কোম্পানি</span></h4><div class="fcol-links"><a href="about"><span class="label-en">About Us</span><span class="label-bn">আমাদের সম্পর্কে</span></a><a href="contact"><span class="label-en">Contact Us</span><span class="label-bn">যোগাযোগ</span></a><a href="about#credits"><span class="label-en">Credits</span><span class="label-bn">কৃতজ্ঞতা</span></a></div></div><div class="fcol"><h4><span class="label-en">Legal</span><span class="label-bn">আইনি তথ্য</span></h4><div class="fcol-links"><a href="privacy-policy"><span class="label-en">Privacy Policy</span><span class="label-bn">গোপনীয়তা নীতি</span></a><a href="disclaimer"><span class="label-en">Disclaimer</span><span class="label-bn">দাবিত্যাগ</span></a><a href="terms"><span class="label-en">Terms of Use</span><span class="label-bn">ব্যবহারের শর্তাবলী</span></a></div></div></div>
+      <div class="footer-cols"><div class="fcol"><h4><span class="label-en">Explore</span><span class="label-bn">এক্সপ্লোর</span></h4><div class="fcol-links"><a href="bus-time-table/"><span class="label-en">All Bus Timetables</span><span class="label-bn">সব বাস টাইমটেবিল</span></a><a href="via/"><span class="label-en">Bus Stops A–Z</span><span class="label-bn">সব বাস স্টপ</span></a><a href="kolkata-city-routes"><span class="label-en">Kolkata City Routes</span><span class="label-bn">কলকাতা সিটি রুট</span></a><a href="contribute"><span class="label-en">Bus Contribution</span><span class="label-bn">বাস তথ্য যোগ করুন</span></a></div></div><div class="fcol"><h4><span class="label-en">Company</span><span class="label-bn">কোম্পানি</span></h4><div class="fcol-links"><a href="about"><span class="label-en">About Us</span><span class="label-bn">আমাদের সম্পর্কে</span></a><a href="contact"><span class="label-en">Contact Us</span><span class="label-bn">যোগাযোগ</span></a><a href="about#credits"><span class="label-en">Credits</span><span class="label-bn">কৃতজ্ঞতা</span></a></div></div><div class="fcol"><h4><span class="label-en">Legal</span><span class="label-bn">আইনি তথ্য</span></h4><div class="fcol-links"><a href="privacy-policy"><span class="label-en">Privacy Policy</span><span class="label-bn">গোপনীয়তা নীতি</span></a><a href="disclaimer"><span class="label-en">Disclaimer</span><span class="label-bn">দাবিত্যাগ</span></a><a href="terms"><span class="label-en">Terms of Use</span><span class="label-bn">ব্যবহারের শর্তাবলী</span></a></div></div></div>
       <div class="footer-bottom">
         <p><strong>BusJatri</strong> — <span class="label-en">West Bengal Bus Timetable</span><span class="label-bn">পশ্চিমবঙ্গ বাস টাইমটেবিল</span><br>
         <span class="label-en">Not affiliated with any transport corporation</span><span class="label-bn">কোনও পরিবহন সংস্থার সঙ্গে অনুমোদিত সম্পর্ক নেই</span><br>
@@ -215,13 +218,13 @@
   </footer>
   <script defer src="js/lang.js?v=aa56435f"></script>
 
-  <script defer src="js/time-overrides.js?v=3cffdca1"></script>
-  <script defer src="js/app.js?v=47075d05"></script>
-  <script defer src="js/extras.js?v=389cc2e5"></script>
-  <script defer src="js/bus-page.js?v=0ca213bb"></script>
+  <script defer src="js/time-overrides.js?v=ee5674b3"></script>
+  <script defer src="js/app.js?v=b514589c"></script>
+  <script defer src="js/extras.js?v=d24954a6"></script>
+  <script defer src="js/bus-page.js?v=7dcde999"></script>
   <script defer src="js/lang-persist.js?v=ca7b09d4"></script>
-  <script defer src="js/ux-fixes.js?v=6bbe37af"></script>
-  <script defer src="js/stop-search-all.js?v=23fbb029"></script>
+  <script defer src="js/ux-fixes.js?v=ec3a5491"></script>
+  <script defer src="js/stop-search-all.js?v=f6ee7798"></script>
   <script defer src="js/alt-route.js?v=5329bc41"></script>
   <script>
     if ('serviceWorker' in navigator) {
@@ -230,8 +233,8 @@
       });
     }
   </script>
-  <script defer src="js/pwa-install.js?v=e9522ce9"></script>
-<script defer src="js/hdr.js?v=b8a36609"></script>
-<script defer src="/js/cookie-consent.js?v=9788dec7"></script>
+  <script defer src="js/pwa-install.js?v=5b6c9e88"></script>
+<script defer src="js/hdr.js?v=7d23deaf"></script>
+<script defer src="/js/cookie-consent.js?v=31140e7f"></script>
 </body>
 </html>

@@ -946,6 +946,11 @@ details.full-list .bus-row{margin-top:8px}
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  try{
+    var _c=localStorage.getItem('bj-consent');
+    gtag('consent','default',{analytics_storage:_c==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    if(_c==='rejected')window['ga-disable-G-L4E3D1YX9X']=true;
+  }catch(e){}
   gtag('js', new Date());
   gtag('config', 'G-L4E3D1YX9X');
 </script>
@@ -1238,7 +1243,7 @@ function q(t){document.getElementById('fromQ').value=t;document.getElementById('
 if(window.BJLang){window.BJLang.onChange(function(){var box=document.getElementById('results');if(box&&box.style.display!=='none')searchBus();});}
 </script>
 
-<script defer src="js/hdr.js?v=b8a36609"></script>
-<script defer src="/js/cookie-consent.js?v=9788dec7"></script>
+<script defer src="js/hdr.js?v=7d23deaf"></script>
+<script defer src="/js/cookie-consent.js?v=31140e7f"></script>
 </body>
 </html>

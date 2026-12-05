@@ -2438,6 +2438,9 @@ except FileNotFoundError:
     pass
 
 _seen = set()
+for _other_sm in ("sitemap-city.xml", "sitemap-popular.xml"):
+    if os.path.exists(_other_sm):
+        _seen.update(re.findall(r"<loc>([^<]+)</loc>", open(_other_sm, encoding="utf-8").read()))
 for url in sitemap_urls:
     if url in _seen or url.rstrip("/") in _redirected:
         continue
@@ -2466,7 +2469,7 @@ with open(
 # ROBOTS
 # ------------------------------------------------------------
 
-_sm = "".join(
+_sm = f"Sitemap: {BASE}/sitemap-index.xml\n" if os.path.exists("sitemap-index.xml") else "".join(
     f"Sitemap: {BASE}/{name}\n"
     for name in ("sitemap.xml", "sitemap-extra.xml", "sitemap-city.xml",
                  "sitemap-popular.xml", "sitemap-via.xml")

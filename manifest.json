@@ -1,7 +1,7 @@
 {
   "name": "BusJatri - West Bengal Bus Timetable",
   "short_name": "BusJatri",
-  "description": "West Bengal bus timetables: routes, stops and departure times for 4,100+ buses. Works offline.",
+  "description": "West Bengal bus timetables: routes, stops and departure times for 4,970+ buses. Works offline.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

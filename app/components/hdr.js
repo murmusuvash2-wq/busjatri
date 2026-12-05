@@ -115,6 +115,119 @@
     neutralise();
     setTimeout(neutralise, 0);
     setTimeout(neutralise, 300);
+    enhanceRoutePage();
+  }
+
+  function enhanceRoutePage() {
+    var main = document.querySelector('main.seo-main');
+    if (!main) return;
+    var rows = Array.prototype.slice.call(main.querySelectorAll('.bus-row'));
+    if (rows.length < 2) return;
+    var sec = rows[0].parentElement;
+    if (!sec || sec.dataset.bjEnhanced) return;
+    sec.dataset.bjEnhanced = '1';
+
+    /* Wrap rows in desktop 2-column grid only when rows aren't split by day-group headings */
+    var hasGroups = !!sec.querySelector('.day-group, div[style*="letter-spacing"]');
+    if (rows.length >= 4 && !hasGroups && !sec.querySelector('.bus-row-grid')) {
+      var grid = document.createElement('div');
+      grid.className = 'bus-row-grid';
+      sec.insertBefore(grid, rows[0]);
+      rows.forEach(function (r) { grid.appendChild(r); });
+    }
+
+    function parseRowMin(r) {
+      var dt = r.querySelector('.dep-t') || r.querySelector('.dep');
+      if (!dt) return null;
+      var m = /(\d{1,2}):(\d{2})\s*(AM|PM)/i.exec(dt.textContent || '');
+      if (!m) return null;
+      var h = parseInt(m[1], 10), mi = parseInt(m[2], 10), ap = m[3].toUpperCase();
+      if (ap === 'PM' && h < 12) h += 12;
+      if (ap === 'AM' && h === 12) h = 0;
+      return h * 60 + mi;
+    }
+
+    var istStr = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false });
+    var p = istStr.split(':');
+    var nowM = (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
+
+    var bestRow = null, bestDiff = 9999, bestTimeTxt = '';
+    var hasGovt = false, hasAc = false, hasMorn = false, hasEve = false;
+    rows.forEach(function (r) {
+      var txt = (r.textContent || '').toUpperCase();
+      var m = parseRowMin(r);
+      var isG = !!r.querySelector('.badge-gov,.badge-govt');
+      var isA = !!r.querySelector('.badge-ac') || (txt.indexOf(' AC') > -1 && txt.indexOf('NON AC') === -1 && txt.indexOf('NON-AC') === -1);
+      r.dataset.bjGovt = isG ? '1' : '0';
+      r.dataset.bjAc = isA ? '1' : '0';
+      if (isG) hasGovt = true;
+      if (isA) hasAc = true;
+      if (m != null) {
+        r.dataset.bjMin = String(m);
+        if (m < 720) hasMorn = true; else hasEve = true;
+        var diff = m >= nowM ? m - nowM : (m + 1440 - nowM);
+        if (diff < bestDiff) {
+          bestDiff = diff;
+          bestRow = r;
+          var dtEl = r.querySelector('.dep-t') || r.querySelector('.dep');
+          bestTimeTxt = dtEl ? (dtEl.childNodes[0] ? dtEl.childNodes[0].textContent : dtEl.textContent).trim() : '';
+        }
+      }
+    });
+
+    if (bestRow) bestRow.classList.add('bj-next-row');
+
+    var tools = document.createElement('div');
+    tools.className = 'bj-route-tools';
+    if (bestRow && bestTimeTxt) {
+      var np = document.createElement('div');
+      np.className = 'bj-next-pill';
+      var hrs = Math.floor(bestDiff / 60), mins = bestDiff % 60;
+      var inTxt = bestDiff === 0 ? 'now' : (hrs ? hrs + 'h ' + mins + 'm' : mins + 'm');
+      np.innerHTML = '<span class="label-en">Next bus: ' + bestTimeTxt + ' (in ' + inTxt + ')</span>' +
+                     '<span class="label-bn">পরবর্তী বাস: ' + bestTimeTxt + '</span>';
+      tools.appendChild(np);
+    }
+
+    var filters = [['all', 'All', 'সব']];
+    if (hasGovt) filters.push(['govt', 'Govt', 'সরকারি']);
+    if (hasAc) filters.push(['ac', 'AC', 'এসি']);
+    if (hasMorn && hasEve) {
+      filters.push(['morn', 'Morning', 'সকাল']);
+      filters.push(['eve', 'Afternoon / Night', 'বিকাল / রাত']);
+    }
+    if (filters.length > 1) {
+      var bar = document.createElement('div');
+      bar.className = 'bj-filter-bar';
+      filters.forEach(function (f, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'bj-fchip' + (idx === 0 ? ' on' : '');
+        btn.innerHTML = '<span class="label-en">' + f[1] + '</span><span class="label-bn">' + f[2] + '</span>';
+        btn.addEventListener('click', function () {
+          bar.querySelectorAll('.bj-fchip').forEach(function (x) { x.classList.remove('on'); });
+          btn.classList.add('on');
+          rows.forEach(function (r) {
+            r.classList.remove('cut');
+            var ok = true;
+            if (f[0] === 'govt') ok = r.dataset.bjGovt === '1';
+            else if (f[0] === 'ac') ok = r.dataset.bjAc === '1';
+            else if (f[0] === 'morn') ok = r.dataset.bjMin != null && parseInt(r.dataset.bjMin, 10) < 720;
+            else if (f[0] === 'eve') ok = r.dataset.bjMin != null && parseInt(r.dataset.bjMin, 10) >= 720;
+            r.classList.toggle('bj-hidden', !ok);
+          });
+          var sm = sec.querySelector('.see-more-btn');
+          if (sm) sm.style.display = f[0] === 'all' ? '' : 'none';
+        });
+        bar.appendChild(btn);
+      });
+      tools.appendChild(bar);
+    }
+
+    if (tools.childNodes.length) {
+      var anchor = sec.querySelector('.bus-row-grid') || rows[0];
+      sec.insertBefore(tools, anchor);
+    }
   }
 
   function boot() {

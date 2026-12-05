@@ -70,13 +70,28 @@ function detectLocation() {
 
 /* ---------- Contact Form — opens user's email client ---------- */
 function sendContact() {
-  var name = (document.getElementById("cName") || {}).value || "";
-  var email = (document.getElementById("cEmail") || {}).value || "";
+  var name = ((document.getElementById("cName") || {}).value || "").trim();
+  var email = ((document.getElementById("cEmail") || {}).value || "").trim();
   var subject = (document.getElementById("cSubject") || {}).value || "Feedback";
-  var message = (document.getElementById("cMessage") || {}).value || "";
-  var body = "Name: " + name + "\nEmail: " + email + "\n\n" + message;
-  var url = "mailto:busjatri@zohomail.in?subject=" + encodeURIComponent("[BusJatri] " + subject) + "&body=" + encodeURIComponent(body);
+  var message = ((document.getElementById("cMessage") || {}).value || "").trim();
   var ok = document.getElementById("contactSuccess");
+  var err = document.getElementById("contactError");
+  if (!name || !message) {
+    if (ok) ok.style.display = "none";
+    if (!err) {
+      err = document.createElement("div");
+      err.id = "contactError";
+      err.style.cssText = "margin:0 0 12px;padding:10px 14px;border-radius:10px;background:rgba(161,59,46,.12);border:1px solid var(--maroon,#a13b2e);color:var(--maroon,#a13b2e);font-size:13px;font-weight:600";
+      var form = document.querySelector(".contact-form");
+      if (form && form.parentNode) form.parentNode.insertBefore(err, form);
+    }
+    err.textContent = "Please enter your name and message before sending.";
+    err.style.display = "block";
+    return;
+  }
+  if (err) err.style.display = "none";
+  var body = "Name: " + name + (email ? "\nEmail: " + email : "") + "\n\n" + message;
+  var url = "mailto:busjatri@zohomail.in?subject=" + encodeURIComponent("[BusJatri] " + subject) + "&body=" + encodeURIComponent(body);
   if (ok) ok.style.display = "flex";
   window.location.href = url;
 }

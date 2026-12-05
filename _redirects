@@ -1,3 +1,39 @@
+# retired blog URLs -> matching route pages or home
+/blog /bus-time-table/ 301
+/blog/ /bus-time-table/ 301
+/blog/index /bus-time-table/ 301
+/blog/index.html /bus-time-table/ 301
+/blog/bankura-to-kolkata /bus-time-table/bankura-to-kolkata 301
+/blog/bankura-to-kolkata.html /bus-time-table/bankura-to-kolkata 301
+/blog/burdwan-to-karunamoyee /bus-time-table/burdwan-to-karunamoyee 301
+/blog/burdwan-to-karunamoyee.html /bus-time-table/burdwan-to-karunamoyee 301
+/blog/burdwan-to-kolkata /bus-time-table/burdwan-to-kolkata 301
+/blog/burdwan-to-kolkata.html /bus-time-table/burdwan-to-kolkata 301
+/blog/cooch-behar-to-siliguri /bus-time-table/cooch-behar-to-siliguri 301
+/blog/cooch-behar-to-siliguri.html /bus-time-table/cooch-behar-to-siliguri 301
+/blog/durgapur-to-esplanade /bus-time-table/durgapur-to-esplanade 301
+/blog/durgapur-to-esplanade.html /bus-time-table/durgapur-to-esplanade 301
+/blog/durgapur-to-karunamoyee /bus-time-table/durgapur-to-karunamoyee 301
+/blog/durgapur-to-karunamoyee.html /bus-time-table/durgapur-to-karunamoyee 301
+/blog/how-to-find-bus-timings / 301
+/blog/how-to-find-bus-timings.html / 301
+/blog/jangalmahal-bus-routes /bus-time-table/jhargram-to-bankura 301
+/blog/jangalmahal-bus-routes.html /bus-time-table/jhargram-to-bankura 301
+/blog/kolkata-to-asansol /bus-time-table/kolkata-to-asansol 301
+/blog/kolkata-to-asansol.html /bus-time-table/kolkata-to-asansol 301
+/blog/kolkata-to-digha-bus-guide /bus-time-table/kolkata-to-digha 301
+/blog/kolkata-to-digha-bus-guide.html /bus-time-table/kolkata-to-digha 301
+/blog/kolkata-to-durgapur /bus-time-table/kolkata-to-durgapur 301
+/blog/kolkata-to-durgapur.html /bus-time-table/kolkata-to-durgapur 301
+/blog/kolkata-to-haldia /bus-time-table/kolkata-to-haldia 301
+/blog/kolkata-to-haldia.html /bus-time-table/kolkata-to-haldia 301
+/blog/kolkata-to-mandarmani-bus-guide /bus-time-table/kolkata-to-mandarmani 301
+/blog/kolkata-to-mandarmani-bus-guide.html /bus-time-table/kolkata-to-mandarmani 301
+/blog/nabadwip-to-asansol /bus-time-table/nabadwip-to-asansol 301
+/blog/nabadwip-to-asansol.html /bus-time-table/nabadwip-to-asansol 301
+/blog/purulia-to-manbazar-bus-timetable /bus-time-table/purulia-to-manbazar 301
+/blog/purulia-to-manbazar-bus-timetable.html /bus-time-table/purulia-to-manbazar 301
+
 # alias route URLs -> existing canonical file
 /bus-time-table/bardhaman-to-agra /bus-time-table/burdwan-to-agra 301
 /bus-time-table/bardhaman-to-agra.html /bus-time-table/burdwan-to-agra 301
@@ -100,8 +136,8 @@
 /bus-time-table/burdwan-to-manbazar /bus-time-table/bardhaman-to-manbazar 301
 /bus-time-table/burdwan-to-manbazar-via-khandaghosh /bus-time-table/bardhaman-to-manbazar 301
 /bus-time-table/burdwan-to-manbazar-via-khandaghosh.html /bus-time-table/bardhaman-to-manbazar 301
-/bus-time-table/burdwan-to-manbazar-via-telipukur /bus-time-table/bardhaman-to-manbazar-via-telipukur 301
-/bus-time-table/burdwan-to-manbazar-via-telipukur.html /bus-time-table/bardhaman-to-manbazar-via-telipukur 301
+/bus-time-table/burdwan-to-manbazar-via-telipukur /bus-time-table/bardhaman-to-manbazar 301
+/bus-time-table/burdwan-to-manbazar-via-telipukur.html /bus-time-table/bardhaman-to-manbazar 301
 /bus-time-table/burdwan-to-manbazar.html /bus-time-table/bardhaman-to-manbazar 301
 /bus-time-table/burdwan-to-mecheda /bus-time-table/bardhaman-to-mecheda 301
 /bus-time-table/burdwan-to-mecheda.html /bus-time-table/bardhaman-to-mecheda 301

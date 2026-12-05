@@ -447,7 +447,7 @@ async function render() {
     }
     try { await ensureFullData(); } catch (e) {}
   }
-  if (hash === '/' || hash === '') renderHome(app);
+  if (hash === '/' || hash === '') { document.title = 'BusJatri — West Bengal Bus Timetable | বাস যাত্রী'; renderHome(app); }
   else if (hash.startsWith('/search')) renderSearch(app);
   else if (hash.startsWith('/route/')) renderRoute(app, decodeURIComponent(hash.slice(7)));
   else if (hash.startsWith('/bus/')) {
@@ -670,7 +670,7 @@ function renderHome(el) {
       </div>
   </div>
   </div>
-    <section class="home-ops" data-keep="1" style="max-width:720px;margin:10px auto 16px;padding:0 16px">
+    <section class="home-ops" data-keep="1" style="max-width:1160px;margin:10px auto 16px;padding:0 18px">
     <div class="home-ops-head" style="text-align:center;margin-bottom:10px">
       <h2 style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber-ink,#6b4610);font-weight:700;margin:0;text-align:center"><span class="label-en">Popular Operators &amp; Services</span><span class="label-bn">জনপ্রিয় বাস ও পরিষেবা</span></h2>
     </div>
@@ -701,22 +701,20 @@ function renderHome(el) {
       </a>
     </div>
   </section>
-  <div class="section">
-    <div class="container">
+  <div class="container home-desk-wrap">
+    <div class="section home-desk-board">
       <div class="section-title">${icon('clock')} <span class="label-en">Live Departures</span><span class="label-bn">লাইভ ছাড়ার তালিকা</span></div>
       <div id="lvBoard"></div>
     </div>
-  </div>
-  <div class="section">
-    <div class="container">
-      <div class="section-title">${icon('map')} <span class="label-en">Popular Routes</span><span class="label-bn">জনপ্রিয় রুট</span></div>
-      <div class="route-chips">${routeChips}</div>
-    </div>
-  </div>
-<div class="section">
-    <div class="container">
-      <div class="section-title">${icon('pin')} <span class="label-en">Popular Destinations</span><span class="label-bn">জনপ্রিয় স্থান</span></div>
-      <div class="place-cards">${placeCards}</div>
+    <div class="home-desk-side">
+      <div class="section">
+        <div class="section-title">${icon('map')} <span class="label-en">Popular Routes</span><span class="label-bn">জনপ্রিয় রুট</span></div>
+        <div class="route-chips">${routeChips}</div>
+      </div>
+      <div class="section">
+        <div class="section-title">${icon('pin')} <span class="label-en">Popular Destinations</span><span class="label-bn">জনপ্রিয় স্থান</span></div>
+        <div class="place-cards">${placeCards}</div>
+      </div>
     </div>
   </div>`;
   /* 2026-09-25: keep the already-painted static hero (from index.html)
@@ -890,6 +888,7 @@ async function renderSearch(el) {
 }
 
 function renderPlace(el, placeName) {
+  document.title = placeName + ' Bus Timetable | BusJatri';
   const q = placeName.toLowerCase();
   const related = Object.values(BUSES).filter(b =>
     /* skip records that carry nothing useful - no timetable and no stops.
@@ -1077,6 +1076,7 @@ function renderRoute(el, key) {
     el.innerHTML = `<div class="container" style="padding:40px"><div class="empty-state">${icon('alert')}<p>Route not found.</p></div></div>`;
     return;
   }
+  document.title = r.from + ' → ' + r.to + ' Bus Timetable | BusJatri';
   const buses = (r.bus_ids || []).map(id => BUSES[id]).filter(Boolean);
   el.innerHTML = `
   <div class="container" style="padding-top:22px;padding-bottom:40px">
@@ -1100,6 +1100,7 @@ function renderStop(el, slugKey) {
     el.innerHTML = `<div class="container" style="padding:40px"><div class="empty-state">${icon('alert')}<p>Stop not found.</p></div></div>`;
     return;
   }
+  document.title = (stop.name || 'Bus Stop') + ' Bus Timings | BusJatri';
   const buses = (stop.bus_ids || []).map(id => BUSES[id]).filter(Boolean);
   const stn = stop.nearest_station;
   const next = stopDepartures(slugKey, stop.bus_ids || [], 6);

@@ -13,13 +13,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="canonical" href="https://busjatri.in/disclaimer">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;0,900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Bengali:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=3a7d2855">
+  <link rel="stylesheet" href="css/style.css?v=80f9e672">
   <link rel="stylesheet" href="css/extras.css?v=20b1bc75">
 <!-- Google tag (gtag.js) - GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L4E3D1YX9X"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  try{
+    var _c=localStorage.getItem('bj-consent');
+    gtag('consent','default',{analytics_storage:_c==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    if(_c==='rejected')window['ga-disable-G-L4E3D1YX9X']=true;
+  }catch(e){}
   gtag('js', new Date());
   gtag('config', 'G-L4E3D1YX9X');
 </script>
@@ -43,7 +48,8 @@
   </div>
 </header>
 <main class="container" style="max-width:760px;padding:22px 18px 40px">
-<h1>Disclaimer</h1>
+<h1><span class="label-en">Disclaimer</span><span class="label-bn">ডিসক্লেইমার</span></h1>
+<div class="label-en" style="display:block">
 <p class="page-sub">Last updated: 11 October 2026</p>
 <p>BusJatri is an independent, informational website that lists bus routes, stoppages and timetables for West Bengal. We are <strong>not affiliated with SBSTC, NBSTC, WBTC, the West Bengal Transport Department or any private transport operator.</strong></p>
 <h2>Information accuracy</h2>
@@ -55,11 +61,11 @@
 <h2>Limitation of liability</h2>
 <p>BusJatri is provided "as is". We are not liable for any loss, delay, cost or inconvenience arising from reliance on the information on this site. Use it as a guide, and verify before you travel.</p>
 <p>Questions? Email <a href="mailto:busjatri@zohomail.in">busjatri@zohomail.in</a>.</p>
-<hr style="margin:28px 0;border:0;border-top:1px solid var(--line,#e0d6c4)">
-<div class="label-bn-only" style="display:none"></div>
-<div class="label-bn" style="display:none"><h1>ডিসক্লেইমার</h1>
+</div>
+<div class="label-bn">
 <p>BusJatri একটি স্বতন্ত্র তথ্যভিত্তিক ওয়েবসাইট। আমরা SBSTC, NBSTC, WBTC, পশ্চিমবঙ্গ পরিবহণ দফতর বা কোনো বেসরকারি পরিবহণের সঙ্গে যুক্ত নই।</p>
-<p>বাসের সময়সূচি প্রায়ই বদলায়। যাত্রার আগে বাস স্ট্যান্ড বা পরিবহণ সংস্থার সঙ্গে সময় মিলিয়ে নিন। BusJatri কোনো টিকিট বিক্রি করে না। সাইটটি "যেমন আছে" ভাবে প্রদান করা হয়; তথ্যের উপর নির্ভর করে কোনো ক্ষতির জন্য আমরা দায়ী নই।</p></div>
+<p>বাসের সময়সূচি প্রায়ই বদলায়। যাত্রার আগে বাস স্ট্যান্ড বা পরিবহণ সংস্থার সঙ্গে সময় মিলিয়ে নিন। BusJatri কোনো টিকিট বিক্রি করে না। সাইটটি "যেমন আছে" ভাবে প্রদান করা হয়; তথ্যের উপর নির্ভর করে কোনো ক্ষতির জন্য আমরা দায়ী নই।</p>
+</div>
 </main>
 <footer class="footer">
   <div class="container">
@@ -75,5 +81,6 @@
     Contact: <a href="mailto:busjatri@zohomail.in">busjatri@zohomail.in</a></p>
   </div>
 </footer>
-<script defer src="/js/cookie-consent.js?v=9788dec7"></script>
+<script defer src="js/hdr.js?v=7d23deaf"></script>
+<script defer src="/js/cookie-consent.js?v=31140e7f"></script>
 </body></html>
