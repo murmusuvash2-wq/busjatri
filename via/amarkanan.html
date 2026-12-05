@@ -25,11 +25,6 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  try{
-    var _c=localStorage.getItem('bj-consent');
-    gtag('consent','default',{analytics_storage:_c==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-    if(_c==='rejected')window['ga-disable-G-L4E3D1YX9X']=true;
-  }catch(e){}
   gtag('js', new Date());
   gtag('config', 'G-L4E3D1YX9X');
 </script>
@@ -40,7 +35,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
 @media(max-width:759px){.bus-row .dep{font-variant-numeric:tabular-nums;white-space:nowrap}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://busjatri.in/"}, {"@type": "ListItem", "position": 2, "name": "Stops", "item": "https://busjatri.in/via/"}, {"@type": "ListItem", "position": 3, "name": "Amarkanan"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many buses pass through Amarkanan?", "acceptedAnswer": {"@type": "Answer", "text": "22 bus services stop at Amarkanan. Check the departure board above for timings at this stop."}}, {"@type": "Question", "name": "What is the first bus from Amarkanan?", "acceptedAnswer": {"@type": "Answer", "text": "The earliest listed service at Amarkanan is 6:05 AM (TIRUMALA) towards Asansol."}}, {"@type": "Question", "name": "What is the last bus from Amarkanan?", "acceptedAnswer": {"@type": "Answer", "text": "The last listed service at Amarkanan is 6:10 PM (SOUMEN) towards Baidyanathpur."}}, {"@type": "Question", "name": "Which places can I reach from Amarkanan by bus?", "acceptedAnswer": {"@type": "Answer", "text": "Direct buses from this stop head to Bankura, Raniganj, Asansol, Suri, Kenjakura, Durgapur (Station), Ukhradihi, Khatra."}}, {"@type": "Question", "name": "Is there a night bus at Amarkanan?", "acceptedAnswer": {"@type": "Answer", "text": "No night service is currently listed at Amarkanan in the 10 PM – 5 AM window."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many buses pass through Amarkanan?", "acceptedAnswer": {"@type": "Answer", "text": "22 bus services stop at Amarkanan. Check the departure board above for timings at this stop."}}, {"@type": "Question", "name": "What is the first bus from Amarkanan?", "acceptedAnswer": {"@type": "Answer", "text": "The earliest listed service at Amarkanan is 6:05 AM (TIRUMALA) towards Asansol."}}, {"@type": "Question", "name": "What is the last bus from Amarkanan?", "acceptedAnswer": {"@type": "Answer", "text": "The last listed service at Amarkanan is 6:10 PM (SOUMEN) towards Baidyanathpur."}}, {"@type": "Question", "name": "Which places can I reach from Amarkanan by bus?", "acceptedAnswer": {"@type": "Answer", "text": "Direct buses from this stop head to Bankura, Raniganj, Asansol, Suri, Kenjakura, Durgapur (Station), Ukhradihi, Kashipur."}}, {"@type": "Question", "name": "Is there a night bus at Amarkanan?", "acceptedAnswer": {"@type": "Answer", "text": "No night service is currently listed at Amarkanan in the 10 PM – 5 AM window."}}]}</script>
 </head>
 <body>
 <header class="header">
@@ -53,8 +48,6 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     </a>
     <style id="bjHdrCss">.label-bn{display:none!important}body.lang-bn .label-en{display:none!important}body.lang-bn .label-bn{display:inline!important}</style>
 <nav class="bj-nav" style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px;margin-left:auto;justify-content:flex-end">
-      
-      
       <a href="./" style="color:var(--ink-dim,#6b6257);text-decoration:none;font-weight:600;white-space:nowrap">Stops</a>
       <span class="bj-lang" style="display:flex;gap:4px;margin-left:2px">
         <button type="button" id="langEn" class="bj-langbtn" style="background:var(--amber-soft,#f6e7c6);border:1px solid var(--line,#d8cfc0);border-radius:999px;padding:3px 10px;font-weight:700;font-size:12px;cursor:pointer;color:var(--ink,#2b2118);font-family:inherit;line-height:1.2;white-space:nowrap;flex:0 0 auto">EN</button>
@@ -69,7 +62,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
 <div class="seo-hero">
   <h1>Buses via <span class="arr">→</span> Amarkanan</h1>
   <p class="bn-sub">Amarkanan স্টপেজ হয়ে যাওয়া সব বাসের সময়সূচী</p>
-  <div class="trust-note" role="note"><strong>Schedule data refreshed 2026-11-24</strong> · Listed schedules can change; confirm with the operator before travel.</div><div class="stat-chips">
+  <div class="trust-note" role="note"><strong>Schedule data refreshed 2026-12-05</strong> · Listed schedules can change; confirm with the operator before travel.</div><div class="stat-chips">
     <span class="schip">🚘 22 buses</span>
     <span class="schip hot">⏰ First 6:05 AM</span><span class="schip">⏰ Last 6:10 PM</span>
     <span class="schip">📍 14 destinations</span>
@@ -85,7 +78,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
   </div>
   <span class="badge badge-priv">Private</span>
 </a><a class="bus-row" href="../bus-time-table/bankura-to-asansol">
-  <div class="dep">06:10 AM<small>→ Asansol</small></div>
+  <div class="dep">6:10 AM<small>→ Asansol</small></div>
   <div class="bmid">
     <div class="op">TIRUMALA (BIBEK</div>
     <div class="mrow"><span>Bankura → Asansol</span><span>10 stops</span></div>
@@ -323,7 +316,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
   </div>
   <span class="badge badge-priv">Private</span>
 </a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EVENING</div><a class="bus-row" href="../bus-time-table/bankura-to-asansol">
-  <div class="dep">05:20 PM<small>→ Bankura</small></div>
+  <div class="dep">5:20 PM<small>→ Bankura</small></div>
   <div class="bmid">
     <div class="op">TIRUMALA (BIBEK</div>
     <div class="mrow"><span>Bankura → Asansol</span><span>10 stops</span></div>
@@ -344,14 +337,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
   </div>
   <span class="badge badge-priv">Private</span>
 </a><a class="bus-row" href="../bus-time-table/khatra-to-raniganj">
-  <div class="dep">00.00am<small>→ Raniganj</small></div>
-  <div class="bmid">
-    <div class="op">MOUSUMI DISHA TRAVELS</div>
-    <div class="mrow"><span>Khatra → Raniganj</span><span>14 stops</span></div>
-  </div>
-  <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/khatra-to-raniganj">
-  <div class="dep">00.00am<small>→ Khatra</small></div>
+  <div class="dep">Freq.<small>→ Raniganj</small></div>
   <div class="bmid">
     <div class="op">MOUSUMI DISHA TRAVELS</div>
     <div class="mrow"><span>Khatra → Raniganj</span><span>14 stops</span></div>
@@ -362,12 +348,12 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
 </section>
 <section class="seo-section">
   <h3 class="section-title">Routes via Amarkanan</h3>
-  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/raniganj-to-bankura">Raniganj → Bankura (7)</a><a class="rel-chip" href="../bus-time-table/bankura-to-asansol">Bankura → Asansol (6)</a><a class="rel-chip" href="../bus-time-table/kenjakura-to-suri">Kenjakura → Suri (2)</a><a class="rel-chip" href="../bus-time-table/ukhradihi-to-durgapur-station">Ukhradihi → Durgapur (Station) (2)</a><a class="rel-chip" href="../bus-time-table/raniganj-to-kashipur">Raniganj → Kashipur (2)</a><a class="rel-chip" href="../bus-time-table/runakuraghat-to-bankura">Runakuraghat → Bankura (2)</a><a class="rel-chip" href="../bus-time-table/asansol-to-khatra">Asansol → Khatra (2)</a><a class="rel-chip" href="../bus-time-table/baidyanathpur-to-raniganj">Baidyanathpur → Raniganj (2)</a><a class="rel-chip" href="../bus-time-table/parsola-to-raniganj">Parsola → Raniganj (2)</a><a class="rel-chip" href="../bus-time-table/lakshanpur-to-raniganj">Lakshanpur → Raniganj (2)</a><a class="rel-chip" href="../bus-time-table/khatra-to-raniganj">Khatra → Raniganj (2)</a><a class="rel-chip" href="../bus-time-table/bankura-to-raniganj">Bankura → Raniganj (2)</a><a class="rel-chip" href="../bus-time-table/asansol-to-bankura">Asansol → Bankura (2)</a><a class="rel-chip" href="../bus-time-table/durgapur-station-to-ukhradihi">Durgapur (Station) → Ukhradihi (2)</a><a class="rel-chip" href="../bus-time-table/suri-to-kenjakura">Suri → Kenjakura (2)</a><a class="rel-chip" href="../bus-time-table/ramharipur-to-purulia">Ramharipur → Purulia</a></div>
+  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/raniganj-to-bankura">Raniganj → Bankura (7)</a><a class="rel-chip" href="../bus-time-table/bankura-to-asansol">Bankura → Asansol (6)</a><a class="rel-chip" href="../bus-time-table/kenjakura-to-suri">Kenjakura → Suri (2)</a><a class="rel-chip" href="../bus-time-table/ukhradihi-to-durgapur-station">Ukhradihi → Durgapur (Station) (2)</a><a class="rel-chip" href="../bus-time-table/raniganj-to-kashipur">Raniganj → Kashipur (2)</a><a class="rel-chip" href="../bus-time-table/runakuraghat-to-bankura">Runakuraghat → Bankura (2)</a><a class="rel-chip" href="../bus-time-table/asansol-to-khatra">Asansol → Khatra (2)</a><a class="rel-chip" href="../bus-time-table/baidyanathpur-to-raniganj">Baidyanathpur → Raniganj (2)</a><a class="rel-chip" href="../bus-time-table/parsola-to-raniganj">Parsola → Raniganj (2)</a><a class="rel-chip" href="../bus-time-table/lakshanpur-to-raniganj">Lakshanpur → Raniganj (2)</a><a class="rel-chip" href="../bus-time-table/bankura-to-raniganj">Bankura → Raniganj (2)</a><a class="rel-chip" href="../bus-time-table/asansol-to-bankura">Asansol → Bankura (2)</a><a class="rel-chip" href="../bus-time-table/durgapur-station-to-ukhradihi">Durgapur (Station) → Ukhradihi (2)</a><a class="rel-chip" href="../bus-time-table/suri-to-kenjakura">Suri → Kenjakura (2)</a><a class="rel-chip" href="../bus-time-table/ramharipur-to-purulia">Ramharipur → Purulia</a><a class="rel-chip" href="../bus-time-table/khatra-to-raniganj">Khatra → Raniganj</a></div>
 </section>
 <section class="seo-section">
   <a class="rel-chip" href="./">📚 Browse all stops A–Z</a>
 </section>
-<div class="bj-faq"><h2>FAQs — buses via Amarkanan</h2><details><summary>How many buses pass through Amarkanan?</summary><p>22 bus services stop at Amarkanan. Check the departure board above for timings at this stop.</p></details><details><summary>What is the first bus from Amarkanan?</summary><p>The earliest listed service at Amarkanan is 6:05 AM (TIRUMALA) towards Asansol.</p></details><details><summary>What is the last bus from Amarkanan?</summary><p>The last listed service at Amarkanan is 6:10 PM (SOUMEN) towards Baidyanathpur.</p></details><details><summary>Which places can I reach from Amarkanan by bus?</summary><p>Direct buses from this stop head to Bankura, Raniganj, Asansol, Suri, Kenjakura, Durgapur (Station), Ukhradihi, Khatra.</p></details><details><summary>Is there a night bus at Amarkanan?</summary><p>No night service is currently listed at Amarkanan in the 10 PM – 5 AM window.</p></details></div>
+<div class="bj-faq"><h2>FAQs — buses via Amarkanan</h2><details><summary>How many buses pass through Amarkanan?</summary><p>22 bus services stop at Amarkanan. Check the departure board above for timings at this stop.</p></details><details><summary>What is the first bus from Amarkanan?</summary><p>The earliest listed service at Amarkanan is 6:05 AM (TIRUMALA) towards Asansol.</p></details><details><summary>What is the last bus from Amarkanan?</summary><p>The last listed service at Amarkanan is 6:10 PM (SOUMEN) towards Baidyanathpur.</p></details><details><summary>Which places can I reach from Amarkanan by bus?</summary><p>Direct buses from this stop head to Bankura, Raniganj, Asansol, Suri, Kenjakura, Durgapur (Station), Ukhradihi, Kashipur.</p></details><details><summary>Is there a night bus at Amarkanan?</summary><p>No night service is currently listed at Amarkanan in the 10 PM – 5 AM window.</p></details></div>
 </main>
 <footer class="footer">
   <div class="container">
@@ -386,7 +372,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
 </footer>
 
 <script defer src="../js/route-slider.js?v=cf7aeeea"></script>
-<script defer src="/js/cookie-consent.js?v=31140e7f"></script>
 <script src="../js/hdr.js?v=7d23deaf"></script>
+<script defer src="/js/cookie-consent.js?v=31140e7f"></script>
 </body>
 </html>

@@ -25,11 +25,6 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  try{
-    var _c=localStorage.getItem('bj-consent');
-    gtag('consent','default',{analytics_storage:_c==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-    if(_c==='rejected')window['ga-disable-G-L4E3D1YX9X']=true;
-  }catch(e){}
   gtag('js', new Date());
   gtag('config', 'G-L4E3D1YX9X');
 </script>
@@ -53,8 +48,6 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     </a>
     <style id="bjHdrCss">.label-bn{display:none!important}body.lang-bn .label-en{display:none!important}body.lang-bn .label-bn{display:inline!important}</style>
 <nav class="bj-nav" style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px;margin-left:auto;justify-content:flex-end">
-      
-      
       <a href="./" style="color:var(--ink-dim,#6b6257);text-decoration:none;font-weight:600;white-space:nowrap">Stops</a>
       <span class="bj-lang" style="display:flex;gap:4px;margin-left:2px">
         <button type="button" id="langEn" class="bj-langbtn" style="background:var(--amber-soft,#f6e7c6);border:1px solid var(--line,#d8cfc0);border-radius:999px;padding:3px 10px;font-weight:700;font-size:12px;cursor:pointer;color:var(--ink,#2b2118);font-family:inherit;line-height:1.2;white-space:nowrap;flex:0 0 auto">EN</button>
@@ -69,7 +62,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
 <div class="seo-hero">
   <h1>Buses via <span class="arr">→</span> Barjora</h1>
   <p class="bn-sub">Barjora স্টপেজ হয়ে যাওয়া সব বাসের সময়সূচী</p>
-  <div class="trust-note" role="note"><strong>Schedule data refreshed 2026-11-24</strong> · Listed schedules can change; confirm with the operator before travel.</div><div class="stat-chips">
+  <div class="trust-note" role="note"><strong>Schedule data refreshed 2026-12-05</strong> · Listed schedules can change; confirm with the operator before travel.</div><div class="stat-chips">
     <span class="schip">🚘 218 buses</span>
     <span class="schip hot">⏰ First 12:40 AM</span><span class="schip">⏰ Last 10:55 PM</span>
     <span class="schip">📍 74 destinations</span>
@@ -77,35 +70,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
 </div>
 <section class="seo-section">
   <h3 class="section-title">Departures at Barjora</h3>
-  <div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EARLY MORNING</div><a class="bus-row" href="../bus-time-table/bankura-bus-stand-to-durgapur">
-  <div class="dep">00:00 AM<small>→ Durgapur</small></div>
-  <div class="bmid">
-    <div class="op">LALPARUL</div>
-    <div class="mrow"><span>Bankura Bus Stand → Durgapur</span><span>12 stops</span></div>
-  </div>
-  <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/bankura-bus-stand-to-durgapur">
-  <div class="dep">00:00 AM<small>→ Bankura Bus Stand</small></div>
-  <div class="bmid">
-    <div class="op">LALPARUL</div>
-    <div class="mrow"><span>Bankura Bus Stand → Durgapur</span><span>12 stops</span></div>
-  </div>
-  <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/bankura-bus-stand-to-dhaldanga">
-  <div class="dep">00:00 AM<small>→ Dhaldanga</small></div>
-  <div class="bmid">
-    <div class="op">TIRUPATI</div>
-    <div class="mrow"><span>Bankura Bus Stand → Dhaldanga</span><span>10 stops</span></div>
-  </div>
-  <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/bankura-bus-stand-to-dhaldanga">
-  <div class="dep">00:00 AM<small>→ Bankura Bus Stand</small></div>
-  <div class="bmid">
-    <div class="op">TIRUPATI</div>
-    <div class="mrow"><span>Bankura Bus Stand → Dhaldanga</span><span>10 stops</span></div>
-  </div>
-  <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/jhilimili-to-kolkata">
+  <div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EARLY MORNING</div><a class="bus-row" href="../bus-time-table/jhilimili-to-kolkata">
   <div class="dep">12:40 AM<small>→ Kolkata</small></div>
   <div class="bmid">
     <div class="op">ROCKET</div>
@@ -169,7 +134,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
   </div>
   <span class="badge badge-priv">Private</span>
 </a><a class="bus-row" href="../bus-time-table/bandwan-to-siliguri">
-  <div class="dep">04:40 AM<small>→ Bandwan</small></div>
+  <div class="dep">4:40 AM<small>→ Bandwan</small></div>
   <div class="bmid">
     <div class="op">Jai Maa Durga</div>
     <div class="mrow"><span>Bandwan → Siliguri</span><span>27 stops</span></div>
@@ -183,7 +148,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
   </div>
   <span class="badge badge-ac">AC</span>
 </a><a class="bus-row" href="../bus-time-table/bankura-bus-stand-to-durgapur-bus-stand">
-  <div class="dep">05:12 AM<small>→ Durgapur Bus Stand</small></div>
+  <div class="dep">5:12 AM<small>→ Durgapur Bus Stand</small></div>
   <div class="bmid">
     <div class="op">Madan Mohan (Trip 1</div>
     <div class="mrow"><span>Bankura Bus Stand → Durgapur Bus Stand</span><span>13 stops</span></div>
@@ -316,7 +281,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
   </div>
   <span class="badge badge-govt">Govt</span>
 </a><a class="bus-row" href="../bus-time-table/bankura-bus-stand-to-durgapur-bus-stand">
-  <div class="dep">06:33 AM<small>→ Bankura Bus Stand</small></div>
+  <div class="dep">6:33 AM<small>→ Bankura Bus Stand</small></div>
   <div class="bmid">
     <div class="op">Madan Mohan (Trip 1</div>
     <div class="mrow"><span>Bankura Bus Stand → Durgapur Bus Stand</span><span>13 stops</span></div>
@@ -476,7 +441,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Durgapur (Station) → Arambagh</span><span>15 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/barabazar-to-kolkata-esplanade">
+</a><a class="bus-row" href="../index.html#/bus/bussathi-monalisha-503">
   <div class="dep">7:35 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">MONALISHA · MONALISHA TRAVELS</div>
@@ -554,7 +519,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
   </div>
   <span class="badge badge-govt">Govt</span>
 </a><a class="bus-row" href="../bus-time-table/bishnupur-to-asansol">
-  <div class="dep">07:45 AM<small>→ Asansol</small></div>
+  <div class="dep">7:45 AM<small>→ Asansol</small></div>
   <div class="bmid">
     <div class="op">MAHAMAYA</div>
     <div class="mrow"><span>Bishnupur → Asansol</span><span>22 stops</span></div>
@@ -610,21 +575,21 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
   </div>
   <span class="badge badge-priv">Private</span>
 </a><a class="bus-row" href="../bus-time-table/sabrakone-to-durgapur-station">
-  <div class="dep">08:05 AM<small>→ Durgapur Station</small></div>
+  <div class="dep">8:05 AM<small>→ Durgapur Station</small></div>
   <div class="bmid">
     <div class="op">ISHIKA</div>
     <div class="mrow"><span>Sabrakone → Durgapur Station</span><span>7 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
 </a><a class="bus-row" href="../bus-time-table/bankura-bus-stand-to-barakar">
-  <div class="dep">08:05 AM<small>→ Barakar</small></div>
+  <div class="dep">8:05 AM<small>→ Barakar</small></div>
   <div class="bmid">
     <div class="op">Tirupati</div>
     <div class="mrow"><span>Bankura Bus Stand → Barakar</span><span>11 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
 </a><a class="bus-row" href="../bus-time-table/asansol-to-digha-border">
-  <div class="dep">08:10<small>→ Digha Border</small></div>
+  <div class="dep">8:10 AM<small>→ Digha Border</small></div>
   <div class="bmid">
     <div class="op">JINIA</div>
     <div class="mrow"><span>Asansol → Digha Border</span><span>47 stops</span></div>
@@ -701,7 +666,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
   </div>
   <span class="badge badge-priv">Private</span>
 </a><a class="bus-row" href="../bus-time-table/durgapur-st-to-arambagh">
-  <div class="dep">08:25 AM<small>→ Arambagh</small></div>
+  <div class="dep">8:25 AM<small>→ Arambagh</small></div>
   <div class="bmid">
     <div class="op">RATUL BABU</div>
     <div class="mrow"><span>Durgapur St. → Arambagh</span><span>19 stops</span></div>
@@ -827,7 +792,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
   </div>
   <span class="badge badge-govt">Govt</span>
 </a><a class="bus-row" href="../bus-time-table/durgapur-station-to-purulia">
-  <div class="dep">08:55 AM<small>→ Purulia</small></div>
+  <div class="dep">8:55 AM<small>→ Purulia</small></div>
   <div class="bmid">
     <div class="op">Wasif Super Fast</div>
     <div class="mrow"><span>Durgapur Station → Purulia</span><span>10 stops</span></div>
@@ -1541,7 +1506,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
   </div>
   <span class="badge badge-priv">Private</span>
 </a><a class="bus-row" href="../bus-time-table/chandrakona-road-to-durgapur-station">
-  <div class="dep">01:25 PM<small>→ Chandrakona Road</small></div>
+  <div class="dep">1:25 PM<small>→ Chandrakona Road</small></div>
   <div class="bmid">
     <div class="op">TIRUPATI</div>
     <div class="mrow"><span>Chandrakona Road → Durgapur Station</span><span>18 stops</span></div>
@@ -1646,7 +1611,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
   </div>
   <span class="badge badge-govt">Govt</span>
 </a><a class="bus-row" href="../bus-time-table/shambazar-to-durgapur-city-centre">
-  <div class="dep">02:25 PM<small>→ Shambazar</small></div>
+  <div class="dep">2:25 PM<small>→ Shambazar</small></div>
   <div class="bmid">
     <div class="op">Soumen Travels</div>
     <div class="mrow"><span>Shambazar → Durgapur City Centre</span><span>13 stops</span></div>
@@ -1674,7 +1639,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
   </div>
   <span class="badge badge-priv">Private</span>
 </a><a class="bus-row" href="../bus-time-table/asansol-to-digha-border">
-  <div class="dep">02:45 PM<small>→ Asansol</small></div>
+  <div class="dep">2:45 PM<small>→ Asansol</small></div>
   <div class="bmid">
     <div class="op">JINIA</div>
     <div class="mrow"><span>Asansol → Digha Border</span><span>47 stops</span></div>
@@ -1695,7 +1660,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
   </div>
   <span class="badge badge-priv">Private</span>
 </a><a class="bus-row" href="../bus-time-table/bishnupur-to-durgapur-station">
-  <div class="dep">02:50 PM<small>→ Durgapur Station</small></div>
+  <div class="dep">2:50 PM<small>→ Durgapur Station</small></div>
   <div class="bmid">
     <div class="op">ISHIKA (Trip 2</div>
     <div class="mrow"><span>Bishnupur → Durgapur Station</span><span>6 stops</span></div>
@@ -1793,7 +1758,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
   </div>
   <span class="badge badge-priv">Private</span>
 </a><a class="bus-row" href="../bus-time-table/bankura-bus-stand-to-barakar">
-  <div class="dep">03:40 PM<small>→ Bankura Bus Stand</small></div>
+  <div class="dep">3:40 PM<small>→ Bankura Bus Stand</small></div>
   <div class="bmid">
     <div class="op">Tirupati</div>
     <div class="mrow"><span>Bankura Bus Stand → Barakar</span><span>11 stops</span></div>
@@ -1877,7 +1842,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
   </div>
   <span class="badge badge-priv">Private</span>
 </a><a class="bus-row" href="../bus-time-table/bishnupur-to-asansol">
-  <div class="dep">04:10 PM<small>→ Bishnupur</small></div>
+  <div class="dep">4:10 PM<small>→ Bishnupur</small></div>
   <div class="bmid">
     <div class="op">MAHAMAYA</div>
     <div class="mrow"><span>Bishnupur → Asansol</span><span>22 stops</span></div>
@@ -1912,7 +1877,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
   </div>
   <span class="badge badge-priv">Private</span>
 </a><a class="bus-row" href="../bus-time-table/sabrakone-to-durgapur-station">
-  <div class="dep">04:20 PM<small>→ Sabrakone</small></div>
+  <div class="dep">4:20 PM<small>→ Sabrakone</small></div>
   <div class="bmid">
     <div class="op">ISHIKA</div>
     <div class="mrow"><span>Sabrakone → Durgapur Station</span><span>7 stops</span></div>
@@ -1926,7 +1891,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
   </div>
   <span class="badge badge-govt">Govt</span>
 </a><a class="bus-row" href="../bus-time-table/durgapur-station-to-purulia">
-  <div class="dep">04:20 PM<small>→ Durgapur Station</small></div>
+  <div class="dep">4:20 PM<small>→ Durgapur Station</small></div>
   <div class="bmid">
     <div class="op">Wasif Super Fast</div>
     <div class="mrow"><span>Durgapur Station → Purulia</span><span>10 stops</span></div>
@@ -2080,7 +2045,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
   </div>
   <span class="badge badge-ac">AC</span>
 </a><a class="bus-row" href="../bus-time-table/durgapur-st-to-arambagh">
-  <div class="dep">05:25 PM<small>→ Durgapur St.</small></div>
+  <div class="dep">5:25 PM<small>→ Durgapur St.</small></div>
   <div class="bmid">
     <div class="op">RATUL BABU</div>
     <div class="mrow"><span>Durgapur St. → Arambagh</span><span>19 stops</span></div>
@@ -2185,7 +2150,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
   </div>
   <span class="badge badge-priv">Private</span>
 </a><a class="bus-row" href="../bus-time-table/bandwan-to-siliguri">
-  <div class="dep">06:40 PM<small>→ Siliguri</small></div>
+  <div class="dep">6:40 PM<small>→ Siliguri</small></div>
   <div class="bmid">
     <div class="op">Jai Maa Durga</div>
     <div class="mrow"><span>Bandwan → Siliguri</span><span>27 stops</span></div>
@@ -2205,7 +2170,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Durgapur (City Center) → Purulia</span><span>15 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/barabazar-to-kolkata-esplanade">
+</a><a class="bus-row" href="../index.html#/bus/bussathi-monalisha-503">
   <div class="dep">7:00 PM<small>→ Barabazar</small></div>
   <div class="bmid">
     <div class="op">MONALISHA · MONALISHA TRAVELS</div>
@@ -2331,6 +2296,13 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Haludkanali → Kolkata (Esplanade)</span><span>24 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
+</a><a class="bus-row" href="../bus-time-table/bankura-bus-stand-to-durgapur">
+  <div class="dep">Freq.<small>→ Durgapur</small></div>
+  <div class="bmid">
+    <div class="op">LALPARUL</div>
+    <div class="mrow"><span>Bankura Bus Stand → Durgapur</span><span>12 stops</span></div>
+  </div>
+  <span class="badge badge-priv">Private</span>
 </a><a class="bus-row" href="../bus-time-table/khatra-to-durgapur-station">
   <div class="dep">N/A<small>→ Durgapur (Station)</small></div>
   <div class="bmid">
@@ -2443,6 +2415,13 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Haldia → Durgapur (City Center)</span><span>38 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
+</a><a class="bus-row" href="../bus-time-table/bankura-bus-stand-to-dhaldanga">
+  <div class="dep">Freq.<small>→ Dhaldanga</small></div>
+  <div class="bmid">
+    <div class="op">TIRUPATI</div>
+    <div class="mrow"><span>Bankura Bus Stand → Dhaldanga</span><span>10 stops</span></div>
+  </div>
+  <span class="badge badge-priv">Private</span>
 </a><a class="bus-row" href="../index.html#/bus/wbbus-in-tufan-gold-haludkanali-kolkata-esplanade-4378">
   <div class="dep">Freq.<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
@@ -2455,7 +2434,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
 </section>
 <section class="seo-section">
   <h3 class="section-title">Routes via Barjora</h3>
-  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/bankura-to-durgapur-station">Bankura → Durgapur (Station) (11)</a><a class="rel-chip" href="../bus-time-table/asansol-to-digha">Asansol → Digha (11)</a><a class="rel-chip" href="../bus-time-table/bankura-to-karunamoyee">Bankura → Karunamoyee (10)</a><a class="rel-chip" href="../bus-time-table/durgapur-station-to-bandwan">Durgapur (Station) → Bandwan (8)</a><a class="rel-chip" href="../bus-time-table/bishnupur-to-asansol">Bishnupur → Asansol (8)</a><a class="rel-chip" href="../bus-time-table/jhargram-to-durgapur">Jhargram → Durgapur (8)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-bankura">Karunamoyee → Bankura (7)</a><a class="rel-chip" href="../bus-time-table/durgapur-station-to-bankura">Durgapur (Station) → Bankura (6)</a><a class="rel-chip" href="../bus-time-table/bandwan-to-durgapur-station">Bandwan → Durgapur (Station) (6)</a><a class="rel-chip" href="../bus-time-table/bankura-to-durgapur">Bankura → Durgapur (6)</a><a class="rel-chip" href="../bus-time-table/durgapur-station-to-purulia">Durgapur (Station) → Purulia (5)</a><a class="rel-chip" href="../bus-time-table/asansol-to-digha-border">Asansol → Digha Border (4)</a><a class="rel-chip" href="../bus-time-table/bandwan-to-siliguri">Bandwan → Siliguri (4)</a><a class="rel-chip" href="../bus-time-table/bankura-to-nabadwip">Bankura → Nabadwip (4)</a><a class="rel-chip" href="../bus-time-table/bolpur-to-bankura">Bolpur → Bankura (4)</a><a class="rel-chip" href="../bus-time-table/durgapur-station-to-manbazar">Durgapur (Station) → Manbazar (4)</a><a class="rel-chip" href="../bus-time-table/kharagpur-to-durgapur-city-center">Kharagpur → Durgapur (City Center) (4)</a><a class="rel-chip" href="../bus-time-table/durgapur-city-center-to-digha">Durgapur (City Center) → Digha (4)</a><a class="rel-chip" href="../bus-time-table/nabadwip-to-bankura">Nabadwip → Bankura (4)</a><a class="rel-chip" href="../bus-time-table/chittaranjan-to-bankura">Chittaranjan → Bankura (4)</a><a class="rel-chip" href="../bus-time-table/suri-to-digha">Suri → Digha (4)</a><a class="rel-chip" href="../bus-time-table/kashipur-to-durgapur-station">Kashipur → Durgapur (Station) (4)</a><a class="rel-chip" href="../bus-time-table/haldia-to-durgapur-city-center">Haldia → Durgapur (City Center) (4)</a><a class="rel-chip" href="../bus-time-table/durgapur-station-to-arambagh">Durgapur (Station) → Arambagh (3)</a><a class="rel-chip" href="../bus-time-table/bandwan-to-bardhaman">Bandwan → Bardhaman (3)</a><a class="rel-chip" href="../bus-time-table/bankura-to-siliguri">Bankura → Siliguri (3)</a><a class="rel-chip" href="../bus-time-table/jayrambati-to-durgapur-station">Jayrambati → Durgapur (Station) (3)</a><a class="rel-chip" href="../bus-time-table/dhanara-to-durgapur-station">Dhanara → Durgapur (Station) (3)</a><a class="rel-chip" href="../bus-time-table/bankura-to-asansol">Bankura → Asansol (3)</a><a class="rel-chip" href="../bus-time-table/durgapur-station-to-molian">Durgapur (Station) → Molian (3)</a><a class="rel-chip" href="../bus-time-table/digha-to-durgapur">Digha → Durgapur (3)</a><a class="rel-chip" href="../bus-time-table/purulia-to-durgapur-station">Purulia → Durgapur (Station) (3)</a><a class="rel-chip" href="../bus-time-table/kharagpur-to-baharampur">Kharagpur → Baharampur (2)</a><a class="rel-chip" href="../bus-time-table/tatanagar-to-durgapur-station">Tatanagar → Durgapur (Station) (2)</a><a class="rel-chip" href="../bus-time-table/digha-to-chittaranjan">Digha → Chittaranjan (2)</a><a class="rel-chip" href="../bus-time-table/damda-to-chittaranjan">Damda → Chittaranjan (2)</a><a class="rel-chip" href="../bus-time-table/durgapur-station-to-kashipur">Durgapur (Station) → Kashipur (2)</a><a class="rel-chip" href="../bus-time-table/durgapur-station-to-lalgarh">Durgapur (Station) → Lalgarh (2)</a><a class="rel-chip" href="../bus-time-table/ukhradihi-to-durgapur-station">Ukhradihi → Durgapur (Station) (2)</a><a class="rel-chip" href="../bus-time-table/ranibandh-to-asansol">Ranibandh → Asansol (2)</a><a class="rel-chip" href="../bus-time-table/dhabani-to-kalna">Dhabani → Kalna (2)</a><a class="rel-chip" href="../bus-time-table/kutni-to-bardhaman">Kutni → Bardhaman (2)</a><a class="rel-chip" href="../bus-time-table/ranibandh-to-bardhaman">Ranibandh → Bardhaman (2)</a><a class="rel-chip" href="../bus-time-table/kalna-to-dhabani">Kalna → Dhabani (2)</a><a class="rel-chip" href="../bus-time-table/chittaranjan-to-digha">Chittaranjan → Digha (2)</a><a class="rel-chip" href="../bus-time-table/durgapur-station-to-kharagpur">Durgapur (Station) → Kharagpur (2)</a><a class="rel-chip" href="../bus-time-table/patharpara-to-durgapur-station">Patharpara → Durgapur (Station) (2)</a><a class="rel-chip" href="../bus-time-table/gopiballabpur-to-durgapur-station">Gopiballabpur → Durgapur (Station) (2)</a><a class="rel-chip" href="../bus-time-table/ranchi-to-bardhaman">Ranchi → Bardhaman (2)</a><a class="rel-chip" href="../bus-time-table/bardhaman-to-ranchi">Bardhaman → Ranchi (2)</a><span class="rel-chip">Ranibandh → Kolkata (Esplanade) (2)</span><a class="rel-chip" href="../bus-time-table/bankura-to-barakar">Bankura → Barakar (2)</a><a class="rel-chip" href="../bus-time-table/patharmora-to-bankura">Patharmora → Bankura (2)</a><a class="rel-chip" href="../bus-time-table/madanmohanpur-to-asansol">Madanmohanpur → Asansol (2)</a><a class="rel-chip" href="../bus-time-table/durgapur-station-to-ambika-nagar">Durgapur (Station) → Ambika Nagar (2)</a><a class="rel-chip" href="../bus-time-table/purulia-to-durgapur-city-center">Purulia → Durgapur (City Center) (2)</a><a class="rel-chip" href="../bus-time-table/asansol-to-contai">Asansol → Contai (2)</a><a class="rel-chip" href="../bus-time-table/contai-to-asansol">Contai → Asansol (2)</a><a class="rel-chip" href="../bus-time-table/barabazar-to-kolkata-esplanade">Barabazar → Kolkata (Esplanade) (2)</a><a class="rel-chip" href="../bus-time-table/khatra-to-bardhaman">Khatra → Bardhaman (2)</a><a class="rel-chip" href="../bus-time-table/sindurpeti-to-asansol">Sindurpeti → Asansol (2)</a><a class="rel-chip" href="../bus-time-table/rudra-to-chittaranjan">Rudra → Chittaranjan (2)</a><span class="rel-chip">Jamtoria → Kolkata (Esplanade) (2)</span><a class="rel-chip" href="../bus-time-table/parasidanga-to-asansol">Parasidanga → Asansol (2)</a><a class="rel-chip" href="../bus-time-table/simlabandh-to-durgapur-station">Simlabandh → Durgapur (Station) (2)</a><a class="rel-chip" href="../bus-time-table/bardhaman-to-bandwan">Bardhaman → Bandwan (2)</a><a class="rel-chip" href="../bus-time-table/kalna-to-bankura">Kalna → Bankura (2)</a><a class="rel-chip" href="../bus-time-table/barabazar-to-durgapur-station">Barabazar → Durgapur (Station) (2)</a><a class="rel-chip" href="../bus-time-table/durgapur-station-to-sarenga">Durgapur (Station) → Sarenga (2)</a><a class="rel-chip" href="../bus-time-table/sarenga-to-asansol">Sarenga → Asansol (2)</a><span class="rel-chip">Purulia → Kolkata (Esplanade) (2)</span><a class="rel-chip" href="../bus-time-table/bolpur-to-bishnupur">Bolpur → Bishnupur (2)</a><a class="rel-chip" href="../bus-time-table/hoomgarh-to-durgapur-station">Hoomgarh → Durgapur (Station) (2)</a><a class="rel-chip" href="../bus-time-table/bajitpur-to-asansol">Bajitpur → Asansol (2)</a><a class="rel-chip" href="../bus-time-table/durgapur-station-to-tatanagar">Durgapur (Station) → Tatanagar (2)</a><a class="rel-chip" href="../bus-time-table/shyambazar-to-durgapur-city-center">Shyambazar → Durgapur (City Center) (2)</a><a class="rel-chip" href="../bus-time-table/bankura-to-dhanbad">Bankura → Dhanbad (2)</a><a class="rel-chip" href="../bus-time-table/jhargram-to-siliguri">Jhargram → Siliguri (2)</a><a class="rel-chip" href="../bus-time-table/purulia-to-siliguri">Purulia → Siliguri (2)</a><a class="rel-chip" href="../bus-time-table/silda-to-asansol">Silda → Asansol (2)</a></div>
+  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/bankura-to-durgapur-station">Bankura → Durgapur (Station) (11)</a><a class="rel-chip" href="../bus-time-table/asansol-to-digha">Asansol → Digha (11)</a><a class="rel-chip" href="../bus-time-table/bankura-to-karunamoyee">Bankura → Karunamoyee (10)</a><a class="rel-chip" href="../bus-time-table/durgapur-station-to-bandwan">Durgapur (Station) → Bandwan (8)</a><a class="rel-chip" href="../bus-time-table/bishnupur-to-asansol">Bishnupur → Asansol (8)</a><a class="rel-chip" href="../bus-time-table/jhargram-to-durgapur">Jhargram → Durgapur (8)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-bankura">Karunamoyee → Bankura (7)</a><a class="rel-chip" href="../bus-time-table/durgapur-station-to-bankura">Durgapur (Station) → Bankura (6)</a><a class="rel-chip" href="../bus-time-table/bandwan-to-durgapur-station">Bandwan → Durgapur (Station) (6)</a><a class="rel-chip" href="../bus-time-table/bankura-to-durgapur">Bankura → Durgapur (6)</a><a class="rel-chip" href="../bus-time-table/durgapur-station-to-purulia">Durgapur (Station) → Purulia (5)</a><a class="rel-chip" href="../bus-time-table/asansol-to-digha-border">Asansol → Digha Border (4)</a><a class="rel-chip" href="../bus-time-table/bandwan-to-siliguri">Bandwan → Siliguri (4)</a><a class="rel-chip" href="../bus-time-table/bankura-to-nabadwip">Bankura → Nabadwip (4)</a><a class="rel-chip" href="../bus-time-table/bolpur-to-bankura">Bolpur → Bankura (4)</a><a class="rel-chip" href="../bus-time-table/durgapur-station-to-manbazar">Durgapur (Station) → Manbazar (4)</a><a class="rel-chip" href="../bus-time-table/kharagpur-to-durgapur-city-center">Kharagpur → Durgapur (City Center) (4)</a><a class="rel-chip" href="../bus-time-table/durgapur-city-center-to-digha">Durgapur (City Center) → Digha (4)</a><a class="rel-chip" href="../bus-time-table/nabadwip-to-bankura">Nabadwip → Bankura (4)</a><a class="rel-chip" href="../bus-time-table/chittaranjan-to-bankura">Chittaranjan → Bankura (4)</a><a class="rel-chip" href="../bus-time-table/suri-to-digha">Suri → Digha (4)</a><a class="rel-chip" href="../bus-time-table/kashipur-to-durgapur-station">Kashipur → Durgapur (Station) (4)</a><a class="rel-chip" href="../bus-time-table/haldia-to-durgapur-city-center">Haldia → Durgapur (City Center) (4)</a><a class="rel-chip" href="../bus-time-table/durgapur-station-to-arambagh">Durgapur (Station) → Arambagh (3)</a><a class="rel-chip" href="../bus-time-table/bandwan-to-bardhaman">Bandwan → Bardhaman (3)</a><a class="rel-chip" href="../bus-time-table/bankura-to-siliguri">Bankura → Siliguri (3)</a><a class="rel-chip" href="../bus-time-table/jayrambati-to-durgapur-station">Jayrambati → Durgapur (Station) (3)</a><a class="rel-chip" href="../bus-time-table/dhanara-to-durgapur-station">Dhanara → Durgapur (Station) (3)</a><a class="rel-chip" href="../bus-time-table/bankura-to-asansol">Bankura → Asansol (3)</a><a class="rel-chip" href="../bus-time-table/durgapur-station-to-molian">Durgapur (Station) → Molian (3)</a><a class="rel-chip" href="../bus-time-table/digha-to-durgapur">Digha → Durgapur (3)</a><a class="rel-chip" href="../bus-time-table/purulia-to-durgapur-station">Purulia → Durgapur (Station) (3)</a><a class="rel-chip" href="../bus-time-table/kharagpur-to-baharampur">Kharagpur → Baharampur (2)</a><a class="rel-chip" href="../bus-time-table/tatanagar-to-durgapur-station">Tatanagar → Durgapur (Station) (2)</a><a class="rel-chip" href="../bus-time-table/digha-to-chittaranjan">Digha → Chittaranjan (2)</a><a class="rel-chip" href="../bus-time-table/damda-to-chittaranjan">Damda → Chittaranjan (2)</a><a class="rel-chip" href="../bus-time-table/durgapur-station-to-kashipur">Durgapur (Station) → Kashipur (2)</a><a class="rel-chip" href="../bus-time-table/durgapur-station-to-lalgarh">Durgapur (Station) → Lalgarh (2)</a><a class="rel-chip" href="../bus-time-table/ukhradihi-to-durgapur-station">Ukhradihi → Durgapur (Station) (2)</a><a class="rel-chip" href="../bus-time-table/ranibandh-to-asansol">Ranibandh → Asansol (2)</a><a class="rel-chip" href="../bus-time-table/dhabani-to-kalna">Dhabani → Kalna (2)</a><a class="rel-chip" href="../bus-time-table/kutni-to-bardhaman">Kutni → Bardhaman (2)</a><a class="rel-chip" href="../bus-time-table/ranibandh-to-bardhaman">Ranibandh → Bardhaman (2)</a><a class="rel-chip" href="../bus-time-table/kalna-to-dhabani">Kalna → Dhabani (2)</a><a class="rel-chip" href="../bus-time-table/chittaranjan-to-digha">Chittaranjan → Digha (2)</a><a class="rel-chip" href="../bus-time-table/durgapur-station-to-kharagpur">Durgapur (Station) → Kharagpur (2)</a><a class="rel-chip" href="../bus-time-table/patharpara-to-durgapur-station">Patharpara → Durgapur (Station) (2)</a><a class="rel-chip" href="../bus-time-table/gopiballabpur-to-durgapur-station">Gopiballabpur → Durgapur (Station) (2)</a><a class="rel-chip" href="../bus-time-table/ranchi-to-bardhaman">Ranchi → Bardhaman (2)</a><a class="rel-chip" href="../bus-time-table/bardhaman-to-ranchi">Bardhaman → Ranchi (2)</a><span class="rel-chip">Ranibandh → Kolkata (Esplanade) (2)</span><a class="rel-chip" href="../bus-time-table/bankura-to-barakar">Bankura → Barakar (2)</a><a class="rel-chip" href="../bus-time-table/patharmora-to-bankura">Patharmora → Bankura (2)</a><a class="rel-chip" href="../bus-time-table/madanmohanpur-to-asansol">Madanmohanpur → Asansol (2)</a><a class="rel-chip" href="../bus-time-table/durgapur-station-to-ambika-nagar">Durgapur (Station) → Ambika Nagar (2)</a><a class="rel-chip" href="../bus-time-table/purulia-to-durgapur-city-center">Purulia → Durgapur (City Center) (2)</a><a class="rel-chip" href="../bus-time-table/asansol-to-contai">Asansol → Contai (2)</a><a class="rel-chip" href="../bus-time-table/contai-to-asansol">Contai → Asansol (2)</a><span class="rel-chip">Barabazar → Kolkata (Esplanade) (2)</span><a class="rel-chip" href="../bus-time-table/khatra-to-bardhaman">Khatra → Bardhaman (2)</a><a class="rel-chip" href="../bus-time-table/sindurpeti-to-asansol">Sindurpeti → Asansol (2)</a><a class="rel-chip" href="../bus-time-table/rudra-to-chittaranjan">Rudra → Chittaranjan (2)</a><span class="rel-chip">Jamtoria → Kolkata (Esplanade) (2)</span><a class="rel-chip" href="../bus-time-table/parasidanga-to-asansol">Parasidanga → Asansol (2)</a><a class="rel-chip" href="../bus-time-table/simlabandh-to-durgapur-station">Simlabandh → Durgapur (Station) (2)</a><a class="rel-chip" href="../bus-time-table/bardhaman-to-bandwan">Bardhaman → Bandwan (2)</a><a class="rel-chip" href="../bus-time-table/kalna-to-bankura">Kalna → Bankura (2)</a><a class="rel-chip" href="../bus-time-table/barabazar-to-durgapur-station">Barabazar → Durgapur (Station) (2)</a><a class="rel-chip" href="../bus-time-table/durgapur-station-to-sarenga">Durgapur (Station) → Sarenga (2)</a><a class="rel-chip" href="../bus-time-table/sarenga-to-asansol">Sarenga → Asansol (2)</a><span class="rel-chip">Purulia → Kolkata (Esplanade) (2)</span><a class="rel-chip" href="../bus-time-table/bolpur-to-bishnupur">Bolpur → Bishnupur (2)</a><a class="rel-chip" href="../bus-time-table/hoomgarh-to-durgapur-station">Hoomgarh → Durgapur (Station) (2)</a><a class="rel-chip" href="../bus-time-table/bajitpur-to-asansol">Bajitpur → Asansol (2)</a><a class="rel-chip" href="../bus-time-table/durgapur-station-to-tatanagar">Durgapur (Station) → Tatanagar (2)</a><a class="rel-chip" href="../bus-time-table/shyambazar-to-durgapur-city-center">Shyambazar → Durgapur (City Center) (2)</a><a class="rel-chip" href="../bus-time-table/bankura-to-dhanbad">Bankura → Dhanbad (2)</a><a class="rel-chip" href="../bus-time-table/jhargram-to-siliguri">Jhargram → Siliguri (2)</a><a class="rel-chip" href="../bus-time-table/purulia-to-siliguri">Purulia → Siliguri (2)</a><a class="rel-chip" href="../bus-time-table/silda-to-asansol">Silda → Asansol (2)</a></div>
 </section>
 <section class="seo-section">
   <a class="rel-chip" href="./">📚 Browse all stops A–Z</a>
@@ -2479,7 +2458,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
 </footer>
 
 <script defer src="../js/route-slider.js?v=cf7aeeea"></script>
-<script defer src="/js/cookie-consent.js?v=31140e7f"></script>
 <script src="../js/hdr.js?v=7d23deaf"></script>
+<script defer src="/js/cookie-consent.js?v=31140e7f"></script>
 </body>
 </html>

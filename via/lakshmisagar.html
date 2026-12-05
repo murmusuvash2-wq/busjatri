@@ -25,11 +25,6 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  try{
-    var _c=localStorage.getItem('bj-consent');
-    gtag('consent','default',{analytics_storage:_c==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-    if(_c==='rejected')window['ga-disable-G-L4E3D1YX9X']=true;
-  }catch(e){}
   gtag('js', new Date());
   gtag('config', 'G-L4E3D1YX9X');
 </script>
@@ -53,8 +48,6 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     </a>
     <style id="bjHdrCss">.label-bn{display:none!important}body.lang-bn .label-en{display:none!important}body.lang-bn .label-bn{display:inline!important}</style>
 <nav class="bj-nav" style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px;margin-left:auto;justify-content:flex-end">
-      
-      
       <a href="./" style="color:var(--ink-dim,#6b6257);text-decoration:none;font-weight:600;white-space:nowrap">Stops</a>
       <span class="bj-lang" style="display:flex;gap:4px;margin-left:2px">
         <button type="button" id="langEn" class="bj-langbtn" style="background:var(--amber-soft,#f6e7c6);border:1px solid var(--line,#d8cfc0);border-radius:999px;padding:3px 10px;font-weight:700;font-size:12px;cursor:pointer;color:var(--ink,#2b2118);font-family:inherit;line-height:1.2;white-space:nowrap;flex:0 0 auto">EN</button>
@@ -69,7 +62,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
 <div class="seo-hero">
   <h1>Buses via <span class="arr">→</span> Lakshmisagar</h1>
   <p class="bn-sub">Lakshmisagar স্টপেজ হয়ে যাওয়া সব বাসের সময়সূচী</p>
-  <div class="trust-note" role="note"><strong>Schedule data refreshed 2026-11-24</strong> · Listed schedules can change; confirm with the operator before travel.</div><div class="stat-chips">
+  <div class="trust-note" role="note"><strong>Schedule data refreshed 2026-12-05</strong> · Listed schedules can change; confirm with the operator before travel.</div><div class="stat-chips">
     <span class="schip">🚘 39 buses</span>
     <span class="schip hot">⏰ First 3:20 AM</span><span class="schip">⏰ Last 8:15 PM</span>
     <span class="schip">📍 23 destinations</span>
@@ -77,21 +70,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
 </div>
 <section class="seo-section">
   <h3 class="section-title">Departures at Lakshmisagar</h3>
-  <div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EARLY MORNING</div><a class="bus-row" href="../bus-time-table/manbazar-to-medinipur">
-  <div class="dep">00:00<small>→ Medinipur</small></div>
-  <div class="bmid">
-    <div class="op">SONALI (MA DURGA</div>
-    <div class="mrow"><span>Manbazar → Medinipur</span><span>19 stops</span></div>
-  </div>
-  <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/manbazar-to-medinipur">
-  <div class="dep">00:00<small>→ Manbazar</small></div>
-  <div class="bmid">
-    <div class="op">SONALI (MA DURGA</div>
-    <div class="mrow"><span>Manbazar → Medinipur</span><span>19 stops</span></div>
-  </div>
-  <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/wbbus-in-super-citizen-lakshmisagar-kolkata-esplanade-4360">
+  <div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EARLY MORNING</div><a class="bus-row" href="../index.html#/bus/wbbus-in-super-citizen-lakshmisagar-kolkata-esplanade-4360">
   <div class="dep">3:20 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">SUPER CITIZEN</div>
@@ -239,7 +218,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
   </div>
   <span class="badge badge-priv">Private</span>
 </a><a class="bus-row" href="../bus-time-table/bishnupur-to-manbazar">
-  <div class="dep">08:35 AM<small>→ Manbazar</small></div>
+  <div class="dep">8:35 AM<small>→ Manbazar</small></div>
   <div class="bmid">
     <div class="op">DEVI DURGA</div>
     <div class="mrow"><span>Bishnupur → Manbazar</span><span>14 stops</span></div>
@@ -463,7 +442,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
   </div>
   <span class="badge badge-priv">Private</span>
 </a><a class="bus-row" href="../bus-time-table/bishnupur-to-manbazar">
-  <div class="dep">03:10 PM<small>→ Bishnupur</small></div>
+  <div class="dep">3:10 PM<small>→ Bishnupur</small></div>
   <div class="bmid">
     <div class="op">DEVI DURGA</div>
     <div class="mrow"><span>Bishnupur → Manbazar</span><span>14 stops</span></div>
@@ -588,12 +567,19 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Khatra → Kolkata (Esplanade)</span><span>21 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
+</a><a class="bus-row" href="../bus-time-table/manbazar-to-medinipur">
+  <div class="dep">Freq.<small>→ Medinipur</small></div>
+  <div class="bmid">
+    <div class="op">SONALI (MA DURGA</div>
+    <div class="mrow"><span>Manbazar → Medinipur</span><span>19 stops</span></div>
+  </div>
+  <span class="badge badge-priv">Private</span>
 </a>
   
 </section>
 <section class="seo-section">
   <h3 class="section-title">Routes via Lakshmisagar</h3>
-  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/khatra-to-contai">Khatra → Contai (6)</a><a class="rel-chip" href="../bus-time-table/bishnupur-to-manbazar">Bishnupur → Manbazar (4)</a><a class="rel-chip" href="../bus-time-table/patrasayer-to-khatra">Patrasayer → Khatra (4)</a><a class="rel-chip" href="../bus-time-table/purulia-to-simlapal">Purulia → Simlapal (4)</a><a class="rel-chip" href="../bus-time-table/lakshmisagar-to-bankura">Lakshmisagar → Bankura (4)</a><a class="rel-chip" href="../bus-time-table/simlapal-to-purulia">Simlapal → Purulia (4)</a><a class="rel-chip" href="../bus-time-table/bhutsahar-to-bankura">Bhutsahar → Bankura (4)</a><a class="rel-chip" href="../bus-time-table/manbazar-to-medinipur">Manbazar → Medinipur (4)</a><a class="rel-chip" href="../bus-time-table/bankura-to-bhutsahar">Bankura → Bhutsahar (2)</a><a class="rel-chip" href="../bus-time-table/bandwan-to-tarkeshwar">Bandwan → Tarkeshwar (2)</a><a class="rel-chip" href="../bus-time-table/kharagpur-to-manbazar">Kharagpur → Manbazar (2)</a><a class="rel-chip" href="../bus-time-table/jhargram-to-manbazar">Jhargram → Manbazar (2)</a><a class="rel-chip" href="../bus-time-table/jorda-to-bankura">Jorda → Bankura (2)</a><a class="rel-chip" href="../bus-time-table/parsola-to-bankura">Parsola → Bankura (2)</a><a class="rel-chip" href="../bus-time-table/manbazar-to-chandrakona-road">Manbazar → Chandrakona Road (2)</a><a class="rel-chip" href="../bus-time-table/khatra-to-chandrakona-road">Khatra → Chandrakona Road (2)</a><span class="rel-chip">Khatra → Kolkata (Esplanade) (2)</span><a class="rel-chip" href="../bus-time-table/khatra-to-arambagh">Khatra → Arambagh (2)</a><a class="rel-chip" href="../bus-time-table/khatra-to-ghatal">Khatra → Ghatal (2)</a><a class="rel-chip" href="../bus-time-table/khatra-to-kharagpur">Khatra → Kharagpur (2)</a><a class="rel-chip" href="../bus-time-table/simlapal-to-bankura">Simlapal → Bankura (2)</a><a class="rel-chip" href="../bus-time-table/digha-to-khatra">Digha → Khatra (2)</a><a class="rel-chip" href="../bus-time-table/bhutshahar-to-bankura">Bhutshahar → Bankura (2)</a><a class="rel-chip" href="../bus-time-table/tarkeshwar-to-bandwan">Tarkeshwar → Bandwan (2)</a><a class="rel-chip" href="../bus-time-table/manbazar-to-kharagpur">Manbazar → Kharagpur (2)</a><a class="rel-chip" href="../bus-time-table/manbazar-to-jhargram">Manbazar → Jhargram (2)</a><a class="rel-chip" href="../bus-time-table/parsola-to-raniganj">Parsola → Raniganj</a><a class="rel-chip" href="../bus-time-table/khatra-to-digha">Khatra → Digha</a><span class="rel-chip">Lakshmisagar → Kolkata (Esplanade)</span></div>
+  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/khatra-to-contai">Khatra → Contai (6)</a><a class="rel-chip" href="../bus-time-table/bishnupur-to-manbazar">Bishnupur → Manbazar (4)</a><a class="rel-chip" href="../bus-time-table/patrasayer-to-khatra">Patrasayer → Khatra (4)</a><a class="rel-chip" href="../bus-time-table/purulia-to-simlapal">Purulia → Simlapal (4)</a><a class="rel-chip" href="../bus-time-table/lakshmisagar-to-bankura">Lakshmisagar → Bankura (4)</a><a class="rel-chip" href="../bus-time-table/simlapal-to-purulia">Simlapal → Purulia (4)</a><a class="rel-chip" href="../bus-time-table/bhutsahar-to-bankura">Bhutsahar → Bankura (4)</a><a class="rel-chip" href="../bus-time-table/manbazar-to-medinipur">Manbazar → Medinipur (3)</a><a class="rel-chip" href="../bus-time-table/bankura-to-bhutsahar">Bankura → Bhutsahar (2)</a><a class="rel-chip" href="../bus-time-table/bandwan-to-tarkeshwar">Bandwan → Tarkeshwar (2)</a><a class="rel-chip" href="../bus-time-table/kharagpur-to-manbazar">Kharagpur → Manbazar (2)</a><a class="rel-chip" href="../bus-time-table/jhargram-to-manbazar">Jhargram → Manbazar (2)</a><a class="rel-chip" href="../bus-time-table/jorda-to-bankura">Jorda → Bankura (2)</a><a class="rel-chip" href="../bus-time-table/parsola-to-bankura">Parsola → Bankura (2)</a><a class="rel-chip" href="../bus-time-table/manbazar-to-chandrakona-road">Manbazar → Chandrakona Road (2)</a><a class="rel-chip" href="../bus-time-table/khatra-to-chandrakona-road">Khatra → Chandrakona Road (2)</a><span class="rel-chip">Khatra → Kolkata (Esplanade) (2)</span><a class="rel-chip" href="../bus-time-table/khatra-to-arambagh">Khatra → Arambagh (2)</a><a class="rel-chip" href="../bus-time-table/khatra-to-ghatal">Khatra → Ghatal (2)</a><a class="rel-chip" href="../bus-time-table/khatra-to-kharagpur">Khatra → Kharagpur (2)</a><a class="rel-chip" href="../bus-time-table/simlapal-to-bankura">Simlapal → Bankura (2)</a><a class="rel-chip" href="../bus-time-table/digha-to-khatra">Digha → Khatra (2)</a><a class="rel-chip" href="../bus-time-table/bhutshahar-to-bankura">Bhutshahar → Bankura (2)</a><a class="rel-chip" href="../bus-time-table/tarkeshwar-to-bandwan">Tarkeshwar → Bandwan (2)</a><a class="rel-chip" href="../bus-time-table/manbazar-to-kharagpur">Manbazar → Kharagpur (2)</a><a class="rel-chip" href="../bus-time-table/manbazar-to-jhargram">Manbazar → Jhargram (2)</a><a class="rel-chip" href="../bus-time-table/parsola-to-raniganj">Parsola → Raniganj</a><a class="rel-chip" href="../bus-time-table/khatra-to-digha">Khatra → Digha</a><span class="rel-chip">Lakshmisagar → Kolkata (Esplanade)</span></div>
 </section>
 <section class="seo-section">
   <a class="rel-chip" href="./">📚 Browse all stops A–Z</a>
@@ -617,7 +603,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
 </footer>
 
 <script defer src="../js/route-slider.js?v=cf7aeeea"></script>
-<script defer src="/js/cookie-consent.js?v=31140e7f"></script>
 <script src="../js/hdr.js?v=7d23deaf"></script>
+<script defer src="/js/cookie-consent.js?v=31140e7f"></script>
 </body>
 </html>
