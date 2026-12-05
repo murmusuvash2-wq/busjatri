@@ -778,6 +778,8 @@ def _segment_copy(bus, origin, destination):
     copy["total_stoppages"] = len(seg)
     copy["fare"] = ""
     copy["_segment"] = True
+    copy["_orig_origin"] = clean_text(bus.get("origin"))
+    copy["_orig_dest"] = clean_text(bus.get("destination"))
     return copy
 
 
@@ -845,6 +847,43 @@ for origin, destination in sorted(groups):
         if buses:
             route_meta[(o, t)] = buses
 
+# Also generate major WB corridor routes powered by pass-through services
+# (e.g. Bankura -> Digha has 26 through-buses via Asansol/Durgapur/Suri).
+_MAJOR_HUBS = [
+    "Kolkata", "Esplanade", "Dharmatala", "Howrah", "Howrah Station",
+    "Karunamoyee", "Santragachi", "Digha", "Bankura", "Bishnupur",
+    "Durgapur", "Durgapur Station", "Asansol", "Bardhaman", "Medinipur",
+    "Kharagpur", "Haldia", "Contai", "Kolaghat", "Mecheda", "Nandakumar",
+    "Siliguri", "Cooch Behar", "Jalpaiguri", "Alipurduar", "Malda",
+    "Raiganj", "Balurghat", "Berhampore", "Baharampur", "Krishnanagar",
+    "Purulia", "Jhargram", "Bolpur", "Suri", "Rampurhat", "Katwa",
+    "Kalna", "Arambagh", "Tarakeshwar", "Tamluk", "Barasat", "Baruipur",
+    "Diamond Harbour", "Kakdwip", "Namkhana",
+]
+_REDIR_SRCS = set()
+if os.path.exists("_redirects"):
+    with open("_redirects", encoding="utf-8") as _rf:
+        for _ln in _rf:
+            _ln = _ln.strip()
+            if _ln and not _ln.startswith("#"):
+                _ps = _ln.split()
+                if _ps:
+                    _REDIR_SRCS.add(_ps[0].lstrip("/").removesuffix(".html"))
+
+for _h1 in _MAJOR_HUBS:
+    for _h2 in _MAJOR_HUBS:
+        if _h1 == _h2:
+            continue
+        _o1, _t1 = norm_place(_h1), norm_place(_h2)
+        if not _o1 or not _t1 or _o1 == _t1 or (_o1, _t1) in route_meta:
+            continue
+        _sl = f"bus-time-table/{slug(_o1)}-to-{slug(_t1)}"
+        if _sl in _REDIR_SRCS or not slug(_o1) or not slug(_t1):
+            continue
+        _thru = buses_for(_o1, _t1)
+        if len(_thru) >= 5:
+            route_meta[(_o1, _t1)] = _thru
+
 
 # ------------------------------------------------------------
 
@@ -887,7 +926,7 @@ def header_html():
     return """<header class="header">
   <div class="container header-inner" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
     <a href="../" class="logo" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:8px">
-      <img class="brand-logo" src="/logo.png" alt="BusJatri" style="width:30px;height:30px;border-radius:50%;object-fit:contain">
+      <img class="brand-logo" src="/logo.png" alt="BusJatri" width="30" height="30" style="width:30px;height:30px;border-radius:50%;object-fit:contain">
       Bus<span>Jatri</span>
     </a>
     <style id="bjHdrCss">.label-bn{display:none!important}body.lang-bn .label-en{display:none!important}body.lang-bn .label-bn{display:inline!important}</style>
@@ -908,14 +947,15 @@ from components.footer import footer_html  # noqa: E402
 
 
 
-def shell(title, description, canonical, body, schema=""):
+def shell(title, description, canonical, body, schema="", robots=None):
+    robots_tag = f'\n<meta name="robots" content="{esc(robots)}">' if robots else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{esc(title)}</title>
-<meta name="description" content="{esc(description)}">
+<meta name="description" content="{esc(description)}">{robots_tag}
 <link rel="canonical" href="{esc(canonical)}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
@@ -1180,6 +1220,8 @@ def bus_card(bus):
     if dur_text and dur_text != "—":
         meta_bits.append(f'⏱ ~<span class="label-en">{esc(dur_text)}</span><span class="label-bn">{bn_duration(dur_text)}</span>')
     meta_bits.append(f'🚏 <span class="label-en">{stops or 0} stops</span><span class="label-bn">{bn_num(stops or 0)}টি স্টপ</span>')
+    if bus.get("_segment") and bus.get("_orig_origin"):
+        meta_bits.append(f'<span class="bj-thru-tag"><span class="label-en">Via bus (from {esc(bus["_orig_origin"])})</span><span class="label-bn">ভায়া বাস ({esc(bn_place(bus["_orig_origin"]))} থেকে)</span></span>')
     link = ""
     row_attr = ""
     if bid:
@@ -1219,7 +1261,7 @@ def _board_data(origin, destination):
     return _j.dumps(tabs, ensure_ascii=False)
 
 
-def generate_route_page(origin, destination, buses):
+def generate_route_page(origin, destination, buses, robots=None):
     filename = f"{slug(origin)}-to-{slug(destination)}.html"
     # display-only labels (URL above stays on the raw slug)
     d_origin = disp_place(origin, destination)
@@ -1469,13 +1511,39 @@ def generate_route_page(origin, destination, buses):
         d_origin, d_destination, buses, seq, fare_info=fare_info, dist_km=dist_km, dur_text=dur_text
     )
 
-    body = hero + reverse_section + timetable + route_section + major_section + related_section + faq_section + about_route_section
+    govt_n = sum(1 for b in buses if any(k in ((b.get("bus_type") or "") + " " + (b.get("operator") or "")).lower() for k in ("gov", "sbstc", "nbstc", "wbtc", "cstc")))
+    priv_n = max(0, count - govt_n)
+    ac_n = sum(1 for b in buses if "ac" in (b.get("bus_type") or "").lower() and "non" not in (b.get("bus_type") or "").lower())
+    mix_en = f"{govt_n} Govt · {priv_n} Private" + (f" ({ac_n} AC)" if ac_n else "")
+    mix_bn = f"{bn_num(govt_n)}টি সরকারি · {bn_num(priv_n)}টি প্রাইভেট" + (f" ({bn_num(ac_n)}টি এসি)" if ac_n else "")
+    fare_en = fare_info["label_en"] if fare_info else "Confirm at stand"
+    fare_bn = fare_info["label_bn"] if fare_info else "কাউন্টারে জানুন"
+    time_span_en = f"{first} – {last}" if stats["first"] is not None else "Check list below"
+    time_span_bn = f"{bn_time(first)} – {bn_time(last)}" if stats["first"] is not None else "নিচে তালিকা দেখুন"
+    dist_dur_en = f"~{dur_text}" + (f" · ~{dist_km} km" if dist_km else "")
+    dist_dur_bn = f"~{bn_duration(dur_text)}" + (f" · ~{bn_num(dist_km)} কিমি" if dist_km else "")
+    stands_en = ", ".join(major_stops[:4]) if major_stops else f"{d_origin} – {d_destination}"
+    stands_bn = ", ".join(bn_place(s) for s in major_stops[:4]) if major_stops else f"{bn_orig} – {bn_dest}"
+    summary_card = f"""<section class="bj-summary-card" aria-label="Route Quick Summary">
+  <div class="bj-sum-head">
+    <span><span class="label-en">Route Quick Summary</span><span class="label-bn">এক নজরে রুট তথ্য</span></span>
+    <span><span class="label-en">{mix_en}</span><span class="label-bn">{mix_bn}</span></span>
+  </div>
+  <div class="bj-sum-grid">
+    <div class="bj-sum-item"><div class="bj-sum-k"><span class="label-en">First – Last Bus</span><span class="label-bn">প্রথম ও শেষ বাস</span></div><div class="bj-sum-v"><span class="label-en">{esc(time_span_en)}</span><span class="label-bn">{time_span_bn}</span></div></div>
+    <div class="bj-sum-item"><div class="bj-sum-k"><span class="label-en">Duration &amp; Distance</span><span class="label-bn">সময় ও দূরত্ব</span></div><div class="bj-sum-v"><span class="label-en">{esc(dist_dur_en)}</span><span class="label-bn">{dist_dur_bn}</span></div></div>
+    <div class="bj-sum-item"><div class="bj-sum-k"><span class="label-en">Est. Bus Fare</span><span class="label-bn">আনুমানিক ভাড়া</span></div><div class="bj-sum-v"><span class="label-en">{esc(fare_en)}</span><span class="label-bn">{fare_bn}</span></div></div>
+    <div class="bj-sum-item"><div class="bj-sum-k"><span class="label-en">Key Via Stops</span><span class="label-bn">প্রধান স্টপেজ</span></div><div class="bj-sum-v"><span class="label-en">{esc(stands_en)}</span><span class="label-bn">{esc(stands_bn)}</span></div></div>
+  </div>
+</section>"""
+
+    body = hero + summary_card + reverse_section + timetable + route_section + major_section + related_section + faq_section + about_route_section
 
     schema = (
         faq_schema([(q_en, a_en) for q_en, a_en, _, _ in faqs]) + "\n" +
         breadcrumb_schema([("Home", "/"), ("Bus Timetable", "/bus-time-table/"), (f"{d_origin} to {d_destination}", f"/bus-time-table/{filename}")])
     )
-    return filename, shell(title, description, canonical, body, schema)
+    return filename, shell(title, description, canonical, body, schema, robots=robots)
 
 
 def generate_place_page(place, buses):
@@ -1822,11 +1890,14 @@ written = []
 
 # Route pages
 for (origin, destination), buses in sorted(route_meta.items()):
-
+    # Protect Google crawl budget: mark thin 0-1 bus route pages noindex,follow
+    # and omit them from sitemap.xml while keeping internal links intact.
+    thin = len(buses) <= 1
     filename, content = generate_route_page(
         origin,
         destination,
         buses,
+        robots="noindex, follow" if thin else None,
     )
 
     path = os.path.join(
@@ -1837,9 +1908,10 @@ for (origin, destination), buses in sorted(route_meta.items()):
     with open(path, "w", encoding="utf-8") as f:
         f.write(content)
 
-    sitemap_urls.append(
-        f"{BASE}/bus-time-table/{_clean_url(filename)}"
-    )
+    if not thin:
+        sitemap_urls.append(
+            f"{BASE}/bus-time-table/{_clean_url(filename)}"
+        )
 
     written.append(filename)
 
@@ -2502,34 +2574,6 @@ for p in _glob.glob(os.path.join(OUT, "*.html")):
         if fn not in written:
             os.remove(p)
             _removed.append(fn)
-        continue
-    if "-via-" in fn:
-        if fn not in _live_via:
-            os.remove(p)
-            _removed.append(fn)
-        continue
-    if "-to-" in fn:
-        base = fn[:-5]
-        if base not in _fwd_slugs and base not in _rev_slugs:
-            os.remove(p)
-            _removed.append(fn)
-
-print(f"cleanup: removed {len(_removed)} stale pages")
-
-# ------------------------------------------------------------
-# CLEANUP: remove zombie pages the generators no longer emit
-# (stale via pages + ghost route pages whose data no longer exists)
-# ------------------------------------------------------------
-
-import glob as _glob
-
-_live_via = {w for w in written if "-via-" in w}
-_fwd_slugs = {f"{slug(o)}-to-{slug(t)}" for (o, t) in route_meta}
-_rev_slugs = {f"{slug(t)}-to-{slug(o)}" for (o, t) in route_meta}
-_removed = []
-for p in _glob.glob(os.path.join(OUT, "*.html")):
-    fn = os.path.basename(p)
-    if fn == "index.html" or fn.startswith("buses-from-") or fn.endswith("-buses.html"):
         continue
     if "-via-" in fn:
         if fn not in _live_via:

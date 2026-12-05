@@ -771,6 +771,7 @@ async function renderSearch(el) {
         return t.indexOf('AC') > -1 && t.indexOf('NON') === -1;
       }
       return (b.bus_name || '').toLowerCase().includes(opq) ||
+        (b.operator || '').toLowerCase().includes(opq) ||
         (b.bus_type || '').toLowerCase().includes(opq) ||
         (b.id || '').toLowerCase().includes(op);
     });
@@ -1070,7 +1071,13 @@ async function loadWeather() {
   } catch (e) { card.style.display = 'none'; }
 }
 
-function renderRoute(el, key) {
+async function renderRoute(el, key) {
+  if (!Object.keys(ROUTES).length) {
+    try {
+      const rres = await fetch('data/routes-index.json');
+      if (rres.ok) ROUTES = await rres.json();
+    } catch (e) {}
+  }
   const r = ROUTES[key];
   if (!r) {
     el.innerHTML = `<div class="container" style="padding:40px"><div class="empty-state">${icon('alert')}<p>Route not found.</p></div></div>`;

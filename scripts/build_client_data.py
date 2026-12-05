@@ -45,18 +45,27 @@ def t2m(t):
         h = 0
     return (h % 24) * 60 + mi
 
-search_fields = ("id", "bus_name", "reg_no", "bus_type", "origin", "destination", "departure_time", "arrival_time", "is_estimated_arrival", "total_stoppages")
+search_fields = ("id", "bus_name", "reg_no", "operator", "bus_type", "origin", "destination", "departure_time", "arrival_time", "is_estimated_arrival", "fare", "total_stoppages")
 search_buses = []
 for bus in source["buses"]:
-    b = {k: bus.get(k) for k in search_fields}
+    b = {}
+    for k in search_fields:
+        v = bus.get(k)
+        if v is None or v == "" or v == "—" or v is False:
+            continue
+        b[k] = v
     b["origin"] = tidy(b.get("origin"))
     b["destination"] = tidy(b.get("destination"))
     stop_list = bus.get("stoppages") or []
     sx = [stop_id(s.get("name")) for s in stop_list]
     if sx:
         b["sx"] = sx
-        b["ux"] = [t2m(s.get("up_time")) for s in stop_list]
-        b["dx"] = [t2m(s.get("down_time")) for s in stop_list]
+        ux = [t2m(s.get("up_time")) for s in stop_list]
+        dx = [t2m(s.get("down_time")) for s in stop_list]
+        if any(ux):
+            b["ux"] = ux
+        if any(dx):
+            b["dx"] = dx
     search_buses.append(b)
 
 stops = {}
@@ -72,9 +81,9 @@ index = {
              "total_routes": len(_ROUTES), "total_stops": len(stops)},
     "sn": sn,
     "buses": search_buses,
-    "routes": source["routes"],
     "stops": stops,
 }
+(ROOT / "data" / "routes-index.json").write_text(json.dumps(source.get("routes") or {}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 (ROOT / "data" / "app-index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 from collections import Counter as _Counter

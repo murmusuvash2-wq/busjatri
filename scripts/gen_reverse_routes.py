@@ -139,7 +139,7 @@ def main():
     added_urls = []
     written = set()
     for (o, dd), bs in fwd.items():
-        if (dd, o) in fwd:
+        if (dd, o) in fwd or not slug(o) or not slug(dd):
             continue
         # reverse trip dd->o; need down_time at dd (departure of return)
         rows = []
@@ -284,6 +284,8 @@ def main():
                 continue
             base = p.name[:-5]
             if base in rev_slug and p.name not in written:
+                if "Route Quick Summary" in p.read_text(encoding="utf-8", errors="ignore"):
+                    continue
                 p.unlink()
                 removed += 1
         if removed:
@@ -292,14 +294,24 @@ def main():
     if "--write" in sys.argv and added_urls:
         sm = ROOT / "sitemap.xml"
         s = sm.read_text(encoding="utf-8")
-        add = "".join(
-            f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod><priority>0.6</priority></url>\n"
-            for u in added_urls
-            if f"<loc>{u}</loc>" not in s
-        )
+        s = re.sub(r"<url><loc>" + re.escape(BASE) + r"/bus-time-table/-to-</loc>.*?</url>\n?", "", s)
+        _seen_rev = set()
+        _redir = set()
+        if (ROOT / "_redirects").exists():
+            for _ln in (ROOT / "_redirects").read_text(encoding="utf-8").splitlines():
+                _ps = _ln.strip().split()
+                if _ps and not _ps[0].startswith("#"):
+                    _redir.add(BASE + _ps[0].rstrip("/").removesuffix(".html"))
+        add_list = []
+        for u in added_urls:
+            if u in _seen_rev or u in _redir or f"<loc>{u}</loc>" in s:
+                continue
+            _seen_rev.add(u)
+            add_list.append(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod><priority>0.6</priority></url>\n")
+        add = "".join(add_list)
         s = s.replace("</urlset>", add + "</urlset>")
         sm.write_text(s, encoding="utf-8")
-        print(f"sitemap: +{len([u for u in added_urls])} reverse urls")
+        print(f"sitemap: +{len(add_list)} reverse urls")
 
 
 if __name__ == "__main__":

@@ -108,12 +108,12 @@ def fix_logo_img(logo_html: str) -> str:
         return f'style="{style}"'
     if re.search(r'<img[^>]*brand-logo[^>]*style="([^"]*)"', logo_html):
         return re.sub(r'<img[^>]*brand-logo[^>]*style="([^"]*)"',
-                      lambda m: f'<img class="brand-logo" src="/logo.png" alt="BusJatri" style="{m.group(1).rstrip(";")};object-fit:contain"'
+                      lambda m: f'<img class="brand-logo" src="/logo.png" alt="BusJatri" width="30" height="30" style="{m.group(1).rstrip(";")};object-fit:contain"'
                       if 'object-fit' not in m.group(1) else m.group(0),
                       logo_html, count=1)
     # no style attr: add one
     return re.sub(r'(<img[^>]*brand-logo[^>]*?)(\s*/?>)',
-                  r'\1 style="width:30px;height:30px;border-radius:50%;object-fit:contain"\2',
+                  r'\1 width="30" height="30" style="width:30px;height:30px;border-radius:50%;object-fit:contain"\2',
                   logo_html, count=1)
 
 

@@ -508,19 +508,28 @@ def main():
                 p.write_text(s2, encoding="utf-8")
     print(f"via-chips linked on route pages: {linked}")
 
-    # --- sitemap ---
+    # --- sitemap (avoid duplicating URLs already in sibling sitemaps) ---
     if not dry:
         sm = ROOT / "sitemap.xml"
         s = sm.read_text(encoding="utf-8")
         s = re.sub(r"<url><loc>" + re.escape(BASE) + r"/via/[^<]*</loc>.*?</url>\n?", "", s)
-        add = "".join(
-            f"<url><loc>{BASE}/via/{key}</loc><lastmod>{TODAY}</lastmod><priority>0.6</priority></url>\n"
-            for _, key in entries
-        )
-        add += f"<url><loc>{BASE}/via/</loc><lastmod>{TODAY}</lastmod><priority>0.8</priority></url>\n"
-        s = s.replace("</urlset>", add + "</urlset>")
+        sibling_locs = set()
+        for sib in ("sitemap-via.xml", "sitemap-city.xml", "sitemap-popular.xml", "sitemap-extra.xml"):
+            sp = ROOT / sib
+            if sp.exists():
+                sibling_locs.update(re.findall(r"<loc>([^<]+)</loc>", sp.read_text(encoding="utf-8")))
+        add_via = []
+        for _, key in entries:
+            u = f"{BASE}/via/{key}"
+            if u not in sibling_locs and f"<loc>{u}</loc>" not in s:
+                sibling_locs.add(u)
+                add_via.append(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod><priority>0.6</priority></url>\n")
+        u_idx = f"{BASE}/via/"
+        if u_idx not in sibling_locs and f"<loc>{u_idx}</loc>" not in s:
+            add_via.append(f"<url><loc>{u_idx}</loc><lastmod>{TODAY}</lastmod><priority>0.8</priority></url>\n")
+        s = s.replace("</urlset>", "".join(add_via) + "</urlset>")
         sm.write_text(s, encoding="utf-8")
-        print(f"sitemap updated: +{len(entries)} via URLs")
+        print(f"sitemap updated: +{len(add_via)} unique via URLs")
 
     # --- bus-time-table index: link to stops directory (idempotent) ---
     if not dry:
