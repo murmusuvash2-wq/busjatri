@@ -118,8 +118,11 @@ async function renderBus(el, id) {
   const INITIAL = 8;
   const showAll = location.hash.includes('full=1');
   const visible = showAll ? stops : stops.slice(0, INITIAL);
-  const returnDeparture = stops.slice().reverse().find(s => s.down_time)?.down_time || '';
-  const returnArrival = stops.find(s => s.down_time)?.down_time || '';
+  let retDepIdx = -1, retArrIdx = -1;
+  for (let i = stops.length - 1; i >= 0; i--) { if (stops[i].down_time) { retDepIdx = i; break; } }
+  for (let i = 0; i < stops.length; i++) { if (stops[i].down_time) { retArrIdx = i; break; } }
+  const returnDeparture = retDepIdx >= 0 ? stops[retDepIdx].down_time : '';
+  const returnArrival = (retArrIdx >= 0 && retArrIdx < retDepIdx) ? stops[retArrIdx].down_time : '';
 
   const stopNames = stops.map(s => s.name).filter(Boolean);
   let mapUrl = '';

@@ -9,7 +9,7 @@
       "origin": "Kharagpur",
       "destination": "Baharampur",
       "departure_time": "5:00 AM",
-      "arrival_time": "5:00 AM",
+      "arrival_time": "",
       "contact_number": "+919679963388",
       "depot_name": "Kharagpur",
       "route": "Kharagpur - Baharampur",
@@ -109,7 +109,7 @@
           "no": 14,
           "name": "Durgapur (Station)",
           "up_time": "10:20 AM",
-          "down_time": "10:20 AM"
+          "down_time": ""
         },
         {
           "no": 15,
@@ -176,7 +176,7 @@
           "no": 23,
           "name": "Baharampur",
           "up_time": "5:00 AM",
-          "down_time": "5:00 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -6900,197 +6900,6 @@
       "detail_url": "https://wbbustime.in/bus-timetable/digha-border-to-asansol/"
     },
     {
-      "id": "wbbustime-jai-maa-durga-0",
-      "bus_name": "JOY MAA DURGA",
-      "reg_no": "WB45B6992",
-      "operator": "Joy Maa Durga",
-      "bus_type": "Private",
-      "origin": "Bandwan",
-      "destination": "Siliguri",
-      "departure_time": "3:05 PM",
-      "arrival_time": "7:00 AM",
-      "contact_number": "9933726130",
-      "depot_name": "",
-      "route": "Bandwan - Siliguri",
-      "stoppages": [
-        {
-          "no": 1,
-          "name": "Bandwan",
-          "up_time": "3:05 PM",
-          "down_time": "8:00 AM"
-        },
-        {
-          "no": 2,
-          "name": "Boro",
-          "up_time": "3:35 PM",
-          "down_time": "7:15 AM",
-          "is_est_up": true,
-          "is_est_down": true
-        },
-        {
-          "no": 3,
-          "name": "Manbazar",
-          "up_time": "4:05 PM",
-          "down_time": "7:20 AM"
-        },
-        {
-          "no": 4,
-          "name": "Hatirampur",
-          "up_time": "4:30 PM",
-          "down_time": "5:55 AM",
-          "is_est_up": true,
-          "is_est_down": true
-        },
-        {
-          "no": 5,
-          "name": "Bangla",
-          "up_time": "5:00 PM",
-          "down_time": "6:00 AM"
-        },
-        {
-          "no": 6,
-          "name": "Puabagan",
-          "up_time": "5:20 PM",
-          "down_time": "5:25 AM",
-          "is_est_up": true,
-          "is_est_down": true
-        },
-        {
-          "no": 7,
-          "name": "Bankura",
-          "up_time": "5:45 PM",
-          "down_time": "5:30 AM"
-        },
-        {
-          "no": 8,
-          "name": "Beliatore",
-          "up_time": "6:10 PM",
-          "down_time": "3:45 AM",
-          "is_est_up": true,
-          "is_est_down": true
-        },
-        {
-          "no": 9,
-          "name": "Barjora",
-          "up_time": "6:35 PM",
-          "down_time": "3:50 AM",
-          "is_est_up": true,
-          "is_est_down": true
-        },
-        {
-          "no": 10,
-          "name": "Durgapur (Station)",
-          "up_time": "7:00 PM",
-          "down_time": "3:55 AM",
-          "is_est_up": true,
-          "is_est_down": true
-        },
-        {
-          "no": 11,
-          "name": "Durgapur (City Center)",
-          "up_time": "7:25 PM",
-          "down_time": "4:00 AM"
-        },
-        {
-          "no": 12,
-          "name": "Durgapur (Muchipara)",
-          "up_time": "7:55 PM",
-          "down_time": "2:10 AM",
-          "is_est_up": true,
-          "is_est_down": true
-        },
-        {
-          "no": 13,
-          "name": "Illambazar",
-          "up_time": "8:20 PM",
-          "down_time": "2:15 AM",
-          "is_est_up": true,
-          "is_est_down": true
-        },
-        {
-          "no": 14,
-          "name": "Bolpur",
-          "up_time": "8:50 PM",
-          "down_time": "2:20 AM"
-        },
-        {
-          "no": 15,
-          "name": "Suri",
-          "up_time": "9:40 PM",
-          "down_time": "12:45 PM",
-          "is_est_down": true
-        },
-        {
-          "no": 16,
-          "name": "Morgram",
-          "up_time": "1:30 AM",
-          "down_time": "11:10 PM",
-          "is_est_up": true
-        },
-        {
-          "no": 17,
-          "name": "Farakka",
-          "up_time": "1:35 AM",
-          "down_time": "9:15 PM",
-          "is_est_up": true,
-          "is_est_down": true
-        },
-        {
-          "no": 18,
-          "name": "Malda",
-          "up_time": "1:40 AM",
-          "down_time": "9:20 PM"
-        },
-        {
-          "no": 19,
-          "name": "Gozole",
-          "up_time": "2:20 AM",
-          "down_time": "2:40 PM",
-          "is_est_up": true,
-          "is_est_down": true
-        },
-        {
-          "no": 20,
-          "name": "Dalkhola",
-          "up_time": "3:00 AM",
-          "down_time": "2:45 PM",
-          "is_est_up": true,
-          "is_est_down": true
-        },
-        {
-          "no": 21,
-          "name": "Raiganj",
-          "up_time": "3:40 AM",
-          "down_time": "2:50 PM",
-          "is_est_down": true
-        },
-        {
-          "no": 22,
-          "name": "Islampur",
-          "up_time": "4:30 AM",
-          "down_time": "2:55 PM",
-          "is_est_up": true,
-          "is_est_down": true
-        },
-        {
-          "no": 23,
-          "name": "Kishanganj",
-          "up_time": "5:25 AM",
-          "down_time": "3:00 PM",
-          "is_est_down": true
-        },
-        {
-          "no": 24,
-          "name": "Siliguri",
-          "up_time": "7:00 AM",
-          "down_time": "3:05 PM"
-        }
-      ],
-      "source": "wbbustime.in",
-      "total_stoppages": 24,
-      "detail_url": "https://wbbustime.in/bus-timetable/siliguri-to-bandwan/"
-    },
-    {
       "id": "wbbustime-gobinda-0",
       "bus_name": "GOBINDA (AC Coach)",
       "reg_no": "",
@@ -7185,7 +6994,7 @@
           "no": 12,
           "name": "Mandarmani",
           "up_time": "2:05 PM",
-          "down_time": "2:05 PM"
+          "down_time": ""
         }
       ],
       "source": "wbbustime.in",
@@ -7455,7 +7264,7 @@
           "no": 10,
           "name": "Digha",
           "up_time": "12:10 PM",
-          "down_time": "12:10 PM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -7609,7 +7418,7 @@
           "no": 19,
           "name": "Bardhaman",
           "up_time": "12:10 PM",
-          "down_time": "12:10 PM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -7747,7 +7556,7 @@
           "no": 17,
           "name": "Howrah",
           "up_time": "11:30 AM",
-          "down_time": "11:30 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -7858,7 +7667,7 @@
           "no": 13,
           "name": "Tarkeshwar",
           "up_time": "1:10 PM",
-          "down_time": "1:10 PM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -8085,7 +7894,7 @@
           "no": 15,
           "name": "Arambagh",
           "up_time": "1:20 PM",
-          "down_time": "1:20 PM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -8274,7 +8083,7 @@
           "no": 17,
           "name": "Howrah",
           "up_time": "10:30 AM",
-          "down_time": "10:30 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -8633,7 +8442,7 @@
           "no": 16,
           "name": "Chandrakona Road",
           "up_time": "11:00 AM",
-          "down_time": "11:00 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -8768,7 +8577,7 @@
           "no": 16,
           "name": "Jhargram",
           "up_time": "11:45 AM",
-          "down_time": "11:45 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -9099,7 +8908,7 @@
           "no": 8,
           "name": "Medinipur",
           "up_time": "10:30 AM",
-          "down_time": "10:30 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -9137,7 +8946,7 @@
           "no": 3,
           "name": "Baharampur",
           "up_time": "9:00 AM",
-          "down_time": "9:00 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -9245,7 +9054,7 @@
           "no": 13,
           "name": "Jhargram",
           "up_time": "2:25 PM",
-          "down_time": "2:25 PM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -9341,7 +9150,7 @@
           "no": 6,
           "name": "Medinipur",
           "up_time": "7:45 AM",
-          "down_time": "7:45 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -9499,7 +9308,7 @@
           "no": 11,
           "name": "Chandrakona Road",
           "up_time": "2:35 PM",
-          "down_time": "2:35 PM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -9635,7 +9444,7 @@
           "no": 17,
           "name": "Karunamoyee",
           "up_time": "3:10 PM",
-          "down_time": "3:10 PM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -9842,7 +9651,7 @@
           "no": 13,
           "name": "Ghatal",
           "up_time": "11:50 AM",
-          "down_time": "11:50 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -9914,7 +9723,7 @@
           "no": 8,
           "name": "Digha",
           "up_time": "2:20 PM",
-          "down_time": "2:20 PM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -10531,7 +10340,7 @@
           "no": 11,
           "name": "Panskura",
           "up_time": "8:55 AM",
-          "down_time": "8:55 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -10884,7 +10693,7 @@
           "no": 14,
           "name": "Kolkata (Esplanade)",
           "up_time": "2:20 PM",
-          "down_time": "2:20 PM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -10975,7 +10784,7 @@
           "no": 11,
           "name": "Purulia",
           "up_time": "1:40 PM",
-          "down_time": "1:40 PM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -11862,7 +11671,7 @@
           "no": 11,
           "name": "Medinipur",
           "up_time": "11:15 AM",
-          "down_time": "11:15 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -12110,7 +11919,7 @@
           "no": 21,
           "name": "Garia",
           "up_time": "1:50 PM",
-          "down_time": "1:50 PM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -12295,7 +12104,7 @@
           "no": 15,
           "name": "Bishnupur",
           "up_time": "11:50 AM",
-          "down_time": "11:50 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -12405,7 +12214,7 @@
           "no": 13,
           "name": "Bankura",
           "up_time": "12:10 PM",
-          "down_time": "12:10 PM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -12581,7 +12390,7 @@
           "no": 15,
           "name": "Kamalgazi",
           "up_time": "1:30 PM",
-          "down_time": "1:30 PM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -12702,7 +12511,7 @@
           "no": 14,
           "name": "Bankura",
           "up_time": "12:10 PM",
-          "down_time": "12:10 PM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -12827,7 +12636,7 @@
           "no": 15,
           "name": "Bardhaman",
           "up_time": "12:00 PM",
-          "down_time": "12:00 PM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -13565,7 +13374,7 @@
           "no": 6,
           "name": "Medinipur",
           "up_time": "11:45 AM",
-          "down_time": "11:45 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -13895,7 +13704,7 @@
           "no": 13,
           "name": "Purulia",
           "up_time": "12:50 PM",
-          "down_time": "12:50 PM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -14010,7 +13819,7 @@
           "no": 14,
           "name": "Kolkata (Esplanade)",
           "up_time": "1:40 PM",
-          "down_time": "1:40 PM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -14145,7 +13954,7 @@
           "no": 17,
           "name": "Maniktala",
           "up_time": "2:50 PM",
-          "down_time": "2:50 PM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -14267,7 +14076,7 @@
           "no": 15,
           "name": "Kolkata (Esplanade)",
           "up_time": "2:00 PM",
-          "down_time": "2:00 PM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -14440,7 +14249,7 @@
           "no": 8,
           "name": "Nabadwip",
           "up_time": "4:30 PM",
-          "down_time": "4:30 PM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -14541,7 +14350,7 @@
           "no": 12,
           "name": "Tarkeshwar",
           "up_time": "1:00 PM",
-          "down_time": "1:00 PM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -14687,7 +14496,7 @@
           "no": 18,
           "name": "Bishnupur",
           "up_time": "9:50 AM",
-          "down_time": "9:50 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -14824,7 +14633,7 @@
           "no": 16,
           "name": "Bardhaman",
           "up_time": "1:45 PM",
-          "down_time": "1:45 PM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -14964,7 +14773,7 @@
           "no": 17,
           "name": "Bardhaman",
           "up_time": "2:00 PM",
-          "down_time": "2:00 PM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -15107,7 +14916,7 @@
           "no": 17,
           "name": "Kharagpur",
           "up_time": "10:35 AM",
-          "down_time": "10:35 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -15327,7 +15136,7 @@
           "no": 9,
           "name": "Bardhaman",
           "up_time": "11:20 AM",
-          "down_time": "11:20 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -15673,7 +15482,7 @@
           "no": 30,
           "name": "Jhargram",
           "up_time": "1:00 PM",
-          "down_time": "1:00 PM"
+          "down_time": ""
         }
       ],
       "source": "bussathi.in",
@@ -33138,7 +32947,7 @@
           "no": 28,
           "name": "College More (Karunamoyee)",
           "up_time": "5:10 PM",
-          "down_time": "5:10 PM"
+          "down_time": ""
         }
       ],
       "source": "bussathi.in",
@@ -35541,7 +35350,7 @@
           "no": 16,
           "name": "Santaldih",
           "up_time": "12:40 PM",
-          "down_time": "12:40 PM"
+          "down_time": ""
         }
       ],
       "source": "bussathi.in",
@@ -44312,7 +44121,7 @@
           "no": 16,
           "name": "Medinipur",
           "up_time": "12:50 PM",
-          "down_time": "12:50 PM"
+          "down_time": ""
         },
         {
           "no": 17,
@@ -62269,7 +62078,7 @@
           "no": 31,
           "name": "Ranaghat",
           "up_time": "12:15 PM",
-          "down_time": "12:15 PM"
+          "down_time": ""
         },
         {
           "no": 32,
@@ -64062,7 +63871,7 @@
           "no": 31,
           "name": "Puabagan",
           "up_time": "11:10 AM",
-          "down_time": "11:10 AM",
+          "down_time": "",
           "is_est_up": true,
           "is_est_down": true
         },
@@ -64070,7 +63879,7 @@
           "no": 32,
           "name": "Bangla",
           "up_time": "11:15 AM",
-          "down_time": "11:15 AM"
+          "down_time": ""
         },
         {
           "no": 33,
@@ -68353,7 +68162,7 @@
           "no": 12,
           "name": "Bishnupur",
           "up_time": "10:50 AM",
-          "down_time": "10:50 AM"
+          "down_time": ""
         },
         {
           "no": 13,
@@ -68861,7 +68670,7 @@
           "no": 14,
           "name": "Bishnupur",
           "up_time": "10:50 AM",
-          "down_time": "10:50 AM"
+          "down_time": ""
         },
         {
           "no": 15,
@@ -77061,7 +76870,7 @@
           "no": 10,
           "name": "Bangla",
           "up_time": "10:20 AM",
-          "down_time": "10:20 AM",
+          "down_time": "",
           "is_est_up": true,
           "is_est_down": true
         },
@@ -105762,7 +105571,7 @@
           "no": 16,
           "name": "Salboni",
           "up_time": "11:55 PM",
-          "down_time": "11:55 PM",
+          "down_time": "",
           "is_est_up": true,
           "is_est_down": true
         },
@@ -105770,7 +105579,7 @@
           "no": 17,
           "name": "Godapiasal",
           "up_time": "12:00 AM",
-          "down_time": "12:00 AM",
+          "down_time": "",
           "is_est_up": true,
           "is_est_down": true
         },
@@ -105778,7 +105587,7 @@
           "no": 18,
           "name": "Bhadutala",
           "up_time": "12:05 AM",
-          "down_time": "12:05 AM",
+          "down_time": "",
           "is_est_up": true,
           "is_est_down": true
         },
@@ -105786,7 +105595,7 @@
           "no": 19,
           "name": "Medinipur",
           "up_time": "12:10 AM",
-          "down_time": "12:10 AM"
+          "down_time": ""
         },
         {
           "no": 20,
@@ -187031,7 +186840,7 @@
           "no": 37,
           "name": "Unitech Gate 1",
           "up_time": "10:00 AM",
-          "down_time": "10:00 AM"
+          "down_time": ""
         }
       ],
       "source": "kolkata-travel-router (GitHub)",
@@ -196320,7 +196129,7 @@
           "no": 28,
           "name": "Unitech Gate 1",
           "up_time": "9:20 AM",
-          "down_time": "9:20 AM"
+          "down_time": ""
         }
       ],
       "source": "kolkata-travel-router (GitHub)",
@@ -430889,7 +430698,7 @@
           "no": 34,
           "name": "Esplanade",
           "up_time": "3:25 PM",
-          "down_time": "3:25 PM"
+          "down_time": ""
         }
       ],
       "source": "facebook (community report)",
@@ -431738,7 +431547,7 @@
           "no": 19,
           "name": "Dharmatala",
           "up_time": "2:00 AM",
-          "down_time": "2:00 AM"
+          "down_time": ""
         },
         {
           "no": 20,
@@ -431823,7 +431632,7 @@
           "no": 30,
           "name": "Digha",
           "up_time": "9:00 PM",
-          "down_time": "9:00 PM"
+          "down_time": ""
         }
       ],
       "source": "facebook (community report)",
@@ -431893,7 +431702,7 @@
           "no": 8,
           "name": "Medinipur",
           "up_time": "11:40 AM",
-          "down_time": "11:40 AM"
+          "down_time": ""
         }
       ],
       "source": "facebook (community report)",
@@ -432157,7 +431966,7 @@
           "no": 34,
           "name": "Balisai (Tajpur)",
           "up_time": "10:35 AM",
-          "down_time": "10:35 AM",
+          "down_time": "",
           "is_est_up": true,
           "is_est_down": true
         },
@@ -432439,7 +432248,7 @@
           "no": 31,
           "name": "Medinipur",
           "up_time": "4:40 PM",
-          "down_time": "4:40 PM"
+          "down_time": ""
         }
       ],
       "source": "facebook (community report)",
@@ -432627,7 +432436,7 @@
           "no": 24,
           "name": "Baruipur",
           "up_time": "12:00 PM",
-          "down_time": "12:00 PM"
+          "down_time": ""
         }
       ],
       "source": "facebook (community report)",
@@ -433045,7 +432854,7 @@
           "no": 52,
           "name": "Digha",
           "up_time": "10:15 AM",
-          "down_time": "10:15 AM"
+          "down_time": ""
         }
       ],
       "source": "facebook (community report)",
@@ -433279,7 +433088,7 @@
           "no": 28,
           "name": "108 Shiva Mandir",
           "up_time": "12:10 PM",
-          "down_time": "12:10 PM"
+          "down_time": ""
         }
       ],
       "source": "facebook (community report)",
@@ -433535,7 +433344,7 @@
           "no": 31,
           "name": "Karunamoyee",
           "up_time": "1:50 PM",
-          "down_time": "1:50 PM"
+          "down_time": ""
         }
       ],
       "source": "facebook (community report)",
@@ -435246,7 +435055,7 @@
           "no": 24,
           "name": "Karunamoyee",
           "up_time": "10:45 AM",
-          "down_time": "10:45 AM"
+          "down_time": ""
         }
       ],
       "source": "facebook (community report)",
@@ -439476,7 +439285,7 @@
           "no": 2,
           "name": "Krishnanagar",
           "up_time": "12:10 PM",
-          "down_time": "12:10 PM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -440810,7 +440619,7 @@
           "no": 2,
           "name": "Contai",
           "up_time": "10:45 AM",
-          "down_time": "10:45 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -443166,7 +442975,7 @@
           "no": 2,
           "name": "Bolpur",
           "up_time": "11:00 AM",
-          "down_time": "11:00 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -446373,7 +446182,7 @@
           "no": 2,
           "name": "Bardhaman",
           "up_time": "9:10 AM",
-          "down_time": "9:10 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -446772,7 +446581,7 @@
           "no": 2,
           "name": "Raipur",
           "up_time": "8:40 AM",
-          "down_time": "8:40 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -448802,7 +448611,7 @@
           "no": 2,
           "name": "Illambazar",
           "up_time": "8:10 AM",
-          "down_time": "8:10 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -450130,7 +449939,7 @@
           "no": 2,
           "name": "Barakar",
           "up_time": "10:00 AM",
-          "down_time": "10:00 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -451621,7 +451430,7 @@
           "no": 2,
           "name": "Barabazar",
           "up_time": "11:20 AM",
-          "down_time": "11:20 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -453559,7 +453368,7 @@
           "no": 2,
           "name": "Dumka",
           "up_time": "10:40 AM",
-          "down_time": "10:40 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -453591,7 +453400,7 @@
           "no": 2,
           "name": "Bishnupur",
           "up_time": "8:10 AM",
-          "down_time": "8:10 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -456209,7 +456018,7 @@
           "no": 2,
           "name": "Bishnupur",
           "up_time": "6:30 AM",
-          "down_time": "6:30 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -456241,7 +456050,7 @@
           "no": 2,
           "name": "Ghatal",
           "up_time": "10:25 AM",
-          "down_time": "10:25 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -456928,7 +456737,7 @@
           "no": 2,
           "name": "Bolpur",
           "up_time": "9:30 AM",
-          "down_time": "9:30 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -459314,7 +459123,7 @@
           "no": 2,
           "name": "Belpahari",
           "up_time": "11:15 AM",
-          "down_time": "11:15 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -459346,7 +459155,7 @@
           "no": 2,
           "name": "Gopiballabpur",
           "up_time": "11:45 AM",
-          "down_time": "11:45 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -459461,7 +459270,7 @@
         {
           "name": "Siliguri",
           "up_time": "7:30 AM",
-          "down_time": "7:30 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -459992,7 +459801,7 @@
           "no": 2,
           "name": "Jhargram",
           "up_time": "1:45 PM",
-          "down_time": "1:45 PM"
+          "down_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -461398,7 +461207,7 @@
           "no": 24,
           "name": "Tarakeswar",
           "up_time": "12:05 PM",
-          "down_time": "12:05 PM"
+          "down_time": ""
         }
       ],
       "source": "facebook (community report)",
@@ -466022,7 +465831,7 @@
           "no": 2,
           "name": "Siliguri Junction",
           "up_time": "8:00 PM",
-          "down_time": "8:00 PM"
+          "down_time": ""
         }
       ],
       "distance_km": null,
@@ -466206,7 +466015,7 @@
       "bus_type": "Private - NON AC",
       "origin": "Rampurhat",
       "destination": "Salar",
-      "departure_time": "5:50 PM",
+      "departure_time": "5:50 AM",
       "arrival_time": "10:40 AM",
       "contact_number": "Not Available !",
       "depot_name": "",
@@ -473077,7 +472886,7 @@
           "no": 57,
           "name": "Dinhata",
           "up_time": "4:30 AM",
-          "down_time": "4:30 AM"
+          "down_time": ""
         }
       ],
       "source": "facebook (community report)",
@@ -499388,7 +499197,7 @@
           "no": 1,
           "name": "Kolkata",
           "up_time": "6:30 AM",
-          "down_time": "6:30 AM"
+          "down_time": ""
         },
         {
           "no": 2,
@@ -499429,7 +499238,7 @@
           "no": 1,
           "name": "Kolkata",
           "up_time": "6:30 AM",
-          "down_time": "6:30 AM"
+          "down_time": ""
         },
         {
           "no": 2,
@@ -514285,7 +514094,7 @@
           "no": 27,
           "name": "Nababhat Mor",
           "up_time": "10:10 AM",
-          "down_time": "10:10 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbustime.in",
@@ -515390,7 +515199,7 @@
           "no": 30,
           "name": "Salar",
           "up_time": "11:20 AM",
-          "down_time": "11:20 AM"
+          "down_time": ""
         }
       ],
       "source": "wbbustime.in",
@@ -652366,7 +652175,7 @@
     }
   },
   "meta": {
-    "total_buses": 4976,
+    "total_buses": 4975,
     "total_routes": 3015,
     "total_stops": 4253,
     "version": "3.0.0",

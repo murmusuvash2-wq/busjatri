@@ -3,7 +3,7 @@
  "count": 444,
  "buses": [
   {
-   "seq": 851,
+   "seq": 850,
    "bus": {
     "id": "bussathi-sbstc-704",
     "bus_name": "SBSTC",
@@ -159,7 +159,7 @@
    }
   },
   {
-   "seq": 1016,
+   "seq": 1015,
    "bus": {
     "id": "bussathi-sbstc-870",
     "bus_name": "SBSTC",
@@ -234,7 +234,7 @@
    }
   },
   {
-   "seq": 1017,
+   "seq": 1016,
    "bus": {
     "id": "bussathi-sbstc-871",
     "bus_name": "SBSTC",
@@ -299,7 +299,7 @@
    }
   },
   {
-   "seq": 1018,
+   "seq": 1017,
    "bus": {
     "id": "bussathi-sbstc-872",
     "bus_name": "SBSTC",
@@ -379,7 +379,7 @@
    }
   },
   {
-   "seq": 1019,
+   "seq": 1018,
    "bus": {
     "id": "bussathi-sbstc-873",
     "bus_name": "SBSTC Asansol-Digha",
@@ -690,7 +690,7 @@
    }
   },
   {
-   "seq": 1020,
+   "seq": 1019,
    "bus": {
     "id": "bussathi-sbstc-875",
     "bus_name": "SBSTC",
@@ -775,7 +775,7 @@
    }
   },
   {
-   "seq": 1021,
+   "seq": 1020,
    "bus": {
     "id": "bussathi-sbstc-874",
     "bus_name": "SBSTC",
@@ -855,7 +855,7 @@
    }
   },
   {
-   "seq": 1058,
+   "seq": 1057,
    "bus": {
     "id": "sbstc-burdwan-kolkata-0",
     "bus_name": "SBSTC Burdwan-Kolkata",
@@ -926,7 +926,7 @@
    }
   },
   {
-   "seq": 1059,
+   "seq": 1058,
    "bus": {
     "id": "sbstc-burdwan-kolkata-1",
     "bus_name": "SBSTC Burdwan-Kolkata",
@@ -997,7 +997,7 @@
    }
   },
   {
-   "seq": 1060,
+   "seq": 1059,
    "bus": {
     "id": "sbstc-burdwan-kolkata-2",
     "bus_name": "SBSTC Burdwan-Kolkata",
@@ -1068,7 +1068,7 @@
    }
   },
   {
-   "seq": 1061,
+   "seq": 1060,
    "bus": {
     "id": "sbstc-burdwan-kolkata-3",
     "bus_name": "SBSTC Burdwan-Kolkata",
@@ -1139,7 +1139,7 @@
    }
   },
   {
-   "seq": 1062,
+   "seq": 1061,
    "bus": {
     "id": "sbstc-burdwan-kolkata-4",
     "bus_name": "SBSTC Burdwan-Kolkata",
@@ -1210,7 +1210,7 @@
    }
   },
   {
-   "seq": 1063,
+   "seq": 1062,
    "bus": {
     "id": "sbstc-burdwan-kolkata-5",
     "bus_name": "SBSTC Burdwan-Kolkata",
@@ -1281,7 +1281,7 @@
    }
   },
   {
-   "seq": 1064,
+   "seq": 1063,
    "bus": {
     "id": "sbstc-burdwan-kolkata-6",
     "bus_name": "SBSTC Burdwan-Kolkata",
@@ -1352,7 +1352,7 @@
    }
   },
   {
-   "seq": 1065,
+   "seq": 1064,
    "bus": {
     "id": "sbstc-burdwan-kolkata-7",
     "bus_name": "SBSTC Burdwan-Kolkata",
@@ -1423,7 +1423,7 @@
    }
   },
   {
-   "seq": 1066,
+   "seq": 1065,
    "bus": {
     "id": "sbstc-burdwan-kolkata-8",
     "bus_name": "SBSTC Burdwan-Kolkata",
@@ -1494,7 +1494,7 @@
    }
   },
   {
-   "seq": 1067,
+   "seq": 1066,
    "bus": {
     "id": "sbstc-burdwan-kolkata-9",
     "bus_name": "SBSTC Burdwan-Kolkata",
@@ -1565,7 +1565,7 @@
    }
   },
   {
-   "seq": 1068,
+   "seq": 1067,
    "bus": {
     "id": "sbstc-burdwan-kolkata-10",
     "bus_name": "SBSTC Burdwan-Kolkata",
@@ -1636,7 +1636,7 @@
    }
   },
   {
-   "seq": 1069,
+   "seq": 1068,
    "bus": {
     "id": "sbstc-burdwan-kolkata-11",
     "bus_name": "SBSTC Burdwan-Kolkata",
@@ -1707,7 +1707,7 @@
    }
   },
   {
-   "seq": 1070,
+   "seq": 1069,
    "bus": {
     "id": "sbstc-burdwan-kolkata-12",
     "bus_name": "SBSTC Burdwan-Kolkata",
@@ -1778,7 +1778,7 @@
    }
   },
   {
-   "seq": 1071,
+   "seq": 1070,
    "bus": {
     "id": "sbstc-burdwan-kolkata-13",
     "bus_name": "SBSTC Burdwan-Kolkata",
@@ -1849,7 +1849,7 @@
    }
   },
   {
-   "seq": 1072,
+   "seq": 1071,
    "bus": {
     "id": "sbstc-burdwan-kolkata-14",
     "bus_name": "SBSTC Burdwan-Kolkata",
@@ -1920,7 +1920,7 @@
    }
   },
   {
-   "seq": 1073,
+   "seq": 1072,
    "bus": {
     "id": "sbstc-burdwan-kolkata-15",
     "bus_name": "SBSTC Burdwan-Kolkata",
@@ -1991,7 +1991,7 @@
    }
   },
   {
-   "seq": 1074,
+   "seq": 1073,
    "bus": {
     "id": "sbstc-burdwan-kolkata-16",
     "bus_name": "SBSTC Burdwan-Kolkata",
@@ -2062,7 +2062,7 @@
    }
   },
   {
-   "seq": 1075,
+   "seq": 1074,
    "bus": {
     "id": "sbstc-burdwan-kolkata-17",
     "bus_name": "SBSTC Burdwan-Kolkata",
@@ -2133,7 +2133,7 @@
    }
   },
   {
-   "seq": 1076,
+   "seq": 1075,
    "bus": {
     "id": "sbstc-burdwan-kolkata-18",
     "bus_name": "SBSTC Burdwan-Kolkata",
@@ -2204,7 +2204,7 @@
    }
   },
   {
-   "seq": 1077,
+   "seq": 1076,
    "bus": {
     "id": "sbstc-burdwan-kolkata-19",
     "bus_name": "SBSTC Burdwan-Kolkata",
@@ -2275,7 +2275,7 @@
    }
   },
   {
-   "seq": 1078,
+   "seq": 1077,
    "bus": {
     "id": "sbstc-burdwan-kolkata-20",
     "bus_name": "SBSTC Burdwan-Kolkata",
@@ -2346,7 +2346,7 @@
    }
   },
   {
-   "seq": 1079,
+   "seq": 1078,
    "bus": {
     "id": "sbstc-burdwan-kolkata-21",
     "bus_name": "SBSTC Burdwan-Kolkata",
@@ -2417,7 +2417,7 @@
    }
   },
   {
-   "seq": 1080,
+   "seq": 1079,
    "bus": {
     "id": "sbstc-burdwan-kolkata-22",
     "bus_name": "SBSTC Burdwan-Kolkata",
@@ -2488,7 +2488,7 @@
    }
   },
   {
-   "seq": 1081,
+   "seq": 1080,
    "bus": {
     "id": "sbstc-burdwan-kolkata-23",
     "bus_name": "SBSTC Burdwan-Kolkata",
@@ -2559,7 +2559,7 @@
    }
   },
   {
-   "seq": 1082,
+   "seq": 1081,
    "bus": {
     "id": "sbstc-kolkata-burdwan-0",
     "bus_name": "SBSTC Kolkata-Burdwan",
@@ -2630,7 +2630,7 @@
    }
   },
   {
-   "seq": 1083,
+   "seq": 1082,
    "bus": {
     "id": "sbstc-kolkata-burdwan-1",
     "bus_name": "SBSTC Kolkata-Burdwan",
@@ -2701,7 +2701,7 @@
    }
   },
   {
-   "seq": 1084,
+   "seq": 1083,
    "bus": {
     "id": "sbstc-kolkata-burdwan-2",
     "bus_name": "SBSTC Kolkata-Burdwan",
@@ -2772,7 +2772,7 @@
    }
   },
   {
-   "seq": 1085,
+   "seq": 1084,
    "bus": {
     "id": "sbstc-kolkata-burdwan-3",
     "bus_name": "SBSTC Kolkata-Burdwan",
@@ -2843,7 +2843,7 @@
    }
   },
   {
-   "seq": 1086,
+   "seq": 1085,
    "bus": {
     "id": "sbstc-kolkata-burdwan-4",
     "bus_name": "SBSTC Kolkata-Burdwan",
@@ -2914,7 +2914,7 @@
    }
   },
   {
-   "seq": 1087,
+   "seq": 1086,
    "bus": {
     "id": "sbstc-kolkata-burdwan-5",
     "bus_name": "SBSTC Kolkata-Burdwan",
@@ -2985,7 +2985,7 @@
    }
   },
   {
-   "seq": 1088,
+   "seq": 1087,
    "bus": {
     "id": "sbstc-kolkata-burdwan-6",
     "bus_name": "SBSTC Kolkata-Burdwan",
@@ -3056,7 +3056,7 @@
    }
   },
   {
-   "seq": 1089,
+   "seq": 1088,
    "bus": {
     "id": "sbstc-kolkata-burdwan-7",
     "bus_name": "SBSTC Kolkata-Burdwan",
@@ -3127,7 +3127,7 @@
    }
   },
   {
-   "seq": 1090,
+   "seq": 1089,
    "bus": {
     "id": "sbstc-kolkata-burdwan-8",
     "bus_name": "SBSTC Kolkata-Burdwan",
@@ -3198,7 +3198,7 @@
    }
   },
   {
-   "seq": 1091,
+   "seq": 1090,
    "bus": {
     "id": "sbstc-kolkata-burdwan-9",
     "bus_name": "SBSTC Kolkata-Burdwan",
@@ -3269,7 +3269,7 @@
    }
   },
   {
-   "seq": 1092,
+   "seq": 1091,
    "bus": {
     "id": "sbstc-kolkata-burdwan-10",
     "bus_name": "SBSTC Kolkata-Burdwan",
@@ -3340,7 +3340,7 @@
    }
   },
   {
-   "seq": 1093,
+   "seq": 1092,
    "bus": {
     "id": "sbstc-kolkata-burdwan-11",
     "bus_name": "SBSTC Kolkata-Burdwan",
@@ -3411,7 +3411,7 @@
    }
   },
   {
-   "seq": 1094,
+   "seq": 1093,
    "bus": {
     "id": "sbstc-kolkata-burdwan-12",
     "bus_name": "SBSTC Kolkata-Burdwan",
@@ -3482,7 +3482,7 @@
    }
   },
   {
-   "seq": 1095,
+   "seq": 1094,
    "bus": {
     "id": "sbstc-kolkata-burdwan-13",
     "bus_name": "SBSTC Kolkata-Burdwan",
@@ -3553,7 +3553,7 @@
    }
   },
   {
-   "seq": 1096,
+   "seq": 1095,
    "bus": {
     "id": "sbstc-kolkata-burdwan-14",
     "bus_name": "SBSTC Kolkata-Burdwan",
@@ -3624,7 +3624,7 @@
    }
   },
   {
-   "seq": 1097,
+   "seq": 1096,
    "bus": {
     "id": "sbstc-burdwan-karunamoyee-0",
     "bus_name": "SBSTC Burdwan-Karunamoyee",
@@ -3695,7 +3695,7 @@
    }
   },
   {
-   "seq": 1098,
+   "seq": 1097,
    "bus": {
     "id": "sbstc-burdwan-karunamoyee-1",
     "bus_name": "SBSTC Burdwan-Karunamoyee",
@@ -3766,7 +3766,7 @@
    }
   },
   {
-   "seq": 1099,
+   "seq": 1098,
    "bus": {
     "id": "sbstc-burdwan-karunamoyee-2",
     "bus_name": "SBSTC Burdwan-Karunamoyee",
@@ -3837,7 +3837,7 @@
    }
   },
   {
-   "seq": 1100,
+   "seq": 1099,
    "bus": {
     "id": "sbstc-burdwan-karunamoyee-3",
     "bus_name": "SBSTC Burdwan-Karunamoyee",
@@ -3908,7 +3908,7 @@
    }
   },
   {
-   "seq": 1101,
+   "seq": 1100,
    "bus": {
     "id": "sbstc-burdwan-karunamoyee-4",
     "bus_name": "SBSTC Burdwan-Karunamoyee",
@@ -3979,7 +3979,7 @@
    }
   },
   {
-   "seq": 1102,
+   "seq": 1101,
    "bus": {
     "id": "sbstc-burdwan-karunamoyee-5",
     "bus_name": "SBSTC Burdwan-Karunamoyee",
@@ -4050,7 +4050,7 @@
    }
   },
   {
-   "seq": 1103,
+   "seq": 1102,
    "bus": {
     "id": "sbstc-burdwan-karunamoyee-6",
     "bus_name": "SBSTC Burdwan-Karunamoyee",
@@ -4121,7 +4121,7 @@
    }
   },
   {
-   "seq": 1104,
+   "seq": 1103,
    "bus": {
     "id": "sbstc-burdwan-karunamoyee-7",
     "bus_name": "SBSTC Burdwan-Karunamoyee",
@@ -4192,7 +4192,7 @@
    }
   },
   {
-   "seq": 1105,
+   "seq": 1104,
    "bus": {
     "id": "sbstc-burdwan-karunamoyee-8",
     "bus_name": "SBSTC Burdwan-Karunamoyee",
@@ -4263,7 +4263,7 @@
    }
   },
   {
-   "seq": 1106,
+   "seq": 1105,
    "bus": {
     "id": "sbstc-burdwan-karunamoyee-9",
     "bus_name": "SBSTC Burdwan-Karunamoyee",
@@ -4334,7 +4334,7 @@
    }
   },
   {
-   "seq": 1107,
+   "seq": 1106,
    "bus": {
     "id": "sbstc-burdwan-karunamoyee-10",
     "bus_name": "SBSTC Burdwan-Karunamoyee",
@@ -4405,7 +4405,7 @@
    }
   },
   {
-   "seq": 1108,
+   "seq": 1107,
    "bus": {
     "id": "sbstc-burdwan-karunamoyee-11",
     "bus_name": "SBSTC Burdwan-Karunamoyee",
@@ -4476,7 +4476,7 @@
    }
   },
   {
-   "seq": 1109,
+   "seq": 1108,
    "bus": {
     "id": "sbstc-burdwan-karunamoyee-12",
     "bus_name": "SBSTC Burdwan-Karunamoyee",
@@ -4547,7 +4547,7 @@
    }
   },
   {
-   "seq": 1110,
+   "seq": 1109,
    "bus": {
     "id": "sbstc-burdwan-karunamoyee-13",
     "bus_name": "SBSTC Burdwan-Karunamoyee",
@@ -4618,7 +4618,7 @@
    }
   },
   {
-   "seq": 1111,
+   "seq": 1110,
    "bus": {
     "id": "sbstc-burdwan-karunamoyee-14",
     "bus_name": "SBSTC Burdwan-Karunamoyee",
@@ -4689,7 +4689,7 @@
    }
   },
   {
-   "seq": 1112,
+   "seq": 1111,
    "bus": {
     "id": "sbstc-burdwan-karunamoyee-15",
     "bus_name": "SBSTC Burdwan-Karunamoyee",
@@ -4760,7 +4760,7 @@
    }
   },
   {
-   "seq": 1113,
+   "seq": 1112,
    "bus": {
     "id": "sbstc-burdwan-karunamoyee-16",
     "bus_name": "SBSTC Burdwan-Karunamoyee",
@@ -4831,7 +4831,7 @@
    }
   },
   {
-   "seq": 1114,
+   "seq": 1113,
    "bus": {
     "id": "sbstc-burdwan-karunamoyee-17",
     "bus_name": "SBSTC Burdwan-Karunamoyee",
@@ -4902,7 +4902,7 @@
    }
   },
   {
-   "seq": 1115,
+   "seq": 1114,
    "bus": {
     "id": "sbstc-burdwan-karunamoyee-18",
     "bus_name": "SBSTC Burdwan-Karunamoyee",
@@ -4973,7 +4973,7 @@
    }
   },
   {
-   "seq": 1116,
+   "seq": 1115,
    "bus": {
     "id": "sbstc-burdwan-karunamoyee-19",
     "bus_name": "SBSTC Burdwan-Karunamoyee",
@@ -5044,7 +5044,7 @@
    }
   },
   {
-   "seq": 1117,
+   "seq": 1116,
    "bus": {
     "id": "sbstc-karunamoyee-burdwan-0",
     "bus_name": "SBSTC Karunamoyee-Burdwan",
@@ -5115,7 +5115,7 @@
    }
   },
   {
-   "seq": 1118,
+   "seq": 1117,
    "bus": {
     "id": "sbstc-karunamoyee-burdwan-1",
     "bus_name": "SBSTC Karunamoyee-Burdwan",
@@ -5186,7 +5186,7 @@
    }
   },
   {
-   "seq": 1119,
+   "seq": 1118,
    "bus": {
     "id": "sbstc-karunamoyee-burdwan-2",
     "bus_name": "SBSTC Karunamoyee-Burdwan",
@@ -5257,7 +5257,7 @@
    }
   },
   {
-   "seq": 1120,
+   "seq": 1119,
    "bus": {
     "id": "sbstc-karunamoyee-burdwan-3",
     "bus_name": "SBSTC Karunamoyee-Burdwan",
@@ -5328,7 +5328,7 @@
    }
   },
   {
-   "seq": 1121,
+   "seq": 1120,
    "bus": {
     "id": "sbstc-karunamoyee-burdwan-4",
     "bus_name": "SBSTC Karunamoyee-Burdwan",
@@ -5399,7 +5399,7 @@
    }
   },
   {
-   "seq": 1122,
+   "seq": 1121,
    "bus": {
     "id": "sbstc-karunamoyee-burdwan-5",
     "bus_name": "SBSTC Karunamoyee-Burdwan",
@@ -5470,7 +5470,7 @@
    }
   },
   {
-   "seq": 1123,
+   "seq": 1122,
    "bus": {
     "id": "sbstc-karunamoyee-burdwan-6",
     "bus_name": "SBSTC Karunamoyee-Burdwan",
@@ -5541,7 +5541,7 @@
    }
   },
   {
-   "seq": 1124,
+   "seq": 1123,
    "bus": {
     "id": "sbstc-karunamoyee-burdwan-7",
     "bus_name": "SBSTC Karunamoyee-Burdwan",
@@ -5612,7 +5612,7 @@
    }
   },
   {
-   "seq": 1125,
+   "seq": 1124,
    "bus": {
     "id": "sbstc-karunamoyee-burdwan-8",
     "bus_name": "SBSTC Karunamoyee-Burdwan",
@@ -5683,7 +5683,7 @@
    }
   },
   {
-   "seq": 1126,
+   "seq": 1125,
    "bus": {
     "id": "sbstc-karunamoyee-burdwan-9",
     "bus_name": "SBSTC Karunamoyee-Burdwan",
@@ -5754,7 +5754,7 @@
    }
   },
   {
-   "seq": 1127,
+   "seq": 1126,
    "bus": {
     "id": "sbstc-karunamoyee-burdwan-10",
     "bus_name": "SBSTC Karunamoyee-Burdwan",
@@ -5825,7 +5825,7 @@
    }
   },
   {
-   "seq": 1128,
+   "seq": 1127,
    "bus": {
     "id": "sbstc-karunamoyee-burdwan-11",
     "bus_name": "SBSTC Karunamoyee-Burdwan",
@@ -5896,7 +5896,7 @@
    }
   },
   {
-   "seq": 1129,
+   "seq": 1128,
    "bus": {
     "id": "sbstc-karunamoyee-burdwan-12",
     "bus_name": "SBSTC Karunamoyee-Burdwan",
@@ -5967,7 +5967,7 @@
    }
   },
   {
-   "seq": 1130,
+   "seq": 1129,
    "bus": {
     "id": "sbstc-karunamoyee-burdwan-13",
     "bus_name": "SBSTC Karunamoyee-Burdwan",
@@ -6038,7 +6038,7 @@
    }
   },
   {
-   "seq": 1131,
+   "seq": 1130,
    "bus": {
     "id": "sbstc-burdwan-kolkata-a-c-0",
     "bus_name": "SBSTC Burdwan-Kolkata A.C (AC)",
@@ -6109,7 +6109,7 @@
    }
   },
   {
-   "seq": 1132,
+   "seq": 1131,
    "bus": {
     "id": "sbstc-burdwan-kolkata-a-c-1",
     "bus_name": "SBSTC Burdwan-Kolkata A.C (AC)",
@@ -6180,7 +6180,7 @@
    }
   },
   {
-   "seq": 1133,
+   "seq": 1132,
    "bus": {
     "id": "sbstc-burdwan-kolkata-a-c-2",
     "bus_name": "SBSTC Burdwan-Kolkata A.C (AC)",
@@ -6251,7 +6251,7 @@
    }
   },
   {
-   "seq": 1134,
+   "seq": 1133,
    "bus": {
     "id": "sbstc-burdwan-kolkata-a-c-3",
     "bus_name": "SBSTC Burdwan-Kolkata A.C (AC)",
@@ -6322,7 +6322,7 @@
    }
   },
   {
-   "seq": 1135,
+   "seq": 1134,
    "bus": {
     "id": "sbstc-burdwan-kolkata-a-c-4",
     "bus_name": "SBSTC Burdwan-Kolkata A.C (AC)",
@@ -6393,7 +6393,7 @@
    }
   },
   {
-   "seq": 1136,
+   "seq": 1135,
    "bus": {
     "id": "sbstc-burdwan-kolkata-a-c-5",
     "bus_name": "SBSTC Burdwan-Kolkata A.C (AC)",
@@ -6464,7 +6464,7 @@
    }
   },
   {
-   "seq": 1137,
+   "seq": 1136,
    "bus": {
     "id": "sbstc-kolkata-a-c-burdwan-0",
     "bus_name": "SBSTC Kolkata A.C-Burdwan (AC)",
@@ -6535,7 +6535,7 @@
    }
   },
   {
-   "seq": 1138,
+   "seq": 1137,
    "bus": {
     "id": "sbstc-kolkata-a-c-burdwan-1",
     "bus_name": "SBSTC Kolkata A.C-Burdwan (AC)",
@@ -6606,7 +6606,7 @@
    }
   },
   {
-   "seq": 1139,
+   "seq": 1138,
    "bus": {
     "id": "sbstc-kolkata-a-c-burdwan-2",
     "bus_name": "SBSTC Kolkata A.C-Burdwan (AC)",
@@ -6677,7 +6677,7 @@
    }
   },
   {
-   "seq": 1140,
+   "seq": 1139,
    "bus": {
     "id": "sbstc-kolkata-a-c-burdwan-3",
     "bus_name": "SBSTC Kolkata A.C-Burdwan (AC)",
@@ -6748,7 +6748,7 @@
    }
   },
   {
-   "seq": 1141,
+   "seq": 1140,
    "bus": {
     "id": "sbstc-kolkata-a-c-burdwan-4",
     "bus_name": "SBSTC Kolkata A.C-Burdwan (AC)",
@@ -6819,7 +6819,7 @@
    }
   },
   {
-   "seq": 1142,
+   "seq": 1141,
    "bus": {
     "id": "sbstc-kolkata-a-c-burdwan-5",
     "bus_name": "SBSTC Kolkata A.C-Burdwan (AC)",
@@ -6890,7 +6890,7 @@
    }
   },
   {
-   "seq": 1143,
+   "seq": 1142,
    "bus": {
     "id": "sbstc-burdwan-kandra-0",
     "bus_name": "SBSTC Burdwan-Kandra",
@@ -6934,7 +6934,7 @@
    }
   },
   {
-   "seq": 1144,
+   "seq": 1143,
    "bus": {
     "id": "sbstc-burdwan-kandra-1",
     "bus_name": "SBSTC Burdwan-Kandra",
@@ -6978,7 +6978,7 @@
    }
   },
   {
-   "seq": 1145,
+   "seq": 1144,
    "bus": {
     "id": "sbstc-kandra-burdwan-0",
     "bus_name": "SBSTC Kandra-Burdwan",
@@ -7022,7 +7022,7 @@
    }
   },
   {
-   "seq": 1146,
+   "seq": 1145,
    "bus": {
     "id": "sbstc-kandra-burdwan-1",
     "bus_name": "SBSTC Kandra-Burdwan",
@@ -7066,7 +7066,7 @@
    }
   },
   {
-   "seq": 1147,
+   "seq": 1146,
    "bus": {
     "id": "sbstc-burdwan-nagar-0",
     "bus_name": "SBSTC Burdwan-Nagar",
@@ -7110,7 +7110,7 @@
    }
   },
   {
-   "seq": 1148,
+   "seq": 1147,
    "bus": {
     "id": "sbstc-nagar-burdwan-0",
     "bus_name": "SBSTC Nagar-Burdwan",
@@ -7154,7 +7154,7 @@
    }
   },
   {
-   "seq": 1149,
+   "seq": 1148,
    "bus": {
     "id": "sbstc-nabadwip-digha-0",
     "bus_name": "SBSTC Nabadwip-Digha",
@@ -7205,7 +7205,7 @@
    }
   },
   {
-   "seq": 1150,
+   "seq": 1149,
    "bus": {
     "id": "sbstc-digha-nabadwip-0",
     "bus_name": "SBSTC Digha-Nabadwip",
@@ -7256,7 +7256,7 @@
    }
   },
   {
-   "seq": 1151,
+   "seq": 1150,
    "bus": {
     "id": "sbstc-kalna-kolkata-0",
     "bus_name": "SBSTC Kalna-Kolkata",
@@ -7327,7 +7327,7 @@
    }
   },
   {
-   "seq": 1152,
+   "seq": 1151,
    "bus": {
     "id": "sbstc-kolkata-kalna-0",
     "bus_name": "SBSTC Kolkata-Kalna",
@@ -7398,7 +7398,7 @@
    }
   },
   {
-   "seq": 1153,
+   "seq": 1152,
    "bus": {
     "id": "sbstc-asansol-kolkata-0",
     "bus_name": "SBSTC Asansol-Kolkata",
@@ -7499,7 +7499,7 @@
    }
   },
   {
-   "seq": 1154,
+   "seq": 1153,
    "bus": {
     "id": "sbstc-asansol-kolkata-1",
     "bus_name": "SBSTC Asansol-Kolkata",
@@ -7600,7 +7600,7 @@
    }
   },
   {
-   "seq": 1155,
+   "seq": 1154,
    "bus": {
     "id": "sbstc-asansol-kolkata-2",
     "bus_name": "SBSTC Asansol-Kolkata",
@@ -7701,7 +7701,7 @@
    }
   },
   {
-   "seq": 1156,
+   "seq": 1155,
    "bus": {
     "id": "sbstc-asansol-kolkata-3",
     "bus_name": "SBSTC Asansol-Kolkata",
@@ -7802,7 +7802,7 @@
    }
   },
   {
-   "seq": 1157,
+   "seq": 1156,
    "bus": {
     "id": "sbstc-asansol-kolkata-4",
     "bus_name": "SBSTC Asansol-Kolkata",
@@ -7903,7 +7903,7 @@
    }
   },
   {
-   "seq": 1158,
+   "seq": 1157,
    "bus": {
     "id": "sbstc-asansol-kolkata-5",
     "bus_name": "SBSTC Asansol-Kolkata",
@@ -8004,7 +8004,7 @@
    }
   },
   {
-   "seq": 1159,
+   "seq": 1158,
    "bus": {
     "id": "sbstc-asansol-kolkata-6",
     "bus_name": "SBSTC Asansol-Kolkata",
@@ -8105,7 +8105,7 @@
    }
   },
   {
-   "seq": 1160,
+   "seq": 1159,
    "bus": {
     "id": "sbstc-asansol-kolkata-7",
     "bus_name": "SBSTC Asansol-Kolkata",
@@ -8206,7 +8206,7 @@
    }
   },
   {
-   "seq": 1161,
+   "seq": 1160,
    "bus": {
     "id": "sbstc-kolkata-asansol-0",
     "bus_name": "SBSTC Kolkata-Asansol",
@@ -8307,7 +8307,7 @@
    }
   },
   {
-   "seq": 1162,
+   "seq": 1161,
    "bus": {
     "id": "sbstc-kolkata-asansol-1",
     "bus_name": "SBSTC Kolkata-Asansol",
@@ -8408,7 +8408,7 @@
    }
   },
   {
-   "seq": 1163,
+   "seq": 1162,
    "bus": {
     "id": "sbstc-kolkata-asansol-2",
     "bus_name": "SBSTC Kolkata-Asansol",
@@ -8509,7 +8509,7 @@
    }
   },
   {
-   "seq": 1164,
+   "seq": 1163,
    "bus": {
     "id": "sbstc-kolkata-asansol-3",
     "bus_name": "SBSTC Kolkata-Asansol",
@@ -8610,7 +8610,7 @@
    }
   },
   {
-   "seq": 1165,
+   "seq": 1164,
    "bus": {
     "id": "sbstc-kolkata-asansol-4",
     "bus_name": "SBSTC Kolkata-Asansol",
@@ -8711,7 +8711,7 @@
    }
   },
   {
-   "seq": 1166,
+   "seq": 1165,
    "bus": {
     "id": "sbstc-kolkata-asansol-5",
     "bus_name": "SBSTC Kolkata-Asansol",
@@ -8812,7 +8812,7 @@
    }
   },
   {
-   "seq": 1167,
+   "seq": 1166,
    "bus": {
     "id": "sbstc-kolkata-asansol-6",
     "bus_name": "SBSTC Kolkata-Asansol",
@@ -8913,7 +8913,7 @@
    }
   },
   {
-   "seq": 1168,
+   "seq": 1167,
    "bus": {
     "id": "sbstc-kolkata-asansol-7",
     "bus_name": "SBSTC Kolkata-Asansol",
@@ -9014,7 +9014,7 @@
    }
   },
   {
-   "seq": 1169,
+   "seq": 1168,
    "bus": {
     "id": "sbstc-asansol-karunamoyee-0",
     "bus_name": "SBSTC Asansol-Karunamoyee",
@@ -9091,7 +9091,7 @@
    }
   },
   {
-   "seq": 1170,
+   "seq": 1169,
    "bus": {
     "id": "sbstc-asansol-karunamoyee-1",
     "bus_name": "SBSTC Asansol-Karunamoyee",
@@ -9168,7 +9168,7 @@
    }
   },
   {
-   "seq": 1171,
+   "seq": 1170,
    "bus": {
     "id": "sbstc-asansol-karunamoyee-2",
     "bus_name": "SBSTC Asansol-Karunamoyee",
@@ -9245,7 +9245,7 @@
    }
   },
   {
-   "seq": 1172,
+   "seq": 1171,
    "bus": {
     "id": "sbstc-asansol-karunamoyee-3",
     "bus_name": "SBSTC Asansol-Karunamoyee",
@@ -9322,7 +9322,7 @@
    }
   },
   {
-   "seq": 1173,
+   "seq": 1172,
    "bus": {
     "id": "sbstc-asansol-karunamoyee-4",
     "bus_name": "SBSTC Asansol-Karunamoyee",
@@ -9399,7 +9399,7 @@
    }
   },
   {
-   "seq": 1174,
+   "seq": 1173,
    "bus": {
     "id": "sbstc-asansol-karunamoyee-5",
     "bus_name": "SBSTC Asansol-Karunamoyee",
@@ -9476,7 +9476,7 @@
    }
   },
   {
-   "seq": 1175,
+   "seq": 1174,
    "bus": {
     "id": "sbstc-karunamoyee-asansol-0",
     "bus_name": "SBSTC Karunamoyee-Asansol",
@@ -9553,7 +9553,7 @@
    }
   },
   {
-   "seq": 1176,
+   "seq": 1175,
    "bus": {
     "id": "sbstc-karunamoyee-asansol-1",
     "bus_name": "SBSTC Karunamoyee-Asansol",
@@ -9630,7 +9630,7 @@
    }
   },
   {
-   "seq": 1177,
+   "seq": 1176,
    "bus": {
     "id": "sbstc-karunamoyee-asansol-2",
     "bus_name": "SBSTC Karunamoyee-Asansol",
@@ -9707,7 +9707,7 @@
    }
   },
   {
-   "seq": 1178,
+   "seq": 1177,
    "bus": {
     "id": "sbstc-karunamoyee-asansol-3",
     "bus_name": "SBSTC Karunamoyee-Asansol",
@@ -9784,7 +9784,7 @@
    }
   },
   {
-   "seq": 1179,
+   "seq": 1178,
    "bus": {
     "id": "sbstc-karunamoyee-asansol-4",
     "bus_name": "SBSTC Karunamoyee-Asansol",
@@ -9861,7 +9861,7 @@
    }
   },
   {
-   "seq": 1180,
+   "seq": 1179,
    "bus": {
     "id": "sbstc-karunamoyee-asansol-5",
     "bus_name": "SBSTC Karunamoyee-Asansol",
@@ -9938,7 +9938,7 @@
    }
   },
   {
-   "seq": 1181,
+   "seq": 1180,
    "bus": {
     "id": "sbstc-asansol-diamond-0",
     "bus_name": "SBSTC Asansol-Diamond",
@@ -10003,7 +10003,7 @@
    }
   },
   {
-   "seq": 1182,
+   "seq": 1181,
    "bus": {
     "id": "sbstc-diamond-asansol-0",
     "bus_name": "SBSTC Diamond-Asansol",
@@ -10068,7 +10068,7 @@
    }
   },
   {
-   "seq": 1183,
+   "seq": 1182,
    "bus": {
     "id": "sbstc-bankura-kolkata-0",
     "bus_name": "SBSTC Bankura-Kolkata",
@@ -10189,7 +10189,7 @@
    }
   },
   {
-   "seq": 1184,
+   "seq": 1183,
    "bus": {
     "id": "sbstc-bankura-kolkata-1",
     "bus_name": "SBSTC Bankura-Kolkata",
@@ -10310,7 +10310,7 @@
    }
   },
   {
-   "seq": 1185,
+   "seq": 1184,
    "bus": {
     "id": "sbstc-kolkata-bankura-0",
     "bus_name": "SBSTC Kolkata-Bankura",
@@ -10431,7 +10431,7 @@
    }
   },
   {
-   "seq": 1186,
+   "seq": 1185,
    "bus": {
     "id": "sbstc-kolkata-bankura-1",
     "bus_name": "SBSTC Kolkata-Bankura",
@@ -10552,7 +10552,7 @@
    }
   },
   {
-   "seq": 1187,
+   "seq": 1186,
    "bus": {
     "id": "sbstc-bankura-karunamoyee-0",
     "bus_name": "SBSTC Bankura-Karunamoyee",
@@ -10623,7 +10623,7 @@
    }
   },
   {
-   "seq": 1188,
+   "seq": 1187,
    "bus": {
     "id": "sbstc-bankura-karunamoyee-1",
     "bus_name": "SBSTC Bankura-Karunamoyee",
@@ -10694,7 +10694,7 @@
    }
   },
   {
-   "seq": 1189,
+   "seq": 1188,
    "bus": {
     "id": "sbstc-bankura-karunamoyee-2",
     "bus_name": "SBSTC Bankura-Karunamoyee (NH 1)",
@@ -10765,7 +10765,7 @@
    }
   },
   {
-   "seq": 1190,
+   "seq": 1189,
    "bus": {
     "id": "sbstc-bankura-karunamoyee-3",
     "bus_name": "SBSTC Bankura-Karunamoyee (NH 2)",
@@ -10836,7 +10836,7 @@
    }
   },
   {
-   "seq": 1191,
+   "seq": 1190,
    "bus": {
     "id": "sbstc-bankura-karunamoyee-4",
     "bus_name": "SBSTC Bankura-Karunamoyee (NH 3)",
@@ -10907,7 +10907,7 @@
    }
   },
   {
-   "seq": 1192,
+   "seq": 1191,
    "bus": {
     "id": "sbstc-karunamoyee-bankura-0",
     "bus_name": "SBSTC Karunamoyee-Bankura",
@@ -10978,7 +10978,7 @@
    }
   },
   {
-   "seq": 1193,
+   "seq": 1192,
    "bus": {
     "id": "sbstc-karunamoyee-bankura-1",
     "bus_name": "SBSTC Karunamoyee-Bankura",
@@ -11049,7 +11049,7 @@
    }
   },
   {
-   "seq": 1194,
+   "seq": 1193,
    "bus": {
     "id": "sbstc-karunamoyee-bankura-2",
     "bus_name": "SBSTC Karunamoyee-Bankura",
@@ -11120,7 +11120,7 @@
    }
   },
   {
-   "seq": 1195,
+   "seq": 1194,
    "bus": {
     "id": "sbstc-karunamoyee-bankura-3",
     "bus_name": "SBSTC Karunamoyee-Bankura",
@@ -11191,7 +11191,7 @@
    }
   },
   {
-   "seq": 1196,
+   "seq": 1195,
    "bus": {
     "id": "sbstc-karunamoyee-bankura-4",
     "bus_name": "SBSTC Karunamoyee-Bankura",
@@ -11262,7 +11262,7 @@
    }
   },
   {
-   "seq": 1197,
+   "seq": 1196,
    "bus": {
     "id": "sbstc-purulia-kolkata-0",
     "bus_name": "SBSTC LALMATI EXPRESS",
@@ -11418,7 +11418,7 @@
    }
   },
   {
-   "seq": 1198,
+   "seq": 1197,
    "bus": {
     "id": "sbstc-purulia-kolkata-1",
     "bus_name": "SBSTC Purulia-Kolkata",
@@ -11462,7 +11462,7 @@
    }
   },
   {
-   "seq": 1199,
+   "seq": 1198,
    "bus": {
     "id": "sbstc-purulia-kolkata-2",
     "bus_name": "SBSTC Purulia-Kolkata",
@@ -11506,7 +11506,7 @@
    }
   },
   {
-   "seq": 1200,
+   "seq": 1199,
    "bus": {
     "id": "sbstc-purulia-kolkata-3",
     "bus_name": "SBSTC Purulia-Kolkata",
@@ -11550,7 +11550,7 @@
    }
   },
   {
-   "seq": 1201,
+   "seq": 1200,
    "bus": {
     "id": "sbstc-kolkata-purulia-1",
     "bus_name": "SBSTC Kolkata-Purulia",
@@ -11594,7 +11594,7 @@
    }
   },
   {
-   "seq": 1202,
+   "seq": 1201,
    "bus": {
     "id": "sbstc-kolkata-purulia-2",
     "bus_name": "SBSTC Kolkata-Purulia",
@@ -11638,7 +11638,7 @@
    }
   },
   {
-   "seq": 1203,
+   "seq": 1202,
    "bus": {
     "id": "sbstc-kolkata-purulia-3",
     "bus_name": "SBSTC Kolkata-Purulia",
@@ -11682,7 +11682,7 @@
    }
   },
   {
-   "seq": 1204,
+   "seq": 1203,
    "bus": {
     "id": "sbstc-durgapur-habra-0",
     "bus_name": "SBSTC Durgapur-Habra",
@@ -11726,7 +11726,7 @@
    }
   },
   {
-   "seq": 1205,
+   "seq": 1204,
    "bus": {
     "id": "sbstc-habra-durgapur-0",
     "bus_name": "SBSTC Habra-Durgapur",
@@ -11771,7 +11771,7 @@
    }
   },
   {
-   "seq": 1206,
+   "seq": 1205,
    "bus": {
     "id": "sbstc-habra-durgapur-1",
     "bus_name": "SBSTC Habra-Durgapur",
@@ -11816,7 +11816,7 @@
    }
   },
   {
-   "seq": 1207,
+   "seq": 1206,
    "bus": {
     "id": "sbstc-durgapur-kolkata-0",
     "bus_name": "SBSTC Durgapur-Kolkata",
@@ -11917,7 +11917,7 @@
    }
   },
   {
-   "seq": 1208,
+   "seq": 1207,
    "bus": {
     "id": "sbstc-durgapur-kolkata-1",
     "bus_name": "SBSTC Durgapur-Kolkata",
@@ -12018,7 +12018,7 @@
    }
   },
   {
-   "seq": 1209,
+   "seq": 1208,
    "bus": {
     "id": "sbstc-durgapur-kolkata-2",
     "bus_name": "SBSTC Durgapur-Kolkata",
@@ -12119,7 +12119,7 @@
    }
   },
   {
-   "seq": 1210,
+   "seq": 1209,
    "bus": {
     "id": "sbstc-durgapur-kolkata-3",
     "bus_name": "SBSTC Durgapur-Kolkata",
@@ -12220,7 +12220,7 @@
    }
   },
   {
-   "seq": 1211,
+   "seq": 1210,
    "bus": {
     "id": "sbstc-durgapur-kolkata-4",
     "bus_name": "SBSTC Durgapur-Kolkata",
@@ -12321,7 +12321,7 @@
    }
   },
   {
-   "seq": 1212,
+   "seq": 1211,
    "bus": {
     "id": "sbstc-durgapur-kolkata-5",
     "bus_name": "SBSTC Durgapur-Kolkata",
@@ -12422,7 +12422,7 @@
    }
   },
   {
-   "seq": 1213,
+   "seq": 1212,
    "bus": {
     "id": "sbstc-durgapur-kolkata-6",
     "bus_name": "SBSTC Durgapur-Kolkata",
@@ -12523,7 +12523,7 @@
    }
   },
   {
-   "seq": 1214,
+   "seq": 1213,
    "bus": {
     "id": "sbstc-durgapur-kolkata-7",
     "bus_name": "SBSTC Durgapur-Kolkata",
@@ -12624,7 +12624,7 @@
    }
   },
   {
-   "seq": 1215,
+   "seq": 1214,
    "bus": {
     "id": "sbstc-durgapur-kolkata-8",
     "bus_name": "SBSTC Durgapur-Kolkata",
@@ -12725,7 +12725,7 @@
    }
   },
   {
-   "seq": 1216,
+   "seq": 1215,
    "bus": {
     "id": "sbstc-durgapur-kolkata-9",
     "bus_name": "SBSTC Durgapur-Kolkata",
@@ -12826,7 +12826,7 @@
    }
   },
   {
-   "seq": 1217,
+   "seq": 1216,
    "bus": {
     "id": "sbstc-durgapur-kolkata-10",
     "bus_name": "SBSTC Durgapur-Kolkata",
@@ -12927,7 +12927,7 @@
    }
   },
   {
-   "seq": 1218,
+   "seq": 1217,
    "bus": {
     "id": "sbstc-durgapur-kolkata-11",
     "bus_name": "SBSTC Durgapur-Kolkata",
@@ -13028,7 +13028,7 @@
    }
   },
   {
-   "seq": 1219,
+   "seq": 1218,
    "bus": {
     "id": "sbstc-kolkata-durgapur-0",
     "bus_name": "SBSTC Kolkata-Durgapur",
@@ -13129,7 +13129,7 @@
    }
   },
   {
-   "seq": 1220,
+   "seq": 1219,
    "bus": {
     "id": "sbstc-kolkata-durgapur-1",
     "bus_name": "SBSTC Kolkata-Durgapur",
@@ -13230,7 +13230,7 @@
    }
   },
   {
-   "seq": 1221,
+   "seq": 1220,
    "bus": {
     "id": "sbstc-kolkata-durgapur-2",
     "bus_name": "SBSTC Kolkata-Durgapur",
@@ -13331,7 +13331,7 @@
    }
   },
   {
-   "seq": 1222,
+   "seq": 1221,
    "bus": {
     "id": "sbstc-kolkata-durgapur-3",
     "bus_name": "SBSTC Kolkata-Durgapur",
@@ -13432,7 +13432,7 @@
    }
   },
   {
-   "seq": 1223,
+   "seq": 1222,
    "bus": {
     "id": "sbstc-kolkata-durgapur-4",
     "bus_name": "SBSTC Kolkata-Durgapur",
@@ -13533,7 +13533,7 @@
    }
   },
   {
-   "seq": 1224,
+   "seq": 1223,
    "bus": {
     "id": "sbstc-kolkata-durgapur-5",
     "bus_name": "SBSTC Kolkata-Durgapur",
@@ -13634,7 +13634,7 @@
    }
   },
   {
-   "seq": 1225,
+   "seq": 1224,
    "bus": {
     "id": "sbstc-kolkata-durgapur-6",
     "bus_name": "SBSTC Kolkata-Durgapur",
@@ -13735,7 +13735,7 @@
    }
   },
   {
-   "seq": 1226,
+   "seq": 1225,
    "bus": {
     "id": "sbstc-kolkata-durgapur-7",
     "bus_name": "SBSTC Kolkata-Durgapur",
@@ -13836,7 +13836,7 @@
    }
   },
   {
-   "seq": 1227,
+   "seq": 1226,
    "bus": {
     "id": "sbstc-kolkata-durgapur-8",
     "bus_name": "SBSTC Kolkata-Durgapur",
@@ -13937,7 +13937,7 @@
    }
   },
   {
-   "seq": 1228,
+   "seq": 1227,
    "bus": {
     "id": "sbstc-kolkata-durgapur-9",
     "bus_name": "SBSTC Kolkata-Durgapur",
@@ -14038,7 +14038,7 @@
    }
   },
   {
-   "seq": 1229,
+   "seq": 1228,
    "bus": {
     "id": "sbstc-kolkata-durgapur-10",
     "bus_name": "SBSTC Kolkata-Durgapur",
@@ -14139,7 +14139,7 @@
    }
   },
   {
-   "seq": 1230,
+   "seq": 1229,
    "bus": {
     "id": "sbstc-kolkata-durgapur-11",
     "bus_name": "SBSTC Kolkata-Durgapur",
@@ -14240,7 +14240,7 @@
    }
   },
   {
-   "seq": 1231,
+   "seq": 1230,
    "bus": {
     "id": "sbstc-durgapur-karunamoyee-0",
     "bus_name": "SBSTC Durgapur-Karunamoyee",
@@ -14311,7 +14311,7 @@
    }
   },
   {
-   "seq": 1232,
+   "seq": 1231,
    "bus": {
     "id": "sbstc-durgapur-karunamoyee-1",
     "bus_name": "SBSTC Durgapur-Karunamoyee",
@@ -14382,7 +14382,7 @@
    }
   },
   {
-   "seq": 1233,
+   "seq": 1232,
    "bus": {
     "id": "sbstc-durgapur-karunamoyee-2",
     "bus_name": "SBSTC Durgapur-Karunamoyee",
@@ -14453,7 +14453,7 @@
    }
   },
   {
-   "seq": 1234,
+   "seq": 1233,
    "bus": {
     "id": "sbstc-durgapur-karunamoyee-3",
     "bus_name": "SBSTC Durgapur-Karunamoyee",
@@ -14524,7 +14524,7 @@
    }
   },
   {
-   "seq": 1235,
+   "seq": 1234,
    "bus": {
     "id": "sbstc-karunamoyee-durgapur-0",
     "bus_name": "SBSTC Karunamoyee-Durgapur",
@@ -14595,7 +14595,7 @@
    }
   },
   {
-   "seq": 1236,
+   "seq": 1235,
    "bus": {
     "id": "sbstc-karunamoyee-durgapur-1",
     "bus_name": "SBSTC Karunamoyee-Durgapur",
@@ -14666,7 +14666,7 @@
    }
   },
   {
-   "seq": 1237,
+   "seq": 1236,
    "bus": {
     "id": "sbstc-karunamoyee-durgapur-2",
     "bus_name": "SBSTC Karunamoyee-Durgapur",
@@ -14737,7 +14737,7 @@
    }
   },
   {
-   "seq": 1238,
+   "seq": 1237,
    "bus": {
     "id": "sbstc-karunamoyee-durgapur-3",
     "bus_name": "SBSTC Karunamoyee-Durgapur",
@@ -14808,7 +14808,7 @@
    }
   },
   {
-   "seq": 1239,
+   "seq": 1238,
    "bus": {
     "id": "sbstc-kolkata-bishnupur-0",
     "bus_name": "SBSTC Kolkata-Bishnupur",
@@ -14852,7 +14852,7 @@
    }
   },
   {
-   "seq": 1240,
+   "seq": 1239,
    "bus": {
     "id": "sbstc-bishnupur-kolkata-0",
     "bus_name": "SBSTC Bishnupur-Kolkata",
@@ -14896,7 +14896,7 @@
    }
   },
   {
-   "seq": 1241,
+   "seq": 1240,
    "bus": {
     "id": "sbstc-kolkata-khatra-0",
     "bus_name": "SBSTC Kolkata-Khatra",
@@ -14940,7 +14940,7 @@
    }
   },
   {
-   "seq": 1242,
+   "seq": 1241,
    "bus": {
     "id": "sbstc-khatra-kolkata-0",
     "bus_name": "SBSTC Khatra-Kolkata",
@@ -14984,7 +14984,7 @@
    }
   },
   {
-   "seq": 1243,
+   "seq": 1242,
    "bus": {
     "id": "sbstc-arambag-kolkata-0",
     "bus_name": "SBSTC Arambag-Kolkata",
@@ -15067,7 +15067,7 @@
    }
   },
   {
-   "seq": 1244,
+   "seq": 1243,
    "bus": {
     "id": "sbstc-arambag-kolkata-1",
     "bus_name": "SBSTC Arambag-Kolkata",
@@ -15150,7 +15150,7 @@
    }
   },
   {
-   "seq": 1245,
+   "seq": 1244,
    "bus": {
     "id": "sbstc-arambag-kolkata-2",
     "bus_name": "SBSTC Arambag-Kolkata",
@@ -15233,7 +15233,7 @@
    }
   },
   {
-   "seq": 1246,
+   "seq": 1245,
    "bus": {
     "id": "sbstc-arambag-kolkata-3",
     "bus_name": "SBSTC Arambag-Kolkata",
@@ -15316,7 +15316,7 @@
    }
   },
   {
-   "seq": 1247,
+   "seq": 1246,
    "bus": {
     "id": "sbstc-arambag-kolkata-4",
     "bus_name": "SBSTC Arambag-Kolkata",
@@ -15399,7 +15399,7 @@
    }
   },
   {
-   "seq": 1248,
+   "seq": 1247,
    "bus": {
     "id": "sbstc-arambag-kolkata-5",
     "bus_name": "SBSTC Arambag-Kolkata",
@@ -15482,7 +15482,7 @@
    }
   },
   {
-   "seq": 1249,
+   "seq": 1248,
    "bus": {
     "id": "sbstc-kolkata-arambag-0",
     "bus_name": "SBSTC Kolkata-Arambag",
@@ -15565,7 +15565,7 @@
    }
   },
   {
-   "seq": 1250,
+   "seq": 1249,
    "bus": {
     "id": "sbstc-kolkata-arambag-1",
     "bus_name": "SBSTC Kolkata-Arambag",
@@ -15648,7 +15648,7 @@
    }
   },
   {
-   "seq": 1251,
+   "seq": 1250,
    "bus": {
     "id": "sbstc-kolkata-arambag-2",
     "bus_name": "SBSTC Kolkata-Arambag",
@@ -15731,7 +15731,7 @@
    }
   },
   {
-   "seq": 1252,
+   "seq": 1251,
    "bus": {
     "id": "sbstc-kolkata-arambag-3",
     "bus_name": "SBSTC Kolkata-Arambag",
@@ -15814,7 +15814,7 @@
    }
   },
   {
-   "seq": 1253,
+   "seq": 1252,
    "bus": {
     "id": "sbstc-kolkata-arambag-4",
     "bus_name": "SBSTC Kolkata-Arambag",
@@ -15897,7 +15897,7 @@
    }
   },
   {
-   "seq": 1254,
+   "seq": 1253,
    "bus": {
     "id": "sbstc-kolkata-arambag-5",
     "bus_name": "SBSTC Kolkata-Arambag",
@@ -15980,7 +15980,7 @@
    }
   },
   {
-   "seq": 1255,
+   "seq": 1254,
    "bus": {
     "id": "sbstc-kolkata-asansol-8",
     "bus_name": "SBSTC Kolkata-Asansol",
@@ -16081,7 +16081,7 @@
    }
   },
   {
-   "seq": 1256,
+   "seq": 1255,
    "bus": {
     "id": "sbstc-kolkata-asansol-9",
     "bus_name": "SBSTC Kolkata-Asansol",
@@ -16182,7 +16182,7 @@
    }
   },
   {
-   "seq": 1257,
+   "seq": 1256,
    "bus": {
     "id": "sbstc-kolkata-asansol-10",
     "bus_name": "SBSTC Kolkata-Asansol",
@@ -16283,7 +16283,7 @@
    }
   },
   {
-   "seq": 1258,
+   "seq": 1257,
    "bus": {
     "id": "sbstc-kolkata-asansol-11",
     "bus_name": "SBSTC Kolkata-Asansol",
@@ -16384,7 +16384,7 @@
    }
   },
   {
-   "seq": 1259,
+   "seq": 1258,
    "bus": {
     "id": "sbstc-kolkata-asansol-12",
     "bus_name": "SBSTC Kolkata-Asansol",
@@ -16485,7 +16485,7 @@
    }
   },
   {
-   "seq": 1260,
+   "seq": 1259,
    "bus": {
     "id": "sbstc-kolkata-asansol-13",
     "bus_name": "SBSTC Kolkata-Asansol",
@@ -16586,7 +16586,7 @@
    }
   },
   {
-   "seq": 1261,
+   "seq": 1260,
    "bus": {
     "id": "sbstc-kolkata-asansol-14",
     "bus_name": "SBSTC Kolkata-Asansol",
@@ -16687,7 +16687,7 @@
    }
   },
   {
-   "seq": 1262,
+   "seq": 1261,
    "bus": {
     "id": "sbstc-kolkata-asansol-15",
     "bus_name": "SBSTC Kolkata-Asansol",
@@ -16788,7 +16788,7 @@
    }
   },
   {
-   "seq": 1263,
+   "seq": 1262,
    "bus": {
     "id": "sbstc-kolkata-asansol-16",
     "bus_name": "SBSTC Kolkata-Asansol",
@@ -16889,7 +16889,7 @@
    }
   },
   {
-   "seq": 1264,
+   "seq": 1263,
    "bus": {
     "id": "sbstc-asansol-kolkata-9",
     "bus_name": "SBSTC Asansol-Kolkata",
@@ -16990,7 +16990,7 @@
    }
   },
   {
-   "seq": 1265,
+   "seq": 1264,
    "bus": {
     "id": "sbstc-asansol-kolkata-10",
     "bus_name": "SBSTC Asansol-Kolkata",
@@ -17091,7 +17091,7 @@
    }
   },
   {
-   "seq": 1266,
+   "seq": 1265,
    "bus": {
     "id": "sbstc-asansol-kolkata-11",
     "bus_name": "SBSTC Asansol-Kolkata",
@@ -17192,7 +17192,7 @@
    }
   },
   {
-   "seq": 1267,
+   "seq": 1266,
    "bus": {
     "id": "sbstc-asansol-kolkata-12",
     "bus_name": "SBSTC Asansol-Kolkata",
@@ -17293,7 +17293,7 @@
    }
   },
   {
-   "seq": 1268,
+   "seq": 1267,
    "bus": {
     "id": "sbstc-asansol-kolkata-13",
     "bus_name": "SBSTC Asansol-Kolkata",
@@ -17394,7 +17394,7 @@
    }
   },
   {
-   "seq": 1269,
+   "seq": 1268,
    "bus": {
     "id": "sbstc-asansol-kolkata-14",
     "bus_name": "SBSTC Asansol-Kolkata",
@@ -17495,7 +17495,7 @@
    }
   },
   {
-   "seq": 1270,
+   "seq": 1269,
    "bus": {
     "id": "sbstc-asansol-kolkata-15",
     "bus_name": "SBSTC Asansol-Kolkata",
@@ -17596,7 +17596,7 @@
    }
   },
   {
-   "seq": 1271,
+   "seq": 1270,
    "bus": {
     "id": "sbstc-asansol-kolkata-16",
     "bus_name": "SBSTC Asansol-Kolkata",
@@ -17697,7 +17697,7 @@
    }
   },
   {
-   "seq": 1272,
+   "seq": 1271,
    "bus": {
     "id": "sbstc-asansol-kolkata-17",
     "bus_name": "SBSTC Asansol-Kolkata",
@@ -17798,7 +17798,7 @@
    }
   },
   {
-   "seq": 1273,
+   "seq": 1272,
    "bus": {
     "id": "sbstc-kolkata-digha-0",
     "bus_name": "SBSTC Kolkata-Digha",
@@ -17913,7 +17913,7 @@
    }
   },
   {
-   "seq": 1274,
+   "seq": 1273,
    "bus": {
     "id": "sbstc-kolkata-digha-1",
     "bus_name": "SBSTC Kolkata-Digha",
@@ -18028,7 +18028,7 @@
    }
   },
   {
-   "seq": 1275,
+   "seq": 1274,
    "bus": {
     "id": "sbstc-kolkata-digha-2",
     "bus_name": "SBSTC Kolkata-Digha",
@@ -18143,7 +18143,7 @@
    }
   },
   {
-   "seq": 1276,
+   "seq": 1275,
    "bus": {
     "id": "sbstc-digha-kolkata-0",
     "bus_name": "SBSTC Digha-Kolkata",
@@ -18258,7 +18258,7 @@
    }
   },
   {
-   "seq": 1277,
+   "seq": 1276,
    "bus": {
     "id": "sbstc-digha-kolkata-1",
     "bus_name": "SBSTC Digha-Kolkata",
@@ -18373,7 +18373,7 @@
    }
   },
   {
-   "seq": 1278,
+   "seq": 1277,
    "bus": {
     "id": "sbstc-digha-kolkata-2",
     "bus_name": "SBSTC Digha-Kolkata",
@@ -18488,7 +18488,7 @@
    }
   },
   {
-   "seq": 1279,
+   "seq": 1278,
    "bus": {
     "id": "sbstc-kolkata-durgapur-12",
     "bus_name": "SBSTC Kolkata-Durgapur",
@@ -18589,7 +18589,7 @@
    }
   },
   {
-   "seq": 1280,
+   "seq": 1279,
    "bus": {
     "id": "sbstc-kolkata-durgapur-13",
     "bus_name": "SBSTC Kolkata-Durgapur",
@@ -18690,7 +18690,7 @@
    }
   },
   {
-   "seq": 1281,
+   "seq": 1280,
    "bus": {
     "id": "sbstc-kolkata-durgapur-14",
     "bus_name": "SBSTC Kolkata-Durgapur",
@@ -18791,7 +18791,7 @@
    }
   },
   {
-   "seq": 1282,
+   "seq": 1281,
    "bus": {
     "id": "sbstc-kolkata-durgapur-15",
     "bus_name": "SBSTC Kolkata-Durgapur",
@@ -18892,7 +18892,7 @@
    }
   },
   {
-   "seq": 1283,
+   "seq": 1282,
    "bus": {
     "id": "sbstc-kolkata-durgapur-16",
     "bus_name": "SBSTC Kolkata-Durgapur",
@@ -18993,7 +18993,7 @@
    }
   },
   {
-   "seq": 1284,
+   "seq": 1283,
    "bus": {
     "id": "sbstc-kolkata-durgapur-17",
     "bus_name": "SBSTC Kolkata-Durgapur",
@@ -19094,7 +19094,7 @@
    }
   },
   {
-   "seq": 1285,
+   "seq": 1284,
    "bus": {
     "id": "sbstc-durgapur-kolkata-13",
     "bus_name": "SBSTC Durgapur-Kolkata",
@@ -19195,7 +19195,7 @@
    }
   },
   {
-   "seq": 1286,
+   "seq": 1285,
    "bus": {
     "id": "sbstc-durgapur-kolkata-14",
     "bus_name": "SBSTC Durgapur-Kolkata",
@@ -19296,7 +19296,7 @@
    }
   },
   {
-   "seq": 1287,
+   "seq": 1286,
    "bus": {
     "id": "sbstc-durgapur-kolkata-15",
     "bus_name": "SBSTC Durgapur-Kolkata",
@@ -19397,7 +19397,7 @@
    }
   },
   {
-   "seq": 1288,
+   "seq": 1287,
    "bus": {
     "id": "sbstc-durgapur-kolkata-16",
     "bus_name": "SBSTC Durgapur-Kolkata",
@@ -19498,7 +19498,7 @@
    }
   },
   {
-   "seq": 1289,
+   "seq": 1288,
    "bus": {
     "id": "sbstc-durgapur-kolkata-17",
     "bus_name": "SBSTC Durgapur-Kolkata",
@@ -19599,7 +19599,7 @@
    }
   },
   {
-   "seq": 1290,
+   "seq": 1289,
    "bus": {
     "id": "sbstc-durgapur-kolkata-18",
     "bus_name": "SBSTC Durgapur-Kolkata",
@@ -19700,7 +19700,7 @@
    }
   },
   {
-   "seq": 1291,
+   "seq": 1290,
    "bus": {
     "id": "sbstc-kolkata-purulia-4",
     "bus_name": "SBSTC Kolkata-Purulia",
@@ -19783,7 +19783,7 @@
    }
   },
   {
-   "seq": 1292,
+   "seq": 1291,
    "bus": {
     "id": "sbstc-purulia-kolkata-5",
     "bus_name": "SBSTC Purulia-Kolkata",
@@ -19866,7 +19866,7 @@
    }
   },
   {
-   "seq": 1293,
+   "seq": 1292,
    "bus": {
     "id": "sbstc-kolkata-nandigram-0",
     "bus_name": "SBSTC Kolkata-Nandigram",
@@ -19937,7 +19937,7 @@
    }
   },
   {
-   "seq": 1294,
+   "seq": 1293,
    "bus": {
     "id": "sbstc-nandigram-kolkata-0",
     "bus_name": "SBSTC Nandigram-Kolkata",
@@ -20008,7 +20008,7 @@
    }
   },
   {
-   "seq": 1295,
+   "seq": 1294,
    "bus": {
     "id": "sbstc-kolkata-jamuria-0",
     "bus_name": "SBSTC Kolkata-Jamuria",
@@ -20073,7 +20073,7 @@
    }
   },
   {
-   "seq": 1296,
+   "seq": 1295,
    "bus": {
     "id": "sbstc-jamuria-kolkata-0",
     "bus_name": "SBSTC Jamuria-Kolkata",
@@ -20138,7 +20138,7 @@
    }
   },
   {
-   "seq": 1297,
+   "seq": 1296,
    "bus": {
     "id": "sbstc-kolkata-garhbhowanipur-0",
     "bus_name": "SBSTC Kolkata-Garhbhowanipur",
@@ -20197,7 +20197,7 @@
    }
   },
   {
-   "seq": 1298,
+   "seq": 1297,
    "bus": {
     "id": "sbstc-kolkata-garhbhowanipur-1",
     "bus_name": "SBSTC Kolkata-Garhbhowanipur",
@@ -20256,7 +20256,7 @@
    }
   },
   {
-   "seq": 1299,
+   "seq": 1298,
    "bus": {
     "id": "sbstc-garhbhowanipur-kolkata-0",
     "bus_name": "SBSTC Garhbhowanipur-Kolkata",
@@ -20315,7 +20315,7 @@
    }
   },
   {
-   "seq": 1300,
+   "seq": 1299,
    "bus": {
     "id": "sbstc-garhbhowanipur-kolkata-1",
     "bus_name": "SBSTC Garhbhowanipur-Kolkata",
@@ -20374,7 +20374,7 @@
    }
   },
   {
-   "seq": 1301,
+   "seq": 1300,
    "bus": {
     "id": "sbstc-kolkata-haldia-0",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -20457,7 +20457,7 @@
    }
   },
   {
-   "seq": 1302,
+   "seq": 1301,
    "bus": {
     "id": "sbstc-haldia-kolkata-0",
     "bus_name": "SBSTC Haldia-Kolkata",
@@ -20540,7 +20540,7 @@
    }
   },
   {
-   "seq": 1303,
+   "seq": 1302,
    "bus": {
     "id": "sbstc-kolkata-suri-0",
     "bus_name": "SBSTC Kolkata-Suri",
@@ -20611,7 +20611,7 @@
    }
   },
   {
-   "seq": 1304,
+   "seq": 1303,
    "bus": {
     "id": "sbstc-kolkata-suri-1",
     "bus_name": "SBSTC Kolkata-Suri",
@@ -20682,7 +20682,7 @@
    }
   },
   {
-   "seq": 1305,
+   "seq": 1304,
    "bus": {
     "id": "sbstc-kolkata-suri-2",
     "bus_name": "SBSTC Kolkata-Suri",
@@ -20753,7 +20753,7 @@
    }
   },
   {
-   "seq": 1306,
+   "seq": 1305,
    "bus": {
     "id": "sbstc-suri-kolkata-0",
     "bus_name": "SBSTC Suri-Kolkata",
@@ -20824,7 +20824,7 @@
    }
   },
   {
-   "seq": 1307,
+   "seq": 1306,
    "bus": {
     "id": "sbstc-suri-kolkata-1",
     "bus_name": "SBSTC Suri-Kolkata",
@@ -20895,7 +20895,7 @@
    }
   },
   {
-   "seq": 1308,
+   "seq": 1307,
    "bus": {
     "id": "sbstc-suri-kolkata-2",
     "bus_name": "SBSTC Suri-Kolkata",
@@ -20966,7 +20966,7 @@
    }
   },
   {
-   "seq": 1309,
+   "seq": 1308,
    "bus": {
     "id": "sbstc-kolkata-sonachura-0",
     "bus_name": "SBSTC Kolkata-Sonachura",
@@ -21025,7 +21025,7 @@
    }
   },
   {
-   "seq": 1310,
+   "seq": 1309,
    "bus": {
     "id": "sbstc-sonachura-kolkata-0",
     "bus_name": "SBSTC Sonachura-Kolkata",
@@ -21084,7 +21084,7 @@
    }
   },
   {
-   "seq": 1311,
+   "seq": 1310,
    "bus": {
     "id": "sbstc-kolkata-belpahari-0",
     "bus_name": "SBSTC Kolkata-Belpahari",
@@ -21149,7 +21149,7 @@
    }
   },
   {
-   "seq": 1312,
+   "seq": 1311,
    "bus": {
     "id": "sbstc-belpahari-kolkata-0",
     "bus_name": "SBSTC Belpahari-Kolkata",
@@ -21214,7 +21214,7 @@
    }
   },
   {
-   "seq": 1313,
+   "seq": 1312,
    "bus": {
     "id": "sbstc-kolkata-gopiganj-0",
     "bus_name": "SBSTC Kolkata-Gopiganj",
@@ -21279,7 +21279,7 @@
    }
   },
   {
-   "seq": 1314,
+   "seq": 1313,
    "bus": {
     "id": "sbstc-kolkata-gopiganj-1",
     "bus_name": "SBSTC Kolkata-Gopiganj",
@@ -21344,7 +21344,7 @@
    }
   },
   {
-   "seq": 1315,
+   "seq": 1314,
    "bus": {
     "id": "sbstc-gopiganj-kolkata-0",
     "bus_name": "SBSTC Gopiganj-Kolkata",
@@ -21409,7 +21409,7 @@
    }
   },
   {
-   "seq": 1316,
+   "seq": 1315,
    "bus": {
     "id": "sbstc-gopiganj-kolkata-1",
     "bus_name": "SBSTC Gopiganj-Kolkata",
@@ -21474,7 +21474,7 @@
    }
   },
   {
-   "seq": 1317,
+   "seq": 1316,
    "bus": {
     "id": "sbstc-digha-garia-a-c-0",
     "bus_name": "SBSTC Digha-Garia A.C (AC)",
@@ -21728,7 +21728,7 @@
    }
   },
   {
-   "seq": 1318,
+   "seq": 1317,
    "bus": {
     "id": "sbstc-garia-a-c-digha-0",
     "bus_name": "SBSTC Garia A.C-Digha (AC)",
@@ -21829,7 +21829,7 @@
    }
   },
   {
-   "seq": 1319,
+   "seq": 1318,
    "bus": {
     "id": "sbstc-digha-baruipur-0",
     "bus_name": "SBSTC Digha-Baruipur",
@@ -21894,7 +21894,7 @@
    }
   },
   {
-   "seq": 1320,
+   "seq": 1319,
    "bus": {
     "id": "sbstc-baruipur-digha-0",
     "bus_name": "SBSTC Baruipur-Digha",
@@ -21959,7 +21959,7 @@
    }
   },
   {
-   "seq": 1321,
+   "seq": 1320,
    "bus": {
     "id": "sbstc-digha-habra-0",
     "bus_name": "SBSTC Digha-Habra",
@@ -22060,7 +22060,7 @@
    }
   },
   {
-   "seq": 1322,
+   "seq": 1321,
    "bus": {
     "id": "sbstc-digha-habra-1",
     "bus_name": "SBSTC Digha-Habra",
@@ -22161,7 +22161,7 @@
    }
   },
   {
-   "seq": 1323,
+   "seq": 1322,
    "bus": {
     "id": "sbstc-digha-habra-2",
     "bus_name": "SBSTC Digha-Habra",
@@ -22262,7 +22262,7 @@
    }
   },
   {
-   "seq": 1324,
+   "seq": 1323,
    "bus": {
     "id": "sbstc-habra-digha-0",
     "bus_name": "SBSTC Habra-Digha",
@@ -22363,7 +22363,7 @@
    }
   },
   {
-   "seq": 1325,
+   "seq": 1324,
    "bus": {
     "id": "sbstc-habra-digha-1",
     "bus_name": "SBSTC Habra-Digha",
@@ -22464,7 +22464,7 @@
    }
   },
   {
-   "seq": 1326,
+   "seq": 1325,
    "bus": {
     "id": "sbstc-habra-digha-2",
     "bus_name": "SBSTC Habra-Digha",
@@ -22565,7 +22565,7 @@
    }
   },
   {
-   "seq": 1327,
+   "seq": 1326,
    "bus": {
     "id": "sbstc-digha-dumdum-0",
     "bus_name": "SBSTC Digha-Dumdum",
@@ -22660,7 +22660,7 @@
    }
   },
   {
-   "seq": 1328,
+   "seq": 1327,
    "bus": {
     "id": "sbstc-dumdum-digha-0",
     "bus_name": "SBSTC Dumdum-Digha",
@@ -22755,7 +22755,7 @@
    }
   },
   {
-   "seq": 1329,
+   "seq": 1328,
    "bus": {
     "id": "sbstc-digha-kolkata-3",
     "bus_name": "SBSTC Digha-Kolkata",
@@ -22870,7 +22870,7 @@
    }
   },
   {
-   "seq": 1330,
+   "seq": 1329,
    "bus": {
     "id": "sbstc-digha-kolkata-4",
     "bus_name": "SBSTC Digha-Kolkata",
@@ -22985,7 +22985,7 @@
    }
   },
   {
-   "seq": 1331,
+   "seq": 1330,
    "bus": {
     "id": "sbstc-digha-kolkata-5",
     "bus_name": "SBSTC Digha-Kolkata",
@@ -23100,7 +23100,7 @@
    }
   },
   {
-   "seq": 1332,
+   "seq": 1331,
    "bus": {
     "id": "sbstc-kolkata-digha-4",
     "bus_name": "SBSTC Kolkata-Digha",
@@ -23215,7 +23215,7 @@
    }
   },
   {
-   "seq": 1333,
+   "seq": 1332,
    "bus": {
     "id": "sbstc-kolkata-digha-5",
     "bus_name": "SBSTC Kolkata-Digha",
@@ -23330,7 +23330,7 @@
    }
   },
   {
-   "seq": 1334,
+   "seq": 1333,
    "bus": {
     "id": "sbstc-kolkata-digha-6",
     "bus_name": "SBSTC Kolkata-Digha",
@@ -23445,7 +23445,7 @@
    }
   },
   {
-   "seq": 1335,
+   "seq": 1334,
    "bus": {
     "id": "sbstc-digha-kolkata-a-c-0",
     "bus_name": "SBSTC Digha-Kolkata A.C (AC)",
@@ -23546,7 +23546,7 @@
    }
   },
   {
-   "seq": 1336,
+   "seq": 1335,
    "bus": {
     "id": "sbstc-digha-kolkata-a-c-1",
     "bus_name": "SBSTC Digha-Kolkata A.C (AC)",
@@ -23647,7 +23647,7 @@
    }
   },
   {
-   "seq": 1337,
+   "seq": 1336,
    "bus": {
     "id": "sbstc-kolkata-a-c-digha-0",
     "bus_name": "SBSTC Kolkata A.C-Digha (AC)",
@@ -23748,7 +23748,7 @@
    }
   },
   {
-   "seq": 1338,
+   "seq": 1337,
    "bus": {
     "id": "sbstc-kolkata-a-c-digha-1",
     "bus_name": "SBSTC Kolkata A.C-Digha (AC)",
@@ -23849,7 +23849,7 @@
    }
   },
   {
-   "seq": 1339,
+   "seq": 1338,
    "bus": {
     "id": "sbstc-digha-karunamoyee-0",
     "bus_name": "SBSTC Digha-Karunamoyee",
@@ -23926,7 +23926,7 @@
    }
   },
   {
-   "seq": 1340,
+   "seq": 1339,
    "bus": {
     "id": "sbstc-karunamoyee-digha-0",
     "bus_name": "SBSTC Karunamoyee-Digha",
@@ -24003,7 +24003,7 @@
    }
   },
   {
-   "seq": 1341,
+   "seq": 1340,
    "bus": {
     "id": "sbstc-digha-haldia-0",
     "bus_name": "SBSTC Digha-Haldia",
@@ -24047,7 +24047,7 @@
    }
   },
   {
-   "seq": 1342,
+   "seq": 1341,
    "bus": {
     "id": "sbstc-haldia-digha-0",
     "bus_name": "SBSTC Haldia-Digha",
@@ -24091,7 +24091,7 @@
    }
   },
   {
-   "seq": 1343,
+   "seq": 1342,
    "bus": {
     "id": "sbstc-digha-belghoria-0",
     "bus_name": "SBSTC Digha-Belghoria",
@@ -24192,7 +24192,7 @@
    }
   },
   {
-   "seq": 1344,
+   "seq": 1343,
    "bus": {
     "id": "sbstc-digha-belghoria-1",
     "bus_name": "SBSTC Digha-Belghoria",
@@ -24293,7 +24293,7 @@
    }
   },
   {
-   "seq": 1345,
+   "seq": 1344,
    "bus": {
     "id": "sbstc-belghoria-digha-0",
     "bus_name": "SBSTC Belghoria-Digha",
@@ -24394,7 +24394,7 @@
    }
   },
   {
-   "seq": 1346,
+   "seq": 1345,
    "bus": {
     "id": "sbstc-belghoria-digha-1",
     "bus_name": "SBSTC Belghoria-Digha",
@@ -24495,7 +24495,7 @@
    }
   },
   {
-   "seq": 1347,
+   "seq": 1346,
    "bus": {
     "id": "sbstc-digha-barasat-a-c-0",
     "bus_name": "SBSTC Digha-Barasat A.C (AC)",
@@ -24596,7 +24596,7 @@
    }
   },
   {
-   "seq": 1348,
+   "seq": 1347,
    "bus": {
     "id": "sbstc-barasat-a-c-digha-0",
     "bus_name": "SBSTC Barasat A.C-Digha (AC)",
@@ -24697,7 +24697,7 @@
    }
   },
   {
-   "seq": 1349,
+   "seq": 1348,
    "bus": {
     "id": "sbstc-digha-barasat-1",
     "bus_name": "SBSTC Digha-Barasat",
@@ -24798,7 +24798,7 @@
    }
   },
   {
-   "seq": 1350,
+   "seq": 1349,
    "bus": {
     "id": "sbstc-digha-barasat-2",
     "bus_name": "SBSTC Digha-Barasat",
@@ -24899,7 +24899,7 @@
    }
   },
   {
-   "seq": 1351,
+   "seq": 1350,
    "bus": {
     "id": "sbstc-digha-barasat-3",
     "bus_name": "SBSTC Digha-Barasat",
@@ -25000,7 +25000,7 @@
    }
   },
   {
-   "seq": 1352,
+   "seq": 1351,
    "bus": {
     "id": "sbstc-barasat-digha-0",
     "bus_name": "SBSTC Barasat-Digha",
@@ -25101,7 +25101,7 @@
    }
   },
   {
-   "seq": 1353,
+   "seq": 1352,
    "bus": {
     "id": "sbstc-barasat-digha-1",
     "bus_name": "SBSTC Barasat-Digha",
@@ -25202,7 +25202,7 @@
    }
   },
   {
-   "seq": 1354,
+   "seq": 1353,
    "bus": {
     "id": "sbstc-barasat-digha-2",
     "bus_name": "SBSTC Barasat-Digha",
@@ -25303,7 +25303,7 @@
    }
   },
   {
-   "seq": 1355,
+   "seq": 1354,
    "bus": {
     "id": "sbstc-barasat-digha-3",
     "bus_name": "SBSTC Barasat-Digha",
@@ -25404,7 +25404,7 @@
    }
   },
   {
-   "seq": 1356,
+   "seq": 1355,
    "bus": {
     "id": "sbstc-digha-goyespur-0",
     "bus_name": "SBSTC Digha-Goyespur",
@@ -25469,7 +25469,7 @@
    }
   },
   {
-   "seq": 1357,
+   "seq": 1356,
    "bus": {
     "id": "sbstc-goyespur-digha-0",
     "bus_name": "SBSTC Goyespur-Digha",
@@ -25534,7 +25534,7 @@
    }
   },
   {
-   "seq": 1358,
+   "seq": 1357,
    "bus": {
     "id": "sbstc-digha-kakdwip-0",
     "bus_name": "SBSTC Digha-Kakdwip",
@@ -25605,7 +25605,7 @@
    }
   },
   {
-   "seq": 1359,
+   "seq": 1358,
    "bus": {
     "id": "sbstc-kakdwip-digha-0",
     "bus_name": "SBSTC Kakdwip-Digha",
@@ -25676,7 +25676,7 @@
    }
   },
   {
-   "seq": 1360,
+   "seq": 1359,
    "bus": {
     "id": "sbstc-digha-nagar-0",
     "bus_name": "SBSTC Digha-Nagar",
@@ -25741,7 +25741,7 @@
    }
   },
   {
-   "seq": 1361,
+   "seq": 1360,
    "bus": {
     "id": "sbstc-nagar-digha-0",
     "bus_name": "SBSTC Nagar-Digha",
@@ -25806,7 +25806,7 @@
    }
   },
   {
-   "seq": 1362,
+   "seq": 1361,
    "bus": {
     "id": "sbstc-digha-salar-0",
     "bus_name": "SBSTC Digha-Salar",
@@ -25865,7 +25865,7 @@
    }
   },
   {
-   "seq": 1363,
+   "seq": 1362,
    "bus": {
     "id": "sbstc-salar-digha-0",
     "bus_name": "SBSTC Salar-Digha",
@@ -25924,7 +25924,7 @@
    }
   },
   {
-   "seq": 1364,
+   "seq": 1363,
    "bus": {
     "id": "sbstc-digha-durgapur-0",
     "bus_name": "SBSTC Digha-Durgapur",
@@ -26019,7 +26019,7 @@
    }
   },
   {
-   "seq": 1365,
+   "seq": 1364,
    "bus": {
     "id": "sbstc-durgapur-digha-0",
     "bus_name": "SBSTC Durgapur-Digha",
@@ -26114,7 +26114,7 @@
    }
   },
   {
-   "seq": 1366,
+   "seq": 1365,
    "bus": {
     "id": "sbstc-digha-kirnahar-0",
     "bus_name": "SBSTC Digha-Kirnahar",
@@ -26179,7 +26179,7 @@
    }
   },
   {
-   "seq": 1367,
+   "seq": 1366,
    "bus": {
     "id": "sbstc-kirnahar-digha-0",
     "bus_name": "SBSTC Kirnahar-Digha",
@@ -26244,7 +26244,7 @@
    }
   },
   {
-   "seq": 1368,
+   "seq": 1367,
    "bus": {
     "id": "sbstc-digha-lalgola-0",
     "bus_name": "SBSTC Digha-Lalgola",
@@ -26351,7 +26351,7 @@
    }
   },
   {
-   "seq": 1369,
+   "seq": 1368,
    "bus": {
     "id": "sbstc-lalgola-digha-0",
     "bus_name": "SBSTC Lalgola-Digha",
@@ -26458,7 +26458,7 @@
    }
   },
   {
-   "seq": 1370,
+   "seq": 1369,
    "bus": {
     "id": "sbstc-digha-falta-0",
     "bus_name": "SBSTC Digha-Falta",
@@ -26502,7 +26502,7 @@
    }
   },
   {
-   "seq": 1371,
+   "seq": 1370,
    "bus": {
     "id": "sbstc-falta-digha-0",
     "bus_name": "SBSTC Falta-Digha",
@@ -26546,7 +26546,7 @@
    }
   },
   {
-   "seq": 1372,
+   "seq": 1371,
    "bus": {
     "id": "sbstc-digha-asansol-a-c-0",
     "bus_name": "SBSTC Digha-Asansol A.C. (AC)",
@@ -26653,7 +26653,7 @@
    }
   },
   {
-   "seq": 1373,
+   "seq": 1372,
    "bus": {
     "id": "sbstc-asansol-a-c-digha-0",
     "bus_name": "SBSTC Asansol A.C.-Digha (AC)",
@@ -26760,7 +26760,7 @@
    }
   },
   {
-   "seq": 1374,
+   "seq": 1373,
    "bus": {
     "id": "sbstc-digha-suri-0",
     "bus_name": "SBSTC Digha-Suri",
@@ -26804,7 +26804,7 @@
    }
   },
   {
-   "seq": 1375,
+   "seq": 1374,
    "bus": {
     "id": "sbstc-digha-suri-1",
     "bus_name": "SBSTC Digha-Suri",
@@ -26848,7 +26848,7 @@
    }
   },
   {
-   "seq": 1376,
+   "seq": 1375,
    "bus": {
     "id": "sbstc-suri-digha-0",
     "bus_name": "SBSTC Suri-Digha",
@@ -26892,7 +26892,7 @@
    }
   },
   {
-   "seq": 1377,
+   "seq": 1376,
    "bus": {
     "id": "sbstc-suri-digha-1",
     "bus_name": "SBSTC Suri-Digha",
@@ -26936,7 +26936,7 @@
    }
   },
   {
-   "seq": 1378,
+   "seq": 1377,
    "bus": {
     "id": "sbstc-falta-digha-1",
     "bus_name": "SBSTC Falta-Digha",
@@ -26980,7 +26980,7 @@
    }
   },
   {
-   "seq": 1379,
+   "seq": 1378,
    "bus": {
     "id": "sbstc-digha-baruipur-a-c-0",
     "bus_name": "SBSTC Digha-Baruipur A.C (AC)",
@@ -27045,7 +27045,7 @@
    }
   },
   {
-   "seq": 1380,
+   "seq": 1379,
    "bus": {
     "id": "sbstc-baruipur-a-c-digha-0",
     "bus_name": "SBSTC Baruipur A.C-Digha (AC)",
@@ -27110,7 +27110,7 @@
    }
   },
   {
-   "seq": 1381,
+   "seq": 1380,
    "bus": {
     "id": "sbstc-digha-thakurpukur-0",
     "bus_name": "SBSTC Digha-Thakurpukur",
@@ -27205,7 +27205,7 @@
    }
   },
   {
-   "seq": 1382,
+   "seq": 1381,
    "bus": {
     "id": "sbstc-digha-thakurpukur-1",
     "bus_name": "SBSTC Digha-Thakurpukur",
@@ -27300,7 +27300,7 @@
    }
   },
   {
-   "seq": 1383,
+   "seq": 1382,
    "bus": {
     "id": "sbstc-thakurpukur-digha-0",
     "bus_name": "SBSTC Thakurpukur-Digha",
@@ -27395,7 +27395,7 @@
    }
   },
   {
-   "seq": 1384,
+   "seq": 1383,
    "bus": {
     "id": "sbstc-thakurpukur-digha-1",
     "bus_name": "SBSTC Thakurpukur-Digha",
@@ -27490,7 +27490,7 @@
    }
   },
   {
-   "seq": 1385,
+   "seq": 1384,
    "bus": {
     "id": "sbstc-digha-nandigram-0",
     "bus_name": "SBSTC Digha-Nandigram",
@@ -27561,7 +27561,7 @@
    }
   },
   {
-   "seq": 1386,
+   "seq": 1385,
    "bus": {
     "id": "sbstc-nandigram-digha-0",
     "bus_name": "SBSTC Nandigram-Digha",
@@ -27632,7 +27632,7 @@
    }
   },
   {
-   "seq": 1387,
+   "seq": 1386,
    "bus": {
     "id": "sbstc-digha-garia-0",
     "bus_name": "SBSTC Digha-Garia",
@@ -27886,7 +27886,7 @@
    }
   },
   {
-   "seq": 1388,
+   "seq": 1387,
    "bus": {
     "id": "sbstc-digha-garia-1",
     "bus_name": "SBSTC Digha-Garia",
@@ -28140,7 +28140,7 @@
    }
   },
   {
-   "seq": 1389,
+   "seq": 1388,
    "bus": {
     "id": "sbstc-digha-garia-2",
     "bus_name": "SBSTC Digha-Garia",
@@ -28394,7 +28394,7 @@
    }
   },
   {
-   "seq": 1390,
+   "seq": 1389,
    "bus": {
     "id": "sbstc-digha-garia-3",
     "bus_name": "SBSTC Digha-Garia",
@@ -28648,7 +28648,7 @@
    }
   },
   {
-   "seq": 1391,
+   "seq": 1390,
    "bus": {
     "id": "sbstc-digha-garia-4",
     "bus_name": "SBSTC Digha-Garia",
@@ -28902,7 +28902,7 @@
    }
   },
   {
-   "seq": 1392,
+   "seq": 1391,
    "bus": {
     "id": "sbstc-digha-garia-5",
     "bus_name": "SBSTC Digha-Garia",
@@ -29156,7 +29156,7 @@
    }
   },
   {
-   "seq": 1393,
+   "seq": 1392,
    "bus": {
     "id": "sbstc-garia-digha-0",
     "bus_name": "SBSTC Garia-Digha",
@@ -29257,7 +29257,7 @@
    }
   },
   {
-   "seq": 1394,
+   "seq": 1393,
    "bus": {
     "id": "sbstc-garia-digha-1",
     "bus_name": "SBSTC Garia-Digha",
@@ -29358,7 +29358,7 @@
    }
   },
   {
-   "seq": 1395,
+   "seq": 1394,
    "bus": {
     "id": "sbstc-garia-digha-2",
     "bus_name": "SBSTC Garia-Digha",
@@ -29459,7 +29459,7 @@
    }
   },
   {
-   "seq": 1396,
+   "seq": 1395,
    "bus": {
     "id": "sbstc-garia-digha-3",
     "bus_name": "SBSTC Garia-Digha",
@@ -29560,7 +29560,7 @@
    }
   },
   {
-   "seq": 1397,
+   "seq": 1396,
    "bus": {
     "id": "sbstc-garia-digha-4",
     "bus_name": "SBSTC Garia-Digha",
@@ -29661,7 +29661,7 @@
    }
   },
   {
-   "seq": 1398,
+   "seq": 1397,
    "bus": {
     "id": "sbstc-garia-digha-5",
     "bus_name": "SBSTC Garia-Digha",
@@ -29762,7 +29762,7 @@
    }
   },
   {
-   "seq": 1399,
+   "seq": 1398,
    "bus": {
     "id": "sbstc-digha-dhamakhali-0",
     "bus_name": "SBSTC Digha-Dhamakhali",
@@ -29845,7 +29845,7 @@
    }
   },
   {
-   "seq": 1400,
+   "seq": 1399,
    "bus": {
     "id": "sbstc-digha-dhamakhali-1",
     "bus_name": "SBSTC Digha-Dhamakhali",
@@ -29928,7 +29928,7 @@
    }
   },
   {
-   "seq": 1401,
+   "seq": 1400,
    "bus": {
     "id": "sbstc-dhamakhali-digha-0",
     "bus_name": "SBSTC Dhamakhali-Digha",
@@ -30011,7 +30011,7 @@
    }
   },
   {
-   "seq": 1402,
+   "seq": 1401,
    "bus": {
     "id": "sbstc-dhamakhali-digha-1",
     "bus_name": "SBSTC Dhamakhali-Digha",
@@ -30094,7 +30094,7 @@
    }
   },
   {
-   "seq": 1403,
+   "seq": 1402,
    "bus": {
     "id": "sbstc-digha-naihati-0",
     "bus_name": "SBSTC Digha-Naihati",
@@ -30153,7 +30153,7 @@
    }
   },
   {
-   "seq": 1404,
+   "seq": 1403,
    "bus": {
     "id": "sbstc-naihati-digha-0",
     "bus_name": "SBSTC Naihati-Digha",
@@ -30212,7 +30212,7 @@
    }
   },
   {
-   "seq": 1405,
+   "seq": 1404,
    "bus": {
     "id": "sbstc-digha-haldia-via-kolkata-0",
     "bus_name": "SBSTC Digha-Haldia Via-Kolkata",
@@ -30295,7 +30295,7 @@
    }
   },
   {
-   "seq": 1406,
+   "seq": 1405,
    "bus": {
     "id": "sbstc-digha-haldia-via-kolkata-1",
     "bus_name": "SBSTC Digha-Haldia Via-Kolkata",
@@ -30378,7 +30378,7 @@
    }
   },
   {
-   "seq": 1407,
+   "seq": 1406,
    "bus": {
     "id": "sbstc-haldia-via-kolkata-digha-0",
     "bus_name": "SBSTC Haldia Via-Kolkata-Digha",
@@ -30461,7 +30461,7 @@
    }
   },
   {
-   "seq": 1408,
+   "seq": 1407,
    "bus": {
     "id": "sbstc-haldia-via-kolkata-digha-1",
     "bus_name": "SBSTC Haldia Via-Kolkata-Digha",
@@ -30544,7 +30544,7 @@
    }
   },
   {
-   "seq": 1409,
+   "seq": 1408,
    "bus": {
     "id": "sbstc-midnapur-kolkata-0",
     "bus_name": "SBSTC Midnapur-Kolkata",
@@ -30615,7 +30615,7 @@
    }
   },
   {
-   "seq": 1410,
+   "seq": 1409,
    "bus": {
     "id": "sbstc-midnapur-kolkata-1",
     "bus_name": "SBSTC Midnapur-Kolkata",
@@ -30686,7 +30686,7 @@
    }
   },
   {
-   "seq": 1411,
+   "seq": 1410,
    "bus": {
     "id": "sbstc-midnapur-kolkata-2",
     "bus_name": "SBSTC Midnapur-Kolkata",
@@ -30757,7 +30757,7 @@
    }
   },
   {
-   "seq": 1412,
+   "seq": 1411,
    "bus": {
     "id": "sbstc-midnapur-kolkata-3",
     "bus_name": "SBSTC Midnapur-Kolkata",
@@ -30828,7 +30828,7 @@
    }
   },
   {
-   "seq": 1413,
+   "seq": 1412,
    "bus": {
     "id": "sbstc-midnapur-kolkata-4",
     "bus_name": "SBSTC Midnapur-Kolkata",
@@ -30899,7 +30899,7 @@
    }
   },
   {
-   "seq": 1414,
+   "seq": 1413,
    "bus": {
     "id": "sbstc-midnapur-kolkata-5",
     "bus_name": "SBSTC Midnapur-Kolkata",
@@ -30970,7 +30970,7 @@
    }
   },
   {
-   "seq": 1415,
+   "seq": 1414,
    "bus": {
     "id": "sbstc-kolkata-midnapur-0",
     "bus_name": "SBSTC Kolkata-Midnapur",
@@ -31041,7 +31041,7 @@
    }
   },
   {
-   "seq": 1416,
+   "seq": 1415,
    "bus": {
     "id": "sbstc-kolkata-midnapur-1",
     "bus_name": "SBSTC Kolkata-Midnapur",
@@ -31112,7 +31112,7 @@
    }
   },
   {
-   "seq": 1417,
+   "seq": 1416,
    "bus": {
     "id": "sbstc-kolkata-midnapur-2",
     "bus_name": "SBSTC Kolkata-Midnapur",
@@ -31183,7 +31183,7 @@
    }
   },
   {
-   "seq": 1418,
+   "seq": 1417,
    "bus": {
     "id": "sbstc-kolkata-midnapur-3",
     "bus_name": "SBSTC Kolkata-Midnapur",
@@ -31254,7 +31254,7 @@
    }
   },
   {
-   "seq": 1419,
+   "seq": 1418,
    "bus": {
     "id": "sbstc-kolkata-midnapur-4",
     "bus_name": "SBSTC Kolkata-Midnapur",
@@ -31325,7 +31325,7 @@
    }
   },
   {
-   "seq": 1420,
+   "seq": 1419,
    "bus": {
     "id": "sbstc-kolkata-midnapur-5",
     "bus_name": "SBSTC Kolkata-Midnapur",
@@ -31396,7 +31396,7 @@
    }
   },
   {
-   "seq": 1421,
+   "seq": 1420,
    "bus": {
     "id": "sbstc-midnapur-karunamoyee-0",
     "bus_name": "SBSTC Midnapur-Karunamoyee",
@@ -31454,7 +31454,7 @@
    }
   },
   {
-   "seq": 1422,
+   "seq": 1421,
    "bus": {
     "id": "sbstc-midnapur-karunamoyee-1",
     "bus_name": "SBSTC Midnapur-Karunamoyee",
@@ -31531,7 +31531,7 @@
    }
   },
   {
-   "seq": 1423,
+   "seq": 1422,
    "bus": {
     "id": "sbstc-karunamoyee-midnapur-0",
     "bus_name": "SBSTC Karunamoyee-Midnapur",
@@ -31608,7 +31608,7 @@
    }
   },
   {
-   "seq": 1424,
+   "seq": 1423,
    "bus": {
     "id": "sbstc-karunamoyee-midnapur-1",
     "bus_name": "SBSTC Karunamoyee-Midnapur",
@@ -31685,7 +31685,7 @@
    }
   },
   {
-   "seq": 1425,
+   "seq": 1424,
    "bus": {
     "id": "sbstc-midnapur-kharika-mathani-0",
     "bus_name": "SBSTC Midnapur-Kharika Mathani",
@@ -31729,7 +31729,7 @@
    }
   },
   {
-   "seq": 1426,
+   "seq": 1425,
    "bus": {
     "id": "sbstc-kharika-mathani-midnapur-0",
     "bus_name": "SBSTC Kharika Mathani-Midnapur",
@@ -31773,7 +31773,7 @@
    }
   },
   {
-   "seq": 1427,
+   "seq": 1426,
    "bus": {
     "id": "sbstc-midnapur-namkhana-0",
     "bus_name": "SBSTC Midnapur-Namkhana",
@@ -31838,7 +31838,7 @@
    }
   },
   {
-   "seq": 1428,
+   "seq": 1427,
    "bus": {
     "id": "sbstc-namkhana-midnapur-0",
     "bus_name": "SBSTC Namkhana-Midnapur",
@@ -31903,7 +31903,7 @@
    }
   },
   {
-   "seq": 1429,
+   "seq": 1428,
    "bus": {
     "id": "sbstc-midnapur-dhamakhali-0",
     "bus_name": "SBSTC Midnapur-Dhamakhali",
@@ -31974,7 +31974,7 @@
    }
   },
   {
-   "seq": 1430,
+   "seq": 1429,
    "bus": {
     "id": "sbstc-midnapur-dhamakhali-1",
     "bus_name": "SBSTC Midnapur-Dhamakhali",
@@ -32045,7 +32045,7 @@
    }
   },
   {
-   "seq": 1431,
+   "seq": 1430,
    "bus": {
     "id": "sbstc-dhamakhali-midnapur-0",
     "bus_name": "SBSTC Dhamakhali-Midnapur",
@@ -32116,7 +32116,7 @@
    }
   },
   {
-   "seq": 1432,
+   "seq": 1431,
    "bus": {
     "id": "sbstc-dhamakhali-midnapur-1",
     "bus_name": "SBSTC Dhamakhali-Midnapur",
@@ -32187,7 +32187,7 @@
    }
   },
   {
-   "seq": 1433,
+   "seq": 1432,
    "bus": {
     "id": "sbstc-midnapur-mohar-0",
     "bus_name": "SBSTC Midnapur-Mohar",
@@ -32231,7 +32231,7 @@
    }
   },
   {
-   "seq": 1434,
+   "seq": 1433,
    "bus": {
     "id": "sbstc-mohar-midnapur-0",
     "bus_name": "SBSTC Mohar-Midnapur",
@@ -32275,7 +32275,7 @@
    }
   },
   {
-   "seq": 1435,
+   "seq": 1434,
    "bus": {
     "id": "sbstc-midnapur-indus-via-kolkata-0",
     "bus_name": "SBSTC Midnapur-Indus Via-Kolkata",
@@ -32346,7 +32346,7 @@
    }
   },
   {
-   "seq": 1436,
+   "seq": 1435,
    "bus": {
     "id": "sbstc-indus-via-kolkata-midnapur-0",
     "bus_name": "SBSTC Indus Via-Kolkata-Midnapur",
@@ -32417,7 +32417,7 @@
    }
   },
   {
-   "seq": 1437,
+   "seq": 1436,
    "bus": {
     "id": "sbstc-haldia-kolkata-1",
     "bus_name": "SBSTC Haldia-Kolkata",
@@ -32500,7 +32500,7 @@
    }
   },
   {
-   "seq": 1438,
+   "seq": 1437,
    "bus": {
     "id": "sbstc-haldia-kolkata-2",
     "bus_name": "SBSTC Haldia-Kolkata",
@@ -32583,7 +32583,7 @@
    }
   },
   {
-   "seq": 1439,
+   "seq": 1438,
    "bus": {
     "id": "sbstc-haldia-kolkata-3",
     "bus_name": "SBSTC Haldia-Kolkata",
@@ -32666,7 +32666,7 @@
    }
   },
   {
-   "seq": 1440,
+   "seq": 1439,
    "bus": {
     "id": "sbstc-haldia-kolkata-4",
     "bus_name": "SBSTC Haldia-Kolkata",
@@ -32749,7 +32749,7 @@
    }
   },
   {
-   "seq": 1441,
+   "seq": 1440,
    "bus": {
     "id": "sbstc-haldia-kolkata-5",
     "bus_name": "SBSTC Haldia-Karunamoyee",
@@ -32807,7 +32807,7 @@
    }
   },
   {
-   "seq": 1442,
+   "seq": 1441,
    "bus": {
     "id": "sbstc-haldia-kolkata-6",
     "bus_name": "SBSTC Haldia-Kolkata",
@@ -32890,7 +32890,7 @@
    }
   },
   {
-   "seq": 1443,
+   "seq": 1442,
    "bus": {
     "id": "sbstc-haldia-kolkata-7",
     "bus_name": "SBSTC Haldia-Kolkata",
@@ -32973,7 +32973,7 @@
    }
   },
   {
-   "seq": 1444,
+   "seq": 1443,
    "bus": {
     "id": "sbstc-haldia-kolkata-8",
     "bus_name": "SBSTC Haldia-Falta (Nonstop)",
@@ -33017,7 +33017,7 @@
    }
   },
   {
-   "seq": 1445,
+   "seq": 1444,
    "bus": {
     "id": "sbstc-haldia-kolkata-9",
     "bus_name": "SBSTC Haldia-Kolkata",
@@ -33100,7 +33100,7 @@
    }
   },
   {
-   "seq": 1446,
+   "seq": 1445,
    "bus": {
     "id": "sbstc-haldia-kolkata-10",
     "bus_name": "SBSTC Haldia-Kolkata",
@@ -33183,7 +33183,7 @@
    }
   },
   {
-   "seq": 1447,
+   "seq": 1446,
    "bus": {
     "id": "sbstc-haldia-kolkata-11",
     "bus_name": "SBSTC Haldia-Kolkata",
@@ -33266,7 +33266,7 @@
    }
   },
   {
-   "seq": 1448,
+   "seq": 1447,
    "bus": {
     "id": "sbstc-kolkata-haldia-2",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -33349,7 +33349,7 @@
    }
   },
   {
-   "seq": 1449,
+   "seq": 1448,
    "bus": {
     "id": "sbstc-kolkata-haldia-3",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -33432,7 +33432,7 @@
    }
   },
   {
-   "seq": 1450,
+   "seq": 1449,
    "bus": {
     "id": "sbstc-kolkata-haldia-4",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -33515,7 +33515,7 @@
    }
   },
   {
-   "seq": 1451,
+   "seq": 1450,
    "bus": {
     "id": "sbstc-kolkata-haldia-5",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -33598,7 +33598,7 @@
    }
   },
   {
-   "seq": 1452,
+   "seq": 1451,
    "bus": {
     "id": "sbstc-kolkata-haldia-6",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -33681,7 +33681,7 @@
    }
   },
   {
-   "seq": 1453,
+   "seq": 1452,
    "bus": {
     "id": "sbstc-kolkata-haldia-7",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -33764,7 +33764,7 @@
    }
   },
   {
-   "seq": 1454,
+   "seq": 1453,
    "bus": {
     "id": "sbstc-kolkata-haldia-8",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -33847,7 +33847,7 @@
    }
   },
   {
-   "seq": 1455,
+   "seq": 1454,
    "bus": {
     "id": "sbstc-kolkata-haldia-9",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -33930,7 +33930,7 @@
    }
   },
   {
-   "seq": 1456,
+   "seq": 1455,
    "bus": {
     "id": "sbstc-kolkata-haldia-10",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -34013,7 +34013,7 @@
    }
   },
   {
-   "seq": 1457,
+   "seq": 1456,
    "bus": {
     "id": "sbstc-kolkata-haldia-11",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -34096,7 +34096,7 @@
    }
   },
   {
-   "seq": 1458,
+   "seq": 1457,
    "bus": {
     "id": "sbstc-kolkata-haldia-12",
     "bus_name": "SBSTC Kolkata-Haldia",
@@ -34179,7 +34179,7 @@
    }
   },
   {
-   "seq": 3022,
+   "seq": 3021,
    "bus": {
     "id": "ktr-government-sbstc-katwa-to-asansol",
     "bus_name": "SBSTC Katwa to Asansol",
@@ -34317,7 +34317,7 @@
    }
   },
   {
-   "seq": 3023,
+   "seq": 3022,
    "bus": {
     "id": "ktr-government-sbstc-katwa-to-asansol-1",
     "bus_name": "SBSTC Katwa to Asansol",
@@ -34455,7 +34455,7 @@
    }
   },
   {
-   "seq": 3024,
+   "seq": 3023,
    "bus": {
     "id": "ktr-government-sbstc-asansol-to-nabadwip",
     "bus_name": "SBSTC Asansol to Nabadwip",
@@ -34629,7 +34629,7 @@
    }
   },
   {
-   "seq": 3025,
+   "seq": 3024,
    "bus": {
     "id": "ktr-government-sbstc-asansol-to-nabadwip-1",
     "bus_name": "SBSTC Asansol to Nabadwip",
@@ -34803,7 +34803,7 @@
    }
   },
   {
-   "seq": 3848,
+   "seq": 3847,
    "bus": {
     "id": "wbbus-in-sbstc-durgapur-city-center-purulia-4312",
     "bus_name": "SBSTC Durgapur-Purulia",
@@ -34916,7 +34916,7 @@
    }
   },
   {
-   "seq": 3849,
+   "seq": 3848,
    "bus": {
     "id": "wbbus-in-sbstc-durgapur-city-center-gopiballabpur-4313",
     "bus_name": "SBSTC Durgapur-Gopiballabpur",
@@ -35095,7 +35095,7 @@
    }
   },
   {
-   "seq": 3850,
+   "seq": 3849,
    "bus": {
     "id": "wbbus-in-sbstc-jhargram-durgapur-city-center-4314",
     "bus_name": "SBSTC",
@@ -35171,7 +35171,7 @@
    }
   },
   {
-   "seq": 3851,
+   "seq": 3850,
    "bus": {
     "id": "wbbus-in-sbstc-bankura-kolkata-esplanade-4315",
     "bus_name": "SBSTC",
@@ -35242,7 +35242,7 @@
    }
   },
   {
-   "seq": 3852,
+   "seq": 3851,
    "bus": {
     "id": "wbbus-in-sbstc-arambagh-purulia-4316",
     "bus_name": "SBSTC",
@@ -35307,7 +35307,7 @@
    }
   },
   {
-   "seq": 3853,
+   "seq": 3852,
    "bus": {
     "id": "wbbus-in-sbstc-purulia-durgapur-station-4317",
     "bus_name": "SBSTC",
@@ -35368,7 +35368,7 @@
    }
   },
   {
-   "seq": 3854,
+   "seq": 3853,
    "bus": {
     "id": "wbbus-in-sbstc-bankura-asansol-4318",
     "bus_name": "SBSTC",
@@ -35427,7 +35427,7 @@
    }
   },
   {
-   "seq": 3855,
+   "seq": 3854,
    "bus": {
     "id": "wbbus-in-sbstc-bardhaman-manbazar-4319",
     "bus_name": "SBSTC",
@@ -35486,7 +35486,7 @@
    }
   },
   {
-   "seq": 3856,
+   "seq": 3855,
    "bus": {
     "id": "wbbus-in-sbstc-bolpur-digha-4320",
     "bus_name": "SBSTC Bolpur-Digha",
@@ -35779,7 +35779,7 @@
    }
   },
   {
-   "seq": 3857,
+   "seq": 3856,
    "bus": {
     "id": "wbbus-in-sbstc-kharagpur-manbazar-4321",
     "bus_name": "SBSTC Kharagpur-Manbazar",
@@ -35910,7 +35910,7 @@
    }
   },
   {
-   "seq": 3858,
+   "seq": 3857,
    "bus": {
     "id": "wbbus-in-sbstc-nabadwip-manbazar-4322",
     "bus_name": "SBSTC",
@@ -35975,7 +35975,7 @@
    }
   },
   {
-   "seq": 3859,
+   "seq": 3858,
    "bus": {
     "id": "wbbus-in-sbstc-baghmundi-kolkata-esplanade-4323",
     "bus_name": "SBSTC",
@@ -36040,7 +36040,7 @@
    }
   },
   {
-   "seq": 3860,
+   "seq": 3859,
    "bus": {
     "id": "wbbus-in-sbstc-bardhaman-purulia-4324",
     "bus_name": "SBSTC",
@@ -36099,7 +36099,7 @@
    }
   },
   {
-   "seq": 3861,
+   "seq": 3860,
    "bus": {
     "id": "wbbus-in-sbstc-purulia-ajodhya-hills-4325",
     "bus_name": "SBSTC",
@@ -36152,7 +36152,7 @@
    }
   },
   {
-   "seq": 3862,
+   "seq": 3861,
    "bus": {
     "id": "wbbus-in-sbstc-karunamoyee-bandwan-4326",
     "bus_name": "SBSTC",
@@ -36223,7 +36223,7 @@
    }
   },
   {
-   "seq": 3863,
+   "seq": 3862,
    "bus": {
     "id": "wbbus-in-sbstc-manbazar-durgapur-city-center-4327",
     "bus_name": "SBSTC",
@@ -36282,7 +36282,7 @@
    }
   },
   {
-   "seq": 3969,
+   "seq": 3968,
    "bus": {
     "id": "wbbustime-sbstc-bolpur-digha-bolpur-new-digha",
     "bus_name": "SBSTC BOLPUR-DIGHA",
@@ -36592,7 +36592,7 @@
    }
   },
   {
-   "seq": 4686,
+   "seq": 4685,
    "bus": {
     "id": "sbstc-kolkata-rampurhat-4624",
     "bus_name": "SBSTC Kolkata-Rampurhat",
@@ -36796,7 +36796,7 @@
    }
   },
   {
-   "seq": 4687,
+   "seq": 4686,
    "bus": {
     "id": "sbstc-rampurhat-kolkata-4625",
     "bus_name": "SBSTC Rampurhat-Kolkata",
@@ -37000,7 +37000,7 @@
    }
   },
   {
-   "seq": 4688,
+   "seq": 4687,
    "bus": {
     "id": "sbstc-midnapur-digha-4626",
     "bus_name": "SBSTC Midnapur-Digha via Kolkata",
@@ -37295,7 +37295,7 @@
    }
   },
   {
-   "seq": 4689,
+   "seq": 4688,
    "bus": {
     "id": "sbstc-digha-midnapur-4627",
     "bus_name": "SBSTC Digha-Digha via Kolkata",
@@ -37590,7 +37590,7 @@
    }
   },
   {
-   "seq": 4951,
+   "seq": 4950,
    "bus": {
     "id": "wbbus-in-sbstc-bankura-chittaranjan-4953",
     "bus_name": "SBSTC",
@@ -37624,7 +37624,7 @@
    }
   },
   {
-   "seq": 4952,
+   "seq": 4951,
    "bus": {
     "id": "wbbus-in-sbstc-jhargram-durgapur-station-4954",
     "bus_name": "SBSTC",
@@ -37658,7 +37658,7 @@
    }
   },
   {
-   "seq": 4953,
+   "seq": 4952,
    "bus": {
     "id": "wbbus-in-sbstc-purulia-kolkata-esplanade-4955",
     "bus_name": "SBSTC",
@@ -37692,7 +37692,7 @@
    }
   },
   {
-   "seq": 4954,
+   "seq": 4953,
    "bus": {
     "id": "wbbus-in-sbstc-durgapur-city-center-tatanagar-4956",
     "bus_name": "SBSTC",
@@ -37726,7 +37726,7 @@
    }
   },
   {
-   "seq": 4955,
+   "seq": 4954,
    "bus": {
     "id": "wbbus-in-sbstc-kharagpur-manbazar-4957",
     "bus_name": "SBSTC",
@@ -37760,7 +37760,7 @@
    }
   },
   {
-   "seq": 4956,
+   "seq": 4955,
    "bus": {
     "id": "wbbus-in-sbstc-durgapur-city-center-purulia-4958",
     "bus_name": "SBSTC",
@@ -37794,7 +37794,7 @@
    }
   },
   {
-   "seq": 4957,
+   "seq": 4956,
    "bus": {
     "id": "wbbus-in-sbstc-purulia-ajodhya-hills-4959",
     "bus_name": "SBSTC",
@@ -37828,7 +37828,7 @@
    }
   },
   {
-   "seq": 4970,
+   "seq": 4969,
    "bus": {
     "id": "sbstc-kolkata-rampurhat-4971",
     "bus_name": "SBSTC Kolkata-Rampurhat",
@@ -38008,7 +38008,7 @@
    }
   },
   {
-   "seq": 4971,
+   "seq": 4970,
    "bus": {
     "id": "sbstc-rampurhat-kolkata-4972",
     "bus_name": "SBSTC Rampurhat-Kolkata",
@@ -38188,7 +38188,7 @@
    }
   },
   {
-   "seq": 4972,
+   "seq": 4971,
    "bus": {
     "id": "sbstc-midnapur-digha-4973",
     "bus_name": "SBSTC Midnapur-Digha via Kolkata",
@@ -38446,7 +38446,7 @@
    }
   },
   {
-   "seq": 4973,
+   "seq": 4972,
    "bus": {
     "id": "sbstc-digha-midnapur-4974",
     "bus_name": "SBSTC Digha-Digha via Kolkata",

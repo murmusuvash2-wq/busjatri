@@ -211,11 +211,11 @@
     var sts = b.stoppages || [];
     if (posIdx === 0) {
       if (dir === 'up') return parseTime(b.departure_time);
-      return sts.length ? bjFromStop(sts[sts.length - 1], 'down') : null;
+      return sts.length ? bjFromStop(sts[0], 'down') : null;
     }
     if (posIdx >= 1 && posIdx <= sts.length) return bjFromStop(sts[posIdx - 1], dir);
     if (dir === 'down') return sts.length ? bjFromStop(sts[sts.length - 1], 'down') : null;
-    return sts.length ? bjFromStop(sts[0], 'up') : parseTime(b.arrival_time);
+    return sts.length ? bjFromStop(sts[sts.length - 1], 'up') : parseTime(b.arrival_time);
   }
   function bjStopName(b, posIdx) {
     var sts = b.stoppages || [];
