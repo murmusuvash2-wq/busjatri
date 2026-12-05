@@ -1,6 +1,6 @@
 {
  "operator": "NBSTC",
- "count": 489,
+ "count": 502,
  "buses": [
   {
    "seq": 0,
@@ -27339,6 +27339,466 @@
     "detail_url": "",
     "is_estimated_arrival": true,
     "arrival_estimate_method": "stop_count_heuristic"
+   }
+  },
+  {
+   "seq": 5041,
+   "bus": {
+    "id": "nbstc-web-cooch-behar-kolkata",
+    "bus_name": "NBSTC Cooch Behar-Kolkata",
+    "reg_no": "—",
+    "operator": "NBSTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Cooch Behar",
+    "destination": "Kolkata",
+    "departure_time": "1:30 AM",
+    "arrival_time": "",
+    "contact_number": "Not Available !",
+    "depot_name": "Cooch Behar",
+    "route": "Cooch Behar - Kolkata",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Cooch Behar",
+      "up_time": "1:30 AM",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Falakata",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Kolkata",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "source": "nbstc.in (official)",
+    "total_stoppages": 3,
+    "detail_url": "https://nbstc.in/bus-routes.php"
+   }
+  },
+  {
+   "seq": 5042,
+   "bus": {
+    "id": "nbstc-web-cooch-behar-siliguri",
+    "bus_name": "NBSTC Cooch Behar-Siliguri",
+    "reg_no": "—",
+    "operator": "NBSTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Cooch Behar",
+    "destination": "Siliguri",
+    "departure_time": "12:00 AM",
+    "arrival_time": "",
+    "contact_number": "Not Available !",
+    "depot_name": "Cooch Behar",
+    "route": "Cooch Behar - Siliguri",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Cooch Behar",
+      "up_time": "12:00 AM",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Falakata",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Siliguri",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "source": "nbstc.in (official)",
+    "total_stoppages": 3,
+    "detail_url": "https://nbstc.in/bus-routes.php"
+   }
+  },
+  {
+   "seq": 5043,
+   "bus": {
+    "id": "nbstc-web-jalpaiguri-tncbt-siliguri",
+    "bus_name": "NBSTC Jalpaiguri-Tncbt, Siliguri",
+    "reg_no": "—",
+    "operator": "NBSTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Jalpaiguri",
+    "destination": "Tncbt, Siliguri",
+    "departure_time": "7:30 AM",
+    "arrival_time": "",
+    "contact_number": "Not Available !",
+    "depot_name": "Jalpaiguri",
+    "route": "Jalpaiguri - Tncbt, Siliguri",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Jalpaiguri",
+      "up_time": "7:30 AM",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Tncbt, Siliguri",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "source": "nbstc.in (official)",
+    "total_stoppages": 2,
+    "detail_url": "https://nbstc.in/bus-routes.php"
+   }
+  },
+  {
+   "seq": 5044,
+   "bus": {
+    "id": "nbstc-web-jalpaiguri-tncbt-siliguri-2",
+    "bus_name": "NBSTC Jalpaiguri-Tncbt, Siliguri",
+    "reg_no": "—",
+    "operator": "NBSTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Jalpaiguri",
+    "destination": "Tncbt, Siliguri",
+    "departure_time": "8:00 AM",
+    "arrival_time": "",
+    "contact_number": "Not Available !",
+    "depot_name": "Jalpaiguri",
+    "route": "Jalpaiguri - Tncbt, Siliguri",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Jalpaiguri",
+      "up_time": "8:00 AM",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Tncbt, Siliguri",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "source": "nbstc.in (official)",
+    "total_stoppages": 2,
+    "detail_url": "https://nbstc.in/bus-routes.php"
+   }
+  },
+  {
+   "seq": 5045,
+   "bus": {
+    "id": "nbstc-web-jalpaiguri-tncbt-siliguri-3",
+    "bus_name": "NBSTC Jalpaiguri-Tncbt, Siliguri",
+    "reg_no": "—",
+    "operator": "NBSTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Jalpaiguri",
+    "destination": "Tncbt, Siliguri",
+    "departure_time": "8:15 AM",
+    "arrival_time": "",
+    "contact_number": "Not Available !",
+    "depot_name": "Jalpaiguri",
+    "route": "Jalpaiguri - Tncbt, Siliguri",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Jalpaiguri",
+      "up_time": "8:15 AM",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Tncbt, Siliguri",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "source": "nbstc.in (official)",
+    "total_stoppages": 2,
+    "detail_url": "https://nbstc.in/bus-routes.php"
+   }
+  },
+  {
+   "seq": 5046,
+   "bus": {
+    "id": "nbstc-web-jalpaiguri-tncbt-siliguri-4",
+    "bus_name": "NBSTC Jalpaiguri-Tncbt, Siliguri",
+    "reg_no": "—",
+    "operator": "NBSTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Jalpaiguri",
+    "destination": "Tncbt, Siliguri",
+    "departure_time": "8:30 AM",
+    "arrival_time": "",
+    "contact_number": "Not Available !",
+    "depot_name": "Jalpaiguri",
+    "route": "Jalpaiguri - Tncbt, Siliguri",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Jalpaiguri",
+      "up_time": "8:30 AM",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Tncbt, Siliguri",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "source": "nbstc.in (official)",
+    "total_stoppages": 2,
+    "detail_url": "https://nbstc.in/bus-routes.php"
+   }
+  },
+  {
+   "seq": 5047,
+   "bus": {
+    "id": "nbstc-web-jalpaiguri-tncbt-siliguri-5",
+    "bus_name": "NBSTC Jalpaiguri-Tncbt, Siliguri",
+    "reg_no": "—",
+    "operator": "NBSTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Jalpaiguri",
+    "destination": "Tncbt, Siliguri",
+    "departure_time": "8:45 AM",
+    "arrival_time": "",
+    "contact_number": "Not Available !",
+    "depot_name": "Jalpaiguri",
+    "route": "Jalpaiguri - Tncbt, Siliguri",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Jalpaiguri",
+      "up_time": "8:45 AM",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Tncbt, Siliguri",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "source": "nbstc.in (official)",
+    "total_stoppages": 2,
+    "detail_url": "https://nbstc.in/bus-routes.php"
+   }
+  },
+  {
+   "seq": 5048,
+   "bus": {
+    "id": "nbstc-web-jalpaiguri-tncbt-siliguri-6",
+    "bus_name": "NBSTC Jalpaiguri-Tncbt, Siliguri",
+    "reg_no": "—",
+    "operator": "NBSTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Jalpaiguri",
+    "destination": "Tncbt, Siliguri",
+    "departure_time": "9:10 AM",
+    "arrival_time": "",
+    "contact_number": "Not Available !",
+    "depot_name": "Jalpaiguri",
+    "route": "Jalpaiguri - Tncbt, Siliguri",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Jalpaiguri",
+      "up_time": "9:10 AM",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Tncbt, Siliguri",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "source": "nbstc.in (official)",
+    "total_stoppages": 2,
+    "detail_url": "https://nbstc.in/bus-routes.php"
+   }
+  },
+  {
+   "seq": 5049,
+   "bus": {
+    "id": "nbstc-web-jalpaiguri-tncbt-siliguri-7",
+    "bus_name": "NBSTC Jalpaiguri-Tncbt, Siliguri",
+    "reg_no": "—",
+    "operator": "NBSTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Jalpaiguri",
+    "destination": "Tncbt, Siliguri",
+    "departure_time": "9:40 AM",
+    "arrival_time": "",
+    "contact_number": "Not Available !",
+    "depot_name": "Jalpaiguri",
+    "route": "Jalpaiguri - Tncbt, Siliguri",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Jalpaiguri",
+      "up_time": "9:40 AM",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Tncbt, Siliguri",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "source": "nbstc.in (official)",
+    "total_stoppages": 2,
+    "detail_url": "https://nbstc.in/bus-routes.php"
+   }
+  },
+  {
+   "seq": 5050,
+   "bus": {
+    "id": "nbstc-web-jalpaiguri-tncbt-siliguri-8",
+    "bus_name": "NBSTC Jalpaiguri-Tncbt, Siliguri",
+    "reg_no": "—",
+    "operator": "NBSTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Jalpaiguri",
+    "destination": "Tncbt, Siliguri",
+    "departure_time": "10:10 AM",
+    "arrival_time": "",
+    "contact_number": "Not Available !",
+    "depot_name": "Jalpaiguri",
+    "route": "Jalpaiguri - Tncbt, Siliguri",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Jalpaiguri",
+      "up_time": "10:10 AM",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Tncbt, Siliguri",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "source": "nbstc.in (official)",
+    "total_stoppages": 2,
+    "detail_url": "https://nbstc.in/bus-routes.php"
+   }
+  },
+  {
+   "seq": 5051,
+   "bus": {
+    "id": "nbstc-web-jalpaiguri-tncbt-siliguri-9",
+    "bus_name": "NBSTC Jalpaiguri-Tncbt, Siliguri",
+    "reg_no": "—",
+    "operator": "NBSTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Jalpaiguri",
+    "destination": "Tncbt, Siliguri",
+    "departure_time": "10:40 AM",
+    "arrival_time": "",
+    "contact_number": "Not Available !",
+    "depot_name": "Jalpaiguri",
+    "route": "Jalpaiguri - Tncbt, Siliguri",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Jalpaiguri",
+      "up_time": "10:40 AM",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Tncbt, Siliguri",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "source": "nbstc.in (official)",
+    "total_stoppages": 2,
+    "detail_url": "https://nbstc.in/bus-routes.php"
+   }
+  },
+  {
+   "seq": 5052,
+   "bus": {
+    "id": "nbstc-web-siliguri-coochbehar-n-o",
+    "bus_name": "NBSTC Siliguri-Coochbehar N/O",
+    "reg_no": "—",
+    "operator": "NBSTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Siliguri",
+    "destination": "Coochbehar N/O",
+    "departure_time": "2:30 PM",
+    "arrival_time": "",
+    "contact_number": "Not Available !",
+    "depot_name": "Siliguri",
+    "route": "Siliguri - Coochbehar N/O",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Siliguri",
+      "up_time": "2:30 PM",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "MTB",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Coochbehar N/O",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "source": "nbstc.in (official)",
+    "total_stoppages": 3,
+    "detail_url": "https://nbstc.in/bus-routes.php"
+   }
+  },
+  {
+   "seq": 5053,
+   "bus": {
+    "id": "nbstc-web-siliguri-kolkata-rkt",
+    "bus_name": "NBSTC Siliguri-Kolkata Rkt",
+    "reg_no": "—",
+    "operator": "NBSTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Siliguri",
+    "destination": "Kolkata Rkt",
+    "departure_time": "5:30 AM",
+    "arrival_time": "",
+    "contact_number": "Not Available !",
+    "depot_name": "Siliguri",
+    "route": "Siliguri - Kolkata Rkt",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Siliguri",
+      "up_time": "5:30 AM",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Kolkata Rkt",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "source": "nbstc.in (official)",
+    "total_stoppages": 2,
+    "detail_url": "https://nbstc.in/bus-routes.php"
    }
   }
  ]

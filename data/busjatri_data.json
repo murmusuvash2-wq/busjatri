@@ -537811,6 +537811,6649 @@
       "total_stoppages": 17,
       "detail_url": "",
       "service_note": ""
+    },
+    {
+      "bus_name": "ABHISHEK",
+      "reg_no": "WB41J5151",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Joydeb",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Joydeb",
+          "up_time": "4:00 AM",
+          "down_time": "3:20 PM"
+        },
+        {
+          "no": 2,
+          "name": "Illambazar",
+          "up_time": "4:35 AM",
+          "down_time": "2:55 PM"
+        },
+        {
+          "no": 3,
+          "name": "Panagarh",
+          "up_time": "5:25 AM",
+          "down_time": "2:00 PM"
+        },
+        {
+          "no": 4,
+          "name": "Budbud",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Galsi",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Bardhaman",
+          "up_time": "6:30 AM",
+          "down_time": "12:55 PM"
+        },
+        {
+          "no": 7,
+          "name": "Hatgobindapur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 8,
+          "name": "Satgachia",
+          "up_time": "7:45 AM",
+          "down_time": "11:30 AM"
+        },
+        {
+          "no": 9,
+          "name": "Samudragarh",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 10,
+          "name": "Nadanghat",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 11,
+          "name": "Hematpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 12,
+          "name": "Nabadwip",
+          "up_time": "8:45 AM",
+          "down_time": "10:15 AM"
+        },
+        {
+          "no": 13,
+          "name": "Krishnanagar",
+          "up_time": "9:25 AM",
+          "down_time": "9:35 AM"
+        }
+      ],
+      "total_stoppages": 13,
+      "detail_url": "https://wbbus.in/bus/abhishek-wb41j5151-joydeb-krishnanagar-1533",
+      "source": "wbbus.in",
+      "origin": "Joydeb",
+      "destination": "Krishnanagar",
+      "departure_time": "4:00 AM",
+      "arrival_time": "9:25 AM",
+      "route": "Joydeb - Krishnanagar",
+      "id": "wbbus-in-abhishek-1533"
+    },
+    {
+      "bus_name": "ADITI TRAVEL'S",
+      "reg_no": "WB49D0933",
+      "bus_type": "Private - NON AC",
+      "contact_number": "8617437020",
+      "depot_name": "Saluka",
+      "operator": "ADITI TRAVELS",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Saluka",
+          "up_time": "7:20 AM",
+          "down_time": "6:00 PM"
+        },
+        {
+          "no": 2,
+          "name": "Ramgarh",
+          "up_time": "7:50 AM",
+          "down_time": "5:40 PM"
+        },
+        {
+          "no": 3,
+          "name": "Lalgarh",
+          "up_time": "8:25 AM",
+          "down_time": "5:10 PM"
+        },
+        {
+          "no": 4,
+          "name": "Dahijuri",
+          "up_time": "4:50 PM",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Jhargram",
+          "up_time": "9:10 AM",
+          "down_time": "4:20 PM"
+        },
+        {
+          "no": 6,
+          "name": "Lodhasuli",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 7,
+          "name": "Guptamoni",
+          "up_time": "10:30 AM",
+          "down_time": "3:20 PM"
+        },
+        {
+          "no": 8,
+          "name": "Kultikri",
+          "up_time": "11:15 AM",
+          "down_time": "2:35 PM"
+        },
+        {
+          "no": 9,
+          "name": "Binandapur",
+          "up_time": "11:25 AM",
+          "down_time": "2:25 PM"
+        }
+      ],
+      "total_stoppages": 9,
+      "detail_url": "https://wbbus.in/bus/aditi-travel%27s-wb49d0933-saluka-binandapur-1491",
+      "source": "wbbus.in",
+      "origin": "Saluka",
+      "destination": "Binandapur",
+      "departure_time": "7:20 AM",
+      "arrival_time": "11:25 AM",
+      "route": "Saluka - Binandapur",
+      "id": "wbbus-in-aditi-travel-s-1491"
+    },
+    {
+      "bus_name": "ADITI TRAVELS",
+      "reg_no": "WB29C3198",
+      "bus_type": "Private - NON AC",
+      "contact_number": "8617437020",
+      "depot_name": "Saluka",
+      "operator": "ADITI TRAVEL'S",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Saluka",
+          "up_time": "5:25 AM",
+          "down_time": "1:10 PM"
+        },
+        {
+          "no": 2,
+          "name": "Ramgarh",
+          "up_time": "5:40 AM",
+          "down_time": "1:00 PM"
+        },
+        {
+          "no": 3,
+          "name": "Lalgarh",
+          "up_time": "6:15 AM",
+          "down_time": "12:30 PM"
+        },
+        {
+          "no": 4,
+          "name": "Bhamal",
+          "up_time": "6:25 AM",
+          "down_time": "12:20 PM"
+        },
+        {
+          "no": 5,
+          "name": "Dherua",
+          "up_time": "6:45 AM",
+          "down_time": "12:05 PM"
+        },
+        {
+          "no": 6,
+          "name": "Jhargram",
+          "up_time": "7:35 AM",
+          "down_time": "11:20 AM"
+        },
+        {
+          "no": 7,
+          "name": "Binpur",
+          "up_time": "8:15 AM",
+          "down_time": "10:40 AM"
+        },
+        {
+          "no": 8,
+          "name": "Baksi",
+          "up_time": "8:45 AM",
+          "down_time": "10:10 AM"
+        }
+      ],
+      "total_stoppages": 8,
+      "detail_url": "https://wbbus.in/bus/aditi-travels-wb29c3198-saluka-baksi-1508",
+      "source": "wbbus.in",
+      "origin": "Saluka",
+      "destination": "Baksi",
+      "departure_time": "5:25 AM",
+      "arrival_time": "8:45 AM",
+      "route": "Saluka - Baksi",
+      "id": "wbbus-in-aditi-travels-1508"
+    },
+    {
+      "bus_name": "ANESWHA",
+      "reg_no": "WB29D7796",
+      "bus_type": "Private - NON AC",
+      "contact_number": "9641512822",
+      "depot_name": "Kantakhali",
+      "operator": "RADHA KRISHNA TRAVEL'S",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Kantakhali",
+          "up_time": "7:10 AM",
+          "down_time": "9:30 PM"
+        },
+        {
+          "no": 2,
+          "name": "Sabang",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Temathani",
+          "up_time": "8:05 AM",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Balichak",
+          "up_time": "8:05 PM",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Debra",
+          "up_time": "8:40 AM",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Panskura",
+          "up_time": "9:10 AM",
+          "down_time": "6:55 PM"
+        },
+        {
+          "no": 7,
+          "name": "Mechogram",
+          "up_time": "9:25 AM",
+          "down_time": "6:45 PM"
+        },
+        {
+          "no": 8,
+          "name": "Daspur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 9,
+          "name": "Ghatal",
+          "up_time": "10:25 AM",
+          "down_time": "5:40 PM"
+        },
+        {
+          "no": 10,
+          "name": "Khirpai",
+          "up_time": "10:45 AM",
+          "down_time": "5:20 PM"
+        },
+        {
+          "no": 11,
+          "name": "Kamarpukur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 12,
+          "name": "Arambagh",
+          "up_time": "12:00 PM",
+          "down_time": "4:00 PM"
+        },
+        {
+          "no": 13,
+          "name": "Tarkeshwar",
+          "up_time": "1:00 PM",
+          "down_time": "3:05 PM"
+        }
+      ],
+      "total_stoppages": 13,
+      "detail_url": "https://wbbus.in/bus/aneswha-wb29d7796-kantakhali-tarkeshwar-1490",
+      "source": "wbbus.in",
+      "origin": "Kantakhali",
+      "destination": "Tarkeshwar",
+      "departure_time": "7:10 AM",
+      "arrival_time": "1:00 PM",
+      "route": "Kantakhali - Tarkeshwar",
+      "id": "wbbus-in-aneswha-1490"
+    },
+    {
+      "bus_name": "ANNESHA",
+      "reg_no": "WB57F1999",
+      "bus_type": "Private - NON AC",
+      "contact_number": "9635268399",
+      "depot_name": "Karimpur",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Karimpur",
+          "up_time": "11:50 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Bajitpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Mahish Bathan",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Nazipur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Betai",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Tehatta",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 7,
+          "name": "Bara Andulia",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 8,
+          "name": "Chapra",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 9,
+          "name": "Krishnanagar",
+          "up_time": "1:50 PM",
+          "down_time": "1:45 AM"
+        },
+        {
+          "no": 10,
+          "name": "Dignagar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 11,
+          "name": "Santipur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 12,
+          "name": "Phulia",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 13,
+          "name": "Ranaghat",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 14,
+          "name": "Barasat",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 15,
+          "name": "Madhyamgram",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 16,
+          "name": "Kolkata (Esplanade)",
+          "up_time": "10:00 PM",
+          "down_time": ""
+        }
+      ],
+      "total_stoppages": 16,
+      "detail_url": "https://wbbus.in/bus/annesha-wb57f1999-karimpur-kolkata-1478",
+      "source": "wbbus.in",
+      "origin": "Karimpur",
+      "destination": "Kolkata (Esplanade)",
+      "departure_time": "11:50 AM",
+      "arrival_time": "10:00 PM",
+      "route": "Karimpur - Kolkata (Esplanade)",
+      "id": "wbbus-in-annesha-1478"
+    },
+    {
+      "bus_name": "AVIJIT",
+      "reg_no": "WB57A3425",
+      "bus_type": "Private - NON AC",
+      "contact_number": "8919837865",
+      "depot_name": "Purbasthali",
+      "operator": "AVIJIT BUS SERVICE",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Purbasthali",
+          "up_time": "5:40 AM",
+          "down_time": "4:35 PM"
+        },
+        {
+          "no": 2,
+          "name": "Parulia",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Chhatni",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Singi",
+          "up_time": "6:50 AM",
+          "down_time": "3:30 PM"
+        },
+        {
+          "no": 5,
+          "name": "Koichor",
+          "up_time": "7:20 AM",
+          "down_time": "2:50 PM"
+        },
+        {
+          "no": 6,
+          "name": "Balgona",
+          "up_time": "7:45 AM",
+          "down_time": "2:15 PM"
+        },
+        {
+          "no": 7,
+          "name": "Bhatar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 8,
+          "name": "Bardhaman",
+          "up_time": "8:50 AM",
+          "down_time": "1:00 PM"
+        }
+      ],
+      "total_stoppages": 8,
+      "detail_url": "https://wbbus.in/bus/avijit-wb57a3425-purbasthali-bardhaman-1531",
+      "source": "wbbus.in",
+      "origin": "Purbasthali",
+      "destination": "Bardhaman",
+      "departure_time": "5:40 AM",
+      "arrival_time": "8:50 AM",
+      "route": "Purbasthali - Bardhaman",
+      "id": "wbbus-in-avijit-1531"
+    },
+    {
+      "bus_name": "BABA BISWANATH",
+      "reg_no": "WB29E8094",
+      "bus_type": "Private - NON AC",
+      "contact_number": "6295435202",
+      "depot_name": "Mecheda",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Mecheda",
+          "up_time": "5:00 AM",
+          "down_time": "11:10 AM"
+        },
+        {
+          "no": 2,
+          "name": "Kaktiya",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Tamluk",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Nimtouri",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Moyna",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Balaipanda",
+          "up_time": "6:55 AM",
+          "down_time": "9:15 AM"
+        },
+        {
+          "no": 7,
+          "name": "Jalchak",
+          "up_time": "7:15 AM",
+          "down_time": "8:55 AM"
+        },
+        {
+          "no": 8,
+          "name": "Pingla",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 9,
+          "name": "Mundumari",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 10,
+          "name": "Balichak",
+          "up_time": "8:00 AM",
+          "down_time": "8:10 AM"
+        }
+      ],
+      "total_stoppages": 10,
+      "detail_url": "https://wbbus.in/bus/baba-biswanath-wb29e8094-mecheda-balichak-1492",
+      "source": "wbbus.in",
+      "origin": "Mecheda",
+      "destination": "Balichak",
+      "departure_time": "5:00 AM",
+      "arrival_time": "8:00 AM",
+      "route": "Mecheda - Balichak",
+      "id": "wbbus-in-baba-biswanath-1492"
+    },
+    {
+      "bus_name": "BABA BURORAJ",
+      "reg_no": "WB15B0507",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Katwa",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Katwa",
+          "up_time": "8:50 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Maldanga",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Kusumgram",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Satgachia",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Memari",
+          "up_time": "4:00 PM",
+          "down_time": ""
+        }
+      ],
+      "total_stoppages": 5,
+      "detail_url": "https://wbbus.in/bus/baba-buroraj-wb15b0507-katwa-memari-1485",
+      "source": "wbbus.in",
+      "origin": "Katwa",
+      "destination": "Memari",
+      "departure_time": "8:50 AM",
+      "arrival_time": "4:00 PM",
+      "route": "Katwa - Memari",
+      "id": "wbbus-in-baba-buroraj-1485"
+    },
+    {
+      "bus_name": "BABA BUROSHIB",
+      "reg_no": "WB41G7819",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Arambagh",
+      "operator": "SUCHITRA TRAVEL'S",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Arambagh",
+          "up_time": "6:50 AM",
+          "down_time": "6:45 PM"
+        },
+        {
+          "no": 2,
+          "name": "Uchalan",
+          "up_time": "7:25 AM",
+          "down_time": "6:20 PM"
+        },
+        {
+          "no": 3,
+          "name": "Mogalmari",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Sehara Bazar",
+          "up_time": "7:40 AM",
+          "down_time": "5:55 PM"
+        },
+        {
+          "no": 5,
+          "name": "Telipukur",
+          "up_time": "8:00 AM",
+          "down_time": "5:30 PM"
+        },
+        {
+          "no": 6,
+          "name": "Bardhaman",
+          "up_time": "8:45 AM",
+          "down_time": "5:05 PM"
+        },
+        {
+          "no": 7,
+          "name": "Kusumgram",
+          "up_time": "10:10 AM",
+          "down_time": "3:15 PM"
+        },
+        {
+          "no": 8,
+          "name": "Nadanghat",
+          "up_time": "10:35 AM",
+          "down_time": "2:55 PM"
+        },
+        {
+          "no": 9,
+          "name": "Hematpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 10,
+          "name": "Nabadwip",
+          "up_time": "2:05 PM",
+          "down_time": ""
+        }
+      ],
+      "total_stoppages": 10,
+      "detail_url": "https://wbbus.in/bus/baba-buroshib-wb41g7819-arambagh-nabadwip-1502",
+      "source": "wbbus.in",
+      "origin": "Arambagh",
+      "destination": "Nabadwip",
+      "departure_time": "6:50 AM",
+      "arrival_time": "2:05 PM",
+      "route": "Arambagh - Nabadwip",
+      "id": "wbbus-in-baba-buroshib-1502"
+    },
+    {
+      "bus_name": "BAMACHARAN",
+      "reg_no": "WB41F8840",
+      "bus_type": "Private - NON AC",
+      "contact_number": "9382074314",
+      "depot_name": "Memari",
+      "operator": "KAKOLI TRAVEL'S",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Memari",
+          "up_time": "7:00 AM",
+          "down_time": "4:00 PM"
+        },
+        {
+          "no": 2,
+          "name": "Satgachia",
+          "up_time": "7:30 AM",
+          "down_time": "3:35 PM"
+        },
+        {
+          "no": 3,
+          "name": "Kusumgram",
+          "up_time": "7:55 AM",
+          "down_time": "3:10 PM"
+        },
+        {
+          "no": 4,
+          "name": "Bhatar",
+          "up_time": "9:15 AM",
+          "down_time": "1:55 PM"
+        },
+        {
+          "no": 5,
+          "name": "Balgona",
+          "up_time": "9:25 AM",
+          "down_time": "1:40 PM"
+        },
+        {
+          "no": 6,
+          "name": "Muratipur",
+          "up_time": "9:30 AM",
+          "down_time": "1:35 PM"
+        },
+        {
+          "no": 7,
+          "name": "Natunhat",
+          "up_time": "9:55 AM",
+          "down_time": "1:20 PM"
+        },
+        {
+          "no": 8,
+          "name": "Banshapara",
+          "up_time": "1:00 PM",
+          "down_time": ""
+        },
+        {
+          "no": 9,
+          "name": "Bangachattra",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 10,
+          "name": "Sansat",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 11,
+          "name": "Bahari",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 12,
+          "name": "Muluk",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 13,
+          "name": "Bolpur",
+          "up_time": "11:20 AM",
+          "down_time": "11:50 AM"
+        }
+      ],
+      "total_stoppages": 13,
+      "detail_url": "https://wbbus.in/bus/bamacharan-wb41f8840-memari-bolpur-1510",
+      "source": "wbbus.in",
+      "origin": "Memari",
+      "destination": "Bolpur",
+      "departure_time": "7:00 AM",
+      "arrival_time": "11:20 AM",
+      "route": "Memari - Bolpur",
+      "id": "wbbus-in-bamacharan-1510"
+    },
+    {
+      "bus_name": "BANAMALA",
+      "reg_no": "WGD2131",
+      "bus_type": "Private - NON AC",
+      "contact_number": "6295198242",
+      "depot_name": "Sainthia",
+      "operator": "BANAMALA TRAVEL'S",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Sainthia",
+          "up_time": "7:40 AM",
+          "down_time": "4:40 PM"
+        },
+        {
+          "no": 2,
+          "name": "Suri",
+          "up_time": "8:55 AM",
+          "down_time": "3:20 PM"
+        },
+        {
+          "no": 3,
+          "name": "Dubrajpur",
+          "up_time": "9:40 AM",
+          "down_time": "2:30 PM"
+        },
+        {
+          "no": 4,
+          "name": "Pandaveswar",
+          "up_time": "10:30 AM",
+          "down_time": "2:05 PM"
+        },
+        {
+          "no": 5,
+          "name": "Raniganj",
+          "up_time": "11:20 AM",
+          "down_time": "1:05 PM"
+        },
+        {
+          "no": 6,
+          "name": "Asansol",
+          "up_time": "11:50 AM",
+          "down_time": "12:25 PM"
+        }
+      ],
+      "total_stoppages": 6,
+      "detail_url": "https://wbbus.in/bus/banamala-wgd2131-sainthia-asansol-1498",
+      "source": "wbbus.in",
+      "origin": "Sainthia",
+      "destination": "Asansol",
+      "departure_time": "7:40 AM",
+      "arrival_time": "11:50 AM",
+      "route": "Sainthia - Asansol",
+      "id": "wbbus-in-banamala-1498"
+    },
+    {
+      "bus_name": "BASANTA",
+      "reg_no": "WB512547",
+      "bus_type": "Private - NON AC",
+      "contact_number": "9382368804",
+      "depot_name": "Benachity",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Benachity",
+          "up_time": "6:50 AM",
+          "down_time": "6:30 PM"
+        },
+        {
+          "no": 2,
+          "name": "Durgapur (City Center)",
+          "up_time": "7:05 AM",
+          "down_time": "6:00 PM"
+        },
+        {
+          "no": 3,
+          "name": "Durgapur (Muchipara)",
+          "up_time": "7:20 AM",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Panagarh",
+          "up_time": "7:40 AM",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Illambazar",
+          "up_time": "8:25 AM",
+          "down_time": "4:50 PM"
+        },
+        {
+          "no": 6,
+          "name": "Bolpur",
+          "up_time": "9:35 AM",
+          "down_time": "4:15 PM"
+        },
+        {
+          "no": 7,
+          "name": "Nanoor",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 8,
+          "name": "Kirnahar",
+          "up_time": "10:45 AM",
+          "down_time": "3:10 PM"
+        },
+        {
+          "no": 9,
+          "name": "Futishanko",
+          "up_time": "2:40 PM",
+          "down_time": ""
+        },
+        {
+          "no": 10,
+          "name": "Pachundi",
+          "up_time": "2:10 PM",
+          "down_time": ""
+        },
+        {
+          "no": 11,
+          "name": "Uddharanpur",
+          "up_time": "12:00 PM",
+          "down_time": "1:30 PM"
+        }
+      ],
+      "total_stoppages": 11,
+      "detail_url": "https://wbbus.in/bus/basanta-wb512547-benachity-uddharanpur-1527",
+      "source": "wbbus.in",
+      "origin": "Benachity",
+      "destination": "Uddharanpur",
+      "departure_time": "6:50 AM",
+      "arrival_time": "12:00 PM",
+      "route": "Benachity - Uddharanpur",
+      "id": "wbbus-in-basanta-1527"
+    },
+    {
+      "bus_name": "BISWALAXMI",
+      "reg_no": "WB33F1590",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Chandrakona Road",
+      "operator": "RANA MOTOR'S",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Chandrakona Road",
+          "up_time": "8:10 AM",
+          "down_time": "4:50 PM"
+        },
+        {
+          "no": 2,
+          "name": "Goaltore",
+          "up_time": "8:55 AM",
+          "down_time": "4:00 PM"
+        },
+        {
+          "no": 3,
+          "name": "Pingboni",
+          "up_time": "9:05 AM",
+          "down_time": "3:50 PM"
+        },
+        {
+          "no": 4,
+          "name": "Sarenga",
+          "up_time": "9:35 AM",
+          "down_time": "3:20 PM"
+        },
+        {
+          "no": 5,
+          "name": "P More",
+          "up_time": "10:00 AM",
+          "down_time": "2:50 PM"
+        },
+        {
+          "no": 6,
+          "name": "Bikrampur",
+          "up_time": "10:10 AM",
+          "down_time": ""
+        },
+        {
+          "no": 7,
+          "name": "Simlapal",
+          "up_time": "10:20 AM",
+          "down_time": "2:10 PM"
+        },
+        {
+          "no": 8,
+          "name": "Harmasra",
+          "up_time": "11:00 AM",
+          "down_time": "1:30 PM"
+        },
+        {
+          "no": 9,
+          "name": "Arkama",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 10,
+          "name": "Khatra",
+          "up_time": "12:00 PM",
+          "down_time": "12:40 PM"
+        }
+      ],
+      "total_stoppages": 10,
+      "detail_url": "https://wbbus.in/bus/biswalaxmi-wb33f1590-chandrakona-road-khatra-1486",
+      "source": "wbbus.in",
+      "origin": "Chandrakona Road",
+      "destination": "Khatra",
+      "departure_time": "8:10 AM",
+      "arrival_time": "12:00 PM",
+      "route": "Chandrakona Road - Khatra",
+      "id": "wbbus-in-biswalaxmi-1486"
+    },
+    {
+      "bus_name": "BULU EXPRESS",
+      "reg_no": "WB33P8584",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Haldia",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Haldia",
+          "up_time": "3:25 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Durgachak",
+          "up_time": "4:00 AM",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Chaitanyapur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Mahishadal",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Nandakumar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Tamluk",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 7,
+          "name": "Mecheda",
+          "up_time": "6:15 AM",
+          "down_time": "3:20 PM"
+        },
+        {
+          "no": 8,
+          "name": "Mechogram",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 9,
+          "name": "Panskura",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 10,
+          "name": "Debra",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 11,
+          "name": "Medinipur",
+          "up_time": "8:25 AM",
+          "down_time": "1:10 PM"
+        },
+        {
+          "no": 12,
+          "name": "Kharagpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 13,
+          "name": "Guptamoni",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 14,
+          "name": "Lodhasuli",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 15,
+          "name": "Jhargram",
+          "up_time": "11:00 AM",
+          "down_time": ""
+        }
+      ],
+      "total_stoppages": 15,
+      "detail_url": "https://wbbus.in/bus/bulu-express-wb33p8584-haldia-jhargram-1480",
+      "source": "wbbus.in",
+      "origin": "Haldia",
+      "destination": "Jhargram",
+      "departure_time": "3:25 AM",
+      "arrival_time": "11:00 AM",
+      "route": "Haldia - Jhargram",
+      "id": "wbbus-in-bulu-express-1480"
+    },
+    {
+      "bus_name": "CHENNAI EXPRESS",
+      "reg_no": "WB29G2073",
+      "bus_type": "Private - NON AC",
+      "contact_number": "7363056092",
+      "depot_name": "Egra",
+      "operator": "ASHA TRAVELS",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Egra",
+          "up_time": "7:10 AM",
+          "down_time": "11:00 AM"
+        },
+        {
+          "no": 2,
+          "name": "Patashpur",
+          "up_time": "7:35 AM",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Manglamaro",
+          "up_time": "8:10 AM",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Bibhishanpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Bhimeswari",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Bhagabanpur",
+          "up_time": "8:40 AM",
+          "down_time": ""
+        },
+        {
+          "no": 7,
+          "name": "Bajkul",
+          "up_time": "9:05 AM",
+          "down_time": "9:00 PM"
+        },
+        {
+          "no": 8,
+          "name": "Chandipur",
+          "up_time": "9:20 AM",
+          "down_time": "8:45 PM"
+        },
+        {
+          "no": 9,
+          "name": "Nandakumar",
+          "up_time": "9:35 AM",
+          "down_time": "8:30 PM"
+        },
+        {
+          "no": 10,
+          "name": "Nimtouri",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 11,
+          "name": "Mecheda",
+          "up_time": "7:55 PM",
+          "down_time": ""
+        },
+        {
+          "no": 12,
+          "name": "Kolaghat",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 13,
+          "name": "Bagnan",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 14,
+          "name": "Uluberia",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 15,
+          "name": "Dhulagarh",
+          "up_time": "7:05 PM",
+          "down_time": ""
+        },
+        {
+          "no": 16,
+          "name": "Kona Express More",
+          "up_time": "6:55 PM",
+          "down_time": ""
+        },
+        {
+          "no": 17,
+          "name": "Salap",
+          "up_time": "6:50 PM",
+          "down_time": ""
+        },
+        {
+          "no": 18,
+          "name": "Bally",
+          "up_time": "6:35 PM",
+          "down_time": ""
+        },
+        {
+          "no": 19,
+          "name": "Dakshineswar",
+          "up_time": "6:25 PM",
+          "down_time": ""
+        },
+        {
+          "no": 20,
+          "name": "Dunlop",
+          "up_time": "6:15 PM",
+          "down_time": ""
+        },
+        {
+          "no": 21,
+          "name": "Dum Dum Airport",
+          "up_time": "5:55 PM",
+          "down_time": ""
+        },
+        {
+          "no": 22,
+          "name": "Karunamoyee",
+          "up_time": "5:10 PM",
+          "down_time": ""
+        }
+      ],
+      "total_stoppages": 22,
+      "detail_url": "https://wbbus.in/bus/chennai-express-wb29g2073-egra-karunamoyee-1000",
+      "source": "wbbus.in",
+      "origin": "Egra",
+      "destination": "Karunamoyee",
+      "departure_time": "7:10 AM",
+      "arrival_time": "5:10 PM",
+      "route": "Egra - Karunamoyee",
+      "id": "wbbus-in-chennai-express-1000"
+    },
+    {
+      "bus_name": "SURYA",
+      "reg_no": "WB11E3133",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Bibarda",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Bibarda",
+          "up_time": "5:25 AM",
+          "down_time": "4:35 PM"
+        },
+        {
+          "no": 2,
+          "name": "Ratanpur",
+          "up_time": "5:55 AM",
+          "down_time": "4:10 PM"
+        },
+        {
+          "no": 3,
+          "name": "Dhaldanga",
+          "up_time": "6:20 AM",
+          "down_time": "3:40 PM"
+        },
+        {
+          "no": 4,
+          "name": "Bankura",
+          "up_time": "7:05 AM",
+          "down_time": "3:20 PM"
+        },
+        {
+          "no": 5,
+          "name": "Chhatna",
+          "up_time": "7:35 AM",
+          "down_time": "2:15 PM"
+        },
+        {
+          "no": 6,
+          "name": "Kharbona",
+          "up_time": "7:50 AM",
+          "down_time": "2:00 PM"
+        },
+        {
+          "no": 7,
+          "name": "Jhantipahari",
+          "up_time": "8:00 AM",
+          "down_time": "1:50 PM"
+        },
+        {
+          "no": 8,
+          "name": "Jorehira",
+          "up_time": "8:10 AM",
+          "down_time": "1:40 PM"
+        },
+        {
+          "no": 9,
+          "name": "Saltora",
+          "up_time": "8:45 AM",
+          "down_time": "1:10 PM"
+        },
+        {
+          "no": 10,
+          "name": "Kustholia",
+          "up_time": "9:05 AM",
+          "down_time": "12:30 PM"
+        },
+        {
+          "no": 11,
+          "name": "Gangajalghati",
+          "up_time": "9:30 AM",
+          "down_time": "12:10 AM"
+        },
+        {
+          "no": 12,
+          "name": "Durlavpur",
+          "up_time": "11:50 AM",
+          "down_time": ""
+        },
+        {
+          "no": 13,
+          "name": "Mejia",
+          "up_time": "11:25 AM",
+          "down_time": ""
+        },
+        {
+          "no": 14,
+          "name": "Raniganj",
+          "up_time": "10:30 AM",
+          "down_time": "11:00 AM"
+        }
+      ],
+      "total_stoppages": 14,
+      "detail_url": "https://wbbus.in/bus/datababa-wb11e3133-surya-1477",
+      "source": "wbbus.in",
+      "origin": "Bibarda",
+      "destination": "Raniganj",
+      "departure_time": "5:25 AM",
+      "arrival_time": "10:30 AM",
+      "route": "Bibarda - Raniganj",
+      "id": "wbbus-in-surya-1477"
+    },
+    {
+      "bus_name": "KALYANI",
+      "reg_no": "WB41C0292",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Bardhaman",
+      "operator": "DEBI KALYANI TRAVEL'S",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Bardhaman",
+          "up_time": "12:00 PM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Telipukur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Shyamsundar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Champadanga",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Tarkeshwar",
+          "up_time": "3:20 PM",
+          "down_time": ""
+        }
+      ],
+      "total_stoppages": 5,
+      "detail_url": "https://wbbus.in/bus/debi-kalyani-wb41c0292-bardhaman-tarkeshwar-1521",
+      "source": "wbbus.in",
+      "origin": "Bardhaman",
+      "destination": "Tarkeshwar",
+      "departure_time": "12:00 PM",
+      "arrival_time": "3:20 PM",
+      "route": "Bardhaman - Tarkeshwar",
+      "id": "wbbus-in-kalyani-1521"
+    },
+    {
+      "bus_name": "DEBOPRIYA",
+      "reg_no": "JH21C2921",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Asansol",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Asansol",
+          "up_time": "9:15 AM",
+          "down_time": "4:40 PM"
+        },
+        {
+          "no": 2,
+          "name": "Neamatpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Dishergarh",
+          "up_time": "10:15 AM",
+          "down_time": "3:50 PM"
+        },
+        {
+          "no": 4,
+          "name": "Sarbori More",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Raghunathpur",
+          "up_time": "11:30 AM",
+          "down_time": "2:50 PM"
+        },
+        {
+          "no": 6,
+          "name": "Anara",
+          "up_time": "11:50 AM",
+          "down_time": "2:15 PM"
+        },
+        {
+          "no": 7,
+          "name": "Golkunda",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 8,
+          "name": "Purulia",
+          "up_time": "12:40 PM",
+          "down_time": "1:30 PM"
+        }
+      ],
+      "total_stoppages": 8,
+      "detail_url": "https://wbbus.in/bus/debopriya-jh21c2921-asansol-purulia-1526",
+      "source": "wbbus.in",
+      "origin": "Asansol",
+      "destination": "Purulia",
+      "departure_time": "9:15 AM",
+      "arrival_time": "12:40 PM",
+      "route": "Asansol - Purulia",
+      "id": "wbbus-in-debopriya-1526"
+    },
+    {
+      "bus_name": "DIPA",
+      "reg_no": "WB41A5555",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Guskara",
+      "operator": "SAHIN TRAVEL'S",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Guskara",
+          "up_time": "5:00 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Talit",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Mahinagar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Sahebganj",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Debpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Bardhaman",
+          "up_time": "8:10 AM",
+          "down_time": ""
+        }
+      ],
+      "total_stoppages": 6,
+      "detail_url": "https://wbbus.in/bus/dipa-wb41a5555-guskara-bardhaman-1503",
+      "source": "wbbus.in",
+      "origin": "Guskara",
+      "destination": "Bardhaman",
+      "departure_time": "5:00 AM",
+      "arrival_time": "8:10 AM",
+      "route": "Guskara - Bardhaman",
+      "id": "wbbus-in-dipa-1503"
+    },
+    {
+      "bus_name": "FARHA AZMI",
+      "reg_no": "WB57C3280",
+      "bus_type": "Private - NON AC",
+      "contact_number": "7365963170",
+      "depot_name": "Dhuliyan",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Dhuliyan",
+          "up_time": "6:15 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Jangipur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Umarpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Panchgram",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Kuli",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Futishanko",
+          "up_time": "9:40 AM",
+          "down_time": "1:10 AM"
+        },
+        {
+          "no": 7,
+          "name": "Natunhat",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 8,
+          "name": "Muratipur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 9,
+          "name": "Narja",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 10,
+          "name": "Bardhaman",
+          "up_time": "11:20 AM",
+          "down_time": "11:10 PM"
+        },
+        {
+          "no": 11,
+          "name": "Golapbag",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 12,
+          "name": "Saktigarh",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 13,
+          "name": "Dankuni",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 14,
+          "name": "Salap",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 15,
+          "name": "Kona Express More",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 16,
+          "name": "Santragachi",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 17,
+          "name": "Kolkata (Esplanade)",
+          "up_time": "8:20 PM",
+          "down_time": ""
+        }
+      ],
+      "total_stoppages": 17,
+      "detail_url": "https://wbbus.in/bus/farha-azmi-wb57c3280-dhuliyan-kolkata-esplanade-1519",
+      "source": "wbbus.in",
+      "origin": "Dhuliyan",
+      "destination": "Kolkata (Esplanade)",
+      "departure_time": "6:15 AM",
+      "arrival_time": "8:20 PM",
+      "route": "Dhuliyan - Kolkata (Esplanade)",
+      "id": "wbbus-in-farha-azmi-1519"
+    },
+    {
+      "bus_name": "HARE KRISHNA HARE RAM",
+      "reg_no": "WB33P5436",
+      "bus_type": "Private - NON AC",
+      "contact_number": "8001712199",
+      "depot_name": "Medinipur",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Medinipur",
+          "up_time": "6:05 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Mohanpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Kharagpur",
+          "up_time": "6:35 AM",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Madpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Debra",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Mechogram",
+          "up_time": "7:15 AM",
+          "down_time": "6:10 PM"
+        },
+        {
+          "no": 7,
+          "name": "Kolaghat",
+          "up_time": "7:35 AM",
+          "down_time": ""
+        },
+        {
+          "no": 8,
+          "name": "Bagnan",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 9,
+          "name": "Uluberia",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 10,
+          "name": "Dhulagarh",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 11,
+          "name": "Kona Express More",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 12,
+          "name": "Salap",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 13,
+          "name": "Bally",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 14,
+          "name": "Dakshineswar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 15,
+          "name": "Dunlop",
+          "up_time": "9:10 AM",
+          "down_time": "4:15 PM"
+        },
+        {
+          "no": 16,
+          "name": "Dum Dum Airport",
+          "up_time": "9:30 AM",
+          "down_time": "3:50 PM"
+        },
+        {
+          "no": 17,
+          "name": "Madhyamgram",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 18,
+          "name": "Barasat",
+          "up_time": "3:35 PM",
+          "down_time": ""
+        },
+        {
+          "no": 19,
+          "name": "Kalyani",
+          "up_time": "1:50 PM",
+          "down_time": ""
+        }
+      ],
+      "total_stoppages": 19,
+      "detail_url": "https://wbbus.in/bus/hare-krishna-hare-ram-wb33p5436-medinipur-kalyani-1524",
+      "source": "wbbus.in",
+      "origin": "Medinipur",
+      "destination": "Kalyani",
+      "departure_time": "6:05 AM",
+      "arrival_time": "1:50 PM",
+      "route": "Medinipur - Kalyani",
+      "id": "wbbus-in-hare-krishna-hare-ram-1524"
+    },
+    {
+      "bus_name": "ISHIKA",
+      "reg_no": "WB41Q5576",
+      "bus_type": "Private - NON AC",
+      "contact_number": "7872030900",
+      "depot_name": "Bardhaman",
+      "operator": "ISHIKA TRADERS",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Bardhaman",
+          "up_time": "7:55 AM",
+          "down_time": "6:30 PM"
+        },
+        {
+          "no": 2,
+          "name": "Telipukur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Sehara Bazar",
+          "up_time": "8:50 AM",
+          "down_time": "6:00 PM"
+        },
+        {
+          "no": 4,
+          "name": "Mogalmari",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Uchalan",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Arambagh",
+          "up_time": "9:40 AM",
+          "down_time": "5:00 PM"
+        },
+        {
+          "no": 7,
+          "name": "Goghat",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 8,
+          "name": "Kamarpukur",
+          "up_time": "10:20 AM",
+          "down_time": "4:30 PM"
+        },
+        {
+          "no": 9,
+          "name": "Ramjibanpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 10,
+          "name": "Srinagar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 11,
+          "name": "Khirpai",
+          "up_time": "11:05 AM",
+          "down_time": "3:25 PM"
+        },
+        {
+          "no": 12,
+          "name": "Radhanagar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 13,
+          "name": "Baroda Chowkan",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 14,
+          "name": "Ghatal",
+          "up_time": "12:25 PM",
+          "down_time": "2:55 PM"
+        },
+        {
+          "no": 15,
+          "name": "Daspur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 16,
+          "name": "Sultannagar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 17,
+          "name": "Goura",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 18,
+          "name": "Khukur Daha",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 19,
+          "name": "Keshapat",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 20,
+          "name": "Mechogram",
+          "up_time": "1:55 PM",
+          "down_time": ""
+        },
+        {
+          "no": 21,
+          "name": "Mecheda",
+          "up_time": "1:35 PM",
+          "down_time": ""
+        }
+      ],
+      "total_stoppages": 21,
+      "detail_url": "https://wbbus.in/bus/ishika-wb41q5576-bardhaman-mecheda-1494",
+      "source": "wbbus.in",
+      "origin": "Bardhaman",
+      "destination": "Mecheda",
+      "departure_time": "7:55 AM",
+      "arrival_time": "1:35 PM",
+      "route": "Bardhaman - Mecheda",
+      "id": "wbbus-in-ishika-1494"
+    },
+    {
+      "bus_name": "JANGALMAHAL",
+      "reg_no": "WB67B1481",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Khatra",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Khatra",
+          "up_time": "5:55 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Haludkanali",
+          "up_time": "6:25 PM",
+          "down_time": "7:20 PM"
+        },
+        {
+          "no": 3,
+          "name": "Raipur",
+          "up_time": "6:55 AM",
+          "down_time": "7:00 PM"
+        },
+        {
+          "no": 4,
+          "name": "P More",
+          "up_time": "7:10 AM",
+          "down_time": "6:35 PM"
+        },
+        {
+          "no": 5,
+          "name": "Simlapal",
+          "up_time": "7:25 AM",
+          "down_time": "6:20 PM"
+        },
+        {
+          "no": 6,
+          "name": "Taldangra",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 7,
+          "name": "Nakaijuri",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 8,
+          "name": "Chagulia",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 9,
+          "name": "Bishnupur",
+          "up_time": "8:50 AM",
+          "down_time": "5:00 PM"
+        },
+        {
+          "no": 10,
+          "name": "Joypur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 11,
+          "name": "Kotulpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 12,
+          "name": "Uchalan",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 13,
+          "name": "Shyamsundar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 14,
+          "name": "Jamalpur",
+          "up_time": "1:05 PM",
+          "down_time": ""
+        }
+      ],
+      "total_stoppages": 14,
+      "detail_url": "https://wbbus.in/bus/jangalmahal-wb67b1481-khatra-jamalpur-1530",
+      "source": "wbbus.in",
+      "origin": "Khatra",
+      "destination": "Jamalpur",
+      "departure_time": "5:55 AM",
+      "arrival_time": "1:05 PM",
+      "route": "Khatra - Jamalpur",
+      "id": "wbbus-in-jangalmahal-1530"
+    },
+    {
+      "bus_name": "JOY MAA TARA",
+      "reg_no": "WB41B4867",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Guskara",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Guskara",
+          "up_time": "7:50 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Maldanga",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Kusumgram",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Satgachia",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Kalna",
+          "up_time": "12:50 PM",
+          "down_time": ""
+        }
+      ],
+      "total_stoppages": 5,
+      "detail_url": "https://wbbus.in/bus/joy-maa-tara-wb41b4867-guskara-kalna-1484",
+      "source": "wbbus.in",
+      "origin": "Guskara",
+      "destination": "Kalna",
+      "departure_time": "7:50 AM",
+      "arrival_time": "12:50 PM",
+      "route": "Guskara - Kalna",
+      "id": "wbbus-in-joy-maa-tara-1484"
+    },
+    {
+      "bus_name": "KALYAN",
+      "reg_no": "WB55B9666",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Jhalda",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Jhalda",
+          "up_time": "4:00 AM",
+          "down_time": "8:00 PM"
+        },
+        {
+          "no": 2,
+          "name": "Chas",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Purulia",
+          "up_time": "5:30 AM",
+          "down_time": "6:20 PM"
+        },
+        {
+          "no": 4,
+          "name": "Chakaltore",
+          "up_time": "5:50 AM",
+          "down_time": "3:45 PM"
+        },
+        {
+          "no": 5,
+          "name": "Bamundiha",
+          "up_time": "6:10 AM",
+          "down_time": "3:05 PM"
+        },
+        {
+          "no": 6,
+          "name": "Barabazar",
+          "up_time": "6:40 AM",
+          "down_time": "2:50 PM"
+        },
+        {
+          "no": 7,
+          "name": "Bandwan",
+          "up_time": "7:30 AM",
+          "down_time": "1:40 PM"
+        },
+        {
+          "no": 8,
+          "name": "Kuilapal",
+          "up_time": "8:00 AM",
+          "down_time": "12:55 PM"
+        },
+        {
+          "no": 9,
+          "name": "Jhilimili",
+          "up_time": "8:10 AM",
+          "down_time": "12:50 PM"
+        },
+        {
+          "no": 10,
+          "name": "Belpahari",
+          "up_time": "8:50 AM",
+          "down_time": "12:10 PM"
+        },
+        {
+          "no": 11,
+          "name": "Silda",
+          "up_time": "9:15 AM",
+          "down_time": "11:55 AM"
+        },
+        {
+          "no": 12,
+          "name": "Binpur",
+          "up_time": "9:30 AM",
+          "down_time": "11:30 AM"
+        },
+        {
+          "no": 13,
+          "name": "Dahijuri",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 14,
+          "name": "Jhargram",
+          "up_time": "10:10 AM",
+          "down_time": "11:00 AM"
+        }
+      ],
+      "total_stoppages": 14,
+      "detail_url": "https://wbbus.in/bus/kalyan-wb55b6656-jhalda-jhargram-465",
+      "source": "wbbus.in",
+      "origin": "Jhalda",
+      "destination": "Jhargram",
+      "departure_time": "4:00 AM",
+      "arrival_time": "10:10 AM",
+      "route": "Jhalda - Jhargram",
+      "id": "wbbus-in-kalyan-465"
+    },
+    {
+      "bus_name": "KRISHNA",
+      "reg_no": "WB41A6200",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Bardhaman",
+      "operator": "KRISHNA TRAVEL'S",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Bardhaman",
+          "up_time": "6:50 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Golapbag",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Bhatar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Balgona",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Koichor",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Srikhanda",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 7,
+          "name": "Katwa",
+          "up_time": "11:05 AM",
+          "down_time": ""
+        }
+      ],
+      "total_stoppages": 7,
+      "detail_url": "https://wbbus.in/bus/krishna-wb41a6200-bardhaman-katwa-1534",
+      "source": "wbbus.in",
+      "origin": "Bardhaman",
+      "destination": "Katwa",
+      "departure_time": "6:50 AM",
+      "arrival_time": "11:05 AM",
+      "route": "Bardhaman - Katwa",
+      "id": "wbbus-in-krishna-1534"
+    },
+    {
+      "bus_name": "MAA JAGATDHATRI",
+      "reg_no": "WB51A4733",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Karimpur",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Karimpur",
+          "up_time": "6:40 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Mahish Bathan",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Nazipur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Betai",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Shyamnagar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Palasi",
+          "up_time": "8:50 AM",
+          "down_time": "3:55 PM"
+        },
+        {
+          "no": 7,
+          "name": "Rejinagar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 8,
+          "name": "Beldanga",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 9,
+          "name": "Baharampur",
+          "up_time": "2:35 PM",
+          "down_time": ""
+        }
+      ],
+      "total_stoppages": 9,
+      "detail_url": "https://wbbus.in/bus/maa-jagatdhatri-wb51a4733-karimpur-baharampur-1489",
+      "source": "wbbus.in",
+      "origin": "Karimpur",
+      "destination": "Baharampur",
+      "departure_time": "6:40 AM",
+      "arrival_time": "2:35 PM",
+      "route": "Karimpur - Baharampur",
+      "id": "wbbus-in-maa-jagatdhatri-1489"
+    },
+    {
+      "bus_name": "MAA KALPANA",
+      "reg_no": "WB33F2915",
+      "bus_type": "Private - NON AC",
+      "contact_number": "9475009467",
+      "depot_name": "Moyna",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Moyna",
+          "up_time": "5:30 AM",
+          "down_time": "5:50 PM"
+        },
+        {
+          "no": 2,
+          "name": "Balaipanda",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Jalchak",
+          "up_time": "6:10 AM",
+          "down_time": "5:00 PM"
+        },
+        {
+          "no": 4,
+          "name": "Pingla",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Mundumari",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Balichak",
+          "up_time": "7:00 AM",
+          "down_time": "4:20 PM"
+        },
+        {
+          "no": 7,
+          "name": "Debra",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 8,
+          "name": "Madpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 9,
+          "name": "Medinipur",
+          "up_time": "8:30 AM",
+          "down_time": "3:00 PM"
+        },
+        {
+          "no": 10,
+          "name": "Chandra",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 11,
+          "name": "Dherua",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 12,
+          "name": "Jhargram",
+          "up_time": "9:50 AM",
+          "down_time": "1:35 PM"
+        },
+        {
+          "no": 13,
+          "name": "Jambani",
+          "up_time": "10:20 AM",
+          "down_time": "12:45 PM"
+        },
+        {
+          "no": 14,
+          "name": "Gidhni",
+          "up_time": "10:40 AM",
+          "down_time": "12:25 PM"
+        }
+      ],
+      "total_stoppages": 14,
+      "detail_url": "https://wbbus.in/bus/maa-kalpana-wb33f2915-moyna-gidhni-1500",
+      "source": "wbbus.in",
+      "origin": "Moyna",
+      "destination": "Gidhni",
+      "departure_time": "5:30 AM",
+      "arrival_time": "10:40 AM",
+      "route": "Moyna - Gidhni",
+      "id": "wbbus-in-maa-kalpana-1500"
+    },
+    {
+      "bus_name": "MAA MANASHA",
+      "reg_no": "WB41C5694",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Bardhaman",
+      "operator": "MAA MANASHA TRAVEL'S",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Bardhaman",
+          "up_time": "8:15 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Golapbag",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Mehedibagan",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Bhatar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Balgona",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Koichor",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 7,
+          "name": "Srikhanda",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 8,
+          "name": "Katwa",
+          "up_time": "10:55 AM",
+          "down_time": ""
+        }
+      ],
+      "total_stoppages": 8,
+      "detail_url": "https://wbbus.in/bus/maa-manasha-wb41c5694-bardhaman-katwa-1536",
+      "source": "wbbus.in",
+      "origin": "Bardhaman",
+      "destination": "Katwa",
+      "departure_time": "8:15 AM",
+      "arrival_time": "10:55 AM",
+      "route": "Bardhaman - Katwa",
+      "id": "wbbus-in-maa-manasha-1536"
+    },
+    {
+      "bus_name": "MAA RUDRAYANI",
+      "reg_no": "WB35E2746",
+      "bus_type": "Private - NON AC",
+      "contact_number": "9733647390",
+      "depot_name": "Medinipur",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Medinipur",
+          "up_time": "7:10 AM",
+          "down_time": "7:35 PM"
+        },
+        {
+          "no": 2,
+          "name": "Kharagpur",
+          "up_time": "7:20 AM",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Madpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Debra",
+          "up_time": "8:00 AM",
+          "down_time": "6:45 PM"
+        },
+        {
+          "no": 5,
+          "name": "Mechogram",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Kolaghat",
+          "up_time": "8:40 AM",
+          "down_time": "6:05 PM"
+        },
+        {
+          "no": 7,
+          "name": "Bagnan",
+          "up_time": "8:50 AM",
+          "down_time": "5:50 PM"
+        },
+        {
+          "no": 8,
+          "name": "Uluberia",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 9,
+          "name": "Dhulagarh",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 10,
+          "name": "Kona Express More",
+          "up_time": "9:30 AM",
+          "down_time": "5:10 PM"
+        },
+        {
+          "no": 11,
+          "name": "Salap",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 12,
+          "name": "Dakshineswar",
+          "up_time": "10:00 AM",
+          "down_time": "4:40 PM"
+        },
+        {
+          "no": 13,
+          "name": "Dunlop",
+          "up_time": "10:10 AM",
+          "down_time": "4:35 PM"
+        },
+        {
+          "no": 14,
+          "name": "Sodepur",
+          "up_time": "10:45 AM",
+          "down_time": "4:05 PM"
+        },
+        {
+          "no": 15,
+          "name": "Barrackpore",
+          "up_time": "11:00 AM",
+          "down_time": "3:50 PM"
+        },
+        {
+          "no": 16,
+          "name": "Shyamnagar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 17,
+          "name": "Kalyani",
+          "up_time": "11:35 AM",
+          "down_time": "3:25 PM"
+        },
+        {
+          "no": 18,
+          "name": "Ranaghat",
+          "up_time": "12:15 PM",
+          "down_time": "2:45 PM"
+        },
+        {
+          "no": 19,
+          "name": "Phulia",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 20,
+          "name": "Santipur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 21,
+          "name": "Krishnanagar",
+          "up_time": "12:45 PM",
+          "down_time": "2:15 PM"
+        },
+        {
+          "no": 22,
+          "name": "Nabadwip",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 23,
+          "name": "Mayapur",
+          "up_time": "1:10 PM",
+          "down_time": "1:50 PM"
+        }
+      ],
+      "total_stoppages": 23,
+      "detail_url": "https://wbbus.in/bus/maa-rudrayani-wb35e2746-medinipur-mayapur-1176",
+      "source": "wbbus.in",
+      "origin": "Medinipur",
+      "destination": "Mayapur",
+      "departure_time": "7:10 AM",
+      "arrival_time": "1:10 PM",
+      "route": "Medinipur - Mayapur",
+      "id": "wbbus-in-maa-rudrayani-1176"
+    },
+    {
+      "bus_name": "MAA SANTOSHI",
+      "reg_no": "WB29E9734",
+      "bus_type": "Private - NON AC",
+      "contact_number": "9933900789",
+      "depot_name": "Keshpur",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Keshpur",
+          "up_time": "6:00 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Narajole",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Mechogram",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Panskura",
+          "up_time": "8:20 AM",
+          "down_time": "5:30 PM"
+        },
+        {
+          "no": 5,
+          "name": "Tamluk",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Nandakumar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 7,
+          "name": "Mahishadal",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 8,
+          "name": "Chaitanyapur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 9,
+          "name": "Durgachak",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 10,
+          "name": "Haldia",
+          "up_time": "2:10 PM",
+          "down_time": ""
+        }
+      ],
+      "total_stoppages": 10,
+      "detail_url": "https://wbbus.in/bus/maa-santoshi-wb29e9734-keshpur-haldia-1522",
+      "source": "wbbus.in",
+      "origin": "Keshpur",
+      "destination": "Haldia",
+      "departure_time": "6:00 AM",
+      "arrival_time": "2:10 PM",
+      "route": "Keshpur - Haldia",
+      "id": "wbbus-in-maa-santoshi-1522"
+    },
+    {
+      "bus_name": "MAA SANAKA",
+      "reg_no": "WB33E5329",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Chandrakona Road",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Chandrakona Road",
+          "up_time": "7:20 AM",
+          "down_time": "7:40 PM"
+        },
+        {
+          "no": 2,
+          "name": "Salboni",
+          "up_time": "7:45 AM",
+          "down_time": "7:20 PM"
+        },
+        {
+          "no": 3,
+          "name": "Godapiasal",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Bhadutala",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Medinipur",
+          "up_time": "8:50 AM",
+          "down_time": "6:20 PM"
+        },
+        {
+          "no": 6,
+          "name": "Chandra",
+          "up_time": "9:25 AM",
+          "down_time": "5:25 PM"
+        },
+        {
+          "no": 7,
+          "name": "Dherua",
+          "up_time": "9:35 AM",
+          "down_time": "5:15 PM"
+        },
+        {
+          "no": 8,
+          "name": "Jhargram",
+          "up_time": "10:30 AM",
+          "down_time": "4:40 PM"
+        },
+        {
+          "no": 9,
+          "name": "Dahijuri",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 10,
+          "name": "Binpur",
+          "up_time": "11:05 AM",
+          "down_time": "3:50 PM"
+        },
+        {
+          "no": 11,
+          "name": "Silda",
+          "up_time": "11:25 AM",
+          "down_time": "3:30 PM"
+        },
+        {
+          "no": 12,
+          "name": "Belpahari",
+          "up_time": "11:40 AM",
+          "down_time": "3:10 PM"
+        },
+        {
+          "no": 13,
+          "name": "Tamajuri",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 14,
+          "name": "Banspahari",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 15,
+          "name": "Jhilimili",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 16,
+          "name": "Poradih",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 17,
+          "name": "Kuilapal",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 18,
+          "name": "Chhirudi",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 19,
+          "name": "Bandwan",
+          "up_time": "12:50 PM",
+          "down_time": "2:00 PM"
+        }
+      ],
+      "total_stoppages": 19,
+      "detail_url": "https://wbbus.in/bus/maa-sanaka-wb33e5329-chandrakona-road-bandwan-1482",
+      "source": "wbbus.in",
+      "origin": "Chandrakona Road",
+      "destination": "Bandwan",
+      "departure_time": "7:20 AM",
+      "arrival_time": "12:50 PM",
+      "route": "Chandrakona Road - Bandwan",
+      "id": "wbbus-in-maa-sanaka-1482"
+    },
+    {
+      "bus_name": "MAA SARBAJOYA",
+      "reg_no": "WB33B8993",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "P More",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "P More",
+          "up_time": "4:20 AM",
+          "down_time": "11:35 AM"
+        },
+        {
+          "no": 2,
+          "name": "Sarenga",
+          "up_time": "4:55 AM",
+          "down_time": "11:15 AM"
+        },
+        {
+          "no": 3,
+          "name": "Pingboni",
+          "up_time": "5:25 AM",
+          "down_time": "10:45 AM"
+        },
+        {
+          "no": 4,
+          "name": "Goaltore",
+          "up_time": "5:40 AM",
+          "down_time": "10:30 AM"
+        },
+        {
+          "no": 5,
+          "name": "Chandrakona Road",
+          "up_time": "5:55 AM",
+          "down_time": "9:35 AM"
+        },
+        {
+          "no": 6,
+          "name": "Salboni",
+          "up_time": "6:30 AM",
+          "down_time": "9:15 AM"
+        },
+        {
+          "no": 7,
+          "name": "Godapiasal",
+          "up_time": "6:50 AM",
+          "down_time": "8:50 AM"
+        },
+        {
+          "no": 8,
+          "name": "Bhadutala",
+          "up_time": "7:05 AM",
+          "down_time": "8:35 AM"
+        },
+        {
+          "no": 9,
+          "name": "Medinipur",
+          "up_time": "7:15 AM",
+          "down_time": "8:15 AM"
+        }
+      ],
+      "total_stoppages": 9,
+      "detail_url": "https://wbbus.in/bus/maa-sarbajoya-wb33b8993-p-more-medinipur-1539",
+      "source": "wbbus.in",
+      "origin": "P More",
+      "destination": "Medinipur",
+      "departure_time": "4:20 AM",
+      "arrival_time": "7:15 AM",
+      "route": "P More - Medinipur",
+      "id": "wbbus-in-maa-sarbajoya-1539"
+    },
+    {
+      "bus_name": "MAA TARA",
+      "reg_no": "WB35E2745",
+      "bus_type": "Private - NON AC",
+      "contact_number": "8250206920",
+      "depot_name": "Medinipur",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Medinipur",
+          "up_time": "7:10 AM",
+          "down_time": "7:35 PM"
+        },
+        {
+          "no": 2,
+          "name": "Kharagpur",
+          "up_time": "7:20 AM",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Madpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Debra",
+          "up_time": "8:00 AM",
+          "down_time": "6:45 PM"
+        },
+        {
+          "no": 5,
+          "name": "Mechogram",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Kolaghat",
+          "up_time": "8:40 AM",
+          "down_time": "6:05 PM"
+        },
+        {
+          "no": 7,
+          "name": "Bagnan",
+          "up_time": "8:50 AM",
+          "down_time": "5:50 PM"
+        },
+        {
+          "no": 8,
+          "name": "Uluberia",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 9,
+          "name": "Dhulagarh",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 10,
+          "name": "Kona Express More",
+          "up_time": "9:30 AM",
+          "down_time": "5:10 PM"
+        },
+        {
+          "no": 11,
+          "name": "Salap",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 12,
+          "name": "Dakshineswar",
+          "up_time": "10:00 AM",
+          "down_time": "4:40 PM"
+        },
+        {
+          "no": 13,
+          "name": "Dunlop",
+          "up_time": "10:10 AM",
+          "down_time": "4:35 PM"
+        },
+        {
+          "no": 14,
+          "name": "Sodepur",
+          "up_time": "10:45 AM",
+          "down_time": "4:05 PM"
+        },
+        {
+          "no": 15,
+          "name": "Barrackpore",
+          "up_time": "11:00 AM",
+          "down_time": "3:50 PM"
+        },
+        {
+          "no": 16,
+          "name": "Shyamnagar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 17,
+          "name": "Kalyani",
+          "up_time": "11:35 AM",
+          "down_time": "3:25 PM"
+        },
+        {
+          "no": 18,
+          "name": "Ranaghat",
+          "up_time": "12:15 PM",
+          "down_time": "2:45 PM"
+        },
+        {
+          "no": 19,
+          "name": "Phulia",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 20,
+          "name": "Santipur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 21,
+          "name": "Krishnanagar",
+          "up_time": "12:45 PM",
+          "down_time": "2:15 PM"
+        },
+        {
+          "no": 22,
+          "name": "Nabadwip",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 23,
+          "name": "Mayapur",
+          "up_time": "1:10 PM",
+          "down_time": "1:45 PM"
+        }
+      ],
+      "total_stoppages": 23,
+      "detail_url": "https://wbbus.in/bus/maa-tara-wb35e2745-medinipur-mayapur-1174",
+      "source": "wbbus.in",
+      "origin": "Medinipur",
+      "destination": "Mayapur",
+      "departure_time": "7:10 AM",
+      "arrival_time": "1:10 PM",
+      "route": "Medinipur - Mayapur",
+      "id": "wbbus-in-maa-tara-1174"
+    },
+    {
+      "bus_name": "MADHUSUDAN",
+      "reg_no": "WB49D0372",
+      "bus_type": "Private - NON AC",
+      "contact_number": "8944988126",
+      "depot_name": "Khatra",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Khatra",
+          "up_time": "6:45 AM",
+          "down_time": "4:55 PM"
+        },
+        {
+          "no": 2,
+          "name": "Ranibandh",
+          "up_time": "7:15 AM",
+          "down_time": "4:25 PM"
+        },
+        {
+          "no": 3,
+          "name": "Poradih",
+          "up_time": "7:55 AM",
+          "down_time": "3:50 PM"
+        },
+        {
+          "no": 4,
+          "name": "Banspahari",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Tamajuri",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Belpahari",
+          "up_time": "8:40 AM",
+          "down_time": "2:50 PM"
+        },
+        {
+          "no": 7,
+          "name": "Silda",
+          "up_time": "9:00 AM",
+          "down_time": "2:30 PM"
+        },
+        {
+          "no": 8,
+          "name": "Binpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 9,
+          "name": "Dahijuri",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 10,
+          "name": "Jhargram",
+          "up_time": "9:55 AM",
+          "down_time": "1:35 PM"
+        },
+        {
+          "no": 11,
+          "name": "Lodhasuli",
+          "up_time": "10:25 AM",
+          "down_time": "1:10 PM"
+        },
+        {
+          "no": 12,
+          "name": "Guptamoni",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 13,
+          "name": "Kalaikunda",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 14,
+          "name": "Kharagpur",
+          "up_time": "11:15 AM",
+          "down_time": "12:15 PM"
+        }
+      ],
+      "total_stoppages": 14,
+      "detail_url": "https://wbbus.in/bus/madhusudan-wb49d0372-khatra-kharagpur-1511",
+      "source": "wbbus.in",
+      "origin": "Khatra",
+      "destination": "Kharagpur",
+      "departure_time": "6:45 AM",
+      "arrival_time": "11:15 AM",
+      "route": "Khatra - Kharagpur",
+      "id": "wbbus-in-madhusudan-1511"
+    },
+    {
+      "bus_name": "MAHARAJ",
+      "reg_no": "WB11B4576",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Bardhaman",
+      "operator": "MAHARAJ BUS SERVICE",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Bardhaman",
+          "up_time": "7:20 AM",
+          "down_time": "4:15 PM"
+        },
+        {
+          "no": 2,
+          "name": "Golapbag",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Narja",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Muratipur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Natunhat",
+          "up_time": "8:50 AM",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Futishanko",
+          "up_time": "9:40 AM",
+          "down_time": "2:05 PM"
+        },
+        {
+          "no": 7,
+          "name": "Marut",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 8,
+          "name": "Kuli",
+          "up_time": "10:45 AM",
+          "down_time": "1:05 PM"
+        }
+      ],
+      "total_stoppages": 8,
+      "detail_url": "https://wbbus.in/bus/maharaj-wb11b4576-bardhaman-kuli-1479",
+      "source": "wbbus.in",
+      "origin": "Bardhaman",
+      "destination": "Kuli",
+      "departure_time": "7:20 AM",
+      "arrival_time": "10:45 AM",
+      "route": "Bardhaman - Kuli",
+      "id": "wbbus-in-maharaj-1479"
+    },
+    {
+      "bus_name": "MAMA BHAGNA",
+      "reg_no": "WB67J9929",
+      "bus_type": "Private - NON AC",
+      "contact_number": "7585083355",
+      "depot_name": "Bardhaman",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Bardhaman",
+          "up_time": "5:55 AM",
+          "down_time": "7:25 PM"
+        },
+        {
+          "no": 2,
+          "name": "Birhata",
+          "up_time": "6:10 AM",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Telipukur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Sehara Bazar",
+          "up_time": "6:40 AM",
+          "down_time": "6:55 PM"
+        },
+        {
+          "no": 5,
+          "name": "Mogalmari",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Akui",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 7,
+          "name": "Sahaspur",
+          "up_time": "7:15 AM",
+          "down_time": "6:15 PM"
+        },
+        {
+          "no": 8,
+          "name": "Indus",
+          "up_time": "7:40 AM",
+          "down_time": "6:00 PM"
+        },
+        {
+          "no": 9,
+          "name": "Kotulpur",
+          "up_time": "8:30 AM",
+          "down_time": "5:25 PM"
+        },
+        {
+          "no": 10,
+          "name": "Joypur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 11,
+          "name": "Bishnupur",
+          "up_time": "10:45 AM",
+          "down_time": "4:15 PM"
+        },
+        {
+          "no": 12,
+          "name": "Bankadaha",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 13,
+          "name": "Dhadika",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 14,
+          "name": "Garhbeta",
+          "up_time": "11:40 AM",
+          "down_time": "3:25 PM"
+        },
+        {
+          "no": 15,
+          "name": "Kiaboni",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 16,
+          "name": "Chandrakona Road",
+          "up_time": "12:00 AM",
+          "down_time": "3:00 PM"
+        }
+      ],
+      "total_stoppages": 16,
+      "detail_url": "https://wbbus.in/bus/mama-bhagna-wb67j9929-bardhaman-chandrakona-road-1513",
+      "source": "wbbus.in",
+      "origin": "Bardhaman",
+      "destination": "Chandrakona Road",
+      "departure_time": "5:55 AM",
+      "arrival_time": "12:00 AM",
+      "route": "Bardhaman - Chandrakona Road",
+      "id": "wbbus-in-mama-bhagna-1513"
+    },
+    {
+      "bus_name": "MOU ROYAL",
+      "reg_no": "WB41F8985",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Sonamukhi",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Sonamukhi",
+          "up_time": "7:20 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Dhansimla",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Kankardanga",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Rasulpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Khandaghosh",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Telipukur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 7,
+          "name": "Bardhaman",
+          "up_time": "10:00 AM",
+          "down_time": "5:50 PM"
+        },
+        {
+          "no": 8,
+          "name": "Kusumgram",
+          "up_time": "11:35 AM",
+          "down_time": "3:55 PM"
+        },
+        {
+          "no": 9,
+          "name": "Nadanghat",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 10,
+          "name": "Hematpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 11,
+          "name": "Nabadwip",
+          "up_time": "2:45 PM",
+          "down_time": ""
+        }
+      ],
+      "total_stoppages": 11,
+      "detail_url": "https://wbbus.in/bus/mou-royal-wb41f8985-sonamukhi-nabadwip-1532",
+      "source": "wbbus.in",
+      "origin": "Sonamukhi",
+      "destination": "Nabadwip",
+      "departure_time": "7:20 AM",
+      "arrival_time": "2:45 PM",
+      "route": "Sonamukhi - Nabadwip",
+      "id": "wbbus-in-mou-royal-1532"
+    },
+    {
+      "bus_name": "NABADURGA",
+      "reg_no": "WB39A2760",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Barakar",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Barakar",
+          "up_time": "8:05 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Kulti",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Neamatpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Asansol",
+          "up_time": "8:45 AM",
+          "down_time": "4:50 PM"
+        },
+        {
+          "no": 5,
+          "name": "Raniganj",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Andal",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 7,
+          "name": "Durgapur (City Center)",
+          "up_time": "9:50 AM",
+          "down_time": "3:55 PM"
+        },
+        {
+          "no": 8,
+          "name": "Durgapur (Muchipara)",
+          "up_time": "10:00 AM",
+          "down_time": "3:45 PM"
+        },
+        {
+          "no": 9,
+          "name": "Panagarh",
+          "up_time": "10:20 AM",
+          "down_time": "3:30 PM"
+        },
+        {
+          "no": 10,
+          "name": "Budbud",
+          "up_time": "10:40 AM",
+          "down_time": "3:10 PM"
+        },
+        {
+          "no": 11,
+          "name": "Galsi",
+          "up_time": "11:00 AM",
+          "down_time": "2:50 PM"
+        },
+        {
+          "no": 12,
+          "name": "Bardhaman",
+          "up_time": "11:15 AM",
+          "down_time": "2:30 PM"
+        }
+      ],
+      "total_stoppages": 12,
+      "detail_url": "https://wbbus.in/bus/nabadurga-wb39a2760-barakar-bardhaman-1538",
+      "source": "wbbus.in",
+      "origin": "Barakar",
+      "destination": "Bardhaman",
+      "departure_time": "8:05 AM",
+      "arrival_time": "11:15 AM",
+      "route": "Barakar - Bardhaman",
+      "id": "wbbus-in-nabadurga-1538"
+    },
+    {
+      "bus_name": "NABARAJ",
+      "reg_no": "WB53A7316",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Bardhaman",
+      "operator": "NABARAJ BUS SERVICE",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Bardhaman",
+          "up_time": "8:25 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Golapbag",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Mehedibagan",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Narja",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Bhatar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Balgona",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 7,
+          "name": "Muratipur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 8,
+          "name": "Natunhat",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 9,
+          "name": "Futishanko",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 10,
+          "name": "Marut",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 11,
+          "name": "Sundarpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 12,
+          "name": "Kuli",
+          "up_time": "2:05 PM",
+          "down_time": ""
+        }
+      ],
+      "total_stoppages": 12,
+      "detail_url": "https://wbbus.in/bus/nabaraj-wb53a7316-bardhaman-kuli-1496",
+      "source": "wbbus.in",
+      "origin": "Bardhaman",
+      "destination": "Kuli",
+      "departure_time": "8:25 AM",
+      "arrival_time": "2:05 PM",
+      "route": "Bardhaman - Kuli",
+      "id": "wbbus-in-nabaraj-1496"
+    },
+    {
+      "bus_name": "PEKHAM",
+      "reg_no": "WB33D4779",
+      "bus_type": "Private - NON AC",
+      "contact_number": "9732594591",
+      "depot_name": "Medinipur",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Medinipur",
+          "up_time": "8:40 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Mohanpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Kharagpur",
+          "up_time": "9:20 AM",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Belda",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Khakurda",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Contai",
+          "up_time": "5:20 PM",
+          "down_time": ""
+        },
+        {
+          "no": 7,
+          "name": "Ramnagar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 8,
+          "name": "Digha",
+          "up_time": "3:45 PM",
+          "down_time": ""
+        }
+      ],
+      "total_stoppages": 8,
+      "detail_url": "https://wbbus.in/bus/pekham-wb33d4779-medinipur-digha-1523",
+      "source": "wbbus.in",
+      "origin": "Medinipur",
+      "destination": "Digha",
+      "departure_time": "8:40 AM",
+      "arrival_time": "3:45 PM",
+      "route": "Medinipur - Digha",
+      "id": "wbbus-in-pekham-1523"
+    },
+    {
+      "bus_name": "PRIYANGSHU",
+      "reg_no": "WB41H0395",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Benachity",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Benachity",
+          "up_time": "6:40 AM",
+          "down_time": "5:50 PM"
+        },
+        {
+          "no": 2,
+          "name": "Durgapur (City Center)",
+          "up_time": "6:55 AM",
+          "down_time": "5:35 PM"
+        },
+        {
+          "no": 3,
+          "name": "Durgapur (Muchipara)",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Panagarh",
+          "up_time": "7:20 AM",
+          "down_time": "5:10 PM"
+        },
+        {
+          "no": 5,
+          "name": "Budbud",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Galsi",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 7,
+          "name": "Bardhaman",
+          "up_time": "9:10 AM",
+          "down_time": "3:55 PM"
+        },
+        {
+          "no": 8,
+          "name": "Golapbag",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 9,
+          "name": "Kusumgram",
+          "up_time": "10:40 AM",
+          "down_time": "2:20 PM"
+        },
+        {
+          "no": 10,
+          "name": "Nadanghat",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 11,
+          "name": "Hematpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 12,
+          "name": "Nabadwip",
+          "up_time": "11:30 AM",
+          "down_time": "1:10 PM"
+        }
+      ],
+      "total_stoppages": 12,
+      "detail_url": "https://wbbus.in/bus/priyangshu-wb41h0395-benachity-nabadwip-1487",
+      "source": "wbbus.in",
+      "origin": "Benachity",
+      "destination": "Nabadwip",
+      "departure_time": "6:40 AM",
+      "arrival_time": "11:30 AM",
+      "route": "Benachity - Nabadwip",
+      "id": "wbbus-in-priyangshu-1487"
+    },
+    {
+      "bus_name": "PUSPAK",
+      "reg_no": "WB37M2489",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Barakar",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Barakar",
+          "up_time": "9:25 AM",
+          "down_time": "7:40 PM"
+        },
+        {
+          "no": 2,
+          "name": "Kulti",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Neamatpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Asansol",
+          "up_time": "10:20 AM",
+          "down_time": "6:45 PM"
+        },
+        {
+          "no": 5,
+          "name": "Raniganj",
+          "up_time": "10:50 AM",
+          "down_time": "6:25 PM"
+        },
+        {
+          "no": 6,
+          "name": "Andal",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 7,
+          "name": "Durgapur (City Center)",
+          "up_time": "11:25 AM",
+          "down_time": "5:45 PM"
+        },
+        {
+          "no": 8,
+          "name": "Durgapur (Muchipara)",
+          "up_time": "11:35 AM",
+          "down_time": "5:20 PM"
+        },
+        {
+          "no": 9,
+          "name": "Panagarh",
+          "up_time": "11:55 AM",
+          "down_time": "5:10 PM"
+        },
+        {
+          "no": 10,
+          "name": "Budbud",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 11,
+          "name": "Galsi",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 12,
+          "name": "Bardhaman",
+          "up_time": "12:50 PM",
+          "down_time": "4:20 PM"
+        }
+      ],
+      "total_stoppages": 12,
+      "detail_url": "https://wbbus.in/bus/puspak-wb37m2489-barakar-bardhaman-1350",
+      "source": "wbbus.in",
+      "origin": "Barakar",
+      "destination": "Bardhaman",
+      "departure_time": "9:25 AM",
+      "arrival_time": "12:50 PM",
+      "route": "Barakar - Bardhaman",
+      "id": "wbbus-in-puspak-1350"
+    },
+    {
+      "bus_name": "RANA BABU",
+      "reg_no": "WB351415",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Bardhaman",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Bardhaman",
+          "up_time": "4:30 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Golapbag",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Kusumgram",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Nadanghat",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Hematpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Nabadwip",
+          "up_time": "9:10 AM",
+          "down_time": ""
+        },
+        {
+          "no": 7,
+          "name": "Krishnanagar",
+          "up_time": "7:55 AM",
+          "down_time": ""
+        }
+      ],
+      "total_stoppages": 7,
+      "detail_url": "https://wbbus.in/bus/rana-babu-wb351415-bardhaman-krishnanagar-1517",
+      "source": "wbbus.in",
+      "origin": "Bardhaman",
+      "destination": "Krishnanagar",
+      "departure_time": "4:30 AM",
+      "arrival_time": "7:55 AM",
+      "route": "Bardhaman - Krishnanagar",
+      "id": "wbbus-in-rana-babu-1517"
+    },
+    {
+      "bus_name": "RINA",
+      "reg_no": "WB32AW9351",
+      "bus_type": "Private - NON AC",
+      "contact_number": "8250489799",
+      "depot_name": "Haldia",
+      "operator": "RINA CITY SERVICE",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Haldia",
+          "up_time": "7:25 AM",
+          "down_time": "4:30 PM"
+        },
+        {
+          "no": 2,
+          "name": "Brajalalchak",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Kapasaria",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Nandakumar",
+          "up_time": "8:00 AM",
+          "down_time": "3:40 PM"
+        },
+        {
+          "no": 5,
+          "name": "Nimtouri",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Mecheda",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 7,
+          "name": "Kolaghat",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 8,
+          "name": "Bagnan",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 9,
+          "name": "Uluberia",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 10,
+          "name": "Dhulagarh",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 11,
+          "name": "Kona Express More",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 12,
+          "name": "Salap",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 13,
+          "name": "Bally",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 14,
+          "name": "Dakshineswar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 15,
+          "name": "Dunlop",
+          "up_time": "10:00 AM",
+          "down_time": "1:30 PM"
+        },
+        {
+          "no": 16,
+          "name": "Dum Dum Airport",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 17,
+          "name": "Karunamoyee",
+          "up_time": "11:00 AM",
+          "down_time": "12:30 PM"
+        }
+      ],
+      "total_stoppages": 17,
+      "detail_url": "https://wbbus.in/bus/rina-city-service-wb32aw9351-haldia-karunamoyee-1525",
+      "source": "wbbus.in",
+      "origin": "Haldia",
+      "destination": "Karunamoyee",
+      "departure_time": "7:25 AM",
+      "arrival_time": "11:00 AM",
+      "route": "Haldia - Karunamoyee",
+      "id": "wbbus-in-rina-1525"
+    },
+    {
+      "bus_name": "RIMKIM",
+      "reg_no": "WB41D5726",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Bardhaman",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Bardhaman",
+          "up_time": "5:55 AM",
+          "down_time": "5:50 PM"
+        },
+        {
+          "no": 2,
+          "name": "Golapbag",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Hatgobindapur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Satgachia",
+          "up_time": "7:10 AM",
+          "down_time": "4:25 PM"
+        },
+        {
+          "no": 5,
+          "name": "Samudragarh",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Nadanghat",
+          "up_time": "7:50 AM",
+          "down_time": "3:10 PM"
+        },
+        {
+          "no": 7,
+          "name": "Hematpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 8,
+          "name": "Nabadwip",
+          "up_time": "8:00 AM",
+          "down_time": "3:00 PM"
+        },
+        {
+          "no": 9,
+          "name": "Krishnanagar",
+          "up_time": "9:15 AM",
+          "down_time": "2:05 PM"
+        },
+        {
+          "no": 10,
+          "name": "Chapra",
+          "up_time": "9:40 AM",
+          "down_time": "1:35 PM"
+        },
+        {
+          "no": 11,
+          "name": "Tehatta",
+          "up_time": "10:20 AM",
+          "down_time": "12:55 PM"
+        },
+        {
+          "no": 12,
+          "name": "Betai",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 13,
+          "name": "Nazipur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 14,
+          "name": "Mahish Bathan",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 15,
+          "name": "Bajitpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 16,
+          "name": "Karimpur",
+          "up_time": "11:15 AM",
+          "down_time": "12:00 PM"
+        }
+      ],
+      "total_stoppages": 16,
+      "detail_url": "https://wbbus.in/bus/rimkim-wb41d5726-bardhaman-karimpur-1528",
+      "source": "wbbus.in",
+      "origin": "Bardhaman",
+      "destination": "Karimpur",
+      "departure_time": "5:55 AM",
+      "arrival_time": "11:15 AM",
+      "route": "Bardhaman - Karimpur",
+      "id": "wbbus-in-rimkim-1528"
+    },
+    {
+      "bus_name": "RR TRAVELS",
+      "reg_no": "WB33C8035",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Bardhaman",
+      "operator": "RR TRAVEL'S",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Bardhaman",
+          "up_time": "4:10 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Golapbag",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Hatgobindapur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Satgachia",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Kalna",
+          "up_time": "9:50 AM",
+          "down_time": ""
+        }
+      ],
+      "total_stoppages": 5,
+      "detail_url": "https://wbbus.in/bus/rr-travels-wb33c8035-bardhaman-kalna-1514",
+      "source": "wbbus.in",
+      "origin": "Bardhaman",
+      "destination": "Kalna",
+      "departure_time": "4:10 AM",
+      "arrival_time": "9:50 AM",
+      "route": "Bardhaman - Kalna",
+      "id": "wbbus-in-rr-travels-1514"
+    },
+    {
+      "bus_name": "ROSHNI",
+      "reg_no": "WB33F2840",
+      "bus_type": "Private - NON AC",
+      "contact_number": "9635362840",
+      "depot_name": "Balichak",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Balichak",
+          "up_time": "6:10 AM",
+          "down_time": "4:20 PM"
+        },
+        {
+          "no": 2,
+          "name": "Mundumari",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Jamna",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Temathani",
+          "up_time": "6:35 AM",
+          "down_time": "3:50 PM"
+        },
+        {
+          "no": 5,
+          "name": "Dasagram",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Patashpur",
+          "up_time": "7:25 AM",
+          "down_time": "2:35 PM"
+        },
+        {
+          "no": 7,
+          "name": "Manglamaro",
+          "up_time": "8:00 AM",
+          "down_time": "2:00 PM"
+        },
+        {
+          "no": 8,
+          "name": "Bibhishanpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 9,
+          "name": "Bhimeswari",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 10,
+          "name": "Bhagabanpur",
+          "up_time": "8:30 AM",
+          "down_time": ""
+        },
+        {
+          "no": 11,
+          "name": "Mirzapur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 12,
+          "name": "Bajkul",
+          "up_time": "9:00 AM",
+          "down_time": "1:00 PM"
+        },
+        {
+          "no": 13,
+          "name": "Chandipur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 14,
+          "name": "Nandakumar",
+          "up_time": "9:40 AM",
+          "down_time": "12:30 PM"
+        },
+        {
+          "no": 15,
+          "name": "Mahishadal",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 16,
+          "name": "Chaitanyapur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 17,
+          "name": "Kukrahati",
+          "up_time": "10:30 AM",
+          "down_time": "11:40 AM"
+        }
+      ],
+      "total_stoppages": 17,
+      "detail_url": "https://wbbus.in/bus/roshni-wb33f2840-balichak-kukrahati-1516",
+      "source": "wbbus.in",
+      "origin": "Balichak",
+      "destination": "Kukrahati",
+      "departure_time": "6:10 AM",
+      "arrival_time": "10:30 AM",
+      "route": "Balichak - Kukrahati",
+      "id": "wbbus-in-roshni-1516"
+    },
+    {
+      "bus_name": "RUDRAPRIYA",
+      "reg_no": "WB29B3642",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Chandipur",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Chandipur",
+          "up_time": "5:00 AM",
+          "down_time": "5:50 PM"
+        },
+        {
+          "no": 2,
+          "name": "Bajkul",
+          "up_time": "5:50 AM",
+          "down_time": "5:20 PM"
+        },
+        {
+          "no": 3,
+          "name": "Bhagabanpur",
+          "up_time": "6:20 AM",
+          "down_time": "5:00 PM"
+        },
+        {
+          "no": 4,
+          "name": "Bibhishanpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Manglamaro",
+          "up_time": "7:10 AM",
+          "down_time": "4:25 PM"
+        },
+        {
+          "no": 6,
+          "name": "Patashpur",
+          "up_time": "7:30 AM",
+          "down_time": "4:00 PM"
+        },
+        {
+          "no": 7,
+          "name": "Egra",
+          "up_time": "8:05 AM",
+          "down_time": "3:25 PM"
+        },
+        {
+          "no": 8,
+          "name": "Khakurda",
+          "up_time": "8:45 AM",
+          "down_time": "2:30 PM"
+        },
+        {
+          "no": 9,
+          "name": "Belda",
+          "up_time": "9:00 AM",
+          "down_time": "2:15 PM"
+        },
+        {
+          "no": 10,
+          "name": "Kharagpur",
+          "up_time": "9:50 AM",
+          "down_time": "1:20 PM"
+        },
+        {
+          "no": 11,
+          "name": "Mohanpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 12,
+          "name": "Medinipur",
+          "up_time": "10:20 AM",
+          "down_time": "12:30 PM"
+        }
+      ],
+      "total_stoppages": 12,
+      "detail_url": "https://wbbus.in/bus/rudrapriya-wb29b3642-chandipur-medinipur-1359",
+      "source": "wbbus.in",
+      "origin": "Chandipur",
+      "destination": "Medinipur",
+      "departure_time": "5:00 AM",
+      "arrival_time": "10:20 AM",
+      "route": "Chandipur - Medinipur",
+      "id": "wbbus-in-rudrapriya-1359"
+    },
+    {
+      "bus_name": "SAO TRAVELS",
+      "reg_no": "WB55F7775",
+      "bus_type": "Private - NON AC",
+      "contact_number": "9932663057",
+      "depot_name": "Purulia",
+      "operator": "SAO TRAVEL'S",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Purulia",
+          "up_time": "7:00 PM",
+          "down_time": "4:40 AM"
+        },
+        {
+          "no": 2,
+          "name": "Golkunda",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Anara",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Raghunathpur",
+          "up_time": "8:20 PM",
+          "down_time": "3:30 AM"
+        },
+        {
+          "no": 5,
+          "name": "Sarbori More",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Dishergarh",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 7,
+          "name": "Neamatpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 8,
+          "name": "Asansol",
+          "up_time": "9:50 PM",
+          "down_time": "1:50 AM"
+        },
+        {
+          "no": 9,
+          "name": "Raniganj",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 10,
+          "name": "Pandaveswar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 11,
+          "name": "Dubrajpur",
+          "up_time": "11:20 PM",
+          "down_time": "12:20 AM"
+        },
+        {
+          "no": 12,
+          "name": "Suri",
+          "up_time": "12:00 AM",
+          "down_time": "11:40 PM"
+        },
+        {
+          "no": 13,
+          "name": "Mohammad Bazar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 14,
+          "name": "Mallarpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 15,
+          "name": "Rampurhat",
+          "up_time": "1:30 AM",
+          "down_time": "10:10 PM"
+        },
+        {
+          "no": 16,
+          "name": "Nalhati",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 17,
+          "name": "Umarpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 18,
+          "name": "Jangipur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 19,
+          "name": "Lalgola",
+          "up_time": "3:40 AM",
+          "down_time": "8:00 PM"
+        }
+      ],
+      "total_stoppages": 19,
+      "detail_url": "https://wbbus.in/bus/sao-travels-wb55f7775-purulia-lalgola-1454",
+      "source": "wbbus.in",
+      "origin": "Purulia",
+      "destination": "Lalgola",
+      "departure_time": "7:00 PM",
+      "arrival_time": "3:40 AM",
+      "route": "Purulia - Lalgola",
+      "id": "wbbus-in-sao-travels-1454"
+    },
+    {
+      "bus_name": "SBSTC",
+      "reg_no": "—",
+      "bus_type": "Government - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Medinipur",
+      "operator": "South Bengal State Transport Corporation",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Medinipur",
+          "up_time": "5:00 AM",
+          "down_time": "8:05 PM"
+        },
+        {
+          "no": 2,
+          "name": "Godapiasal",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Salboni",
+          "up_time": "5:40 AM",
+          "down_time": "7:20 PM"
+        },
+        {
+          "no": 4,
+          "name": "Chandrakona Road",
+          "up_time": "6:05 AM",
+          "down_time": "7:00 PM"
+        },
+        {
+          "no": 5,
+          "name": "Garhbeta",
+          "up_time": "6:25 AM",
+          "down_time": "6:40 PM"
+        },
+        {
+          "no": 6,
+          "name": "Bishnupur",
+          "up_time": "7:10 AM",
+          "down_time": "5:40 PM"
+        },
+        {
+          "no": 7,
+          "name": "Onda",
+          "up_time": "7:30 AM",
+          "down_time": "5:10 PM"
+        },
+        {
+          "no": 8,
+          "name": "Dhaldanga",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 9,
+          "name": "Bankura",
+          "up_time": "8:05 AM",
+          "down_time": "4:40 PM"
+        },
+        {
+          "no": 10,
+          "name": "Beliatore",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 11,
+          "name": "Durgapur (Station)",
+          "up_time": "9:15 AM",
+          "down_time": "3:30 PM"
+        },
+        {
+          "no": 12,
+          "name": "Durgapur (City Center)",
+          "up_time": "9:45 AM",
+          "down_time": "3:00 PM"
+        },
+        {
+          "no": 13,
+          "name": "Asansol",
+          "up_time": "10:45 AM",
+          "down_time": "2:00 PM"
+        }
+      ],
+      "total_stoppages": 13,
+      "detail_url": "https://wbbus.in/bus/sbstc--medinipur-asansol-1481",
+      "source": "wbbus.in",
+      "origin": "Medinipur",
+      "destination": "Asansol",
+      "departure_time": "5:00 AM",
+      "arrival_time": "10:45 AM",
+      "route": "Medinipur - Asansol",
+      "id": "wbbus-in-sbstc-1481"
+    },
+    {
+      "bus_name": "SBSTC",
+      "reg_no": "—",
+      "bus_type": "Government - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Asansol",
+      "operator": "SBSTC",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Asansol",
+          "up_time": "5:45 AM",
+          "down_time": "3:45 PM"
+        },
+        {
+          "no": 2,
+          "name": "Raniganj",
+          "up_time": "6:10 AM",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Andal",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Durgapur (City Center)",
+          "up_time": "6:50 AM",
+          "down_time": "2:30 PM"
+        },
+        {
+          "no": 5,
+          "name": "Durgapur (Station)",
+          "up_time": "7:15 AM",
+          "down_time": "2:10 PM"
+        },
+        {
+          "no": 6,
+          "name": "Barjora",
+          "up_time": "7:30 AM",
+          "down_time": ""
+        },
+        {
+          "no": 7,
+          "name": "Beliatore",
+          "up_time": "7:35 AM",
+          "down_time": ""
+        },
+        {
+          "no": 8,
+          "name": "Bankura",
+          "up_time": "8:10 AM",
+          "down_time": "1:20 PM"
+        },
+        {
+          "no": 9,
+          "name": "Onda",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 10,
+          "name": "Ramsagar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 11,
+          "name": "Bishnupur",
+          "up_time": "8:50 AM",
+          "down_time": "12:05 PM"
+        },
+        {
+          "no": 12,
+          "name": "Bankadaha",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 13,
+          "name": "Dhadika",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 14,
+          "name": "Garhbeta",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 15,
+          "name": "Chandrakona Road",
+          "up_time": "9:30 AM",
+          "down_time": "11:05 AM"
+        },
+        {
+          "no": 16,
+          "name": "Salboni",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 17,
+          "name": "Medinipur",
+          "up_time": "10:30 AM",
+          "down_time": "9:45 AM"
+        },
+        {
+          "no": 18,
+          "name": "Kharagpur",
+          "up_time": "12:00 PM",
+          "down_time": "9:00 AM"
+        },
+        {
+          "no": 19,
+          "name": "Belda",
+          "up_time": "1:00 PM",
+          "down_time": "8:10 AM"
+        },
+        {
+          "no": 20,
+          "name": "Khakurda",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 21,
+          "name": "Egra",
+          "up_time": "1:45 PM",
+          "down_time": "7:25 AM"
+        },
+        {
+          "no": 22,
+          "name": "Contai",
+          "up_time": "2:30 PM",
+          "down_time": "6:50 AM"
+        },
+        {
+          "no": 23,
+          "name": "Digha",
+          "up_time": "3:30 PM",
+          "down_time": "5:40 AM"
+        }
+      ],
+      "total_stoppages": 23,
+      "detail_url": "https://wbbus.in/bus/sbstc-asansol-digha-175",
+      "source": "wbbus.in",
+      "origin": "Asansol",
+      "destination": "Digha",
+      "departure_time": "5:45 AM",
+      "arrival_time": "3:30 PM",
+      "route": "Asansol - Digha",
+      "id": "wbbus-in-sbstc-175"
+    },
+    {
+      "bus_name": "SBSTC",
+      "reg_no": "—",
+      "bus_type": "Government - NON AC",
+      "contact_number": "7699993944",
+      "depot_name": "Medinipur",
+      "operator": "SBSTC",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Medinipur",
+          "up_time": "4:30 AM",
+          "down_time": "3:20 PM"
+        },
+        {
+          "no": 2,
+          "name": "Bhadutala",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Godapiasal",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Salboni",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Chandrakona Road",
+          "up_time": "5:20 AM",
+          "down_time": "2:15 PM"
+        },
+        {
+          "no": 6,
+          "name": "Garhbeta",
+          "up_time": "5:40 AM",
+          "down_time": "1:55 PM"
+        },
+        {
+          "no": 7,
+          "name": "Dhadika",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 8,
+          "name": "Bankadaha",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 9,
+          "name": "Bishnupur",
+          "up_time": "6:30 AM",
+          "down_time": "1:20 PM"
+        },
+        {
+          "no": 10,
+          "name": "Ramsagar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 11,
+          "name": "Onda",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 12,
+          "name": "Dhaldanga",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 13,
+          "name": "Bankura",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 14,
+          "name": "Makurgram",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 15,
+          "name": "Beliatore",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 16,
+          "name": "Barjora",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 17,
+          "name": "Durgapur (Station)",
+          "up_time": "9:10 AM",
+          "down_time": "11:15 AM"
+        },
+        {
+          "no": 18,
+          "name": "Panagarh",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 19,
+          "name": "Illambazar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 20,
+          "name": "Suri",
+          "up_time": "11:50 AM",
+          "down_time": "8:40 AM"
+        },
+        {
+          "no": 21,
+          "name": "Mohammad Bazar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 22,
+          "name": "Mallarpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 23,
+          "name": "Rampurhat",
+          "up_time": "1:30 PM",
+          "down_time": "7:00 AM"
+        },
+        {
+          "no": 24,
+          "name": "Nalhati",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 25,
+          "name": "Umarpur",
+          "up_time": "3:00 PM",
+          "down_time": ""
+        },
+        {
+          "no": 26,
+          "name": "Farakka",
+          "up_time": "4:00 PM",
+          "down_time": "4:00 AM"
+        },
+        {
+          "no": 27,
+          "name": "Kaliachak",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 28,
+          "name": "Malda",
+          "up_time": "5:00 PM",
+          "down_time": "3:00 AM"
+        }
+      ],
+      "total_stoppages": 28,
+      "detail_url": "https://wbbus.in/bus/sbstc-medinipur-malda-408",
+      "source": "wbbus.in",
+      "origin": "Medinipur",
+      "destination": "Malda",
+      "departure_time": "4:30 AM",
+      "arrival_time": "5:00 PM",
+      "route": "Medinipur - Malda",
+      "id": "wbbus-in-sbstc-408"
+    },
+    {
+      "bus_name": "SHREE RAM",
+      "reg_no": "JH10AY5528",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Bokaro",
+      "operator": "SHREE RAM TRAVEL'S",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Bokaro",
+          "up_time": "4:50 AM",
+          "down_time": "8:00 PM"
+        },
+        {
+          "no": 2,
+          "name": "Chas",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Dhanbad",
+          "up_time": "6:55 AM",
+          "down_time": "6:25 PM"
+        },
+        {
+          "no": 4,
+          "name": "Gobindapur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Nirsa",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Asansol",
+          "up_time": "9:00 AM",
+          "down_time": "4:10 PM"
+        },
+        {
+          "no": 7,
+          "name": "Raniganj",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 8,
+          "name": "Andal",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 9,
+          "name": "Durgapur (City Center)",
+          "up_time": "10:05 AM",
+          "down_time": "2:45 PM"
+        },
+        {
+          "no": 10,
+          "name": "Durgapur (Muchipara)",
+          "up_time": "10:15 AM",
+          "down_time": ""
+        },
+        {
+          "no": 11,
+          "name": "Panagarh",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 12,
+          "name": "Budbud",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 13,
+          "name": "Galsi",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 14,
+          "name": "Bardhaman",
+          "up_time": "11:35 AM",
+          "down_time": "1:15 PM"
+        }
+      ],
+      "total_stoppages": 14,
+      "detail_url": "https://wbbus.in/bus/shree-ram-jh10ay5528-bokaro-bardhaman-1499",
+      "source": "wbbus.in",
+      "origin": "Bokaro",
+      "destination": "Bardhaman",
+      "departure_time": "4:50 AM",
+      "arrival_time": "11:35 AM",
+      "route": "Bokaro - Bardhaman",
+      "id": "wbbus-in-shree-ram-1499"
+    },
+    {
+      "bus_name": "SHRIHAN",
+      "reg_no": "WB41C1870",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Memari",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Memari",
+          "up_time": "8:05 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Satgachia",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Kusumgram",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Maldanga",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Katwa",
+          "up_time": "1:45 PM",
+          "down_time": ""
+        }
+      ],
+      "total_stoppages": 5,
+      "detail_url": "https://wbbus.in/bus/shrihan-wb41c1870-memari-katwa-1507",
+      "source": "wbbus.in",
+      "origin": "Memari",
+      "destination": "Katwa",
+      "departure_time": "8:05 AM",
+      "arrival_time": "1:45 PM",
+      "route": "Memari - Katwa",
+      "id": "wbbus-in-shrihan-1507"
+    },
+    {
+      "bus_name": "SOHANA",
+      "reg_no": "WB29C4818",
+      "bus_type": "Private - NON AC",
+      "contact_number": "7478378088",
+      "depot_name": "Digha",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Digha",
+          "up_time": "6:20 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Ramnagar",
+          "up_time": "6:40 AM",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Contai",
+          "up_time": "7:20 AM",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Henria",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Bajkul",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Chandipur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 7,
+          "name": "Nandakumar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 8,
+          "name": "Nimtouri",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 9,
+          "name": "Mecheda",
+          "up_time": "2:45 PM",
+          "down_time": ""
+        },
+        {
+          "no": 10,
+          "name": "Kolaghat",
+          "up_time": "9:00 AM",
+          "down_time": ""
+        },
+        {
+          "no": 11,
+          "name": "Bagnan",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 12,
+          "name": "Uluberia",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 13,
+          "name": "Dhulagarh",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 14,
+          "name": "Kona Express More",
+          "up_time": "1:45 PM",
+          "down_time": ""
+        },
+        {
+          "no": 15,
+          "name": "Salap",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 16,
+          "name": "Bally",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 17,
+          "name": "Dakshineswar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 18,
+          "name": "Dunlop",
+          "up_time": "1:25 PM",
+          "down_time": ""
+        },
+        {
+          "no": 19,
+          "name": "Dum Dum Airport",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 20,
+          "name": "Barasat",
+          "up_time": "11:00 AM",
+          "down_time": "12:45 PM"
+        }
+      ],
+      "total_stoppages": 20,
+      "detail_url": "https://wbbus.in/bus/sohana-wb29c4818-digha-barasat-543",
+      "source": "wbbus.in",
+      "origin": "Digha",
+      "destination": "Barasat",
+      "departure_time": "6:20 AM",
+      "arrival_time": "11:00 AM",
+      "route": "Digha - Barasat",
+      "id": "wbbus-in-sohana-543"
+    },
+    {
+      "bus_name": "SRI KRISHNA",
+      "reg_no": "WB33E5465",
+      "bus_type": "Private - NON AC",
+      "contact_number": "9732328874",
+      "depot_name": "Khatra",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Khatra",
+          "up_time": "6:10 AM",
+          "down_time": "6:00 PM"
+        },
+        {
+          "no": 2,
+          "name": "Arkama",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Harmasra",
+          "up_time": "7:00 AM",
+          "down_time": "5:15 PM"
+        },
+        {
+          "no": 4,
+          "name": "Simlapal",
+          "up_time": "7:30 AM",
+          "down_time": "4:40 PM"
+        },
+        {
+          "no": 5,
+          "name": "Bikrampur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "P More",
+          "up_time": "8:10 AM",
+          "down_time": "4:20 PM"
+        },
+        {
+          "no": 7,
+          "name": "Sarenga",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 8,
+          "name": "Pingboni",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 9,
+          "name": "Goaltore",
+          "up_time": "9:25 AM",
+          "down_time": "3:25 PM"
+        },
+        {
+          "no": 10,
+          "name": "Chandrakona Road",
+          "up_time": "10:10 AM",
+          "down_time": "2:45 PM"
+        },
+        {
+          "no": 11,
+          "name": "Salboni",
+          "up_time": "10:40 AM",
+          "down_time": ""
+        },
+        {
+          "no": 12,
+          "name": "Godapiasal",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 13,
+          "name": "Bhadutala",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 14,
+          "name": "Medinipur",
+          "up_time": "11:15 AM",
+          "down_time": "1:00 PM"
+        }
+      ],
+      "total_stoppages": 14,
+      "detail_url": "https://wbbus.in/bus/sri-krishna-wb33e5465-khatra-medinipur-353",
+      "source": "wbbus.in",
+      "origin": "Khatra",
+      "destination": "Medinipur",
+      "departure_time": "6:10 AM",
+      "arrival_time": "11:15 AM",
+      "route": "Khatra - Medinipur",
+      "id": "wbbus-in-sri-krishna-353"
+    },
+    {
+      "bus_name": "SUBHADIP",
+      "reg_no": "WB41B2559",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Memari",
+      "operator": "SUBHADIP TRAVEL'S",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Memari",
+          "up_time": "5:05 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Satgachia",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Kusumgram",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Maldanga",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Katwa",
+          "up_time": "7:55 AM",
+          "down_time": ""
+        }
+      ],
+      "total_stoppages": 5,
+      "detail_url": "https://wbbus.in/bus/subhadeep-wb41b2559-memari-katwa-1505",
+      "source": "wbbus.in",
+      "origin": "Memari",
+      "destination": "Katwa",
+      "departure_time": "5:05 AM",
+      "arrival_time": "7:55 AM",
+      "route": "Memari - Katwa",
+      "id": "wbbus-in-subhadip-1505"
+    },
+    {
+      "bus_name": "SUJOY UDAY",
+      "reg_no": "WB414001",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Patharchapuri",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Patharchapuri",
+          "up_time": "5:40 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Bakreshwar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Dubrajpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Hematpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Tarulia",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Illambazar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 7,
+          "name": "Piyariganj",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 8,
+          "name": "Panagarh",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 9,
+          "name": "Budbud",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 10,
+          "name": "Galsi",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 11,
+          "name": "Bardhaman",
+          "up_time": "12:25 AM",
+          "down_time": ""
+        }
+      ],
+      "total_stoppages": 11,
+      "detail_url": "https://wbbus.in/bus/sujoy-uday-wb414001-patharchapuri-bardhaman-1529",
+      "source": "wbbus.in",
+      "origin": "Patharchapuri",
+      "destination": "Bardhaman",
+      "departure_time": "5:40 AM",
+      "arrival_time": "12:25 AM",
+      "route": "Patharchapuri - Bardhaman",
+      "id": "wbbus-in-sujoy-uday-1529"
+    },
+    {
+      "bus_name": "SURJYA",
+      "reg_no": "WB29G4939",
+      "bus_type": "Private - NON AC",
+      "contact_number": "8967074939",
+      "depot_name": "Pingla",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Pingla",
+          "up_time": "4:10 AM",
+          "down_time": "7:05 PM"
+        },
+        {
+          "no": 2,
+          "name": "Jalchak",
+          "up_time": "4:30 AM",
+          "down_time": "6:45 PM"
+        },
+        {
+          "no": 3,
+          "name": "Balaipanda",
+          "up_time": "4:45 AM",
+          "down_time": "6:30 PM"
+        },
+        {
+          "no": 4,
+          "name": "Moyna",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Nimtouri",
+          "up_time": "5:30 AM",
+          "down_time": "5:45 PM"
+        },
+        {
+          "no": 6,
+          "name": "Ramtarak",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 7,
+          "name": "Mecheda",
+          "up_time": "5:55 AM",
+          "down_time": ""
+        },
+        {
+          "no": 8,
+          "name": "Kolaghat",
+          "up_time": "6:10 PM",
+          "down_time": ""
+        },
+        {
+          "no": 9,
+          "name": "Bagnan",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 10,
+          "name": "Uluberia",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 11,
+          "name": "Dhulagarh",
+          "up_time": "6:35 AM",
+          "down_time": "4:20 PM"
+        },
+        {
+          "no": 12,
+          "name": "Kona Express More",
+          "up_time": "6:45 AM",
+          "down_time": "4:10 PM"
+        },
+        {
+          "no": 13,
+          "name": "Santragachi",
+          "up_time": "6:55 AM",
+          "down_time": "4:00 PM"
+        },
+        {
+          "no": 14,
+          "name": "Exide More",
+          "up_time": "7:20 AM",
+          "down_time": "3:40 PM"
+        },
+        {
+          "no": 15,
+          "name": "Ruby",
+          "up_time": "2:50 PM",
+          "down_time": ""
+        },
+        {
+          "no": 16,
+          "name": "Mukundapur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 17,
+          "name": "Garia",
+          "up_time": "2:10 PM",
+          "down_time": ""
+        }
+      ],
+      "total_stoppages": 17,
+      "detail_url": "https://wbbus.in/bus/surjya-wb29g4939-pingla-garia-1501",
+      "source": "wbbus.in",
+      "origin": "Pingla",
+      "destination": "Garia",
+      "departure_time": "4:10 AM",
+      "arrival_time": "2:10 PM",
+      "route": "Pingla - Garia",
+      "id": "wbbus-in-surjya-1501"
+    },
+    {
+      "bus_name": "SWAPNAPARI",
+      "reg_no": "WB55D8471",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Purulia",
+      "operator": "SUBHAM TRAVEL'S",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Purulia",
+          "up_time": "7:10 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Anara",
+          "up_time": "8:00 AM",
+          "down_time": "5:35 PM"
+        },
+        {
+          "no": 3,
+          "name": "Raghunathpur",
+          "up_time": "8:25 AM",
+          "down_time": "5:20 PM"
+        },
+        {
+          "no": 4,
+          "name": "Sarbori More",
+          "up_time": "9:05 AM",
+          "down_time": "4:40 PM"
+        },
+        {
+          "no": 5,
+          "name": "Dishergarh",
+          "up_time": "9:15 AM",
+          "down_time": "4:30 PM"
+        },
+        {
+          "no": 6,
+          "name": "Neamatpur",
+          "up_time": "9:30 AM",
+          "down_time": ""
+        },
+        {
+          "no": 7,
+          "name": "Asansol",
+          "up_time": "9:50 AM",
+          "down_time": "3:55 PM"
+        },
+        {
+          "no": 8,
+          "name": "Raniganj",
+          "up_time": "10:30 AM",
+          "down_time": "3:10 PM"
+        },
+        {
+          "no": 9,
+          "name": "Andal",
+          "up_time": "10:55 AM",
+          "down_time": "2:45 PM"
+        },
+        {
+          "no": 10,
+          "name": "Durgapur (City Center)",
+          "up_time": "11:25 AM",
+          "down_time": "2:10 PM"
+        },
+        {
+          "no": 11,
+          "name": "Joydeb",
+          "up_time": "12:20 PM",
+          "down_time": "1:15 PM"
+        }
+      ],
+      "total_stoppages": 11,
+      "detail_url": "https://wbbus.in/bus/swapnapari-wb55d8471-purulia-joydeb-1495",
+      "source": "wbbus.in",
+      "origin": "Purulia",
+      "destination": "Joydeb",
+      "departure_time": "7:10 AM",
+      "arrival_time": "12:20 PM",
+      "route": "Purulia - Joydeb",
+      "id": "wbbus-in-swapnapari-1495"
+    },
+    {
+      "bus_name": "TIRTHAJATRI",
+      "reg_no": "WB435428",
+      "bus_type": "Private - NON AC",
+      "contact_number": "Not Available !",
+      "depot_name": "Tarkeshwar",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Tarkeshwar",
+          "up_time": "6:50 AM",
+          "down_time": "4:55 PM"
+        },
+        {
+          "no": 2,
+          "name": "Jamalpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Memari",
+          "up_time": "8:50 AM",
+          "down_time": "2:55 PM"
+        },
+        {
+          "no": 4,
+          "name": "Satgachia",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Samudragarh",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Nadanghat",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 7,
+          "name": "Hematpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 8,
+          "name": "Nabadwip",
+          "up_time": "11:15 AM",
+          "down_time": "12:30 PM"
+        },
+        {
+          "no": 9,
+          "name": "Krishnanagar",
+          "up_time": "11:20 AM",
+          "down_time": "12:10 PM"
+        }
+      ],
+      "total_stoppages": 9,
+      "detail_url": "https://wbbus.in/bus/tirthajatri-wb435428-tarkeshwar-krishnanagar-1497",
+      "source": "wbbus.in",
+      "origin": "Tarkeshwar",
+      "destination": "Krishnanagar",
+      "departure_time": "6:50 AM",
+      "arrival_time": "11:20 AM",
+      "route": "Tarkeshwar - Krishnanagar",
+      "id": "wbbus-in-tirthajatri-1497"
+    },
+    {
+      "bus_name": "TIRUPATI",
+      "reg_no": "WB67H0678",
+      "bus_type": "Private - NON AC",
+      "contact_number": "8371899912",
+      "depot_name": "Bishnupur",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Bishnupur",
+          "up_time": "5:30 AM",
+          "down_time": "7:20 PM"
+        },
+        {
+          "no": 2,
+          "name": "Ramsagar",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Onda",
+          "up_time": "6:20 AM",
+          "down_time": "6:55 PM"
+        },
+        {
+          "no": 4,
+          "name": "Dhaldanga",
+          "up_time": "6:30 PM",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Bankura",
+          "up_time": "7:20 AM",
+          "down_time": "5:55 PM"
+        },
+        {
+          "no": 6,
+          "name": "Makurgram",
+          "up_time": "7:40 AM",
+          "down_time": "4:55 PM"
+        },
+        {
+          "no": 7,
+          "name": "Beliatore",
+          "up_time": "7:55 AM",
+          "down_time": "4:40 PM"
+        },
+        {
+          "no": 8,
+          "name": "Barjora",
+          "up_time": "8:15 PM",
+          "down_time": "4:20 PM"
+        },
+        {
+          "no": 9,
+          "name": "Durgapur (Station)",
+          "up_time": "8:35 AM",
+          "down_time": "4:05 PM"
+        },
+        {
+          "no": 10,
+          "name": "Durgapur (City Center)",
+          "up_time": "8:45 AM",
+          "down_time": "3:20 PM"
+        },
+        {
+          "no": 11,
+          "name": "Andal",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 12,
+          "name": "Raniganj",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 13,
+          "name": "Asansol",
+          "up_time": "10:00 AM",
+          "down_time": "2:25 PM"
+        }
+      ],
+      "total_stoppages": 13,
+      "detail_url": "https://wbbus.in/bus/tirupati-wb67h0678-bishnupur-asansol-1488",
+      "source": "wbbus.in",
+      "origin": "Bishnupur",
+      "destination": "Asansol",
+      "departure_time": "5:30 AM",
+      "arrival_time": "10:00 AM",
+      "route": "Bishnupur - Asansol",
+      "id": "wbbus-in-tirupati-1488"
+    },
+    {
+      "bus_name": "TRISHIT",
+      "reg_no": "WB55G6137",
+      "bus_type": "Private - NON AC",
+      "contact_number": "9933664294",
+      "depot_name": "Manbazar",
+      "operator": "—",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Manbazar",
+          "up_time": "11:15 AM",
+          "down_time": "6:15 PM"
+        },
+        {
+          "no": 2,
+          "name": "Puncha",
+          "up_time": "11:40 AM",
+          "down_time": "5:50 PM"
+        },
+        {
+          "no": 3,
+          "name": "Dhadki",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Bagda",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Napara",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Manguria",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 7,
+          "name": "Lalpur",
+          "up_time": "12:30 PM",
+          "down_time": "5:00 PM"
+        },
+        {
+          "no": 8,
+          "name": "Hura",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 9,
+          "name": "Kashipur",
+          "up_time": "1:05 PM",
+          "down_time": "4:25 PM"
+        },
+        {
+          "no": 10,
+          "name": "Adra",
+          "up_time": "1:30 PM",
+          "down_time": "4:10 PM"
+        },
+        {
+          "no": 11,
+          "name": "Raghunathpur",
+          "up_time": "1:50 PM",
+          "down_time": "3:40 PM"
+        }
+      ],
+      "total_stoppages": 11,
+      "detail_url": "https://wbbus.in/bus/trishit-wb55g6137-manbazar-raghunathpur-1512",
+      "source": "wbbus.in",
+      "origin": "Manbazar",
+      "destination": "Raghunathpur",
+      "departure_time": "11:15 AM",
+      "arrival_time": "1:50 PM",
+      "route": "Manbazar - Raghunathpur",
+      "id": "wbbus-in-trishit-1512"
+    },
+    {
+      "bus_name": "GARIB NAWAZ",
+      "reg_no": "WB55A7288",
+      "origin": "Purulia",
+      "destination": "Manbazar",
+      "departure_time": "10:15 AM",
+      "arrival_time": "12:20 PM",
+      "bus_type": "Non-AC",
+      "operator": "Debjit Travels",
+      "depot_name": "—",
+      "contact_number": "+919679963388",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Purulia",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Hutmura",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Ladhurka Junction",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Laxmanpur",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Kulgora Junction",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Lalpur Junction",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 7,
+          "name": "Maguria",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 8,
+          "name": "Baragram",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 9,
+          "name": "Napara",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 10,
+          "name": "Puncha",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 11,
+          "name": "Patharkata",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 12,
+          "name": "Menidih",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 13,
+          "name": "Manbazar",
+          "up_time": "",
+          "down_time": ""
+        }
+      ],
+      "total_stoppages": 13,
+      "detail_url": "https://bussathi.in/bus/1388",
+      "source": "bussathi.in",
+      "route": "Purulia - Manbazar",
+      "id": "bussathi-garib-nawaz-1388"
+    },
+    {
+      "id": "ct-kolkata-s-34c-1",
+      "bus_name": "WBTC S-34C",
+      "reg_no": "—",
+      "operator": "WBTC",
+      "bus_type": "Government - NON AC",
+      "origin": "State University",
+      "destination": "Nagerbazar",
+      "departure_time": "",
+      "arrival_time": "",
+      "contact_number": "Not Available !",
+      "depot_name": "State University",
+      "route": "State University - Nagerbazar",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "State University",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Kazibari",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Nilgunge Depot",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 4,
+          "name": "Barrackpore Station",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 5,
+          "name": "Dunlop",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 6,
+          "name": "Sinthi",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 7,
+          "name": "Dumdum Chiriamore",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 8,
+          "name": "Dumdum Station",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 9,
+          "name": "Nagerbazar",
+          "up_time": "",
+          "down_time": ""
+        }
+      ],
+      "source": "calcutta-transport (GitHub)",
+      "total_stoppages": 9,
+      "detail_url": "https://github.com/arkodeepg/calcutta-transport"
+    },
+    {
+      "id": "nbstc-web-cooch-behar-kolkata",
+      "bus_name": "NBSTC Cooch Behar-Kolkata",
+      "reg_no": "—",
+      "operator": "NBSTC",
+      "bus_type": "Government - NON AC",
+      "origin": "Cooch Behar",
+      "destination": "Kolkata",
+      "departure_time": "1:30 AM",
+      "arrival_time": "",
+      "contact_number": "Not Available !",
+      "depot_name": "Cooch Behar",
+      "route": "Cooch Behar - Kolkata",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Cooch Behar",
+          "up_time": "1:30 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Falakata",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Kolkata",
+          "up_time": "",
+          "down_time": ""
+        }
+      ],
+      "source": "nbstc.in (official)",
+      "total_stoppages": 3,
+      "detail_url": "https://nbstc.in/bus-routes.php"
+    },
+    {
+      "id": "nbstc-web-cooch-behar-siliguri",
+      "bus_name": "NBSTC Cooch Behar-Siliguri",
+      "reg_no": "—",
+      "operator": "NBSTC",
+      "bus_type": "Government - NON AC",
+      "origin": "Cooch Behar",
+      "destination": "Siliguri",
+      "departure_time": "12:00 AM",
+      "arrival_time": "",
+      "contact_number": "Not Available !",
+      "depot_name": "Cooch Behar",
+      "route": "Cooch Behar - Siliguri",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Cooch Behar",
+          "up_time": "12:00 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Falakata",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Siliguri",
+          "up_time": "",
+          "down_time": ""
+        }
+      ],
+      "source": "nbstc.in (official)",
+      "total_stoppages": 3,
+      "detail_url": "https://nbstc.in/bus-routes.php"
+    },
+    {
+      "id": "nbstc-web-jalpaiguri-tncbt-siliguri",
+      "bus_name": "NBSTC Jalpaiguri-Tncbt, Siliguri",
+      "reg_no": "—",
+      "operator": "NBSTC",
+      "bus_type": "Government - NON AC",
+      "origin": "Jalpaiguri",
+      "destination": "Tncbt, Siliguri",
+      "departure_time": "7:30 AM",
+      "arrival_time": "",
+      "contact_number": "Not Available !",
+      "depot_name": "Jalpaiguri",
+      "route": "Jalpaiguri - Tncbt, Siliguri",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Jalpaiguri",
+          "up_time": "7:30 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Tncbt, Siliguri",
+          "up_time": "",
+          "down_time": ""
+        }
+      ],
+      "source": "nbstc.in (official)",
+      "total_stoppages": 2,
+      "detail_url": "https://nbstc.in/bus-routes.php"
+    },
+    {
+      "id": "nbstc-web-jalpaiguri-tncbt-siliguri-2",
+      "bus_name": "NBSTC Jalpaiguri-Tncbt, Siliguri",
+      "reg_no": "—",
+      "operator": "NBSTC",
+      "bus_type": "Government - NON AC",
+      "origin": "Jalpaiguri",
+      "destination": "Tncbt, Siliguri",
+      "departure_time": "8:00 AM",
+      "arrival_time": "",
+      "contact_number": "Not Available !",
+      "depot_name": "Jalpaiguri",
+      "route": "Jalpaiguri - Tncbt, Siliguri",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Jalpaiguri",
+          "up_time": "8:00 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Tncbt, Siliguri",
+          "up_time": "",
+          "down_time": ""
+        }
+      ],
+      "source": "nbstc.in (official)",
+      "total_stoppages": 2,
+      "detail_url": "https://nbstc.in/bus-routes.php"
+    },
+    {
+      "id": "nbstc-web-jalpaiguri-tncbt-siliguri-3",
+      "bus_name": "NBSTC Jalpaiguri-Tncbt, Siliguri",
+      "reg_no": "—",
+      "operator": "NBSTC",
+      "bus_type": "Government - NON AC",
+      "origin": "Jalpaiguri",
+      "destination": "Tncbt, Siliguri",
+      "departure_time": "8:15 AM",
+      "arrival_time": "",
+      "contact_number": "Not Available !",
+      "depot_name": "Jalpaiguri",
+      "route": "Jalpaiguri - Tncbt, Siliguri",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Jalpaiguri",
+          "up_time": "8:15 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Tncbt, Siliguri",
+          "up_time": "",
+          "down_time": ""
+        }
+      ],
+      "source": "nbstc.in (official)",
+      "total_stoppages": 2,
+      "detail_url": "https://nbstc.in/bus-routes.php"
+    },
+    {
+      "id": "nbstc-web-jalpaiguri-tncbt-siliguri-4",
+      "bus_name": "NBSTC Jalpaiguri-Tncbt, Siliguri",
+      "reg_no": "—",
+      "operator": "NBSTC",
+      "bus_type": "Government - NON AC",
+      "origin": "Jalpaiguri",
+      "destination": "Tncbt, Siliguri",
+      "departure_time": "8:30 AM",
+      "arrival_time": "",
+      "contact_number": "Not Available !",
+      "depot_name": "Jalpaiguri",
+      "route": "Jalpaiguri - Tncbt, Siliguri",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Jalpaiguri",
+          "up_time": "8:30 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Tncbt, Siliguri",
+          "up_time": "",
+          "down_time": ""
+        }
+      ],
+      "source": "nbstc.in (official)",
+      "total_stoppages": 2,
+      "detail_url": "https://nbstc.in/bus-routes.php"
+    },
+    {
+      "id": "nbstc-web-jalpaiguri-tncbt-siliguri-5",
+      "bus_name": "NBSTC Jalpaiguri-Tncbt, Siliguri",
+      "reg_no": "—",
+      "operator": "NBSTC",
+      "bus_type": "Government - NON AC",
+      "origin": "Jalpaiguri",
+      "destination": "Tncbt, Siliguri",
+      "departure_time": "8:45 AM",
+      "arrival_time": "",
+      "contact_number": "Not Available !",
+      "depot_name": "Jalpaiguri",
+      "route": "Jalpaiguri - Tncbt, Siliguri",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Jalpaiguri",
+          "up_time": "8:45 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Tncbt, Siliguri",
+          "up_time": "",
+          "down_time": ""
+        }
+      ],
+      "source": "nbstc.in (official)",
+      "total_stoppages": 2,
+      "detail_url": "https://nbstc.in/bus-routes.php"
+    },
+    {
+      "id": "nbstc-web-jalpaiguri-tncbt-siliguri-6",
+      "bus_name": "NBSTC Jalpaiguri-Tncbt, Siliguri",
+      "reg_no": "—",
+      "operator": "NBSTC",
+      "bus_type": "Government - NON AC",
+      "origin": "Jalpaiguri",
+      "destination": "Tncbt, Siliguri",
+      "departure_time": "9:10 AM",
+      "arrival_time": "",
+      "contact_number": "Not Available !",
+      "depot_name": "Jalpaiguri",
+      "route": "Jalpaiguri - Tncbt, Siliguri",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Jalpaiguri",
+          "up_time": "9:10 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Tncbt, Siliguri",
+          "up_time": "",
+          "down_time": ""
+        }
+      ],
+      "source": "nbstc.in (official)",
+      "total_stoppages": 2,
+      "detail_url": "https://nbstc.in/bus-routes.php"
+    },
+    {
+      "id": "nbstc-web-jalpaiguri-tncbt-siliguri-7",
+      "bus_name": "NBSTC Jalpaiguri-Tncbt, Siliguri",
+      "reg_no": "—",
+      "operator": "NBSTC",
+      "bus_type": "Government - NON AC",
+      "origin": "Jalpaiguri",
+      "destination": "Tncbt, Siliguri",
+      "departure_time": "9:40 AM",
+      "arrival_time": "",
+      "contact_number": "Not Available !",
+      "depot_name": "Jalpaiguri",
+      "route": "Jalpaiguri - Tncbt, Siliguri",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Jalpaiguri",
+          "up_time": "9:40 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Tncbt, Siliguri",
+          "up_time": "",
+          "down_time": ""
+        }
+      ],
+      "source": "nbstc.in (official)",
+      "total_stoppages": 2,
+      "detail_url": "https://nbstc.in/bus-routes.php"
+    },
+    {
+      "id": "nbstc-web-jalpaiguri-tncbt-siliguri-8",
+      "bus_name": "NBSTC Jalpaiguri-Tncbt, Siliguri",
+      "reg_no": "—",
+      "operator": "NBSTC",
+      "bus_type": "Government - NON AC",
+      "origin": "Jalpaiguri",
+      "destination": "Tncbt, Siliguri",
+      "departure_time": "10:10 AM",
+      "arrival_time": "",
+      "contact_number": "Not Available !",
+      "depot_name": "Jalpaiguri",
+      "route": "Jalpaiguri - Tncbt, Siliguri",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Jalpaiguri",
+          "up_time": "10:10 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Tncbt, Siliguri",
+          "up_time": "",
+          "down_time": ""
+        }
+      ],
+      "source": "nbstc.in (official)",
+      "total_stoppages": 2,
+      "detail_url": "https://nbstc.in/bus-routes.php"
+    },
+    {
+      "id": "nbstc-web-jalpaiguri-tncbt-siliguri-9",
+      "bus_name": "NBSTC Jalpaiguri-Tncbt, Siliguri",
+      "reg_no": "—",
+      "operator": "NBSTC",
+      "bus_type": "Government - NON AC",
+      "origin": "Jalpaiguri",
+      "destination": "Tncbt, Siliguri",
+      "departure_time": "10:40 AM",
+      "arrival_time": "",
+      "contact_number": "Not Available !",
+      "depot_name": "Jalpaiguri",
+      "route": "Jalpaiguri - Tncbt, Siliguri",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Jalpaiguri",
+          "up_time": "10:40 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Tncbt, Siliguri",
+          "up_time": "",
+          "down_time": ""
+        }
+      ],
+      "source": "nbstc.in (official)",
+      "total_stoppages": 2,
+      "detail_url": "https://nbstc.in/bus-routes.php"
+    },
+    {
+      "id": "nbstc-web-siliguri-coochbehar-n-o",
+      "bus_name": "NBSTC Siliguri-Coochbehar N/O",
+      "reg_no": "—",
+      "operator": "NBSTC",
+      "bus_type": "Government - NON AC",
+      "origin": "Siliguri",
+      "destination": "Coochbehar N/O",
+      "departure_time": "2:30 PM",
+      "arrival_time": "",
+      "contact_number": "Not Available !",
+      "depot_name": "Siliguri",
+      "route": "Siliguri - Coochbehar N/O",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Siliguri",
+          "up_time": "2:30 PM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "MTB",
+          "up_time": "",
+          "down_time": ""
+        },
+        {
+          "no": 3,
+          "name": "Coochbehar N/O",
+          "up_time": "",
+          "down_time": ""
+        }
+      ],
+      "source": "nbstc.in (official)",
+      "total_stoppages": 3,
+      "detail_url": "https://nbstc.in/bus-routes.php"
+    },
+    {
+      "id": "nbstc-web-siliguri-kolkata-rkt",
+      "bus_name": "NBSTC Siliguri-Kolkata Rkt",
+      "reg_no": "—",
+      "operator": "NBSTC",
+      "bus_type": "Government - NON AC",
+      "origin": "Siliguri",
+      "destination": "Kolkata Rkt",
+      "departure_time": "5:30 AM",
+      "arrival_time": "",
+      "contact_number": "Not Available !",
+      "depot_name": "Siliguri",
+      "route": "Siliguri - Kolkata Rkt",
+      "stoppages": [
+        {
+          "no": 1,
+          "name": "Siliguri",
+          "up_time": "5:30 AM",
+          "down_time": ""
+        },
+        {
+          "no": 2,
+          "name": "Kolkata Rkt",
+          "up_time": "",
+          "down_time": ""
+        }
+      ],
+      "source": "nbstc.in (official)",
+      "total_stoppages": 2,
+      "detail_url": "https://nbstc.in/bus-routes.php"
     }
   ],
   "routes": {
@@ -652175,11 +658818,11 @@
     }
   },
   "meta": {
-    "total_buses": 4975,
+    "total_buses": 5054,
     "total_routes": 3015,
     "total_stops": 4253,
     "version": "3.0.0",
-    "last_updated": "2026-12-04",
+    "last_updated": "2026-12-05",
     "name": "BusJatri",
     "tagline_en": "West Bengal's largest bus timetable",
     "tagline_bn": "পশ্চিমবঙ্গের সবচেয়ে বড় বাস টাইম টেবিল",
