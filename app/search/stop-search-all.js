@@ -228,8 +228,10 @@
       }
     }
   }, true);
-  /* Close dropdown BEFORE click fires when tapping Search, Swap, etc. */
+  /* Desktop (>=641px, absolute .ac-drop): dismiss on pointerdown so it doesn't cover Search.
+     Mobile (<=640px, in-flow .ac-drop): keep until click/doSearch so buttons don't shift mid-tap. */
   document.addEventListener('pointerdown', function (e) {
+    if (window.innerWidth <= 640) return;
     if (e.target && e.target.closest && (e.target.closest('.ac-drop') || acIsInput(e.target))) return;
     acHide();
   }, { capture: true, passive: true });

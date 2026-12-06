@@ -166,26 +166,24 @@ a:hover { text-decoration: underline; }
   font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--amber-ink);
   background: var(--amber-soft); border: 1px solid color-mix(in srgb, var(--amber) 40%, transparent);
   padding: 4px 11px; border-radius: 999px; margin-bottom: 16px;
-  animation: fadeUp .5s ease both;
 }
 .hero h1 {
   font-family: var(--font-display); font-size: clamp(2.1rem, 6vw, 3.1rem); font-weight: 700;
-  letter-spacing: -1px; margin-bottom: 8px; animation: fadeUp .6s .05s ease both;
+  letter-spacing: -1px; margin-bottom: 8px;
 }
 .hero h1 .accent { color: var(--amber); font-style: italic; }
-.tagline { color: var(--ink-dim); font-size: 15px; margin-bottom: 18px; animation: fadeUp .6s .1s ease both; }
+.tagline { color: var(--ink-dim); font-size: 15px; margin-bottom: 18px; }
 body.lang-bn .tagline.en, body:not(.lang-bn) .tagline.bn { display: none; }
 body.lang-bn .tagline.bn { font-family: var(--font-body); }
 
 @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-@media (prefers-reduced-motion: reduce) { .eyebrow, .hero h1, .tagline, .search-box, .place-card, .result-item { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .place-card, .result-item { animation: none !important; } }
 
 /* ---------- Search / boarding-pass card ---------- */
 .search-box {
   position: relative;
   background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-lg);
   padding: 16px 18px 14px; box-shadow: var(--shadow); max-width: 660px; margin: 0 auto;
-  animation: fadeUp .6s .15s ease both;
 }
 .search-box::before, .search-box::after {
   content: ""; position: absolute; top: 50%; width: 20px; height: 20px; background: var(--bg);
@@ -410,20 +408,19 @@ body.lang-bn .label-en { display: none; }
 body.lang-bn .label-bn { display: inline; }
 
 /* ---------- Responsive ---------- */
-.bj-navlinks { display: contents; }
 @media (max-width: 560px) {
   .header-inner { padding: 8px 14px !important; gap: 6px !important; }
   .logo { font-size: 1.15rem; }
-  .bj-nav { display: contents !important; }
-  .bj-lang { order: 1; margin-left: auto !important; }
-  .bj-themebtn { order: 1; width: 32px !important; height: 32px !important; }
-  .bj-navlinks {
-    order: 2;
+  .bj-hdr-ctrl { order: 2; margin-left: auto; }
+  .bj-themebtn { width: 32px !important; height: 32px !important; }
+  .bj-nav {
+    order: 3;
     flex: 1 0 100%;
-    display: flex;
+    margin-left: 0 !important;
+    display: flex !important;
     align-items: center;
-    justify-content: space-between;
-    gap: 6px;
+    justify-content: space-between !important;
+    gap: 6px !important;
     border-top: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
     padding-top: 5px;
     margin-top: 2px;
