@@ -27,14 +27,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/fraunces/v38/6NUu8FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0K7iN7hzFUPJH58nib14c7qv8oRcTn.woff2" />
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/ibmplexsans/v23/zYXzKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1syxeKYbSB4Zh.woff2" />
-  <link rel="preload" as="fetch" href="data/home-index.json" />
+  <script>window.__bjHomePromise=fetch('data/home-index.json').then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});</script>
   <link rel="preconnect" href="https://www.googletagmanager.com" />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;0,900;1,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Bengali:wght@400;500;600;700&family=IBM+Plex+Sans+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;0,900;1,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Bengali:wght@400;500;600;700&family=IBM+Plex+Sans+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="css/style.css?v=b2c0eb29" />
+  <link rel="stylesheet" href="css/style.css?v=161acfbd" />
   <link rel="stylesheet" href="css/extras.css?v=20b1bc75" />
   <link rel="stylesheet" href="css/bus-page.css?v=575a590d" />
-  <link rel="stylesheet" href="css/ux-fixes.css?v=ab447225" />
+  <link rel="stylesheet" href="css/ux-fixes.css?v=4df64fd8" />
 <!-- Google tag (gtag.js) - GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L4E3D1YX9X"></script>
 <script>
@@ -73,7 +73,8 @@
 .search-box{position:relative;z-index:30}
 .search-box:focus-within{z-index:60}
 .search-field{position:relative}
-.ac-drop{position:absolute;top:calc(100% - 6px);left:0;right:0;background:var(--surface,#fffcf4);border:1px solid var(--line-strong,rgba(33,28,22,.24));border-radius:12px;box-shadow:0 12px 32px rgba(60,40,10,.20),0 2px 8px rgba(0,0,0,.08);z-index:100;max-height:236px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ac-drop{position:absolute;top:calc(100% + 2px);left:0;right:0;background:var(--surface,#fffcf4);border:1px solid var(--line-strong,rgba(33,28,22,.24));border-radius:12px;box-shadow:0 12px 32px rgba(60,40,10,.20),0 2px 8px rgba(0,0,0,.08);z-index:100;max-height:212px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:640px){.search-field .ac-drop{position:relative;top:4px;left:0;right:0;max-height:172px;margin-bottom:4px}}
 .stats-inline .stat-col{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;min-width:0;padding:0 2px}
 .stats-inline .stat-col:not(:last-child)::after{content:"";position:absolute;right:0;top:15%;height:70%;width:1px;background:var(--line,rgba(33,28,22,.15))}
 .stats-inline .stat-num{font-family:var(--font-mono,monospace);font-size:15px;font-weight:700;color:var(--amber-ink,#6b4610);line-height:1.2;white-space:nowrap}
@@ -97,10 +98,12 @@
       </div>
     <style id="bjHdrCss">.label-bn{display:none!important}body.lang-bn .label-en{display:none!important}body.lang-bn .label-bn{display:inline!important}</style>
 <nav class="bj-nav" style="display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px;margin-left:auto;justify-content:flex-end">
-      <a href="bus-time-table/" class="bj-navlink" style="color:var(--ink-dim,#6b6257);text-decoration:none;font-weight:600;white-space:nowrap"><span class="label-en">Routes</span><span class="label-bn">রুট</span></a>
-      <a href="via/" class="bj-navlink" style="color:var(--ink-dim,#6b6257);text-decoration:none;font-weight:600;white-space:nowrap"><span class="label-en">Stops</span><span class="label-bn">স্টপ</span></a>
-      <a href="kolkata-city-bus-timetable" class="bj-navlink" style="color:var(--ink-dim,#6b6257);text-decoration:none;font-weight:600;white-space:nowrap"><span class="label-en">Kolkata City</span><span class="label-bn">কলকাতা সিটি</span></a>
-      <a href="contribute" class="bj-navlink" style="color:var(--ink-dim,#6b6257);text-decoration:none;font-weight:600;white-space:nowrap"><span class="label-en">Add Bus</span><span class="label-bn">বাস যোগ</span></a>
+      <span class="bj-navlinks">
+        <a href="bus-time-table/" class="bj-navlink" style="color:var(--ink-dim,#6b6257);text-decoration:none;font-weight:600;white-space:nowrap"><span class="label-en">Routes</span><span class="label-bn">রুট</span></a>
+        <a href="via/" class="bj-navlink" style="color:var(--ink-dim,#6b6257);text-decoration:none;font-weight:600;white-space:nowrap"><span class="label-en">Stops</span><span class="label-bn">স্টপ</span></a>
+        <a href="kolkata-city-bus-timetable" class="bj-navlink" style="color:var(--ink-dim,#6b6257);text-decoration:none;font-weight:600;white-space:nowrap"><span class="label-en">Kolkata City</span><span class="label-bn">কলকাতা সিটি</span></a>
+        <a href="contribute" class="bj-navlink" style="color:var(--ink-dim,#6b6257);text-decoration:none;font-weight:600;white-space:nowrap"><span class="label-en">Add Bus</span><span class="label-bn">বাস যোগ</span></a>
+      </span>
       <span class="bj-lang" style="display:flex;gap:4px;margin-left:2px">
         <button type="button" id="langEn" class="bj-langbtn" style="background:var(--amber-soft,#f6e7c6);border:1px solid var(--line,#d8cfc0);border-radius:999px;padding:6px 11px;min-height:32px;font-weight:700;font-size:12px;cursor:pointer;color:var(--ink,#2b2118);font-family:inherit;line-height:1.2;white-space:nowrap;flex:0 0 auto">EN</button>
         <button type="button" id="langBn" class="bj-langbtn" style="background:transparent;border:1px solid var(--line,#d8cfc0);border-radius:999px;padding:6px 11px;min-height:32px;font-weight:700;font-size:12px;cursor:pointer;color:var(--ink,#2b2118);font-family:inherit;line-height:1.2;white-space:nowrap;flex:0 0 auto">বাংলা</button>
@@ -162,7 +165,7 @@
             <div class="stat-lbl" style="font-size:11px;color:var(--ink-dim,#6f6653);margin-top:2px;font-weight:600;white-space:nowrap;letter-spacing:.02em"><span class="label-en">Routes</span><span class="label-bn">টি রুট</span></div>
           </div>
           <div class="stat-col" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 2px">
-            <div class="stat-num" style="font-family:var(--font-mono,monospace);font-size:15px;font-weight:700;color:var(--amber-ink,#6b4610);line-height:1.2;white-space:nowrap">6,092+</div>
+            <div class="stat-num" style="font-family:var(--font-mono,monospace);font-size:15px;font-weight:700;color:var(--amber-ink,#6b4610);line-height:1.2;white-space:nowrap">5,963+</div>
             <div class="stat-lbl" style="font-size:11px;color:var(--ink-dim,#6f6653);margin-top:2px;font-weight:600;white-space:nowrap;letter-spacing:.02em"><span class="label-en">Stops</span><span class="label-bn">টি স্টপ</span></div>
           </div>
         </div>
@@ -231,12 +234,12 @@
   <script defer src="js/lang.js?v=aa56435f"></script>
 
   <script defer src="js/time-overrides.js?v=ee5674b3"></script>
-  <script defer src="js/app.js?v=7537be90"></script>
+  <script defer src="js/app.js?v=8f18e410"></script>
   <script defer src="js/extras.js?v=113c3985"></script>
   <script defer src="js/bus-page.js?v=bc8e43ac"></script>
   <script defer src="js/lang-persist.js?v=ca7b09d4"></script>
-  <script defer src="js/ux-fixes.js?v=19eb05c7"></script>
-  <script defer src="js/stop-search-all.js?v=48ce3bc5"></script>
+  <script defer src="js/ux-fixes.js?v=bd73c7ee"></script>
+  <script defer src="js/stop-search-all.js?v=ab0a9e78"></script>
   <script defer src="js/alt-route.js?v=1097d2bd"></script>
   <script>
     if ('serviceWorker' in navigator) {
@@ -247,6 +250,6 @@
   </script>
   <script defer src="js/pwa-install.js?v=5b6c9e88"></script>
 <script defer src="js/hdr.js?v=7d23deaf"></script>
-<script defer src="/js/cookie-consent.js?v=31140e7f"></script>
+<script defer src="/js/cookie-consent.js?v=dcd71a76"></script>
 </body>
 </html>

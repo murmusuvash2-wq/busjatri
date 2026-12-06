@@ -356,7 +356,7 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
 <div class="crumbs"><a href="../index.html">Home</a> › <a href="./">Stops</a> › <span>Buses via {esc(stop)}</span></div>
 <div class="seo-hero">
   <h1>Buses via <span class="arr">→</span> {esc(stop)}</h1>
-  <p class="bn-sub">{esc(stop)} স্টপেজ হয়ে যাওয়া সব বাসের সময়সূচী</p>
+  <p class="bn-sub"><span class="label-en">All buses passing through {esc(stop)}</span><span class="label-bn">{esc(stop)} স্টপেজ হয়ে যাওয়া সব বাসের সময়সূচী</span></p>
   {TRUST}<div class="stat-chips">
     <span class="schip">🚘 {n_buses} buses</span>
     {first_last_chips}
@@ -430,7 +430,7 @@ def index_page(entries):
 <div class="crumbs"><a href="../index.html">Home</a> › <span>Stops A–Z</span></div>
 <div class="seo-hero">
   <h1>All Bus Stops <span class="arr">A–Z</span></h1>
-  <p class="bn-sub">সব স্টপেজ — প্রতিটি স্টপ থেকে বাসের সময়সূচী</p>
+  <p class="bn-sub"><span class="label-en">Every listed stop with departure boards across West Bengal</span><span class="label-bn">সব স্টপেজ — প্রতিটি স্টপ থেকে বাসের সময়সূচী</span></p>
   {TRUST}<div class="stat-chips">
     <span class="schip">📍 {len(entries)} stops</span>
     <span class="schip hot">🚘 {sum(1 for _ in entries)} hub pages</span>

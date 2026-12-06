@@ -82,21 +82,18 @@ function renderInitialSkeleton() {
 async function loadData() {
   renderInitialSkeleton();
   try {
-    const res = await fetch('data/home-index.json');
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const home = await res.json();
+    let home = (typeof window !== 'undefined' && window.__bjHomePromise) ? await window.__bjHomePromise : null;
+    if (!home) {
+      const res = await fetch('data/home-index.json');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      home = await res.json();
+    }
     DATA = { meta: home.meta || {} };
     SN = home.sn || [];
     TOP_ROUTES = home.top || [];
     BUSES = {}; ROUTES = {}; STOPS = {};
     window.addEventListener('hashchange', render);
     render();
-    /* 2026-09-25: app-index.json (1.9 MB) used to start downloading
-       ~2.5 s after load and hogged mobile bandwidth for 10+ s, which
-       wrecked Time-to-Interactive and the PSI mobile score. Now the
-       full index loads only when needed: 10 s after load (still fills
-       the live board for engaged users), or the moment someone types
-       in a search field. Route changes already load it on demand. */
     var kicked = false;
     var kick = function () {
       if (kicked) return;
@@ -105,9 +102,9 @@ async function loadData() {
       ensureFullData().then(function () { renderBoard(); }).catch(function () {});
     };
     if (typeof requestIdleCallback === 'function') {
-      requestIdleCallback(function () { setTimeout(kick, 600); }, { timeout: 2200 });
+      requestIdleCallback(function () { setTimeout(kick, 250); }, { timeout: 1000 });
     } else {
-      setTimeout(kick, 1800);
+      setTimeout(kick, 700);
     }
     document.addEventListener('input', function () {
       if (DATA && DATA.buses) return;
@@ -314,6 +311,7 @@ document.addEventListener('input', function (e) {
   if (e.target && (e.target.id === 'fromInput' || e.target.id === 'toInput' || e.target.id === 'stopInput')) bjSyncClearBtns();
 }, { passive: true });
 function doSearch() {
+  if (window.bjAcHide) window.bjAcHide();
   const from = (document.getElementById('fromInput')?.value || '').trim();
   const to = (document.getElementById('toInput')?.value || '').trim();
   const stop = (document.getElementById('stopInput')?.value || '').trim();

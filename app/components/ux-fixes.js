@@ -293,22 +293,30 @@
     var list = bjBusesAt(slugKey);
     list.forEach(function (b) {
       var sts = b.stoppages || [];
+      var addedUp = false;
       for (var k = 0; k < sts.length; k++) {
         if (slug(sts[k].name) !== slugKey) continue;
         var tuObj = bjStopTime(b, k, 'up');
         var tu = tuObj ? tuObj.t : null;
         var td = bjFromStop(sts[k], 'down');
-        if (tu != null) { var d = tu - now; if (d < -10) d += 1440; out.push({ b: b, t: tu, diff: d, dir: 'up', approx: !!(tuObj && tuObj.approx) }); }
+        if (tu != null) { var d = tu - now; if (d < -10) d += 1440; out.push({ b: b, t: tu, diff: d, dir: 'up', approx: !!(tuObj && tuObj.approx) }); addedUp = true; }
         if (td != null) { var d2 = td - now; if (d2 < -10) d2 += 1440; out.push({ b: b, t: td, diff: d2, dir: 'down' }); }
         break;
       }
-      if (slug(b.origin) === slugKey) {
+      if (!addedUp && slug(b.origin) === slugKey) {
         var tu2 = parseTime(b.departure_time);
         if (tu2 != null) { var d3 = tu2 - now; if (d3 < -10) d3 += 1440; out.push({ b: b, t: tu2, diff: d3, dir: 'up' }); }
       }
     });
     out.sort(function (x, y) { return x.diff - y.diff; });
-    return out.slice(0, limit || 10);
+    var seenDep = new Set(), uniq = [];
+    for (var ui = 0; ui < out.length; ui++) {
+      var item = out[ui];
+      var headNm = item.dir === 'down' ? item.b.origin : item.b.destination;
+      var dk = item.t + '|' + String(item.b.bus_name || '').toLowerCase().trim() + '|' + String(headNm || '').toLowerCase().trim() + '|' + item.dir;
+      if (!seenDep.has(dk)) { seenDep.add(dk); uniq.push(item); }
+    }
+    return uniq.slice(0, limit || 10);
   }
 
   if (typeof stopDepartures === 'function' && !window.__bjDepsV2) {

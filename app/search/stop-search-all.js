@@ -101,8 +101,9 @@
                 + alias groups), only when the query has 4+ letters
      and sources names from STOPS + DATA.sn + all origins/destinations.
      Registered after ux-fixes.js, so its dropdown wins (last write). */
-  var AC_LIMIT = 10;
+  var AC_LIMIT = 8;
   var AC_NAMES = null;
+  var __AC_CNT = -1;
   /* Collapse near-duplicate place names (brackets, Center/Centre) to one entry,
      keeping the cleanest spelling. */
   function placeKey(s) {
@@ -126,13 +127,16 @@
     return order.map(function (k) { return best[k]; });
   }
   function acNames() {
-    if (AC_NAMES) return AC_NAMES;
+    var curCnt = (typeof SN !== 'undefined' && SN ? SN.length : 0) + Object.keys(BUSES || {}).length;
+    if (AC_NAMES && __AC_CNT === curCnt) return AC_NAMES;
     var out = [];
     function add(n) { if (n) out.push(String(n)); }
     Object.values(STOPS || {}).forEach(function (s) { if (s && s.name) add(s.name); });
     if (typeof DATA !== 'undefined' && DATA && DATA.sn) DATA.sn.forEach(add);
+    else if (typeof SN !== 'undefined' && SN) SN.forEach(add);
     Object.values(BUSES).forEach(function (b) { add(b.origin); add(b.destination); });
     AC_NAMES = dedupePlaces(out);
+    __AC_CNT = curCnt;
     return AC_NAMES;
   }
   function acFind(q) {
@@ -172,20 +176,17 @@
     document.querySelectorAll('.ac-drop').forEach(function (d) { d.remove(); });
     if (document.body) document.body.classList.remove('has-ac-open');
   }
+  window.bjAcHide = acHide;
   function acShow(input) {
     acHide();
     var m = acFind(input.value);
     if (!m.length) return;
-    /* Anchor under the FIELD itself (not under the whole card). On a phone the
-       on-screen keyboard covers everything below the card, so a card-anchored
-       list was invisible while typing; field-anchored keeps the suggestions in
-       view above the keyboard. */
     var field = input.closest('.search-field');
     if (!field) return;
     var d = document.createElement('div');
     d.className = 'ac-drop';
-    d.innerHTML = m.map(function (n) {
-      return '<div class="ac-item">' + acHtml(n) + '</div>';
+    d.innerHTML = m.map(function (n, idx) {
+      return '<div class="ac-item" data-ac-idx="' + idx + '">' + acHtml(n) + '</div>';
     }).join('');
     field.appendChild(d);
     if (document.body) document.body.classList.add('has-ac-open');
@@ -197,8 +198,41 @@
   document.addEventListener('input', function (e) {
     if (!acIsInput(e.target)) return;
     if (acTimer) clearTimeout(acTimer);
-    acTimer = setTimeout(function () { acShow(e.target); }, 80);
+    acTimer = setTimeout(function () { acShow(e.target); }, 65);
   });
+  document.addEventListener('keydown', function (e) {
+    if (!acIsInput(e.target)) return;
+    var drop = e.target.closest('.search-field') && e.target.closest('.search-field').querySelector('.ac-drop');
+    if (e.key === 'Escape' || e.key === 'Tab') { acHide(); return; }
+    if (!drop) return;
+    var items = drop.querySelectorAll('.ac-item');
+    if (!items.length) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      var cur = drop.querySelector('.ac-item.on');
+      var idx = cur ? Array.prototype.indexOf.call(items, cur) : -1;
+      if (cur) cur.classList.remove('on');
+      idx = e.key === 'ArrowDown' ? (idx + 1) % items.length : (idx <= 0 ? items.length - 1 : idx - 1);
+      items[idx].classList.add('on');
+      items[idx].scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'Enter') {
+      var act = drop.querySelector('.ac-item.on');
+      if (act) {
+        e.preventDefault();
+        e.stopPropagation();
+        e.target.value = act.textContent;
+        if (typeof bjSyncClearBtns === 'function') bjSyncClearBtns();
+        acHide();
+      } else {
+        acHide();
+      }
+    }
+  }, true);
+  /* Close dropdown BEFORE click fires when tapping Search, Swap, etc. */
+  document.addEventListener('pointerdown', function (e) {
+    if (e.target && e.target.closest && (e.target.closest('.ac-drop') || acIsInput(e.target))) return;
+    acHide();
+  }, { capture: true, passive: true });
   document.addEventListener('click', function (e) {
     var item = e.target.closest ? e.target.closest('.ac-item') : null;
     if (item) {
@@ -206,8 +240,8 @@
       var input = field && field.querySelector('input');
       if (input) {
         input.value = item.textContent;
+        if (typeof bjSyncClearBtns === 'function') bjSyncClearBtns();
         acHide();
-        input.focus();
       }
       return;
     }

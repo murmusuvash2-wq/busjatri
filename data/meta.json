@@ -1,7 +1,7 @@
 {
- "total_buses": 5398,
- "total_routes": 3271,
- "total_stops": 4687,
+ "total_buses": 5831,
+ "total_routes": 3499,
+ "total_stops": 6092,
  "version": "3.0.0",
  "last_updated": "2026-12-06",
  "name": "BusJatri",
@@ -19,7 +19,8 @@
   "wbbustime.com",
   "wbbustime.in",
   "wbtconline.in",
-  "whereismybus.in"
+  "whereismybus.in",
+  "India_GTFS"
  ],
  "last_time_fill": "phase-a"
 }
