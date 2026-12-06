@@ -218,6 +218,7 @@ def main():
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
+{"<meta name=\"robots\" content=\"noindex, follow\">" if n_stops_total <= 1 else ""}
 <link rel="canonical" href="{BASE}/bus-time-table/{slug(dd)}-to-{slug(o)}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -269,7 +270,8 @@ def main():
             out = ROOT / "bus-time-table" / f"{slug(dd)}-to-{slug(o)}.html"
             out.write_text(page, encoding="utf-8")
             written.add(out.name)
-            added_urls.append(f"{BASE}/bus-time-table/{slug(dd)}-to-{slug(o)}")
+            if n_stops_total >= 2:
+                added_urls.append(f"{BASE}/bus-time-table/{slug(dd)}-to-{slug(o)}")
         pages += 1
 
     print(f"reverse route pages: {pages}")

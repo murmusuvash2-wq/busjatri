@@ -1269,12 +1269,13 @@ HEADER = """<header class="header">
 </header>"""
 
 
-def _head(title, description, canonical):
+def _head(title, description, canonical, robots=None):
+    rob_tag = '\n<meta name="robots" content="{}">'.format(g.esc(robots)) if robots else ""
     return """<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
-<meta name="description" content="{desc}">
+<meta name="description" content="{desc}">{rob_tag}
 <link rel="canonical" href="{canon}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -1289,7 +1290,7 @@ def _head(title, description, canonical):
 {fonts}
 {schema}
 <style>{css}</style></head>""".format(
-        title=g.esc(title), desc=g.esc(description), canon=g.esc(canonical),
+        title=g.esc(title), desc=g.esc(description), rob_tag=rob_tag, canon=g.esc(canonical),
         ogimg=g.BASE + "/og-image.png", fonts=FONTS, schema="{schema}", css=CSS)
 
 
@@ -1460,7 +1461,8 @@ def generate_stand_page_v2(stand):
                   (disp, "/bus-time-table/" + filename),
               ]))
 
-    return filename, _head(title, description, canonical).replace("{schema}", schema) + body
+    robots = "noindex, follow" if len(dest_groups) <= 2 else None
+    return filename, _head(title, description, canonical, robots=robots).replace("{schema}", schema) + body
 
 
 # ------------------------------------------------------------

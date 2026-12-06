@@ -1,6 +1,6 @@
 {
  "operator": "SBSTC",
- "count": 447,
+ "count": 453,
  "buses": [
   {
    "seq": 850,
@@ -39151,6 +39151,306 @@
     "arrival_time": "5:00 PM",
     "route": "Medinipur - Malda",
     "id": "wbbus-in-sbstc-408"
+   }
+  },
+  {
+   "seq": 5359,
+   "bus": {
+    "id": "wimb-sbstc-bolpur-to-digha",
+    "bus_name": "Sbstc",
+    "reg_no": "",
+    "operator": "SBSTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Bolpur",
+    "destination": "Digha",
+    "departure_time": "",
+    "arrival_time": "",
+    "route": "Bolpur - Digha",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "bus agency name:",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Bus Type:",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Registration No:",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 4,
+      "name": "Contact No :",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 5,
+      "name": "Main Route:",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "total_stoppages": 5,
+    "detail_url": "https://whereismybus.in/bus/sbstc-bolpur-to-digha/",
+    "source": "whereismybus.in"
+   }
+  },
+  {
+   "seq": 5360,
+   "bus": {
+    "id": "wimb-sbstc-durgapur-city-center-to-digha",
+    "bus_name": "Sbstc",
+    "reg_no": "",
+    "operator": "SBSTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Durgapur City Center",
+    "destination": "Digha",
+    "departure_time": "",
+    "arrival_time": "",
+    "route": "Durgapur City Center - Digha",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "bus agency name:",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Bus Type:",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Registration No:",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 4,
+      "name": "Contact No :",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 5,
+      "name": "Main Route:",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "total_stoppages": 5,
+    "detail_url": "https://whereismybus.in/bus/sbstc-durgapur-city-center-to-digha/",
+    "source": "whereismybus.in"
+   }
+  },
+  {
+   "seq": 5361,
+   "bus": {
+    "id": "wimb-sbstc-alisha-to-digha",
+    "bus_name": "Sbstc",
+    "reg_no": "",
+    "operator": "SBSTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Alisha",
+    "destination": "Digha",
+    "departure_time": "",
+    "arrival_time": "",
+    "route": "Alisha - Digha",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "bus agency name:",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Bus Type:",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Registration No:",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 4,
+      "name": "Contact No :",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 5,
+      "name": "Main Route:",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "total_stoppages": 5,
+    "detail_url": "https://whereismybus.in/bus/sbstc-alisha-to-digha/",
+    "source": "whereismybus.in"
+   }
+  },
+  {
+   "seq": 5362,
+   "bus": {
+    "id": "wimb-sbstc-digha-to-kalna",
+    "bus_name": "Sbstc",
+    "reg_no": "",
+    "operator": "SBSTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Digha",
+    "destination": "Kalna",
+    "departure_time": "",
+    "arrival_time": "",
+    "route": "Digha - Kalna",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "bus agency name:",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Bus Type:",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Registration No:",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 4,
+      "name": "Contact No :",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 5,
+      "name": "Main Route:",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "total_stoppages": 5,
+    "detail_url": "https://whereismybus.in/bus/sbstc-digha-to-kalna/",
+    "source": "whereismybus.in"
+   }
+  },
+  {
+   "seq": 5367,
+   "bus": {
+    "id": "wimb-sbstc-arambag-to-digha",
+    "bus_name": "Sbstc",
+    "reg_no": "",
+    "operator": "SBSTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Arambag",
+    "destination": "Digha",
+    "departure_time": "",
+    "arrival_time": "",
+    "route": "Arambag - Digha",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "bus agency name:",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Bus Type:",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Registration No:",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 4,
+      "name": "Contact No :",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 5,
+      "name": "Main Route:",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "total_stoppages": 5,
+    "detail_url": "https://whereismybus.in/bus/sbstc-arambag-to-digha/",
+    "source": "whereismybus.in"
+   }
+  },
+  {
+   "seq": 5372,
+   "bus": {
+    "id": "wimb-sbstc-suri-to-digha",
+    "bus_name": "Sbstc",
+    "reg_no": "",
+    "operator": "SBSTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Suri",
+    "destination": "Digha",
+    "departure_time": "",
+    "arrival_time": "",
+    "route": "Suri - Digha",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "bus agency name:",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Bus Type:",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Registration No:",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 4,
+      "name": "Contact No :",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 5,
+      "name": "Main Route:",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "total_stoppages": 5,
+    "detail_url": "https://whereismybus.in/bus/sbstc-suri-to-digha/",
+    "source": "whereismybus.in"
    }
   }
  ]

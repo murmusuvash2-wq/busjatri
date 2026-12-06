@@ -1,6 +1,6 @@
 {
  "operator": "WBTC",
- "count": 1020,
+ "count": 1038,
  "buses": [
   {
    "seq": 1,
@@ -141431,6 +141431,1409 @@
     "source": "calcutta-transport (GitHub)",
     "total_stoppages": 9,
     "detail_url": "https://github.com/arkodeepg/calcutta-transport"
+   }
+  },
+  {
+   "seq": 5379,
+   "bus": {
+    "id": "wbtc-off-s-34c",
+    "bus_name": "WBTC S-34C",
+    "reg_no": "",
+    "operator": "WBTC",
+    "bus_type": "Government - NON AC",
+    "origin": "State University",
+    "destination": "Nager Bazar",
+    "departure_time": "",
+    "arrival_time": "",
+    "route": "State University - Nager Bazar",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Kazibari",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Nilgunge Depot",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Barrackpore Stn",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 4,
+      "name": "Dunlop",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 5,
+      "name": "Sinthee",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 6,
+      "name": "DumDum Chiria More",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 7,
+      "name": "DumDum Stn",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "total_stoppages": 7,
+    "detail_url": "https://wbtconline.in/wbtc-city-bus-routes",
+    "source": "wbtconline.in"
+   }
+  },
+  {
+   "seq": 5380,
+   "bus": {
+    "id": "wbtc-off-s-37",
+    "bus_name": "WBTC S - 37",
+    "reg_no": "",
+    "operator": "WBTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Garia",
+    "destination": "Barasat",
+    "departure_time": "",
+    "arrival_time": "",
+    "route": "Garia - Barasat",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Patuli",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Ruby",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Sc. City",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 4,
+      "name": "HUDCO",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 5,
+      "name": "Baguihati",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 6,
+      "name": "Airport Gate 1",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 7,
+      "name": "Madhyamgram",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 8,
+      "name": "Champadali More",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 9,
+      "name": "Barasat Depot / Kazipara",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "total_stoppages": 9,
+    "detail_url": "https://wbtconline.in/wbtc-city-bus-routes",
+    "source": "wbtconline.in"
+   }
+  },
+  {
+   "seq": 5381,
+   "bus": {
+    "id": "wbtc-off-s-45",
+    "bus_name": "WBTC S-45",
+    "reg_no": "",
+    "operator": "WBTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Sakuntala Park",
+    "destination": "Kolkata Stn",
+    "departure_time": "",
+    "arrival_time": "",
+    "route": "Sakuntala Park - Kolkata Stn",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Sakuntala Park",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Raidighi",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Bakultala",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 4,
+      "name": "Nutan para",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 5,
+      "name": "Chowrasta",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 6,
+      "name": "Manton",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 7,
+      "name": "Behala P.S",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 8,
+      "name": "Taratala Xing",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 9,
+      "name": "MOMINPUR",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 10,
+      "name": "ALIPORE ZOO",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 11,
+      "name": "P.T.S",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 12,
+      "name": "RABINDRA SADAN",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 13,
+      "name": "Jeevan Deep",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 14,
+      "name": "Parkstreet",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 15,
+      "name": "ESPLANADE",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 16,
+      "name": "Welington Sq",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 17,
+      "name": "MOULALI",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 18,
+      "name": "SEALDAH",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 19,
+      "name": "Rajabazar",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 20,
+      "name": "Manicktala",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 21,
+      "name": "Khanna",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 22,
+      "name": "SHYAMBAZAR",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 23,
+      "name": "R.G.KAR Hospital / Kolkata Stn",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "total_stoppages": 23,
+    "detail_url": "https://wbtconline.in/wbtc-city-bus-routes",
+    "source": "wbtconline.in"
+   }
+  },
+  {
+   "seq": 5382,
+   "bus": {
+    "id": "wbtc-off-s-58",
+    "bus_name": "WBTC S-58",
+    "reg_no": "",
+    "operator": "WBTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Barrackpur Court",
+    "destination": "Karunamoyee",
+    "departure_time": "",
+    "arrival_time": "",
+    "route": "Barrackpur Court - Karunamoyee",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Titagarh",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Sodepur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Dunlop",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 4,
+      "name": "Sinthi More",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 5,
+      "name": "Shyambazar",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 6,
+      "name": "Khanna",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 7,
+      "name": "Ultadanga /HUDCO",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 8,
+      "name": "PNB",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 9,
+      "name": "Bidhannagar College",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 10,
+      "name": "City Centre 1/Bhavans",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "total_stoppages": 10,
+    "detail_url": "https://wbtconline.in/wbtc-city-bus-routes",
+    "source": "wbtconline.in"
+   }
+  },
+  {
+   "seq": 5383,
+   "bus": {
+    "id": "wbtc-off-s-5c",
+    "bus_name": "WBTC S-5C",
+    "reg_no": "",
+    "operator": "WBTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Nayabad",
+    "destination": "Howrah",
+    "departure_time": "",
+    "arrival_time": "",
+    "route": "Nayabad - Howrah",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Nayabad Stand",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Garia STn",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Panchasayar",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 4,
+      "name": "Peerless Hosp",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 5,
+      "name": "Ajoynagar",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 6,
+      "name": "Sukanta Setu",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 7,
+      "name": "Jadavpore",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 8,
+      "name": "Dhakuria",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 9,
+      "name": "Gariahat",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 10,
+      "name": "D. Park",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 11,
+      "name": "RB Avenue",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 12,
+      "name": "Hazra",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 13,
+      "name": "Elgin Rd",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 14,
+      "name": "Pk St",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 15,
+      "name": "Esplanade",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 16,
+      "name": "BBD Bag",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 17,
+      "name": "Howrah Bridge East",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 18,
+      "name": "Howrah Stn",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "total_stoppages": 18,
+    "detail_url": "https://wbtconline.in/wbtc-city-bus-routes",
+    "source": "wbtconline.in"
+   }
+  },
+  {
+   "seq": 5384,
+   "bus": {
+    "id": "wbtc-off-s-61",
+    "bus_name": "WBTC S-61",
+    "reg_no": "",
+    "operator": "WBTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Taratala",
+    "destination": "Achipur",
+    "departure_time": "",
+    "arrival_time": "",
+    "route": "Taratala - Achipur",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Jingira Bazar",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Mollar Gate",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Dakghar",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 4,
+      "name": "Nungi/Eden City",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 5,
+      "name": "Budge Budge Hospital",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 6,
+      "name": "Charial",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 7,
+      "name": "Pujali CESC Plant",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "total_stoppages": 7,
+    "detail_url": "https://wbtconline.in/wbtc-city-bus-routes",
+    "source": "wbtconline.in"
+   }
+  },
+  {
+   "seq": 5385,
+   "bus": {
+    "id": "wbtc-off-s-62",
+    "bus_name": "WBTC S - 62",
+    "reg_no": "",
+    "operator": "WBTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Patuli",
+    "destination": "Metiabruz",
+    "departure_time": "",
+    "arrival_time": "",
+    "route": "Patuli - Metiabruz",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Ruby",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Kasba P.S",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Gariahat",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 4,
+      "name": "Rashbehari Xing",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 5,
+      "name": "Chetla",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 6,
+      "name": "Mominpur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 7,
+      "name": "Khedderpur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 8,
+      "name": "ITC More",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 9,
+      "name": "Ramnagar",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "total_stoppages": 9,
+    "detail_url": "https://wbtconline.in/wbtc-city-bus-routes",
+    "source": "wbtconline.in"
+   }
+  },
+  {
+   "seq": 5386,
+   "bus": {
+    "id": "wbtc-off-s-63",
+    "bus_name": "WBTC S-63",
+    "reg_no": "",
+    "operator": "WBTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Metiabruz S.S. Hospital",
+    "destination": "Behala 14 No. B.T",
+    "departure_time": "",
+    "arrival_time": "",
+    "route": "Metiabruz S.S. Hospital - Behala 14 No. B.T",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Battala",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Santoshpur Railway Gate",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Garden Reach Water Plant",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 4,
+      "name": "Jinjira Bazar",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 5,
+      "name": "Taratala State Garage",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 6,
+      "name": "Taratala Xing",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 7,
+      "name": "Pathakpara",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "total_stoppages": 7,
+    "detail_url": "https://wbtconline.in/wbtc-city-bus-routes",
+    "source": "wbtconline.in"
+   }
+  },
+  {
+   "seq": 5387,
+   "bus": {
+    "id": "wbtc-off-s-64",
+    "bus_name": "WBTC S-64",
+    "reg_no": "",
+    "operator": "WBTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Naihati Bus Terminus",
+    "destination": "New Town Bus Terminus",
+    "departure_time": "",
+    "arrival_time": "",
+    "route": "Naihati Bus Terminus - New Town Bus Terminus",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Bhatpara",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Shyamnagar",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Lalkuthi",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 4,
+      "name": "Nilgunge Bazar",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 5,
+      "name": "Hela Battala",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 6,
+      "name": "Hridaypur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 7,
+      "name": "Airport Gate No. 1",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 8,
+      "name": "Baguihati",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 9,
+      "name": "Ultadanga",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 10,
+      "name": "PNB",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 11,
+      "name": "Karunamoyee",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 12,
+      "name": "College More",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "total_stoppages": 12,
+    "detail_url": "https://wbtconline.in/wbtc-city-bus-routes",
+    "source": "wbtconline.in"
+   }
+  },
+  {
+   "seq": 5388,
+   "bus": {
+    "id": "wbtc-off-s-65",
+    "bus_name": "WBTC S-65",
+    "reg_no": "",
+    "operator": "WBTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Sealdah",
+    "destination": "Sankrail Bharat Co-Op",
+    "departure_time": "",
+    "arrival_time": "",
+    "route": "Sealdah - Sankrail Bharat Co-Op",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Esplanade",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Rabindra Sadan",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "P.T.S. Danersekh Lane",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 4,
+      "name": "Bakultala",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 5,
+      "name": "Podra",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 6,
+      "name": "Champatala",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 7,
+      "name": "Sankrail Station",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "total_stoppages": 7,
+    "detail_url": "https://wbtconline.in/wbtc-city-bus-routes",
+    "source": "wbtconline.in"
+   }
+  },
+  {
+   "seq": 5389,
+   "bus": {
+    "id": "wbtc-off-st-16",
+    "bus_name": "WBTC ST-16",
+    "reg_no": "",
+    "operator": "WBTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Sapoorjee",
+    "destination": "Joinpur",
+    "departure_time": "",
+    "arrival_time": "",
+    "route": "Sapoorjee - Joinpur",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Technopolis",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Swastha Bhaban",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Chingrighata",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 4,
+      "name": "Science City",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 5,
+      "name": "Ruby",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 6,
+      "name": "Garia",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "total_stoppages": 6,
+    "detail_url": "https://wbtconline.in/wbtc-city-bus-routes",
+    "source": "wbtconline.in"
+   }
+  },
+  {
+   "seq": 5390,
+   "bus": {
+    "id": "wbtc-off-st-6",
+    "bus_name": "WBTC ST-6",
+    "reg_no": "",
+    "operator": "WBTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Salt Lake",
+    "destination": "Tollygunge Karunamoyee",
+    "departure_time": "",
+    "arrival_time": "",
+    "route": "Salt Lake - Tollygunge Karunamoyee",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Chingrighata",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Science City",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Ruby",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 4,
+      "name": "Kalkapur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 5,
+      "name": "Sanpui Para",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 6,
+      "name": "Jadavpur Thana",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 7,
+      "name": "Anwar Shah Rd",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 8,
+      "name": "Tollygunge",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "total_stoppages": 8,
+    "detail_url": "https://wbtconline.in/wbtc-city-bus-routes",
+    "source": "wbtconline.in"
+   }
+  },
+  {
+   "seq": 5391,
+   "bus": {
+    "id": "wbtc-off-t12",
+    "bus_name": "WBTC T12",
+    "reg_no": "",
+    "operator": "WBTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Howrah",
+    "destination": "Malancha",
+    "departure_time": "",
+    "arrival_time": "",
+    "route": "Howrah - Malancha",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Dalhousie",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Esplanade",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Moulali More",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 4,
+      "name": "Park Circus",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 5,
+      "name": "Topsia More",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 6,
+      "name": "Science City",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 7,
+      "name": "Bantala",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 8,
+      "name": "Katatala",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 9,
+      "name": "Karidanga",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 10,
+      "name": "Bhojerhat",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 11,
+      "name": "Paglahat",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 12,
+      "name": "Baralighat",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 13,
+      "name": "Ghatakpukur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 14,
+      "name": "Chandipur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 15,
+      "name": "Bhushighata",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 16,
+      "name": "Bamanpukur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 17,
+      "name": "Minakhan",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 18,
+      "name": "Joypur",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "total_stoppages": 18,
+    "detail_url": "https://wbtconline.in/wbtc-city-bus-routes",
+    "source": "wbtconline.in"
+   }
+  },
+  {
+   "seq": 5392,
+   "bus": {
+    "id": "wbtc-off-t2",
+    "bus_name": "WBTC T2",
+    "reg_no": "",
+    "operator": "WBTC",
+    "bus_type": "Government - NON AC",
+    "origin": "BBD Bag",
+    "destination": "Madirtala",
+    "departure_time": "",
+    "arrival_time": "",
+    "route": "BBD Bag - Madirtala",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Esplanade",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Park Street",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Maidan Metro",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 4,
+      "name": "Rabindra Sadan",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 5,
+      "name": "PTS More",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 6,
+      "name": "Hastings",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 7,
+      "name": "Vidyasagar Setu",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "total_stoppages": 7,
+    "detail_url": "https://wbtconline.in/wbtc-city-bus-routes",
+    "source": "wbtconline.in"
+   }
+  },
+  {
+   "seq": 5393,
+   "bus": {
+    "id": "wbtc-off-v1",
+    "bus_name": "WBTC V1",
+    "reg_no": "",
+    "operator": "WBTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Tollygunge",
+    "destination": "Airport",
+    "departure_time": "",
+    "arrival_time": "",
+    "route": "Tollygunge - Airport",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Rashbehari",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Gariahat",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Ballygunge Station",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 4,
+      "name": "Ruby Hospital",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 5,
+      "name": "Science City",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 6,
+      "name": "Chingrighata",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 7,
+      "name": "Ultadanga",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 8,
+      "name": "Laketown",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 9,
+      "name": "Kestopur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 10,
+      "name": "Baguiati",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 11,
+      "name": "Tegharia",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 12,
+      "name": "Kaikhali",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "total_stoppages": 12,
+    "detail_url": "https://wbtconline.in/wbtc-city-bus-routes",
+    "source": "wbtconline.in"
+   }
+  },
+  {
+   "seq": 5394,
+   "bus": {
+    "id": "wbtc-off-v-1-l",
+    "bus_name": "WBTC V-1 (L)",
+    "reg_no": "",
+    "operator": "WBTC",
+    "bus_type": "Government - NON AC",
+    "origin": "Tollygunge",
+    "destination": "Airport Terminal",
+    "departure_time": "",
+    "arrival_time": "",
+    "route": "Tollygunge - Airport Terminal",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Tollygunge Phari",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 2,
+      "name": "Rashbehari Xing",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 3,
+      "name": "Gariahat",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 4,
+      "name": "Ruby",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 5,
+      "name": "VIP Bazar",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 6,
+      "name": "Science City",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 7,
+      "name": "Chingrihata",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 8,
+      "name": "Appolo Hospital",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 9,
+      "name": "Bengal Chemical",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 10,
+      "name": "HUDCO",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 11,
+      "name": "Bangur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 12,
+      "name": "Raghunathpur",
+      "up_time": "",
+      "down_time": ""
+     },
+     {
+      "no": 13,
+      "name": "Kaikhali",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "total_stoppages": 13,
+    "detail_url": "https://wbtconline.in/wbtc-city-bus-routes",
+    "source": "wbtconline.in"
+   }
+  },
+  {
+   "seq": 5395,
+   "bus": {
+    "id": "wbtc-off-vs-12",
+    "bus_name": "WBTC VS-12",
+    "reg_no": "",
+    "operator": "WBTC",
+    "bus_type": "Government - NON AC",
+    "origin": "New Town",
+    "destination": "Santragachi",
+    "departure_time": "",
+    "arrival_time": "",
+    "route": "New Town - Santragachi",
+    "stoppages": [],
+    "total_stoppages": 0,
+    "detail_url": "https://wbtconline.in/wbtc-city-bus-routes",
+    "source": "wbtconline.in"
+   }
+  },
+  {
+   "seq": 5396,
+   "bus": {
+    "id": "wbtc-off-less-than-2-hours",
+    "bus_name": "WBTC Less than 2 hours",
+    "reg_no": "",
+    "operator": "WBTC",
+    "bus_type": "Government - NON AC",
+    "origin": "100% of the actual fare",
+    "destination": "Nil",
+    "departure_time": "",
+    "arrival_time": "",
+    "route": "100% of the actual fare - Nil",
+    "stoppages": [
+     {
+      "no": 1,
+      "name": "Nil",
+      "up_time": "",
+      "down_time": ""
+     }
+    ],
+    "total_stoppages": 1,
+    "detail_url": "https://wbtconline.in/wbtc-city-bus-routes",
+    "source": "wbtconline.in"
    }
   }
  ]

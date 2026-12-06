@@ -1692,6 +1692,7 @@ def generate_place_page(place, buses):
         canonical,
         body,
         schema,
+        robots="noindex, follow" if len(destinations) <= 2 else None,
     )
 
 
@@ -1817,7 +1818,7 @@ def generate_via_page(origin, destination, via_stop, buses):
     if n < 2:
         return None, None
     dep_times = [r['dep'] for r in rows if r['dep'] is not None]
-    via_times_raw = [r['via'] for r in rows if r['via'] != '—']
+    via_mins = sorted(m for m in (_t2m(r['via']) for r in rows) if m is not None)
     first = format_time(min(dep_times)) if dep_times else '—'
     last = format_time(max(dep_times)) if dep_times else '—'
     ntot = len(buses)
@@ -1847,8 +1848,8 @@ def generate_via_page(origin, destination, via_stop, buses):
         ('What is the last bus from ' + origin + ' to ' + destination + ' via ' + via_stop + '?', 'The last bus passing through ' + via_stop + ' departs ' + origin + ' at ' + last + '.' if dep_times else 'No reliable departure time available.'),
         ('Do I have to change buses at ' + via_stop + '?', 'No, these are through-buses. They pass through ' + via_stop + ' on the way from ' + origin + ' to ' + destination + '.'),
     ]
-    if via_times_raw:
-        faq_html_inner = '<details style="border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin-bottom:10px"><summary style="cursor:pointer;font-weight:600">' + esc('When do buses reach ' + via_stop + ' from ' + origin + '?') + '</summary><p style="margin:8px 0 0;color:var(--ink-dim);font-size:14px">' + esc('Buses reach ' + via_stop + ' between ' + via_times_raw[0] + ' and ' + via_times_raw[-1] + ' depending on departure time.') + '</p></details>'
+    if via_mins:
+        faq_html_inner = '<details style="border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin-bottom:10px"><summary style="cursor:pointer;font-weight:600">' + esc('When do buses reach ' + via_stop + ' from ' + origin + '?') + '</summary><p style="margin:8px 0 0;color:var(--ink-dim);font-size:14px">' + esc('Buses reach ' + via_stop + ' between ' + _m2t(via_mins[0]) + ' and ' + _m2t(via_mins[-1]) + ' depending on departure time.') + '</p></details>'
     else:
         faq_html_inner = ''
     faq_html = ''
@@ -1865,7 +1866,7 @@ def generate_via_page(origin, destination, via_stop, buses):
             related_links += '<a href="' + slug(origin) + '-to-' + slug(destination) + '-via-' + slug(c2) + '.html" style="display:block;padding:12px 14px;border-bottom:1px solid var(--border);text-decoration:none"><span class="label-en">via ' + esc(c2) + '</span><span class="label-bn">' + esc(bn_place(c2)) + ' হয়ে</span></a>'
     body = '<section style="max-width:760px;margin:0 auto;padding:28px 16px 40px">'
     body += '<div style="font-size:13px;color:var(--ink-dim);margin-bottom:8px"><a href="../" style="color:var(--amber);text-decoration:none"><span class="label-en">Home</span><span class="label-bn">হোম</span></a> / <a href="index.html" style="color:var(--amber);text-decoration:none"><span class="label-en">Bus Timetable</span><span class="label-bn">বাস সময়সূচী</span></a> / <span class="label-en">' + esc(origin) + ' to ' + esc(destination) + ' via ' + esc(via_stop) + '</span><span class="label-bn">' + esc(bn_orig) + ' থেকে ' + esc(bn_dest) + ' (' + esc(via_bn) + ' হয়ে)</span></div>'
-    body += '<h1 style="font-size:1.8rem;margin:0 0 6px"><span class="label-en">' + esc(origin) + ' to ' + esc(destination) + ' Bus Time Table</span><span class="label-bn">' + esc(bn_orig) + ' থেকে ' + esc(bn_dest) + ' বাসের সময়সূচী</span></h1>'
+    body += '<h1 style="font-size:1.8rem;margin:0 0 6px"><span class="label-en">' + esc(origin) + ' to ' + esc(destination) + ' via ' + esc(via_stop) + ' Bus Time Table</span><span class="label-bn">' + esc(bn_orig) + ' থেকে ' + esc(bn_dest) + ' (' + esc(via_bn) + ' হয়ে) বাসের সময়সূচী</span></h1>'
     body += '<p style="color:var(--amber);font-weight:600;margin:0 0 4px"><span class="label-en">via ' + esc(via_stop) + '</span><span class="label-bn">' + esc(via_bn) + ' হয়ে</span></p>'
     body += '<p style="color:var(--ink-dim);font-size:13px;margin:0 0 20px"><span class="label-en">Updated ' + LASTMOD + ' - ' + str(n) + ' of ' + str(ntot) + ' buses pass through ' + esc(via_stop) + '</span><span class="label-bn">আপডেট: ' + LASTMOD + ' — ' + bn_num(ntot) + 'টি বাসের মধ্যে ' + bn_num(n) + 'টি বাস ' + esc(via_bn) + ' হয়ে চলাচল করে</span></p>'
     body += '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:28px;font-size:13px">'
@@ -1879,7 +1880,7 @@ def generate_via_page(origin, destination, via_stop, buses):
     body += '<h2 style="font-size:1.35rem;margin:36px 0 12px"><span class="label-en">Related Routes</span><span class="label-bn">সম্পর্কিত রুট</span></h2><div style="background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden">' + related_links + '</div>'
     body += '</section>'
     schema = faq_schema(faqs) + chr(10) + breadcrumb_schema([('Home', '/'), ('Bus Timetable', '/bus-time-table/'), (origin + ' to ' + destination + ' via ' + via_stop, '/bus-time-table/' + filename)])
-    return filename, shell(title, description, canonical, body, schema)
+    return filename, shell(title, description, canonical, body, schema, robots="noindex, follow" if n <= 2 else None)
     return None
 
 os.makedirs(OUT, exist_ok=True)
@@ -1956,9 +1957,10 @@ for place in top_places:
     with open(path, "w", encoding="utf-8") as f:
         f.write(content)
 
-    sitemap_urls.append(
-        f"{BASE}/bus-time-table/{_clean_url(filename)}"
-    )
+    if 'content="noindex' not in content:
+        sitemap_urls.append(
+            f"{BASE}/bus-time-table/{_clean_url(filename)}"
+        )
 
     written.append(filename)
 
@@ -1972,7 +1974,8 @@ for (origin, destination), vv_ in sorted(VIA.items(), key=lambda kv: -len(route_
         via_path = os.path.join(OUT, via_filename)
         with open(via_path, "w", encoding="utf-8") as f:
             f.write(via_content)
-        sitemap_urls.append(f"{BASE}/bus-time-table/{_clean_url(via_filename)}")
+        if 'content="noindex' not in via_content:
+            sitemap_urls.append(f"{BASE}/bus-time-table/{_clean_url(via_filename)}")
         written.append(via_filename)
         via_count += 1
 

@@ -34,10 +34,11 @@ def header():
         '  </div>\n'
         '</header>')
 
-def shell(title, desc, canonical, body, jsonld):
+def shell(title, desc, canonical, body, jsonld, robots=None):
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False, separators=(",", ":"))}</script>' if jsonld else ''
+    rob = f'<meta name="robots" content="{robots}">' if robots else ''
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{canonical}">
+<title>{esc(title)}</title><meta name="description" content="{esc(desc)}">{rob}<link rel="canonical" href="{canonical}">
 <meta property="og:type" content="article"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="BusJatri"><meta property="og:image" content="{BASE}/og-image.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="theme-color" content="#b8791f">
 <link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../css/seo.css?v=city20261006"><link rel="stylesheet" href="../css/extras.css"><link rel="stylesheet" href="../css/cstc-city.css?v=city20261006">
@@ -190,7 +191,7 @@ def cstc_page(route, obj, others):
     return shell(title, desc, canonical, body, jsonld)
 
 # ---------------- private city page (stops only) ----------------
-def private_page(o, d, buses, others):
+def private_page(o, d, buses, others, robots=None, canon_slug=None):
     rn = routenum(buses[0].get('bus_name'))
     stops = collect_stops(buses)
     operators = sorted({(b.get('operator') or '').strip() for b in buses if (b.get('operator') or '').strip()})
@@ -199,7 +200,7 @@ def private_page(o, d, buses, others):
     title = f'{o} to {d} Bus Timetable ({rn}) | BusJatri'
     desc = (f'{o} to {d} {rn} Kolkata city bus route — route stops and timetable status. '
             f'{n} stoppages listed. English and Bengali route details on BusJatri.')[:300]
-    canonical = f'{BASE}/bus-time-table/{slug(o)}-to-{slug(d)}'
+    canonical = f'{BASE}/bus-time-table/{canon_slug or (slug(o) + "-to-" + slug(d))}'
     items = []
     for i, s in enumerate(stops):
         cls_end = ' class="end"' if i in (0, n - 1) else ''
@@ -225,7 +226,7 @@ def private_page(o, d, buses, others):
     jsonld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
     body += popular_html(others) + faq_html(faqs) + about_html(about)
-    return shell(title, desc, canonical, body, jsonld)
+    return shell(title, desc, canonical, body, jsonld, robots=robots)
 
 def main():
     os.makedirs(OUT, exist_ok=True)
@@ -267,9 +268,34 @@ def main():
             bs = bs + by_rn.get(routenum(bs[0].get('bus_name')), [])
         others = [(routenum(groups[k][0].get('bus_name')), f'{k[0]} ⇄ {k[1]}', f'{slug(k[0])}-to-{slug(k[1])}')
                   for k in priv_keys if k != (o, d)][:8]
-        page = private_page(o, d, bs, others)
-        open(os.path.join(OUT, f'{slug(o)}-to-{slug(d)}.html'), 'w', encoding='utf-8').write(page)
+        # Untimed city mirror pairs (A->B and B->A for the exact same route):
+        # keep primary direction indexed, mark reverse mirror noindex + canonical -> primary.
+        cur_s = f'{slug(o)}-to-{slug(d)}'
+        rev_s = f'{slug(d)}-to-{slug(o)}'
+        has_rev = (d, o) in groups
+        has_time = any((b.get('departure_time') or '').strip() for b in bs)
+        is_mirror = has_rev and not has_time and rev_s < cur_s
+        page = private_page(
+            o, d, bs, others,
+            robots='noindex, follow' if is_mirror else None,
+            canon_slug=rev_s if is_mirror else cur_s,
+        )
+        open(os.path.join(OUT, f'{cur_s}.html'), 'w', encoding='utf-8').write(page)
         n_priv += 1
+    # Ensure all route sitemaps exclude any noindex city/route pages
+    for sm_name in ('sitemap.xml', 'sitemap-city.xml', 'sitemap-popular.xml'):
+        sm_path = os.path.join(ROOT, sm_name)
+        if os.path.exists(sm_path):
+            sm_txt = open(sm_path, encoding='utf-8').read()
+            def keep_loc(m):
+                url = m.group(1)
+                fn = url.rstrip('/').split('/')[-1] + '.html'
+                fp = os.path.join(OUT, fn)
+                if os.path.exists(fp) and 'content="noindex' in open(fp, encoding='utf-8', errors='ignore').read(2500).lower():
+                    return ''
+                return m.group(0)
+            sm_new = re.sub(r'<url><loc>([^<]+)</loc>.*?</url>\n?', keep_loc, sm_txt)
+            open(sm_path, 'w', encoding='utf-8').write(sm_new)
     print(f'CSTC pages: {n_cstc} | private city pages: {n_priv}')
 
 if __name__ == '__main__':

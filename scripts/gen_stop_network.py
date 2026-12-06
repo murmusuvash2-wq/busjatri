@@ -187,17 +187,17 @@ def route_href(o, d, route_pages):
     return None
 
 
-def row_html(row, route_pages):
+def row_html(row, route_pages, noindex_pages=None):
     m, t, towards, b = row
-    href = route_href(b.get("origin"), b.get("destination"), route_pages) or (
-        "../index.html#/bus/" + str(b.get("id") or "")
-    )
+    fn = f"{slug(b.get('origin'))}-to-{slug(b.get('destination'))}.html"
+    href = f"../bus-time-table/{fn}" if fn in route_pages else ("../index.html#/bus/" + str(b.get("id") or ""))
+    rel_attr = ' rel="nofollow"' if (noindex_pages and fn in noindex_pages) else ''
     n_stops = len(b.get("stoppages") or []) or b.get("total_stoppages") or 0
     op = esc(b.get("bus_name") or b.get("operator") or "Bus")
     if b.get("operator") and b.get("operator") not in {"—", ""} and (b.get("bus_name") or "").lower() != (b.get("operator") or "").lower():
         op += " · " + esc(b.get("operator"))
     return (
-        f'<a class="bus-row" href="{href}">\n'
+        f'<a class="bus-row" href="{href}"{rel_attr}>\n'
         f'  <div class="dep">{esc(t)}<small>→ {esc(towards)}</small></div>\n'
         f'  <div class="bmid">\n'
         f'    <div class="op">{op}</div>\n'
@@ -239,7 +239,7 @@ def faq_block(stop, n_buses, first, last, dests, night):
     return visible, ld
 
 
-def stop_page(stop, e, route_pages):
+def stop_page(stop, e, route_pages, noindex_pages=None):
     rows = [r for r in e["rows"] if r[0] is not None] + [r for r in e["rows"] if r[0] is None]
     rows.sort(key=lambda r: (r[0] if r[0] is not None else 9999, str(r[3].get("bus_name") or "")))
     n_buses = len({id(r[3]) for r in e["rows"]})
@@ -283,7 +283,7 @@ def stop_page(stop, e, route_pages):
                 'border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">'
                 + bkt.upper() + "</div>"
             )
-        parts.append(row_html(r, route_pages))
+        parts.append(row_html(r, route_pages, noindex_pages))
     board = "".join(parts)
     more_note = f'<p style="font-size:13px;color:var(--ink-dim);margin:8px 2px">Showing first {MAX_ROWS} of {len(rows)} departures.</p>' if more > 0 else ""
 
@@ -293,10 +293,12 @@ def stop_page(stop, e, route_pages):
         routes[(b.get("origin"), b.get("destination"))] += 1
     chips = []
     for (o, d), c in sorted(routes.items(), key=lambda x: -x[1])[:MAX_CHIPS]:
-        href = route_href(o, d, route_pages)
+        fn_c = f"{slug(o)}-to-{slug(d)}.html"
+        href = f"../bus-time-table/{fn_c}" if fn_c in route_pages else None
+        rel_c = ' rel="nofollow"' if (noindex_pages and fn_c in noindex_pages) else ''
         label = f"{esc(o)} → {esc(d)} ({c})" if c > 1 else f"{esc(o)} → {esc(d)}"
         if href:
-            chips.append(f'<a class="rel-chip" href="{href}">{label}</a>')
+            chips.append(f'<a class="rel-chip" href="{href}"{rel_c}>{label}</a>')
         else:
             chips.append(f'<span class="rel-chip">{label}</span>')
 
@@ -327,6 +329,7 @@ def stop_page(stop, e, route_pages):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
+{"<meta name=\"robots\" content=\"noindex, follow\">" if n_buses <= 2 else ""}
 <link rel="canonical" href="{BASE}/via/{slug(stop)}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -451,19 +454,28 @@ def main():
     data = json.loads((ROOT / "data" / "busjatri_data.json").read_text(encoding="utf-8"))
     buses = data["buses"]
 
-    route_pages = {p.name for p in (ROOT / "bus-time-table").glob("*.html")}
+    route_pages = set()
+    noindex_pages = set()
+    for p in (ROOT / "bus-time-table").glob("*.html"):
+        route_pages.add(p.name)
+        if 'content="noindex' in p.read_text(encoding="utf-8", errors="ignore")[:2500].lower():
+            noindex_pages.add(p.name)
 
     idx = build_index(buses)
 
     via_dir = ROOT / "via"
     via_dir.mkdir(exist_ok=True)
 
-    # keep only stops with >= MIN_BUSES distinct buses
+    # keep only stops with >= MIN_BUSES distinct buses; index stops with >= 3 buses
     entries = []
+    indexable_via_keys = set()
     for key, e in idx.items():
-        if len({id(r[3]) for r in e["rows"]}) >= MIN_BUSES:
+        nb = len({id(r[3]) for r in e["rows"]})
+        if nb >= MIN_BUSES:
             stop = e["display"].most_common(1)[0][0]
             entries.append((stop, key))
+            if nb >= 3:
+                indexable_via_keys.add(key)
     entries.sort()
 
     import sys
@@ -471,11 +483,11 @@ def main():
     written = 0
     if not dry:
         for stop, key in entries:
-            page = stop_page(stop, idx[key], route_pages)
+            page = stop_page(stop, idx[key], route_pages, noindex_pages)
             (via_dir / f"{key}.html").write_text(page, encoding="utf-8")
             written += 1
         (via_dir / "index.html").write_text(index_page(entries), encoding="utf-8")
-    print(f"stop hubs: {written} pages (of {len(idx)} indexed stops, >= {MIN_BUSES} buses)")
+    print(f"stop hubs: {written} pages (indexable >=3 buses: {len(indexable_via_keys)}, <=2 noindex: {written - len(indexable_via_keys)})")
 
     # --- linkify via-chips on route pages ---
     key_by_stop = {}
@@ -513,6 +525,16 @@ def main():
         sm = ROOT / "sitemap.xml"
         s = sm.read_text(encoding="utf-8")
         s = re.sub(r"<url><loc>" + re.escape(BASE) + r"/via/[^<]*</loc>.*?</url>\n?", "", s)
+        # Strip any <=2-bus noindex via URLs from sitemap-via.xml too
+        sv = ROOT / "sitemap-via.xml"
+        if sv.exists():
+            sv_txt = sv.read_text(encoding="utf-8")
+            sv_txt = re.sub(
+                r"<url><loc>" + re.escape(BASE) + r"/via/([^<]+)</loc>.*?</url>\n?",
+                lambda m: m.group(0) if m.group(1) in indexable_via_keys else "",
+                sv_txt,
+            )
+            sv.write_text(sv_txt, encoding="utf-8")
         sibling_locs = set()
         for sib in ("sitemap-via.xml", "sitemap-city.xml", "sitemap-popular.xml", "sitemap-extra.xml"):
             sp = ROOT / sib
@@ -520,6 +542,8 @@ def main():
                 sibling_locs.update(re.findall(r"<loc>([^<]+)</loc>", sp.read_text(encoding="utf-8")))
         add_via = []
         for _, key in entries:
+            if key not in indexable_via_keys:
+                continue
             u = f"{BASE}/via/{key}"
             if u not in sibling_locs and f"<loc>{u}</loc>" not in s:
                 sibling_locs.add(u)
