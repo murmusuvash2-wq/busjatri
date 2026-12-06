@@ -40,12 +40,12 @@ HDR_CSS = ('<style id="bjHdrCss">'
 LINK_STYLE = 'color:var(--ink-dim,#6b6257);text-decoration:none;font-weight:600;white-space:nowrap'
 
 LANG_STYLE_ON = ('background:var(--amber-soft,#f6e7c6);border:1px solid var(--line,#d8cfc0);'
-                 'border-radius:999px;padding:3px 10px;font-weight:700;font-size:12px;'
+                 'border-radius:999px;padding:6px 12px;min-height:38px;font-weight:700;font-size:12.5px;'
                  'cursor:pointer;color:var(--ink,#2b2118);font-family:inherit;line-height:1.2;'
                  'white-space:nowrap;flex:0 0 auto')
 LANG_STYLE_OFF = LANG_STYLE_ON.replace('background:var(--amber-soft,#f6e7c6)', 'background:transparent')
 
-THEME_STYLE = ('width:30px;height:30px;border-radius:50%;border:1px solid var(--line,#d8cfc0);'
+THEME_STYLE = ('width:38px;height:38px;border-radius:50%;border:1px solid var(--line,#d8cfc0);'
                'background:transparent;color:var(--ink,#2b2118);display:inline-flex;'
                'align-items:center;justify-content:center;cursor:pointer;padding:0;flex:0 0 auto')
 

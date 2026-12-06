@@ -10,7 +10,7 @@ The front-end source lives in app/ grouped by system:
 
 This copies them to js/<name>.js (the path the pages load), so pages never change.
 Idempotent. Edit in app/, run the build."""
-import os, shutil, glob
+import os, shutil, glob, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP  = os.path.join(ROOT, "app")
@@ -24,6 +24,9 @@ def main():
             shutil.copy(f, dst); n += 1
             print("app ->", os.path.basename(f))
     print(f"app/build.py: {n} file(s) copied to js/")
+    bundler = os.path.join(ROOT, "scripts", "build_bundles.py")
+    if os.path.exists(bundler):
+        subprocess.run([sys.executable, bundler], check=True)
 
 if __name__ == "__main__":
     main()

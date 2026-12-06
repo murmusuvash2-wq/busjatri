@@ -391,7 +391,7 @@ def index_page(entries):
     for stop, key in sorted(entries):
         letters[stop[0].upper()].append((stop, key))
     nav = "".join(
-        f'<a href="#{L}" style="font-weight:700;color:var(--amber);text-decoration:none;padding:2px 7px">{L}</a>'
+        f'<a href="#{L}" style="font-weight:700;color:var(--amber);text-decoration:none;min-width:34px;min-height:34px;padding:4px 8px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px">{L}</a>'
         for L in sorted(letters)
     )
     sections = []
