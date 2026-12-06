@@ -150,6 +150,10 @@ function ensureFullData() {
       ROUTES = DATA.routes || {};
       STOPS = DATA.stops || {};
       if (DATA.sn && DATA.sn.length) SN = DATA.sn;
+      __BJ_STOP_IDX = null;
+      if (typeof window !== 'undefined' && typeof requestAnimationFrame === 'function') {
+        setTimeout(function () { try { bjBuildStopIdx(); } catch (e) {} }, 50);
+      }
     });
   }
   return FULL_PROMISE;
@@ -495,6 +499,67 @@ function placeMatches(value, query) {
   }
   qMap.set(vStr, ok);
   return ok;
+}
+
+/* Precomputed inverted stop/city index: matches query once against unique
+   place names (~4,400) and returns only matching bus objects (< 20 ms). */
+let __BJ_STOP_IDX = null;
+function bjBuildStopIdx() {
+  const buses = (typeof DATA !== 'undefined' && DATA && Array.isArray(DATA.buses)) ? DATA.buses : Object.values(BUSES || {});
+  if (__BJ_STOP_IDX && __BJ_STOP_IDX.count === buses.length) return __BJ_STOP_IDX;
+  const nameMap = new Map();
+  const slugMap = new Map();
+  const sn = (typeof DATA !== 'undefined' && DATA && DATA.sn) ? DATA.sn : null;
+  const add = (name, b) => {
+    if (!name) return;
+    let s = nameMap.get(name);
+    if (!s) { s = new Set(); nameMap.set(name, s); }
+    s.add(b);
+  };
+  for (let i = 0; i < buses.length; i++) {
+    const b = buses[i];
+    add(b.origin, b);
+    add(b.destination, b);
+    if (b.stoppages && b.stoppages.length) {
+      for (let k = 0; k < b.stoppages.length; k++) add(b.stoppages[k].name, b);
+    } else if (b.sx && sn) {
+      for (let k = 0; k < b.sx.length; k++) add(sn[b.sx[k]], b);
+    }
+  }
+  const keys = Array.from(nameMap.keys());
+  for (let i = 0; i < keys.length; i++) {
+    const nm = keys[i];
+    const sk = slug(nm);
+    let ss = slugMap.get(sk);
+    if (!ss) { ss = new Set(); slugMap.set(sk, ss); }
+    const bset = nameMap.get(nm);
+    if (bset) bset.forEach(b => ss.add(b));
+  }
+  __BJ_STOP_IDX = { count: buses.length, keys: keys, map: nameMap, slugMap: slugMap, buses: buses };
+  return __BJ_STOP_IDX;
+}
+function bjFindCandidateBuses(query) {
+  const idx = bjBuildStopIdx();
+  const q = String(query || '').trim();
+  if (!q) return idx.buses;
+  const out = new Set();
+  for (let i = 0; i < idx.keys.length; i++) {
+    const nm = idx.keys[i];
+    if (placeMatches(nm, q)) {
+      const set = idx.map.get(nm);
+      if (set) set.forEach(b => out.add(b));
+    }
+  }
+  return Array.from(out);
+}
+function bjFindBusesBySlug(slugKey) {
+  const idx = bjBuildStopIdx();
+  const s = idx.slugMap.get(String(slugKey || ''));
+  return s ? Array.from(s) : [];
+}
+if (typeof window !== 'undefined') {
+  window.bjFindCandidateBuses = bjFindCandidateBuses;
+  window.bjFindBusesBySlug = bjFindBusesBySlug;
 }
 
 async function loadFullBus(id) {

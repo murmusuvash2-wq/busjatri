@@ -94,7 +94,8 @@
   /* ---- core: find 1-change options from -> to ---- */
   function findAlt(from, to, now, maxWait, maxTotal) {
     maxWait = maxWait || 90; maxTotal = maxTotal || 480;
-    var buses = Object.values(BUSES);
+    var toBuses = (typeof bjFindCandidateBuses === 'function') ? bjFindCandidateBuses(to) : Object.values(BUSES);
+    var fromBuses = (typeof bjFindCandidateBuses === 'function') ? bjFindCandidateBuses(from) : Object.values(BUSES);
     var i, b, p;
 
     /* deliverers + hub index: depend only on `to` — cached per session (2026-09-30) */
@@ -103,8 +104,8 @@
     if (!HC) {
       /* deliverers: buses that can reach `to` (boarded somewhere before) */
       var deliverers = [];
-      for (i = 0; i < buses.length; i++) {
-        b = buses[i];
+      for (i = 0; i < toBuses.length; i++) {
+        b = toBuses[i];
         if (!b.stoppages && b.sx && window.DATA && DATA.sn) {
           b.stoppages = b.sx.map(function (x, k) { return { name: DATA.sn[x] || '', um: (b.ux && b.ux[k]) || 0, dm: (b.dx && b.dx[k]) || 0 }; });
         }
@@ -134,8 +135,8 @@
 
     var options = [];
     var best = {}; /* key -> option, keep earliest arrival */
-    for (i = 0; i < buses.length; i++) {
-      var b1 = buses[i];
+    for (i = 0; i < fromBuses.length; i++) {
+      var b1 = fromBuses[i];
       var fPos = posIn(b1, from);
       if (fPos < 0 || posIn(b1, to) >= 0) continue;
       if (!b1.stoppages) continue;
@@ -244,7 +245,9 @@
 
     var now = minutesNow();
     var direct = [], minRel = Infinity, nextB = null, nextDep = null;
-    var buses = Object.values(BUSES);
+    var buses = (typeof bjFindCandidateBuses === 'function')
+      ? (function () { var ts = new Set(bjFindCandidateBuses(to)); return bjFindCandidateBuses(from).filter(function (b) { return ts.has(b); }); })()
+      : Object.values(BUSES);
     for (var i = 0; i < buses.length; i++) {
       var b = buses[i];
       if (!b.stoppages && b.sx && window.DATA && DATA.sn) {

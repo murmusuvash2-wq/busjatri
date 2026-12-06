@@ -276,6 +276,7 @@
 
   /* ---- 7. Direction-aware departures: board + stop pages ---- */
   function bjBusesAt(slugKey) {
+    if (typeof bjFindBusesBySlug === 'function') return bjFindBusesBySlug(slugKey);
     var out = [];
     Object.values(BUSES).forEach(function (b) {
       var sts = b.stoppages || [];
@@ -289,7 +290,8 @@
   function bjDepsAt(slugKey, limit) {
     var now = minutesNow();
     var out = [];
-    Object.values(BUSES).forEach(function (b) {
+    var list = bjBusesAt(slugKey);
+    list.forEach(function (b) {
       var sts = b.stoppages || [];
       for (var k = 0; k < sts.length; k++) {
         if (slug(sts[k].name) !== slugKey) continue;

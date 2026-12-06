@@ -233,19 +233,27 @@
       }
       window.__bjTimeQuery = null;
       var params = new URLSearchParams(location.hash.split('?')[1] || '');
-      var from = (params.get('from') || '').toLowerCase().trim();
-      var to = (params.get('to') || '').toLowerCase().trim();
-      var stop = (params.get('stop') || '').toLowerCase().trim();
+      var rawFrom = (params.get('from') || '').trim();
+      var rawTo = (params.get('to') || '').trim();
+      var rawStop = (params.get('stop') || '').trim();
+      var from = rawFrom.toLowerCase();
+      var to = rawTo.toLowerCase();
+      var stop = rawStop.toLowerCase();
       var opq = (params.get('op') || '').toLowerCase().trim();
       var routeMode = !!(from && to);
 
-      var all = (FULL_BUSES && Object.keys(FULL_BUSES).length >= Object.keys(BUSES).length) ? Object.values(FULL_BUSES) : Object.values(BUSES);
+      var all = (FULL_BUSES && Object.keys(FULL_BUSES).length >= Object.keys(BUSES).length) ? Object.values(FULL_BUSES) : ((typeof DATA !== 'undefined' && DATA && Array.isArray(DATA.buses)) ? DATA.buses : Object.values(BUSES));
       var rows = [];
 
       if (routeMode) {
-        /* compact index has full stop coverage — no 5MB download, instant results */
-        all = Object.values(BUSES);
-        all.forEach(function (b) {
+        /* compact index has full stop coverage — intersect inverted candidates first */
+        var cands = all;
+        if (typeof bjFindCandidateBuses === 'function') {
+          var fc = bjFindCandidateBuses(from);
+          var tcSet = new Set(bjFindCandidateBuses(to));
+          cands = fc.filter(function (b) { return tcSet.has(b); });
+        }
+        cands.forEach(function (b) {
           var fi = bjPosIn(b, from), ti = bjPosIn(b, to);
           if (fi < 0 || ti < 0 || fi === ti) return;
           if (stop && bjPosIn(b, stop) < 0) return;
@@ -257,7 +265,8 @@
       } else if (stop) {
         var seenIds = {};
         var nBuses = 0;
-        all.forEach(function (b) {
+        var sCands = (typeof bjFindCandidateBuses === 'function') ? bjFindCandidateBuses(stop) : all;
+        sCands.forEach(function (b) {
           var mS = null;
           (b.stoppages || []).forEach(function (s) {
             if (!mS && placeMatches(s.name, stop)) mS = s;
@@ -510,10 +519,32 @@
         p.set('from', t0); p.set('to', f0);
         location.hash = '#/search?' + p.toString();
       };
+      window.bjToggleModBox = function () {
+        var box = document.getElementById('bjModBox');
+        if (!box) return;
+        var open = box.classList.toggle('open');
+        if (open) {
+          if (typeof bjSyncClearBtns === 'function') bjSyncClearBtns();
+          var fi = document.getElementById('fromInput');
+          if (fi) fi.focus();
+        }
+      };
       var revRouteBtn = routeMode ? '<button type="button" class="bj-rev-btn" onclick="bjSearchReverse()" title="Reverse direction"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg> <span class="label-en">Reverse</span><span class="label-bn">উল্টো রুট</span></button>' : '';
+      var editBtn = '<button type="button" class="bj-rev-btn" onclick="bjToggleModBox()" title="Modify search"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.3-4.3"/></svg> <span class="label-en">Edit</span><span class="label-bn">বদলান</span></button>';
+      var modBoxHtml = '<div id="bjModBox" class="bj-mod-box">' +
+        '<div class="search-box bj-mod-card">' +
+        '<div class="search-row">' +
+        '<div class="search-field"><label><span class="label-en">From</span><span class="label-bn">কোথা থেকে</span></label><div class="input-wrap"><input id="fromInput" value="' + esc(rawFrom) + '" placeholder="e.g. Bankura" onkeydown="if(event.key===\'Enter\')doSearch()"><button type="button" class="field-clear" onclick="if(window.bjClearField)bjClearField(\'fromInput\')" aria-label="Clear From">✕</button></div></div>' +
+        '<button type="button" class="swap-btn" onclick="if(window.swapFromTo)swapFromTo()" title="Swap" aria-label="Swap"><svg class="icon" viewBox="0 0 24 24"><path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg></button>' +
+        '<div class="search-field"><label><span class="label-en">To</span><span class="label-bn">কোথায়</span></label><div class="input-wrap"><input id="toInput" value="' + esc(rawTo) + '" placeholder="e.g. Digha" onkeydown="if(event.key===\'Enter\')doSearch()"><button type="button" class="field-clear" onclick="if(window.bjClearField)bjClearField(\'toInput\')" aria-label="Clear To">✕</button></div></div>' +
+        '<div class="search-field"><label><span class="label-en">Stoppage</span><span class="label-bn">স্টপেজ</span></label><div class="input-wrap"><input id="stopInput" value="' + esc(rawStop) + '" placeholder="optional" onkeydown="if(event.key===\'Enter\')doSearch()"><button type="button" class="field-clear" onclick="if(window.bjClearField)bjClearField(\'stopInput\')" aria-label="Clear Stoppage">✕</button></div></div>' +
+        '</div>' +
+        '<div class="search-actions"><button type="button" class="search-btn" onclick="doSearch()">' + icon('search') + ' <span class="label-en">Search buses</span><span class="label-bn">খুঁজুন</span></button></div>' +
+        '</div></div>';
       el.innerHTML =
         '<div class="container" style="padding-top:18px;padding-bottom:40px">' +
-        '<div class="bj-search-top"><div class="back-btn" style="margin-bottom:0" onclick="location.hash=' + String.fromCharCode(39) + '#/' + String.fromCharCode(39) + '">' + icon('chevronLeft') + ' <span class="label-en">Back</span><span class="label-bn">পিছনে</span></div>' + revRouteBtn + '</div>' +
+        '<div class="bj-search-top"><div class="back-btn" style="margin-bottom:0" onclick="location.hash=' + String.fromCharCode(39) + '#/' + String.fromCharCode(39) + '">' + icon('chevronLeft') + ' <span class="label-en">Back</span><span class="label-bn">পিছনে</span></div><div class="bj-top-actions">' + editBtn + revRouteBtn + '</div></div>' +
+        modBoxHtml +
         '<h2 class="page-title" style="text-align:center;margin:10px 0 2px">' + esc(titleTxt) + ' <span style="color:var(--ink-dim);font-family:var(--font-mono);font-size:1rem">(' + rows.length + ')</span></h2>' +
         viaHtml + timeHtml + opHtml + redbHtml + filterHtml +
         (stop && !from && !to && window.__bjStopCount ? '<p style="text-align:center;font-size:12px;color:var(--ink-dim);margin:2px 0 0">' + window.__bjStopCount + ' <span class="label-en">buses · </span><span class="label-bn">বাস · </span>' + window.__bjDepCount + ' <span class="label-en">with timings</span><span class="label-bn">সময় সহ</span></p>' : '') +
