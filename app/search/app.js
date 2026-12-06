@@ -104,7 +104,11 @@ async function loadData() {
       kicked = true;
       ensureFullData().then(function () { renderBoard(); }).catch(function () {});
     };
-    setTimeout(kick, 10000);
+    if (typeof requestIdleCallback === 'function') {
+      requestIdleCallback(function () { setTimeout(kick, 600); }, { timeout: 2200 });
+    } else {
+      setTimeout(kick, 1800);
+    }
     document.addEventListener('input', function () {
       if (DATA && DATA.buses) return;
       kick();
@@ -113,6 +117,10 @@ async function loadData() {
       if (DATA && DATA.buses) return;
       kick();
     }, { passive: true, capture: true });
+    document.addEventListener('pointerdown', function (ev) {
+      if (DATA && DATA.buses) return;
+      if (ev.target && ev.target.closest && ev.target.closest('.search-box, .route-chips, .place-cards')) kick();
+    }, { passive: true });
   } catch (e) {
     try {
       await ensureFullData();
@@ -243,15 +251,82 @@ function parseClock(q) {
   else if (h > 23) return null;
   return h * 60 + mi;
 }
+function bjSyncClearBtns() {
+  ['fromInput', 'toInput', 'stopInput'].forEach(function (id) {
+    var inp = document.getElementById(id);
+    if (!inp) return;
+    var f = inp.closest && inp.closest('.search-field');
+    if (f) f.classList.toggle('has-val', !!(inp.value && inp.value.trim()));
+  });
+}
+function bjClearField(id) {
+  var inp = document.getElementById(id);
+  if (!inp) return;
+  inp.value = '';
+  bjSyncClearBtns();
+  inp.focus();
+}
+function bjGetRecents() {
+  try { return JSON.parse(localStorage.getItem('bj-recent-searches') || '[]') || []; } catch (e) { return []; }
+}
+function bjSaveRecent(from, to, stop) {
+  if (!from && !to && !stop) return;
+  try {
+    var cur = bjGetRecents();
+    var key = (from + '|' + to + '|' + stop).toLowerCase();
+    cur = cur.filter(function (x) { return ((x.from || '') + '|' + (x.to || '') + '|' + (x.stop || '')).toLowerCase() !== key; });
+    cur.unshift({ from: from, to: to, stop: stop });
+    localStorage.setItem('bj-recent-searches', JSON.stringify(cur.slice(0, 4)));
+  } catch (e) {}
+}
+function bjClearRecents() {
+  try { localStorage.removeItem('bj-recent-searches'); } catch (e) {}
+  bjRenderRecents();
+}
+function bjRunRecent(i) {
+  var item = bjGetRecents()[i];
+  if (!item) return;
+  var f = document.getElementById('fromInput'), t = document.getElementById('toInput'), s = document.getElementById('stopInput');
+  if (f) f.value = item.from || '';
+  if (t) t.value = item.to || '';
+  if (s) s.value = item.stop || '';
+  bjSyncClearBtns();
+  doSearch();
+}
+function bjRenderRecents() {
+  var wrap = document.getElementById('bjRecentWrap');
+  if (!wrap) return;
+  var list = bjGetRecents();
+  if (!list.length) { wrap.innerHTML = ''; if (wrap.style) wrap.style.display = 'none'; return; }
+  if (wrap.style) wrap.style.display = '';
+  wrap.innerHTML = '<span class="bj-rec-lbl"><span class="label-en">Recent:</span><span class="label-bn">সাম্প্রতিক:</span></span>' +
+    list.map(function (r, idx) {
+      var lbl = (r.from && r.to) ? (esc(r.from) + ' → ' + esc(r.to)) : esc(r.stop || r.from || r.to);
+      return '<button type="button" class="bj-rec-chip" onclick="bjRunRecent(' + idx + ')">' + lbl + '</button>';
+    }).join('') +
+    '<button type="button" class="bj-rec-clr" onclick="bjClearRecents()" aria-label="Clear recent searches" title="Clear recent">✕</button>';
+}
+document.addEventListener('input', function (e) {
+  if (e.target && (e.target.id === 'fromInput' || e.target.id === 'toInput' || e.target.id === 'stopInput')) bjSyncClearBtns();
+}, { passive: true });
 function doSearch() {
   const from = (document.getElementById('fromInput')?.value || '').trim();
   const to = (document.getElementById('toInput')?.value || '').trim();
   const stop = (document.getElementById('stopInput')?.value || '').trim();
   if (!from && !to && !stop) {
     const emptyBox = document.querySelector('.empty-search');
-    if (emptyBox) { emptyBox.classList.add('show'); emptyBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+    const sb = document.querySelector('.search-box');
+    const fi = document.getElementById('fromInput');
+    if (sb) { sb.classList.remove('bj-shake'); void sb.offsetWidth; sb.classList.add('bj-shake'); }
+    if (emptyBox) { emptyBox.classList.add('show'); }
+    if (fi) fi.focus();
     return;
   }
+  const emptyBox = document.querySelector('.empty-search');
+  if (emptyBox) emptyBox.classList.remove('show');
+  const sbtn = document.querySelector('.search-btn');
+  if (sbtn) sbtn.classList.add('is-busy');
+  bjSaveRecent(from, to, stop);
   const q = new URLSearchParams();
   if (from) q.set('from', from);
   if (to) q.set('to', to);
@@ -264,7 +339,9 @@ function doSearch() {
 function swapFromTo() {
   const f = document.getElementById('fromInput');
   const t = document.getElementById('toInput');
+  if (!f || !t) return;
   const tmp = f.value; f.value = t.value; t.value = tmp;
+  bjSyncClearBtns();
 }
 
 function quickSearch(name) {
@@ -391,17 +468,33 @@ function aliasVariants(name) {
   const g = PLACE_ALIAS[k];
   return g ? [k].concat(g) : [k];
 }
+const __PM_Q = new Map();
 function placeMatches(value, query) {
-  if (placeMatchesCore(value, query)) return true;
-  let aq = aliasVariants(query);
-  for (let i = 0; i < aq.length; i++) {
-    if (placeMatchesCore(value, aq[i])) return true;
+  const vStr = String(value || ''), qStr = String(query || '');
+  if (!vStr || !qStr) return false;
+  let qMap = __PM_Q.get(qStr);
+  if (!qMap) {
+    if (__PM_Q.size >= 40) __PM_Q.clear();
+    qMap = new Map();
+    __PM_Q.set(qStr, qMap);
   }
-  let av = aliasVariants(value);
-  for (let i = 0; i < av.length; i++) {
-    if (placeMatchesCore(av[i], query)) return true;
+  const hit = qMap.get(vStr);
+  if (hit !== undefined) return hit;
+  let ok = placeMatchesCore(vStr, qStr);
+  if (!ok) {
+    const aq = aliasVariants(qStr);
+    for (let i = 0; i < aq.length; i++) {
+      if (placeMatchesCore(vStr, aq[i])) { ok = true; break; }
+    }
   }
-  return false;
+  if (!ok) {
+    const av = aliasVariants(vStr);
+    for (let i = 0; i < av.length; i++) {
+      if (placeMatchesCore(av[i], qStr)) { ok = true; break; }
+    }
+  }
+  qMap.set(vStr, ok);
+  return ok;
 }
 
 async function loadFullBus(id) {
@@ -458,6 +551,8 @@ async function render() {
   else if (hash.startsWith('/place/')) renderPlace(app, decodeURIComponent(hash.slice(7)));
   else if (hash.startsWith('/about')) renderAbout(app);
   else renderHome(app);
+  const sbtnDone = document.querySelector('.search-btn.is-busy');
+  if (sbtnDone) sbtnDone.classList.remove('is-busy');
   window.scrollTo(0, 0);
   animateStats();
 }
@@ -498,19 +593,22 @@ function lvHaversine(lat1, lon1, lat2, lon2) {
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
 }
 
-function detectLocation() {
-  if (!navigator.geolocation) { renderBoard(); return; }
-  navigator.geolocation.getCurrentPosition(
-    (pos) => {
-      const { latitude: lat, longitude: lon } = pos.coords;
-      lvNear = LV_ORIGINS.map(o => ({ ...o, dist: lvHaversine(lat, lon, o.lat, o.lon) }))
-        .sort((a, b) => a.dist - b.dist).slice(0, 4);
-      if (lvNear.length && !lvOrigin) lvOrigin = lvNear[0].name;
-      renderBoard();
-    },
-    () => { lvNear = []; renderBoard(); },
-    { timeout: 5000, maximumAge: 300000 }
-  );
+function detectNearestStand() {
+  if (!navigator.geolocation || !navigator.permissions || !navigator.permissions.query) return;
+  navigator.permissions.query({ name: 'geolocation' }).then(function (p) {
+    if (p.state !== 'granted') return;
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const { latitude: lat, longitude: lon } = pos.coords;
+        lvNear = LV_ORIGINS.map(o => ({ ...o, dist: lvHaversine(lat, lon, o.lat, o.lon) }))
+          .sort((a, b) => a.dist - b.dist).slice(0, 4);
+        if (lvNear.length && !lvOrigin) lvOrigin = lvNear[0].name;
+        renderBoard();
+      },
+      () => {},
+      { timeout: 5000, maximumAge: 300000 }
+    );
+  }).catch(function () {});
 }
 
 function lvGetOrigins() {
@@ -634,25 +732,37 @@ function renderHome(el) {
       <div class="search-box">
         <div class="search-row">
           <div class="search-field">
-            <label>${icon('pin')} <span class="label-en">From</span><span class="label-bn">কোথা থেকে</span></label>
-            <input id="fromInput" placeholder="e.g. Bankura" onkeydown="if(event.key==='Enter')doSearch()">
+            <label>${icon('pin')} <span class="label-en">From</span><span class="label-bn">কোথা থেকে</span>
+              <button type="button" class="field-geo" onclick="if(window.detectLocation)detectLocation(true)" title="Use my current location" aria-label="Detect current location"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg> <span class="label-en">Near me</span><span class="label-bn">কাছাকাছি</span></button>
+            </label>
+            <div class="input-wrap">
+              <input id="fromInput" placeholder="e.g. Bankura" onkeydown="if(event.key==='Enter')doSearch()">
+              <button type="button" class="field-clear" onclick="bjClearField('fromInput')" aria-label="Clear From">✕</button>
+            </div>
             <div class="geo-hint">${icon('pin')} <span class="label-en">Detected:</span> <span class="geo-city"></span></div>
           </div>
-          <button class="swap-btn" onclick="swapFromTo()" title="Swap From & To" aria-label="Swap origin and destination">${icon('compass')}</button>
+          <button type="button" class="swap-btn" onclick="swapFromTo()" title="Swap From & To" aria-label="Swap origin and destination"><svg class="icon" viewBox="0 0 24 24"><path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg></button>
           <div class="search-field">
             <label>${icon('compass')} <span class="label-en">To</span><span class="label-bn">কোথায়</span></label>
-            <input id="toInput" placeholder="e.g. Digha" onkeydown="if(event.key==='Enter')doSearch()">
+            <div class="input-wrap">
+              <input id="toInput" placeholder="e.g. Digha" onkeydown="if(event.key==='Enter')doSearch()">
+              <button type="button" class="field-clear" onclick="bjClearField('toInput')" aria-label="Clear To">✕</button>
+            </div>
           </div>
           <div class="search-field">
             <label>${icon('stops')} <span class="label-en">Stoppage</span><span class="label-bn">স্টপেজ</span> <span class="via-hint">(optional)</span></label>
-            <input id="stopInput" placeholder="e.g. Kolaghat" onkeydown="if(event.key==='Enter')doSearch()">
+            <div class="input-wrap">
+              <input id="stopInput" placeholder="e.g. Kolaghat" onkeydown="if(event.key==='Enter')doSearch()">
+              <button type="button" class="field-clear" onclick="bjClearField('stopInput')" aria-label="Clear Stoppage">✕</button>
+            </div>
           </div>
         </div>
         <div class="search-actions">
-          <button class="search-btn" onclick="doSearch()">${icon('search')} <span class="label-en">Search buses</span><span class="label-bn">খুঁজুন</span></button>
-          <a class="browse-btn" href="bus-time-table/"><span class="label-en">Browse all timetables</span><span class="label-bn">সব টাইমটেবিল দেখুন</span> →</a>
+          <button type="button" class="search-btn" onclick="doSearch()">${icon('search')} <span class="label-en">Search buses</span><span class="label-bn">খুঁজুন</span></button>
+          <a class="browse-btn" href="bus-time-table/"><span class="label-en">All timetables</span><span class="label-bn">সব টাইমটেবিল</span> →</a>
         </div>
       </div>
+      <div id="bjRecentWrap" class="bj-recent-wrap" style="display:none"></div>
       <div class="empty-search"><p>${icon('search')} <span class="label-en">Fill <strong>From</strong> + <strong>To</strong> for routes, or just a <strong>Stoppage</strong> to see every bus that halts there.</span><span class="label-bn"><strong>কোথা থেকে</strong> ও <strong>কোথায়</strong> লিখুন, অথবা শুধু একটি <strong>স্টপেজ</strong> লিখলে সেখানে থামা সব বাস দেখা যাবে।</span></p></div>
       <div class="stats-inline stats-strip" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.12));border-radius:12px;padding:9px 4px;margin:14px auto 0;max-width:460px;box-shadow:0 1px 4px rgba(0,0,0,.03);text-align:center;align-items:center">
         <div class="stat-col" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 2px">
@@ -703,7 +813,6 @@ function renderHome(el) {
   </section>
   <div class="container home-desk-wrap">
     <div class="section home-desk-board">
-      <div class="section-title">${icon('clock')} <span class="label-en">Live Departures</span><span class="label-bn">লাইভ ছাড়ার তালিকা</span></div>
       <div id="lvBoard"></div>
     </div>
     <div class="home-desk-side">
@@ -746,8 +855,10 @@ function renderHome(el) {
   } else {
     el.innerHTML = homeHTML;
   }
+  bjSyncClearBtns();
+  bjRenderRecents();
   renderBoard();
-  detectLocation();
+  detectNearestStand();
 }
 
 async function renderSearch(el) {

@@ -31,10 +31,10 @@
   <link rel="preconnect" href="https://www.googletagmanager.com" />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;0,900;1,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Bengali:wght@400;500;600;700&family=IBM+Plex+Sans+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;0,900;1,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Bengali:wght@400;500;600;700&family=IBM+Plex+Sans+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="css/style.css?v=80f9e672" />
+  <link rel="stylesheet" href="css/style.css?v=eee6f057" />
   <link rel="stylesheet" href="css/extras.css?v=20b1bc75" />
   <link rel="stylesheet" href="css/bus-page.css?v=575a590d" />
-  <link rel="stylesheet" href="css/ux-fixes.css?v=bb3a32c6" />
+  <link rel="stylesheet" href="css/ux-fixes.css?v=cc8d1780" />
 <!-- Google tag (gtag.js) - GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L4E3D1YX9X"></script>
 <script>
@@ -85,12 +85,7 @@
 .op-chip{background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.14));border-radius:999px;padding:8px 15px;font-size:13px;font-weight:700;color:var(--ink,#211c16);text-decoration:none;min-height:38px;display:inline-flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 1px 3px rgba(0,0,0,.03);white-space:nowrap;transition:transform .15s ease,border-color .15s ease,background-color .15s ease,box-shadow .15s ease;cursor:pointer}
 .op-chip:hover,.op-chip:active{transform:translateY(-1.5px);border-color:var(--amber,#b8791f);background:var(--amber-soft,rgba(184,121,31,.12));color:var(--amber-ink,#6b4610);box-shadow:0 3px 10px rgba(184,121,31,.14)}
 .chip-ic{width:15px;height:15px;flex:0 0 auto}
-@media(min-width:760px){.bus-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.bus-card{height:fit-content}.search-panel,.search-box{position:sticky;top:10px;z-index:4}.letter-nav{position:sticky;top:0;z-index:3;background:var(--paper,#fbf7ee);padding:8px 0}}
-@media(max-width:759px){.bus-card{border-radius:14px}.trust-note{font-size:.76rem}.letter-nav{overflow-x:auto;white-space:nowrap}}
-</style><style id="busjatri-ux-polish">
-.trust-note{margin:12px 0;padding:10px 14px;border:1px solid color-mix(in srgb,var(--accent,#b8791f) 35%,transparent);border-radius:12px;background:color-mix(in srgb,var(--accent,#b8791f) 8%,transparent);color:var(--ink-dim,#665);font-size:.82rem;line-height:1.5}.trust-note strong{color:var(--ink,#222)}
-.no-results,.empty-state{display:none}.bus-card{transition:transform .18s ease,box-shadow .18s ease}.bus-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(50,35,10,.10)}.bus-card .dep{font-variant-numeric:tabular-nums;white-space:nowrap}.missing-data{color:var(--ink-dim,#777);font-style:italic}
-@media(min-width:760px){.bus-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.bus-card{height:fit-content}.search-panel,.search-box{position:sticky;top:10px;z-index:4}.letter-nav{position:sticky;top:0;z-index:3;background:var(--paper,#fbf7ee);padding:8px 0}}
+@media(min-width:760px){.bus-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.bus-card{height:fit-content}.search-panel{position:sticky;top:10px;z-index:4}.letter-nav{position:sticky;top:0;z-index:3;background:var(--paper,#fbf7ee);padding:8px 0}}
 @media(max-width:759px){.bus-card{border-radius:14px}.trust-note{font-size:.76rem}.letter-nav{overflow-x:auto;white-space:nowrap}}
 </style></head>
 <body>
@@ -107,10 +102,10 @@
       <a href="kolkata-city-bus-timetable" class="bj-navlink" style="color:var(--ink-dim,#6b6257);text-decoration:none;font-weight:600;white-space:nowrap"><span class="label-en">Kolkata City</span><span class="label-bn">কলকাতা সিটি</span></a>
       <a href="contribute" class="bj-navlink" style="color:var(--ink-dim,#6b6257);text-decoration:none;font-weight:600;white-space:nowrap"><span class="label-en">Add Bus</span><span class="label-bn">বাস যোগ</span></a>
       <span class="bj-lang" style="display:flex;gap:4px;margin-left:2px">
-        <button type="button" id="langEn" class="bj-langbtn" style="background:var(--amber-soft,#f6e7c6);border:1px solid var(--line,#d8cfc0);border-radius:999px;padding:3px 10px;font-weight:700;font-size:12px;cursor:pointer;color:var(--ink,#2b2118);font-family:inherit;line-height:1.2;white-space:nowrap;flex:0 0 auto">EN</button>
-        <button type="button" id="langBn" class="bj-langbtn" style="background:transparent;border:1px solid var(--line,#d8cfc0);border-radius:999px;padding:3px 10px;font-weight:700;font-size:12px;cursor:pointer;color:var(--ink,#2b2118);font-family:inherit;line-height:1.2;white-space:nowrap;flex:0 0 auto">বাংলা</button>
+        <button type="button" id="langEn" class="bj-langbtn" style="background:var(--amber-soft,#f6e7c6);border:1px solid var(--line,#d8cfc0);border-radius:999px;padding:6px 11px;min-height:32px;font-weight:700;font-size:12px;cursor:pointer;color:var(--ink,#2b2118);font-family:inherit;line-height:1.2;white-space:nowrap;flex:0 0 auto">EN</button>
+        <button type="button" id="langBn" class="bj-langbtn" style="background:transparent;border:1px solid var(--line,#d8cfc0);border-radius:999px;padding:6px 11px;min-height:32px;font-weight:700;font-size:12px;cursor:pointer;color:var(--ink,#2b2118);font-family:inherit;line-height:1.2;white-space:nowrap;flex:0 0 auto">বাংলা</button>
       </span>
-      <button type="button" id="themeBtn" class="bj-themebtn" aria-label="Toggle dark mode" title="Toggle dark mode" style="width:30px;height:30px;border-radius:50%;border:1px solid var(--line,#d8cfc0);background:transparent;color:var(--ink,#2b2118);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:0 0 auto"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg></button>
+      <button type="button" id="themeBtn" class="bj-themebtn" aria-label="Toggle dark mode" title="Toggle dark mode" style="width:34px;height:34px;border-radius:50%;border:1px solid var(--line,#d8cfc0);background:transparent;color:var(--ink,#2b2118);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:0 0 auto"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg></button>
     </nav>
   </div>
 </header>
@@ -126,25 +121,37 @@
         <div class="search-box">
           <div class="search-row">
             <div class="search-field">
-              <label><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.3A7 7 0 0 0 5 9.7C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.3"/></svg> <span class="label-en">From</span><span class="label-bn">কোথা থেকে</span></label>
-              <input id="fromInput" placeholder="e.g. Bankura" onkeydown="if(event.key==='Enter'&&window.doSearch)doSearch()">
+              <label><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.3A7 7 0 0 0 5 9.7C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.3"/></svg> <span class="label-en">From</span><span class="label-bn">কোথা থেকে</span>
+                <button type="button" class="field-geo" onclick="if(window.detectLocation)detectLocation(true)" title="Use my current location" aria-label="Detect current location"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg> <span class="label-en">Near me</span><span class="label-bn">কাছাকাছি</span></button>
+              </label>
+              <div class="input-wrap">
+                <input id="fromInput" placeholder="e.g. Bankura" onkeydown="if(event.key==='Enter'&&window.doSearch)doSearch()">
+                <button type="button" class="field-clear" onclick="if(window.bjClearField)bjClearField('fromInput')" aria-label="Clear From">✕</button>
+              </div>
 <div class="geo-hint"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.3A7 7 0 0 0 5 9.7C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.3"/></svg> <span class="label-en">Detected:</span><span class="label-bn">শনাক্ত:</span> <span class="geo-city"></span></div>
             </div>
-            <button class="swap-btn" onclick="if(window.swapFromTo)swapFromTo()" title="Swap From & To" aria-label="Swap origin and destination"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m14.5 9.5-1.8 5.2-5.2 1.8 1.8-5.2z"/></svg></button>
+            <button type="button" class="swap-btn" onclick="if(window.swapFromTo)swapFromTo()" title="Swap From & To" aria-label="Swap origin and destination"><svg class="icon" viewBox="0 0 24 24"><path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg></button>
             <div class="search-field">
               <label><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m14.5 9.5-1.8 5.2-5.2 1.8 1.8-5.2z"/></svg> <span class="label-en">To</span><span class="label-bn">কোথায়</span></label>
-              <input id="toInput" placeholder="e.g. Digha" onkeydown="if(event.key==='Enter'&&window.doSearch)doSearch()">
+              <div class="input-wrap">
+                <input id="toInput" placeholder="e.g. Digha" onkeydown="if(event.key==='Enter'&&window.doSearch)doSearch()">
+                <button type="button" class="field-clear" onclick="if(window.bjClearField)bjClearField('toInput')" aria-label="Clear To">✕</button>
+              </div>
             </div>
             <div class="search-field">
               <label><svg class="icon" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><path d="M6 8v8"/><path d="M6 12h9a3 3 0 0 0 3-3V7"/></svg> <span class="label-en">Stoppage</span><span class="label-bn">স্টপেজ</span> <span class="via-hint"><span class="label-en">(optional)</span><span class="label-bn">(ঐচ্ছিক)</span></span></label>
-              <input id="stopInput" placeholder="e.g. Kolaghat" onkeydown="if(event.key==='Enter'&&window.doSearch)doSearch()">
+              <div class="input-wrap">
+                <input id="stopInput" placeholder="e.g. Kolaghat" onkeydown="if(event.key==='Enter'&&window.doSearch)doSearch()">
+                <button type="button" class="field-clear" onclick="if(window.bjClearField)bjClearField('stopInput')" aria-label="Clear Stoppage">✕</button>
+              </div>
             </div>
           </div>
           <div class="search-actions">
-            <button class="search-btn" onclick="if(window.doSearch)doSearch()"><svg class="icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.3-4.3"/></svg> <span class="label-en">Search buses</span><span class="label-bn">খুঁজুন</span></button>
-            <a class="browse-btn" href="bus-time-table/"><span class="label-en">Browse all timetables</span><span class="label-bn">সব টাইমটেবিল দেখুন</span> &rarr;</a>
+            <button type="button" class="search-btn" onclick="if(window.doSearch)doSearch()"><svg class="icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.3-4.3"/></svg> <span class="label-en">Search buses</span><span class="label-bn">খুঁজুন</span></button>
+            <a class="browse-btn" href="bus-time-table/"><span class="label-en">All timetables</span><span class="label-bn">সব টাইমটেবিল</span> &rarr;</a>
           </div>
         </div>
+        <div id="bjRecentWrap" class="bj-recent-wrap" style="display:none"></div>
         <div class="stats-inline stats-strip" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.12));border-radius:12px;padding:9px 4px;margin:14px auto 0;max-width:460px;box-shadow:0 1px 4px rgba(0,0,0,.03);text-align:center;align-items:center">
           <div class="stat-col" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 2px">
             <div class="stat-num" style="font-family:var(--font-mono,monospace);font-size:15px;font-weight:700;color:var(--amber-ink,#6b4610);line-height:1.2;white-space:nowrap">5,050+</div>
@@ -224,13 +231,13 @@
   <script defer src="js/lang.js?v=aa56435f"></script>
 
   <script defer src="js/time-overrides.js?v=ee5674b3"></script>
-  <script defer src="js/app.js?v=1aa71ed5"></script>
-  <script defer src="js/extras.js?v=d24954a6"></script>
+  <script defer src="js/app.js?v=77303aed"></script>
+  <script defer src="js/extras.js?v=113c3985"></script>
   <script defer src="js/bus-page.js?v=bc8e43ac"></script>
   <script defer src="js/lang-persist.js?v=ca7b09d4"></script>
-  <script defer src="js/ux-fixes.js?v=4a9bbcfe"></script>
-  <script defer src="js/stop-search-all.js?v=f6ee7798"></script>
-  <script defer src="js/alt-route.js?v=5329bc41"></script>
+  <script defer src="js/ux-fixes.js?v=4d59d448"></script>
+  <script defer src="js/stop-search-all.js?v=39913cf7"></script>
+  <script defer src="js/alt-route.js?v=e18580ac"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {

@@ -42,19 +42,23 @@ function shareTwitter(data) {
   window.open("https://x.com/intent/post?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(window.location.href), "_blank", "noopener");
 }
 
-/* ---------- Geolocation Auto-Detect — prefill "From" field ---------- */
-function detectLocation() {
-  if (!navigator.geolocation) return;
+/* ---------- Geolocation Detect — prefill "From" only on explicit user tap ---------- */
+function detectLocation(manual) {
+  if (!manual || !navigator.geolocation) return;
+  var geoBtn = document.querySelector('.field-geo');
+  if (geoBtn) geoBtn.classList.add('is-locating');
   navigator.geolocation.getCurrentPosition(function (pos) {
     fetch("https://nominatim.openstreetmap.org/reverse?lat=" + pos.coords.latitude + "&lon=" + pos.coords.longitude + "&format=json&accept-language=en")
       .then(function (r) { return r.json(); })
       .then(function (data) {
         var a = data.address || {};
-        var city = a.city || a.town || a.village || a.county || a.state_district;
+        var rawCity = a.city || a.town || a.village || a.suburb || a.state_district || "";
+        var city = String(rawCity).replace(/\s+(District|Subdivision|Division|Municipal Corporation|Municipality)$/i, "").trim();
         if (city) {
-          var inputs = document.querySelectorAll(".search-field input");
-          if (inputs[0] && !inputs[0].value) {
-            inputs[0].value = city;
+          var inp = document.getElementById("fromInput") || document.querySelector(".search-field input");
+          if (inp) {
+            inp.value = city;
+            if (typeof bjSyncClearBtns === "function") bjSyncClearBtns();
             var hint = document.querySelector(".geo-hint");
             if (hint) {
               var c = hint.querySelector(".geo-city");
@@ -64,8 +68,11 @@ function detectLocation() {
           }
         }
       })
-      .catch(function () { /* silent — detection is best-effort only */ });
-  }, function () { /* denied or failed — ignore */ }, { timeout: 8000 });
+      .catch(function () { /* silent */ })
+      .finally(function () { if (geoBtn) geoBtn.classList.remove("is-locating"); });
+  }, function () {
+    if (geoBtn) geoBtn.classList.remove("is-locating");
+  }, { timeout: 8000 });
 }
 
 /* ---------- Contact Form — opens user's email client ---------- */
@@ -245,8 +252,7 @@ function approveReport(btn) {
   }
 })();
 
-/* ---------- Auto-detect location on home page ---------- */
+/* ---------- Footer init (no unsolicited geolocation popup on page load) ---------- */
 document.addEventListener("DOMContentLoaded", function () {
-  if (document.querySelector(".search-field")) detectLocation();
   loadContributors();
 });

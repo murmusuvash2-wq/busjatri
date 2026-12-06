@@ -22,19 +22,27 @@
   var prevRender = renderSearch;
   var hubCache = {}; /* slug(to) -> {deliverers, hubIndex}; 2026-09-30 perf */
   window.__BJ_SEARCH_CACHE = window.__BJ_SEARCH_CACHE || {};
+  window.__BJ_SEARCH_CACHE_TS = window.__BJ_SEARCH_CACHE_TS || {};
   window.__BJ_SEARCH_SCROLL = window.__BJ_SEARCH_SCROLL || {};
 
   renderSearch = async function (el) {
     var curHash = location.hash;
-    if (window.__BJ_SEARCH_CACHE[curHash]) {
+    var cachedTs = window.__BJ_SEARCH_CACHE_TS[curHash] || 0;
+    if (window.__BJ_SEARCH_CACHE[curHash] && (Date.now() - cachedTs < 60000)) {
       el.innerHTML = window.__BJ_SEARCH_CACHE[curHash];
       var savedY = window.__BJ_SEARCH_SCROLL[curHash] || 0;
       setTimeout(function () { window.scrollTo(0, savedY); }, 10);
       return;
     }
     await prevRender(el);
+    /* Let browser paint direct results immediately before running 1-change fallback */
+    if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function' && !window.__BJ_SYNC_SEARCH) {
+      await new Promise(function (r) { setTimeout(r, 0); });
+      if (location.hash !== curHash) return;
+    }
     try { mount(el); } catch (e) { /* never break search */ }
     window.__BJ_SEARCH_CACHE[curHash] = el.innerHTML;
+    window.__BJ_SEARCH_CACHE_TS[curHash] = Date.now();
   };
 
   /* Save scroll position when clicking into a bus detail from search */
@@ -61,7 +69,7 @@
   }
   function stopAt(b, pos, dir) {
     var sts = b.stoppages || [];
-    if (pos === 0) return dir === 'up' ? parseTime(b.departure_time) : fromStop(sts.length ? sts[sts.length - 1] : null, 'down');
+    if (pos === 0) return dir === 'up' ? parseTime(b.departure_time) : fromStop(sts.length ? sts[0] : null, 'down');
     if (pos >= 1 && pos <= sts.length) return fromStop(sts[pos - 1], dir);
     if (pos === sts.length + 2) return dir === 'up' ? parseTime(b.arrival_time) : fromStop(sts.length ? sts[sts.length - 1] : null, 'down');
     return null;

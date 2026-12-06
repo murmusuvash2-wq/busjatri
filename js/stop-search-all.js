@@ -84,11 +84,11 @@
     var sts = b.stoppages || [];
     if (posIdx === 0) {
       if (dir === 'up') return parseTime(b.departure_time);
-      return sts.length ? bjFromStop(sts[sts.length - 1], 'down') : null;
+      return sts.length ? bjFromStop(sts[0], 'down') : null;
     }
     if (posIdx >= 1 && posIdx <= sts.length) return bjFromStop(sts[posIdx - 1], dir);
     if (dir === 'down') return sts.length ? bjFromStop(sts[sts.length - 1], 'down') : null;
-    return sts.length ? bjFromStop(sts[0], 'up') : parseTime(b.arrival_time);
+    return sts.length ? bjFromStop(sts[sts.length - 1], 'up') : parseTime(b.arrival_time);
   }
 
     /* ---- 4. Autocomplete v2: fuzzy + alias aware, full name coverage ----
@@ -197,7 +197,7 @@
   document.addEventListener('input', function (e) {
     if (!acIsInput(e.target)) return;
     if (acTimer) clearTimeout(acTimer);
-    acTimer = setTimeout(function () { acShow(e.target); }, 160);
+    acTimer = setTimeout(function () { acShow(e.target); }, 80);
   });
   document.addEventListener('click', function (e) {
     var item = e.target.closest ? e.target.closest('.ac-item') : null;
@@ -252,7 +252,7 @@
           var fwd = fi < ti;
           var depMin = fwd ? bjStopMin(b, fi, 'up') : bjStopMin(b, fi, 'down');
           if (depMin == null && fwd) depMin = parseTime(b.departure_time);
-          rows.push({ b: b, fwd: fwd, depMin: depMin });
+          rows.push({ b: b, fwd: fwd, depMin: depMin, fi: fi, ti: ti });
         });
       } else if (stop) {
         var seenIds = {};
@@ -336,7 +336,8 @@
       if (routeMode) {
         var viaCount = {};
         rows.forEach(function (r) {
-          var fi2 = bjPosIn(r.b, from), ti2 = bjPosIn(r.b, to);
+          var fi2 = r.fi != null ? r.fi : bjPosIn(r.b, from);
+          var ti2 = r.ti != null ? r.ti : bjPosIn(r.b, to);
           if (fi2 < 0 || ti2 < 0) return;
           var lo = Math.min(fi2, ti2), hi = Math.max(fi2, ti2);
           var sts2 = r.b.stoppages || [];
@@ -388,7 +389,7 @@
         var MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
         var onw = d.getDate() + '-' + MN[d.getMonth()] + '-' + d.getFullYear();
         var u = 'https://www.redbus.in/bus-tickets/' + F[1] + '-to-' + T[1] + '?fromCityName=' + encodeURIComponent(F[0]) + '&toCityName=' + encodeURIComponent(T[0]) + '&onward=' + onw + '&srcCountry=IND&destCountry=IND';
-        return '<a href="' + u + '" target="_blank" rel="noopener nofollow" onclick="event.stopPropagation()" title="Check seat availability on redBus" style="position:absolute;right:14px;bottom:12px;background:var(--amber,#b8791f);color:#fffcf4;border-radius:999px;padding:6px 13px;font-size:11.5px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:5px">' + String.fromCharCode(127915) + ' <span class="label-en">Check Seat</span><span class="label-bn">' + '\u09b8\u09bf\u099f \u09a6\u09c7\u0996\u09c1\u09a8' + '</span></a>';
+        return '<a class="rc-seat-btn" href="' + u + '" target="_blank" rel="noopener nofollow" onclick="event.stopPropagation()" title="Check seat availability on redBus">' + String.fromCharCode(127915) + ' <span class="label-en">Check Seat</span><span class="label-bn">' + '\u09b8\u09bf\u099f \u09a6\u09c7\u0996\u09c1\u09a8' + '</span></a>';
       }
       var opHtml = opq ? ('<p style="text-align:center;font-size:13px;margin:4px 0 12px"><span onclick="bjOpChipClear()" ' +
         'style="display:inline-flex;align-items:center;gap:8px;background:var(--amber-soft,#f6e7c6);border:1.5px solid var(--amber,#b8791f);border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer">' +
@@ -397,6 +398,14 @@
            grouping, so the content below the list stays reachable. */
       var RC_BATCH = 10;
       function bnD(n) { return String(n).replace(/[0-9]/g, function (d) { return '০১২৩৪৫৬৭৮৯'[+d]; }); }
+      function isGovtRow(b) {
+        var t = String((b.bus_type || '') + ' ' + (b.operator || '') + ' ' + (b.bus_name || '')).toLowerCase();
+        return t.indexOf('gov') > -1 || t.indexOf('sbstc') > -1 || t.indexOf('nbstc') > -1 || t.indexOf('wbtc') > -1 || t.indexOf('cstc') > -1;
+      }
+      function isAcRow(b) {
+        var t = String(b.bus_type || '').toUpperCase();
+        return t.indexOf('AC') > -1 && t.indexOf('NON') === -1;
+      }
       function rowCard(r, i) {
           var b = r.b;
           var isNear = r.depMin != null && rel(r.depMin) <= 180;
@@ -407,58 +416,111 @@
           var isFreq = /^(cstc|wbtc|ac-|s-|e-|eb-|c-|v-|d-|m-|[0-9]{1,3}[a-z]?\b)/i.test(b.bus_name || '') || (b.bus_type && b.bus_type.toLowerCase().indexOf('city') !== -1);
           var noTimeText = isFreq ? '<span class="label-en">Frequent (~10-15m)</span><span class="label-bn">ঘন ঘন (১০-১৫ মি.)</span>' : '<span class="label-en">Time not listed</span><span class="label-bn">সময় জানা নেই</span>';
           var tPill = r.depMin != null ? '<span class="time-pill">' + icon('clock') + ' ' + fmtTime(r.depMin) + (r.depMin < now ? ' · <span class="label-en">tomorrow</span><span class="label-bn">আগামীকাল</span>' : '') + (isNear ? ' · <b style="color:var(--amber)">' + countdownText(rel(r.depMin)) + '</b>' : '') + '</span>' : '<span class="time-pill" style="opacity:' + (isFreq ? '.85' : '.55') + ';font-weight:500">' + icon('clock') + ' ' + noTimeText + '</span>';
-          return '<div class="result-item rc' + (isNear ? ' near' : '') + '" style="--i:' + (i % RC_BATCH) + ';position:relative" onclick="location.hash=' + String.fromCharCode(39) + '#/bus/' + encodeURIComponent(b.id) + String.fromCharCode(39) + '">' +
+          var seatBtn = bookChip(b, ro, rd, r.depMin != null && r.depMin < now);
+          return '<div class="result-item rc' + (isNear ? ' near' : '') + '" style="--i:' + (i % RC_BATCH) + '" onclick="location.hash=' + String.fromCharCode(39) + '#/bus/' + encodeURIComponent(b.id) + String.fromCharCode(39) + '">' +
             '<div class="ri-main">' +
             '<div class="name">' + esc(b.bus_name) + ' ' + busTypeBadge(b.bus_type) + revBadge + '</div>' +
             '<div class="route">' + esc(pn(dispName(ro, b.operator))) + ' <span class="rarr">→</span> ' + esc(pn(dispName(rd, b.operator))) + (b.operator ? ' · ' + esc(b.operator) : '') + '</div>' +
-            '</div>' + tPill + bookChip(b, ro, rd, r.depMin != null && r.depMin < now) + '</div>';
+            '</div><div class="rc-right">' + tPill + seatBtn + '</div></div>';
       }
-      var cards = [];
-      if (routeMode) {
-          var fromCity = canonName(from);
+      var fromCity = routeMode ? canonName(from) : '';
+      function buildCards(subset) {
+        var out = [];
+        if (routeMode) {
           var oRows = [], pRows = [];
-          rows.forEach(function (r) { (bjPosIn(r.b, from) === 0 ? oRows : pRows).push(r); });
+          subset.forEach(function (r) { ((r.fi != null ? r.fi : bjPosIn(r.b, from)) === 0 ? oRows : pRows).push(r); });
           if (oRows.length) {
-            cards.push('<div class="rc-glabel"><span class="label-en">Starting from ' + esc(fromCity) + '</span><span class="label-bn">' + esc(pn(fromCity)) + ' থেকে ছাড়ে</span></div>');
-            oRows.forEach(function (r, i) { cards.push(rowCard(r, i)); });
+            out.push('<div class="rc-glabel"><span class="label-en">Starting from ' + esc(fromCity) + '</span><span class="label-bn">' + esc(pn(fromCity)) + ' থেকে ছাড়ে</span></div>');
+            oRows.forEach(function (r, i) { out.push(rowCard(r, i)); });
           }
           if (pRows.length) {
-            cards.push('<div class="rc-glabel"><span class="label-en">Passing through ' + esc(fromCity) + '</span><span class="label-bn">' + esc(pn(fromCity)) + ' হয়ে যায়</span></div>');
-            pRows.forEach(function (r, i) { cards.push(rowCard(r, i)); });
+            out.push('<div class="rc-glabel"><span class="label-en">Passing through ' + esc(fromCity) + '</span><span class="label-bn">' + esc(pn(fromCity)) + ' হয়ে যায়</span></div>');
+            pRows.forEach(function (r, i) { out.push(rowCard(r, i)); });
           }
-      } else {
-          rows.forEach(function (r, i) { cards.push(rowCard(r, i)); });
+        } else {
+          subset.forEach(function (r, i) { out.push(rowCard(r, i)); });
+        }
+        return out;
       }
+      var cards = buildCards(rows);
       var shownCount = Math.min(cards.length, RC_BATCH);
       var listHtml = cards.slice(0, shownCount).join('');
+      window.bjSeeMore = function () {
+        var w = document.getElementById('bj-see-more-wrap');
+        if (!w || !window.__bjCards) return;
+        w.insertAdjacentHTML('beforebegin', window.__bjCards.slice(window.__bjShown, window.__bjShown + RC_BATCH).join(''));
+        window.__bjShown += RC_BATCH;
+        var left = window.__bjCards.length - window.__bjShown;
+        if (left <= 0) { w.parentNode.removeChild(w); return; }
+        var btn = document.getElementById('bj-see-more');
+        if (btn) btn.innerHTML = '<span class="label-en">See 10 more · ' + left + ' left</span><span class="label-bn">আরও ১০টি · ' + bnD(left) + ' বাকি</span>';
+        if (window.__BJ_SEARCH_CACHE && location.hash.indexOf('#/search') === 0 && el) {
+          window.__BJ_SEARCH_CACHE[location.hash] = el.innerHTML;
+        }
+      };
       if (cards.length > shownCount) {
-          window.__bjCards = cards;
-          window.__bjShown = shownCount;
-          window.bjSeeMore = function () {
-            var w = document.getElementById('bj-see-more-wrap');
-            if (!w || !window.__bjCards) return;
-            w.insertAdjacentHTML('beforebegin', window.__bjCards.slice(window.__bjShown, window.__bjShown + RC_BATCH).join(''));
-            window.__bjShown += RC_BATCH;
-            var left = window.__bjCards.length - window.__bjShown;
-            if (left <= 0) { w.parentNode.removeChild(w); return; }
-            var btn = document.getElementById('bj-see-more');
-            if (btn) btn.innerHTML = '<span class="label-en">See 10 more · ' + left + ' left</span><span class="label-bn">আরও ১০টি · ' + bnD(left) + ' বাকি</span>';
-            if (window.__BJ_SEARCH_CACHE && location.hash.indexOf('#/search') === 0 && el) {
-              window.__BJ_SEARCH_CACHE[location.hash] = el.innerHTML;
-            }
-          };
-          listHtml += '<div id="bj-see-more-wrap" style="text-align:center;margin:4px 0 12px"><button class="see-more-btn" id="bj-see-more" onclick="bjSeeMore()"><span class="label-en">See 10 more · ' + (cards.length - shownCount) + ' left</span><span class="label-bn">আরও ১০টি · ' + bnD(cards.length - shownCount) + ' বাকি</span></button></div>';
+        window.__bjCards = cards;
+        window.__bjShown = shownCount;
+        listHtml += '<div id="bj-see-more-wrap" style="text-align:center;margin:4px 0 12px"><button class="see-more-btn" id="bj-see-more" onclick="bjSeeMore()"><span class="label-en">See 10 more · ' + (cards.length - shownCount) + ' left</span><span class="label-bn">আরও ১০টি · ' + bnD(cards.length - shownCount) + ' বাকি</span></button></div>';
       }
+      /* Quick filter bar when >= 3 results */
+      var filterHtml = '';
+      if (rows.length >= 3) {
+        var hasG = rows.some(function (r) { return isGovtRow(r.b); });
+        var hasA = rows.some(function (r) { return isAcRow(r.b); });
+        var hasM = rows.some(function (r) { return r.depMin != null && r.depMin < 720; });
+        var hasE = rows.some(function (r) { return r.depMin != null && r.depMin >= 720; });
+        var fOpts = [['all', 'All (' + rows.length + ')', 'সব (' + bnD(rows.length) + ')']];
+        if (hasG) fOpts.push(['govt', 'Govt', 'সরকারি']);
+        if (hasA) fOpts.push(['ac', 'AC', 'এসি']);
+        if (hasM && hasE) { fOpts.push(['morn', 'Morning', 'সকাল']); fOpts.push(['eve', 'Afternoon / Night', 'বিকাল / রাত']); }
+        if (fOpts.length > 1) {
+          filterHtml = '<div class="bj-filter-bar bj-search-filters">' + fOpts.map(function (fo, idx) {
+            return '<button type="button" class="bj-fchip' + (idx === 0 ? ' on' : '') + '" data-f="' + fo[0] + '" onclick="bjSearchFilter(\'' + fo[0] + '\', this)"><span class="label-en">' + fo[1] + '</span><span class="label-bn">' + fo[2] + '</span></button>';
+          }).join('') + '</div>';
+        }
+      }
+      window.bjSearchFilter = function (mode, btn) {
+        var bar = btn && btn.closest && btn.closest('.bj-search-filters');
+        if (bar) bar.querySelectorAll('.bj-fchip').forEach(function (x) { x.classList.remove('on'); });
+        if (btn) btn.classList.add('on');
+        var sub = rows.filter(function (r) {
+          if (mode === 'govt') return isGovtRow(r.b);
+          if (mode === 'ac') return isAcRow(r.b);
+          if (mode === 'morn') return r.depMin != null && r.depMin < 720;
+          if (mode === 'eve') return r.depMin != null && r.depMin >= 720;
+          return true;
+        });
+        var fCards = buildCards(sub);
+        var fShown = Math.min(fCards.length, RC_BATCH);
+        window.__bjCards = fCards;
+        window.__bjShown = fShown;
+        var wrap = document.getElementById('bj-search-list');
+        if (!wrap) return;
+        var outHtml = fCards.slice(0, fShown).join('');
+        if (fCards.length > fShown) {
+          outHtml += '<div id="bj-see-more-wrap" style="text-align:center;margin:4px 0 12px"><button class="see-more-btn" id="bj-see-more" onclick="bjSeeMore()"><span class="label-en">See 10 more · ' + (fCards.length - fShown) + ' left</span><span class="label-bn">আরও ১০টি · ' + bnD(fCards.length - fShown) + ' বাকি</span></button></div>';
+        }
+        wrap.innerHTML = outHtml || '<p style="text-align:center;color:var(--ink-dim);padding:18px 0;font-size:13px"><span class="label-en">No buses match this filter.</span><span class="label-bn">এই ফিল্টারে কোনো বাস পাওয়া যায়নি।</span></p>';
+      };
+      window.bjSearchReverse = function () {
+        var p = new URLSearchParams(location.hash.split('?')[1] || '');
+        var f0 = p.get('from') || '', t0 = p.get('to') || '';
+        if (!f0 || !t0) return;
+        p.set('from', t0); p.set('to', f0);
+        location.hash = '#/search?' + p.toString();
+      };
+      var revRouteBtn = routeMode ? '<button type="button" class="bj-rev-btn" onclick="bjSearchReverse()" title="Reverse direction"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg> <span class="label-en">Reverse</span><span class="label-bn">উল্টো রুট</span></button>' : '';
       el.innerHTML =
-        '<div class="container" style="padding-top:22px;padding-bottom:40px">' +
-        '<div class="back-btn" onclick="location.hash=' + String.fromCharCode(39) + '#/' + String.fromCharCode(39) + '">' + icon('chevronLeft') + ' <span class="label-en">Back</span><span class="label-bn">পিছনে</span></div>' +
-        '<h2 class="page-title" style="text-align:center;margin-bottom:2px">' + esc(titleTxt) + ' <span style="color:var(--ink-dim);font-family:var(--font-mono);font-size:1rem">(' + rows.length + ')</span></h2>' +
-        viaHtml + timeHtml + opHtml + redbHtml +
+        '<div class="container" style="padding-top:18px;padding-bottom:40px">' +
+        '<div class="bj-search-top"><div class="back-btn" style="margin-bottom:0" onclick="location.hash=' + String.fromCharCode(39) + '#/' + String.fromCharCode(39) + '">' + icon('chevronLeft') + ' <span class="label-en">Back</span><span class="label-bn">পিছনে</span></div>' + revRouteBtn + '</div>' +
+        '<h2 class="page-title" style="text-align:center;margin:10px 0 2px">' + esc(titleTxt) + ' <span style="color:var(--ink-dim);font-family:var(--font-mono);font-size:1rem">(' + rows.length + ')</span></h2>' +
+        viaHtml + timeHtml + opHtml + redbHtml + filterHtml +
         (stop && !from && !to && window.__bjStopCount ? '<p style="text-align:center;font-size:12px;color:var(--ink-dim);margin:2px 0 0">' + window.__bjStopCount + ' <span class="label-en">buses · </span><span class="label-bn">বাস · </span>' + window.__bjDepCount + ' <span class="label-en">with timings</span><span class="label-bn">সময় সহ</span></p>' : '') +
         (stop && !from && !to && window.__bjStopCount ? '<p style="text-align:center;font-size:11px;color:var(--ink-dim);margin:2px 0 10px"><span class="label-en">timed departures first · rest listed below</span><span class="label-bn">সময় সহ বাস আগে · বাকি নিচে</span></p>' : '') +
         (near.length ? '<p class="near-label">' + icon('clock') + ' <span class="label-en">' + near.length + ' buses around current time</span><span class="label-bn">' + near.length + ' বাস বর্তমান সময়ের কাছাকাছি</span></p>' : '') +
         (routeMode || (stop && !from && !to) ? '<p style="font-size:11.5px;color:var(--ink-dim);margin:0 0 10px"><b style="color:var(--amber)">⇗</b> <span class="label-en">outward · </span><span class="label-bn">যাত্রা · </span><b style="color:var(--maroon)">⇙</b> <span class="label-en">return service</span><span class="label-bn">ফেরার বাস</span></p>' : '') +
-        (cards.length ? listHtml : emptyState) +
+        '<div id="bj-search-list">' + (cards.length ? listHtml : emptyState) + '</div>' +
         '<p style="text-align:center;font-size:11px;color:var(--ink-dim);margin:18px 0 0;border-top:1px solid var(--line,rgba(33,28,22,.13));padding-top:10px"><span class="label-en">Data last refreshed: </span><span class="label-bn">শেষ হালনাগাদ: </span><strong>' + esc((DATA.meta || {}).last_updated || '—') + '</strong> · <span class="label-en">Schedules may change. Verify with the operator before travel.</span><span class="label-bn">সময়সূচি বদলাতে পারে। যাত্রার আগে যাচাই করে নিন।</span></p>' +
         '</div>';
     };
