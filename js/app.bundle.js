@@ -1603,7 +1603,17 @@ function renderStop(el, slugKey) {
 }
 
 function renderAbout(el) {
-  const sources = (DATA.meta && DATA.meta.sources) || ['SBSTC (govt)', 'WBTC (govt)', 'nbstc.in', 'wbbus.in', 'bussathi.in'];
+  const sources = [
+    'WB Transport Dept (transport.wb.gov.in)',
+    'SBSTC (Govt)',
+    'WBTC (Govt)',
+    'NBSTC (Govt)',
+    'Depot Stand Boards',
+    'Passenger Reports',
+    'Datameet Railways',
+    'Open-Meteo',
+    'Nominatim OSM',
+  ];
   const busesCount = (DATA.meta?.total_buses || 5831).toLocaleString('en-IN');
   const routesCount = (DATA.meta?.total_routes || 3499).toLocaleString('en-IN');
   el.innerHTML = `
@@ -1620,7 +1630,7 @@ function renderAbout(el) {
     <div class="about-card">
       <h3>${icon('data')} <span class="label-en">Data Sources &amp; Open Credits</span><span class="label-bn">তথ্যসূত্র ও কৃতজ্ঞতা</span></h3>
       <div class="source-list">
-        ${sources.concat(['Datameet Railways', 'Open-Meteo', 'Nominatim OSM']).map(s => `<span class="source-chip">${esc(s)}</span>`).join('')}
+        ${sources.map(s => `<span class="source-chip">${esc(s)}</span>`).join('')}
       </div>
       <p style="margin-top:14px;font-size:13px">
         <span class="label-en">Last updated:</span><span class="label-bn">সর্বশেষ হালনাগাদ:</span> ${esc(DATA.meta?.last_updated || '—')} · <a href="about#credits" style="color:var(--amber-ink);font-weight:600"><span class="label-en">Full credits</span><span class="label-bn">সব কৃতজ্ঞতা</span></a> · <a href="contact" style="color:var(--amber-ink);font-weight:600"><span class="label-en">Contact</span><span class="label-bn">যোগাযোগ</span></a>
