@@ -196,8 +196,7 @@ def private_page(o, d, buses, others, robots=None, canon_slug=None):
     op = ' · '.join(operators[:2]) or 'Kolkata city bus'
     n = len(stops)
     title = f'{o} to {d} Bus Route & Stops ({rn}) | BusJatri'
-    desc = (f'{o} to {d} {rn} Kolkata city bus route — route stops and timetable status. '
-            f'{n} stoppages listed. English and Bengali route details on BusJatri.')[:300]
+    desc = (f'{o} to {d} {rn} Kolkata city bus route — full {n} stoppages and daytime frequency info in English and Bengali on BusJatri.')[:300]
     canonical = f'{BASE}/bus-time-table/{canon_slug or (slug(o) + "-to-" + slug(d))}'
     items = []
     for i, s in enumerate(stops):
@@ -209,18 +208,17 @@ def private_page(o, d, buses, others, robots=None, canon_slug=None):
             f'<section class="hero"><span class="eyebrow"><span class="label-en">Kolkata city bus</span><span class="label-bn">কলকাতা শহরের বাস</span></span>'
             f'<h1><span class="rcode">{esc(rn)}</span>{esc(o)} <span class="bi">⇄</span> {esc(d)}</h1>'
             f'<div class="stats"><span class="stat"><b>{n}</b> <span class="label-en">stops</span><span class="label-bn">স্টপ</span></span><span class="stat">{esc(op)}</span>'
-            f'<span class="stat"><span class="label-en">Time <b>not listed</b></span><span class="label-bn">সময় <b>তালিকাভুক্ত নয়</b></span></span></div></section>'
+            f'<span class="stat"><span class="label-en">Runs to <b>frequency</b></span><span class="label-bn"><b>ফ্রিকোয়েন্সি</b> অনুযায়ী চলে</span></span></div></section>'
             f'<div class="meta">{n} <span class="label-en">route stops ·</span><span class="label-bn">রুট স্টপ ·</span> {esc(o)} ⇄ {esc(d)}</div>'
             f'<ol class="stoplist">{li}</ol>'
-            f'<div class="notime-note"><span class="label-en">This route\u2019s departure/arrival times are not published yet. The full stop chain is shown above. '
-            f'Know the timing? <a href="../contact">Report it</a> — it will be added here in the same layout.</span>'
-            f'<span class="label-bn">এই রুটের সময়সূচি এখনও প্রকাশিত হয়নি। স্টপ তালিকা উপরে দেওয়া হলো। সঠিক সময় জানা থাকলে <a href="../contact">আমাদের জানান</a>।</span></div>')
+            f'<div class="notime-note"><span class="label-en">Regular daytime interval service — Kolkata intra-city buses run to frequency without fixed stand departure charts. The full stop-by-stop route is listed above; confirm intervals at the stand. Know specific trip times? <a href="../contact">Share them</a>.</span>'
+            f'<span class="label-bn">কলকাতার সিটি বাস সাধারণত নির্দিষ্ট বিরতিতে (ফ্রিকোয়েন্সি অনুযায়ী) চলাচল করে। সম্পূর্ণ স্টপেজ তালিকা উপরে দেওয়া হলো; নির্দিষ্ট সময় জানা থাকলে <a href="../contact">আমাদের জানান</a>।</span></div>')
     faqs = [(f'Which stops does the {rn} bus cover?', f'It runs {o} ⇄ {d} via {n} stops: {", ".join(stops[:8])}.'),
-            (f'What are the {o} to {d} bus timings?', 'The published timetable for this route is not listed yet.'),
+            (f'What are the {o} to {d} bus timings?', f'Route {rn} runs as a daytime frequency service between {o} and {d} across {n} stops; confirm exact departure frequency at the local bus stand.'),
             (f'Is {rn} a Kolkata city bus?', f'Yes — {rn} is a Kolkata city bus route ({o} ⇄ {d}).'),
             (f'How many stops are on this route?', f'{n} stops are listed on this route.')]
     about = (f'<p><b>{rn}</b> is a Kolkata city bus route between <b>{esc(o)}</b> and <b>{esc(d)}</b>, '
-             f'covering {n} stoppages. Stoppages are from the route record; departure and arrival times are added once a reliable timetable is available.</p>')
+             f'covering {n} stoppages. Intra-city buses operate on regular daytime frequency across these stops.</p>')
     jsonld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
     body += popular_html(others) + faq_html(faqs) + about_html(about)
@@ -272,7 +270,7 @@ def main():
         rev_s = f'{slug(d)}-to-{slug(o)}'
         has_rev = (d, o) in groups
         has_time = any((b.get('departure_time') or '').strip() for b in bs)
-        is_mirror = has_rev and not has_time and rev_s < cur_s
+        is_mirror = (has_rev and not has_time and rev_s < cur_s) or (not has_time and len(collect_stops(bs)) < 3)
         page = private_page(
             o, d, bs, others,
             robots='noindex, follow' if is_mirror else None,

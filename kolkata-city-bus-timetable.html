@@ -954,7 +954,7 @@ details.full-list .bus-row{margin-top:8px}
   gtag('js', new Date());
   gtag('config', 'G-L4E3D1YX9X');
 </script>
-<link rel="stylesheet" href="css/extras.css?v=c1ee1b18">
+<link rel="stylesheet" href="css/extras.css?v=2d871b0f">
 <link rel="stylesheet" href="css/cstc-city.css?v=b8ea805f">
 <script>(function(){try{var t=localStorage.getItem('bj-theme')||localStorage.getItem('seo-theme');if(t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
 </head>
@@ -1199,7 +1199,7 @@ function searchBus(){
   var html='';
   hits.slice(0,10).forEach(function(r){
     var href=LINKS[r.n]||('/bus-time-table/'+normSlug(r.a)+'-to-'+normSlug(r.b));
-    html+='<a class="res-row'+(r.ok?'':(r.pvt?'':' dis'))+'" href="'+href+'"><span class="rn">'+r.n+'</span><span class="rr">'+(window.BJLang?window.BJLang.translate(r.a):r.a)+' ⟷ '+(window.BJLang?window.BJLang.translate(r.b):r.b)+'</span><span class="go">'+(r.ok?'View timetable →':(r.pvt?'View route →':'Coming soon'))+'</span></a>';
+    html+='<a class="res-row'+(r.ok?'':(r.pvt?'':' dis'))+'" href="'+href+'"><span class="rn">'+r.n+'</span><span class="rr">'+(window.BJLang?window.BJLang.translate(r.a):r.a)+' ⟷ '+(window.BJLang?window.BJLang.translate(r.b):r.b)+'</span><span class="go">'+(r.ok?'View timetable →':'View route →')+'</span></a>';
   });
   if(hits.length>10)html+='<div class="no-res">+'+(hits.length-10)+' more — add "To" to narrow down</div>';
   if(!hits.length)html='<div class="no-res">No bus found — try a nearby stop or place name</div>';
@@ -1215,6 +1215,6 @@ if(window.BJLang){window.BJLang.onChange(function(){var box=document.getElementB
 </script>
 
 <script defer src="js/hdr.js?v=7d23deaf"></script>
-<script defer src="/js/cookie-consent.js?v=dcd71a76"></script>
+<script defer src="/js/cookie-consent.js?v=d1122f0b"></script>
 </body>
 </html>

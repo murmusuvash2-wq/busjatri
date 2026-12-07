@@ -1342,18 +1342,18 @@ function renderAbout(el) {
     <div class="about-card">
       <h3>${icon('bus')} <span class="label-en">About BusJatri</span><span class="label-bn">BusJatri সম্পর্কে</span></h3>
       <p>
-        <span class="label-en">BusJatri is an independent, community-built bus timetable for West Bengal (${busesCount}+ services across ${routesCount}+ routes). Not affiliated with any government or transport corporation.</span>
-        <span class="label-bn">BusJatri পশ্চিমবঙ্গের যাত্রীদের জন্য একটি বিনামূল্যের বাস টাইমটেবিল (${busesCount}+ বাস, ${routesCount}+ রুট)। এটি কোনো সরকারি বা পরিবহণ সংস্থার অফিসিয়াল সাইট নয়।</span>
+        <span class="label-en">BusJatri is an independent, community-built bus timetable for West Bengal (${busesCount}+ services across ${routesCount}+ routes), created in West Bengal by Suvash M. Not affiliated with any government or transport corporation.</span>
+        <span class="label-bn">BusJatri পশ্চিমবঙ্গের যাত্রীদের জন্য সুভাষ এম নির্মিত একটি বিনামূল্যের বাস টাইমটেবিল (${busesCount}+ বাস, ${routesCount}+ রুট)। এটি কোনো সরকারি বা পরিবহণ সংস্থার অফিসিয়াল সাইট নয়।</span>
       </p>
-      <p style="margin-top:10px"><a href="about" style="color:var(--amber-ink);font-weight:700"><span class="label-en">Read full About, Methodology &amp; Credits →</span><span class="label-bn">সম্পূর্ণ তথ্য, যাচাই পদ্ধতি ও কৃতজ্ঞতা দেখুন →</span></a></p>
+      <p style="margin-top:10px"><a href="about" style="color:var(--amber-ink);font-weight:700"><span class="label-en">Full About, Methodology &amp; Founder →</span><span class="label-bn">সম্পূর্ণ তথ্য, যাচাই পদ্ধতি ও নির্মাতা →</span></a></p>
     </div>
     <div class="about-card">
-      <h3>${icon('data')} <span class="label-en">Data Sources &amp; Credits</span><span class="label-bn">তথ্যসূত্র ও কৃতজ্ঞতা</span></h3>
+      <h3>${icon('data')} <span class="label-en">Data Sources &amp; Open Credits</span><span class="label-bn">তথ্যসূত্র ও কৃতজ্ঞতা</span></h3>
       <div class="source-list">
-        ${sources.map(s => `<span class="source-chip">${esc(s)}</span>`).join('')}
+        ${sources.concat(['Datameet Railways', 'Open-Meteo', 'Nominatim OSM']).map(s => `<span class="source-chip">${esc(s)}</span>`).join('')}
       </div>
       <p style="margin-top:14px;font-size:13px">
-        <span class="label-en">Last updated:</span><span class="label-bn">সর্বশেষ হালনাগাদ:</span> ${esc(DATA.meta?.last_updated || '—')} · <a href="about#credits" style="color:var(--amber-ink);font-weight:600"><span class="label-en">Full credits</span><span class="label-bn">সব কৃতজ্ঞতা</span></a>
+        <span class="label-en">Last updated:</span><span class="label-bn">সর্বশেষ হালনাগাদ:</span> ${esc(DATA.meta?.last_updated || '—')} · <a href="about#credits" style="color:var(--amber-ink);font-weight:600"><span class="label-en">Full credits</span><span class="label-bn">সব কৃতজ্ঞতা</span></a> · <a href="contact" style="color:var(--amber-ink);font-weight:600"><span class="label-en">Contact</span><span class="label-bn">যোগাযোগ</span></a>
       </p>
     </div>
   </div>`;
