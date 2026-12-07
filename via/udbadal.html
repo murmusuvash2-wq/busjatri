@@ -19,13 +19,19 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="stylesheet" href="../css/seo.css?v=826320f7">
+<link rel="stylesheet" href="../css/seo.css?v=6eb0b97b">
 <link rel="stylesheet" href="../css/extras.css?v=c1ee1b18">
+<script>(function(){try{var t=localStorage.getItem("bj-theme")||localStorage.getItem("seo-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 <!-- Google tag (gtag.js) - GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L4E3D1YX9X"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  try{
+    var _c=localStorage.getItem('bj-consent');
+    gtag('consent','default',{analytics_storage:_c==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    if(_c==='rejected')window['ga-disable-G-L4E3D1YX9X']=true;
+  }catch(e){}
   gtag('js', new Date());
   gtag('config', 'G-L4E3D1YX9X');
 </script>
@@ -71,14 +77,14 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
 </div>
 <section class="seo-section">
   <h3 class="section-title">Departures at Udbadal</h3>
-  <div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../bus-time-table/itaberia-to-tarakeswar" rel="nofollow">
+  <div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../bus-time-table/itaberia-to-tarakeswar" rel="nofollow">
   <div class="dep">5:00 AM<small>→ Tarakeswar</small></div>
   <div class="bmid">
     <div class="op">SUPARNA</div>
     <div class="mrow"><span>Itaberia → Tarakeswar</span><span>38 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EVENING</div><a class="bus-row" href="../bus-time-table/itaberia-to-tarakeswar" rel="nofollow">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EVENING</div><a class="bus-row" href="../bus-time-table/itaberia-to-tarakeswar" rel="nofollow">
   <div class="dep">6:20 PM<small>→ Itaberia</small></div>
   <div class="bmid">
     <div class="op">SUPARNA</div>
@@ -145,9 +151,9 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     </div>
   </div>
 </footer>
-
+<script defer src="../js/lang.js?v=aa56435f"></script>
+<script defer src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="../js/route-slider.js?v=cf7aeeea"></script>
-<script src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="/js/cookie-consent.js?v=dcd71a76"></script>
 </body>
 </html>

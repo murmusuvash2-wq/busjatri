@@ -19,13 +19,19 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="stylesheet" href="../css/seo.css?v=826320f7">
+<link rel="stylesheet" href="../css/seo.css?v=6eb0b97b">
 <link rel="stylesheet" href="../css/extras.css?v=c1ee1b18">
+<script>(function(){try{var t=localStorage.getItem("bj-theme")||localStorage.getItem("seo-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 <!-- Google tag (gtag.js) - GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L4E3D1YX9X"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  try{
+    var _c=localStorage.getItem('bj-consent');
+    gtag('consent','default',{analytics_storage:_c==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    if(_c==='rejected')window['ga-disable-G-L4E3D1YX9X']=true;
+  }catch(e){}
   gtag('js', new Date());
   gtag('config', 'G-L4E3D1YX9X');
 </script>
@@ -71,14 +77,14 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
 </div>
 <section class="seo-section">
   <h3 class="section-title">Departures at Chingrighata</h3>
-  <div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../bus-time-table/garia-to-belur-math" rel="nofollow">
+  <div style="display:flex;gap:8px;align-items:center;margin:8px 0 12px"><input type="search" id="viaFilter" placeholder="Filter by destination or bus..." style="flex:1;padding:10px 12px;border:1px solid var(--line-strong,#d8cfc0);border-radius:10px;background:var(--surface,#fffcf4);color:var(--ink,#211c16);font:inherit;font-size:14px"></div><div id="viaRows"><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../bus-time-table/garia-to-belur-math">
   <div class="dep">5:34 AM<small>→ Belur Math</small></div>
   <div class="bmid">
     <div class="op">AC-50L · WBTC</div>
     <div class="mrow"><span>Garia → Belur Math</span><span>49 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-tollygunge" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-tollygunge">
   <div class="dep">6:09 AM<small>→ Tollygunge</small></div>
   <div class="bmid">
     <div class="op">EB-2A · WBTC</div>
@@ -92,7 +98,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Piyali → Karunamoyee</span><span>72 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/garia-to-belur-math" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/garia-to-belur-math">
   <div class="dep">6:11 AM<small>→ Garia</small></div>
   <div class="bmid">
     <div class="op">AC-50L · WBTC</div>
@@ -134,7 +140,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Naihati Municipality → Jadavpur 8B</span><span>72 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/barasat-champadali-more-to-garia" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/barasat-champadali-more-to-garia">
   <div class="dep">6:34 AM<small>→ Barasat Champadali More</small></div>
   <div class="bmid">
     <div class="op">Barasat-Garia · Private</div>
@@ -162,7 +168,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>New Town → Tollygunge</span><span>17 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-tollygunge" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-tollygunge">
   <div class="dep">6:38 AM<small>→ Karunamoyee</small></div>
   <div class="bmid">
     <div class="op">EB-2A · WBTC</div>
@@ -197,7 +203,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Santragachi → Habra</span><span>26 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/barasat-champadali-more-to-santragachi" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/barasat-champadali-more-to-santragachi">
   <div class="dep">6:47 AM<small>→ Barasat Champadali More</small></div>
   <div class="bmid">
     <div class="op">AC-T3A · WBTC</div>
@@ -246,7 +252,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Champadali More → Santragachi</span><span>71 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/barasat-champadali-more-to-garia" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/barasat-champadali-more-to-garia">
   <div class="dep">7:04 AM<small>→ Garia</small></div>
   <div class="bmid">
     <div class="op">Barasat-Garia · Private</div>
@@ -344,7 +350,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Sulekha More → Unitech Gate 2</span><span>31 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/barasat-champadali-more-to-santragachi" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/barasat-champadali-more-to-santragachi">
   <div class="dep">7:30 AM<small>→ Santragachi</small></div>
   <div class="bmid">
     <div class="op">AC-T3A · WBTC</div>
@@ -414,7 +420,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Airport Gate 1 → Garia</span><span>78 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/birati-more-to-tollygunge" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/birati-more-to-tollygunge">
   <div class="dep">7:40 AM<small>→ Tollygunge</small></div>
   <div class="bmid">
     <div class="op">C-41 · WBTC</div>
@@ -435,7 +441,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Ultadanga → Shapoorji</span><span>34 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/birati-more-to-tollygunge" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/birati-more-to-tollygunge">
   <div class="dep">7:41 AM<small>→ Birati More</small></div>
   <div class="bmid">
     <div class="op">C-41 · WBTC</div>
@@ -554,7 +560,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Garia → Barasat Champadali More</span><span>56 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/jadavpur-8b-to-ultadanga" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/jadavpur-8b-to-ultadanga">
   <div class="dep">8:13 AM<small>→ Jadavpur 8B</small></div>
   <div class="bmid">
     <div class="op">S-19 · WBTC</div>
@@ -631,7 +637,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Aliah University → Santragachi</span><span>53 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/jadavpur-8b-to-ultadanga" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/jadavpur-8b-to-ultadanga">
   <div class="dep">8:30 AM<small>→ Ultadanga</small></div>
   <div class="bmid">
     <div class="op">S-19 · WBTC</div>
@@ -799,7 +805,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Dakshineswar → Amtala</span><span>46 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">AFTERNOON</div><a class="bus-row" href="../bus-time-table/barasat-chapadali-to-amtala" rel="nofollow">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">AFTERNOON</div><a class="bus-row" href="../bus-time-table/barasat-chapadali-to-amtala" rel="nofollow">
   <div class="dep">1:25 PM<small>→ Barasat Chapadali</small></div>
   <div class="bmid">
     <div class="op">D-10 · WBTC</div>
@@ -890,14 +896,14 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Howrah Station → Shapoorji</span><span>29 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/baruipur-to-karunamoyee" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/baruipur-to-karunamoyee">
   <div class="dep">Freq.<small>→ Karunamoyee</small></div>
   <div class="bmid">
     <div class="op">AC-14 · WBTC</div>
     <div class="mrow"><span>Baruipur → Karunamoyee</span><span>33 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-baruipur" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-baruipur">
   <div class="dep">Freq.<small>→ Baruipur</small></div>
   <div class="bmid">
     <div class="op">AC-14 · WBTC</div>
@@ -1142,7 +1148,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Barasat Chapadali → Baruipur</span><span>40 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/baruipur-to-barasat-chapadali">
+</a><a class="bus-row" href="../bus-time-table/baruipur-to-barasat-chapadali" rel="nofollow">
   <div class="dep">Freq.<small>→ Barasat Chapadali</small></div>
   <div class="bmid">
     <div class="op">Barasat to Baruipur · Private</div>
@@ -1170,7 +1176,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Barasat Chapadali → Santragachi</span><span>35 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/santragachi-to-barasat-chapadali">
+</a><a class="bus-row" href="../bus-time-table/santragachi-to-barasat-chapadali" rel="nofollow">
   <div class="dep">Freq.<small>→ Barasat Chapadali</small></div>
   <div class="bmid">
     <div class="op">Barasat to Santragachi · Private</div>
@@ -1205,7 +1211,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Madhyamgram → Tollygunge Metro</span><span>33 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/tollygunge-metro-to-madhyamgram">
+</a><a class="bus-row" href="../bus-time-table/tollygunge-metro-to-madhyamgram" rel="nofollow">
   <div class="dep">Freq.<small>→ Madhyamgram</small></div>
   <div class="bmid">
     <div class="op">C-14/1 · WBTC</div>
@@ -1247,7 +1253,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Barasat Chapadali → Baruipur</span><span>44 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/baruipur-to-barasat-chapadali">
+</a><a class="bus-row" href="../bus-time-table/baruipur-to-barasat-chapadali" rel="nofollow">
   <div class="dep">Freq.<small>→ Barasat Chapadali</small></div>
   <div class="bmid">
     <div class="op">C-48 · WBTC</div>
@@ -1275,7 +1281,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Barasat Chapadali → Tollygunge Metro</span><span>33 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/tollygunge-metro-to-barasat-chapadali">
+</a><a class="bus-row" href="../bus-time-table/tollygunge-metro-to-barasat-chapadali" rel="nofollow">
   <div class="dep">Freq.<small>→ Barasat Chapadali</small></div>
   <div class="bmid">
     <div class="op">D-1A · WBTC</div>
@@ -1331,7 +1337,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Dhamakhali → Barasat Chapadali</span><span>54 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/barasat-chapadali-to-nabanna" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/barasat-chapadali-to-nabanna">
   <div class="dep">Freq.<small>→ Nabanna</small></div>
   <div class="bmid">
     <div class="op">DS-1 · Private</div>
@@ -1450,7 +1456,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Barasat Chapadali → Santragachi</span><span>37 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/santragachi-to-barasat-chapadali">
+</a><a class="bus-row" href="../bus-time-table/santragachi-to-barasat-chapadali" rel="nofollow">
   <div class="dep">Freq.<small>→ Barasat Chapadali</small></div>
   <div class="bmid">
     <div class="op">E-36A Spl · WBTC</div>
@@ -1555,7 +1561,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Dhamakhali → Esplanade</span><span>26 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/madhyamgram-to-taratala" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/madhyamgram-to-taratala">
   <div class="dep">Freq.<small>→ Taratala</small></div>
   <div class="bmid">
     <div class="op">Madhyamgram to Taratala · Private</div>
@@ -1744,7 +1750,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Amity University → Ultadanga</span><span>25 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../index.html#/bus/ktr-government-s-30a">
+</a><a class="bus-row" href="../bus-time-table/ultadanga-to-ultadanga">
   <div class="dep">Freq.<small>→ Ultadanga</small></div>
   <div class="bmid">
     <div class="op">S-30A · WBTC</div>
@@ -1779,14 +1785,14 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Amity University → Thakurpukur</span><span>38 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/parnasree-to-karunamoyee" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/parnasree-to-karunamoyee">
   <div class="dep">Freq.<small>→ Karunamoyee</small></div>
   <div class="bmid">
     <div class="op">S-4 · WBTC</div>
     <div class="mrow"><span>Parnasree → Karunamoyee</span><span>29 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-parnasree" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-parnasree">
   <div class="dep">Freq.<small>→ Parnasree</small></div>
   <div class="bmid">
     <div class="op">S-4 · WBTC</div>
@@ -2087,7 +2093,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Esplanade → Karunamoyee</span><span>17 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/saltlake-karunamoyee-to-santragachi" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/saltlake-karunamoyee-to-santragachi">
   <div class="dep">Freq.<small>→ Santragachi</small></div>
   <div class="bmid">
     <div class="op">VS12 · WBTC</div>
@@ -2122,21 +2128,21 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Habra → Garia</span><span>18 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/barasat-ecospace-to-baruipur" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/barasat-ecospace-to-baruipur">
   <div class="dep">Freq.<small>→ Baruipur</small></div>
   <div class="bmid">
     <div class="op">WBTC C48 · WBTC</div>
     <div class="mrow"><span>Barasat/ Ecospace → Baruipur</span><span>19 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/barasat-to-joka" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/barasat-to-joka">
   <div class="dep">Freq.<small>→ Joka</small></div>
   <div class="bmid">
     <div class="op">WBTC C8 · WBTC</div>
     <div class="mrow"><span>Barasat → Joka</span><span>16 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/barasat-to-baruipur" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/barasat-to-baruipur">
   <div class="dep">Freq.<small>→ Baruipur</small></div>
   <div class="bmid">
     <div class="op">WBTC E75 · WBTC</div>
@@ -2185,7 +2191,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Sapoorjee → Joinpur</span><span>6 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/salt-lake-to-tollygunge-karunamoyee" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/salt-lake-to-tollygunge-karunamoyee">
   <div class="dep">N/A<small>→ Tollygunge Karunamoyee</small></div>
   <div class="bmid">
     <div class="op">WBTC ST-6 · WBTC</div>
@@ -2199,12 +2205,12 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Tollygunge → Airport</span><span>12 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a>
+</a></div><div id="viaMoreWrap" style="text-align:center;margin:12px 0"><button type="button" id="viaMoreBtn" style="background:var(--surface,#fffcf4);border:1px solid var(--amber,#b8791f);color:var(--amber-ink,#6b4610);border-radius:999px;padding:9px 18px;font:700 13px inherit;cursor:pointer;min-height:38px">Show 30 more · 274 left</button></div><script>(function(){var box=document.getElementById("viaRows"),inp=document.getElementById("viaFilter"),btn=document.getElementById("viaMoreBtn"),wrap=document.getElementById("viaMoreWrap");if(!box)return;var rows=Array.prototype.slice.call(box.querySelectorAll(".bus-row")),bkts=Array.prototype.slice.call(box.querySelectorAll(".via-bkt")),lim=30;function sync(){var q=(inp&&inp.value||"").toLowerCase().trim(),vis=0;rows.forEach(function(r){var ok=!q||r.textContent.toLowerCase().indexOf(q)>-1;var show=ok&&(q||vis<lim);r.style.display=show?"":"none";if(ok)vis++;});bkts.forEach(function(b){if(q){b.style.display="none";return;}var n=b.nextElementSibling,any=false;while(n&&!n.classList.contains("via-bkt")){if(n.classList.contains("bus-row")&&n.style.display!=="none"){any=true;break;}n=n.nextElementSibling;}b.style.display=any?"":"none";});if(wrap&&btn){if(q||lim>=rows.length){wrap.style.display="none";}else{wrap.style.display="";btn.textContent="Show 30 more · "+(rows.length-lim)+" left";}}}sync();if(inp)inp.addEventListener("input",sync);if(btn)btn.addEventListener("click",function(){lim+=30;sync();});})();</script>
   
 </section>
 <section class="seo-section">
   <h3 class="section-title">Routes via Chingrighata</h3>
-  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/amtala-to-dakshineswar">Amtala → Dakshineswar (4)</a><a class="rel-chip" href="../bus-time-table/dakshineswar-to-amtala">Dakshineswar → Amtala (4)</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-garia-bus-stand">Barasat Chapadali → Garia Bus Stand (3)</a><a class="rel-chip" href="../bus-time-table/ultadanga-to-shapoorji">Ultadanga → Shapoorji (3)</a><a class="rel-chip" href="../bus-time-table/garia-bus-stand-to-barasat-chapadali">Garia Bus Stand → Barasat Chapadali (3)</a><a class="rel-chip" href="../bus-time-table/shapoorji-to-parnasree">Shapoorji → Parnasree (3)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-haldia">Karunamoyee → Haldia (3)</a><a class="rel-chip" href="../bus-time-table/haldia-to-karunamoyee">Haldia → Karunamoyee (3)</a><a class="rel-chip" href="../bus-time-table/nabanna-to-newtown">Nabanna → Newtown (2)</a><a class="rel-chip" href="../bus-time-table/amta-to-unitech-gate-1">Amta → Unitech Gate 1 (2)</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-santragachi">Barasat Chapadali → Santragachi (2)</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-baruipur">Barasat Chapadali → Baruipur (2)</a><a class="rel-chip" href="../bus-time-table/kadamtala-to-unitech-gate-1" rel="nofollow">Kadamtala → Unitech Gate 1 (2)</a><a class="rel-chip" href="../bus-time-table/jadavpur-8b-to-karunamoyee">Jadavpur 8B → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/ultadanga-to-amity-university">Ultadanga → Amity University (2)</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-amtala" rel="nofollow">Barasat Chapadali → Amtala (2)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-dhamakhali">Esplanade → Dhamakhali (2)</a><a class="rel-chip" href="../bus-time-table/unitech-gate-1-to-amta">Unitech Gate 1 → Amta (2)</a><a class="rel-chip" href="../bus-time-table/santragachi-to-barasat-chapadali">Santragachi → Barasat Chapadali (2)</a><a class="rel-chip" href="../bus-time-table/baruipur-to-barasat-chapadali">Baruipur → Barasat Chapadali (2)</a><a class="rel-chip" href="../bus-time-table/unitech-gate-1-to-kadamtala" rel="nofollow">Unitech Gate 1 → Kadamtala (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-jadavpur-8b">Karunamoyee → Jadavpur 8B (2)</a><a class="rel-chip" href="../bus-time-table/amity-university-to-ultadanga">Amity University → Ultadanga (2)</a><a class="rel-chip" href="../bus-time-table/amtala-to-barasat-chapadali" rel="nofollow">Amtala → Barasat Chapadali (2)</a><a class="rel-chip" href="../bus-time-table/dhamakhali-to-esplanade">Dhamakhali → Esplanade (2)</a><a class="rel-chip" href="../bus-time-table/kulpi-to-newtown-shapoorji" rel="nofollow">Kulpi → Newtown (Shapoorji) (2)</a><a class="rel-chip" href="../bus-time-table/aliah-university-to-dhulagori" rel="nofollow">Aliah University → Dhulagori (2)</a><a class="rel-chip" href="../bus-time-table/chingrighata-to-dhulagori">Chingrighata → Dhulagori (2)</a><a class="rel-chip" href="../bus-time-table/moyna-checkpost-to-airport-gate-1" rel="nofollow">Moyna Checkpost → Airport Gate 1 (2)</a><a class="rel-chip" href="../bus-time-table/barasat-to-botanical-garden" rel="nofollow">Barasat → Botanical Garden (2)</a><a class="rel-chip" href="../bus-time-table/barasat-champadali-more-to-garia" rel="nofollow">Barasat Champadali More → Garia (2)</a><a class="rel-chip" href="../bus-time-table/champadali-more-to-santragachi" rel="nofollow">Champadali More → Santragachi (2)</a><a class="rel-chip" href="../bus-time-table/bantala-it-park-to-airport-gate-1" rel="nofollow">Bantala It Park → Airport Gate 1 (2)</a><a class="rel-chip" href="../bus-time-table/airport-gate-1-to-garia">Airport Gate 1 → Garia (2)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-airport-gate-1">Esplanade → Airport Gate 1 (2)</a><a class="rel-chip" href="../bus-time-table/tollygunge-to-airport-gate-1">Tollygunge → Airport Gate 1 (2)</a><a class="rel-chip" href="../bus-time-table/airport-gate-3-to-kudghat" rel="nofollow">Airport Gate 3 → Kudghat (2)</a><a class="rel-chip" href="../bus-time-table/parnasree-to-airport-gate-3" rel="nofollow">Parnasree → Airport Gate 3 (2)</a><a class="rel-chip" href="../bus-time-table/garia-to-barasat">Garia → Barasat (2)</a><a class="rel-chip" href="../bus-time-table/garia-to-barasat-champadali-more">Garia → Barasat Champadali More (2)</a><a class="rel-chip" href="../bus-time-table/barasat-champadali-more-to-santragachi" rel="nofollow">Barasat Champadali More → Santragachi (2)</a><a class="rel-chip" href="../bus-time-table/garia-to-belur-math" rel="nofollow">Garia → Belur Math (2)</a><a class="rel-chip" href="../bus-time-table/birati-more-to-tollygunge" rel="nofollow">Birati More → Tollygunge (2)</a><a class="rel-chip" href="../bus-time-table/dakghar-to-karunamoyee" rel="nofollow">Dakghar → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/domjur-to-new-town" rel="nofollow">Domjur → New Town (2)</a><a class="rel-chip" href="../bus-time-table/dunlop-to-new-town">Dunlop → New Town (2)</a><a class="rel-chip" href="../bus-time-table/rajchandrapur-to-garia" rel="nofollow">Rajchandrapur → Garia (2)</a><a class="rel-chip" href="../bus-time-table/santragachi-to-habra">Santragachi → Habra (2)</a><a class="rel-chip" href="../bus-time-table/haridebpur-to-new-town" rel="nofollow">Haridebpur → New Town (2)</a><a class="rel-chip" href="../bus-time-table/naihati-municipality-to-jadavpur-8b" rel="nofollow">Naihati Municipality → Jadavpur 8B (2)</a><a class="rel-chip" href="../bus-time-table/jadavpur-8b-to-ultadanga" rel="nofollow">Jadavpur 8B → Ultadanga (2)</a><a class="rel-chip" href="../bus-time-table/joka-to-madhayamgram-kali-bari" rel="nofollow">Joka → Madhayamgram Kali bari (2)</a><a class="rel-chip" href="../bus-time-table/new-town-to-joka" rel="nofollow">New Town → Joka (2)</a><a class="rel-chip" href="../bus-time-table/piyali-to-karunamoyee" rel="nofollow">Piyali → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-tollygunge" rel="nofollow">Karunamoyee → Tollygunge (2)</a><a class="rel-chip" href="../bus-time-table/khardah-police-station-to-new-town" rel="nofollow">Khardah Police Station → New Town (2)</a><a class="rel-chip" href="../bus-time-table/kolkata-west-international-city-to-new-town" rel="nofollow">Kolkata West International City → New Town (2)</a><a class="rel-chip" href="../bus-time-table/new-town-to-tollygunge">New Town → Tollygunge (2)</a><a class="rel-chip" href="../bus-time-table/sarsuna-to-salt-lake" rel="nofollow">Sarsuna → Salt Lake (2)</a><a class="rel-chip" href="../bus-time-table/sulekha-more-to-unitech-gate-2" rel="nofollow">Sulekha More → Unitech Gate 2 (2)</a><a class="rel-chip" href="../bus-time-table/parnashri-to-sapoorji" rel="nofollow">Parnashri → Sapoorji</a><a class="rel-chip" href="../bus-time-table/garia-to-air-port" rel="nofollow">Garia → Air Port</a><a class="rel-chip" href="../bus-time-table/barasat-to-joka" rel="nofollow">Barasat → Joka</a><a class="rel-chip" href="../bus-time-table/park-circus-to-dankuni" rel="nofollow">Park Circus → Dankuni</a><a class="rel-chip" href="../bus-time-table/habra-to-garia" rel="nofollow">Habra → Garia</a><a class="rel-chip" href="../bus-time-table/barasat-ecospace-to-baruipur" rel="nofollow">Barasat/ Ecospace → Baruipur</a><a class="rel-chip" href="../bus-time-table/barasat-to-baruipur" rel="nofollow">Barasat → Baruipur</a><a class="rel-chip" href="../bus-time-table/tollygunge-to-eco-space" rel="nofollow">Tollygunge → Eco space</a><a class="rel-chip" href="../bus-time-table/kamalgazi-to-eco-space" rel="nofollow">Kamalgazi → Eco Space</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-sakuntala-park" rel="nofollow">Karunamoyee → Sakuntala Park</a><a class="rel-chip" href="../bus-time-table/ultadanga-to-eco-space" rel="nofollow">Ultadanga → Eco Space</a><a class="rel-chip" href="../bus-time-table/shapoorji-to-babughat" rel="nofollow">Shapoorji → Babughat</a><a class="rel-chip" href="../bus-time-table/danesh-shaikh-lane-to-aliah-university" rel="nofollow">Danesh Shaikh Lane → Aliah University</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-dhamakhali" rel="nofollow">Barasat Chapadali → Dhamakhali</a><a class="rel-chip" href="../bus-time-table/parnasree-to-unitech-gate-1">Parnasree → Unitech Gate 1</a><a class="rel-chip" href="../bus-time-table/andul-station-to-ecospace" rel="nofollow">Andul Station → Ecospace</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-b-garden" rel="nofollow">Barasat Chapadali → B Garden</a><a class="rel-chip" href="../bus-time-table/belurmath-to-garia-station" rel="nofollow">Belurmath → Garia Station</a><a class="rel-chip" href="../bus-time-table/dhulagarh-to-unitech-gate-1">Dhulagarh → Unitech Gate 1</a><a class="rel-chip" href="../bus-time-table/dhulagarh-to-chingrighata">Dhulagarh → Chingrighata</a></div>
+  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/amtala-to-dakshineswar">Amtala → Dakshineswar (4)</a><a class="rel-chip" href="../bus-time-table/dakshineswar-to-amtala">Dakshineswar → Amtala (4)</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-garia-bus-stand">Barasat Chapadali → Garia Bus Stand (3)</a><a class="rel-chip" href="../bus-time-table/ultadanga-to-shapoorji">Ultadanga → Shapoorji (3)</a><a class="rel-chip" href="../bus-time-table/garia-bus-stand-to-barasat-chapadali">Garia Bus Stand → Barasat Chapadali (3)</a><a class="rel-chip" href="../bus-time-table/shapoorji-to-parnasree">Shapoorji → Parnasree (3)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-haldia">Karunamoyee → Haldia (3)</a><a class="rel-chip" href="../bus-time-table/haldia-to-karunamoyee">Haldia → Karunamoyee (3)</a><a class="rel-chip" href="../bus-time-table/nabanna-to-newtown">Nabanna → Newtown (2)</a><a class="rel-chip" href="../bus-time-table/amta-to-unitech-gate-1">Amta → Unitech Gate 1 (2)</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-santragachi">Barasat Chapadali → Santragachi (2)</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-baruipur">Barasat Chapadali → Baruipur (2)</a><a class="rel-chip" href="../bus-time-table/kadamtala-to-unitech-gate-1" rel="nofollow">Kadamtala → Unitech Gate 1 (2)</a><a class="rel-chip" href="../bus-time-table/jadavpur-8b-to-karunamoyee">Jadavpur 8B → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/ultadanga-to-amity-university">Ultadanga → Amity University (2)</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-amtala" rel="nofollow">Barasat Chapadali → Amtala (2)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-dhamakhali">Esplanade → Dhamakhali (2)</a><a class="rel-chip" href="../bus-time-table/unitech-gate-1-to-amta">Unitech Gate 1 → Amta (2)</a><a class="rel-chip" href="../bus-time-table/santragachi-to-barasat-chapadali" rel="nofollow">Santragachi → Barasat Chapadali (2)</a><a class="rel-chip" href="../bus-time-table/baruipur-to-barasat-chapadali" rel="nofollow">Baruipur → Barasat Chapadali (2)</a><a class="rel-chip" href="../bus-time-table/unitech-gate-1-to-kadamtala" rel="nofollow">Unitech Gate 1 → Kadamtala (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-jadavpur-8b">Karunamoyee → Jadavpur 8B (2)</a><a class="rel-chip" href="../bus-time-table/amity-university-to-ultadanga">Amity University → Ultadanga (2)</a><a class="rel-chip" href="../bus-time-table/amtala-to-barasat-chapadali" rel="nofollow">Amtala → Barasat Chapadali (2)</a><a class="rel-chip" href="../bus-time-table/dhamakhali-to-esplanade">Dhamakhali → Esplanade (2)</a><a class="rel-chip" href="../bus-time-table/kulpi-to-newtown-shapoorji" rel="nofollow">Kulpi → Newtown (Shapoorji) (2)</a><a class="rel-chip" href="../bus-time-table/aliah-university-to-dhulagori" rel="nofollow">Aliah University → Dhulagori (2)</a><a class="rel-chip" href="../bus-time-table/chingrighata-to-dhulagori">Chingrighata → Dhulagori (2)</a><a class="rel-chip" href="../bus-time-table/moyna-checkpost-to-airport-gate-1" rel="nofollow">Moyna Checkpost → Airport Gate 1 (2)</a><a class="rel-chip" href="../bus-time-table/barasat-to-botanical-garden" rel="nofollow">Barasat → Botanical Garden (2)</a><a class="rel-chip" href="../bus-time-table/barasat-champadali-more-to-garia">Barasat Champadali More → Garia (2)</a><a class="rel-chip" href="../bus-time-table/champadali-more-to-santragachi" rel="nofollow">Champadali More → Santragachi (2)</a><a class="rel-chip" href="../bus-time-table/bantala-it-park-to-airport-gate-1" rel="nofollow">Bantala It Park → Airport Gate 1 (2)</a><a class="rel-chip" href="../bus-time-table/airport-gate-1-to-garia">Airport Gate 1 → Garia (2)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-airport-gate-1">Esplanade → Airport Gate 1 (2)</a><a class="rel-chip" href="../bus-time-table/tollygunge-to-airport-gate-1">Tollygunge → Airport Gate 1 (2)</a><a class="rel-chip" href="../bus-time-table/airport-gate-3-to-kudghat" rel="nofollow">Airport Gate 3 → Kudghat (2)</a><a class="rel-chip" href="../bus-time-table/parnasree-to-airport-gate-3" rel="nofollow">Parnasree → Airport Gate 3 (2)</a><a class="rel-chip" href="../bus-time-table/garia-to-barasat">Garia → Barasat (2)</a><a class="rel-chip" href="../bus-time-table/garia-to-barasat-champadali-more">Garia → Barasat Champadali More (2)</a><a class="rel-chip" href="../bus-time-table/barasat-champadali-more-to-santragachi">Barasat Champadali More → Santragachi (2)</a><a class="rel-chip" href="../bus-time-table/garia-to-belur-math">Garia → Belur Math (2)</a><a class="rel-chip" href="../bus-time-table/birati-more-to-tollygunge">Birati More → Tollygunge (2)</a><a class="rel-chip" href="../bus-time-table/dakghar-to-karunamoyee" rel="nofollow">Dakghar → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/domjur-to-new-town" rel="nofollow">Domjur → New Town (2)</a><a class="rel-chip" href="../bus-time-table/dunlop-to-new-town">Dunlop → New Town (2)</a><a class="rel-chip" href="../bus-time-table/rajchandrapur-to-garia" rel="nofollow">Rajchandrapur → Garia (2)</a><a class="rel-chip" href="../bus-time-table/santragachi-to-habra">Santragachi → Habra (2)</a><a class="rel-chip" href="../bus-time-table/haridebpur-to-new-town" rel="nofollow">Haridebpur → New Town (2)</a><a class="rel-chip" href="../bus-time-table/naihati-municipality-to-jadavpur-8b" rel="nofollow">Naihati Municipality → Jadavpur 8B (2)</a><a class="rel-chip" href="../bus-time-table/jadavpur-8b-to-ultadanga">Jadavpur 8B → Ultadanga (2)</a><a class="rel-chip" href="../bus-time-table/joka-to-madhayamgram-kali-bari" rel="nofollow">Joka → Madhayamgram Kali bari (2)</a><a class="rel-chip" href="../bus-time-table/new-town-to-joka" rel="nofollow">New Town → Joka (2)</a><a class="rel-chip" href="../bus-time-table/piyali-to-karunamoyee" rel="nofollow">Piyali → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-tollygunge">Karunamoyee → Tollygunge (2)</a><a class="rel-chip" href="../bus-time-table/khardah-police-station-to-new-town" rel="nofollow">Khardah Police Station → New Town (2)</a><a class="rel-chip" href="../bus-time-table/kolkata-west-international-city-to-new-town" rel="nofollow">Kolkata West International City → New Town (2)</a><a class="rel-chip" href="../bus-time-table/new-town-to-tollygunge">New Town → Tollygunge (2)</a><a class="rel-chip" href="../bus-time-table/sarsuna-to-salt-lake" rel="nofollow">Sarsuna → Salt Lake (2)</a><a class="rel-chip" href="../bus-time-table/sulekha-more-to-unitech-gate-2" rel="nofollow">Sulekha More → Unitech Gate 2 (2)</a><a class="rel-chip" href="../bus-time-table/parnashri-to-sapoorji" rel="nofollow">Parnashri → Sapoorji</a><a class="rel-chip" href="../bus-time-table/garia-to-air-port" rel="nofollow">Garia → Air Port</a><a class="rel-chip" href="../bus-time-table/barasat-to-joka">Barasat → Joka</a><a class="rel-chip" href="../bus-time-table/park-circus-to-dankuni" rel="nofollow">Park Circus → Dankuni</a><a class="rel-chip" href="../bus-time-table/habra-to-garia" rel="nofollow">Habra → Garia</a><a class="rel-chip" href="../bus-time-table/barasat-ecospace-to-baruipur">Barasat/ Ecospace → Baruipur</a><a class="rel-chip" href="../bus-time-table/barasat-to-baruipur">Barasat → Baruipur</a><a class="rel-chip" href="../bus-time-table/tollygunge-to-eco-space" rel="nofollow">Tollygunge → Eco space</a><a class="rel-chip" href="../bus-time-table/kamalgazi-to-eco-space" rel="nofollow">Kamalgazi → Eco Space</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-sakuntala-park" rel="nofollow">Karunamoyee → Sakuntala Park</a><a class="rel-chip" href="../bus-time-table/ultadanga-to-eco-space" rel="nofollow">Ultadanga → Eco Space</a><a class="rel-chip" href="../bus-time-table/shapoorji-to-babughat" rel="nofollow">Shapoorji → Babughat</a><a class="rel-chip" href="../bus-time-table/danesh-shaikh-lane-to-aliah-university" rel="nofollow">Danesh Shaikh Lane → Aliah University</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-dhamakhali" rel="nofollow">Barasat Chapadali → Dhamakhali</a><a class="rel-chip" href="../bus-time-table/parnasree-to-unitech-gate-1">Parnasree → Unitech Gate 1</a><a class="rel-chip" href="../bus-time-table/andul-station-to-ecospace" rel="nofollow">Andul Station → Ecospace</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-b-garden" rel="nofollow">Barasat Chapadali → B Garden</a><a class="rel-chip" href="../bus-time-table/belurmath-to-garia-station" rel="nofollow">Belurmath → Garia Station</a><a class="rel-chip" href="../bus-time-table/dhulagarh-to-unitech-gate-1">Dhulagarh → Unitech Gate 1</a><a class="rel-chip" href="../bus-time-table/dhulagarh-to-chingrighata">Dhulagarh → Chingrighata</a></div>
 </section>
 <section class="seo-section">
   <a class="rel-chip" href="./">📚 Browse all stops A–Z</a>
@@ -2231,9 +2237,9 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     </div>
   </div>
 </footer>
-
+<script defer src="../js/lang.js?v=aa56435f"></script>
+<script defer src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="../js/route-slider.js?v=cf7aeeea"></script>
-<script src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="/js/cookie-consent.js?v=dcd71a76"></script>
 </body>
 </html>

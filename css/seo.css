@@ -1,7 +1,7 @@
 /* BusJatri SEO Pages v5 — matches home design system (zero blocking @import) */
 
 :root{ --bg:#f5efe1 ; --bg-alt:#ece2cb ; --surface:#fffcf4 ; --surface-2:#efe6d3 ; --ink:#211c16 ; --ink-dim:#6f6653 ; --line:rgba(33,28,22,.13) ; --line-strong:rgba(33,28,22,.24) ; --amber:#b8791f ; --amber-ink:#6b4610 ; --amber-soft:rgba(184,121,31,.14) ; --maroon:#a13b2e ; --maroon-soft:rgba(161,59,46,.13) ; --green:#3f6b42 ; --green-soft:rgba(63,107,66,.13) ; --govt:#35608a ; --govt-soft:rgba(53,96,138,.12) ; --shadow:0 10px 34px -12px rgba(33,28,22,.28) ; --shadow-sm:0 2px 12px rgba(33,28,22,.1) ; --radius-lg:20px ; --radius:14px ; --radius-sm:9px ; --font-display:'Fraunces',Georgia,serif ; --font-body:'IBM Plex Sans','IBM Plex Sans Bengali',system-ui,sans-serif ; --font-mono:'IBM Plex Mono',ui-monospace,monospace ; --panel:var(--surface-2) ; --border:var(--line) ; --border-strong:var(--line-strong) }
-body.dark{
+[data-theme="dark"],body.dark{
   --bg:#15121d;--bg-alt:#1c1826;--surface:#201c2b;--surface-2:#2a2537;
   --ink:#f1ead8;--ink-dim:#9b8e75;
   --line:rgba(241,234,216,.13);--line-strong:rgba(241,234,216,.24);
@@ -76,7 +76,7 @@ body.lang-bn .uppercase-text,body.lang-bn .lv-clock-label,body.lang-bn .eyebrow,
 .swap-btn{align-self:center;flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink-dim);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s,border-color .2s,color .2s;margin-top:14px}
 .swap-btn:hover{border-color:var(--amber);color:var(--amber);transform:rotate(180deg)}
 .via-hint{font-weight:400;color:var(--ink-dim);text-transform:none;letter-spacing:0;font-family:var(--font-body)}
-@media(max-width:639px){.swap-btn{display:none}}
+@media(max-width:639px){.search-row{flex-direction:column;align-items:stretch;gap:8px}.search-field{min-width:0}.swap-btn{margin:2px auto 0;width:34px;height:34px;transform:rotate(90deg)}.swap-btn:hover{transform:rotate(270deg)}}
 
 /* live departures */
 .lv-wrap{margin:0 0 8px;animation:fadeUp .6s .2s ease both}

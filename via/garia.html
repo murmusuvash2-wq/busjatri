@@ -19,13 +19,19 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="stylesheet" href="../css/seo.css?v=826320f7">
+<link rel="stylesheet" href="../css/seo.css?v=6eb0b97b">
 <link rel="stylesheet" href="../css/extras.css?v=c1ee1b18">
+<script>(function(){try{var t=localStorage.getItem("bj-theme")||localStorage.getItem("seo-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 <!-- Google tag (gtag.js) - GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L4E3D1YX9X"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  try{
+    var _c=localStorage.getItem('bj-consent');
+    gtag('consent','default',{analytics_storage:_c==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    if(_c==='rejected')window['ga-disable-G-L4E3D1YX9X']=true;
+  }catch(e){}
   gtag('js', new Date());
   gtag('config', 'G-L4E3D1YX9X');
 </script>
@@ -71,7 +77,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
 </div>
 <section class="seo-section">
   <h3 class="section-title">Departures at Garia</h3>
-  <div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EARLY MORNING</div><a class="bus-row" href="../bus-time-table/kolkata-to-digha">
+  <div style="display:flex;gap:8px;align-items:center;margin:8px 0 12px"><input type="search" id="viaFilter" placeholder="Filter by destination or bus..." style="flex:1;padding:10px 12px;border:1px solid var(--line-strong,#d8cfc0);border-radius:10px;background:var(--surface,#fffcf4);color:var(--ink,#211c16);font:inherit;font-size:14px"></div><div id="viaRows"><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EARLY MORNING</div><a class="bus-row" href="../bus-time-table/kolkata-to-digha">
   <div class="dep">1:30 AM<small>→ Digha</small></div>
   <div class="bmid">
     <div class="op">SBSTC Kolkata-Digha · SBSTC</div>
@@ -120,7 +126,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Garia → Solpatta</span><span>2 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../bus-time-table/garia-to-belur-math" rel="nofollow">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../bus-time-table/garia-to-belur-math">
   <div class="dep">5:00 AM<small>→ Belur Math</small></div>
   <div class="bmid">
     <div class="op">AC-50L · WBTC</div>
@@ -155,7 +161,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Garia → Bagbazar</span><span>17 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/barasat-champadali-more-to-garia" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/barasat-champadali-more-to-garia">
   <div class="dep">6:00 AM<small>→ Barasat Champadali More</small></div>
   <div class="bmid">
     <div class="op">Barasat-Garia · Private</div>
@@ -239,7 +245,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Nandigram → Garia</span><span>2 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/garia-to-belur-math" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/garia-to-belur-math">
   <div class="dep">6:44 AM<small>→ Garia</small></div>
   <div class="bmid">
     <div class="op">AC-50L · WBTC</div>
@@ -344,7 +350,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Baruipur A.C → Digha</span><span>7 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/howrah-to-garia" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/howrah-to-garia">
   <div class="dep">7:30 AM<small>→ Howrah</small></div>
   <div class="bmid">
     <div class="op">NS 5 · WBTC</div>
@@ -365,7 +371,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Airport Gate 1 → Garia</span><span>78 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/barasat-champadali-more-to-garia" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/barasat-champadali-more-to-garia">
   <div class="dep">7:38 AM<small>→ Garia</small></div>
   <div class="bmid">
     <div class="op">Barasat-Garia · Private</div>
@@ -435,7 +441,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Digha → Kolkata</span><span>13 stops</span></div>
   </div>
   <span class="badge badge-ac">AC</span>
-</a><a class="bus-row" href="../bus-time-table/howrah-to-garia" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/howrah-to-garia">
   <div class="dep">8:16 AM<small>→ Garia</small></div>
   <div class="bmid">
     <div class="op">NS 5 · WBTC</div>
@@ -561,7 +567,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Baruipur → Medinipur</span><span>18 stops</span></div>
   </div>
   <span class="badge badge-ac">AC</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">AFTERNOON</div><a class="bus-row" href="../bus-time-table/digha-to-kolkata">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">AFTERNOON</div><a class="bus-row" href="../bus-time-table/digha-to-kolkata">
   <div class="dep">12:05 PM<small>→ Kolkata</small></div>
   <div class="bmid">
     <div class="op">Santosh Bus Service Digha-Kolkata · Santosh Bus Service</div>
@@ -715,7 +721,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Digha → Kolkata</span><span>13 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EVENING</div><a class="bus-row" href="../bus-time-table/baruipur-to-siliguri">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EVENING</div><a class="bus-row" href="../bus-time-table/baruipur-to-siliguri">
   <div class="dep">5:11 PM<small>→ Siliguri</small></div>
   <div class="bmid">
     <div class="op">WBTC Baruipur-Siliguri · WBTC</div>
@@ -792,7 +798,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Digha → Kolkata</span><span>13 stops</span></div>
   </div>
   <span class="badge badge-ac">AC</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">LATE NIGHT</div><a class="bus-row" href="../bus-time-table/digha-to-garia">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">LATE NIGHT</div><a class="bus-row" href="../bus-time-table/digha-to-garia">
   <div class="dep">11:35 PM<small>→ Garia</small></div>
   <div class="bmid">
     <div class="op">SBSTC Digha-Garia Express · SBSTC</div>
@@ -890,7 +896,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Garia → Howrah</span><span>15 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/barasat-ecospace-to-baruipur" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/barasat-ecospace-to-baruipur">
   <div class="dep">Freq.<small>→ Baruipur</small></div>
   <div class="bmid">
     <div class="op">WBTC C48 · WBTC</div>
@@ -925,12 +931,12 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Sapoorjee → Joinpur</span><span>6 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a>
+</a></div><div id="viaMoreWrap" style="text-align:center;margin:12px 0"><button type="button" id="viaMoreBtn" style="background:var(--surface,#fffcf4);border:1px solid var(--amber,#b8791f);color:var(--amber-ink,#6b4610);border-radius:999px;padding:9px 18px;font:700 13px inherit;cursor:pointer;min-height:38px">Show 30 more · 92 left</button></div><script>(function(){var box=document.getElementById("viaRows"),inp=document.getElementById("viaFilter"),btn=document.getElementById("viaMoreBtn"),wrap=document.getElementById("viaMoreWrap");if(!box)return;var rows=Array.prototype.slice.call(box.querySelectorAll(".bus-row")),bkts=Array.prototype.slice.call(box.querySelectorAll(".via-bkt")),lim=30;function sync(){var q=(inp&&inp.value||"").toLowerCase().trim(),vis=0;rows.forEach(function(r){var ok=!q||r.textContent.toLowerCase().indexOf(q)>-1;var show=ok&&(q||vis<lim);r.style.display=show?"":"none";if(ok)vis++;});bkts.forEach(function(b){if(q){b.style.display="none";return;}var n=b.nextElementSibling,any=false;while(n&&!n.classList.contains("via-bkt")){if(n.classList.contains("bus-row")&&n.style.display!=="none"){any=true;break;}n=n.nextElementSibling;}b.style.display=any?"":"none";});if(wrap&&btn){if(q||lim>=rows.length){wrap.style.display="none";}else{wrap.style.display="";btn.textContent="Show 30 more · "+(rows.length-lim)+" left";}}}sync();if(inp)inp.addEventListener("input",sync);if(btn)btn.addEventListener("click",function(){lim+=30;sync();});})();</script>
   
 </section>
 <section class="seo-section">
   <h3 class="section-title">Routes via Garia</h3>
-  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/digha-to-kolkata">Digha → Kolkata (13)</a><a class="rel-chip" href="../bus-time-table/garia-to-digha">Garia → Digha (10)</a><a class="rel-chip" href="../bus-time-table/digha-to-garia">Digha → Garia (10)</a><a class="rel-chip" href="../bus-time-table/kolkata-to-digha">Kolkata → Digha (8)</a><a class="rel-chip" href="../bus-time-table/garia-to-howrah">Garia → Howrah (4)</a><a class="rel-chip" href="../bus-time-table/midnapore-to-garia">Midnapore → Garia (4)</a><a class="rel-chip" href="../bus-time-table/egra-to-garia">Egra → Garia (3)</a><a class="rel-chip" href="../bus-time-table/digha-to-baruipur">Digha → Baruipur (3)</a><a class="rel-chip" href="../bus-time-table/baruipur-to-digha">Baruipur → Digha (3)</a><a class="rel-chip" href="../bus-time-table/jhargram-to-garia">Jhargram → Garia (3)</a><a class="rel-chip" href="../bus-time-table/garia-to-egra">Garia → Egra (3)</a><a class="rel-chip" href="../bus-time-table/baruipur-to-tarapith">Baruipur → Tarapith (3)</a><a class="rel-chip" href="../bus-time-table/garia-to-nabanna">Garia → Nabanna (2)</a><a class="rel-chip" href="../bus-time-table/garia-to-rampurhat">Garia → Rampurhat (2)</a><a class="rel-chip" href="../bus-time-table/garia-to-midnapore" rel="nofollow">Garia → Midnapore (2)</a><a class="rel-chip" href="../bus-time-table/rampurhat-to-garia">Rampurhat → Garia (2)</a><a class="rel-chip" href="../bus-time-table/garia-to-solpatta">Garia → Solpatta (2)</a><a class="rel-chip" href="../bus-time-table/baruipur-to-siliguri">Baruipur → Siliguri (2)</a><a class="rel-chip" href="../bus-time-table/medinipur-to-baruipur" rel="nofollow">Medinipur → Baruipur (2)</a><a class="rel-chip" href="../bus-time-table/baruipur-to-medinipur" rel="nofollow">Baruipur → Medinipur (2)</a><a class="rel-chip" href="../bus-time-table/barasat-champadali-more-to-garia" rel="nofollow">Barasat Champadali More → Garia (2)</a><a class="rel-chip" href="../bus-time-table/airport-gate-1-to-garia">Airport Gate 1 → Garia (2)</a><a class="rel-chip" href="../bus-time-table/garia-to-bagbazar">Garia → Bagbazar (2)</a><a class="rel-chip" href="../bus-time-table/garia-to-barasat">Garia → Barasat (2)</a><a class="rel-chip" href="../bus-time-table/garia-to-barasat-champadali-more">Garia → Barasat Champadali More (2)</a><a class="rel-chip" href="../bus-time-table/garia-to-belur-math" rel="nofollow">Garia → Belur Math (2)</a><a class="rel-chip" href="../bus-time-table/botanical-garden-to-garia" rel="nofollow">Botanical Garden → Garia (2)</a><a class="rel-chip" href="../bus-time-table/dakshineswar-to-padmapukur" rel="nofollow">Dakshineswar → Padmapukur (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-garia" rel="nofollow">Howrah → Garia (2)</a><a class="rel-chip" href="../bus-time-table/kolkata-west-international-city-to-garia" rel="nofollow">Kolkata West International City → Garia (2)</a><a class="rel-chip" href="../bus-time-table/rajchandrapur-to-garia" rel="nofollow">Rajchandrapur → Garia (2)</a><a class="rel-chip" href="../bus-time-table/santragachi-to-garia">Santragachi → Garia (2)</a><a class="rel-chip" href="../bus-time-table/garia-to-air-port" rel="nofollow">Garia → Air Port</a><a class="rel-chip" href="../bus-time-table/barasat-ecospace-to-baruipur" rel="nofollow">Barasat/ Ecospace → Baruipur</a><a class="rel-chip" href="../bus-time-table/garia-to-baghbazar" rel="nofollow">Garia → Baghbazar</a><a class="rel-chip" href="../bus-time-table/digha-to-garia-a-c" rel="nofollow">Digha → Garia A.C</a><a class="rel-chip" href="../bus-time-table/garia-a-c-to-digha" rel="nofollow">Garia A.C → Digha</a><a class="rel-chip" href="../bus-time-table/digha-to-baruipur-a-c" rel="nofollow">Digha → Baruipur A.C</a><a class="rel-chip" href="../bus-time-table/baruipur-a-c-to-digha" rel="nofollow">Baruipur A.C → Digha</a><a class="rel-chip" href="../bus-time-table/garia-to-jhargram" rel="nofollow">Garia → Jhargram</a><a class="rel-chip" href="../bus-time-table/nandigram-to-garia" rel="nofollow">Nandigram → Garia</a><a class="rel-chip" href="../bus-time-table/jhargram-to-kolkata">Jhargram → Kolkata</a><a class="rel-chip" href="../bus-time-table/pingla-to-garia" rel="nofollow">Pingla → Garia</a><a class="rel-chip" href="../bus-time-table/sapoorjee-to-joinpur" rel="nofollow">Sapoorjee → Joinpur</a><a class="rel-chip" href="../bus-time-table/tarapith-to-baruipur" rel="nofollow">Tarapith → Baruipur</a><a class="rel-chip" href="../bus-time-table/baruipur-to-barasat">Baruipur → Barasat</a><a class="rel-chip" href="../bus-time-table/nayabad-to-howrah">Nayabad → Howrah</a></div>
+  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/digha-to-kolkata">Digha → Kolkata (13)</a><a class="rel-chip" href="../bus-time-table/garia-to-digha">Garia → Digha (10)</a><a class="rel-chip" href="../bus-time-table/digha-to-garia">Digha → Garia (10)</a><a class="rel-chip" href="../bus-time-table/kolkata-to-digha">Kolkata → Digha (8)</a><a class="rel-chip" href="../bus-time-table/garia-to-howrah">Garia → Howrah (4)</a><a class="rel-chip" href="../bus-time-table/midnapore-to-garia">Midnapore → Garia (4)</a><a class="rel-chip" href="../bus-time-table/egra-to-garia">Egra → Garia (3)</a><a class="rel-chip" href="../bus-time-table/digha-to-baruipur">Digha → Baruipur (3)</a><a class="rel-chip" href="../bus-time-table/baruipur-to-digha">Baruipur → Digha (3)</a><a class="rel-chip" href="../bus-time-table/jhargram-to-garia">Jhargram → Garia (3)</a><a class="rel-chip" href="../bus-time-table/garia-to-egra">Garia → Egra (3)</a><a class="rel-chip" href="../bus-time-table/baruipur-to-tarapith">Baruipur → Tarapith (3)</a><a class="rel-chip" href="../bus-time-table/garia-to-nabanna">Garia → Nabanna (2)</a><a class="rel-chip" href="../bus-time-table/garia-to-rampurhat">Garia → Rampurhat (2)</a><a class="rel-chip" href="../bus-time-table/garia-to-midnapore" rel="nofollow">Garia → Midnapore (2)</a><a class="rel-chip" href="../bus-time-table/rampurhat-to-garia">Rampurhat → Garia (2)</a><a class="rel-chip" href="../bus-time-table/garia-to-solpatta">Garia → Solpatta (2)</a><a class="rel-chip" href="../bus-time-table/baruipur-to-siliguri">Baruipur → Siliguri (2)</a><a class="rel-chip" href="../bus-time-table/medinipur-to-baruipur" rel="nofollow">Medinipur → Baruipur (2)</a><a class="rel-chip" href="../bus-time-table/baruipur-to-medinipur" rel="nofollow">Baruipur → Medinipur (2)</a><a class="rel-chip" href="../bus-time-table/barasat-champadali-more-to-garia">Barasat Champadali More → Garia (2)</a><a class="rel-chip" href="../bus-time-table/airport-gate-1-to-garia">Airport Gate 1 → Garia (2)</a><a class="rel-chip" href="../bus-time-table/garia-to-bagbazar">Garia → Bagbazar (2)</a><a class="rel-chip" href="../bus-time-table/garia-to-barasat">Garia → Barasat (2)</a><a class="rel-chip" href="../bus-time-table/garia-to-barasat-champadali-more">Garia → Barasat Champadali More (2)</a><a class="rel-chip" href="../bus-time-table/garia-to-belur-math">Garia → Belur Math (2)</a><a class="rel-chip" href="../bus-time-table/botanical-garden-to-garia" rel="nofollow">Botanical Garden → Garia (2)</a><a class="rel-chip" href="../bus-time-table/dakshineswar-to-padmapukur" rel="nofollow">Dakshineswar → Padmapukur (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-garia">Howrah → Garia (2)</a><a class="rel-chip" href="../bus-time-table/kolkata-west-international-city-to-garia" rel="nofollow">Kolkata West International City → Garia (2)</a><a class="rel-chip" href="../bus-time-table/rajchandrapur-to-garia" rel="nofollow">Rajchandrapur → Garia (2)</a><a class="rel-chip" href="../bus-time-table/santragachi-to-garia">Santragachi → Garia (2)</a><a class="rel-chip" href="../bus-time-table/garia-to-air-port" rel="nofollow">Garia → Air Port</a><a class="rel-chip" href="../bus-time-table/barasat-ecospace-to-baruipur">Barasat/ Ecospace → Baruipur</a><a class="rel-chip" href="../bus-time-table/garia-to-baghbazar" rel="nofollow">Garia → Baghbazar</a><a class="rel-chip" href="../bus-time-table/digha-to-garia-a-c" rel="nofollow">Digha → Garia A.C</a><a class="rel-chip" href="../bus-time-table/garia-a-c-to-digha" rel="nofollow">Garia A.C → Digha</a><a class="rel-chip" href="../bus-time-table/digha-to-baruipur-a-c" rel="nofollow">Digha → Baruipur A.C</a><a class="rel-chip" href="../bus-time-table/baruipur-a-c-to-digha" rel="nofollow">Baruipur A.C → Digha</a><a class="rel-chip" href="../bus-time-table/garia-to-jhargram" rel="nofollow">Garia → Jhargram</a><a class="rel-chip" href="../bus-time-table/nandigram-to-garia" rel="nofollow">Nandigram → Garia</a><a class="rel-chip" href="../bus-time-table/jhargram-to-kolkata">Jhargram → Kolkata</a><a class="rel-chip" href="../bus-time-table/pingla-to-garia" rel="nofollow">Pingla → Garia</a><a class="rel-chip" href="../bus-time-table/sapoorjee-to-joinpur" rel="nofollow">Sapoorjee → Joinpur</a><a class="rel-chip" href="../bus-time-table/tarapith-to-baruipur" rel="nofollow">Tarapith → Baruipur</a><a class="rel-chip" href="../bus-time-table/baruipur-to-barasat">Baruipur → Barasat</a><a class="rel-chip" href="../bus-time-table/nayabad-to-howrah">Nayabad → Howrah</a></div>
 </section>
 <section class="seo-section">
   <a class="rel-chip" href="./">📚 Browse all stops A–Z</a>
@@ -957,9 +963,9 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     </div>
   </div>
 </footer>
-
+<script defer src="../js/lang.js?v=aa56435f"></script>
+<script defer src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="../js/route-slider.js?v=cf7aeeea"></script>
-<script src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="/js/cookie-consent.js?v=dcd71a76"></script>
 </body>
 </html>

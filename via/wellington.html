@@ -19,13 +19,19 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="stylesheet" href="../css/seo.css?v=826320f7">
+<link rel="stylesheet" href="../css/seo.css?v=6eb0b97b">
 <link rel="stylesheet" href="../css/extras.css?v=c1ee1b18">
+<script>(function(){try{var t=localStorage.getItem("bj-theme")||localStorage.getItem("seo-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 <!-- Google tag (gtag.js) - GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L4E3D1YX9X"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  try{
+    var _c=localStorage.getItem('bj-consent');
+    gtag('consent','default',{analytics_storage:_c==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    if(_c==='rejected')window['ga-disable-G-L4E3D1YX9X']=true;
+  }catch(e){}
   gtag('js', new Date());
   gtag('config', 'G-L4E3D1YX9X');
 </script>
@@ -71,7 +77,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
 </div>
 <section class="seo-section">
   <h3 class="section-title">Departures at Wellington</h3>
-  <div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../bus-time-table/esplanade-to-kachua" rel="nofollow">
+  <div style="display:flex;gap:8px;align-items:center;margin:8px 0 12px"><input type="search" id="viaFilter" placeholder="Filter by destination or bus..." style="flex:1;padding:10px 12px;border:1px solid var(--line-strong,#d8cfc0);border-radius:10px;background:var(--surface,#fffcf4);color:var(--ink,#211c16);font:inherit;font-size:14px"></div><div id="viaRows"><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../bus-time-table/esplanade-to-kachua" rel="nofollow">
   <div class="dep">6:02 AM<small>→ Kachua</small></div>
   <div class="bmid">
     <div class="op">D-29 · WBTC</div>
@@ -120,7 +126,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Rajabazar → Amtala</span><span>26 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/badartala-to-rajabazar" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/badartala-to-rajabazar">
   <div class="dep">Freq.<small>→ Rajabazar</small></div>
   <div class="bmid">
     <div class="op">12 · Private</div>
@@ -218,7 +224,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Baruipur → Babughat</span><span>27 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/babughat-to-baruipur" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/babughat-to-baruipur">
   <div class="dep">Freq.<small>→ Baruipur</small></div>
   <div class="bmid">
     <div class="op">218 · Private</div>
@@ -365,7 +371,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Dumdum Canton → Babughat</span><span>19 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/babughat-to-dumdum-canton" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/babughat-to-dumdum-canton">
   <div class="dep">Freq.<small>→ Dumdum Canton</small></div>
   <div class="bmid">
     <div class="op">30D · Private</div>
@@ -512,7 +518,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Madhyamgram → Babughat</span><span>25 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/babughat-to-madhyamgram" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/babughat-to-madhyamgram">
   <div class="dep">Freq.<small>→ Madhyamgram</small></div>
   <div class="bmid">
     <div class="op">79D · Private</div>
@@ -596,7 +602,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Rajabazar → Nabanna</span><span>12 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/nabanna-to-rajabazar" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/nabanna-to-rajabazar">
   <div class="dep">Freq.<small>→ Rajabazar</small></div>
   <div class="bmid">
     <div class="op">C-39 · WBTC</div>
@@ -652,7 +658,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Barasat Chapadali → Santragachi</span><span>36 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/santragachi-to-barasat-chapadali">
+</a><a class="bus-row" href="../bus-time-table/santragachi-to-barasat-chapadali" rel="nofollow">
   <div class="dep">Freq.<small>→ Barasat Chapadali</small></div>
   <div class="bmid">
     <div class="op">DN-17 · WBTC</div>
@@ -673,7 +679,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Sealdah → Dhulagarh</span><span>21 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/dumdum-cantonment-to-esplanade" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/dumdum-cantonment-to-esplanade">
   <div class="dep">Freq.<small>→ Esplanade</small></div>
   <div class="bmid">
     <div class="op">Dumdum Cantonment Esplanade Mini · Private</div>
@@ -708,7 +714,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Golf Green → Howrah Station</span><span>20 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/howrah-maidan-to-park-circus" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/howrah-maidan-to-park-circus">
   <div class="dep">Freq.<small>→ Park Circus</small></div>
   <div class="bmid">
     <div class="op">Howrah Maidan Park Circus Mini · Mini Bus</div>
@@ -855,21 +861,21 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Nabanna → Sector V</span><span>16 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-nabanna" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-nabanna">
   <div class="dep">Freq.<small>→ Nabanna</small></div>
   <div class="bmid">
     <div class="op">S-12N/A · WBTC</div>
     <div class="mrow"><span>Karunamoyee → Nabanna</span><span>15 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/nabanna-to-karunamoyee">
+</a><a class="bus-row" href="../bus-time-table/nabanna-to-karunamoyee" rel="nofollow">
   <div class="dep">Freq.<small>→ Karunamoyee</small></div>
   <div class="bmid">
     <div class="op">S-12N/A · WBTC</div>
     <div class="mrow"><span>Nabanna → Karunamoyee</span><span>15 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-thakurpukur" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-thakurpukur">
   <div class="dep">Freq.<small>→ Thakurpukur</small></div>
   <div class="bmid">
     <div class="op">S-16 · WBTC</div>
@@ -1037,12 +1043,12 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Tangra → Howrah Station</span><span>11 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a>
+</a></div><div id="viaMoreWrap" style="text-align:center;margin:12px 0"><button type="button" id="viaMoreBtn" style="background:var(--surface,#fffcf4);border:1px solid var(--amber,#b8791f);color:var(--amber-ink,#6b4610);border-radius:999px;padding:9px 18px;font:700 13px inherit;cursor:pointer;min-height:38px">Show 30 more · 108 left</button></div><script>(function(){var box=document.getElementById("viaRows"),inp=document.getElementById("viaFilter"),btn=document.getElementById("viaMoreBtn"),wrap=document.getElementById("viaMoreWrap");if(!box)return;var rows=Array.prototype.slice.call(box.querySelectorAll(".bus-row")),bkts=Array.prototype.slice.call(box.querySelectorAll(".via-bkt")),lim=30;function sync(){var q=(inp&&inp.value||"").toLowerCase().trim(),vis=0;rows.forEach(function(r){var ok=!q||r.textContent.toLowerCase().indexOf(q)>-1;var show=ok&&(q||vis<lim);r.style.display=show?"":"none";if(ok)vis++;});bkts.forEach(function(b){if(q){b.style.display="none";return;}var n=b.nextElementSibling,any=false;while(n&&!n.classList.contains("via-bkt")){if(n.classList.contains("bus-row")&&n.style.display!=="none"){any=true;break;}n=n.nextElementSibling;}b.style.display=any?"":"none";});if(wrap&&btn){if(q||lim>=rows.length){wrap.style.display="none";}else{wrap.style.display="";btn.textContent="Show 30 more · "+(rows.length-lim)+" left";}}}sync();if(inp)inp.addEventListener("input",sync);if(btn)btn.addEventListener("click",function(){lim+=30;sync();});})();</script>
   
 </section>
 <section class="seo-section">
   <h3 class="section-title">Routes via Wellington</h3>
-  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/amtala-to-rajabazar" rel="nofollow">Amtala → Rajabazar (2)</a><a class="rel-chip" href="../bus-time-table/basirhat-to-esplanade">Basirhat → Esplanade (2)</a><a class="rel-chip" href="../bus-time-table/kamalgazi-to-howrah-station">Kamalgazi → Howrah Station (2)</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-basanti">Howrah Station → Basanti (2)</a><a class="rel-chip" href="../bus-time-table/basanti-to-howrah-station">Basanti → Howrah Station (2)</a><a class="rel-chip" href="../bus-time-table/babughat-to-beraberi">Babughat → Beraberi (2)</a><a class="rel-chip" href="../bus-time-table/rajabazar-to-amtala" rel="nofollow">Rajabazar → Amtala (2)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-basirhat">Esplanade → Basirhat (2)</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-kamalgazi">Howrah Station → Kamalgazi (2)</a><a class="rel-chip" href="../bus-time-table/anandapur-to-nager-bazar" rel="nofollow">Anandapur → Nager Bazar</a><a class="rel-chip" href="../bus-time-table/sakher-bazar-to-milk-colony" rel="nofollow">Sakher Bazar → Milk Colony</a><a class="rel-chip" href="../bus-time-table/badartala-to-rajabazar" rel="nofollow">Badartala → Rajabazar</a><a class="rel-chip" href="../bus-time-table/topsia-to-bandha-ghat">Topsia → Bandha Ghat</a><a class="rel-chip" href="../bus-time-table/mukundapur-to-howrah-fire-station" rel="nofollow">Mukundapur → Howrah Fire Station</a><a class="rel-chip" href="../bus-time-table/gouripur-to-babughat" rel="nofollow">Gouripur → Babughat</a><a class="rel-chip" href="../bus-time-table/hatiara-to-babughat">Hatiara → Babughat</a><a class="rel-chip" href="../bus-time-table/dumdum-canton-to-babughat" rel="nofollow">Dumdum Canton → Babughat</a><a class="rel-chip" href="../bus-time-table/dunlop-to-esplanade">Dunlop → Esplanade</a><a class="rel-chip" href="../bus-time-table/noapara-to-esplanade" rel="nofollow">Noapara → Esplanade</a><a class="rel-chip" href="../bus-time-table/picnic-garden-to-high-court" rel="nofollow">Picnic Garden → High Court</a><a class="rel-chip" href="../bus-time-table/airport-gate-1-to-esplanade">Airport Gate 1 → Esplanade</a><a class="rel-chip" href="../bus-time-table/jagardanga-to-esplanade" rel="nofollow">Jagardanga → Esplanade</a><a class="rel-chip" href="../bus-time-table/moonbeam-to-esplanade" rel="nofollow">Moonbeam → Esplanade</a><a class="rel-chip" href="../bus-time-table/rahara-bazar-to-babughat" rel="nofollow">Rahara Bazar → Babughat</a><a class="rel-chip" href="../bus-time-table/mohishpota-to-babughat" rel="nofollow">Mohishpota → Babughat</a><a class="rel-chip" href="../bus-time-table/madhyamgram-to-babughat" rel="nofollow">Madhyamgram → Babughat</a><a class="rel-chip" href="../bus-time-table/bansdroni-to-babughat">Bansdroni → Babughat</a><a class="rel-chip" href="../bus-time-table/ghatakpukur-to-babughat" rel="nofollow">Ghatakpukur → Babughat</a><a class="rel-chip" href="../bus-time-table/beraberi-to-babughat">Beraberi → Babughat</a><a class="rel-chip" href="../bus-time-table/derozio-college-to-babughat" rel="nofollow">Derozio College → Babughat</a><a class="rel-chip" href="../bus-time-table/baruipur-to-babughat" rel="nofollow">Baruipur → Babughat</a><a class="rel-chip" href="../bus-time-table/alipore-zoo-to-agarpara-station" rel="nofollow">Alipore Zoo → Agarpara Station</a><a class="rel-chip" href="../bus-time-table/bikash-bhawan-to-babughat" rel="nofollow">Bikash Bhawan → Babughat</a><a class="rel-chip" href="../bus-time-table/shapoorji-to-babughat" rel="nofollow">Shapoorji → Babughat</a><a class="rel-chip" href="../bus-time-table/unitech-gate-1-to-alipore-zoo" rel="nofollow">Unitech Gate 1 → Alipore Zoo</a><a class="rel-chip" href="../bus-time-table/kasba-rathtala-to-howrah-station" rel="nofollow">Kasba Rathtala → Howrah Station</a><a class="rel-chip" href="../bus-time-table/golf-green-to-howrah-station" rel="nofollow">Golf Green → Howrah Station</a><a class="rel-chip" href="../bus-time-table/tangra-to-howrah-station" rel="nofollow">Tangra → Howrah Station</a><a class="rel-chip" href="../bus-time-table/mathpukur-to-howrah-station" rel="nofollow">Mathpukur → Howrah Station</a><a class="rel-chip" href="../bus-time-table/saltlake-to-bbd-bag" rel="nofollow">Saltlake → BBD Bag</a><a class="rel-chip" href="../bus-time-table/bankra-bazar-to-park-circus" rel="nofollow">Bankra Bazar → Park Circus</a><a class="rel-chip" href="../bus-time-table/howrah-maidan-to-park-circus" rel="nofollow">Howrah Maidan → Park Circus</a><a class="rel-chip" href="../bus-time-table/alipore-zoo-to-sonakhali" rel="nofollow">Alipore Zoo → Sonakhali</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-santragachi">Barasat Chapadali → Santragachi</a><a class="rel-chip" href="../bus-time-table/bargachia-to-sealdah" rel="nofollow">Bargachia → Sealdah</a><a class="rel-chip" href="../bus-time-table/dhulagarh-to-sealdah">Dhulagarh → Sealdah</a><a class="rel-chip" href="../bus-time-table/shalimar-station-to-shapoorji" rel="nofollow">Shalimar Station → Shapoorji</a><a class="rel-chip" href="../bus-time-table/muchighata-to-karunamoyee" rel="nofollow">Muchighata → Karunamoyee</a><a class="rel-chip" href="../bus-time-table/rajarhat-to-nabanna" rel="nofollow">Rajarhat → Nabanna</a><a class="rel-chip" href="../bus-time-table/newtown-to-howrah-station" rel="nofollow">Newtown → Howrah Station</a><a class="rel-chip" href="../bus-time-table/aliah-university-to-howrah-station" rel="nofollow">Aliah University → Howrah Station</a><a class="rel-chip" href="../bus-time-table/sector-v-to-nabanna" rel="nofollow">Sector V → Nabanna</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-nabanna" rel="nofollow">Karunamoyee → Nabanna</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-thakurpukur" rel="nofollow">Karunamoyee → Thakurpukur</a><a class="rel-chip" href="../bus-time-table/rajabazar-to-khudiram-park" rel="nofollow">Rajabazar → Khudiram Park</a><a class="rel-chip" href="../bus-time-table/dumdum-cantonment-to-esplanade" rel="nofollow">Dumdum Cantonment → Esplanade</a><a class="rel-chip" href="../bus-time-table/ramnagar-to-karunamoyee">Ramnagar → Karunamoyee</a><a class="rel-chip" href="../bus-time-table/patuli-to-nabanna">Patuli → Nabanna</a><a class="rel-chip" href="../bus-time-table/shakuntala-park-to-bagbazar" rel="nofollow">Shakuntala Park → Bagbazar</a><a class="rel-chip" href="../bus-time-table/sealdah-to-sankrail" rel="nofollow">Sealdah → Sankrail</a><a class="rel-chip" href="../bus-time-table/gadkhali-to-howrah-station" rel="nofollow">Gadkhali → Howrah Station</a><a class="rel-chip" href="../bus-time-table/belgachia-to-santragachi" rel="nofollow">Belgachia → Santragachi</a><a class="rel-chip" href="../bus-time-table/baruipur-to-howrah-station" rel="nofollow">Baruipur → Howrah Station</a><a class="rel-chip" href="../bus-time-table/rajabazar-to-nabanna" rel="nofollow">Rajabazar → Nabanna</a><a class="rel-chip" href="../bus-time-table/esplanade-to-nazat" rel="nofollow">Esplanade → Nazat</a><a class="rel-chip" href="../bus-time-table/esplanade-to-chakla" rel="nofollow">Esplanade → Chakla</a><a class="rel-chip" href="../bus-time-table/esplanade-to-dhamakhali">Esplanade → Dhamakhali</a><a class="rel-chip" href="../bus-time-table/dhulagarh-to-sinthi">Dhulagarh → Sinthi</a><a class="rel-chip" href="../bus-time-table/nager-bazar-to-anandapur" rel="nofollow">Nager Bazar → Anandapur</a><a class="rel-chip" href="../bus-time-table/milk-colony-to-sakher-bazar" rel="nofollow">Milk Colony → Sakher Bazar</a><a class="rel-chip" href="../bus-time-table/rajabazar-to-badartala" rel="nofollow">Rajabazar → Badartala</a><a class="rel-chip" href="../bus-time-table/bandha-ghat-to-topsia">Bandha Ghat → Topsia</a><a class="rel-chip" href="../bus-time-table/howrah-fire-station-to-mukundapur" rel="nofollow">Howrah Fire Station → Mukundapur</a><a class="rel-chip" href="../bus-time-table/babughat-to-gouripur" rel="nofollow">Babughat → Gouripur</a><a class="rel-chip" href="../bus-time-table/babughat-to-hatiara">Babughat → Hatiara</a><a class="rel-chip" href="../bus-time-table/babughat-to-dumdum-canton" rel="nofollow">Babughat → Dumdum Canton</a><a class="rel-chip" href="../bus-time-table/esplanade-to-noapara" rel="nofollow">Esplanade → Noapara</a><a class="rel-chip" href="../bus-time-table/high-court-to-picnic-garden" rel="nofollow">High Court → Picnic Garden</a><a class="rel-chip" href="../bus-time-table/esplanade-to-airport-gate-1">Esplanade → Airport Gate 1</a><a class="rel-chip" href="../bus-time-table/esplanade-to-jagardanga" rel="nofollow">Esplanade → Jagardanga</a></div>
+  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/amtala-to-rajabazar" rel="nofollow">Amtala → Rajabazar (2)</a><a class="rel-chip" href="../bus-time-table/basirhat-to-esplanade">Basirhat → Esplanade (2)</a><a class="rel-chip" href="../bus-time-table/kamalgazi-to-howrah-station">Kamalgazi → Howrah Station (2)</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-basanti">Howrah Station → Basanti (2)</a><a class="rel-chip" href="../bus-time-table/basanti-to-howrah-station">Basanti → Howrah Station (2)</a><a class="rel-chip" href="../bus-time-table/babughat-to-beraberi">Babughat → Beraberi (2)</a><a class="rel-chip" href="../bus-time-table/rajabazar-to-amtala" rel="nofollow">Rajabazar → Amtala (2)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-basirhat">Esplanade → Basirhat (2)</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-kamalgazi">Howrah Station → Kamalgazi (2)</a><a class="rel-chip" href="../bus-time-table/anandapur-to-nager-bazar" rel="nofollow">Anandapur → Nager Bazar</a><a class="rel-chip" href="../bus-time-table/sakher-bazar-to-milk-colony" rel="nofollow">Sakher Bazar → Milk Colony</a><a class="rel-chip" href="../bus-time-table/badartala-to-rajabazar">Badartala → Rajabazar</a><a class="rel-chip" href="../bus-time-table/topsia-to-bandha-ghat">Topsia → Bandha Ghat</a><a class="rel-chip" href="../bus-time-table/mukundapur-to-howrah-fire-station" rel="nofollow">Mukundapur → Howrah Fire Station</a><a class="rel-chip" href="../bus-time-table/gouripur-to-babughat" rel="nofollow">Gouripur → Babughat</a><a class="rel-chip" href="../bus-time-table/hatiara-to-babughat">Hatiara → Babughat</a><a class="rel-chip" href="../bus-time-table/dumdum-canton-to-babughat" rel="nofollow">Dumdum Canton → Babughat</a><a class="rel-chip" href="../bus-time-table/dunlop-to-esplanade">Dunlop → Esplanade</a><a class="rel-chip" href="../bus-time-table/noapara-to-esplanade" rel="nofollow">Noapara → Esplanade</a><a class="rel-chip" href="../bus-time-table/picnic-garden-to-high-court" rel="nofollow">Picnic Garden → High Court</a><a class="rel-chip" href="../bus-time-table/airport-gate-1-to-esplanade">Airport Gate 1 → Esplanade</a><a class="rel-chip" href="../bus-time-table/jagardanga-to-esplanade" rel="nofollow">Jagardanga → Esplanade</a><a class="rel-chip" href="../bus-time-table/moonbeam-to-esplanade" rel="nofollow">Moonbeam → Esplanade</a><a class="rel-chip" href="../bus-time-table/rahara-bazar-to-babughat" rel="nofollow">Rahara Bazar → Babughat</a><a class="rel-chip" href="../bus-time-table/mohishpota-to-babughat" rel="nofollow">Mohishpota → Babughat</a><a class="rel-chip" href="../bus-time-table/madhyamgram-to-babughat" rel="nofollow">Madhyamgram → Babughat</a><a class="rel-chip" href="../bus-time-table/bansdroni-to-babughat">Bansdroni → Babughat</a><a class="rel-chip" href="../bus-time-table/ghatakpukur-to-babughat" rel="nofollow">Ghatakpukur → Babughat</a><a class="rel-chip" href="../bus-time-table/beraberi-to-babughat">Beraberi → Babughat</a><a class="rel-chip" href="../bus-time-table/derozio-college-to-babughat" rel="nofollow">Derozio College → Babughat</a><a class="rel-chip" href="../bus-time-table/baruipur-to-babughat" rel="nofollow">Baruipur → Babughat</a><a class="rel-chip" href="../bus-time-table/alipore-zoo-to-agarpara-station" rel="nofollow">Alipore Zoo → Agarpara Station</a><a class="rel-chip" href="../bus-time-table/bikash-bhawan-to-babughat" rel="nofollow">Bikash Bhawan → Babughat</a><a class="rel-chip" href="../bus-time-table/shapoorji-to-babughat" rel="nofollow">Shapoorji → Babughat</a><a class="rel-chip" href="../bus-time-table/unitech-gate-1-to-alipore-zoo" rel="nofollow">Unitech Gate 1 → Alipore Zoo</a><a class="rel-chip" href="../bus-time-table/kasba-rathtala-to-howrah-station" rel="nofollow">Kasba Rathtala → Howrah Station</a><a class="rel-chip" href="../bus-time-table/golf-green-to-howrah-station" rel="nofollow">Golf Green → Howrah Station</a><a class="rel-chip" href="../bus-time-table/tangra-to-howrah-station" rel="nofollow">Tangra → Howrah Station</a><a class="rel-chip" href="../bus-time-table/mathpukur-to-howrah-station" rel="nofollow">Mathpukur → Howrah Station</a><a class="rel-chip" href="../bus-time-table/saltlake-to-bbd-bag" rel="nofollow">Saltlake → BBD Bag</a><a class="rel-chip" href="../bus-time-table/bankra-bazar-to-park-circus" rel="nofollow">Bankra Bazar → Park Circus</a><a class="rel-chip" href="../bus-time-table/howrah-maidan-to-park-circus">Howrah Maidan → Park Circus</a><a class="rel-chip" href="../bus-time-table/alipore-zoo-to-sonakhali" rel="nofollow">Alipore Zoo → Sonakhali</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-santragachi">Barasat Chapadali → Santragachi</a><a class="rel-chip" href="../bus-time-table/bargachia-to-sealdah" rel="nofollow">Bargachia → Sealdah</a><a class="rel-chip" href="../bus-time-table/dhulagarh-to-sealdah">Dhulagarh → Sealdah</a><a class="rel-chip" href="../bus-time-table/shalimar-station-to-shapoorji" rel="nofollow">Shalimar Station → Shapoorji</a><a class="rel-chip" href="../bus-time-table/muchighata-to-karunamoyee" rel="nofollow">Muchighata → Karunamoyee</a><a class="rel-chip" href="../bus-time-table/rajarhat-to-nabanna" rel="nofollow">Rajarhat → Nabanna</a><a class="rel-chip" href="../bus-time-table/newtown-to-howrah-station" rel="nofollow">Newtown → Howrah Station</a><a class="rel-chip" href="../bus-time-table/aliah-university-to-howrah-station" rel="nofollow">Aliah University → Howrah Station</a><a class="rel-chip" href="../bus-time-table/sector-v-to-nabanna" rel="nofollow">Sector V → Nabanna</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-nabanna">Karunamoyee → Nabanna</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-thakurpukur">Karunamoyee → Thakurpukur</a><a class="rel-chip" href="../bus-time-table/rajabazar-to-khudiram-park" rel="nofollow">Rajabazar → Khudiram Park</a><a class="rel-chip" href="../bus-time-table/dumdum-cantonment-to-esplanade">Dumdum Cantonment → Esplanade</a><a class="rel-chip" href="../bus-time-table/ramnagar-to-karunamoyee">Ramnagar → Karunamoyee</a><a class="rel-chip" href="../bus-time-table/patuli-to-nabanna">Patuli → Nabanna</a><a class="rel-chip" href="../bus-time-table/shakuntala-park-to-bagbazar" rel="nofollow">Shakuntala Park → Bagbazar</a><a class="rel-chip" href="../bus-time-table/sealdah-to-sankrail" rel="nofollow">Sealdah → Sankrail</a><a class="rel-chip" href="../bus-time-table/gadkhali-to-howrah-station" rel="nofollow">Gadkhali → Howrah Station</a><a class="rel-chip" href="../bus-time-table/belgachia-to-santragachi" rel="nofollow">Belgachia → Santragachi</a><a class="rel-chip" href="../bus-time-table/baruipur-to-howrah-station" rel="nofollow">Baruipur → Howrah Station</a><a class="rel-chip" href="../bus-time-table/rajabazar-to-nabanna" rel="nofollow">Rajabazar → Nabanna</a><a class="rel-chip" href="../bus-time-table/esplanade-to-nazat" rel="nofollow">Esplanade → Nazat</a><a class="rel-chip" href="../bus-time-table/esplanade-to-chakla" rel="nofollow">Esplanade → Chakla</a><a class="rel-chip" href="../bus-time-table/esplanade-to-dhamakhali">Esplanade → Dhamakhali</a><a class="rel-chip" href="../bus-time-table/dhulagarh-to-sinthi">Dhulagarh → Sinthi</a><a class="rel-chip" href="../bus-time-table/nager-bazar-to-anandapur" rel="nofollow">Nager Bazar → Anandapur</a><a class="rel-chip" href="../bus-time-table/milk-colony-to-sakher-bazar" rel="nofollow">Milk Colony → Sakher Bazar</a><a class="rel-chip" href="../bus-time-table/rajabazar-to-badartala" rel="nofollow">Rajabazar → Badartala</a><a class="rel-chip" href="../bus-time-table/bandha-ghat-to-topsia">Bandha Ghat → Topsia</a><a class="rel-chip" href="../bus-time-table/howrah-fire-station-to-mukundapur" rel="nofollow">Howrah Fire Station → Mukundapur</a><a class="rel-chip" href="../bus-time-table/babughat-to-gouripur" rel="nofollow">Babughat → Gouripur</a><a class="rel-chip" href="../bus-time-table/babughat-to-hatiara">Babughat → Hatiara</a><a class="rel-chip" href="../bus-time-table/babughat-to-dumdum-canton">Babughat → Dumdum Canton</a><a class="rel-chip" href="../bus-time-table/esplanade-to-noapara" rel="nofollow">Esplanade → Noapara</a><a class="rel-chip" href="../bus-time-table/high-court-to-picnic-garden" rel="nofollow">High Court → Picnic Garden</a><a class="rel-chip" href="../bus-time-table/esplanade-to-airport-gate-1">Esplanade → Airport Gate 1</a><a class="rel-chip" href="../bus-time-table/esplanade-to-jagardanga" rel="nofollow">Esplanade → Jagardanga</a></div>
 </section>
 <section class="seo-section">
   <a class="rel-chip" href="./">📚 Browse all stops A–Z</a>
@@ -1069,9 +1075,9 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     </div>
   </div>
 </footer>
-
+<script defer src="../js/lang.js?v=aa56435f"></script>
+<script defer src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="../js/route-slider.js?v=cf7aeeea"></script>
-<script src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="/js/cookie-consent.js?v=dcd71a76"></script>
 </body>
 </html>

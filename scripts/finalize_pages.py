@@ -23,7 +23,6 @@ def inject_once(s, marker, value):
 p = ROOT / 'index.html'
 s = p.read_text(encoding='utf-8')
 s = s.replace('Live Departures', 'Next Scheduled Departures')
-s = inject_once(s, '</main>', trust)
 s = inject_once(s, '</head>', seo_css)
 p.write_text(s, encoding='utf-8')
 
@@ -107,6 +106,42 @@ subprocess.run([sys.executable, str(ROOT / 'scripts' / 'add_related_links.py')],
 subprocess.run([sys.executable, str(ROOT / 'scripts' / 'patch_home_seo_20261009.py')], check=True)
 
 # --- Keep headers, footers, cookie-consent, clean URLs and cache-busters synced ---
+def ensure_sitewide_polish():
+    """Guarantee instant head dark-mode init, lang.js, og:image, and clean subdir links across all HTML pages."""
+    head_dark = (
+        '<script>(function(){try{var t=localStorage.getItem("bj-theme")||localStorage.getItem("seo-theme");'
+        'if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))'
+        'document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>'
+    )
+    og_tag = '<meta property="og:image" content="https://busjatri.in/og-image.png">'
+    patched = 0
+    files = list(ROOT.glob('*.html')) + list((ROOT / 'bus-time-table').glob('*.html')) + list((ROOT / 'via').glob('*.html'))
+    for f in files:
+        s = f.read_text(encoding='utf-8', errors='ignore')
+        ns = s
+        is_sub = f.parent != ROOT
+        prefix = '../' if is_sub else '/'
+        head_end = ns.find('</head>')
+        if head_end != -1:
+            head_part = ns[:head_end]
+            if not re.search(r'bj-theme|seo-theme', head_part):
+                ns = ns[:head_end] + head_dark + '\n' + ns[head_end:]
+                head_end = ns.find('</head>')
+                head_part = ns[:head_end]
+            if 'og:image' not in head_part and f.name != '404.html':
+                ns = ns[:head_end] + og_tag + '\n' + ns[head_end:]
+        if 'lang.js' not in ns and 'app.bundle.js' not in ns and '</body>' in ns:
+            lang_tag = f'<script defer src="{prefix}js/lang.js"></script>\n'
+            ns = ns.replace('</body>', lang_tag + '</body>', 1)
+        if is_sub:
+            ns = ns.replace('href="index.html"', 'href="./"')
+            ns = re.sub(r'href="\.\./index\.html(?=["?])', 'href="../', ns)
+        if ns != s:
+            f.write_text(ns, encoding='utf-8')
+            patched += 1
+    print(f'sitewide polish: {patched} pages updated')
+
+ensure_sitewide_polish()
 subprocess.run([sys.executable, str(ROOT / 'scripts' / 'unify_header_20261002.py')], check=True)
 subprocess.run([sys.executable, str(ROOT / 'scripts' / 'unify_footer.py'), '--write'], check=True)
 subprocess.run([sys.executable, str(ROOT / 'scripts' / 'add_consent_banner.py'), '--write'], check=True)

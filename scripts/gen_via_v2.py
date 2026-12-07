@@ -197,7 +197,7 @@ PAGE_TMPL = """<!DOCTYPE html>
 <body>
 <header class="header">
   <div class="header-inner">
-    <a class="logo" href="../index.html">
+    <a class="logo" href="../">
       <img class="brand-logo" src="/logo.png" alt="BusJatri" style="width:30px;height:30px;border-radius:50%">
       Bus<span>Jatri</span>
     </a>
@@ -211,7 +211,7 @@ PAGE_TMPL = """<!DOCTYPE html>
   </div>
 </header>
 <div class="wrap">
-<div class="crumbs"><a href="../index.html"><span class="label-en">Home</span><span class="label-bn">হোম</span></a> › <a href="index.html"><span class="label-en">Bus Timetable</span><span class="label-bn">বাস টাইমটেবল</span></a> › <a href="@@DIRECT@@">@@O@@ → @@T@@</a> › <b>via @@V@@</b></div>
+<div class="crumbs"><a href="../"><span class="label-en">Home</span><span class="label-bn">হোম</span></a> › <a href="./"><span class="label-en">Bus Timetable</span><span class="label-bn">বাস টাইমটেবল</span></a> › <a href="@@DIRECT@@">@@O@@ → @@T@@</a> › <b>via @@V@@</b></div>
 <div class="hero">
   <h1 class="routeline">
     <span class="rnode"><span class="rdot"></span>@@O@@</span><span class="rlink"></span>

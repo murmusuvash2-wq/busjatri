@@ -19,13 +19,19 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="stylesheet" href="../css/seo.css?v=826320f7">
+<link rel="stylesheet" href="../css/seo.css?v=6eb0b97b">
 <link rel="stylesheet" href="../css/extras.css?v=c1ee1b18">
+<script>(function(){try{var t=localStorage.getItem("bj-theme")||localStorage.getItem("seo-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 <!-- Google tag (gtag.js) - GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L4E3D1YX9X"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  try{
+    var _c=localStorage.getItem('bj-consent');
+    gtag('consent','default',{analytics_storage:_c==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    if(_c==='rejected')window['ga-disable-G-L4E3D1YX9X']=true;
+  }catch(e){}
   gtag('js', new Date());
   gtag('config', 'G-L4E3D1YX9X');
 </script>
@@ -71,7 +77,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
 </div>
 <section class="seo-section">
   <h3 class="section-title">Departures at College Street</h3>
-  <div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../bus-time-table/belgachia-tram-deport-to-esplanade" rel="nofollow">
+  <div style="display:flex;gap:8px;align-items:center;margin:8px 0 12px"><input type="search" id="viaFilter" placeholder="Filter by destination or bus..." style="flex:1;padding:10px 12px;border:1px solid var(--line-strong,#d8cfc0);border-radius:10px;background:var(--surface,#fffcf4);color:var(--ink,#211c16);font:inherit;font-size:14px"></div><div id="viaRows"><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../bus-time-table/belgachia-tram-deport-to-esplanade" rel="nofollow">
   <div class="dep">7:07 AM<small>→ Belgachia Tram Deport</small></div>
   <div class="bmid">
     <div class="op">NS 13 · WBTC</div>
@@ -134,7 +140,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Howrah Station → Aquatica</span><span>19 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/parnasree-to-sealdah" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/parnasree-to-sealdah">
   <div class="dep">Freq.<small>→ Sealdah</small></div>
   <div class="bmid">
     <div class="op">13 · Private</div>
@@ -295,7 +301,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Tollygunge Metro → Rajabazar</span><span>17 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/rajabazar-to-tollygunge-metro" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/rajabazar-to-tollygunge-metro">
   <div class="dep">Freq.<small>→ Tollygunge Metro</small></div>
   <div class="bmid">
     <div class="op">47/1 · Private</div>
@@ -309,7 +315,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Howrah Maidan → Rajabazar</span><span>7 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/rajabazar-to-howrah-maidan">
+</a><a class="bus-row" href="../bus-time-table/rajabazar-to-howrah-maidan" rel="nofollow">
   <div class="dep">Freq.<small>→ Howrah Maidan</small></div>
   <div class="bmid">
     <div class="op">71 · Private</div>
@@ -400,7 +406,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Howrah Maidan → Rajabazar</span><span>7 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/rajabazar-to-howrah-maidan">
+</a><a class="bus-row" href="../bus-time-table/rajabazar-to-howrah-maidan" rel="nofollow">
   <div class="dep">Freq.<small>→ Howrah Maidan</small></div>
   <div class="bmid">
     <div class="op">MIDI1 · Private</div>
@@ -421,7 +427,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Thakurpukur → Sealdah</span><span>23 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/behala-14-no-to-kankurgachi" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/behala-14-no-to-kankurgachi">
   <div class="dep">Freq.<small>→ Kankurgachi</small></div>
   <div class="bmid">
     <div class="op">S-3B · WBTC</div>
@@ -449,12 +455,12 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Howrah Maidan → Rajabazar Tram Depot</span><span>6 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a>
+</a></div><div id="viaMoreWrap" style="text-align:center;margin:12px 0"><button type="button" id="viaMoreBtn" style="background:var(--surface,#fffcf4);border:1px solid var(--amber,#b8791f);color:var(--amber-ink,#6b4610);border-radius:999px;padding:9px 18px;font:700 13px inherit;cursor:pointer;min-height:38px">Show 30 more · 24 left</button></div><script>(function(){var box=document.getElementById("viaRows"),inp=document.getElementById("viaFilter"),btn=document.getElementById("viaMoreBtn"),wrap=document.getElementById("viaMoreWrap");if(!box)return;var rows=Array.prototype.slice.call(box.querySelectorAll(".bus-row")),bkts=Array.prototype.slice.call(box.querySelectorAll(".via-bkt")),lim=30;function sync(){var q=(inp&&inp.value||"").toLowerCase().trim(),vis=0;rows.forEach(function(r){var ok=!q||r.textContent.toLowerCase().indexOf(q)>-1;var show=ok&&(q||vis<lim);r.style.display=show?"":"none";if(ok)vis++;});bkts.forEach(function(b){if(q){b.style.display="none";return;}var n=b.nextElementSibling,any=false;while(n&&!n.classList.contains("via-bkt")){if(n.classList.contains("bus-row")&&n.style.display!=="none"){any=true;break;}n=n.nextElementSibling;}b.style.display=any?"":"none";});if(wrap&&btn){if(q||lim>=rows.length){wrap.style.display="none";}else{wrap.style.display="";btn.textContent="Show 30 more · "+(rows.length-lim)+" left";}}}sync();if(inp)inp.addEventListener("input",sync);if(btn)btn.addEventListener("click",function(){lim+=30;sync();});})();</script>
   
 </section>
 <section class="seo-section">
   <h3 class="section-title">Routes via College Street</h3>
-  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/sealdah-to-howrah-station">Sealdah → Howrah Station (2)</a><a class="rel-chip" href="../bus-time-table/baguiati-to-howrah-station">Baguiati → Howrah Station (2)</a><a class="rel-chip" href="../bus-time-table/howrah-maidan-to-rajabazar">Howrah Maidan → Rajabazar (2)</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-sealdah">Howrah Station → Sealdah (2)</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-baguiati">Howrah Station → Baguiati (2)</a><a class="rel-chip" href="../bus-time-table/rajabazar-to-howrah-maidan">Rajabazar → Howrah Maidan (2)</a><a class="rel-chip" href="../bus-time-table/belgachia-tram-deport-to-esplanade" rel="nofollow">Belgachia Tram Deport → Esplanade (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-kazipara" rel="nofollow">Howrah → Kazipara (2)</a><a class="rel-chip" href="../bus-time-table/sarsuna-to-salt-lake" rel="nofollow">Sarsuna → Salt Lake (2)</a><a class="rel-chip" href="../bus-time-table/howrah-maidan-to-rajabazar-tram-depot" rel="nofollow">Howrah Maidan → Rajabazar Tram Depot</a><a class="rel-chip" href="../bus-time-table/parnasree-to-sealdah" rel="nofollow">Parnasree → Sealdah</a><a class="rel-chip" href="../bus-time-table/topsia-to-bandha-ghat">Topsia → Bandha Ghat</a><a class="rel-chip" href="../bus-time-table/vip-bazar-to-howrah-station" rel="nofollow">VIP Bazar → Howrah Station</a><a class="rel-chip" href="../bus-time-table/sector-v-to-howrah-station">Sector V → Howrah Station</a><a class="rel-chip" href="../bus-time-table/tollygunge-metro-to-rajabazar" rel="nofollow">Tollygunge Metro → Rajabazar</a><a class="rel-chip" href="../bus-time-table/dumurjola-to-park-circus" rel="nofollow">Dumurjola → Park Circus</a><a class="rel-chip" href="../bus-time-table/nager-bazar-to-howrah-station">Nager Bazar → Howrah Station</a><a class="rel-chip" href="../bus-time-table/uttar-panchannagram-to-howrah-station" rel="nofollow">Uttar Panchannagram → Howrah Station</a><a class="rel-chip" href="../bus-time-table/malipanchghara-to-sealdah">Malipanchghara → Sealdah</a><a class="rel-chip" href="../bus-time-table/thakurpukur-to-sealdah">Thakurpukur → Sealdah</a><a class="rel-chip" href="../bus-time-table/behala-14-no-to-kankurgachi" rel="nofollow">Behala 14 No → Kankurgachi</a><a class="rel-chip" href="../bus-time-table/ghasbagan-to-rajabazar" rel="nofollow">Ghasbagan → Rajabazar</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-aquatica" rel="nofollow">Howrah Station → Aquatica</a><a class="rel-chip" href="../bus-time-table/bandha-ghat-to-topsia">Bandha Ghat → Topsia</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-vip-bazar">Howrah Station → VIP Bazar</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-sector-v">Howrah Station → Sector V</a><a class="rel-chip" href="../bus-time-table/esplanade-to-airport-gate-1">Esplanade → Airport Gate 1</a><a class="rel-chip" href="../bus-time-table/rajabazar-to-tollygunge-metro" rel="nofollow">Rajabazar → Tollygunge Metro</a><a class="rel-chip" href="../bus-time-table/park-circus-to-dumurjola" rel="nofollow">Park Circus → Dumurjola</a><a class="rel-chip" href="../bus-time-table/babughat-to-rahara-bazar" rel="nofollow">Babughat → Rahara Bazar</a><a class="rel-chip" href="../bus-time-table/babughat-to-mohishpota" rel="nofollow">Babughat → Mohishpota</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-moonbeam" rel="nofollow">Howrah Station → Moonbeam</a><a class="rel-chip" href="../bus-time-table/babughat-to-beraberi">Babughat → Beraberi</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-nager-bazar">Howrah Station → Nager Bazar</a><a class="rel-chip" href="../bus-time-table/golf-green-to-belgharia-station" rel="nofollow">Golf Green → Belgharia Station</a><a class="rel-chip" href="../bus-time-table/golf-green-to-bagbazar" rel="nofollow">Golf Green → Bagbazar</a><a class="rel-chip" href="../bus-time-table/babughat-to-dakshineswar" rel="nofollow">Babughat → Dakshineswar</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-phoolbagan" rel="nofollow">Howrah Station → Phoolbagan</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-saltlake" rel="nofollow">Howrah Station → Saltlake</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-uttar-panchannagram">Howrah Station → Uttar Panchannagram</a><a class="rel-chip" href="../bus-time-table/sealdah-to-malipanchghara">Sealdah → Malipanchghara</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-shibtala-math" rel="nofollow">Howrah Station → Shibtala Math</a><a class="rel-chip" href="../bus-time-table/rajabazar-to-ghasbagan" rel="nofollow">Rajabazar → Ghasbagan</a><a class="rel-chip" href="../bus-time-table/ghasbagan-to-bikash-bhawan" rel="nofollow">Ghasbagan → Bikash Bhawan</a><a class="rel-chip" href="../bus-time-table/shibtala-math-to-howrah" rel="nofollow">Shibtala Math → Howrah</a></div>
+  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/sealdah-to-howrah-station">Sealdah → Howrah Station (2)</a><a class="rel-chip" href="../bus-time-table/baguiati-to-howrah-station">Baguiati → Howrah Station (2)</a><a class="rel-chip" href="../bus-time-table/howrah-maidan-to-rajabazar">Howrah Maidan → Rajabazar (2)</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-sealdah">Howrah Station → Sealdah (2)</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-baguiati">Howrah Station → Baguiati (2)</a><a class="rel-chip" href="../bus-time-table/rajabazar-to-howrah-maidan" rel="nofollow">Rajabazar → Howrah Maidan (2)</a><a class="rel-chip" href="../bus-time-table/belgachia-tram-deport-to-esplanade" rel="nofollow">Belgachia Tram Deport → Esplanade (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-kazipara" rel="nofollow">Howrah → Kazipara (2)</a><a class="rel-chip" href="../bus-time-table/sarsuna-to-salt-lake" rel="nofollow">Sarsuna → Salt Lake (2)</a><a class="rel-chip" href="../bus-time-table/howrah-maidan-to-rajabazar-tram-depot" rel="nofollow">Howrah Maidan → Rajabazar Tram Depot</a><a class="rel-chip" href="../bus-time-table/parnasree-to-sealdah">Parnasree → Sealdah</a><a class="rel-chip" href="../bus-time-table/topsia-to-bandha-ghat">Topsia → Bandha Ghat</a><a class="rel-chip" href="../bus-time-table/vip-bazar-to-howrah-station" rel="nofollow">VIP Bazar → Howrah Station</a><a class="rel-chip" href="../bus-time-table/sector-v-to-howrah-station">Sector V → Howrah Station</a><a class="rel-chip" href="../bus-time-table/tollygunge-metro-to-rajabazar" rel="nofollow">Tollygunge Metro → Rajabazar</a><a class="rel-chip" href="../bus-time-table/dumurjola-to-park-circus" rel="nofollow">Dumurjola → Park Circus</a><a class="rel-chip" href="../bus-time-table/nager-bazar-to-howrah-station">Nager Bazar → Howrah Station</a><a class="rel-chip" href="../bus-time-table/uttar-panchannagram-to-howrah-station" rel="nofollow">Uttar Panchannagram → Howrah Station</a><a class="rel-chip" href="../bus-time-table/malipanchghara-to-sealdah">Malipanchghara → Sealdah</a><a class="rel-chip" href="../bus-time-table/thakurpukur-to-sealdah">Thakurpukur → Sealdah</a><a class="rel-chip" href="../bus-time-table/behala-14-no-to-kankurgachi">Behala 14 No → Kankurgachi</a><a class="rel-chip" href="../bus-time-table/ghasbagan-to-rajabazar" rel="nofollow">Ghasbagan → Rajabazar</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-aquatica" rel="nofollow">Howrah Station → Aquatica</a><a class="rel-chip" href="../bus-time-table/bandha-ghat-to-topsia">Bandha Ghat → Topsia</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-vip-bazar">Howrah Station → VIP Bazar</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-sector-v">Howrah Station → Sector V</a><a class="rel-chip" href="../bus-time-table/esplanade-to-airport-gate-1">Esplanade → Airport Gate 1</a><a class="rel-chip" href="../bus-time-table/rajabazar-to-tollygunge-metro">Rajabazar → Tollygunge Metro</a><a class="rel-chip" href="../bus-time-table/park-circus-to-dumurjola" rel="nofollow">Park Circus → Dumurjola</a><a class="rel-chip" href="../bus-time-table/babughat-to-rahara-bazar" rel="nofollow">Babughat → Rahara Bazar</a><a class="rel-chip" href="../bus-time-table/babughat-to-mohishpota" rel="nofollow">Babughat → Mohishpota</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-moonbeam" rel="nofollow">Howrah Station → Moonbeam</a><a class="rel-chip" href="../bus-time-table/babughat-to-beraberi">Babughat → Beraberi</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-nager-bazar">Howrah Station → Nager Bazar</a><a class="rel-chip" href="../bus-time-table/golf-green-to-belgharia-station" rel="nofollow">Golf Green → Belgharia Station</a><a class="rel-chip" href="../bus-time-table/golf-green-to-bagbazar" rel="nofollow">Golf Green → Bagbazar</a><a class="rel-chip" href="../bus-time-table/babughat-to-dakshineswar" rel="nofollow">Babughat → Dakshineswar</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-phoolbagan" rel="nofollow">Howrah Station → Phoolbagan</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-saltlake" rel="nofollow">Howrah Station → Saltlake</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-uttar-panchannagram">Howrah Station → Uttar Panchannagram</a><a class="rel-chip" href="../bus-time-table/sealdah-to-malipanchghara">Sealdah → Malipanchghara</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-shibtala-math" rel="nofollow">Howrah Station → Shibtala Math</a><a class="rel-chip" href="../bus-time-table/rajabazar-to-ghasbagan" rel="nofollow">Rajabazar → Ghasbagan</a><a class="rel-chip" href="../bus-time-table/ghasbagan-to-bikash-bhawan" rel="nofollow">Ghasbagan → Bikash Bhawan</a><a class="rel-chip" href="../bus-time-table/shibtala-math-to-howrah" rel="nofollow">Shibtala Math → Howrah</a></div>
 </section>
 <section class="seo-section">
   <a class="rel-chip" href="./">📚 Browse all stops A–Z</a>
@@ -481,9 +487,9 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     </div>
   </div>
 </footer>
-
+<script defer src="../js/lang.js?v=aa56435f"></script>
+<script defer src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="../js/route-slider.js?v=cf7aeeea"></script>
-<script src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="/js/cookie-consent.js?v=dcd71a76"></script>
 </body>
 </html>

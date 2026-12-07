@@ -19,13 +19,19 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="stylesheet" href="../css/seo.css?v=826320f7">
+<link rel="stylesheet" href="../css/seo.css?v=6eb0b97b">
 <link rel="stylesheet" href="../css/extras.css?v=c1ee1b18">
+<script>(function(){try{var t=localStorage.getItem("bj-theme")||localStorage.getItem("seo-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 <!-- Google tag (gtag.js) - GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L4E3D1YX9X"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  try{
+    var _c=localStorage.getItem('bj-consent');
+    gtag('consent','default',{analytics_storage:_c==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    if(_c==='rejected')window['ga-disable-G-L4E3D1YX9X']=true;
+  }catch(e){}
   gtag('js', new Date());
   gtag('config', 'G-L4E3D1YX9X');
 </script>
@@ -71,7 +77,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
 </div>
 <section class="seo-section">
   <h3 class="section-title">Departures at Karunamoyee</h3>
-  <div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EARLY MORNING</div><a class="bus-row" href="../bus-time-table/esplanade-to-digha">
+  <div style="display:flex;gap:8px;align-items:center;margin:8px 0 12px"><input type="search" id="viaFilter" placeholder="Filter by destination or bus..." style="flex:1;padding:10px 12px;border:1px solid var(--line-strong,#d8cfc0);border-radius:10px;background:var(--surface,#fffcf4);color:var(--ink,#211c16);font:inherit;font-size:14px"></div><div id="viaRows"><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EARLY MORNING</div><a class="bus-row" href="../bus-time-table/esplanade-to-digha">
   <div class="dep">12:16 AM<small>→ Digha</small></div>
   <div class="bmid">
     <div class="op">WBTC Esplanade-Digha · WBTC</div>
@@ -113,7 +119,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Kolkata → Digha</span><span>13 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../bus-time-table/nabanna-to-new-town" rel="nofollow">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../bus-time-table/nabanna-to-new-town" rel="nofollow">
   <div class="dep">5:11 AM<small>→ Nabanna</small></div>
   <div class="bmid">
     <div class="op">AC-44L · WBTC</div>
@@ -211,7 +217,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Karunamoyee → Kachrapara</span><span>59 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-tollygunge" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-tollygunge">
   <div class="dep">6:00 AM<small>→ Tollygunge</small></div>
   <div class="bmid">
     <div class="op">EB-2A · WBTC</div>
@@ -379,7 +385,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Karunamoyee → Suri</span><span>8 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-tollygunge" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-tollygunge">
   <div class="dep">6:48 AM<small>→ Karunamoyee</small></div>
   <div class="bmid">
     <div class="op">EB-2A · WBTC</div>
@@ -414,7 +420,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Barasat → Karunamoyee</span><span>28 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/howrah-to-karunamoyee" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/howrah-to-karunamoyee">
   <div class="dep">7:00 AM<small>→ Howrah</small></div>
   <div class="bmid">
     <div class="op">AC-59L · WBTC</div>
@@ -596,7 +602,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Karunamoyee → Esplanade</span><span>25 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/howrah-to-karunamoyee" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/howrah-to-karunamoyee">
   <div class="dep">7:30 AM<small>→ Karunamoyee</small></div>
   <div class="bmid">
     <div class="op">AC-59L · WBTC</div>
@@ -708,7 +714,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Kolkata → Asansol</span><span>11 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/dunlop-to-salt-lake" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/dunlop-to-salt-lake">
   <div class="dep">8:08 AM<small>→ Dunlop</small></div>
   <div class="bmid">
     <div class="op">AC-25 · WBTC</div>
@@ -974,7 +980,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Karunamoyee → Digha</span><span>5 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/dunlop-to-salt-lake" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/dunlop-to-salt-lake">
   <div class="dep">9:01 AM<small>→ Salt Lake</small></div>
   <div class="bmid">
     <div class="op">AC-25 · WBTC</div>
@@ -1604,7 +1610,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Kolkata → Asansol</span><span>11 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">AFTERNOON</div><a class="bus-row" href="../bus-time-table/bankura-to-karunamoyee">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">AFTERNOON</div><a class="bus-row" href="../bus-time-table/bankura-to-karunamoyee">
   <div class="dep">12:00 PM<small>→ Bankura</small></div>
   <div class="bmid">
     <div class="op">Karunamoyee to Bankura · WBTC</div>
@@ -2346,7 +2352,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Asansol → Kolkata</span><span>11 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EVENING</div><a class="bus-row" href="../bus-time-table/karunamoyee-to-durgapur">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EVENING</div><a class="bus-row" href="../bus-time-table/karunamoyee-to-durgapur">
   <div class="dep">5:00 PM<small>→ Durgapur</small></div>
   <div class="bmid">
     <div class="op">SBSTC Karunamoyee-Durgapur · SBSTC</div>
@@ -2815,7 +2821,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Durgapur → Karunamoyee</span><span>14 stops</span></div>
   </div>
   <span class="badge badge-ac">AC</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">LATE NIGHT</div><a class="bus-row" href="../bus-time-table/karunamoyee-to-haldia">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">LATE NIGHT</div><a class="bus-row" href="../bus-time-table/karunamoyee-to-haldia">
   <div class="dep">10:30 PM<small>→ Karunamoyee</small></div>
   <div class="bmid">
     <div class="op">SBSTC Karunamoyee-Haldia · SBSTC</div>
@@ -2934,14 +2940,14 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Howrah Station → Sector V</span><span>18 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/baruipur-to-karunamoyee" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/baruipur-to-karunamoyee">
   <div class="dep">Freq.<small>→ Karunamoyee</small></div>
   <div class="bmid">
     <div class="op">AC-14 · WBTC</div>
     <div class="mrow"><span>Baruipur → Karunamoyee</span><span>33 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-baruipur" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-baruipur">
   <div class="dep">Freq.<small>→ Baruipur</small></div>
   <div class="bmid">
     <div class="op">AC-14 · WBTC</div>
@@ -3011,7 +3017,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Barasat Chapadali → Karunamoyee</span><span>20 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-barasat-chapadali">
+</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-barasat-chapadali" rel="nofollow">
   <div class="dep">Freq.<small>→ Barasat Chapadali</small></div>
   <div class="bmid">
     <div class="op">ACT-4 · WBTC</div>
@@ -3095,7 +3101,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Park Circus → Hakimpur</span><span>15 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/barasat-colony-to-karunamoyee" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/barasat-colony-to-karunamoyee">
   <div class="dep">Freq.<small>→ Karunamoyee</small></div>
   <div class="bmid">
     <div class="op">DN-47 · WBTC</div>
@@ -3130,7 +3136,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Barasat Chapadali → Karunamoyee</span><span>24 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-barasat-chapadali">
+</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-barasat-chapadali" rel="nofollow">
   <div class="dep">Freq.<small>→ Barasat Chapadali</small></div>
   <div class="bmid">
     <div class="op">EB-12 · Private</div>
@@ -3354,14 +3360,14 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Karunamoyee → Ranihati</span><span>34 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-nabanna" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-nabanna">
   <div class="dep">Freq.<small>→ Nabanna</small></div>
   <div class="bmid">
     <div class="op">S-12N/A · WBTC</div>
     <div class="mrow"><span>Karunamoyee → Nabanna</span><span>15 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/nabanna-to-karunamoyee">
+</a><a class="bus-row" href="../bus-time-table/nabanna-to-karunamoyee" rel="nofollow">
   <div class="dep">Freq.<small>→ Karunamoyee</small></div>
   <div class="bmid">
     <div class="op">S-12N/A · WBTC</div>
@@ -3382,7 +3388,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Karunamoyee → Garia Bus Stand</span><span>19 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-thakurpukur" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-thakurpukur">
   <div class="dep">Freq.<small>→ Thakurpukur</small></div>
   <div class="bmid">
     <div class="op">S-16 · WBTC</div>
@@ -3424,21 +3430,21 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Karunamoyee → Ballyhalt</span><span>30 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../index.html#/bus/ktr-government-s-30a">
+</a><a class="bus-row" href="../bus-time-table/ultadanga-to-ultadanga">
   <div class="dep">Freq.<small>→ Ultadanga</small></div>
   <div class="bmid">
     <div class="op">S-30A · WBTC</div>
     <div class="mrow"><span>Ultadanga → Ultadanga</span><span>15 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/parnasree-to-karunamoyee" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/parnasree-to-karunamoyee">
   <div class="dep">Freq.<small>→ Karunamoyee</small></div>
   <div class="bmid">
     <div class="op">S-4 · WBTC</div>
     <div class="mrow"><span>Parnasree → Karunamoyee</span><span>29 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-parnasree" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-parnasree">
   <div class="dep">Freq.<small>→ Parnasree</small></div>
   <div class="bmid">
     <div class="op">S-4 · WBTC</div>
@@ -3592,7 +3598,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Esplanade → Karunamoyee</span><span>17 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/behala-chowrastha-to-jadavpur" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/behala-chowrastha-to-jadavpur">
   <div class="dep">N/A<small>→ Jadavpur</small></div>
   <div class="bmid">
     <div class="op">WBTC AC-31 · WBTC</div>
@@ -3620,7 +3626,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Khudiram Park (Sarsuna) → Sealdah (Rajabazar T.D.)</span><span>10 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/thakurpukur-to-salt-lake" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/thakurpukur-to-salt-lake">
   <div class="dep">Freq.<small>→ Salt Lake</small></div>
   <div class="bmid">
     <div class="op">WBTC S-16 · WBTC</div>
@@ -3655,12 +3661,12 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Naihati Bus Terminus → New Town Bus Terminus</span><span>12 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a>
+</a></div><div id="viaMoreWrap" style="text-align:center;margin:12px 0"><button type="button" id="viaMoreBtn" style="background:var(--surface,#fffcf4);border:1px solid var(--amber,#b8791f);color:var(--amber-ink,#6b4610);border-radius:999px;padding:9px 18px;font:700 13px inherit;cursor:pointer;min-height:38px">Show 30 more · 482 left</button></div><script>(function(){var box=document.getElementById("viaRows"),inp=document.getElementById("viaFilter"),btn=document.getElementById("viaMoreBtn"),wrap=document.getElementById("viaMoreWrap");if(!box)return;var rows=Array.prototype.slice.call(box.querySelectorAll(".bus-row")),bkts=Array.prototype.slice.call(box.querySelectorAll(".via-bkt")),lim=30;function sync(){var q=(inp&&inp.value||"").toLowerCase().trim(),vis=0;rows.forEach(function(r){var ok=!q||r.textContent.toLowerCase().indexOf(q)>-1;var show=ok&&(q||vis<lim);r.style.display=show?"":"none";if(ok)vis++;});bkts.forEach(function(b){if(q){b.style.display="none";return;}var n=b.nextElementSibling,any=false;while(n&&!n.classList.contains("via-bkt")){if(n.classList.contains("bus-row")&&n.style.display!=="none"){any=true;break;}n=n.nextElementSibling;}b.style.display=any?"":"none";});if(wrap&&btn){if(q||lim>=rows.length){wrap.style.display="none";}else{wrap.style.display="";btn.textContent="Show 30 more · "+(rows.length-lim)+" left";}}}sync();if(inp)inp.addEventListener("input",sync);if(btn)btn.addEventListener("click",function(){lim+=30;sync();});})();</script>
   
 </section>
 <section class="seo-section">
   <h3 class="section-title">Routes via Karunamoyee</h3>
-  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/durgapur-to-karunamoyee">Durgapur → Karunamoyee (29)</a><a class="rel-chip" href="../bus-time-table/asansol-to-kolkata">Asansol → Kolkata (21)</a><a class="rel-chip" href="../bus-time-table/burdwan-to-karunamoyee">Burdwan → Karunamoyee (20)</a><a class="rel-chip" href="../bus-time-table/kolkata-to-durgapur">Kolkata → Durgapur (20)</a><a class="rel-chip" href="../bus-time-table/kolkata-to-asansol">Kolkata → Asansol (19)</a><a class="rel-chip" href="../bus-time-table/durgapur-to-kolkata">Durgapur → Kolkata (19)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-burdwan">Karunamoyee → Burdwan (14)</a><a class="rel-chip" href="../bus-time-table/asansol-to-karunamoyee">Asansol → Karunamoyee (14)</a><a class="rel-chip" href="../bus-time-table/digha-to-kolkata">Digha → Kolkata (13)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-asansol">Karunamoyee → Asansol (12)</a><a class="rel-chip" href="../bus-time-table/bankura-to-karunamoyee">Bankura → Karunamoyee (10)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-digha">Esplanade → Digha (10)</a><a class="rel-chip" href="../bus-time-table/haldia-to-karunamoyee">Haldia → Karunamoyee (9)</a><a class="rel-chip" href="../bus-time-table/kolkata-to-digha">Kolkata → Digha (8)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-bankura">Karunamoyee → Bankura (7)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-digha">Karunamoyee → Digha (7)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-haldia">Karunamoyee → Haldia (7)</a><a class="rel-chip" href="../bus-time-table/digha-to-karunamoyee">Digha → Karunamoyee (6)</a><a class="rel-chip" href="../bus-time-table/solpatta-to-karunamoyee">Solpatta → Karunamoyee (5)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-durgapur">Karunamoyee → Durgapur (5)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-asansol">Esplanade → Asansol (5)</a><a class="rel-chip" href="../bus-time-table/egra-to-karunamoyee">Egra → Karunamoyee (4)</a><a class="rel-chip" href="../bus-time-table/midnapur-to-karunamoyee">Midnapur → Karunamoyee (4)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-suri">Karunamoyee → Suri (4)</a><a class="rel-chip" href="../bus-time-table/rasulpur-to-karunamoyee">Rasulpur → Karunamoyee (3)</a><a class="rel-chip" href="../bus-time-table/nandigram-to-karunamoyee">Nandigram → Karunamoyee (3)</a><a class="rel-chip" href="../bus-time-table/sector-v-to-howrah-station">Sector V → Howrah Station (3)</a><a class="rel-chip" href="../bus-time-table/ballyhalt-to-karunamoyee">Ballyhalt → Karunamoyee (3)</a><a class="rel-chip" href="../bus-time-table/boga-to-karunamoyee">Boga → Karunamoyee (3)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-esplanade">Karunamoyee → Esplanade (3)</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-sector-v">Howrah Station → Sector V (3)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-ballyhalt">Karunamoyee → Ballyhalt (3)</a><a class="rel-chip" href="../bus-time-table/jhargram-to-karunamoyee">Jhargram → Karunamoyee (3)</a><a class="rel-chip" href="../bus-time-table/suri-to-karunamoyee">Suri → Karunamoyee (3)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-suri">Esplanade → Suri (3)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-midnapore">Esplanade → Midnapore (3)</a><a class="rel-chip" href="../bus-time-table/shibrampur-to-howrah-station">Shibrampur → Howrah Station (2)</a><a class="rel-chip" href="../bus-time-table/panskura-to-karunamoyee">Panskura → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/goaltore-to-karunamoyee">Goaltore → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/mundumari-to-karunamoyee" rel="nofollow">Mundumari → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/hijli-sorif-to-karunamoyee" rel="nofollow">Hijli Sorif → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/sonamukhi-to-karunamoyee" rel="nofollow">Sonamukhi → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/chandrakona-town-to-karunamoyee">Chandrakona Town → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/amlasuli-to-karunamoyee" rel="nofollow">Amlasuli → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/ranichak-to-karunamoyee">Ranichak → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-ramjibanpur" rel="nofollow">Karunamoyee → Ramjibanpur (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-jhalda">Karunamoyee → Jhalda (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-midnapur">Karunamoyee → Midnapur (2)</a><a class="rel-chip" href="../bus-time-table/hatishala-to-kolkata-station">Hatishala → Kolkata Station (2)</a><a class="rel-chip" href="../bus-time-table/bagnan-to-karunamoyee">Bagnan → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/jadavpur-8b-to-karunamoyee">Jadavpur 8B → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-karunamoyee">Barasat Chapadali → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/kolkata-station-to-hatishala">Kolkata Station → Hatishala (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-bagnan">Karunamoyee → Bagnan (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-jadavpur-8b">Karunamoyee → Jadavpur 8B (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-barasat-chapadali">Karunamoyee → Barasat Chapadali (2)</a><a class="rel-chip" href="../bus-time-table/newtown-to-digha" rel="nofollow">Newtown → Digha (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-jhargram" rel="nofollow">Karunamoyee → Jhargram (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-kalna" rel="nofollow">Karunamoyee → Kalna (2)</a><a class="rel-chip" href="../bus-time-table/digha-to-newtown" rel="nofollow">Digha → Newtown (2)</a><a class="rel-chip" href="../bus-time-table/kalna-to-karunamoyee" rel="nofollow">Kalna → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-siliguri">Esplanade → Siliguri (2)</a><a class="rel-chip" href="../bus-time-table/siliguri-to-kolkata">Siliguri → Kolkata (2)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-bankura">Esplanade → Bankura (2)</a><a class="rel-chip" href="../bus-time-table/bankura-to-kolkata">Bankura → Kolkata (2)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-mayapur">Esplanade → Mayapur (2)</a><a class="rel-chip" href="../bus-time-table/dankuni-to-salt-lake" rel="nofollow">Dankuni → Salt Lake (2)</a><a class="rel-chip" href="../bus-time-table/tarkeshwar-to-karunamoyee" rel="nofollow">Tarkeshwar → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/barasat-to-karunamoyee">Barasat → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-barasat-champadali-more">Karunamoyee → Barasat Champadali More (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-bhattanagar">Karunamoyee → Bhattanagar (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-chinsura" rel="nofollow">Karunamoyee → Chinsura (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-chiria-more" rel="nofollow">Karunamoyee → Chiria More (2)</a><a class="rel-chip" href="../bus-time-table/dakghar-to-karunamoyee" rel="nofollow">Dakghar → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-dankuni">Karunamoyee → Dankuni (2)</a><a class="rel-chip" href="../bus-time-table/dunlop-to-salt-lake" rel="nofollow">Dunlop → Salt Lake (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-karunamoyee" rel="nofollow">Howrah → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-iswarigacha" rel="nofollow">Karunamoyee → Iswarigacha (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-kachrapara" rel="nofollow">Karunamoyee → Kachrapara (2)</a><a class="rel-chip" href="../bus-time-table/kalitala-rajchandrapur-to-karunamoyee" rel="nofollow">Kalitala Rajchandrapur → Karunamoyee (2)</a></div>
+  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/durgapur-to-karunamoyee">Durgapur → Karunamoyee (29)</a><a class="rel-chip" href="../bus-time-table/asansol-to-kolkata">Asansol → Kolkata (21)</a><a class="rel-chip" href="../bus-time-table/burdwan-to-karunamoyee">Burdwan → Karunamoyee (20)</a><a class="rel-chip" href="../bus-time-table/kolkata-to-durgapur">Kolkata → Durgapur (20)</a><a class="rel-chip" href="../bus-time-table/kolkata-to-asansol">Kolkata → Asansol (19)</a><a class="rel-chip" href="../bus-time-table/durgapur-to-kolkata">Durgapur → Kolkata (19)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-burdwan">Karunamoyee → Burdwan (14)</a><a class="rel-chip" href="../bus-time-table/asansol-to-karunamoyee">Asansol → Karunamoyee (14)</a><a class="rel-chip" href="../bus-time-table/digha-to-kolkata">Digha → Kolkata (13)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-asansol">Karunamoyee → Asansol (12)</a><a class="rel-chip" href="../bus-time-table/bankura-to-karunamoyee">Bankura → Karunamoyee (10)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-digha">Esplanade → Digha (10)</a><a class="rel-chip" href="../bus-time-table/haldia-to-karunamoyee">Haldia → Karunamoyee (9)</a><a class="rel-chip" href="../bus-time-table/kolkata-to-digha">Kolkata → Digha (8)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-bankura">Karunamoyee → Bankura (7)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-digha">Karunamoyee → Digha (7)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-haldia">Karunamoyee → Haldia (7)</a><a class="rel-chip" href="../bus-time-table/digha-to-karunamoyee">Digha → Karunamoyee (6)</a><a class="rel-chip" href="../bus-time-table/solpatta-to-karunamoyee">Solpatta → Karunamoyee (5)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-durgapur">Karunamoyee → Durgapur (5)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-asansol">Esplanade → Asansol (5)</a><a class="rel-chip" href="../bus-time-table/egra-to-karunamoyee">Egra → Karunamoyee (4)</a><a class="rel-chip" href="../bus-time-table/midnapur-to-karunamoyee">Midnapur → Karunamoyee (4)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-suri">Karunamoyee → Suri (4)</a><a class="rel-chip" href="../bus-time-table/rasulpur-to-karunamoyee">Rasulpur → Karunamoyee (3)</a><a class="rel-chip" href="../bus-time-table/nandigram-to-karunamoyee">Nandigram → Karunamoyee (3)</a><a class="rel-chip" href="../bus-time-table/sector-v-to-howrah-station">Sector V → Howrah Station (3)</a><a class="rel-chip" href="../bus-time-table/ballyhalt-to-karunamoyee">Ballyhalt → Karunamoyee (3)</a><a class="rel-chip" href="../bus-time-table/boga-to-karunamoyee">Boga → Karunamoyee (3)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-esplanade">Karunamoyee → Esplanade (3)</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-sector-v">Howrah Station → Sector V (3)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-ballyhalt">Karunamoyee → Ballyhalt (3)</a><a class="rel-chip" href="../bus-time-table/jhargram-to-karunamoyee">Jhargram → Karunamoyee (3)</a><a class="rel-chip" href="../bus-time-table/suri-to-karunamoyee">Suri → Karunamoyee (3)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-suri">Esplanade → Suri (3)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-midnapore">Esplanade → Midnapore (3)</a><a class="rel-chip" href="../bus-time-table/shibrampur-to-howrah-station">Shibrampur → Howrah Station (2)</a><a class="rel-chip" href="../bus-time-table/panskura-to-karunamoyee">Panskura → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/goaltore-to-karunamoyee">Goaltore → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/mundumari-to-karunamoyee" rel="nofollow">Mundumari → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/hijli-sorif-to-karunamoyee" rel="nofollow">Hijli Sorif → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/sonamukhi-to-karunamoyee" rel="nofollow">Sonamukhi → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/chandrakona-town-to-karunamoyee">Chandrakona Town → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/amlasuli-to-karunamoyee" rel="nofollow">Amlasuli → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/ranichak-to-karunamoyee">Ranichak → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-ramjibanpur" rel="nofollow">Karunamoyee → Ramjibanpur (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-jhalda">Karunamoyee → Jhalda (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-midnapur">Karunamoyee → Midnapur (2)</a><a class="rel-chip" href="../bus-time-table/hatishala-to-kolkata-station">Hatishala → Kolkata Station (2)</a><a class="rel-chip" href="../bus-time-table/bagnan-to-karunamoyee">Bagnan → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/jadavpur-8b-to-karunamoyee">Jadavpur 8B → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-karunamoyee">Barasat Chapadali → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/kolkata-station-to-hatishala">Kolkata Station → Hatishala (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-bagnan">Karunamoyee → Bagnan (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-jadavpur-8b">Karunamoyee → Jadavpur 8B (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-barasat-chapadali" rel="nofollow">Karunamoyee → Barasat Chapadali (2)</a><a class="rel-chip" href="../bus-time-table/newtown-to-digha" rel="nofollow">Newtown → Digha (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-jhargram" rel="nofollow">Karunamoyee → Jhargram (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-kalna" rel="nofollow">Karunamoyee → Kalna (2)</a><a class="rel-chip" href="../bus-time-table/digha-to-newtown" rel="nofollow">Digha → Newtown (2)</a><a class="rel-chip" href="../bus-time-table/kalna-to-karunamoyee" rel="nofollow">Kalna → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-siliguri">Esplanade → Siliguri (2)</a><a class="rel-chip" href="../bus-time-table/siliguri-to-kolkata">Siliguri → Kolkata (2)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-bankura">Esplanade → Bankura (2)</a><a class="rel-chip" href="../bus-time-table/bankura-to-kolkata">Bankura → Kolkata (2)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-mayapur">Esplanade → Mayapur (2)</a><a class="rel-chip" href="../bus-time-table/dankuni-to-salt-lake" rel="nofollow">Dankuni → Salt Lake (2)</a><a class="rel-chip" href="../bus-time-table/tarkeshwar-to-karunamoyee" rel="nofollow">Tarkeshwar → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/barasat-to-karunamoyee">Barasat → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-barasat-champadali-more">Karunamoyee → Barasat Champadali More (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-bhattanagar">Karunamoyee → Bhattanagar (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-chinsura" rel="nofollow">Karunamoyee → Chinsura (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-chiria-more" rel="nofollow">Karunamoyee → Chiria More (2)</a><a class="rel-chip" href="../bus-time-table/dakghar-to-karunamoyee" rel="nofollow">Dakghar → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-dankuni">Karunamoyee → Dankuni (2)</a><a class="rel-chip" href="../bus-time-table/dunlop-to-salt-lake">Dunlop → Salt Lake (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-karunamoyee">Howrah → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-iswarigacha" rel="nofollow">Karunamoyee → Iswarigacha (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-kachrapara" rel="nofollow">Karunamoyee → Kachrapara (2)</a><a class="rel-chip" href="../bus-time-table/kalitala-rajchandrapur-to-karunamoyee" rel="nofollow">Kalitala Rajchandrapur → Karunamoyee (2)</a></div>
 </section>
 <section class="seo-section">
   <a class="rel-chip" href="./">📚 Browse all stops A–Z</a>
@@ -3687,9 +3693,9 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     </div>
   </div>
 </footer>
-
+<script defer src="../js/lang.js?v=aa56435f"></script>
+<script defer src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="../js/route-slider.js?v=cf7aeeea"></script>
-<script src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="/js/cookie-consent.js?v=dcd71a76"></script>
 </body>
 </html>

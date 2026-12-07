@@ -15,8 +15,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;900&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;900&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
-:root{--ink:#1c2333;--mut:#5b6472;--line:#e5e9f2;--acc:#b8791f;--bg:#fbfcfe;--surface:#fff;--surface-2:#fff6e9;--border-warm:#f0e0c2;--amber-soft:rgba(184,121,31,.14)}
-[data-theme="dark"],body.dark{--ink:#f1ead8;--mut:#a89b87;--line:rgba(241,234,216,.14);--acc:#eda94a;--bg:#15121d;--surface:#201c2b;--surface-2:#292435;--border-warm:rgba(237,169,74,.28);--amber-soft:rgba(237,169,74,.16)}
+:root{--ink:#1c2333;--mut:#5b6472;--ink-dim:#5b6472;--line:#e5e9f2;--acc:#b8791f;--amber:#b8791f;--amber-ink:#6b4610;--bg:#fbfcfe;--surface:#fff;--surface-2:#fff6e9;--border-warm:#f0e0c2;--amber-soft:rgba(184,121,31,.14);--font-display:'Fraunces',Georgia,serif;--font-body:'IBM Plex Sans',system-ui,sans-serif;--font-mono:'IBM Plex Mono',ui-monospace,monospace}
+[data-theme="dark"],body.dark{--ink:#f1ead8;--mut:#a89b87;--ink-dim:#a89b87;--line:rgba(241,234,216,.14);--acc:#eda94a;--amber:#eda94a;--amber-ink:#f6cd8f;--bg:#15121d;--surface:#201c2b;--surface-2:#292435;--border-warm:rgba(237,169,74,.28);--amber-soft:rgba(237,169,74,.16)}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'IBM Plex Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
 .wrap{max-width:640px;margin:0 auto;padding:30px 20px 70px}
@@ -40,6 +40,8 @@ input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(184,1
 .send:active{transform:scale(.99)}
 .err{color:#c0392b;font-size:13px;margin-top:10px;display:none}
 .done{display:none;background:#e9f9ef;border:1px solid #b7e4c7;color:#1b7a3d;border-radius:14px;padding:22px;text-align:center;font-size:16px;font-weight:600;margin-top:18px}
+[data-theme="dark"] .done,body.dark .done{background:rgba(63,107,66,.22);border-color:rgba(133,192,136,.4);color:#b9e8bc}
+[data-theme="dark"] .done small,body.dark .done small{color:#9fd4a3!important}
 .done b{display:block;font-size:22px;margin-bottom:6px}
 footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;text-align:center}
 footer a{color:var(--acc);text-decoration:none}
@@ -58,17 +60,19 @@ footer a{color:var(--acc);text-decoration:none}
   gtag('js', new Date());
   gtag('config', 'G-L4E3D1YX9X');
 </script>
-<script defer src="js/lang.js?v=aa56435f"></script>
+<script>(function(){try{var t=localStorage.getItem('bj-theme')||localStorage.getItem('seo-theme');if(t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+<script defer src="/js/lang.js?v=aa56435f"></script>
 <style id="bjFooterCss">.footer{text-align:center;padding:36px 18px 40px;color:var(--ink-dim);font-size:12.5px;border-top:1px solid var(--line);margin-top:36px;background:var(--surface,#fffcf4);position:relative;z-index:1}.footer-brand{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin:0 auto 24px;padding-bottom:18px;border-bottom:1px solid var(--line);max-width:640px}.footer-brand-logo{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font-display);font-size:1.25rem;font-weight:700;color:var(--ink);letter-spacing:-.01em}.footer-brand-logo img{width:28px;height:28px;border-radius:50%;object-fit:contain}.footer-brand-logo strong{color:var(--amber-ink)}.footer-brand-tag{font-size:12.5px;color:var(--ink-dim);margin:0;line-height:1.45}.footer-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 20px;text-align:left;margin:12px auto 24px;max-width:760px}.fcol{display:flex;flex-direction:column}.fcol h4{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber-ink);font-weight:700;margin:0 0 12px;display:flex;align-items:center;gap:6px}.fcol-links{display:flex;flex-direction:column;gap:3px;align-items:flex-start}.fcol-links a{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:500;color:var(--ink);text-decoration:none;padding:6px 0;margin:0;min-height:36px;line-height:1.35;transition:color .16s ease,transform .16s ease}.fcol-links a:hover,.fcol-links a:active{color:var(--amber-ink);transform:translateX(3px)}.fcol-links a::before{content:"›";font-size:14px;line-height:1;color:var(--amber);opacity:.6}.footer-bottom{border-top:1px dashed var(--line);padding-top:20px;margin-top:8px;text-align:center}.footer p{font-size:12px;line-height:1.7;color:var(--ink-dim);margin:0 auto;max-width:580px}.footer p strong{color:var(--ink);font-weight:700}.footer a{color:var(--amber-ink);text-decoration:none}.footer p a{display:inline-flex;align-items:center;gap:4px;padding:3px 12px;margin-top:4px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:12px}@media(max-width:640px){.footer{padding:28px 16px 36px;margin-top:28px;border-radius:20px 20px 0 0}.footer-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;margin:8px auto 18px;width:100%}.fcol-links a{font-size:13px;min-height:38px}.footer-cols .fcol:nth-child(3){grid-column:1/-1;border-top:1px dashed var(--line);padding-top:14px;margin-top:2px}.footer-cols .fcol:nth-child(3) .fcol-links{flex-direction:row;flex-wrap:wrap;gap:8px 16px}.footer-cols .fcol:nth-child(3) .fcol-links a{padding:5px 0;min-height:36px;font-size:13px;color:var(--ink-dim)}.footer-cols .fcol:nth-child(3) .fcol-links a::before{content:"•";font-size:10px;color:var(--amber)}}</style>
+<meta property="og:image" content="https://busjatri.in/og-image.png">
 </head>
 <body>
 <div class="wrap">
 <header class="header">
   <div class="container header-inner" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
-    <div class="logo" onclick="location.href='index.html'">
-      <img class="brand-logo" src="/logo.png" alt="BusJatri" style="width:38px;height:38px;border-radius:50%;object-fit:contain">
+    <a href="/" class="logo" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center;gap:8px">
+      <img class="brand-logo" src="/logo.png" alt="BusJatri" width="38" height="38" style="width:38px;height:38px;border-radius:50%;object-fit:contain">
       Bus<span>Jatri</span>
-    </div>
+    </a>
     <style id="bjHdrCss">.label-bn{display:none!important}body.lang-bn .label-en{display:none!important}body.lang-bn .label-bn{display:inline!important}</style>
 <nav class="bj-nav" style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px;margin-left:auto;justify-content:flex-end">
       
@@ -80,6 +84,7 @@ footer a{color:var(--acc);text-decoration:none}
     </nav>
   </div>
 </header>
+<main>
 <h1>Contribute a bus</h1>
 <p class="meta">Add a bus that is missing from BusJatri &mdash; West Bengal Bus Timetable.</p>
 <p class="lead">Fill what you know and leave the rest blank. Our team verifies each submission before it goes live. Your name and email are optional, but they let us credit you.</p>
@@ -137,6 +142,7 @@ footer a{color:var(--acc);text-decoration:none}
   <button class="send" type="submit">Submit Bus</button>
 </form>
 <div class="done" id="done"><b>✓</b>Thank you for contributing!<br><small style="font-weight:400;color:#2c6e49">ধন্যবাদ! আমাদের টিম যাচাই করে বাসটি যোগ করবে।</small></div>
+</main>
 <footer class="footer">
   <div class="container">
     <div class="footer-brand">

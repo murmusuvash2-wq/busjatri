@@ -19,13 +19,19 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="stylesheet" href="../css/seo.css?v=826320f7">
+<link rel="stylesheet" href="../css/seo.css?v=6eb0b97b">
 <link rel="stylesheet" href="../css/extras.css?v=c1ee1b18">
+<script>(function(){try{var t=localStorage.getItem("bj-theme")||localStorage.getItem("seo-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 <!-- Google tag (gtag.js) - GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L4E3D1YX9X"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  try{
+    var _c=localStorage.getItem('bj-consent');
+    gtag('consent','default',{analytics_storage:_c==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    if(_c==='rejected')window['ga-disable-G-L4E3D1YX9X']=true;
+  }catch(e){}
   gtag('js', new Date());
   gtag('config', 'G-L4E3D1YX9X');
 </script>
@@ -71,7 +77,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
 </div>
 <section class="seo-section">
   <h3 class="section-title">Departures at Shyambazar</h3>
-  <div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EARLY MORNING</div><a class="bus-row" href="../bus-time-table/kolkata-to-chandrakona-road">
+  <div style="display:flex;gap:8px;align-items:center;margin:8px 0 12px"><input type="search" id="viaFilter" placeholder="Filter by destination or bus..." style="flex:1;padding:10px 12px;border:1px solid var(--line-strong,#d8cfc0);border-radius:10px;background:var(--surface,#fffcf4);color:var(--ink,#211c16);font:inherit;font-size:14px"></div><div id="viaRows"><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EARLY MORNING</div><a class="bus-row" href="../bus-time-table/kolkata-to-chandrakona-road">
   <div class="dep">4:40 AM<small>→ Chandrakona Road</small></div>
   <div class="bmid">
     <div class="op">BISWA BINA</div>
@@ -92,7 +98,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Kolkata → Manbazar</span><span>36 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../bus-time-table/kolkata-to-bishnupur">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../bus-time-table/kolkata-to-bishnupur">
   <div class="dep">5:00 AM<small>→ Bishnupur</small></div>
   <div class="bmid">
     <div class="op">NOOR TRAVELS</div>
@@ -134,7 +140,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Shyambazar → Durgapur (City Center)</span><span>15 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-changdar-160">
+</a><a class="bus-row" href="/#/bus/bussathi-changdar-160">
   <div class="dep">7:00 AM<small>→ Chandrakona Road</small></div>
   <div class="bmid">
     <div class="op">CHANGDAR · CHANGDAR TRAVELS</div>
@@ -204,7 +210,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Kolkata → Chandrakona Road</span><span>23 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-subarna-773">
+</a><a class="bus-row" href="/#/bus/bussathi-subarna-773">
   <div class="dep">8:15 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">SUBARNA</div>
@@ -232,7 +238,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Amlasuli → Karunamoyee</span><span>15 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-rajdhani-620">
+</a><a class="bus-row" href="/#/bus/bussathi-rajdhani-620">
   <div class="dep">9:20 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">RAJDHANI</div>
@@ -246,14 +252,14 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Chandrakona Town → Kolkata</span><span>23 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-subarna-773">
+</a><a class="bus-row" href="/#/bus/bussathi-subarna-773">
   <div class="dep">10:15 AM<small>→ Bishnupur</small></div>
   <div class="bmid">
     <div class="op">SUBARNA</div>
     <div class="mrow"><span>Bishnupur → Kolkata (Esplanade)</span><span>17 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-charubala-163">
+</a><a class="bus-row" href="/#/bus/bussathi-charubala-163">
   <div class="dep">10:20 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">CHARUBALA</div>
@@ -288,7 +294,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Amlasuli → Karunamoyee</span><span>15 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">AFTERNOON</div><a class="bus-row" href="../bus-time-table/ranibandh-to-kolkata">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">AFTERNOON</div><a class="bus-row" href="../bus-time-table/ranibandh-to-kolkata">
   <div class="dep">12:25 PM<small>→ Ranibandh</small></div>
   <div class="bmid">
     <div class="op">ARMAN</div>
@@ -316,14 +322,14 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Ranibandh → Kolkata</span><span>22 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-charubala-163">
+</a><a class="bus-row" href="/#/bus/bussathi-charubala-163">
   <div class="dep">1:15 PM<small>→ Napara</small></div>
   <div class="bmid">
     <div class="op">CHARUBALA</div>
     <div class="mrow"><span>Napara → Kolkata (Esplanade)</span><span>26 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/wbbus-in-mayabati-1401">
+</a><a class="bus-row" href="/#/bus/wbbus-in-mayabati-1401">
   <div class="dep">1:25 PM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">MAYABATI</div>
@@ -344,14 +350,14 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Kolkata → Chandrakona Road</span><span>23 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-rajdhani-620">
+</a><a class="bus-row" href="/#/bus/bussathi-rajdhani-620">
   <div class="dep">2:30 PM<small>→ Bankura</small></div>
   <div class="bmid">
     <div class="op">RAJDHANI</div>
     <div class="mrow"><span>Bankura → Kolkata (Esplanade)</span><span>21 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EVENING</div><a class="bus-row" href="../bus-time-table/kolkata-to-garhbeta">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EVENING</div><a class="bus-row" href="../bus-time-table/kolkata-to-garhbeta">
   <div class="dep">5:00 PM<small>→ Kolkata</small></div>
   <div class="bmid">
     <div class="op">BISWA BINA</div>
@@ -386,7 +392,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Shyambazar → Durgapur (City Center)</span><span>15 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-changdar-160">
+</a><a class="bus-row" href="/#/bus/bussathi-changdar-160">
   <div class="dep">6:55 PM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">CHANGDAR · CHANGDAR TRAVELS</div>
@@ -673,7 +679,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Dumdum Canton → Babughat</span><span>19 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/babughat-to-dumdum-canton" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/babughat-to-dumdum-canton">
   <div class="dep">Freq.<small>→ Dumdum Canton</small></div>
   <div class="bmid">
     <div class="op">30D · Private</div>
@@ -820,7 +826,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Barasat Chapadali → Bagbazar</span><span>19 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/bagbazar-to-barasat-chapadali" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/bagbazar-to-barasat-chapadali">
   <div class="dep">Freq.<small>→ Barasat Chapadali</small></div>
   <div class="bmid">
     <div class="op">79B · Private</div>
@@ -953,7 +959,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Babughat → Dakshineswar</span><span>17 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/babughat-to-shyambazar" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/babughat-to-shyambazar">
   <div class="dep">Freq.<small>→ Shyambazar</small></div>
   <div class="bmid">
     <div class="op">Babughat Shyambazar Mini · Mini Bus</div>
@@ -1149,7 +1155,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Kamalgazi → Dankuni Housing</span><span>30 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/dumdum-cantonment-to-esplanade" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/dumdum-cantonment-to-esplanade">
   <div class="dep">Freq.<small>→ Esplanade</small></div>
   <div class="bmid">
     <div class="op">Dumdum Cantonment Esplanade Mini · Private</div>
@@ -1261,7 +1267,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Howrah Maidan → Belgharia Station</span><span>18 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/howrah-maidan-to-shyambazar" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/howrah-maidan-to-shyambazar">
   <div class="dep">Freq.<small>→ Shyambazar</small></div>
   <div class="bmid">
     <div class="op">Howrah Maidan Shyambazar Mini · Mini Bus</div>
@@ -1380,7 +1386,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Howrah Station → Madhyamgram</span><span>20 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/metiabruz-to-shyambazar" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/metiabruz-to-shyambazar">
   <div class="dep">Freq.<small>→ Shyambazar</small></div>
   <div class="bmid">
     <div class="op">Metiabruz Shyambazar Mini · Mini Bus</div>
@@ -1702,19 +1708,19 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Barrackpur Court → Karunamoyee</span><span>10 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/dunlop-to-ballygunge" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/dunlop-to-ballygunge">
   <div class="dep">Freq.<small>→ Ballygunge</small></div>
   <div class="bmid">
     <div class="op">WBTC S-9A · WBTC</div>
     <div class="mrow"><span>Dunlop → Ballygunge</span><span>18 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a>
+</a></div><div id="viaMoreWrap" style="text-align:center;margin:12px 0"><button type="button" id="viaMoreBtn" style="background:var(--surface,#fffcf4);border:1px solid var(--amber,#b8791f);color:var(--amber-ink,#6b4610);border-radius:999px;padding:9px 18px;font:700 13px inherit;cursor:pointer;min-height:38px">Show 30 more · 204 left</button></div><script>(function(){var box=document.getElementById("viaRows"),inp=document.getElementById("viaFilter"),btn=document.getElementById("viaMoreBtn"),wrap=document.getElementById("viaMoreWrap");if(!box)return;var rows=Array.prototype.slice.call(box.querySelectorAll(".bus-row")),bkts=Array.prototype.slice.call(box.querySelectorAll(".via-bkt")),lim=30;function sync(){var q=(inp&&inp.value||"").toLowerCase().trim(),vis=0;rows.forEach(function(r){var ok=!q||r.textContent.toLowerCase().indexOf(q)>-1;var show=ok&&(q||vis<lim);r.style.display=show?"":"none";if(ok)vis++;});bkts.forEach(function(b){if(q){b.style.display="none";return;}var n=b.nextElementSibling,any=false;while(n&&!n.classList.contains("via-bkt")){if(n.classList.contains("bus-row")&&n.style.display!=="none"){any=true;break;}n=n.nextElementSibling;}b.style.display=any?"":"none";});if(wrap&&btn){if(q||lim>=rows.length){wrap.style.display="none";}else{wrap.style.display="";btn.textContent="Show 30 more · "+(rows.length-lim)+" left";}}}sync();if(inp)inp.addEventListener("input",sync);if(btn)btn.addEventListener("click",function(){lim+=30;sync();});})();</script>
   
 </section>
 <section class="seo-section">
   <h3 class="section-title">Routes via Shyambazar</h3>
-  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/kolkata-to-chandrakona-road">Kolkata → Chandrakona Road (4)</a><a class="rel-chip" href="../bus-time-table/kolkata-to-garhbeta">Kolkata → Garhbeta (4)</a><a class="rel-chip" href="../bus-time-table/ranibandh-to-kolkata">Ranibandh → Kolkata (3)</a><a class="rel-chip" href="../bus-time-table/kolkata-to-manbazar">Kolkata → Manbazar (3)</a><a class="rel-chip" href="../bus-time-table/kolkata-to-ranibandh">Kolkata → Ranibandh (3)</a><a class="rel-chip" href="../bus-time-table/nager-bazar-to-howrah-station">Nager Bazar → Howrah Station (3)</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-nager-bazar">Howrah Station → Nager Bazar (3)</a><span class="rel-chip">Kolkata (Esplanade) → Chandrakona Road (2)</span><span class="rel-chip">Napara → Kolkata (Esplanade) (2)</span><a class="rel-chip" href="../bus-time-table/badanganj-to-kolkata" rel="nofollow">Badanganj → Kolkata (2)</a><a class="rel-chip" href="../bus-time-table/amlasuli-to-karunamoyee" rel="nofollow">Amlasuli → Karunamoyee (2)</a><span class="rel-chip">Bankura → Kolkata (Esplanade) (2)</span><a class="rel-chip" href="../bus-time-table/shyambazar-to-durgapur-city-center" rel="nofollow">Shyambazar → Durgapur (City Center) (2)</a><a class="rel-chip" href="../bus-time-table/chandrakona-town-to-kolkata">Chandrakona Town → Kolkata (2)</a><span class="rel-chip">Bishnupur → Kolkata (Esplanade) (2)</span><a class="rel-chip" href="../bus-time-table/bagbazar-to-garia-station">Bagbazar → Garia Station (2)</a><a class="rel-chip" href="../bus-time-table/hatishala-to-kolkata-station">Hatishala → Kolkata Station (2)</a><a class="rel-chip" href="../bus-time-table/bagnan-to-shyambazar">Bagnan → Shyambazar (2)</a><a class="rel-chip" href="../bus-time-table/garia-station-to-bagbazar">Garia Station → Bagbazar (2)</a><a class="rel-chip" href="../bus-time-table/kolkata-station-to-hatishala">Kolkata Station → Hatishala (2)</a><a class="rel-chip" href="../bus-time-table/shyambazar-to-bagnan">Shyambazar → Bagnan (2)</a><a class="rel-chip" href="../bus-time-table/kolkata-to-chandrakona-town">Kolkata → Chandrakona Town (2)</a><a class="rel-chip" href="../bus-time-table/belgachia-tram-deport-to-esplanade" rel="nofollow">Belgachia Tram Deport → Esplanade (2)</a><a class="rel-chip" href="../bus-time-table/chetla-to-paikpara" rel="nofollow">Chetla → Paikpara</a><a class="rel-chip" href="../bus-time-table/dum-dum-to-howrah">Dum Dum → Howrah</a><a class="rel-chip" href="../bus-time-table/santragachi-to-barrackpore" rel="nofollow">Santragachi → Barrackpore</a><a class="rel-chip" href="../bus-time-table/airport-gate-no-1-to-howrah-maidan" rel="nofollow">Airport Gate No. 1 → Howrah Maidan</a><a class="rel-chip" href="../bus-time-table/barrackpur-to-howrah" rel="nofollow">Barrackpur → Howrah</a><a class="rel-chip" href="../bus-time-table/neilgunj-to-howrah" rel="nofollow">Neilgunj → Howrah</a><a class="rel-chip" href="../bus-time-table/dunlop-to-ballygunge" rel="nofollow">Dunlop → Ballygunge</a><a class="rel-chip" href="../bus-time-table/neilgunj-to-esplanade" rel="nofollow">Neilgunj → Esplanade</a><a class="rel-chip" href="../bus-time-table/garia-to-baghbazar" rel="nofollow">Garia → Baghbazar</a><a class="rel-chip" href="../bus-time-table/barrackpore-to-howrah" rel="nofollow">Barrackpore → Howrah</a><span class="rel-chip">Kotulpur → Kolkata (Esplanade)</span><a class="rel-chip" href="../bus-time-table/kolkata-to-bishnupur">Kolkata → Bishnupur</a><a class="rel-chip" href="../bus-time-table/shyambazar-to-bishnupur">Shyambazar → Bishnupur</a><a class="rel-chip" href="../bus-time-table/shyambazar-to-bankura">Shyambazar → Bankura</a><a class="rel-chip" href="../bus-time-table/new-alipore-to-milk-colony" rel="nofollow">New Alipore → Milk Colony</a><a class="rel-chip" href="../bus-time-table/anandapur-to-nager-bazar" rel="nofollow">Anandapur → Nager Bazar</a><a class="rel-chip" href="../bus-time-table/sakher-bazar-to-milk-colony" rel="nofollow">Sakher Bazar → Milk Colony</a><a class="rel-chip" href="../bus-time-table/sinthi-to-esplanade" rel="nofollow">Sinthi → Esplanade</a><a class="rel-chip" href="../bus-time-table/gouripur-to-babughat" rel="nofollow">Gouripur → Babughat</a><a class="rel-chip" href="../bus-time-table/hatiara-to-babughat">Hatiara → Babughat</a><a class="rel-chip" href="../bus-time-table/dumdum-canton-to-babughat" rel="nofollow">Dumdum Canton → Babughat</a><a class="rel-chip" href="../bus-time-table/dakshineswar-to-sector-v">Dakshineswar → Sector V</a><a class="rel-chip" href="../bus-time-table/dunlop-to-esplanade">Dunlop → Esplanade</a><a class="rel-chip" href="../bus-time-table/noapara-to-esplanade" rel="nofollow">Noapara → Esplanade</a><a class="rel-chip" href="../bus-time-table/laketown-to-dhanmath" rel="nofollow">Laketown → Dhanmath</a><a class="rel-chip" href="../bus-time-table/barrackpore-court-to-esplanade">Barrackpore Court → Esplanade</a><a class="rel-chip" href="../bus-time-table/rahara-bazar-to-babughat" rel="nofollow">Rahara Bazar → Babughat</a><a class="rel-chip" href="../bus-time-table/mohishpota-to-babughat" rel="nofollow">Mohishpota → Babughat</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-bagbazar" rel="nofollow">Barasat Chapadali → Bagbazar</a><a class="rel-chip" href="../bus-time-table/shyambazar-to-bhangore" rel="nofollow">Shyambazar → Bhangore</a><a class="rel-chip" href="../bus-time-table/shyambazar-to-haroa-bridge" rel="nofollow">Shyambazar → Haroa Bridge</a><a class="rel-chip" href="../bus-time-table/shyambazar-to-lauhati" rel="nofollow">Shyambazar → Lauhati</a><a class="rel-chip" href="../bus-time-table/kharibari-to-bagbazar" rel="nofollow">Kharibari → Bagbazar</a><a class="rel-chip" href="../bus-time-table/nimta-bazar-to-mahishbathan" rel="nofollow">Nimta Bazar → Mahishbathan</a><a class="rel-chip" href="../bus-time-table/nager-bazar-to-science-city" rel="nofollow">Nager Bazar → Science City</a><a class="rel-chip" href="../bus-time-table/ahiritola-to-langolpota" rel="nofollow">Ahiritola → Langolpota</a><a class="rel-chip" href="../bus-time-table/sajirhat-to-babughat" rel="nofollow">Sajirhat → Babughat</a><a class="rel-chip" href="../bus-time-table/sodepur-girja-to-esplanade" rel="nofollow">Sodepur Girja → Esplanade</a><a class="rel-chip" href="../bus-time-table/laketown-to-howrah-station">Laketown → Howrah Station</a><a class="rel-chip" href="../bus-time-table/sakher-bazar-to-dunlop" rel="nofollow">Sakher Bazar → Dunlop</a><a class="rel-chip" href="../bus-time-table/bnr-hospital-to-bangur-avenue" rel="nofollow">BNR Hospital → Bangur Avenue</a><a class="rel-chip" href="../bus-time-table/alipore-zoo-to-kamarhati" rel="nofollow">Alipore Zoo → Kamarhati</a><a class="rel-chip" href="../bus-time-table/alipore-zoo-to-agarpara-station" rel="nofollow">Alipore Zoo → Agarpara Station</a><a class="rel-chip" href="../bus-time-table/belgharia-rathtala-to-golf-green" rel="nofollow">Belgharia Rathtala → Golf Green</a><a class="rel-chip" href="../bus-time-table/belgharia-station-to-golf-green" rel="nofollow">Belgharia Station → Golf Green</a><a class="rel-chip" href="../bus-time-table/bagbazar-to-golf-green" rel="nofollow">Bagbazar → Golf Green</a><a class="rel-chip" href="../bus-time-table/shyambazar-to-babughat" rel="nofollow">Shyambazar → Babughat</a><a class="rel-chip" href="../bus-time-table/dakshineswar-to-babughat" rel="nofollow">Dakshineswar → Babughat</a><a class="rel-chip" href="../bus-time-table/dunlop-to-bbd-bag">Dunlop → BBD Bag</a><a class="rel-chip" href="../bus-time-table/shyambazar-to-metiabruz" rel="nofollow">Shyambazar → Metiabruz</a><a class="rel-chip" href="../bus-time-table/shyambazar-to-bbd-bag" rel="nofollow">Shyambazar → BBD Bag</a><a class="rel-chip" href="../bus-time-table/shyambazar-to-howrah-maidan" rel="nofollow">Shyambazar → Howrah Maidan</a><a class="rel-chip" href="../bus-time-table/belgharia-station-to-howrah-maidan" rel="nofollow">Belgharia Station → Howrah Maidan</a><a class="rel-chip" href="../bus-time-table/nimta-bazar-to-howrah-station" rel="nofollow">Nimta Bazar → Howrah Station</a><a class="rel-chip" href="../bus-time-table/howrah-maidan-to-shyambazar" rel="nofollow">Howrah Maidan → Shyambazar</a><a class="rel-chip" href="../bus-time-table/shyambazar-to-baduria" rel="nofollow">Shyambazar → Baduria</a><a class="rel-chip" href="../bus-time-table/dakshineswar-to-ruby">Dakshineswar → Ruby</a></div>
+  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/kolkata-to-chandrakona-road">Kolkata → Chandrakona Road (4)</a><a class="rel-chip" href="../bus-time-table/kolkata-to-garhbeta">Kolkata → Garhbeta (4)</a><a class="rel-chip" href="../bus-time-table/ranibandh-to-kolkata">Ranibandh → Kolkata (3)</a><a class="rel-chip" href="../bus-time-table/kolkata-to-manbazar">Kolkata → Manbazar (3)</a><a class="rel-chip" href="../bus-time-table/kolkata-to-ranibandh">Kolkata → Ranibandh (3)</a><a class="rel-chip" href="../bus-time-table/nager-bazar-to-howrah-station">Nager Bazar → Howrah Station (3)</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-nager-bazar">Howrah Station → Nager Bazar (3)</a><span class="rel-chip">Kolkata (Esplanade) → Chandrakona Road (2)</span><span class="rel-chip">Napara → Kolkata (Esplanade) (2)</span><a class="rel-chip" href="../bus-time-table/badanganj-to-kolkata" rel="nofollow">Badanganj → Kolkata (2)</a><a class="rel-chip" href="../bus-time-table/amlasuli-to-karunamoyee" rel="nofollow">Amlasuli → Karunamoyee (2)</a><span class="rel-chip">Bankura → Kolkata (Esplanade) (2)</span><a class="rel-chip" href="../bus-time-table/shyambazar-to-durgapur-city-center" rel="nofollow">Shyambazar → Durgapur (City Center) (2)</a><a class="rel-chip" href="../bus-time-table/chandrakona-town-to-kolkata">Chandrakona Town → Kolkata (2)</a><span class="rel-chip">Bishnupur → Kolkata (Esplanade) (2)</span><a class="rel-chip" href="../bus-time-table/bagbazar-to-garia-station">Bagbazar → Garia Station (2)</a><a class="rel-chip" href="../bus-time-table/hatishala-to-kolkata-station">Hatishala → Kolkata Station (2)</a><a class="rel-chip" href="../bus-time-table/bagnan-to-shyambazar">Bagnan → Shyambazar (2)</a><a class="rel-chip" href="../bus-time-table/garia-station-to-bagbazar">Garia Station → Bagbazar (2)</a><a class="rel-chip" href="../bus-time-table/kolkata-station-to-hatishala">Kolkata Station → Hatishala (2)</a><a class="rel-chip" href="../bus-time-table/shyambazar-to-bagnan">Shyambazar → Bagnan (2)</a><a class="rel-chip" href="../bus-time-table/kolkata-to-chandrakona-town">Kolkata → Chandrakona Town (2)</a><a class="rel-chip" href="../bus-time-table/belgachia-tram-deport-to-esplanade" rel="nofollow">Belgachia Tram Deport → Esplanade (2)</a><a class="rel-chip" href="../bus-time-table/chetla-to-paikpara" rel="nofollow">Chetla → Paikpara</a><a class="rel-chip" href="../bus-time-table/dum-dum-to-howrah">Dum Dum → Howrah</a><a class="rel-chip" href="../bus-time-table/santragachi-to-barrackpore" rel="nofollow">Santragachi → Barrackpore</a><a class="rel-chip" href="../bus-time-table/airport-gate-no-1-to-howrah-maidan" rel="nofollow">Airport Gate No. 1 → Howrah Maidan</a><a class="rel-chip" href="../bus-time-table/barrackpur-to-howrah" rel="nofollow">Barrackpur → Howrah</a><a class="rel-chip" href="../bus-time-table/neilgunj-to-howrah" rel="nofollow">Neilgunj → Howrah</a><a class="rel-chip" href="../bus-time-table/dunlop-to-ballygunge">Dunlop → Ballygunge</a><a class="rel-chip" href="../bus-time-table/neilgunj-to-esplanade" rel="nofollow">Neilgunj → Esplanade</a><a class="rel-chip" href="../bus-time-table/garia-to-baghbazar" rel="nofollow">Garia → Baghbazar</a><a class="rel-chip" href="../bus-time-table/barrackpore-to-howrah" rel="nofollow">Barrackpore → Howrah</a><span class="rel-chip">Kotulpur → Kolkata (Esplanade)</span><a class="rel-chip" href="../bus-time-table/kolkata-to-bishnupur">Kolkata → Bishnupur</a><a class="rel-chip" href="../bus-time-table/shyambazar-to-bishnupur">Shyambazar → Bishnupur</a><a class="rel-chip" href="../bus-time-table/shyambazar-to-bankura">Shyambazar → Bankura</a><a class="rel-chip" href="../bus-time-table/new-alipore-to-milk-colony" rel="nofollow">New Alipore → Milk Colony</a><a class="rel-chip" href="../bus-time-table/anandapur-to-nager-bazar" rel="nofollow">Anandapur → Nager Bazar</a><a class="rel-chip" href="../bus-time-table/sakher-bazar-to-milk-colony" rel="nofollow">Sakher Bazar → Milk Colony</a><a class="rel-chip" href="../bus-time-table/sinthi-to-esplanade" rel="nofollow">Sinthi → Esplanade</a><a class="rel-chip" href="../bus-time-table/gouripur-to-babughat" rel="nofollow">Gouripur → Babughat</a><a class="rel-chip" href="../bus-time-table/hatiara-to-babughat">Hatiara → Babughat</a><a class="rel-chip" href="../bus-time-table/dumdum-canton-to-babughat" rel="nofollow">Dumdum Canton → Babughat</a><a class="rel-chip" href="../bus-time-table/dakshineswar-to-sector-v">Dakshineswar → Sector V</a><a class="rel-chip" href="../bus-time-table/dunlop-to-esplanade">Dunlop → Esplanade</a><a class="rel-chip" href="../bus-time-table/noapara-to-esplanade" rel="nofollow">Noapara → Esplanade</a><a class="rel-chip" href="../bus-time-table/laketown-to-dhanmath" rel="nofollow">Laketown → Dhanmath</a><a class="rel-chip" href="../bus-time-table/barrackpore-court-to-esplanade">Barrackpore Court → Esplanade</a><a class="rel-chip" href="../bus-time-table/rahara-bazar-to-babughat" rel="nofollow">Rahara Bazar → Babughat</a><a class="rel-chip" href="../bus-time-table/mohishpota-to-babughat" rel="nofollow">Mohishpota → Babughat</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-bagbazar" rel="nofollow">Barasat Chapadali → Bagbazar</a><a class="rel-chip" href="../bus-time-table/shyambazar-to-bhangore" rel="nofollow">Shyambazar → Bhangore</a><a class="rel-chip" href="../bus-time-table/shyambazar-to-haroa-bridge" rel="nofollow">Shyambazar → Haroa Bridge</a><a class="rel-chip" href="../bus-time-table/shyambazar-to-lauhati" rel="nofollow">Shyambazar → Lauhati</a><a class="rel-chip" href="../bus-time-table/kharibari-to-bagbazar" rel="nofollow">Kharibari → Bagbazar</a><a class="rel-chip" href="../bus-time-table/nimta-bazar-to-mahishbathan" rel="nofollow">Nimta Bazar → Mahishbathan</a><a class="rel-chip" href="../bus-time-table/nager-bazar-to-science-city" rel="nofollow">Nager Bazar → Science City</a><a class="rel-chip" href="../bus-time-table/ahiritola-to-langolpota" rel="nofollow">Ahiritola → Langolpota</a><a class="rel-chip" href="../bus-time-table/sajirhat-to-babughat" rel="nofollow">Sajirhat → Babughat</a><a class="rel-chip" href="../bus-time-table/sodepur-girja-to-esplanade" rel="nofollow">Sodepur Girja → Esplanade</a><a class="rel-chip" href="../bus-time-table/laketown-to-howrah-station">Laketown → Howrah Station</a><a class="rel-chip" href="../bus-time-table/sakher-bazar-to-dunlop" rel="nofollow">Sakher Bazar → Dunlop</a><a class="rel-chip" href="../bus-time-table/bnr-hospital-to-bangur-avenue" rel="nofollow">BNR Hospital → Bangur Avenue</a><a class="rel-chip" href="../bus-time-table/alipore-zoo-to-kamarhati" rel="nofollow">Alipore Zoo → Kamarhati</a><a class="rel-chip" href="../bus-time-table/alipore-zoo-to-agarpara-station" rel="nofollow">Alipore Zoo → Agarpara Station</a><a class="rel-chip" href="../bus-time-table/belgharia-rathtala-to-golf-green" rel="nofollow">Belgharia Rathtala → Golf Green</a><a class="rel-chip" href="../bus-time-table/belgharia-station-to-golf-green" rel="nofollow">Belgharia Station → Golf Green</a><a class="rel-chip" href="../bus-time-table/bagbazar-to-golf-green" rel="nofollow">Bagbazar → Golf Green</a><a class="rel-chip" href="../bus-time-table/shyambazar-to-babughat" rel="nofollow">Shyambazar → Babughat</a><a class="rel-chip" href="../bus-time-table/dakshineswar-to-babughat" rel="nofollow">Dakshineswar → Babughat</a><a class="rel-chip" href="../bus-time-table/dunlop-to-bbd-bag">Dunlop → BBD Bag</a><a class="rel-chip" href="../bus-time-table/shyambazar-to-metiabruz" rel="nofollow">Shyambazar → Metiabruz</a><a class="rel-chip" href="../bus-time-table/shyambazar-to-bbd-bag" rel="nofollow">Shyambazar → BBD Bag</a><a class="rel-chip" href="../bus-time-table/shyambazar-to-howrah-maidan" rel="nofollow">Shyambazar → Howrah Maidan</a><a class="rel-chip" href="../bus-time-table/belgharia-station-to-howrah-maidan" rel="nofollow">Belgharia Station → Howrah Maidan</a><a class="rel-chip" href="../bus-time-table/nimta-bazar-to-howrah-station" rel="nofollow">Nimta Bazar → Howrah Station</a><a class="rel-chip" href="../bus-time-table/howrah-maidan-to-shyambazar">Howrah Maidan → Shyambazar</a><a class="rel-chip" href="../bus-time-table/shyambazar-to-baduria" rel="nofollow">Shyambazar → Baduria</a><a class="rel-chip" href="../bus-time-table/dakshineswar-to-ruby">Dakshineswar → Ruby</a></div>
 </section>
 <section class="seo-section">
   <a class="rel-chip" href="./">📚 Browse all stops A–Z</a>
@@ -1741,9 +1747,9 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     </div>
   </div>
 </footer>
-
+<script defer src="../js/lang.js?v=aa56435f"></script>
+<script defer src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="../js/route-slider.js?v=cf7aeeea"></script>
-<script src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="/js/cookie-consent.js?v=dcd71a76"></script>
 </body>
 </html>

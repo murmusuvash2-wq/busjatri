@@ -19,13 +19,19 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="stylesheet" href="../css/seo.css?v=826320f7">
+<link rel="stylesheet" href="../css/seo.css?v=6eb0b97b">
 <link rel="stylesheet" href="../css/extras.css?v=c1ee1b18">
+<script>(function(){try{var t=localStorage.getItem("bj-theme")||localStorage.getItem("seo-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 <!-- Google tag (gtag.js) - GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L4E3D1YX9X"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  try{
+    var _c=localStorage.getItem('bj-consent');
+    gtag('consent','default',{analytics_storage:_c==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    if(_c==='rejected')window['ga-disable-G-L4E3D1YX9X']=true;
+  }catch(e){}
   gtag('js', new Date());
   gtag('config', 'G-L4E3D1YX9X');
 </script>
@@ -71,7 +77,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
 </div>
 <section class="seo-section">
   <h3 class="section-title">Departures at Kolaghat</h3>
-  <div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EARLY MORNING</div><a class="bus-row" href="../bus-time-table/digha-to-alisha">
+  <div style="display:flex;gap:8px;align-items:center;margin:8px 0 12px"><input type="search" id="viaFilter" placeholder="Filter by destination or bus..." style="flex:1;padding:10px 12px;border:1px solid var(--line-strong,#d8cfc0);border-radius:10px;background:var(--surface,#fffcf4);color:var(--ink,#211c16);font:inherit;font-size:14px"></div><div id="viaRows"><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EARLY MORNING</div><a class="bus-row" href="../bus-time-table/digha-to-alisha">
   <div class="dep">1:20 AM<small>→ Digha</small></div>
   <div class="bmid">
     <div class="op">Kalosona</div>
@@ -141,7 +147,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Nabadwip → Garchakraberia</span><span>25 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../bus-time-table/garchakraberia-to-nabadwip" rel="nofollow">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../bus-time-table/garchakraberia-to-nabadwip" rel="nofollow">
   <div class="dep">5:10 AM<small>→ Nabadwip</small></div>
   <div class="bmid">
     <div class="op">ANJALI · ANJALI TRAVELS</div>
@@ -183,7 +189,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Garia → Egra</span><span>21 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/wbbus-in-rudrapriya-digha-kolkata-esplanade-4284">
+</a><a class="bus-row" href="/#/bus/wbbus-in-rudrapriya-digha-kolkata-esplanade-4284">
   <div class="dep">5:55 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">RUDRAPRIYA</div>
@@ -575,7 +581,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>New Barrackpore → Digha</span><span>18 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-rupkatha-659">
+</a><a class="bus-row" href="/#/bus/bussathi-rupkatha-659">
   <div class="dep">7:00 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">RUPKATHA · SUMITRA TRAVELS</div>
@@ -652,7 +658,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Berhampore → Digha</span><span>30 stops</span></div>
   </div>
   <span class="badge badge-ac">AC</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-rajnandini-626">
+</a><a class="bus-row" href="/#/bus/bussathi-rajnandini-626">
   <div class="dep">7:10 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">RAJNANDINI</div>
@@ -736,7 +742,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Midnapore → Karunamoyee</span><span>17 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-rana-637">
+</a><a class="bus-row" href="/#/bus/bussathi-rana-637">
   <div class="dep">7:15 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">RANA · RANA TRAVELS</div>
@@ -1163,7 +1169,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Haldia → Rajbalhat</span><span>31 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../index.html#/bus/wbbus-in-sulekha-digha-kolkata-esplanade-4355">
+</a><a class="bus-row" href="/#/bus/wbbus-in-sulekha-digha-kolkata-esplanade-4355">
   <div class="dep">8:00 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">SULEKHA</div>
@@ -1324,7 +1330,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Sarenga → Howrah</span><span>18 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-dp-travels-204">
+</a><a class="bus-row" href="/#/bus/bussathi-dp-travels-204">
   <div class="dep">8:20 AM<small>→ Beta</small></div>
   <div class="bmid">
     <div class="op">DP TRAVELS · DP TRAVEL&#x27;S</div>
@@ -1387,7 +1393,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Goaltore → Howrah</span><span>21 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/shinjini-paribahan-kolkata-dharmatala-digha-border-udaypur-4012">
+</a><a class="bus-row" href="/#/bus/shinjini-paribahan-kolkata-dharmatala-digha-border-udaypur-4012">
   <div class="dep">8:20 AM<small>→ Digha Border (Udaypur)</small></div>
   <div class="bmid">
     <div class="op">Shinjini Paribahan Kolkata-Digha Border (AC Coach) · Shinjini Paribahan</div>
@@ -1457,7 +1463,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Haldia → Barrackpore</span><span>11 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-changdar-160">
+</a><a class="bus-row" href="/#/bus/bussathi-changdar-160">
   <div class="dep">8:30 AM<small>→ Chandrakona Road</small></div>
   <div class="bmid">
     <div class="op">CHANGDAR · CHANGDAR TRAVELS</div>
@@ -1492,7 +1498,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Garia → Digha</span><span>18 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-safar-667">
+</a><a class="bus-row" href="/#/bus/bussathi-safar-667">
   <div class="dep">8:35 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">SAFAR</div>
@@ -1632,14 +1638,14 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Garia → Digha</span><span>13 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-aranyak-55">
+</a><a class="bus-row" href="/#/bus/bussathi-aranyak-55">
   <div class="dep">8:50 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">ARANYAK · RINA TRAVELS</div>
     <div class="mrow"><span>Raipur → Kolkata (Esplanade)</span><span>17 stops</span></div>
   </div>
   <span class="badge badge-ac">AC</span>
-</a><a class="bus-row" href="../index.html#/bus/wbbus-aranyak-wb494375-raipur-kolkata-esplaned-85-dn">
+</a><a class="bus-row" href="/#/bus/wbbus-aranyak-wb494375-raipur-kolkata-esplaned-85-dn">
   <div class="dep">8:50 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">ARANYAK · Private</div>
@@ -1688,7 +1694,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Midnapur → Karunamoyee</span><span>9 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../index.html#/bus/snemita-paribahan-kolkata-dharmatala-digha-border-udaypur-4008">
+</a><a class="bus-row" href="/#/bus/snemita-paribahan-kolkata-dharmatala-digha-border-udaypur-4008">
   <div class="dep">8:50 AM<small>→ Digha Border (Udaypur)</small></div>
   <div class="bmid">
     <div class="op">Snemita Paribahan Kolkata-Digha Border (AC Coach) · Snemita Paribahan</div>
@@ -1744,14 +1750,14 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Garia → Jhargram</span><span>25 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-jai-maa-durga-262">
+</a><a class="bus-row" href="/#/bus/bussathi-jai-maa-durga-262">
   <div class="dep">8:55 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">JAI MAA DURGA</div>
     <div class="mrow"><span>Bandwan → Kolkata (Esplanade)</span><span>22 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-jai-maa-durga-264">
+</a><a class="bus-row" href="/#/bus/bussathi-jai-maa-durga-264">
   <div class="dep">8:55 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">JAI MAA DURGA</div>
@@ -1856,7 +1862,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Digha → Garia</span><span>40 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-monalisha-registration-wb55a8224-type-o-0">
+</a><a class="bus-row" href="/#/bus/bussathi-monalisha-registration-wb55a8224-type-o-0">
   <div class="dep">9:05 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">MONALISHA</div>
@@ -2122,7 +2128,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Howrah → Garhbeta</span><span>17 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-jackson-0">
+</a><a class="bus-row" href="/#/bus/bussathi-jackson-0">
   <div class="dep">9:35 AM<small>→ Digha</small></div>
   <div class="bmid">
     <div class="op">JACKSON</div>
@@ -2535,7 +2541,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Digha → Khirpai</span><span>32 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../index.html#/bus/wbbustime-kolkata-dantan-dharmatala-kolkata">
+</a><a class="bus-row" href="/#/bus/wbbustime-kolkata-dantan-dharmatala-kolkata">
   <div class="dep">10:45 AM<small>→ Dharmatala (Kolkata)</small></div>
   <div class="bmid">
     <div class="op">Kolkata</div>
@@ -2598,7 +2604,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Belpahari → Kolkata</span><span>7 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../index.html#/bus/wbbus-anuska-wb29b6016-digha-kolkata--dn">
+</a><a class="bus-row" href="/#/bus/wbbus-anuska-wb29b6016-digha-kolkata--dn">
   <div class="dep">11:05 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">ANUSKA · Private</div>
@@ -2689,7 +2695,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Kolkata → Haldia</span><span>4 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-anuska-50">
+</a><a class="bus-row" href="/#/bus/bussathi-anuska-50">
   <div class="dep">11:30 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">ANUSKA · ANUSKA TRAVELS</div>
@@ -2787,7 +2793,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Digha → Kakdwip</span><span>8 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">AFTERNOON</div><a class="bus-row" href="../bus-time-table/digha-to-khirpai">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">AFTERNOON</div><a class="bus-row" href="../bus-time-table/digha-to-khirpai">
   <div class="dep">12:05 PM<small>→ Khirpai</small></div>
   <div class="bmid">
     <div class="op">Khirpai to Digha · WBTC</div>
@@ -3025,7 +3031,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Midnapur → Kolkata</span><span>3 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-rupkatha-659">
+</a><a class="bus-row" href="/#/bus/bussathi-rupkatha-659">
   <div class="dep">1:00 PM<small>→ Rohini</small></div>
   <div class="bmid">
     <div class="op">RUPKATHA · SUMITRA TRAVELS</div>
@@ -3144,7 +3150,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Kolkata → Haldia</span><span>10 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-jai-maa-durga-262">
+</a><a class="bus-row" href="/#/bus/bussathi-jai-maa-durga-262">
   <div class="dep">1:30 PM<small>→ Bandwan</small></div>
   <div class="bmid">
     <div class="op">JAI MAA DURGA</div>
@@ -3263,7 +3269,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Karunamoyee → Haldia</span><span>34 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-rajnandini-626">
+</a><a class="bus-row" href="/#/bus/bussathi-rajnandini-626">
   <div class="dep">2:00 PM<small>→ Fulkusma</small></div>
   <div class="bmid">
     <div class="op">RAJNANDINI</div>
@@ -3585,7 +3591,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Barasat → Digha</span><span>10 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../index.html#/bus/wbbustime-kolkata-dantan-dharmatala-kolkata">
+</a><a class="bus-row" href="/#/bus/wbbustime-kolkata-dantan-dharmatala-kolkata">
   <div class="dep">3:10 PM<small>→ Dantan</small></div>
   <div class="bmid">
     <div class="op">Kolkata</div>
@@ -3669,14 +3675,14 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Esplanade → Contai</span><span>6 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-safar-667">
+</a><a class="bus-row" href="/#/bus/bussathi-safar-667">
   <div class="dep">3:40 PM<small>→ Khatra</small></div>
   <div class="bmid">
     <div class="op">SAFAR</div>
     <div class="mrow"><span>Khatra → Kolkata (Esplanade)</span><span>21 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-jai-maa-durga-264">
+</a><a class="bus-row" href="/#/bus/bussathi-jai-maa-durga-264">
   <div class="dep">3:45 PM<small>→ Manbazar</small></div>
   <div class="bmid">
     <div class="op">JAI MAA DURGA</div>
@@ -3858,7 +3864,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Digha → Barasat A.C</span><span>13 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-dp-travels-204">
+</a><a class="bus-row" href="/#/bus/bussathi-dp-travels-204">
   <div class="dep">4:20 PM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">DP TRAVELS · DP TRAVEL&#x27;S</div>
@@ -3907,35 +3913,35 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Howrah → Garhbeta</span><span>17 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-aranyak-55">
+</a><a class="bus-row" href="/#/bus/bussathi-aranyak-55">
   <div class="dep">4:30 PM<small>→ Raipur</small></div>
   <div class="bmid">
     <div class="op">ARANYAK · RINA TRAVELS</div>
     <div class="mrow"><span>Raipur → Kolkata (Esplanade)</span><span>17 stops</span></div>
   </div>
   <span class="badge badge-ac">AC</span>
-</a><a class="bus-row" href="../index.html#/bus/wbbus-aranyak-wb494375-raipur-kolkata-esplaned-85-dn">
+</a><a class="bus-row" href="/#/bus/wbbus-aranyak-wb494375-raipur-kolkata-esplaned-85-dn">
   <div class="dep">4:30 PM<small>→ Raipur</small></div>
   <div class="bmid">
     <div class="op">ARANYAK · Private</div>
     <div class="mrow"><span>Kolkata (Esplanade) → Raipur</span><span>17 stops</span></div>
   </div>
   <span class="badge badge-ac">AC</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-changdar-160">
+</a><a class="bus-row" href="/#/bus/bussathi-changdar-160">
   <div class="dep">4:30 PM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">CHANGDAR · CHANGDAR TRAVELS</div>
     <div class="mrow"><span>Kolkata (Esplanade) → Chandrakona Road</span><span>24 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-jackson-0">
+</a><a class="bus-row" href="/#/bus/bussathi-jackson-0">
   <div class="dep">4:30 PM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">JACKSON</div>
     <div class="mrow"><span>Kolkata (Esplanade) → Digha</span><span>16 stops</span></div>
   </div>
   <span class="badge badge-ac">AC</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-anuska-50">
+</a><a class="bus-row" href="/#/bus/bussathi-anuska-50">
   <div class="dep">4:35 PM<small>→ Digha</small></div>
   <div class="bmid">
     <div class="op">ANUSKA · ANUSKA TRAVELS</div>
@@ -4012,7 +4018,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Habra → Digha</span><span>11 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EVENING</div><a class="bus-row" href="../bus-time-table/garia-to-digha">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EVENING</div><a class="bus-row" href="../bus-time-table/garia-to-digha">
   <div class="dep">5:03 PM<small>→ Digha</small></div>
   <div class="bmid">
     <div class="op">SBSTC Garia-Digha · SBSTC</div>
@@ -4313,7 +4319,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Pingla → Garia</span><span>17 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-rana-637">
+</a><a class="bus-row" href="/#/bus/bussathi-rana-637">
   <div class="dep">6:15 PM<small>→ Hatibari</small></div>
   <div class="bmid">
     <div class="op">RANA · RANA TRAVELS</div>
@@ -4334,7 +4340,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Esplanade → Tamluk</span><span>6 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../index.html#/bus/wbbus-anuska-wb29b6016-digha-kolkata--dn">
+</a><a class="bus-row" href="/#/bus/wbbus-anuska-wb29b6016-digha-kolkata--dn">
   <div class="dep">6:25 PM<small>→ Digha</small></div>
   <div class="bmid">
     <div class="op">ANUSKA · Private</div>
@@ -4572,7 +4578,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Digha → Garia</span><span>38 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">LATE NIGHT</div><a class="bus-row" href="../bus-time-table/esplanade-to-digha">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">LATE NIGHT</div><a class="bus-row" href="../bus-time-table/esplanade-to-digha">
   <div class="dep">11:06 PM<small>→ Digha</small></div>
   <div class="bmid">
     <div class="op">WBTC Esplanade-Digha · WBTC</div>
@@ -4894,7 +4900,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Midnapur → Digha</span><span>39 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a>
+</a></div><div id="viaMoreWrap" style="text-align:center;margin:12px 0"><button type="button" id="viaMoreBtn" style="background:var(--surface,#fffcf4);border:1px solid var(--amber,#b8791f);color:var(--amber-ink,#6b4610);border-radius:999px;padding:9px 18px;font:700 13px inherit;cursor:pointer;min-height:38px">Show 30 more · 659 left</button></div><script>(function(){var box=document.getElementById("viaRows"),inp=document.getElementById("viaFilter"),btn=document.getElementById("viaMoreBtn"),wrap=document.getElementById("viaMoreWrap");if(!box)return;var rows=Array.prototype.slice.call(box.querySelectorAll(".bus-row")),bkts=Array.prototype.slice.call(box.querySelectorAll(".via-bkt")),lim=30;function sync(){var q=(inp&&inp.value||"").toLowerCase().trim(),vis=0;rows.forEach(function(r){var ok=!q||r.textContent.toLowerCase().indexOf(q)>-1;var show=ok&&(q||vis<lim);r.style.display=show?"":"none";if(ok)vis++;});bkts.forEach(function(b){if(q){b.style.display="none";return;}var n=b.nextElementSibling,any=false;while(n&&!n.classList.contains("via-bkt")){if(n.classList.contains("bus-row")&&n.style.display!=="none"){any=true;break;}n=n.nextElementSibling;}b.style.display=any?"":"none";});if(wrap&&btn){if(q||lim>=rows.length){wrap.style.display="none";}else{wrap.style.display="";btn.textContent="Show 30 more · "+(rows.length-lim)+" left";}}}sync();if(inp)inp.addEventListener("input",sync);if(btn)btn.addEventListener("click",function(){lim+=30;sync();});})();</script>
   
 </section>
 <section class="seo-section">
@@ -4926,9 +4932,9 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     </div>
   </div>
 </footer>
-
+<script defer src="../js/lang.js?v=aa56435f"></script>
+<script defer src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="../js/route-slider.js?v=cf7aeeea"></script>
-<script src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="/js/cookie-consent.js?v=dcd71a76"></script>
 </body>
 </html>

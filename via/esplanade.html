@@ -19,13 +19,19 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="stylesheet" href="../css/seo.css?v=826320f7">
+<link rel="stylesheet" href="../css/seo.css?v=6eb0b97b">
 <link rel="stylesheet" href="../css/extras.css?v=c1ee1b18">
+<script>(function(){try{var t=localStorage.getItem("bj-theme")||localStorage.getItem("seo-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 <!-- Google tag (gtag.js) - GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L4E3D1YX9X"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  try{
+    var _c=localStorage.getItem('bj-consent');
+    gtag('consent','default',{analytics_storage:_c==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    if(_c==='rejected')window['ga-disable-G-L4E3D1YX9X']=true;
+  }catch(e){}
   gtag('js', new Date());
   gtag('config', 'G-L4E3D1YX9X');
 </script>
@@ -71,7 +77,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
 </div>
 <section class="seo-section">
   <h3 class="section-title">Departures at Esplanade</h3>
-  <div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EARLY MORNING</div><a class="bus-row" href="../bus-time-table/esplanade-to-digha-border" rel="nofollow">
+  <div style="display:flex;gap:8px;align-items:center;margin:8px 0 12px"><input type="search" id="viaFilter" placeholder="Filter by destination or bus..." style="flex:1;padding:10px 12px;border:1px solid var(--line-strong,#d8cfc0);border-radius:10px;background:var(--surface,#fffcf4);color:var(--ink,#211c16);font:inherit;font-size:14px"></div><div id="viaRows"><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EARLY MORNING</div><a class="bus-row" href="../bus-time-table/esplanade-to-digha-border" rel="nofollow">
   <div class="dep">12:20 AM<small>→ Digha Border</small></div>
   <div class="bmid">
     <div class="op">ATITHIPARIBAHAN (AC</div>
@@ -148,7 +154,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Siliguri → Esplanade</span><span>2 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../bus-time-table/esplanade-to-durgapur">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../bus-time-table/esplanade-to-durgapur">
   <div class="dep">5:30 AM<small>→ Durgapur</small></div>
   <div class="bmid">
     <div class="op">Kolkata to Durgapur · WBTC</div>
@@ -2220,7 +2226,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Durgapur → Kolkata</span><span>11 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">AFTERNOON</div><a class="bus-row" href="../bus-time-table/durgapur-to-esplanade">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">AFTERNOON</div><a class="bus-row" href="../bus-time-table/durgapur-to-esplanade">
   <div class="dep">12:00 PM<small>→ Esplanade</small></div>
   <div class="bmid">
     <div class="op">Shyamoli Paribahan Durgapur-Esplanade · Shyamoli Paribahan</div>
@@ -2997,7 +3003,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Bakkhali → Esplanade</span><span>4 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EVENING</div><a class="bus-row" href="../bus-time-table/digha-to-kolkata">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EVENING</div><a class="bus-row" href="../bus-time-table/digha-to-kolkata">
   <div class="dep">5:00 PM<small>→ Kolkata</small></div>
   <div class="bmid">
     <div class="op">SBSTC Digha-Kolkata · SBSTC</div>
@@ -3571,7 +3577,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Digha → Kolkata</span><span>13 stops</span></div>
   </div>
   <span class="badge badge-ac">AC</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">LATE NIGHT</div><a class="bus-row" href="../bus-time-table/kolkata-to-digha">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">LATE NIGHT</div><a class="bus-row" href="../bus-time-table/kolkata-to-digha">
   <div class="dep">10:00 PM<small>→ Digha</small></div>
   <div class="bmid">
     <div class="op">SBSTC Kolkata-Digha · SBSTC</div>
@@ -3648,14 +3654,14 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Esplanade → Digha</span><span>16 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/badartala-to-rajabazar" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/badartala-to-rajabazar">
   <div class="dep">Freq.<small>→ Rajabazar</small></div>
   <div class="bmid">
     <div class="op">12 · Private</div>
     <div class="mrow"><span>Badartala → Rajabazar</span><span>23 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/badartala-to-esplanade" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/badartala-to-esplanade">
   <div class="dep">Freq.<small>→ Esplanade</small></div>
   <div class="bmid">
     <div class="op">12 · Private</div>
@@ -3767,7 +3773,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Howrah Station → Pailan</span><span>21 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/parnasree-to-sealdah" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/parnasree-to-sealdah">
   <div class="dep">Freq.<small>→ Sealdah</small></div>
   <div class="bmid">
     <div class="op">13 · Private</div>
@@ -3998,7 +4004,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Baruipur → Babughat</span><span>27 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/babughat-to-baruipur" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/babughat-to-baruipur">
   <div class="dep">Freq.<small>→ Baruipur</small></div>
   <div class="bmid">
     <div class="op">218 · Private</div>
@@ -4068,7 +4074,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Birati Tantkal → Babughat</span><span>23 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/babughat-to-birati-tantkal" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/babughat-to-birati-tantkal">
   <div class="dep">Freq.<small>→ Birati Tantkal</small></div>
   <div class="bmid">
     <div class="op">237 · Private</div>
@@ -4103,7 +4109,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Babughat → Shapoorji</span><span>20 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/cossipore-to-esplanade" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/cossipore-to-esplanade">
   <div class="dep">Freq.<small>→ Esplanade</small></div>
   <div class="bmid">
     <div class="op">242 · Private</div>
@@ -4243,7 +4249,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Dumdum Canton → Babughat</span><span>19 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/babughat-to-dumdum-canton" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/babughat-to-dumdum-canton">
   <div class="dep">Freq.<small>→ Dumdum Canton</small></div>
   <div class="bmid">
     <div class="op">30D · Private</div>
@@ -4369,14 +4375,14 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Babughat → Julpia</span><span>23 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/thakurpukur-to-babughat">
+</a><a class="bus-row" href="../bus-time-table/thakurpukur-to-babughat" rel="nofollow">
   <div class="dep">Freq.<small>→ Babughat</small></div>
   <div class="bmid">
     <div class="op">40B · Private</div>
     <div class="mrow"><span>Thakurpukur → Babughat</span><span>17 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/babughat-to-thakurpukur" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/babughat-to-thakurpukur">
   <div class="dep">Freq.<small>→ Thakurpukur</small></div>
   <div class="bmid">
     <div class="op">40B · Private</div>
@@ -4474,7 +4480,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Tollygunge Metro → Rajabazar</span><span>17 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/rajabazar-to-tollygunge-metro" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/rajabazar-to-tollygunge-metro">
   <div class="dep">Freq.<small>→ Tollygunge Metro</small></div>
   <div class="bmid">
     <div class="op">47/1 · Private</div>
@@ -4509,7 +4515,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Esplanade → Ramrajatala</span><span>12 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/ballykhal-to-esplanade" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/ballykhal-to-esplanade">
   <div class="dep">Freq.<small>→ Esplanade</small></div>
   <div class="bmid">
     <div class="op">54 · Private</div>
@@ -4544,7 +4550,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Shibpur Td → Esplanade</span><span>7 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/esplanade-to-shibpur-td" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/esplanade-to-shibpur-td">
   <div class="dep">Freq.<small>→ Shibpur Td</small></div>
   <div class="bmid">
     <div class="op">55A · Private</div>
@@ -4684,7 +4690,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Madhyamgram → Babughat</span><span>25 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/babughat-to-madhyamgram" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/babughat-to-madhyamgram">
   <div class="dep">Freq.<small>→ Madhyamgram</small></div>
   <div class="bmid">
     <div class="op">79D · Private</div>
@@ -4705,7 +4711,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Howrah Station → Sarsuna</span><span>17 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/garia-metro-to-esplanade">
+</a><a class="bus-row" href="../bus-time-table/garia-metro-to-esplanade" rel="nofollow">
   <div class="dep">Freq.<small>→ Esplanade</small></div>
   <div class="bmid">
     <div class="op">80A · Private</div>
@@ -4719,7 +4725,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Esplanade → Garia Metro</span><span>15 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/garia-metro-to-esplanade">
+</a><a class="bus-row" href="../bus-time-table/garia-metro-to-esplanade" rel="nofollow">
   <div class="dep">Freq.<small>→ Esplanade</small></div>
   <div class="bmid">
     <div class="op">80B · Private</div>
@@ -4957,7 +4963,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Mayapur → Esplanade</span><span>12 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/babughat-to-shyambazar" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/babughat-to-shyambazar">
   <div class="dep">Freq.<small>→ Shyambazar</small></div>
   <div class="bmid">
     <div class="op">Babughat Shyambazar Mini · Mini Bus</div>
@@ -5027,7 +5033,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Behala Chowrasta → Howrah Station</span><span>13 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/belurmath-to-esplanade" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/belurmath-to-esplanade">
   <div class="dep">Freq.<small>→ Esplanade</small></div>
   <div class="bmid">
     <div class="op">Belurmath Esplanade Mini · Mini Bus</div>
@@ -5048,7 +5054,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Park Street → Howrah Maidan</span><span>7 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/howrah-maidan-to-park-street" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/howrah-maidan-to-park-street">
   <div class="dep">Freq.<small>→ Park Street</small></div>
   <div class="bmid">
     <div class="op">C · WBTC</div>
@@ -5132,7 +5138,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Rajabazar → Nabanna</span><span>12 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/nabanna-to-rajabazar" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/nabanna-to-rajabazar">
   <div class="dep">Freq.<small>→ Rajabazar</small></div>
   <div class="bmid">
     <div class="op">C-39 · WBTC</div>
@@ -5244,7 +5250,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Barasat Chapadali → Santragachi</span><span>36 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/santragachi-to-barasat-chapadali">
+</a><a class="bus-row" href="../bus-time-table/santragachi-to-barasat-chapadali" rel="nofollow">
   <div class="dep">Freq.<small>→ Barasat Chapadali</small></div>
   <div class="bmid">
     <div class="op">DN-17 · WBTC</div>
@@ -5293,7 +5299,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Sealdah → Dhulagarh</span><span>21 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/dumdum-cantonment-to-esplanade" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/dumdum-cantonment-to-esplanade">
   <div class="dep">Freq.<small>→ Esplanade</small></div>
   <div class="bmid">
     <div class="op">Dumdum Cantonment Esplanade Mini · Private</div>
@@ -5454,7 +5460,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Fatikgachi → Esplanade</span><span>6 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/esplanade-to-garh-bhowanipore" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/esplanade-to-garh-bhowanipore">
   <div class="dep">Freq.<small>→ Garh Bhowanipore</small></div>
   <div class="bmid">
     <div class="op">E-31 · WBTC</div>
@@ -5517,7 +5523,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Barasat Chapadali → Santragachi</span><span>35 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/santragachi-to-barasat-chapadali">
+</a><a class="bus-row" href="../bus-time-table/santragachi-to-barasat-chapadali" rel="nofollow">
   <div class="dep">Freq.<small>→ Barasat Chapadali</small></div>
   <div class="bmid">
     <div class="op">E-36 Spl · WBTC</div>
@@ -5825,7 +5831,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Howrah Maidan → Baisnabghata</span><span>21 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/howrah-maidan-to-park-circus" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/howrah-maidan-to-park-circus">
   <div class="dep">Freq.<small>→ Park Circus</small></div>
   <div class="bmid">
     <div class="op">Howrah Maidan Park Circus Mini · Mini Bus</div>
@@ -5839,7 +5845,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Howrah Maidan → Rabindra Sadan</span><span>8 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/howrah-maidan-to-shilpara" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/howrah-maidan-to-shilpara">
   <div class="dep">Freq.<small>→ Shilpara</small></div>
   <div class="bmid">
     <div class="op">Howrah Maidan Shilpara Mini · Mini Bus</div>
@@ -6623,7 +6629,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Metiabruz → Howrah Station</span><span>13 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/metiabruz-to-shyambazar" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/metiabruz-to-shyambazar">
   <div class="dep">Freq.<small>→ Shyambazar</small></div>
   <div class="bmid">
     <div class="op">Metiabruz Shyambazar Mini · Mini Bus</div>
@@ -6826,21 +6832,21 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Nabanna → Sector V</span><span>16 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-nabanna" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-nabanna">
   <div class="dep">Freq.<small>→ Nabanna</small></div>
   <div class="bmid">
     <div class="op">S-12N/A · WBTC</div>
     <div class="mrow"><span>Karunamoyee → Nabanna</span><span>15 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/nabanna-to-karunamoyee">
+</a><a class="bus-row" href="../bus-time-table/nabanna-to-karunamoyee" rel="nofollow">
   <div class="dep">Freq.<small>→ Karunamoyee</small></div>
   <div class="bmid">
     <div class="op">S-12N/A · WBTC</div>
     <div class="mrow"><span>Nabanna → Karunamoyee</span><span>15 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-thakurpukur" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-thakurpukur">
   <div class="dep">Freq.<small>→ Thakurpukur</small></div>
   <div class="bmid">
     <div class="op">S-16 · WBTC</div>
@@ -6910,14 +6916,14 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Nabanna → Patuli</span><span>26 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/esplanade-to-nabanna" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/esplanade-to-nabanna">
   <div class="dep">Freq.<small>→ Nabanna</small></div>
   <div class="bmid">
     <div class="op">S-39A/N · WBTC</div>
     <div class="mrow"><span>Esplanade → Nabanna</span><span>7 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/nabanna-to-esplanade">
+</a><a class="bus-row" href="../bus-time-table/nabanna-to-esplanade" rel="nofollow">
   <div class="dep">Freq.<small>→ Esplanade</small></div>
   <div class="bmid">
     <div class="op">S-39A/N · WBTC</div>
@@ -6938,14 +6944,14 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Sealdah → Thakurpukur</span><span>19 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/behala-14-no-to-kankurgachi" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/behala-14-no-to-kankurgachi">
   <div class="dep">Freq.<small>→ Kankurgachi</small></div>
   <div class="bmid">
     <div class="op">S-3B · WBTC</div>
     <div class="mrow"><span>Behala 14 No → Kankurgachi</span><span>20 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/kankurgachi-to-behala-14-no" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/kankurgachi-to-behala-14-no">
   <div class="dep">Freq.<small>→ Behala 14 No</small></div>
   <div class="bmid">
     <div class="op">S-3B · WBTC</div>
@@ -7071,12 +7077,12 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Sealdah → Sankrail</span><span>23 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a>
+</a></div><div id="viaMoreWrap" style="text-align:center;margin:12px 0"><button type="button" id="viaMoreBtn" style="background:var(--surface,#fffcf4);border:1px solid var(--amber,#b8791f);color:var(--amber-ink,#6b4610);border-radius:999px;padding:9px 18px;font:700 13px inherit;cursor:pointer;min-height:38px">Show 30 more · 970 left</button></div><script>(function(){var box=document.getElementById("viaRows"),inp=document.getElementById("viaFilter"),btn=document.getElementById("viaMoreBtn"),wrap=document.getElementById("viaMoreWrap");if(!box)return;var rows=Array.prototype.slice.call(box.querySelectorAll(".bus-row")),bkts=Array.prototype.slice.call(box.querySelectorAll(".via-bkt")),lim=30;function sync(){var q=(inp&&inp.value||"").toLowerCase().trim(),vis=0;rows.forEach(function(r){var ok=!q||r.textContent.toLowerCase().indexOf(q)>-1;var show=ok&&(q||vis<lim);r.style.display=show?"":"none";if(ok)vis++;});bkts.forEach(function(b){if(q){b.style.display="none";return;}var n=b.nextElementSibling,any=false;while(n&&!n.classList.contains("via-bkt")){if(n.classList.contains("bus-row")&&n.style.display!=="none"){any=true;break;}n=n.nextElementSibling;}b.style.display=any?"":"none";});if(wrap&&btn){if(q||lim>=rows.length){wrap.style.display="none";}else{wrap.style.display="";btn.textContent="Show 30 more · "+(rows.length-lim)+" left";}}}sync();if(inp)inp.addEventListener("input",sync);if(btn)btn.addEventListener("click",function(){lim+=30;sync();});})();</script>
   <p style="font-size:13px;color:var(--ink-dim);margin:8px 2px">Showing first 1000 of 1114 departures.</p>
 </section>
 <section class="seo-section">
   <h3 class="section-title">Routes via Esplanade</h3>
-  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/durgapur-to-esplanade">Durgapur → Esplanade (27)</a><a class="rel-chip" href="../bus-time-table/kolkata-to-durgapur">Kolkata → Durgapur (20)</a><a class="rel-chip" href="../bus-time-table/kolkata-to-asansol">Kolkata → Asansol (19)</a><a class="rel-chip" href="../bus-time-table/durgapur-to-kolkata">Durgapur → Kolkata (19)</a><a class="rel-chip" href="../bus-time-table/asansol-to-kolkata">Asansol → Kolkata (18)</a><a class="rel-chip" href="../bus-time-table/digha-to-kolkata">Digha → Kolkata (13)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-digha">Esplanade → Digha (11)</a><a class="rel-chip" href="../bus-time-table/digha-to-garia">Digha → Garia (9)</a><a class="rel-chip" href="../bus-time-table/kolkata-to-digha">Kolkata → Digha (8)</a><a class="rel-chip" href="../bus-time-table/belgachia-to-digha">Belgachia → Digha (8)</a><a class="rel-chip" href="../bus-time-table/digha-to-esplanade">Digha → Esplanade (6)</a><a class="rel-chip" href="../bus-time-table/bakkhali-to-esplanade">Bakkhali → Esplanade (6)</a><a class="rel-chip" href="../bus-time-table/mayapur-to-esplanade">Mayapur → Esplanade (6)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-suri">Esplanade → Suri (6)</a><a class="rel-chip" href="../bus-time-table/suri-to-esplanade">Suri → Esplanade (5)</a><a class="rel-chip" href="../bus-time-table/malda-to-esplanade">Malda → Esplanade (5)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-asansol">Esplanade → Asansol (5)</a><a class="rel-chip" href="../bus-time-table/amta-to-esplanade">Amta → Esplanade (4)</a><a class="rel-chip" href="../bus-time-table/bagnan-to-esplanade">Bagnan → Esplanade (4)</a><a class="rel-chip" href="../bus-time-table/garia-bus-stand-to-howrah-station">Garia Bus Stand → Howrah Station (4)</a><a class="rel-chip" href="../bus-time-table/amtala-to-howrah-station">Amtala → Howrah Station (4)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-amta">Esplanade → Amta (4)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-bagnan">Esplanade → Bagnan (4)</a><a class="rel-chip" href="../bus-time-table/joka-depot-to-digha">Joka Depot → Digha (4)</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-garia-bus-stand">Howrah Station → Garia Bus Stand (4)</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-amtala">Howrah Station → Amtala (4)</a><a class="rel-chip" href="../bus-time-table/digha-to-joka-depot">Digha → Joka Depot (4)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-durgapur">Esplanade → Durgapur (4)</a><a class="rel-chip" href="../bus-time-table/midnapore-to-garia">Midnapore → Garia (4)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-purulia">Esplanade → Purulia (4)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-mayapur">Esplanade → Mayapur (4)</a><a class="rel-chip" href="../bus-time-table/habra-to-namkhana">Habra → Namkhana (4)</a><a class="rel-chip" href="../bus-time-table/joka-to-digha">Joka → Digha (4)</a><a class="rel-chip" href="../bus-time-table/tollygunge-to-digha">Tollygunge → Digha (4)</a><a class="rel-chip" href="../bus-time-table/shibrampur-to-howrah-station">Shibrampur → Howrah Station (3)</a><a class="rel-chip" href="../bus-time-table/pailan-to-howrah-station">Pailan → Howrah Station (3)</a><a class="rel-chip" href="../bus-time-table/dhamakhali-to-esplanade">Dhamakhali → Esplanade (3)</a><a class="rel-chip" href="../bus-time-table/jadavpur-8b-to-howrah-station">Jadavpur 8B → Howrah Station (3)</a><a class="rel-chip" href="../bus-time-table/kamalgazi-to-howrah-station">Kamalgazi → Howrah Station (3)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-esplanade">Karunamoyee → Esplanade (3)</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-digha">Barasat Chapadali → Digha (3)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-dhamakhali">Esplanade → Dhamakhali (3)</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-pailan">Howrah Station → Pailan (3)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-airport-gate-1">Esplanade → Airport Gate 1 (3)</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-jadavpur-8b">Howrah Station → Jadavpur 8B (3)</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-kamalgazi">Howrah Station → Kamalgazi (3)</a><a class="rel-chip" href="../bus-time-table/digha-to-barasat-chapadali">Digha → Barasat Chapadali (3)</a><a class="rel-chip" href="../bus-time-table/balurghat-to-esplanade">Balurghat → Esplanade (3)</a><a class="rel-chip" href="../bus-time-table/purulia-to-esplanade">Purulia → Esplanade (3)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-haldia">Karunamoyee → Haldia (3)</a><a class="rel-chip" href="../bus-time-table/haldia-to-karunamoyee">Haldia → Karunamoyee (3)</a><a class="rel-chip" href="../bus-time-table/kolkata-to-malda">Kolkata → Malda (3)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-haldia">Esplanade → Haldia (3)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-balurghat">Esplanade → Balurghat (3)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-bakkhali">Esplanade → Bakkhali (3)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-midnapore">Esplanade → Midnapore (3)</a><a class="rel-chip" href="../bus-time-table/baruipur-to-tarapith">Baruipur → Tarapith (3)</a><a class="rel-chip" href="../bus-time-table/habra-to-bakkhali">Habra → Bakkhali (3)</a><a class="rel-chip" href="../bus-time-table/khidderpur-to-digha">Khidderpur → Digha (3)</a><a class="rel-chip" href="../bus-time-table/parnasree-to-howrah">Parnasree → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/patuli-to-nabanna">Patuli → Nabanna (2)</a><a class="rel-chip" href="../bus-time-table/digha-to-khatra">Digha → Khatra (2)</a><a class="rel-chip" href="../bus-time-table/hatiara-to-babughat">Hatiara → Babughat (2)</a><a class="rel-chip" href="../bus-time-table/dhakuria-to-howrah-station">Dhakuria → Howrah Station (2)</a><a class="rel-chip" href="../bus-time-table/b-garden-to-esplanade">B Garden → Esplanade (2)</a><a class="rel-chip" href="../bus-time-table/kona-to-esplanade">Kona → Esplanade (2)</a><a class="rel-chip" href="../bus-time-table/dasnagar-to-esplanade">Dasnagar → Esplanade (2)</a><a class="rel-chip" href="../bus-time-table/kadamtala-to-esplanade">Kadamtala → Esplanade (2)</a><a class="rel-chip" href="../bus-time-table/garia-metro-to-esplanade">Garia Metro → Esplanade (2)</a><a class="rel-chip" href="../bus-time-table/bansdroni-to-babughat">Bansdroni → Babughat (2)</a><a class="rel-chip" href="../bus-time-table/kudghat-to-howrah-station">Kudghat → Howrah Station (2)</a><a class="rel-chip" href="../bus-time-table/beraberi-to-babughat">Beraberi → Babughat (2)</a><a class="rel-chip" href="../bus-time-table/amtala-to-rajabazar" rel="nofollow">Amtala → Rajabazar (2)</a><a class="rel-chip" href="../bus-time-table/basirhat-to-esplanade">Basirhat → Esplanade (2)</a><a class="rel-chip" href="../bus-time-table/mandirtala-to-esplanade">Mandirtala → Esplanade (2)</a><a class="rel-chip" href="../bus-time-table/diamond-harbour-to-esplanade">Diamond Harbour → Esplanade (2)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-patharpratima">Esplanade → Patharpratima (2)</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-santragachi">Barasat Chapadali → Santragachi (2)</a><a class="rel-chip" href="../bus-time-table/parnasree-to-howrah-station">Parnasree → Howrah Station (2)</a><a class="rel-chip" href="../bus-time-table/thakurpukur-to-howrah-station">Thakurpukur → Howrah Station (2)</a></div>
+  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/durgapur-to-esplanade">Durgapur → Esplanade (27)</a><a class="rel-chip" href="../bus-time-table/kolkata-to-durgapur">Kolkata → Durgapur (20)</a><a class="rel-chip" href="../bus-time-table/kolkata-to-asansol">Kolkata → Asansol (19)</a><a class="rel-chip" href="../bus-time-table/durgapur-to-kolkata">Durgapur → Kolkata (19)</a><a class="rel-chip" href="../bus-time-table/asansol-to-kolkata">Asansol → Kolkata (18)</a><a class="rel-chip" href="../bus-time-table/digha-to-kolkata">Digha → Kolkata (13)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-digha">Esplanade → Digha (11)</a><a class="rel-chip" href="../bus-time-table/digha-to-garia">Digha → Garia (9)</a><a class="rel-chip" href="../bus-time-table/kolkata-to-digha">Kolkata → Digha (8)</a><a class="rel-chip" href="../bus-time-table/belgachia-to-digha">Belgachia → Digha (8)</a><a class="rel-chip" href="../bus-time-table/digha-to-esplanade">Digha → Esplanade (6)</a><a class="rel-chip" href="../bus-time-table/bakkhali-to-esplanade">Bakkhali → Esplanade (6)</a><a class="rel-chip" href="../bus-time-table/mayapur-to-esplanade">Mayapur → Esplanade (6)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-suri">Esplanade → Suri (6)</a><a class="rel-chip" href="../bus-time-table/suri-to-esplanade">Suri → Esplanade (5)</a><a class="rel-chip" href="../bus-time-table/malda-to-esplanade">Malda → Esplanade (5)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-asansol">Esplanade → Asansol (5)</a><a class="rel-chip" href="../bus-time-table/amta-to-esplanade">Amta → Esplanade (4)</a><a class="rel-chip" href="../bus-time-table/bagnan-to-esplanade">Bagnan → Esplanade (4)</a><a class="rel-chip" href="../bus-time-table/garia-bus-stand-to-howrah-station">Garia Bus Stand → Howrah Station (4)</a><a class="rel-chip" href="../bus-time-table/amtala-to-howrah-station">Amtala → Howrah Station (4)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-amta">Esplanade → Amta (4)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-bagnan">Esplanade → Bagnan (4)</a><a class="rel-chip" href="../bus-time-table/joka-depot-to-digha">Joka Depot → Digha (4)</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-garia-bus-stand">Howrah Station → Garia Bus Stand (4)</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-amtala">Howrah Station → Amtala (4)</a><a class="rel-chip" href="../bus-time-table/digha-to-joka-depot">Digha → Joka Depot (4)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-durgapur">Esplanade → Durgapur (4)</a><a class="rel-chip" href="../bus-time-table/midnapore-to-garia">Midnapore → Garia (4)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-purulia">Esplanade → Purulia (4)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-mayapur">Esplanade → Mayapur (4)</a><a class="rel-chip" href="../bus-time-table/habra-to-namkhana">Habra → Namkhana (4)</a><a class="rel-chip" href="../bus-time-table/joka-to-digha">Joka → Digha (4)</a><a class="rel-chip" href="../bus-time-table/tollygunge-to-digha">Tollygunge → Digha (4)</a><a class="rel-chip" href="../bus-time-table/shibrampur-to-howrah-station">Shibrampur → Howrah Station (3)</a><a class="rel-chip" href="../bus-time-table/pailan-to-howrah-station">Pailan → Howrah Station (3)</a><a class="rel-chip" href="../bus-time-table/dhamakhali-to-esplanade">Dhamakhali → Esplanade (3)</a><a class="rel-chip" href="../bus-time-table/jadavpur-8b-to-howrah-station">Jadavpur 8B → Howrah Station (3)</a><a class="rel-chip" href="../bus-time-table/kamalgazi-to-howrah-station">Kamalgazi → Howrah Station (3)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-esplanade">Karunamoyee → Esplanade (3)</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-digha">Barasat Chapadali → Digha (3)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-dhamakhali">Esplanade → Dhamakhali (3)</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-pailan">Howrah Station → Pailan (3)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-airport-gate-1">Esplanade → Airport Gate 1 (3)</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-jadavpur-8b">Howrah Station → Jadavpur 8B (3)</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-kamalgazi">Howrah Station → Kamalgazi (3)</a><a class="rel-chip" href="../bus-time-table/digha-to-barasat-chapadali">Digha → Barasat Chapadali (3)</a><a class="rel-chip" href="../bus-time-table/balurghat-to-esplanade">Balurghat → Esplanade (3)</a><a class="rel-chip" href="../bus-time-table/purulia-to-esplanade">Purulia → Esplanade (3)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-haldia">Karunamoyee → Haldia (3)</a><a class="rel-chip" href="../bus-time-table/haldia-to-karunamoyee">Haldia → Karunamoyee (3)</a><a class="rel-chip" href="../bus-time-table/kolkata-to-malda">Kolkata → Malda (3)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-haldia">Esplanade → Haldia (3)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-balurghat">Esplanade → Balurghat (3)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-bakkhali">Esplanade → Bakkhali (3)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-midnapore">Esplanade → Midnapore (3)</a><a class="rel-chip" href="../bus-time-table/baruipur-to-tarapith">Baruipur → Tarapith (3)</a><a class="rel-chip" href="../bus-time-table/habra-to-bakkhali">Habra → Bakkhali (3)</a><a class="rel-chip" href="../bus-time-table/khidderpur-to-digha">Khidderpur → Digha (3)</a><a class="rel-chip" href="../bus-time-table/parnasree-to-howrah">Parnasree → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/patuli-to-nabanna">Patuli → Nabanna (2)</a><a class="rel-chip" href="../bus-time-table/digha-to-khatra">Digha → Khatra (2)</a><a class="rel-chip" href="../bus-time-table/hatiara-to-babughat">Hatiara → Babughat (2)</a><a class="rel-chip" href="../bus-time-table/dhakuria-to-howrah-station">Dhakuria → Howrah Station (2)</a><a class="rel-chip" href="../bus-time-table/b-garden-to-esplanade">B Garden → Esplanade (2)</a><a class="rel-chip" href="../bus-time-table/kona-to-esplanade">Kona → Esplanade (2)</a><a class="rel-chip" href="../bus-time-table/dasnagar-to-esplanade">Dasnagar → Esplanade (2)</a><a class="rel-chip" href="../bus-time-table/kadamtala-to-esplanade">Kadamtala → Esplanade (2)</a><a class="rel-chip" href="../bus-time-table/garia-metro-to-esplanade" rel="nofollow">Garia Metro → Esplanade (2)</a><a class="rel-chip" href="../bus-time-table/bansdroni-to-babughat">Bansdroni → Babughat (2)</a><a class="rel-chip" href="../bus-time-table/kudghat-to-howrah-station">Kudghat → Howrah Station (2)</a><a class="rel-chip" href="../bus-time-table/beraberi-to-babughat">Beraberi → Babughat (2)</a><a class="rel-chip" href="../bus-time-table/amtala-to-rajabazar" rel="nofollow">Amtala → Rajabazar (2)</a><a class="rel-chip" href="../bus-time-table/basirhat-to-esplanade">Basirhat → Esplanade (2)</a><a class="rel-chip" href="../bus-time-table/mandirtala-to-esplanade">Mandirtala → Esplanade (2)</a><a class="rel-chip" href="../bus-time-table/diamond-harbour-to-esplanade">Diamond Harbour → Esplanade (2)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-patharpratima">Esplanade → Patharpratima (2)</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-santragachi">Barasat Chapadali → Santragachi (2)</a><a class="rel-chip" href="../bus-time-table/parnasree-to-howrah-station">Parnasree → Howrah Station (2)</a><a class="rel-chip" href="../bus-time-table/thakurpukur-to-howrah-station">Thakurpukur → Howrah Station (2)</a></div>
 </section>
 <section class="seo-section">
   <a class="rel-chip" href="./">📚 Browse all stops A–Z</a>
@@ -7103,9 +7109,9 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     </div>
   </div>
 </footer>
-
+<script defer src="../js/lang.js?v=aa56435f"></script>
+<script defer src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="../js/route-slider.js?v=cf7aeeea"></script>
-<script src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="/js/cookie-consent.js?v=dcd71a76"></script>
 </body>
 </html>

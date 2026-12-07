@@ -59,13 +59,15 @@ def shell(title, desc, canonical, body, jsonld, robots=None):
 <meta property="og:type" content="article"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="BusJatri"><meta property="og:image" content="{BASE}/og-image.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="theme-color" content="#b8791f">
 <link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../css/seo.css?v=city20261006"><link rel="stylesheet" href="../css/extras.css"><link rel="stylesheet" href="../css/cstc-city.css?v=city20261006">
+<script>(function(){{try{{var t=localStorage.getItem('bj-theme')||localStorage.getItem('seo-theme');if(t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.setAttribute('data-theme','dark');}}catch(e){{}}}})();</script>
 {CSS}{ld}{GA4_SNIPPET}</head><body>{header()}<main class="container seo-main">{body}</main>
 {footer_html("../")}
 <script defer src="../js/hdr.js?v=hdrunify20261005d"></script><script defer src="../js/lang.js?v=lang20261005c"></script>
-<script>function bjTheme(){{var d=document.body.classList.toggle('dark');try{{localStorage.setItem('seo-theme',d?'dark':'light')}}catch(e){{}}document.getElementById('themeBtn').textContent=d?'☀':'☾'}}
-try{{if(localStorage.getItem('seo-theme')==='dark'||localStorage.getItem('bj-theme')==='dark')document.body.classList.add('dark')}}catch(e){{}}
-function sw(i,b){{document.querySelectorAll('.dswitch button').forEach(function(x){{x.classList.remove('on')}});b.classList.add('on');document.querySelectorAll('.dpanel').forEach(function(p){{p.classList.toggle('on',+p.dataset.dir===i)}});}}
-function pick(el){{var o=el.classList.contains('open');document.querySelectorAll('.trip.open').forEach(function(t){{t.classList.remove('open')}});if(!o)el.classList.add('open');}}</script>
+<script>function sw(i,b){{document.querySelectorAll('.dswitch button').forEach(function(x){{x.classList.remove('on')}});b.classList.add('on');document.querySelectorAll('.dpanel').forEach(function(p){{p.classList.toggle('on',+p.dataset.dir===i)}});}}
+function _esc(s){{return String(s||'').replace(/[&<>"']/g,function(c){{return({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}})[c]}})}}
+function _fmt12(m){{var h=Math.floor(m/60),mi=m%60,ap=(h%24)<12?'AM':'PM';h=h%12||12;return h+':'+(mi<10?'0':'')+mi+' '+ap}}
+function pick(el){{var o=el.classList.contains('open');document.querySelectorAll('.trip.open').forEach(function(t){{t.classList.remove('open')}});if(o)return;var dd=el.querySelector('.dd');if(dd&&!dd.firstChild){{var p=el.closest('.dpanel'),stops=[];try{{stops=JSON.parse(p&&p.dataset.stops||'[]')}}catch(e){{}}var t0=el.dataset.t0===''?null:+el.dataset.t0,t1=el.dataset.t1===''?null:+el.dataset.t1,sh='';for(var si=0;si<stops.length;si++){{var st='';if(t0!==null&&t1!==null&&stops.length>=2){{st=_fmt12(t0+Math.round((t1-t0)*si/(stops.length-1)))}}sh+='<li><span class="dot"></span><span class="sn">'+_esc(stops[si])+'</span><span class="st">'+st+'</span></li>'}}dd.innerHTML='<span class="dd-in"><span class="dd-h">'+stops.length+' <span class="label-en">stoppages</span><span class="label-bn">স্টপেজ</span></span><ol>'+sh+'</ol><span class="dd-note"><span class="label-en">Stop times estimated from the trip departure + route length. Verify before travel.</span><span class="label-bn">স্টপের সময়গুলি আনুমানিক। ভ্রমণের আগে যাচাই করে নিন।</span></span></span>'}}el.classList.add('open');}}
+(function(){{try{{var ist=new Date(Date.now()+19800000),nowM=ist.getUTCHours()*60+ist.getUTCMinutes();document.querySelectorAll('.dpanel').forEach(function(p){{var btns=p.querySelectorAll('.trip[data-t0]');for(var i=0;i<btns.length;i++){{var t=+btns[i].dataset.t0;if(!isNaN(t)&&t>=nowM){{btns[i].classList.add('is-next');var d=btns[i].querySelector('.v.dep');if(d)d.insertAdjacentHTML('beforeend','<span class="next-tag">Next</span>');break}}}}}})}}catch(e){{}}}})();</script>
 <script defer src="/js/cookie-consent.js"></script>
 </body></html>'''
 
@@ -88,6 +90,7 @@ def short_ends(t):
         x = re.sub(r'\s+', ' ', x).strip(' .')
         x = re.sub(r'STATION|STN\.?|STN', 'Stn', x, flags=re.I)
         x = re.sub(r'\bDudum\b', 'Dum Dum', x, flags=re.I)
+        x = re.sub(r'\bDunlof\b', 'Dunlop', x, flags=re.I)
         return x.title()
     return (fix(p[0]), fix(p[1])) if len(p) == 2 else (fix(t or ''), '')
 
@@ -163,17 +166,13 @@ def cstc_page(route, obj, others):
             dp = f12(deps[i]) if i < len(deps) else '—'; ar = f12(arrs[i]) if i < len(arrs) else '—'
             rd = dur(deps[i], arrs[i]) if i < len(deps) and i < len(arrs) else ''
             t0 = mins(deps[i]) if i < len(deps) else None; t1 = mins(arrs[i]) if i < len(arrs) else None
-            def est(si, t0=t0, t1=t1, stops=stops):
-                if t0 is None or t1 is None or len(stops) < 2: return ''
-                m = t0 + round((t1 - t0) * si / (len(stops) - 1)); h, mi = divmod(m, 60)
-                ap = 'AM' if (h % 24) < 12 else 'PM'; h = h % 12 or 12; return f'{h}:{mi:02d} {ap}'
-            sh = ''.join(f'<li><span class="dot"></span><span class="sn">{esc(s)}</span><span class="st">{est(si)}</span></li>' for si, s in enumerate(stops))
-            rows.append(f'<button class="trip" onclick="pick(this)"><span class="v dep">{esc(dp)}</span>'
+            t0_attr = '' if t0 is None else str(t0); t1_attr = '' if t1 is None else str(t1)
+            rows.append(f'<button class="trip" data-t0="{t0_attr}" data-t1="{t1_attr}" onclick="pick(this)"><span class="v dep">{esc(dp)}</span>'
                         f'<span class="mid"><span class="ride">{esc(rd) or "—"}</span><span class="chev">▾</span></span>'
                         f'<span class="v arr">{esc(ar)}</span>'
-                        f'<span class="dd"><span class="dd-in"><span class="dd-h">{len(stops)} <span class="label-en">stoppages</span><span class="label-bn">স্টপেজ</span></span><ol>{sh}</ol>'
-                        f'<span class="dd-note"><span class="label-en">Stop times estimated from the trip departure + route length. Verify before travel.</span><span class="label-bn">স্টপের সময়গুলি আনুমানিক। ভ্রমণের আগে যাচাই করে নিন।</span></span></span></span></button>')
-        panels.append(f'<div class="dpanel{" on" if di==0 else ""}" data-dir="{di}">'
+                        f'<span class="dd"></span></button>')
+        stops_json = esc(json.dumps(stops, ensure_ascii=False, separators=(',', ':')))
+        panels.append(f'<div class="dpanel{" on" if di==0 else ""}" data-dir="{di}" data-stops="{stops_json}">'
                       f'<div class="meta">{len(deps)} <span class="label-en">trips · first</span><span class="label-bn">ট্রিপ · প্রথম</span> {esc(f12(deps[0]) if deps else "—")} <span class="label-en">· last</span><span class="label-bn">· শেষ</span> {esc(f12(deps[-1]) if deps else "—")} · {len(stops)} <span class="label-en">stops</span><span class="label-bn">স্টপ</span></div>'
                       f'<div class="thead"><span><span class="label-en">Departure</span><span class="label-bn">ছাড়ার সময়</span></span><span class="m"><span class="label-en">ride · stops</span><span class="label-bn">সময় · স্টপ</span></span><span class="r"><span class="label-en">Arrival</span><span class="label-bn">পৌঁছানোর সময়</span></span></div>'
                       f'<div class="trips">{"".join(rows)}</div></div>')
@@ -215,7 +214,7 @@ def private_page(o, d, buses, others, robots=None, canon_slug=None):
     operators = sorted({(b.get('operator') or '').strip() for b in buses if (b.get('operator') or '').strip()})
     op = ' · '.join(operators[:2]) or 'Kolkata city bus'
     n = len(stops)
-    title = f'{o} to {d} Bus Timetable ({rn}) | BusJatri'
+    title = f'{o} to {d} Bus Route & Stops ({rn}) | BusJatri'
     desc = (f'{o} to {d} {rn} Kolkata city bus route — route stops and timetable status. '
             f'{n} stoppages listed. English and Bengali route details on BusJatri.')[:300]
     canonical = f'{BASE}/bus-time-table/{canon_slug or (slug(o) + "-to-" + slug(d))}'

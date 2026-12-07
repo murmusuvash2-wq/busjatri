@@ -64,7 +64,9 @@ def routenum(name):
     return m.group(1) if m else (n[:12] or 'CITY')
 
 CSS = """<style>
-body.dark{--bg:#17130d;--surface:#211b12;--surface-2:#2a2318;--ink:#f3ead9;--ink-dim:#b6a98f;--line:rgba(243,234,217,.14);--line-strong:rgba(243,234,217,.28);--amber:#e0a23c;--amber-ink:#f2c579;--amber-soft:rgba(224,162,60,.16);--green:#7fb08a;--green-soft:rgba(127,176,138,.16)}
+[data-theme="dark"],body.dark{--bg:#17130d;--surface:#211b12;--surface-2:#2a2318;--ink:#f3ead9;--ink-dim:#b6a98f;--line:rgba(243,234,217,.14);--line-strong:rgba(243,234,217,.28);--amber:#e0a23c;--amber-ink:#f2c579;--amber-soft:rgba(224,162,60,.16);--green:#7fb08a;--green-soft:rgba(127,176,138,.16)}
+.trip.is-next{border-color:var(--amber);background:color-mix(in srgb,var(--amber-soft) 55%,var(--surface))}
+.next-tag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;background:var(--amber);color:#fff9ee;font:700 9px var(--font-mono);letter-spacing:.04em;text-transform:uppercase;vertical-align:middle}
 .crumb{font:600 11px var(--font-mono);color:var(--ink-dim);padding:14px 0 2px}
 .crumb a{color:var(--amber-ink);text-decoration:none}
 .hero{position:relative;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow-sm);overflow:hidden;margin:8px 0 10px}

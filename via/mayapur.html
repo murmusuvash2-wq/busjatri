@@ -19,13 +19,19 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="stylesheet" href="../css/seo.css?v=826320f7">
+<link rel="stylesheet" href="../css/seo.css?v=6eb0b97b">
 <link rel="stylesheet" href="../css/extras.css?v=c1ee1b18">
+<script>(function(){try{var t=localStorage.getItem("bj-theme")||localStorage.getItem("seo-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 <!-- Google tag (gtag.js) - GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L4E3D1YX9X"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  try{
+    var _c=localStorage.getItem('bj-consent');
+    gtag('consent','default',{analytics_storage:_c==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    if(_c==='rejected')window['ga-disable-G-L4E3D1YX9X']=true;
+  }catch(e){}
   gtag('js', new Date());
   gtag('config', 'G-L4E3D1YX9X');
 </script>
@@ -71,21 +77,21 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
 </div>
 <section class="seo-section">
   <h3 class="section-title">Departures at Mayapur</h3>
-  <div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EARLY MORNING</div><a class="bus-row" href="../index.html#/bus/bussathi-monalisha-505">
+  <div style="display:flex;gap:8px;align-items:center;margin:8px 0 12px"><input type="search" id="viaFilter" placeholder="Filter by destination or bus..." style="flex:1;padding:10px 12px;border:1px solid var(--line-strong,#d8cfc0);border-radius:10px;background:var(--surface,#fffcf4);color:var(--ink,#211c16);font:inherit;font-size:14px"></div><div id="viaRows"><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EARLY MORNING</div><a class="bus-row" href="/#/bus/bussathi-monalisha-505">
   <div class="dep">12:40 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">MONALISHA · MONALISHA TRAVELS</div>
     <div class="mrow"><span>Bandwan → Kolkata (Esplanade)</span><span>26 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/wbbus-in-adr-gold-bandwan-kolkata-esplanade-4130">
+</a><a class="bus-row" href="/#/bus/wbbus-in-adr-gold-bandwan-kolkata-esplanade-4130">
   <div class="dep">1:50 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">ADR GOLD</div>
     <div class="mrow"><span>Bandwan → Kolkata (Esplanade)</span><span>26 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-monalisha-505">
+</a><a class="bus-row" href="/#/bus/bussathi-monalisha-505">
   <div class="dep">2:50 AM<small>→ Bandwan</small></div>
   <div class="bmid">
     <div class="op">MONALISHA · MONALISHA TRAVELS</div>
@@ -113,7 +119,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Tarkeshwar → Fulkusma</span><span>19 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../bus-time-table/tarkeshwar-to-fulkusma">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../bus-time-table/tarkeshwar-to-fulkusma">
   <div class="dep">5:25 AM<small>→ Fulkusma</small></div>
   <div class="bmid">
     <div class="op">APANJAN</div>
@@ -148,7 +154,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Tarkeshwar → Bankura</span><span>13 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-subarna-773">
+</a><a class="bus-row" href="/#/bus/bussathi-subarna-773">
   <div class="dep">6:10 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">SUBARNA</div>
@@ -197,14 +203,14 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Garerghat → Maniktala</span><span>17 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/wbbus-in-mayabati-bishnupur-kolkata-esplanade-4226">
+</a><a class="bus-row" href="/#/bus/wbbus-in-mayabati-bishnupur-kolkata-esplanade-4226">
   <div class="dep">6:30 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">MAYABATI</div>
     <div class="mrow"><span>Bishnupur → Kolkata (Esplanade)</span><span>17 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-mdg-494">
+</a><a class="bus-row" href="/#/bus/bussathi-mdg-494">
   <div class="dep">6:50 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">MDG</div>
@@ -239,7 +245,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Kolkata → Bishnupur</span><span>18 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/wbbus-abir-super-wb05c4556-taldangra-kolkata-esplanade-1197-dn">
+</a><a class="bus-row" href="/#/bus/wbbus-abir-super-wb05c4556-taldangra-kolkata-esplanade-1197-dn">
   <div class="dep">7:10 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">ABIR SUPER · Private</div>
@@ -253,7 +259,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Arambagh → Esplanade</span><span>13 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-rajdhani-620">
+</a><a class="bus-row" href="/#/bus/bussathi-rajdhani-620">
   <div class="dep">7:10 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">RAJDHANI</div>
@@ -274,7 +280,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Shyambazar → Bankura</span><span>20 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-abir-super-12">
+</a><a class="bus-row" href="/#/bus/bussathi-abir-super-12">
   <div class="dep">7:25 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">ABIR SUPER</div>
@@ -288,7 +294,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Tarakeshwar → Haldia</span><span>34 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/wbbus-in-mayabati-1399">
+</a><a class="bus-row" href="/#/bus/wbbus-in-mayabati-1399">
   <div class="dep">7:25 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">MAYABATI</div>
@@ -309,7 +315,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Bishnupur → Tarkeshwar</span><span>9 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/wbbustime-kolkata-taldangra-dharmatala-kolkata">
+</a><a class="bus-row" href="/#/bus/wbbustime-kolkata-taldangra-dharmatala-kolkata">
   <div class="dep">7:40 AM<small>→ Dharmatala (Kolkata)</small></div>
   <div class="bmid">
     <div class="op">Kolkata</div>
@@ -358,7 +364,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Chuchura → Bankura</span><span>17 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-friends-219">
+</a><a class="bus-row" href="/#/bus/bussathi-friends-219">
   <div class="dep">8:00 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">FRIENDS</div>
@@ -379,7 +385,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Mayapur → Esplanade</span><span>3 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../index.html#/bus/wbbus-in-mayabati-1401">
+</a><a class="bus-row" href="/#/bus/wbbus-in-mayabati-1401">
   <div class="dep">8:05 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">MAYABATI</div>
@@ -400,7 +406,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Esplanade → Mayapur</span><span>7 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-charubala-163">
+</a><a class="bus-row" href="/#/bus/bussathi-charubala-163">
   <div class="dep">8:25 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">CHARUBALA</div>
@@ -463,14 +469,14 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Badanganj → Tarkeshwar</span><span>5 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/wbbus-in-maa-kamala-badanganj-kolkata-esplanade-4185">
+</a><a class="bus-row" href="/#/bus/wbbus-in-maa-kamala-badanganj-kolkata-esplanade-4185">
   <div class="dep">8:55 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">MAA KAMALA</div>
     <div class="mrow"><span>Badanganj → Kolkata (Esplanade)</span><span>14 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-mallika-472">
+</a><a class="bus-row" href="/#/bus/bussathi-mallika-472">
   <div class="dep">9:00 AM<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">MALLIKA</div>
@@ -505,7 +511,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Tarkeshwar → Kharagpur</span><span>15 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-subarna-773">
+</a><a class="bus-row" href="/#/bus/bussathi-subarna-773">
   <div class="dep">9:30 AM<small>→ Bishnupur</small></div>
   <div class="bmid">
     <div class="op">SUBARNA</div>
@@ -771,7 +777,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Bankura → Tarkeshwar</span><span>13 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-abir-super-12">
+</a><a class="bus-row" href="/#/bus/bussathi-abir-super-12">
   <div class="dep">11:55 AM<small>→ Taldangra</small></div>
   <div class="bmid">
     <div class="op">ABIR SUPER</div>
@@ -785,7 +791,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Birsingha → Tarkeshwar</span><span>11 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">AFTERNOON</div><a class="bus-row" href="../bus-time-table/bishnupur-to-karunamoyee" rel="nofollow">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">AFTERNOON</div><a class="bus-row" href="../bus-time-table/bishnupur-to-karunamoyee" rel="nofollow">
   <div class="dep">12:00 PM<small>→ Bishnupur</small></div>
   <div class="bmid">
     <div class="op">MDG Paribahan Bishnupur-Karunamoyee · MDG Paribahan</div>
@@ -883,7 +889,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Lalgarh → Tarkeshwar</span><span>13 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-mdg-494">
+</a><a class="bus-row" href="/#/bus/bussathi-mdg-494">
   <div class="dep">1:00 PM<small>→ Bishnupur</small></div>
   <div class="bmid">
     <div class="op">MDG</div>
@@ -1002,7 +1008,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Tarkeshwar → Bankura</span><span>13 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/wbbustime-kolkata-taldangra-dharmatala-kolkata">
+</a><a class="bus-row" href="/#/bus/wbbustime-kolkata-taldangra-dharmatala-kolkata">
   <div class="dep">2:00 PM<small>→ Taldangra</small></div>
   <div class="bmid">
     <div class="op">Kolkata</div>
@@ -1023,7 +1029,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Tarkeshwar → Fulkusma</span><span>19 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/wbbus-abir-super-wb05c4556-taldangra-kolkata-esplanade-1197-dn">
+</a><a class="bus-row" href="/#/bus/wbbus-abir-super-wb05c4556-taldangra-kolkata-esplanade-1197-dn">
   <div class="dep">2:10 PM<small>→ Taldangra</small></div>
   <div class="bmid">
     <div class="op">ABIR SUPER · Private</div>
@@ -1100,7 +1106,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Mayapur → Esplanade</span><span>3 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-charubala-163">
+</a><a class="bus-row" href="/#/bus/bussathi-charubala-163">
   <div class="dep">3:10 PM<small>→ Napara</small></div>
   <div class="bmid">
     <div class="op">CHARUBALA</div>
@@ -1170,7 +1176,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Mayapur → Esplanade</span><span>3 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-mallika-472">
+</a><a class="bus-row" href="/#/bus/bussathi-mallika-472">
   <div class="dep">4:05 PM<small>→ Bishnupur</small></div>
   <div class="bmid">
     <div class="op">MALLIKA</div>
@@ -1191,7 +1197,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Fulkusma → Tarkeshwar</span><span>19 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-rajdhani-620">
+</a><a class="bus-row" href="/#/bus/bussathi-rajdhani-620">
   <div class="dep">4:25 PM<small>→ Bankura</small></div>
   <div class="bmid">
     <div class="op">RAJDHANI</div>
@@ -1219,7 +1225,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Chuchura → Bankura</span><span>18 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EVENING</div><a class="bus-row" href="../bus-time-table/tarkeshwar-to-kharagpur">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EVENING</div><a class="bus-row" href="../bus-time-table/tarkeshwar-to-kharagpur">
   <div class="dep">5:05 PM<small>→ Tarkeshwar</small></div>
   <div class="bmid">
     <div class="op">BANDEL · MAHAPRABHU TRAVELS</div>
@@ -1261,7 +1267,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Tarkeshwar → Kharagpur</span><span>17 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-friends-219">
+</a><a class="bus-row" href="/#/bus/bussathi-friends-219">
   <div class="dep">6:35 PM<small>→ Bishnupur</small></div>
   <div class="bmid">
     <div class="op">FRIENDS</div>
@@ -1289,7 +1295,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Tarakeshwar → Haldia</span><span>34 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">LATE NIGHT</div><a class="bus-row" href="../bus-time-table/belpahari-to-tarkeshwar" rel="nofollow">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">LATE NIGHT</div><a class="bus-row" href="../bus-time-table/belpahari-to-tarkeshwar" rel="nofollow">
   <div class="dep">10:20 PM<small>→ Tarkeshwar</small></div>
   <div class="bmid">
     <div class="op">NIGAMDUT</div>
@@ -1359,14 +1365,14 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Tarkeshwar → Itaberia</span><span>17 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../index.html#/bus/wbbus-in-tirupati-kenjakura-kolkata-esplanade-4375">
+</a><a class="bus-row" href="/#/bus/wbbus-in-tirupati-kenjakura-kolkata-esplanade-4375">
   <div class="dep">Freq.<small>→ Kolkata (Esplanade)</small></div>
   <div class="bmid">
     <div class="op">TIRUPATI</div>
     <div class="mrow"><span>Kenjakura → Kolkata (Esplanade)</span><span>22 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a>
+</a></div><div id="viaMoreWrap" style="text-align:center;margin:12px 0"><button type="button" id="viaMoreBtn" style="background:var(--surface,#fffcf4);border:1px solid var(--amber,#b8791f);color:var(--amber-ink,#6b4610);border-radius:999px;padding:9px 18px;font:700 13px inherit;cursor:pointer;min-height:38px">Show 30 more · 155 left</button></div><script>(function(){var box=document.getElementById("viaRows"),inp=document.getElementById("viaFilter"),btn=document.getElementById("viaMoreBtn"),wrap=document.getElementById("viaMoreWrap");if(!box)return;var rows=Array.prototype.slice.call(box.querySelectorAll(".bus-row")),bkts=Array.prototype.slice.call(box.querySelectorAll(".via-bkt")),lim=30;function sync(){var q=(inp&&inp.value||"").toLowerCase().trim(),vis=0;rows.forEach(function(r){var ok=!q||r.textContent.toLowerCase().indexOf(q)>-1;var show=ok&&(q||vis<lim);r.style.display=show?"":"none";if(ok)vis++;});bkts.forEach(function(b){if(q){b.style.display="none";return;}var n=b.nextElementSibling,any=false;while(n&&!n.classList.contains("via-bkt")){if(n.classList.contains("bus-row")&&n.style.display!=="none"){any=true;break;}n=n.nextElementSibling;}b.style.display=any?"":"none";});if(wrap&&btn){if(q||lim>=rows.length){wrap.style.display="none";}else{wrap.style.display="";btn.textContent="Show 30 more · "+(rows.length-lim)+" left";}}}sync();if(inp)inp.addEventListener("input",sync);if(btn)btn.addEventListener("click",function(){lim+=30;sync();});})();</script>
   
 </section>
 <section class="seo-section">
@@ -1398,9 +1404,9 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     </div>
   </div>
 </footer>
-
+<script defer src="../js/lang.js?v=aa56435f"></script>
+<script defer src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="../js/route-slider.js?v=cf7aeeea"></script>
-<script src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="/js/cookie-consent.js?v=dcd71a76"></script>
 </body>
 </html>

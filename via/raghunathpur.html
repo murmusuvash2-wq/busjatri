@@ -19,13 +19,19 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="stylesheet" href="../css/seo.css?v=826320f7">
+<link rel="stylesheet" href="../css/seo.css?v=6eb0b97b">
 <link rel="stylesheet" href="../css/extras.css?v=c1ee1b18">
+<script>(function(){try{var t=localStorage.getItem("bj-theme")||localStorage.getItem("seo-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 <!-- Google tag (gtag.js) - GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L4E3D1YX9X"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  try{
+    var _c=localStorage.getItem('bj-consent');
+    gtag('consent','default',{analytics_storage:_c==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    if(_c==='rejected')window['ga-disable-G-L4E3D1YX9X']=true;
+  }catch(e){}
   gtag('js', new Date());
   gtag('config', 'G-L4E3D1YX9X');
 </script>
@@ -71,7 +77,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
 </div>
 <section class="seo-section">
   <h3 class="section-title">Departures at Raghunathpur</h3>
-  <div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EARLY MORNING</div><a class="bus-row" href="../bus-time-table/purulia-to-lalgola">
+  <div style="display:flex;gap:8px;align-items:center;margin:8px 0 12px"><input type="search" id="viaFilter" placeholder="Filter by destination or bus..." style="flex:1;padding:10px 12px;border:1px solid var(--line-strong,#d8cfc0);border-radius:10px;background:var(--surface,#fffcf4);color:var(--ink,#211c16);font:inherit;font-size:14px"></div><div id="viaRows"><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EARLY MORNING</div><a class="bus-row" href="../bus-time-table/purulia-to-lalgola">
   <div class="dep">3:30 AM<small>→ Purulia</small></div>
   <div class="bmid">
     <div class="op">SAO TRAVELS · SAO TRAVEL&#x27;S</div>
@@ -85,7 +91,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Purulia → Lalgola</span><span>21 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../bus-time-table/raghunathpur-to-tarapith" rel="nofollow">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../bus-time-table/raghunathpur-to-tarapith" rel="nofollow">
   <div class="dep">6:15 AM<small>→ Tarapith</small></div>
   <div class="bmid">
     <div class="op">AD EXPRESS</div>
@@ -176,7 +182,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Purulia → Siliguri</span><span>13 stops</span></div>
   </div>
   <span class="badge badge-ac">AC</span>
-</a><a class="bus-row" href="../bus-time-table/howrah-to-barasat" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/howrah-to-barasat">
   <div class="dep">7:34 AM<small>→ Barasat</small></div>
   <div class="bmid">
     <div class="op">NS-3 · WBTC</div>
@@ -190,7 +196,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Asansol → Tatanagar</span><span>12 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/howrah-to-barasat" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/howrah-to-barasat">
   <div class="dep">7:37 AM<small>→ Howrah</small></div>
   <div class="bmid">
     <div class="op">NS-3 · WBTC</div>
@@ -260,14 +266,14 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Bandwan → Asansol</span><span>16 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/dunlop-to-salt-lake" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/dunlop-to-salt-lake">
   <div class="dep">8:34 AM<small>→ Dunlop</small></div>
   <div class="bmid">
     <div class="op">AC-25 · WBTC</div>
     <div class="mrow"><span>Dunlop → Salt Lake</span><span>91 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/dunlop-to-salt-lake" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/dunlop-to-salt-lake">
   <div class="dep">8:35 AM<small>→ Salt Lake</small></div>
   <div class="bmid">
     <div class="op">AC-25 · WBTC</div>
@@ -456,7 +462,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Bankura → Chelyama</span><span>15 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">AFTERNOON</div><a class="bus-row" href="../bus-time-table/purulia-to-lalgola">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">AFTERNOON</div><a class="bus-row" href="../bus-time-table/purulia-to-lalgola">
   <div class="dep">12:00 PM<small>→ Lalgola</small></div>
   <div class="bmid">
     <div class="op">SBSTC Purulia-Lalgola · SBSTC</div>
@@ -652,7 +658,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Chirkunda → Purulia</span><span>7 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EVENING</div><a class="bus-row" href="../bus-time-table/bandwan-to-asansol" rel="nofollow">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EVENING</div><a class="bus-row" href="../bus-time-table/bandwan-to-asansol" rel="nofollow">
   <div class="dep">5:00 PM<small>→ Bandwan</small></div>
   <div class="bmid">
     <div class="op">JAI MAA DURGA</div>
@@ -771,12 +777,12 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Tollygunge → Airport Terminal</span><span>13 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a>
+</a></div><div id="viaMoreWrap" style="text-align:center;margin:12px 0"><button type="button" id="viaMoreBtn" style="background:var(--surface,#fffcf4);border:1px solid var(--amber,#b8791f);color:var(--amber-ink,#6b4610);border-radius:999px;padding:9px 18px;font:700 13px inherit;cursor:pointer;min-height:38px">Show 30 more · 70 left</button></div><script>(function(){var box=document.getElementById("viaRows"),inp=document.getElementById("viaFilter"),btn=document.getElementById("viaMoreBtn"),wrap=document.getElementById("viaMoreWrap");if(!box)return;var rows=Array.prototype.slice.call(box.querySelectorAll(".bus-row")),bkts=Array.prototype.slice.call(box.querySelectorAll(".via-bkt")),lim=30;function sync(){var q=(inp&&inp.value||"").toLowerCase().trim(),vis=0;rows.forEach(function(r){var ok=!q||r.textContent.toLowerCase().indexOf(q)>-1;var show=ok&&(q||vis<lim);r.style.display=show?"":"none";if(ok)vis++;});bkts.forEach(function(b){if(q){b.style.display="none";return;}var n=b.nextElementSibling,any=false;while(n&&!n.classList.contains("via-bkt")){if(n.classList.contains("bus-row")&&n.style.display!=="none"){any=true;break;}n=n.nextElementSibling;}b.style.display=any?"":"none";});if(wrap&&btn){if(q||lim>=rows.length){wrap.style.display="none";}else{wrap.style.display="";btn.textContent="Show 30 more · "+(rows.length-lim)+" left";}}}sync();if(inp)inp.addEventListener("input",sync);if(btn)btn.addEventListener("click",function(){lim+=30;sync();});})();</script>
   
 </section>
 <section class="seo-section">
   <h3 class="section-title">Routes via Raghunathpur</h3>
-  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/asansol-to-purulia">Asansol → Purulia (6)</a><a class="rel-chip" href="../bus-time-table/purulia-to-lalgola">Purulia → Lalgola (6)</a><a class="rel-chip" href="../bus-time-table/raghunathpur-to-tarapith" rel="nofollow">Raghunathpur → Tarapith (2)</a><a class="rel-chip" href="../bus-time-table/purulia-to-chirkunda" rel="nofollow">Purulia → Chirkunda (2)</a><a class="rel-chip" href="../bus-time-table/keshargarh-to-santaldih" rel="nofollow">Keshargarh → Santaldih (2)</a><a class="rel-chip" href="../bus-time-table/purulia-to-raniganj">Purulia → Raniganj (2)</a><a class="rel-chip" href="../bus-time-table/bankura-to-chelyama" rel="nofollow">Bankura → Chelyama (2)</a><a class="rel-chip" href="../bus-time-table/bandwan-to-asansol" rel="nofollow">Bandwan → Asansol (2)</a><a class="rel-chip" href="../bus-time-table/jhantipahari-to-purulia">Jhantipahari → Purulia (2)</a><a class="rel-chip" href="../bus-time-table/pandaveswar-to-purulia" rel="nofollow">Pandaveswar → Purulia (2)</a><a class="rel-chip" href="../bus-time-table/pairachali-to-barakar" rel="nofollow">Pairachali → Barakar (2)</a><a class="rel-chip" href="../bus-time-table/chittaranjan-to-purulia" rel="nofollow">Chittaranjan → Purulia (2)</a><a class="rel-chip" href="../bus-time-table/bandwan-to-dishergarh">Bandwan → Dishergarh (2)</a><a class="rel-chip" href="../bus-time-table/durgapur-city-center-to-manbazar">Durgapur (City Center) → Manbazar (2)</a><a class="rel-chip" href="../bus-time-table/chelyama-to-bankura" rel="nofollow">Chelyama → Bankura (2)</a><a class="rel-chip" href="../bus-time-table/balarampur-to-asansol" rel="nofollow">Balarampur → Asansol (2)</a><a class="rel-chip" href="../bus-time-table/nirsa-to-tatanagar" rel="nofollow">Nirsa → Tatanagar (2)</a><a class="rel-chip" href="../bus-time-table/asansol-to-ranchi" rel="nofollow">Asansol → Ranchi (2)</a><a class="rel-chip" href="../bus-time-table/bankura-to-purulia">Bankura → Purulia (2)</a><a class="rel-chip" href="../bus-time-table/asansol-to-tatanagar" rel="nofollow">Asansol → Tatanagar (2)</a><a class="rel-chip" href="../bus-time-table/purulia-to-siliguri">Purulia → Siliguri (2)</a><a class="rel-chip" href="../bus-time-table/raghunathpur-to-bankura">Raghunathpur → Bankura (2)</a><a class="rel-chip" href="../bus-time-table/santaldih-to-bankura" rel="nofollow">Santaldih → Bankura (2)</a><a class="rel-chip" href="../bus-time-table/purulia-to-esplanade">Purulia → Esplanade (2)</a><a class="rel-chip" href="../bus-time-table/durgapur-to-balrampur" rel="nofollow">Durgapur → Balrampur (2)</a><a class="rel-chip" href="../bus-time-table/durgapur-city-center-to-santaldihi" rel="nofollow">Durgapur (City Center) → Santaldihi (2)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-purulia">Esplanade → Purulia (2)</a><a class="rel-chip" href="../bus-time-table/purulia-to-asansol">Purulia → Asansol (2)</a><a class="rel-chip" href="../bus-time-table/purulia-to-durgapur-station">Purulia → Durgapur (Station) (2)</a><a class="rel-chip" href="../bus-time-table/chirkunda-to-purulia">Chirkunda → Purulia (2)</a><a class="rel-chip" href="../bus-time-table/purulia-to-joydeb" rel="nofollow">Purulia → Joydeb (2)</a><a class="rel-chip" href="../bus-time-table/manbazar-to-raghunathpur">Manbazar → Raghunathpur (2)</a><a class="rel-chip" href="../bus-time-table/durgapur-station-to-purulia">Durgapur (Station) → Purulia (2)</a><a class="rel-chip" href="../bus-time-table/airport-gate-1-to-garia">Airport Gate 1 → Garia (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-airport-gate-1">Howrah → Airport Gate 1 (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-barasat" rel="nofollow">Howrah → Barasat (2)</a><a class="rel-chip" href="../bus-time-table/garia-to-barasat-champadali-more">Garia → Barasat Champadali More (2)</a><a class="rel-chip" href="../bus-time-table/dunlop-to-salt-lake" rel="nofollow">Dunlop → Salt Lake (2)</a><a class="rel-chip" href="../bus-time-table/rajchandrapur-to-garia" rel="nofollow">Rajchandrapur → Garia (2)</a><a class="rel-chip" href="../bus-time-table/hasnabad-to-esplanade" rel="nofollow">Hasnabad → Esplanade (2)</a><a class="rel-chip" href="../bus-time-table/park-circus-xing-to-makhla" rel="nofollow">Park Circus Xing → Makhla (2)</a><a class="rel-chip" href="../bus-time-table/purulia-to-pandaveswar">Purulia → Pandaveswar</a><a class="rel-chip" href="../bus-time-table/shyambazar-to-baduria" rel="nofollow">Shyambazar → Baduria</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-baduria">Barasat Chapadali → Baduria</a><a class="rel-chip" href="../bus-time-table/esplanade-to-baduria" rel="nofollow">Esplanade → Baduria</a><a class="rel-chip" href="../bus-time-table/baduria-to-shyambazar" rel="nofollow">Baduria → Shyambazar</a><a class="rel-chip" href="../bus-time-table/baduria-to-barasat-chapadali" rel="nofollow">Baduria → Barasat Chapadali</a><a class="rel-chip" href="../bus-time-table/baduria-to-esplanade" rel="nofollow">Baduria → Esplanade</a><a class="rel-chip" href="../bus-time-table/tollygunge-to-airport-terminal" rel="nofollow">Tollygunge → Airport Terminal</a><a class="rel-chip" href="../bus-time-table/moyna-checkpost-to-airport-gate-1" rel="nofollow">Moyna Checkpost → Airport Gate 1</a><a class="rel-chip" href="../bus-time-table/baruipur-to-barasat">Baruipur → Barasat</a></div>
+  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/asansol-to-purulia">Asansol → Purulia (6)</a><a class="rel-chip" href="../bus-time-table/purulia-to-lalgola">Purulia → Lalgola (6)</a><a class="rel-chip" href="../bus-time-table/raghunathpur-to-tarapith" rel="nofollow">Raghunathpur → Tarapith (2)</a><a class="rel-chip" href="../bus-time-table/purulia-to-chirkunda" rel="nofollow">Purulia → Chirkunda (2)</a><a class="rel-chip" href="../bus-time-table/keshargarh-to-santaldih" rel="nofollow">Keshargarh → Santaldih (2)</a><a class="rel-chip" href="../bus-time-table/purulia-to-raniganj">Purulia → Raniganj (2)</a><a class="rel-chip" href="../bus-time-table/bankura-to-chelyama" rel="nofollow">Bankura → Chelyama (2)</a><a class="rel-chip" href="../bus-time-table/bandwan-to-asansol" rel="nofollow">Bandwan → Asansol (2)</a><a class="rel-chip" href="../bus-time-table/jhantipahari-to-purulia">Jhantipahari → Purulia (2)</a><a class="rel-chip" href="../bus-time-table/pandaveswar-to-purulia" rel="nofollow">Pandaveswar → Purulia (2)</a><a class="rel-chip" href="../bus-time-table/pairachali-to-barakar" rel="nofollow">Pairachali → Barakar (2)</a><a class="rel-chip" href="../bus-time-table/chittaranjan-to-purulia" rel="nofollow">Chittaranjan → Purulia (2)</a><a class="rel-chip" href="../bus-time-table/bandwan-to-dishergarh">Bandwan → Dishergarh (2)</a><a class="rel-chip" href="../bus-time-table/durgapur-city-center-to-manbazar">Durgapur (City Center) → Manbazar (2)</a><a class="rel-chip" href="../bus-time-table/chelyama-to-bankura" rel="nofollow">Chelyama → Bankura (2)</a><a class="rel-chip" href="../bus-time-table/balarampur-to-asansol" rel="nofollow">Balarampur → Asansol (2)</a><a class="rel-chip" href="../bus-time-table/nirsa-to-tatanagar" rel="nofollow">Nirsa → Tatanagar (2)</a><a class="rel-chip" href="../bus-time-table/asansol-to-ranchi" rel="nofollow">Asansol → Ranchi (2)</a><a class="rel-chip" href="../bus-time-table/bankura-to-purulia">Bankura → Purulia (2)</a><a class="rel-chip" href="../bus-time-table/asansol-to-tatanagar" rel="nofollow">Asansol → Tatanagar (2)</a><a class="rel-chip" href="../bus-time-table/purulia-to-siliguri">Purulia → Siliguri (2)</a><a class="rel-chip" href="../bus-time-table/raghunathpur-to-bankura">Raghunathpur → Bankura (2)</a><a class="rel-chip" href="../bus-time-table/santaldih-to-bankura" rel="nofollow">Santaldih → Bankura (2)</a><a class="rel-chip" href="../bus-time-table/purulia-to-esplanade">Purulia → Esplanade (2)</a><a class="rel-chip" href="../bus-time-table/durgapur-to-balrampur" rel="nofollow">Durgapur → Balrampur (2)</a><a class="rel-chip" href="../bus-time-table/durgapur-city-center-to-santaldihi" rel="nofollow">Durgapur (City Center) → Santaldihi (2)</a><a class="rel-chip" href="../bus-time-table/esplanade-to-purulia">Esplanade → Purulia (2)</a><a class="rel-chip" href="../bus-time-table/purulia-to-asansol">Purulia → Asansol (2)</a><a class="rel-chip" href="../bus-time-table/purulia-to-durgapur-station">Purulia → Durgapur (Station) (2)</a><a class="rel-chip" href="../bus-time-table/chirkunda-to-purulia">Chirkunda → Purulia (2)</a><a class="rel-chip" href="../bus-time-table/purulia-to-joydeb" rel="nofollow">Purulia → Joydeb (2)</a><a class="rel-chip" href="../bus-time-table/manbazar-to-raghunathpur">Manbazar → Raghunathpur (2)</a><a class="rel-chip" href="../bus-time-table/durgapur-station-to-purulia">Durgapur (Station) → Purulia (2)</a><a class="rel-chip" href="../bus-time-table/airport-gate-1-to-garia">Airport Gate 1 → Garia (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-airport-gate-1">Howrah → Airport Gate 1 (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-barasat">Howrah → Barasat (2)</a><a class="rel-chip" href="../bus-time-table/garia-to-barasat-champadali-more">Garia → Barasat Champadali More (2)</a><a class="rel-chip" href="../bus-time-table/dunlop-to-salt-lake">Dunlop → Salt Lake (2)</a><a class="rel-chip" href="../bus-time-table/rajchandrapur-to-garia" rel="nofollow">Rajchandrapur → Garia (2)</a><a class="rel-chip" href="../bus-time-table/hasnabad-to-esplanade" rel="nofollow">Hasnabad → Esplanade (2)</a><a class="rel-chip" href="../bus-time-table/park-circus-xing-to-makhla" rel="nofollow">Park Circus Xing → Makhla (2)</a><a class="rel-chip" href="../bus-time-table/purulia-to-pandaveswar">Purulia → Pandaveswar</a><a class="rel-chip" href="../bus-time-table/shyambazar-to-baduria" rel="nofollow">Shyambazar → Baduria</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-baduria">Barasat Chapadali → Baduria</a><a class="rel-chip" href="../bus-time-table/esplanade-to-baduria" rel="nofollow">Esplanade → Baduria</a><a class="rel-chip" href="../bus-time-table/baduria-to-shyambazar" rel="nofollow">Baduria → Shyambazar</a><a class="rel-chip" href="../bus-time-table/baduria-to-barasat-chapadali" rel="nofollow">Baduria → Barasat Chapadali</a><a class="rel-chip" href="../bus-time-table/baduria-to-esplanade" rel="nofollow">Baduria → Esplanade</a><a class="rel-chip" href="../bus-time-table/tollygunge-to-airport-terminal" rel="nofollow">Tollygunge → Airport Terminal</a><a class="rel-chip" href="../bus-time-table/moyna-checkpost-to-airport-gate-1" rel="nofollow">Moyna Checkpost → Airport Gate 1</a><a class="rel-chip" href="../bus-time-table/baruipur-to-barasat">Baruipur → Barasat</a></div>
 </section>
 <section class="seo-section">
   <a class="rel-chip" href="./">📚 Browse all stops A–Z</a>
@@ -803,9 +809,9 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     </div>
   </div>
 </footer>
-
+<script defer src="../js/lang.js?v=aa56435f"></script>
+<script defer src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="../js/route-slider.js?v=cf7aeeea"></script>
-<script src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="/js/cookie-consent.js?v=dcd71a76"></script>
 </body>
 </html>

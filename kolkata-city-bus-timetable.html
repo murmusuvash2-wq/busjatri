@@ -34,7 +34,7 @@
   --font-mono:'IBM Plex Mono',ui-monospace,monospace;
   --panel:var(--surface-2);--border:var(--line);--border-strong:var(--line-strong);
 }
-body.dark{
+[data-theme="dark"],body.dark{
   --bg:#15121d;--bg-alt:#1c1826;--surface:#201c2b;--surface-2:#2a2537;
   --ink:#f1ead8;--ink-dim:#9b8e75;
   --line:rgba(241,234,216,.13);--line-strong:rgba(241,234,216,.24);
@@ -956,6 +956,7 @@ details.full-list .bus-row{margin-top:8px}
 </script>
 <link rel="stylesheet" href="css/extras.css?v=c1ee1b18">
 <link rel="stylesheet" href="css/cstc-city.css?v=b8ea805f">
+<script>(function(){try{var t=localStorage.getItem('bj-theme')||localStorage.getItem('seo-theme');if(t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
 </head>
 <body>
 <header class="header">
@@ -1203,7 +1204,7 @@ function searchBus(){
   });
   var html='';
   hits.slice(0,10).forEach(function(r){
-    var href=LINKS[r.n]||('bus-time-table/'+normSlug(r.a)+'-to-'+normSlug(r.b)+'.html');
+    var href=LINKS[r.n]||('/bus-time-table/'+normSlug(r.a)+'-to-'+normSlug(r.b));
     html+='<a class="res-row'+(r.ok?'':(r.pvt?'':' dis'))+'" href="'+href+'"><span class="rn">'+r.n+'</span><span class="rr">'+(window.BJLang?window.BJLang.translate(r.a):r.a)+' ⟷ '+(window.BJLang?window.BJLang.translate(r.b):r.b)+'</span><span class="go">'+(r.ok?'View timetable →':(r.pvt?'View route →':'Coming soon'))+'</span></a>';
   });
   if(hits.length>10)html+='<div class="no-res">+'+(hits.length-10)+' more — add "To" to narrow down</div>';

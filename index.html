@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://www.googletagmanager.com" />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Bengali:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Bengali:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="css/app.bundle.css?v=5d58e90f" />
+  <link rel="stylesheet" href="css/app.bundle.css?v=917e9fee" />
 <!-- Google tag (gtag.js) - GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L4E3D1YX9X"></script>
 <script>
@@ -89,10 +89,10 @@
 <body>
   <header class="header">
   <div class="container header-inner" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
-    <div class="logo" onclick="location.hash='#/'">
-        <img class="brand-logo" src="/logo.png" alt="BusJatri" width="30" height="30" style="width:38px;height:38px;border-radius:50%;object-fit:contain">
+    <a href="#/" class="logo" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:9px">
+        <img class="brand-logo" src="/logo.png" alt="BusJatri" width="38" height="38" style="width:38px;height:38px;border-radius:50%;object-fit:contain">
         Bus<span>Jatri</span>
-      </div>
+      </a>
     <style id="bjHdrCss">.label-bn{display:none!important}body.lang-bn .label-en{display:none!important}body.lang-bn .label-bn{display:inline!important}</style>
 <nav class="bj-nav" style="display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;margin-left:auto;justify-content:flex-end">
       <a href="bus-time-table/" class="bj-navlink" style="color:var(--ink-dim,#6b6257);text-decoration:none;font-weight:600;white-space:nowrap"><span class="label-en">Routes</span><span class="label-bn">রুট</span></a>
@@ -110,6 +110,7 @@
   </div>
 </header>
 
+<main id="main-content">
 <div id="app">
     <div class="hero">
       <div class="hero-route-line"><svg class="icon" viewBox="0 0 24 24"><path d="M4 16V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10"/><path d="M4 16h16"/><path d="M4 16v2a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-2"/><path d="M17 16v2a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-2"/><path d="M6 10h12"/><circle cx="7.5" cy="16" r="0"/></svg></div>
@@ -202,7 +203,7 @@
   </section>
 
   </div>
-
+</main>
 
   <!-- AdSense slots — hidden until AdSense code inserted -->
   <div class="ad-zone" id="ad-home-1"></div>

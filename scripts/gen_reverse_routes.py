@@ -31,9 +31,20 @@ GA4 = (
     "<script>\n"
     "  window.dataLayer = window.dataLayer || [];\n"
     "  function gtag(){dataLayer.push(arguments);}\n"
+    "  try{\n"
+    "    var _c=localStorage.getItem('bj-consent');\n"
+    "    gtag('consent','default',{analytics_storage:_c==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});\n"
+    "    if(_c==='rejected')window['ga-disable-G-L4E3D1YX9X']=true;\n"
+    "  }catch(e){}\n"
     "  gtag('js', new Date());\n"
     "  gtag('config', 'G-L4E3D1YX9X');\n"
     "</script>\n"
+)
+
+HEAD_DARK = (
+    '<script>(function(){try{var t=localStorage.getItem("bj-theme")||localStorage.getItem("seo-theme");'
+    'if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))'
+    'document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>\n'
 )
 
 TRUST = (
@@ -44,14 +55,14 @@ TRUST = (
 
 HEADER = """<header class="header">
   <div class="container header-inner">
-    <a href="../index.html" class="logo" style="text-decoration:none;color:inherit">
+    <a href="../" class="logo" style="text-decoration:none;color:inherit">
       <img class="brand-logo" src="/logo.png" alt="BusJatri" style="width:30px;height:30px;border-radius:50%">
 
 
       Bus<span>Jatri</span>
     </a>
     <nav style="display:flex;gap:10px;align-items:center;font-size:13px">
-      <a href="../index.html" style="color:var(--ink-dim);text-decoration:none;font-weight:600">Home</a>
+      <a href="../" style="color:var(--ink-dim);text-decoration:none;font-weight:600">Home</a>
       <a href="./" style="color:var(--ink-dim);text-decoration:none;font-weight:600">Routes</a>
       <a href="../via/" style="color:var(--ink-dim);text-decoration:none;font-weight:600">Stops</a>
     </nav>
@@ -222,13 +233,13 @@ def main():
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="stylesheet" href="../css/seo.css">
 <link rel="stylesheet" href="../css/extras.css">
-{GA4}<style>.bj-faq{{margin:26px 0 6px}}.bj-faq h2{{font-size:1.12rem;margin:0 0 10px}}.bj-faq details{{border:1px solid var(--line,#e5dcc7);border-radius:12px;padding:10px 14px;margin:8px 0;background:var(--surface,#fffcf4)}}.bj-faq summary{{cursor:pointer;font-weight:600;font-size:.92rem}}.bj-faq p{{margin:8px 0 0;font-size:.88rem;color:var(--ink-dim,#665)}}a.bus-row,a.bus-row:visited{{color:inherit;text-decoration:none}}</style>
+{HEAD_DARK}{GA4}<style>.bj-faq{{margin:26px 0 6px}}.bj-faq h2{{font-size:1.12rem;margin:0 0 10px}}.bj-faq details{{border:1px solid var(--line,#e5dcc7);border-radius:12px;padding:10px 14px;margin:8px 0;background:var(--surface,#fffcf4)}}.bj-faq summary{{cursor:pointer;font-weight:600;font-size:.92rem}}.bj-faq p{{margin:8px 0 0;font-size:.88rem;color:var(--ink-dim,#665)}}a.bus-row,a.bus-row:visited{{color:inherit;text-decoration:none}}</style>
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
 {HEADER}
 <main class="container seo-main" style="padding-top:18px;padding-bottom:48px;max-width:720px">
-<div class="crumbs"><a href="../index.html">Home</a> › <a href="./">Bus Timetable</a> › <span>{esc(dd)} → {esc(o)}</span></div>
+<div class="crumbs"><a href="../">Home</a> › <a href="./">Bus Timetable</a> › <span>{esc(dd)} → {esc(o)}</span></div>
 <div class="seo-hero">
   <h1>{esc(dd)} <span class="arr">→</span> {esc(o)}</h1>
   <p class="bn-sub">{esc(dd)} থেকে {esc(o)} বাসের সময়সূচী</p>
@@ -253,6 +264,10 @@ def main():
 {faq_visible}
 </main>
 {FOOTER}
+<script defer src="../js/lang.js"></script>
+<script defer src="../js/hdr.js"></script>
+<script defer src="../js/route-slider.js"></script>
+<script defer src="/js/cookie-consent.js"></script>
 </body>
 </html>
 """

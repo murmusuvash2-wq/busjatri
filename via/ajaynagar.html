@@ -19,13 +19,19 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="stylesheet" href="../css/seo.css?v=826320f7">
+<link rel="stylesheet" href="../css/seo.css?v=6eb0b97b">
 <link rel="stylesheet" href="../css/extras.css?v=c1ee1b18">
+<script>(function(){try{var t=localStorage.getItem("bj-theme")||localStorage.getItem("seo-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 <!-- Google tag (gtag.js) - GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L4E3D1YX9X"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  try{
+    var _c=localStorage.getItem('bj-consent');
+    gtag('consent','default',{analytics_storage:_c==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    if(_c==='rejected')window['ga-disable-G-L4E3D1YX9X']=true;
+  }catch(e){}
   gtag('js', new Date());
   gtag('config', 'G-L4E3D1YX9X');
 </script>
@@ -71,7 +77,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
 </div>
 <section class="seo-section">
   <h3 class="section-title">Departures at Ajaynagar</h3>
-  <a class="bus-row" href="../bus-time-table/ramnagar-to-mukundapur">
+  <div style="display:flex;gap:8px;align-items:center;margin:8px 0 12px"><input type="search" id="viaFilter" placeholder="Filter by destination or bus..." style="flex:1;padding:10px 12px;border:1px solid var(--line-strong,#d8cfc0);border-radius:10px;background:var(--surface,#fffcf4);color:var(--ink,#211c16);font:inherit;font-size:14px"></div><div id="viaRows"><a class="bus-row" href="../bus-time-table/ramnagar-to-mukundapur">
   <div class="dep">Freq.<small>→ Mukundapur</small></div>
   <div class="bmid">
     <div class="op">1A · Private</div>
@@ -113,14 +119,14 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Garia Station → Bagbazar</span><span>25 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/baruipur-to-karunamoyee" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/baruipur-to-karunamoyee">
   <div class="dep">Freq.<small>→ Karunamoyee</small></div>
   <div class="bmid">
     <div class="op">AC-14 · WBTC</div>
     <div class="mrow"><span>Baruipur → Karunamoyee</span><span>33 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-baruipur" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-baruipur">
   <div class="dep">Freq.<small>→ Baruipur</small></div>
   <div class="bmid">
     <div class="op">AC-14 · WBTC</div>
@@ -281,7 +287,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Barasat Chapadali → Baruipur</span><span>40 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/baruipur-to-barasat-chapadali">
+</a><a class="bus-row" href="../bus-time-table/baruipur-to-barasat-chapadali" rel="nofollow">
   <div class="dep">Freq.<small>→ Barasat Chapadali</small></div>
   <div class="bmid">
     <div class="op">Barasat to Baruipur · Private</div>
@@ -351,7 +357,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Barasat Chapadali → Baruipur</span><span>44 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/baruipur-to-barasat-chapadali">
+</a><a class="bus-row" href="../bus-time-table/baruipur-to-barasat-chapadali" rel="nofollow">
   <div class="dep">Freq.<small>→ Barasat Chapadali</small></div>
   <div class="bmid">
     <div class="op">C-48 · WBTC</div>
@@ -596,7 +602,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Garia Bus Stand → Ultadanga</span><span>19 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/baruipur-to-howrah" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/baruipur-to-howrah">
   <div class="dep">Freq.<small>→ Howrah</small></div>
   <div class="bmid">
     <div class="op">WBTC C26 · WBTC</div>
@@ -610,19 +616,19 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Habra → Garia</span><span>18 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/barasat-ecospace-to-baruipur" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/barasat-ecospace-to-baruipur">
   <div class="dep">Freq.<small>→ Baruipur</small></div>
   <div class="bmid">
     <div class="op">WBTC C48 · WBTC</div>
     <div class="mrow"><span>Barasat/ Ecospace → Baruipur</span><span>19 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a>
+</a></div><div id="viaMoreWrap" style="text-align:center;margin:12px 0"><button type="button" id="viaMoreBtn" style="background:var(--surface,#fffcf4);border:1px solid var(--amber,#b8791f);color:var(--amber-ink,#6b4610);border-radius:999px;padding:9px 18px;font:700 13px inherit;cursor:pointer;min-height:38px">Show 30 more · 48 left</button></div><script>(function(){var box=document.getElementById("viaRows"),inp=document.getElementById("viaFilter"),btn=document.getElementById("viaMoreBtn"),wrap=document.getElementById("viaMoreWrap");if(!box)return;var rows=Array.prototype.slice.call(box.querySelectorAll(".bus-row")),bkts=Array.prototype.slice.call(box.querySelectorAll(".via-bkt")),lim=30;function sync(){var q=(inp&&inp.value||"").toLowerCase().trim(),vis=0;rows.forEach(function(r){var ok=!q||r.textContent.toLowerCase().indexOf(q)>-1;var show=ok&&(q||vis<lim);r.style.display=show?"":"none";if(ok)vis++;});bkts.forEach(function(b){if(q){b.style.display="none";return;}var n=b.nextElementSibling,any=false;while(n&&!n.classList.contains("via-bkt")){if(n.classList.contains("bus-row")&&n.style.display!=="none"){any=true;break;}n=n.nextElementSibling;}b.style.display=any?"":"none";});if(wrap&&btn){if(q||lim>=rows.length){wrap.style.display="none";}else{wrap.style.display="";btn.textContent="Show 30 more · "+(rows.length-lim)+" left";}}}sync();if(inp)inp.addEventListener("input",sync);if(btn)btn.addEventListener("click",function(){lim+=30;sync();});})();</script>
   
 </section>
 <section class="seo-section">
   <h3 class="section-title">Routes via Ajaynagar</h3>
-  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-garia-bus-stand">Barasat Chapadali → Garia Bus Stand (3)</a><a class="rel-chip" href="../bus-time-table/kamalgazi-to-howrah-station">Kamalgazi → Howrah Station (3)</a><a class="rel-chip" href="../bus-time-table/garia-bus-stand-to-barasat-chapadali">Garia Bus Stand → Barasat Chapadali (3)</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-kamalgazi">Howrah Station → Kamalgazi (3)</a><a class="rel-chip" href="../bus-time-table/bagbazar-to-garia-station">Bagbazar → Garia Station (2)</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-baruipur">Barasat Chapadali → Baruipur (2)</a><a class="rel-chip" href="../bus-time-table/jadavpur-8b-to-karunamoyee">Jadavpur 8B → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/garia-station-to-bagbazar">Garia Station → Bagbazar (2)</a><a class="rel-chip" href="../bus-time-table/baruipur-to-barasat-chapadali">Baruipur → Barasat Chapadali (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-jadavpur-8b">Karunamoyee → Jadavpur 8B (2)</a><a class="rel-chip" href="../bus-time-table/baruipur-to-howrah" rel="nofollow">Baruipur → Howrah</a><a class="rel-chip" href="../bus-time-table/habra-to-garia" rel="nofollow">Habra → Garia</a><a class="rel-chip" href="../bus-time-table/barasat-ecospace-to-baruipur" rel="nofollow">Barasat/ Ecospace → Baruipur</a><a class="rel-chip" href="../bus-time-table/ramnagar-to-mukundapur">Ramnagar → Mukundapur</a><a class="rel-chip" href="../bus-time-table/ramnagar-to-nayabad" rel="nofollow">Ramnagar → Nayabad</a><a class="rel-chip" href="../bus-time-table/garia-station-to-bbd-bag" rel="nofollow">Garia Station → BBD Bag</a><a class="rel-chip" href="../bus-time-table/daspara-to-bbd-bag" rel="nofollow">Daspara → BBD Bag</a><a class="rel-chip" href="../bus-time-table/garia-station-to-howrah-station" rel="nofollow">Garia Station → Howrah Station</a><a class="rel-chip" href="../bus-time-table/shirakole-to-mukundapur" rel="nofollow">Shirakole → Mukundapur</a><a class="rel-chip" href="../bus-time-table/belurmath-to-garia-station" rel="nofollow">Belurmath → Garia Station</a><a class="rel-chip" href="../bus-time-table/ultadanga-to-garia-bus-stand" rel="nofollow">Ultadanga → Garia Bus Stand</a><a class="rel-chip" href="../bus-time-table/paikpara-to-garia-station" rel="nofollow">Paikpara → Garia Station</a><a class="rel-chip" href="../bus-time-table/dankuni-housing-to-kamalgazi" rel="nofollow">Dankuni Housing → Kamalgazi</a><a class="rel-chip" href="../bus-time-table/nayabad-to-nabanna" rel="nofollow">Nayabad → Nabanna</a><a class="rel-chip" href="../bus-time-table/jadavpur-8b-to-amity-university" rel="nofollow">Jadavpur 8B → Amity University</a><a class="rel-chip" href="../bus-time-table/kamalgazi-to-amity-university" rel="nofollow">Kamalgazi → Amity University</a><a class="rel-chip" href="../bus-time-table/garia-bus-stand-to-karunamoyee" rel="nofollow">Garia Bus Stand → Karunamoyee</a><a class="rel-chip" href="../bus-time-table/baruipur-to-karunamoyee" rel="nofollow">Baruipur → Karunamoyee</a><a class="rel-chip" href="../bus-time-table/garia-bus-stand-to-bagbazar" rel="nofollow">Garia Bus Stand → Bagbazar</a><a class="rel-chip" href="../bus-time-table/patuli-to-nabanna">Patuli → Nabanna</a><a class="rel-chip" href="../bus-time-table/patuli-to-howrah-station" rel="nofollow">Patuli → Howrah Station</a><a class="rel-chip" href="../bus-time-table/airport-terminal-to-garia-bus-stand" rel="nofollow">Airport Terminal → Garia Bus Stand</a><a class="rel-chip" href="../bus-time-table/ballyhalt-to-garia-bus-stand" rel="nofollow">Ballyhalt → Garia Bus Stand</a><a class="rel-chip" href="../bus-time-table/patuli-to-ramnagar" rel="nofollow">Patuli → Ramnagar</a><a class="rel-chip" href="../bus-time-table/garia-station-to-newtown" rel="nofollow">Garia Station → Newtown</a><a class="rel-chip" href="../bus-time-table/basanti-to-howrah-station">Basanti → Howrah Station</a><a class="rel-chip" href="../bus-time-table/baruipur-to-howrah-station" rel="nofollow">Baruipur → Howrah Station</a><a class="rel-chip" href="../bus-time-table/mukundapur-to-ramnagar">Mukundapur → Ramnagar</a><a class="rel-chip" href="../bus-time-table/nayabad-to-ramnagar" rel="nofollow">Nayabad → Ramnagar</a><a class="rel-chip" href="../bus-time-table/bbd-bag-to-garia-station" rel="nofollow">BBD Bag → Garia Station</a><a class="rel-chip" href="../bus-time-table/bbd-bag-to-daspara" rel="nofollow">BBD Bag → Daspara</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-garia-station" rel="nofollow">Howrah Station → Garia Station</a><a class="rel-chip" href="../bus-time-table/mukundapur-to-shirakole" rel="nofollow">Mukundapur → Shirakole</a><a class="rel-chip" href="../bus-time-table/garia-station-to-belurmath" rel="nofollow">Garia Station → Belurmath</a><a class="rel-chip" href="../bus-time-table/garia-bus-stand-to-ultadanga">Garia Bus Stand → Ultadanga</a><a class="rel-chip" href="../bus-time-table/garia-station-to-paikpara" rel="nofollow">Garia Station → Paikpara</a><a class="rel-chip" href="../bus-time-table/kamalgazi-to-dankuni-housing" rel="nofollow">Kamalgazi → Dankuni Housing</a><a class="rel-chip" href="../bus-time-table/nabanna-to-nayabad" rel="nofollow">Nabanna → Nayabad</a><a class="rel-chip" href="../bus-time-table/amity-university-to-jadavpur" rel="nofollow">Amity University → Jadavpur</a><a class="rel-chip" href="../bus-time-table/amity-university-to-kamalgazi" rel="nofollow">Amity University → Kamalgazi</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-garia-bus-stand" rel="nofollow">Karunamoyee → Garia Bus Stand</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-baruipur" rel="nofollow">Karunamoyee → Baruipur</a><a class="rel-chip" href="../bus-time-table/bagbazar-to-garia-bus-stand" rel="nofollow">Bagbazar → Garia Bus Stand</a><a class="rel-chip" href="../bus-time-table/nabanna-to-patuli" rel="nofollow">Nabanna → Patuli</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-patuli">Howrah Station → Patuli</a><a class="rel-chip" href="../bus-time-table/garia-bus-stand-to-airport-terminal" rel="nofollow">Garia Bus Stand → Airport Terminal</a><a class="rel-chip" href="../bus-time-table/garia-bus-stand-to-ballyhalt" rel="nofollow">Garia Bus Stand → Ballyhalt</a><a class="rel-chip" href="../bus-time-table/ramnagar-to-patuli" rel="nofollow">Ramnagar → Patuli</a><a class="rel-chip" href="../bus-time-table/newtown-to-garia-station" rel="nofollow">Newtown → Garia Station</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-basanti">Howrah Station → Basanti</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-baruipur" rel="nofollow">Howrah Station → Baruipur</a><a class="rel-chip" href="../bus-time-table/airport-gate-1-to-garia-bus-stand" rel="nofollow">Airport Gate 1 → Garia Bus Stand</a><a class="rel-chip" href="../bus-time-table/airport-domestic-terminus-to-garia-bus-stand" rel="nofollow">Airport Domestic Terminus → Garia Bus Stand</a><a class="rel-chip" href="../bus-time-table/belurmath-to-garia-bus-stand" rel="nofollow">Belurmath → Garia Bus Stand</a></div>
+  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-garia-bus-stand">Barasat Chapadali → Garia Bus Stand (3)</a><a class="rel-chip" href="../bus-time-table/kamalgazi-to-howrah-station">Kamalgazi → Howrah Station (3)</a><a class="rel-chip" href="../bus-time-table/garia-bus-stand-to-barasat-chapadali">Garia Bus Stand → Barasat Chapadali (3)</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-kamalgazi">Howrah Station → Kamalgazi (3)</a><a class="rel-chip" href="../bus-time-table/bagbazar-to-garia-station">Bagbazar → Garia Station (2)</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-baruipur">Barasat Chapadali → Baruipur (2)</a><a class="rel-chip" href="../bus-time-table/jadavpur-8b-to-karunamoyee">Jadavpur 8B → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/garia-station-to-bagbazar">Garia Station → Bagbazar (2)</a><a class="rel-chip" href="../bus-time-table/baruipur-to-barasat-chapadali" rel="nofollow">Baruipur → Barasat Chapadali (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-jadavpur-8b">Karunamoyee → Jadavpur 8B (2)</a><a class="rel-chip" href="../bus-time-table/baruipur-to-howrah">Baruipur → Howrah</a><a class="rel-chip" href="../bus-time-table/habra-to-garia" rel="nofollow">Habra → Garia</a><a class="rel-chip" href="../bus-time-table/barasat-ecospace-to-baruipur">Barasat/ Ecospace → Baruipur</a><a class="rel-chip" href="../bus-time-table/ramnagar-to-mukundapur">Ramnagar → Mukundapur</a><a class="rel-chip" href="../bus-time-table/ramnagar-to-nayabad" rel="nofollow">Ramnagar → Nayabad</a><a class="rel-chip" href="../bus-time-table/garia-station-to-bbd-bag" rel="nofollow">Garia Station → BBD Bag</a><a class="rel-chip" href="../bus-time-table/daspara-to-bbd-bag" rel="nofollow">Daspara → BBD Bag</a><a class="rel-chip" href="../bus-time-table/garia-station-to-howrah-station" rel="nofollow">Garia Station → Howrah Station</a><a class="rel-chip" href="../bus-time-table/shirakole-to-mukundapur" rel="nofollow">Shirakole → Mukundapur</a><a class="rel-chip" href="../bus-time-table/belurmath-to-garia-station" rel="nofollow">Belurmath → Garia Station</a><a class="rel-chip" href="../bus-time-table/ultadanga-to-garia-bus-stand" rel="nofollow">Ultadanga → Garia Bus Stand</a><a class="rel-chip" href="../bus-time-table/paikpara-to-garia-station" rel="nofollow">Paikpara → Garia Station</a><a class="rel-chip" href="../bus-time-table/dankuni-housing-to-kamalgazi" rel="nofollow">Dankuni Housing → Kamalgazi</a><a class="rel-chip" href="../bus-time-table/nayabad-to-nabanna" rel="nofollow">Nayabad → Nabanna</a><a class="rel-chip" href="../bus-time-table/jadavpur-8b-to-amity-university" rel="nofollow">Jadavpur 8B → Amity University</a><a class="rel-chip" href="../bus-time-table/kamalgazi-to-amity-university" rel="nofollow">Kamalgazi → Amity University</a><a class="rel-chip" href="../bus-time-table/garia-bus-stand-to-karunamoyee" rel="nofollow">Garia Bus Stand → Karunamoyee</a><a class="rel-chip" href="../bus-time-table/baruipur-to-karunamoyee">Baruipur → Karunamoyee</a><a class="rel-chip" href="../bus-time-table/garia-bus-stand-to-bagbazar" rel="nofollow">Garia Bus Stand → Bagbazar</a><a class="rel-chip" href="../bus-time-table/patuli-to-nabanna">Patuli → Nabanna</a><a class="rel-chip" href="../bus-time-table/patuli-to-howrah-station" rel="nofollow">Patuli → Howrah Station</a><a class="rel-chip" href="../bus-time-table/airport-terminal-to-garia-bus-stand" rel="nofollow">Airport Terminal → Garia Bus Stand</a><a class="rel-chip" href="../bus-time-table/ballyhalt-to-garia-bus-stand" rel="nofollow">Ballyhalt → Garia Bus Stand</a><a class="rel-chip" href="../bus-time-table/patuli-to-ramnagar" rel="nofollow">Patuli → Ramnagar</a><a class="rel-chip" href="../bus-time-table/garia-station-to-newtown" rel="nofollow">Garia Station → Newtown</a><a class="rel-chip" href="../bus-time-table/basanti-to-howrah-station">Basanti → Howrah Station</a><a class="rel-chip" href="../bus-time-table/baruipur-to-howrah-station" rel="nofollow">Baruipur → Howrah Station</a><a class="rel-chip" href="../bus-time-table/mukundapur-to-ramnagar">Mukundapur → Ramnagar</a><a class="rel-chip" href="../bus-time-table/nayabad-to-ramnagar" rel="nofollow">Nayabad → Ramnagar</a><a class="rel-chip" href="../bus-time-table/bbd-bag-to-garia-station" rel="nofollow">BBD Bag → Garia Station</a><a class="rel-chip" href="../bus-time-table/bbd-bag-to-daspara" rel="nofollow">BBD Bag → Daspara</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-garia-station" rel="nofollow">Howrah Station → Garia Station</a><a class="rel-chip" href="../bus-time-table/mukundapur-to-shirakole" rel="nofollow">Mukundapur → Shirakole</a><a class="rel-chip" href="../bus-time-table/garia-station-to-belurmath" rel="nofollow">Garia Station → Belurmath</a><a class="rel-chip" href="../bus-time-table/garia-bus-stand-to-ultadanga">Garia Bus Stand → Ultadanga</a><a class="rel-chip" href="../bus-time-table/garia-station-to-paikpara" rel="nofollow">Garia Station → Paikpara</a><a class="rel-chip" href="../bus-time-table/kamalgazi-to-dankuni-housing" rel="nofollow">Kamalgazi → Dankuni Housing</a><a class="rel-chip" href="../bus-time-table/nabanna-to-nayabad" rel="nofollow">Nabanna → Nayabad</a><a class="rel-chip" href="../bus-time-table/amity-university-to-jadavpur" rel="nofollow">Amity University → Jadavpur</a><a class="rel-chip" href="../bus-time-table/amity-university-to-kamalgazi" rel="nofollow">Amity University → Kamalgazi</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-garia-bus-stand" rel="nofollow">Karunamoyee → Garia Bus Stand</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-baruipur">Karunamoyee → Baruipur</a><a class="rel-chip" href="../bus-time-table/bagbazar-to-garia-bus-stand" rel="nofollow">Bagbazar → Garia Bus Stand</a><a class="rel-chip" href="../bus-time-table/nabanna-to-patuli" rel="nofollow">Nabanna → Patuli</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-patuli">Howrah Station → Patuli</a><a class="rel-chip" href="../bus-time-table/garia-bus-stand-to-airport-terminal" rel="nofollow">Garia Bus Stand → Airport Terminal</a><a class="rel-chip" href="../bus-time-table/garia-bus-stand-to-ballyhalt" rel="nofollow">Garia Bus Stand → Ballyhalt</a><a class="rel-chip" href="../bus-time-table/ramnagar-to-patuli" rel="nofollow">Ramnagar → Patuli</a><a class="rel-chip" href="../bus-time-table/newtown-to-garia-station" rel="nofollow">Newtown → Garia Station</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-basanti">Howrah Station → Basanti</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-baruipur" rel="nofollow">Howrah Station → Baruipur</a><a class="rel-chip" href="../bus-time-table/airport-gate-1-to-garia-bus-stand" rel="nofollow">Airport Gate 1 → Garia Bus Stand</a><a class="rel-chip" href="../bus-time-table/airport-domestic-terminus-to-garia-bus-stand" rel="nofollow">Airport Domestic Terminus → Garia Bus Stand</a><a class="rel-chip" href="../bus-time-table/belurmath-to-garia-bus-stand" rel="nofollow">Belurmath → Garia Bus Stand</a></div>
 </section>
 <section class="seo-section">
   <a class="rel-chip" href="./">📚 Browse all stops A–Z</a>
@@ -649,9 +655,9 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     </div>
   </div>
 </footer>
-
+<script defer src="../js/lang.js?v=aa56435f"></script>
+<script defer src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="../js/route-slider.js?v=cf7aeeea"></script>
-<script src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="/js/cookie-consent.js?v=dcd71a76"></script>
 </body>
 </html>

@@ -19,13 +19,19 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="stylesheet" href="../css/seo.css?v=826320f7">
+<link rel="stylesheet" href="../css/seo.css?v=6eb0b97b">
 <link rel="stylesheet" href="../css/extras.css?v=c1ee1b18">
+<script>(function(){try{var t=localStorage.getItem("bj-theme")||localStorage.getItem("seo-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 <!-- Google tag (gtag.js) - GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L4E3D1YX9X"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  try{
+    var _c=localStorage.getItem('bj-consent');
+    gtag('consent','default',{analytics_storage:_c==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    if(_c==='rejected')window['ga-disable-G-L4E3D1YX9X']=true;
+  }catch(e){}
   gtag('js', new Date());
   gtag('config', 'G-L4E3D1YX9X');
 </script>
@@ -71,7 +77,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
 </div>
 <section class="seo-section">
   <h3 class="section-title">Departures at HOWRAH BRIDGE</h3>
-  <div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../bus-time-table/howrah-to-kamal-gazi-bypass" rel="nofollow">
+  <div style="display:flex;gap:8px;align-items:center;margin:8px 0 12px"><input type="search" id="viaFilter" placeholder="Filter by destination or bus..." style="flex:1;padding:10px 12px;border:1px solid var(--line-strong,#d8cfc0);border-radius:10px;background:var(--surface,#fffcf4);color:var(--ink,#211c16);font:inherit;font-size:14px"></div><div id="viaRows"><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../bus-time-table/howrah-to-kamal-gazi-bypass" rel="nofollow">
   <div class="dep">6:01 AM<small>→ Kamal Gazi Bypass</small></div>
   <div class="bmid">
     <div class="op">AC-24AL · WBTC</div>
@@ -85,7 +91,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Howrah → Bagdah</span><span>101 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/howrah-to-kamalgazi" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/howrah-to-kamalgazi">
   <div class="dep">6:01 AM<small>→ Kamalgazi</small></div>
   <div class="bmid">
     <div class="op">EB-24 · WBTC</div>
@@ -120,7 +126,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Ballygunge Station → Howrah</span><span>28 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/howrah-to-kamalgazi" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/howrah-to-kamalgazi">
   <div class="dep">6:58 AM<small>→ Howrah</small></div>
   <div class="bmid">
     <div class="op">EB-24 · WBTC</div>
@@ -141,7 +147,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>New Town → Howrah</span><span>34 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/howrah-to-barasat" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/howrah-to-barasat">
   <div class="dep">7:01 AM<small>→ Barasat</small></div>
   <div class="bmid">
     <div class="op">NS-3 · WBTC</div>
@@ -162,7 +168,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Joka → Howrah</span><span>40 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/howrah-to-garia" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/howrah-to-garia">
   <div class="dep">7:31 AM<small>→ Garia</small></div>
   <div class="bmid">
     <div class="op">NS 5 · WBTC</div>
@@ -197,14 +203,14 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Airport Gate 1 → Howrah Maidan</span><span>15 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/howrah-to-barasat" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/howrah-to-barasat">
   <div class="dep">8:10 AM<small>→ Howrah</small></div>
   <div class="bmid">
     <div class="op">NS-3 · WBTC</div>
     <div class="mrow"><span>Howrah → Barasat</span><span>45 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/howrah-to-garia" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/howrah-to-garia">
   <div class="dep">8:13 AM<small>→ Howrah</small></div>
   <div class="bmid">
     <div class="op">NS 5 · WBTC</div>
@@ -302,12 +308,12 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Garia → Howrah</span><span>15 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a>
+</a></div><div id="viaMoreWrap" style="text-align:center;margin:12px 0"><button type="button" id="viaMoreBtn" style="background:var(--surface,#fffcf4);border:1px solid var(--amber,#b8791f);color:var(--amber-ink,#6b4610);border-radius:999px;padding:9px 18px;font:700 13px inherit;cursor:pointer;min-height:38px">Show 30 more · 3 left</button></div><script>(function(){var box=document.getElementById("viaRows"),inp=document.getElementById("viaFilter"),btn=document.getElementById("viaMoreBtn"),wrap=document.getElementById("viaMoreWrap");if(!box)return;var rows=Array.prototype.slice.call(box.querySelectorAll(".bus-row")),bkts=Array.prototype.slice.call(box.querySelectorAll(".via-bkt")),lim=30;function sync(){var q=(inp&&inp.value||"").toLowerCase().trim(),vis=0;rows.forEach(function(r){var ok=!q||r.textContent.toLowerCase().indexOf(q)>-1;var show=ok&&(q||vis<lim);r.style.display=show?"":"none";if(ok)vis++;});bkts.forEach(function(b){if(q){b.style.display="none";return;}var n=b.nextElementSibling,any=false;while(n&&!n.classList.contains("via-bkt")){if(n.classList.contains("bus-row")&&n.style.display!=="none"){any=true;break;}n=n.nextElementSibling;}b.style.display=any?"":"none";});if(wrap&&btn){if(q||lim>=rows.length){wrap.style.display="none";}else{wrap.style.display="";btn.textContent="Show 30 more · "+(rows.length-lim)+" left";}}}sync();if(inp)inp.addEventListener("input",sync);if(btn)btn.addEventListener("click",function(){lim+=30;sync();});})();</script>
   
 </section>
 <section class="seo-section">
   <h3 class="section-title">Routes via HOWRAH BRIDGE</h3>
-  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/garia-to-howrah">Garia → Howrah (4)</a><a class="rel-chip" href="../bus-time-table/howrah-to-barrackpore">Howrah → Barrackpore (2)</a><a class="rel-chip" href="../bus-time-table/airport-gate-1-to-howrah-maidan" rel="nofollow">Airport Gate 1 → Howrah Maidan (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-bagdah" rel="nofollow">Howrah → Bagdah (2)</a><a class="rel-chip" href="../bus-time-table/ballygunge-station-to-howrah" rel="nofollow">Ballygunge Station → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-barasat" rel="nofollow">Howrah → Barasat (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-garia" rel="nofollow">Howrah → Garia (2)</a><a class="rel-chip" href="../bus-time-table/joka-to-howrah">Joka → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-kamalgazi" rel="nofollow">Howrah → Kamalgazi (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-kamal-gazi-bypass" rel="nofollow">Howrah → Kamal Gazi Bypass (2)</a><a class="rel-chip" href="../bus-time-table/new-town-to-howrah">New Town → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-nilgunge" rel="nofollow">Howrah → Nilgunge (2)</a><a class="rel-chip" href="../bus-time-table/howrah-maidan-to-jaya-cinema" rel="nofollow">Howrah Maidan → Jaya Cinema (2)</a><a class="rel-chip" href="../bus-time-table/kundghat-to-howrah" rel="nofollow">Kundghat → Howrah</a><a class="rel-chip" href="../bus-time-table/barrackpore-to-howrah" rel="nofollow">Barrackpore → Howrah</a><a class="rel-chip" href="../bus-time-table/bagpota-to-howrah">Bagpota → Howrah</a><a class="rel-chip" href="../bus-time-table/dakshineswar-to-howrah">Dakshineswar → Howrah</a><a class="rel-chip" href="../bus-time-table/nayabad-to-howrah">Nayabad → Howrah</a></div>
+  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/garia-to-howrah">Garia → Howrah (4)</a><a class="rel-chip" href="../bus-time-table/howrah-to-barrackpore">Howrah → Barrackpore (2)</a><a class="rel-chip" href="../bus-time-table/airport-gate-1-to-howrah-maidan" rel="nofollow">Airport Gate 1 → Howrah Maidan (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-bagdah" rel="nofollow">Howrah → Bagdah (2)</a><a class="rel-chip" href="../bus-time-table/ballygunge-station-to-howrah" rel="nofollow">Ballygunge Station → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-barasat">Howrah → Barasat (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-garia">Howrah → Garia (2)</a><a class="rel-chip" href="../bus-time-table/joka-to-howrah">Joka → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-kamalgazi">Howrah → Kamalgazi (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-kamal-gazi-bypass" rel="nofollow">Howrah → Kamal Gazi Bypass (2)</a><a class="rel-chip" href="../bus-time-table/new-town-to-howrah">New Town → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-nilgunge" rel="nofollow">Howrah → Nilgunge (2)</a><a class="rel-chip" href="../bus-time-table/howrah-maidan-to-jaya-cinema" rel="nofollow">Howrah Maidan → Jaya Cinema (2)</a><a class="rel-chip" href="../bus-time-table/kundghat-to-howrah" rel="nofollow">Kundghat → Howrah</a><a class="rel-chip" href="../bus-time-table/barrackpore-to-howrah" rel="nofollow">Barrackpore → Howrah</a><a class="rel-chip" href="../bus-time-table/bagpota-to-howrah">Bagpota → Howrah</a><a class="rel-chip" href="../bus-time-table/dakshineswar-to-howrah">Dakshineswar → Howrah</a><a class="rel-chip" href="../bus-time-table/nayabad-to-howrah">Nayabad → Howrah</a></div>
 </section>
 <section class="seo-section">
   <a class="rel-chip" href="./">📚 Browse all stops A–Z</a>
@@ -334,9 +340,9 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     </div>
   </div>
 </footer>
-
+<script defer src="../js/lang.js?v=aa56435f"></script>
+<script defer src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="../js/route-slider.js?v=cf7aeeea"></script>
-<script src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="/js/cookie-consent.js?v=dcd71a76"></script>
 </body>
 </html>

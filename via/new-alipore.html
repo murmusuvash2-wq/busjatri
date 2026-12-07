@@ -19,13 +19,19 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="stylesheet" href="../css/seo.css?v=826320f7">
+<link rel="stylesheet" href="../css/seo.css?v=6eb0b97b">
 <link rel="stylesheet" href="../css/extras.css?v=c1ee1b18">
+<script>(function(){try{var t=localStorage.getItem("bj-theme")||localStorage.getItem("seo-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 <!-- Google tag (gtag.js) - GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L4E3D1YX9X"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  try{
+    var _c=localStorage.getItem('bj-consent');
+    gtag('consent','default',{analytics_storage:_c==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    if(_c==='rejected')window['ga-disable-G-L4E3D1YX9X']=true;
+  }catch(e){}
   gtag('js', new Date());
   gtag('config', 'G-L4E3D1YX9X');
 </script>
@@ -71,7 +77,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
 </div>
 <section class="seo-section">
   <h3 class="section-title">Departures at New Alipore</h3>
-  <div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../bus-time-table/amtala-to-dakshineswar">
+  <div style="display:flex;gap:8px;align-items:center;margin:8px 0 12px"><input type="search" id="viaFilter" placeholder="Filter by destination or bus..." style="flex:1;padding:10px 12px;border:1px solid var(--line-strong,#d8cfc0);border-radius:10px;background:var(--surface,#fffcf4);color:var(--ink,#211c16);font:inherit;font-size:14px"></div><div id="viaRows"><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../bus-time-table/amtala-to-dakshineswar">
   <div class="dep">6:30 AM<small>→ Dakshineswar</small></div>
   <div class="bmid">
     <div class="op">VS-15 · WBTC</div>
@@ -127,7 +133,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Dakshineswar → Amtala</span><span>48 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">AFTERNOON</div><a class="bus-row" href="../bus-time-table/amtala-to-dakshineswar">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">AFTERNOON</div><a class="bus-row" href="../bus-time-table/amtala-to-dakshineswar">
   <div class="dep">1:10 PM<small>→ Amtala</small></div>
   <div class="bmid">
     <div class="op">VS-15 · WBTC</div>
@@ -141,7 +147,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Dakshineswar → Amtala</span><span>46 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EVENING</div><a class="bus-row" href="../bus-time-table/amtala-to-dakshineswar">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EVENING</div><a class="bus-row" href="../bus-time-table/amtala-to-dakshineswar">
   <div class="dep">5:30 PM<small>→ Amtala</small></div>
   <div class="bmid">
     <div class="op">VS-15A · WBTC</div>
@@ -274,7 +280,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Hatishala → Thakurpukur</span><span>35 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/madhyamgram-to-taratala" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/madhyamgram-to-taratala">
   <div class="dep">Freq.<small>→ Taratala</small></div>
   <div class="bmid">
     <div class="op">Madhyamgram to Taratala · Private</div>
@@ -323,14 +329,14 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Amity University → Thakurpukur</span><span>38 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/parnasree-to-karunamoyee" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/parnasree-to-karunamoyee">
   <div class="dep">Freq.<small>→ Karunamoyee</small></div>
   <div class="bmid">
     <div class="op">S-4 · WBTC</div>
     <div class="mrow"><span>Parnasree → Karunamoyee</span><span>29 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-parnasree" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-parnasree">
   <div class="dep">Freq.<small>→ Parnasree</small></div>
   <div class="bmid">
     <div class="op">S-4 · WBTC</div>
@@ -414,12 +420,12 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Parnashri → Eco Space</span><span>18 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a>
+</a></div><div id="viaMoreWrap" style="text-align:center;margin:12px 0"><button type="button" id="viaMoreBtn" style="background:var(--surface,#fffcf4);border:1px solid var(--amber,#b8791f);color:var(--amber-ink,#6b4610);border-radius:999px;padding:9px 18px;font:700 13px inherit;cursor:pointer;min-height:38px">Show 30 more · 19 left</button></div><script>(function(){var box=document.getElementById("viaRows"),inp=document.getElementById("viaFilter"),btn=document.getElementById("viaMoreBtn"),wrap=document.getElementById("viaMoreWrap");if(!box)return;var rows=Array.prototype.slice.call(box.querySelectorAll(".bus-row")),bkts=Array.prototype.slice.call(box.querySelectorAll(".via-bkt")),lim=30;function sync(){var q=(inp&&inp.value||"").toLowerCase().trim(),vis=0;rows.forEach(function(r){var ok=!q||r.textContent.toLowerCase().indexOf(q)>-1;var show=ok&&(q||vis<lim);r.style.display=show?"":"none";if(ok)vis++;});bkts.forEach(function(b){if(q){b.style.display="none";return;}var n=b.nextElementSibling,any=false;while(n&&!n.classList.contains("via-bkt")){if(n.classList.contains("bus-row")&&n.style.display!=="none"){any=true;break;}n=n.nextElementSibling;}b.style.display=any?"":"none";});if(wrap&&btn){if(q||lim>=rows.length){wrap.style.display="none";}else{wrap.style.display="";btn.textContent="Show 30 more · "+(rows.length-lim)+" left";}}}sync();if(inp)inp.addEventListener("input",sync);if(btn)btn.addEventListener("click",function(){lim+=30;sync();});})();</script>
   
 </section>
 <section class="seo-section">
   <h3 class="section-title">Routes via New Alipore</h3>
-  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/amtala-to-dakshineswar">Amtala → Dakshineswar (4)</a><a class="rel-chip" href="../bus-time-table/dakshineswar-to-amtala">Dakshineswar → Amtala (4)</a><a class="rel-chip" href="../bus-time-table/amtala-to-ruby">Amtala → Ruby (2)</a><a class="rel-chip" href="../bus-time-table/ruby-to-amtala">Ruby → Amtala (2)</a><a class="rel-chip" href="../bus-time-table/joka-to-eco-space" rel="nofollow">Joka → Eco Space</a><a class="rel-chip" href="../bus-time-table/parnashri-to-eco-space" rel="nofollow">Parnashri → Eco Space</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-sakuntala-park" rel="nofollow">Karunamoyee → Sakuntala Park</a><a class="rel-chip" href="../bus-time-table/ramnagar-to-nayabad" rel="nofollow">Ramnagar → Nayabad</a><a class="rel-chip" href="../bus-time-table/new-alipore-to-milk-colony" rel="nofollow">New Alipore → Milk Colony</a><a class="rel-chip" href="../bus-time-table/barisha-to-sealdah">Barisha → Sealdah</a><a class="rel-chip" href="../bus-time-table/dhakuria-to-howrah-station">Dhakuria → Howrah Station</a><a class="rel-chip" href="../bus-time-table/anandapur-to-bichali-ghat" rel="nofollow">Anandapur → Bichali Ghat</a><a class="rel-chip" href="../bus-time-table/thakurpukur-to-sapuipara" rel="nofollow">Thakurpukur → Sapuipara</a><a class="rel-chip" href="../bus-time-table/sonarpur-station-to-khariberia" rel="nofollow">Sonarpur Station → Khariberia</a><a class="rel-chip" href="../bus-time-table/madhyamgram-to-taratala" rel="nofollow">Madhyamgram → Taratala</a><a class="rel-chip" href="../bus-time-table/thakurpukur-to-amity-university" rel="nofollow">Thakurpukur → Amity University</a><a class="rel-chip" href="../bus-time-table/parnasree-to-karunamoyee" rel="nofollow">Parnasree → Karunamoyee</a><a class="rel-chip" href="../bus-time-table/parnasree-to-newtown">Parnasree → Newtown</a><a class="rel-chip" href="../bus-time-table/parnasree-to-shapoorji" rel="nofollow">Parnasree → Shapoorji</a><a class="rel-chip" href="../bus-time-table/behala-14-no-to-newtown">Behala 14 No → Newtown</a><a class="rel-chip" href="../bus-time-table/thakurpukur-to-hatishala" rel="nofollow">Thakurpukur → Hatishala</a><a class="rel-chip" href="../bus-time-table/shakuntala-park-to-karunamoyee">Shakuntala Park → Karunamoyee</a><a class="rel-chip" href="../bus-time-table/akra-rabindra-nagar-to-karunamoyee" rel="nofollow">Akra Rabindra Nagar → Karunamoyee</a><a class="rel-chip" href="../bus-time-table/amity-university-to-eden-city" rel="nofollow">Amity University → Eden City</a><a class="rel-chip" href="../bus-time-table/nayabad-to-ramnagar" rel="nofollow">Nayabad → Ramnagar</a><a class="rel-chip" href="../bus-time-table/milk-colony-to-new-alipore" rel="nofollow">Milk Colony → New Alipore</a><a class="rel-chip" href="../bus-time-table/sealdah-to-barisha">Sealdah → Barisha</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-dhakuria">Howrah Station → Dhakuria</a><a class="rel-chip" href="../bus-time-table/bichali-ghat-to-anandapur" rel="nofollow">Bichali Ghat → Anandapur</a><a class="rel-chip" href="../bus-time-table/sapuipara-to-thakurpukur" rel="nofollow">Sapuipara → Thakurpukur</a><a class="rel-chip" href="../bus-time-table/khariberia-to-sonarpur-station" rel="nofollow">Khariberia → Sonarpur Station</a><a class="rel-chip" href="../bus-time-table/taratala-to-madhyamgram" rel="nofollow">Taratala → Madhyamgram</a><a class="rel-chip" href="../bus-time-table/amity-university-to-thakurpukur" rel="nofollow">Amity University → Thakurpukur</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-parnasree" rel="nofollow">Karunamoyee → Parnasree</a><a class="rel-chip" href="../bus-time-table/newtown-to-parnasree" rel="nofollow">Newtown → Parnasree</a><a class="rel-chip" href="../bus-time-table/shapoorji-to-parnasree">Shapoorji → Parnasree</a><a class="rel-chip" href="../bus-time-table/newtown-to-behala-14-no">Newtown → Behala 14 No</a><a class="rel-chip" href="../bus-time-table/hatishala-to-thakurpukur" rel="nofollow">Hatishala → Thakurpukur</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-shakuntala-park" rel="nofollow">Karunamoyee → Shakuntala Park</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-akra-rabindra-nagar" rel="nofollow">Karunamoyee → Akra Rabindra Nagar</a><a class="rel-chip" href="../bus-time-table/eden-city-to-amity-university" rel="nofollow">Eden City → Amity University</a></div>
+  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/amtala-to-dakshineswar">Amtala → Dakshineswar (4)</a><a class="rel-chip" href="../bus-time-table/dakshineswar-to-amtala">Dakshineswar → Amtala (4)</a><a class="rel-chip" href="../bus-time-table/amtala-to-ruby">Amtala → Ruby (2)</a><a class="rel-chip" href="../bus-time-table/ruby-to-amtala">Ruby → Amtala (2)</a><a class="rel-chip" href="../bus-time-table/joka-to-eco-space" rel="nofollow">Joka → Eco Space</a><a class="rel-chip" href="../bus-time-table/parnashri-to-eco-space" rel="nofollow">Parnashri → Eco Space</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-sakuntala-park" rel="nofollow">Karunamoyee → Sakuntala Park</a><a class="rel-chip" href="../bus-time-table/ramnagar-to-nayabad" rel="nofollow">Ramnagar → Nayabad</a><a class="rel-chip" href="../bus-time-table/new-alipore-to-milk-colony" rel="nofollow">New Alipore → Milk Colony</a><a class="rel-chip" href="../bus-time-table/barisha-to-sealdah">Barisha → Sealdah</a><a class="rel-chip" href="../bus-time-table/dhakuria-to-howrah-station">Dhakuria → Howrah Station</a><a class="rel-chip" href="../bus-time-table/anandapur-to-bichali-ghat" rel="nofollow">Anandapur → Bichali Ghat</a><a class="rel-chip" href="../bus-time-table/thakurpukur-to-sapuipara" rel="nofollow">Thakurpukur → Sapuipara</a><a class="rel-chip" href="../bus-time-table/sonarpur-station-to-khariberia" rel="nofollow">Sonarpur Station → Khariberia</a><a class="rel-chip" href="../bus-time-table/madhyamgram-to-taratala">Madhyamgram → Taratala</a><a class="rel-chip" href="../bus-time-table/thakurpukur-to-amity-university" rel="nofollow">Thakurpukur → Amity University</a><a class="rel-chip" href="../bus-time-table/parnasree-to-karunamoyee">Parnasree → Karunamoyee</a><a class="rel-chip" href="../bus-time-table/parnasree-to-newtown">Parnasree → Newtown</a><a class="rel-chip" href="../bus-time-table/parnasree-to-shapoorji" rel="nofollow">Parnasree → Shapoorji</a><a class="rel-chip" href="../bus-time-table/behala-14-no-to-newtown">Behala 14 No → Newtown</a><a class="rel-chip" href="../bus-time-table/thakurpukur-to-hatishala" rel="nofollow">Thakurpukur → Hatishala</a><a class="rel-chip" href="../bus-time-table/shakuntala-park-to-karunamoyee">Shakuntala Park → Karunamoyee</a><a class="rel-chip" href="../bus-time-table/akra-rabindra-nagar-to-karunamoyee" rel="nofollow">Akra Rabindra Nagar → Karunamoyee</a><a class="rel-chip" href="../bus-time-table/amity-university-to-eden-city" rel="nofollow">Amity University → Eden City</a><a class="rel-chip" href="../bus-time-table/nayabad-to-ramnagar" rel="nofollow">Nayabad → Ramnagar</a><a class="rel-chip" href="../bus-time-table/milk-colony-to-new-alipore" rel="nofollow">Milk Colony → New Alipore</a><a class="rel-chip" href="../bus-time-table/sealdah-to-barisha">Sealdah → Barisha</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-dhakuria">Howrah Station → Dhakuria</a><a class="rel-chip" href="../bus-time-table/bichali-ghat-to-anandapur" rel="nofollow">Bichali Ghat → Anandapur</a><a class="rel-chip" href="../bus-time-table/sapuipara-to-thakurpukur" rel="nofollow">Sapuipara → Thakurpukur</a><a class="rel-chip" href="../bus-time-table/khariberia-to-sonarpur-station" rel="nofollow">Khariberia → Sonarpur Station</a><a class="rel-chip" href="../bus-time-table/taratala-to-madhyamgram" rel="nofollow">Taratala → Madhyamgram</a><a class="rel-chip" href="../bus-time-table/amity-university-to-thakurpukur" rel="nofollow">Amity University → Thakurpukur</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-parnasree">Karunamoyee → Parnasree</a><a class="rel-chip" href="../bus-time-table/newtown-to-parnasree" rel="nofollow">Newtown → Parnasree</a><a class="rel-chip" href="../bus-time-table/shapoorji-to-parnasree">Shapoorji → Parnasree</a><a class="rel-chip" href="../bus-time-table/newtown-to-behala-14-no">Newtown → Behala 14 No</a><a class="rel-chip" href="../bus-time-table/hatishala-to-thakurpukur" rel="nofollow">Hatishala → Thakurpukur</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-shakuntala-park" rel="nofollow">Karunamoyee → Shakuntala Park</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-akra-rabindra-nagar" rel="nofollow">Karunamoyee → Akra Rabindra Nagar</a><a class="rel-chip" href="../bus-time-table/eden-city-to-amity-university" rel="nofollow">Eden City → Amity University</a></div>
 </section>
 <section class="seo-section">
   <a class="rel-chip" href="./">📚 Browse all stops A–Z</a>
@@ -446,9 +452,9 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     </div>
   </div>
 </footer>
-
+<script defer src="../js/lang.js?v=aa56435f"></script>
+<script defer src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="../js/route-slider.js?v=cf7aeeea"></script>
-<script src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="/js/cookie-consent.js?v=dcd71a76"></script>
 </body>
 </html>

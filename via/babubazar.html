@@ -19,13 +19,19 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="stylesheet" href="../css/seo.css?v=826320f7">
+<link rel="stylesheet" href="../css/seo.css?v=6eb0b97b">
 <link rel="stylesheet" href="../css/extras.css?v=c1ee1b18">
+<script>(function(){try{var t=localStorage.getItem("bj-theme")||localStorage.getItem("seo-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 <!-- Google tag (gtag.js) - GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L4E3D1YX9X"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  try{
+    var _c=localStorage.getItem('bj-consent');
+    gtag('consent','default',{analytics_storage:_c==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    if(_c==='rejected')window['ga-disable-G-L4E3D1YX9X']=true;
+  }catch(e){}
   gtag('js', new Date());
   gtag('config', 'G-L4E3D1YX9X');
 </script>
@@ -71,7 +77,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
 </div>
 <section class="seo-section">
   <h3 class="section-title">Departures at Babubazar</h3>
-  <div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../bus-time-table/howrah-to-achipur" rel="nofollow">
+  <div style="display:flex;gap:8px;align-items:center;margin:8px 0 12px"><input type="search" id="viaFilter" placeholder="Filter by destination or bus..." style="flex:1;padding:10px 12px;border:1px solid var(--line-strong,#d8cfc0);border-radius:10px;background:var(--surface,#fffcf4);color:var(--ink,#211c16);font:inherit;font-size:14px"></div><div id="viaRows"><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../bus-time-table/howrah-to-achipur" rel="nofollow">
   <div class="dep">7:21 AM<small>→ Achipur</small></div>
   <div class="bmid">
     <div class="op">C-44 · WBTC</div>
@@ -106,14 +112,14 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Mukundapur → Ramnagar</span><span>20 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/badartala-to-rajabazar" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/badartala-to-rajabazar">
   <div class="dep">Freq.<small>→ Rajabazar</small></div>
   <div class="bmid">
     <div class="op">12 · Private</div>
     <div class="mrow"><span>Badartala → Rajabazar</span><span>23 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/badartala-to-esplanade" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/badartala-to-esplanade">
   <div class="dep">Freq.<small>→ Esplanade</small></div>
   <div class="bmid">
     <div class="op">12 · Private</div>
@@ -274,7 +280,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Metiabruz → Howrah Station</span><span>13 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/metiabruz-to-shyambazar" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/metiabruz-to-shyambazar">
   <div class="dep">Freq.<small>→ Shyambazar</small></div>
   <div class="bmid">
     <div class="op">Metiabruz Shyambazar Mini · Mini Bus</div>
@@ -309,12 +315,12 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Howrah → H M Ghosh College</span><span>14 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a>
+</a></div><div id="viaMoreWrap" style="text-align:center;margin:12px 0"><button type="button" id="viaMoreBtn" style="background:var(--surface,#fffcf4);border:1px solid var(--amber,#b8791f);color:var(--amber-ink,#6b4610);border-radius:999px;padding:9px 18px;font:700 13px inherit;cursor:pointer;min-height:38px">Show 30 more · 4 left</button></div><script>(function(){var box=document.getElementById("viaRows"),inp=document.getElementById("viaFilter"),btn=document.getElementById("viaMoreBtn"),wrap=document.getElementById("viaMoreWrap");if(!box)return;var rows=Array.prototype.slice.call(box.querySelectorAll(".bus-row")),bkts=Array.prototype.slice.call(box.querySelectorAll(".via-bkt")),lim=30;function sync(){var q=(inp&&inp.value||"").toLowerCase().trim(),vis=0;rows.forEach(function(r){var ok=!q||r.textContent.toLowerCase().indexOf(q)>-1;var show=ok&&(q||vis<lim);r.style.display=show?"":"none";if(ok)vis++;});bkts.forEach(function(b){if(q){b.style.display="none";return;}var n=b.nextElementSibling,any=false;while(n&&!n.classList.contains("via-bkt")){if(n.classList.contains("bus-row")&&n.style.display!=="none"){any=true;break;}n=n.nextElementSibling;}b.style.display=any?"":"none";});if(wrap&&btn){if(q||lim>=rows.length){wrap.style.display="none";}else{wrap.style.display="";btn.textContent="Show 30 more · "+(rows.length-lim)+" left";}}}sync();if(inp)inp.addEventListener("input",sync);if(btn)btn.addEventListener("click",function(){lim+=30;sync();});})();</script>
   
 </section>
 <section class="seo-section">
   <h3 class="section-title">Routes via Babubazar</h3>
-  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/ramnagar-to-mukundapur">Ramnagar → Mukundapur (2)</a><a class="rel-chip" href="../bus-time-table/mukundapur-to-ramnagar">Mukundapur → Ramnagar (2)</a><a class="rel-chip" href="../bus-time-table/baruipur-to-park-circus-xing">Baruipur → Park Circus Xing (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-h-m-ghosh-college" rel="nofollow">Howrah → H M Ghosh College</a><a class="rel-chip" href="../bus-time-table/badartala-to-rajabazar" rel="nofollow">Badartala → Rajabazar</a><a class="rel-chip" href="../bus-time-table/badartala-to-esplanade" rel="nofollow">Badartala → Esplanade</a><a class="rel-chip" href="../bus-time-table/badartala-to-howrah-station" rel="nofollow">Badartala → Howrah Station</a><a class="rel-chip" href="../bus-time-table/kamal-talkies-to-esplanade" rel="nofollow">Kamal Talkies → Esplanade</a><a class="rel-chip" href="../bus-time-table/pailan-to-howrah-station">Pailan → Howrah Station</a><a class="rel-chip" href="../bus-time-table/picnic-garden-to-bichali-ghat" rel="nofollow">Picnic Garden → Bichali Ghat</a><a class="rel-chip" href="../bus-time-table/bnr-hospital-to-bangur-avenue" rel="nofollow">BNR Hospital → Bangur Avenue</a><a class="rel-chip" href="../bus-time-table/metiabruz-to-howrah-station" rel="nofollow">Metiabruz → Howrah Station</a><a class="rel-chip" href="../bus-time-table/batanagar-to-howrah-station" rel="nofollow">Batanagar → Howrah Station</a><a class="rel-chip" href="../bus-time-table/shyambazar-to-metiabruz" rel="nofollow">Shyambazar → Metiabruz</a><a class="rel-chip" href="../bus-time-table/ramnagar-to-karunamoyee">Ramnagar → Karunamoyee</a><a class="rel-chip" href="../bus-time-table/patuli-to-ramnagar" rel="nofollow">Patuli → Ramnagar</a><a class="rel-chip" href="../bus-time-table/hmg-college-to-howrah-station" rel="nofollow">HMG College → Howrah Station</a><a class="rel-chip" href="../bus-time-table/rajabazar-to-badartala" rel="nofollow">Rajabazar → Badartala</a><a class="rel-chip" href="../bus-time-table/esplanade-to-badartala" rel="nofollow">Esplanade → Badartala</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-badartala" rel="nofollow">Howrah Station → Badartala</a><a class="rel-chip" href="../bus-time-table/esplanade-to-kamal-talkies" rel="nofollow">Esplanade → Kamal Talkies</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-pailan">Howrah Station → Pailan</a><a class="rel-chip" href="../bus-time-table/bichali-ghat-to-picnic-garden" rel="nofollow">Bichali Ghat → Picnic Garden</a><a class="rel-chip" href="../bus-time-table/bangur-avenue-to-bnr-hospital" rel="nofollow">Bangur Avenue → BNR Hospital</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-metiabruz" rel="nofollow">Howrah Station → Metiabruz</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-batanagar" rel="nofollow">Howrah Station → Batanagar</a><a class="rel-chip" href="../bus-time-table/metiabruz-to-shyambazar" rel="nofollow">Metiabruz → Shyambazar</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-ramnagar">Karunamoyee → Ramnagar</a><a class="rel-chip" href="../bus-time-table/ramnagar-to-patuli" rel="nofollow">Ramnagar → Patuli</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-hmg-college" rel="nofollow">Howrah Station → HMG College</a><a class="rel-chip" href="../bus-time-table/howrah-to-achipur" rel="nofollow">Howrah → Achipur</a></div>
+  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/ramnagar-to-mukundapur">Ramnagar → Mukundapur (2)</a><a class="rel-chip" href="../bus-time-table/mukundapur-to-ramnagar">Mukundapur → Ramnagar (2)</a><a class="rel-chip" href="../bus-time-table/baruipur-to-park-circus-xing">Baruipur → Park Circus Xing (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-h-m-ghosh-college" rel="nofollow">Howrah → H M Ghosh College</a><a class="rel-chip" href="../bus-time-table/badartala-to-rajabazar">Badartala → Rajabazar</a><a class="rel-chip" href="../bus-time-table/badartala-to-esplanade">Badartala → Esplanade</a><a class="rel-chip" href="../bus-time-table/badartala-to-howrah-station" rel="nofollow">Badartala → Howrah Station</a><a class="rel-chip" href="../bus-time-table/kamal-talkies-to-esplanade" rel="nofollow">Kamal Talkies → Esplanade</a><a class="rel-chip" href="../bus-time-table/pailan-to-howrah-station">Pailan → Howrah Station</a><a class="rel-chip" href="../bus-time-table/picnic-garden-to-bichali-ghat" rel="nofollow">Picnic Garden → Bichali Ghat</a><a class="rel-chip" href="../bus-time-table/bnr-hospital-to-bangur-avenue" rel="nofollow">BNR Hospital → Bangur Avenue</a><a class="rel-chip" href="../bus-time-table/metiabruz-to-howrah-station" rel="nofollow">Metiabruz → Howrah Station</a><a class="rel-chip" href="../bus-time-table/batanagar-to-howrah-station" rel="nofollow">Batanagar → Howrah Station</a><a class="rel-chip" href="../bus-time-table/shyambazar-to-metiabruz" rel="nofollow">Shyambazar → Metiabruz</a><a class="rel-chip" href="../bus-time-table/ramnagar-to-karunamoyee">Ramnagar → Karunamoyee</a><a class="rel-chip" href="../bus-time-table/patuli-to-ramnagar" rel="nofollow">Patuli → Ramnagar</a><a class="rel-chip" href="../bus-time-table/hmg-college-to-howrah-station" rel="nofollow">HMG College → Howrah Station</a><a class="rel-chip" href="../bus-time-table/rajabazar-to-badartala" rel="nofollow">Rajabazar → Badartala</a><a class="rel-chip" href="../bus-time-table/esplanade-to-badartala" rel="nofollow">Esplanade → Badartala</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-badartala" rel="nofollow">Howrah Station → Badartala</a><a class="rel-chip" href="../bus-time-table/esplanade-to-kamal-talkies" rel="nofollow">Esplanade → Kamal Talkies</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-pailan">Howrah Station → Pailan</a><a class="rel-chip" href="../bus-time-table/bichali-ghat-to-picnic-garden" rel="nofollow">Bichali Ghat → Picnic Garden</a><a class="rel-chip" href="../bus-time-table/bangur-avenue-to-bnr-hospital" rel="nofollow">Bangur Avenue → BNR Hospital</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-metiabruz" rel="nofollow">Howrah Station → Metiabruz</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-batanagar" rel="nofollow">Howrah Station → Batanagar</a><a class="rel-chip" href="../bus-time-table/metiabruz-to-shyambazar">Metiabruz → Shyambazar</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-ramnagar">Karunamoyee → Ramnagar</a><a class="rel-chip" href="../bus-time-table/ramnagar-to-patuli" rel="nofollow">Ramnagar → Patuli</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-hmg-college" rel="nofollow">Howrah Station → HMG College</a><a class="rel-chip" href="../bus-time-table/howrah-to-achipur" rel="nofollow">Howrah → Achipur</a></div>
 </section>
 <section class="seo-section">
   <a class="rel-chip" href="./">📚 Browse all stops A–Z</a>
@@ -341,9 +347,9 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     </div>
   </div>
 </footer>
-
+<script defer src="../js/lang.js?v=aa56435f"></script>
+<script defer src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="../js/route-slider.js?v=cf7aeeea"></script>
-<script src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="/js/cookie-consent.js?v=dcd71a76"></script>
 </body>
 </html>

@@ -35,9 +35,20 @@ GA4 = (
     "<script>\n"
     "  window.dataLayer = window.dataLayer || [];\n"
     "  function gtag(){dataLayer.push(arguments);}\n"
+    "  try{\n"
+    "    var _c=localStorage.getItem('bj-consent');\n"
+    "    gtag('consent','default',{analytics_storage:_c==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});\n"
+    "    if(_c==='rejected')window['ga-disable-G-L4E3D1YX9X']=true;\n"
+    "  }catch(e){}\n"
     "  gtag('js', new Date());\n"
     "  gtag('config', 'G-L4E3D1YX9X');\n"
     "</script>\n"
+)
+
+HEAD_DARK = (
+    '<script>(function(){try{var t=localStorage.getItem("bj-theme")||localStorage.getItem("seo-theme");'
+    'if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))'
+    'document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>\n'
 )
 
 THEME_JS = (
@@ -179,7 +190,7 @@ def route_href(o, d, route_pages):
 def row_html(row, route_pages, noindex_pages=None):
     m, t, towards, b = row
     fn = f"{slug(b.get('origin'))}-to-{slug(b.get('destination'))}.html"
-    href = f"../bus-time-table/{fn}" if fn in route_pages else ("../index.html#/bus/" + str(b.get("id") or ""))
+    href = f"../bus-time-table/{fn}" if fn in route_pages else ("/#/bus/" + str(b.get("id") or ""))
     rel_attr = ' rel="nofollow"' if (noindex_pages and fn in noindex_pages) else ''
     n_stops = len(b.get("stoppages") or []) or b.get("total_stoppages") or 0
     op = esc(b.get("bus_name") or b.get("operator") or "Bus")
@@ -268,12 +279,31 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
         if bkt and bkt != cur_bucket:
             cur_bucket = bkt
             parts.append(
-                '<div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);'
+                '<div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);'
                 'border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">'
                 + bkt.upper() + "</div>"
             )
         parts.append(row_html(r, route_pages, noindex_pages))
     board = "".join(parts)
+    if len(shown) > 30:
+        board = (
+            '<div style="display:flex;gap:8px;align-items:center;margin:8px 0 12px">'
+            '<input type="search" id="viaFilter" placeholder="Filter by destination or bus..." '
+            'style="flex:1;padding:10px 12px;border:1px solid var(--line-strong,#d8cfc0);border-radius:10px;'
+            'background:var(--surface,#fffcf4);color:var(--ink,#211c16);font:inherit;font-size:14px">'
+            '</div>'
+            '<div id="viaRows">' + board + '</div>'
+            '<div id="viaMoreWrap" style="text-align:center;margin:12px 0">'
+            '<button type="button" id="viaMoreBtn" style="background:var(--surface,#fffcf4);border:1px solid var(--amber,#b8791f);'
+            'color:var(--amber-ink,#6b4610);border-radius:999px;padding:9px 18px;font:700 13px inherit;cursor:pointer;min-height:38px">'
+            f'Show 30 more · {len(shown) - 30} left</button></div>'
+            '<script>(function(){var box=document.getElementById("viaRows"),inp=document.getElementById("viaFilter"),btn=document.getElementById("viaMoreBtn"),wrap=document.getElementById("viaMoreWrap");'
+            'if(!box)return;var rows=Array.prototype.slice.call(box.querySelectorAll(".bus-row")),bkts=Array.prototype.slice.call(box.querySelectorAll(".via-bkt")),lim=30;'
+            'function sync(){var q=(inp&&inp.value||"").toLowerCase().trim(),vis=0;rows.forEach(function(r){var ok=!q||r.textContent.toLowerCase().indexOf(q)>-1;var show=ok&&(q||vis<lim);r.style.display=show?"":"none";if(ok)vis++;});'
+            'bkts.forEach(function(b){if(q){b.style.display="none";return;}var n=b.nextElementSibling,any=false;while(n&&!n.classList.contains("via-bkt")){if(n.classList.contains("bus-row")&&n.style.display!=="none"){any=true;break;}n=n.nextElementSibling;}b.style.display=any?"":"none";});'
+            'if(wrap&&btn){if(q||lim>=rows.length){wrap.style.display="none";}else{wrap.style.display="";btn.textContent="Show 30 more · "+(rows.length-lim)+" left";}}}'
+            'sync();if(inp)inp.addEventListener("input",sync);if(btn)btn.addEventListener("click",function(){lim+=30;sync();});})();</script>'
+        )
     more_note = f'<p style="font-size:13px;color:var(--ink-dim);margin:8px 2px">Showing first {MAX_ROWS} of {len(rows)} departures.</p>' if more > 0 else ""
 
     routes = Counter()
@@ -334,7 +364,7 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="stylesheet" href="../css/seo.css">
 <link rel="stylesheet" href="../css/extras.css">
-{GA4}<style>.bj-faq{{margin:26px 0 6px}}.bj-faq h2{{font-size:1.12rem;margin:0 0 10px}}.bj-faq details{{border:1px solid var(--line,#e5dcc7);border-radius:12px;padding:10px 14px;margin:8px 0;background:var(--surface,#fffcf4)}}.bj-faq summary{{cursor:pointer;font-weight:600;font-size:.92rem}}.bj-faq p{{margin:8px 0 0;font-size:.88rem;color:var(--ink-dim,#665)}}</style>
+{HEAD_DARK}{GA4}<style>.bj-faq{{margin:26px 0 6px}}.bj-faq h2{{font-size:1.12rem;margin:0 0 10px}}.bj-faq details{{border:1px solid var(--line,#e5dcc7);border-radius:12px;padding:10px 14px;margin:8px 0;background:var(--surface,#fffcf4)}}.bj-faq summary{{cursor:pointer;font-weight:600;font-size:.92rem}}.bj-faq p{{margin:8px 0 0;font-size:.88rem;color:var(--ink-dim,#665)}}</style>
 {POLISH_CSS}
 <script type="application/ld+json">{crumb_ld}</script>
 <script type="application/ld+json">{faq_ld}</script>
@@ -342,7 +372,7 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
 <body>
 {HEADER}
 <main class="container seo-main" style="padding-top:18px;padding-bottom:48px;max-width:720px">
-<div class="crumbs"><a href="../index.html">Home</a> › <a href="./">Stops</a> › <span>Buses via {esc(stop)}</span></div>
+<div class="crumbs"><a href="../">Home</a> › <a href="./">Stops</a> › <span>Buses via {esc(stop)}</span></div>
 <div class="seo-hero">
   <h1>Buses via <span class="arr">→</span> {esc(stop)}</h1>
   <p class="bn-sub"><span class="label-en">All buses passing through {esc(stop)}</span><span class="label-bn">{esc(stop)} স্টপেজ হয়ে যাওয়া সব বাসের সময়সূচী</span></p>
@@ -367,8 +397,10 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
 {faq_visible}
 </main>
 {FOOTER}
-{THEME_JS}
+<script defer src="../js/lang.js"></script>
+<script defer src="../js/hdr.js"></script>
 <script defer src="../js/route-slider.js"></script>
+<script defer src="/js/cookie-consent.js"></script>
 </body>
 </html>
 """
@@ -405,18 +437,22 @@ def index_page(entries):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website">
+<meta property="og:url" content="{BASE}/via/">
+<meta property="og:image" content="{BASE}/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{BASE}/og-image.png">
 <meta name="theme-color" content="#b8791f">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="stylesheet" href="../css/seo.css">
 <link rel="stylesheet" href="../css/extras.css">
-{GA4}{POLISH_CSS}
+{HEAD_DARK}{GA4}{POLISH_CSS}
 </head>
 <body>
 {HEADER}
 <main class="container seo-main" style="padding-top:18px;padding-bottom:48px;max-width:720px">
-<div class="crumbs"><a href="../index.html">Home</a> › <span>Stops A–Z</span></div>
+<div class="crumbs"><a href="../">Home</a> › <span>Stops A–Z</span></div>
 <div class="seo-hero">
   <h1>All Bus Stops <span class="arr">A–Z</span></h1>
   <p class="bn-sub"><span class="label-en">Every listed stop with departure boards across West Bengal</span><span class="label-bn">সব স্টপেজ — প্রতিটি স্টপ থেকে বাসের সময়সূচী</span></p>
@@ -429,8 +465,10 @@ def index_page(entries):
 {''.join(sections)}
 </main>
 {FOOTER}
-{THEME_JS}
+<script defer src="../js/lang.js"></script>
+<script defer src="../js/hdr.js"></script>
 <script defer src="../js/route-slider.js"></script>
+<script defer src="/js/cookie-consent.js"></script>
 </body>
 </html>
 """

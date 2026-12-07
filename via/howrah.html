@@ -19,13 +19,19 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="stylesheet" href="../css/seo.css?v=826320f7">
+<link rel="stylesheet" href="../css/seo.css?v=6eb0b97b">
 <link rel="stylesheet" href="../css/extras.css?v=c1ee1b18">
+<script>(function(){try{var t=localStorage.getItem("bj-theme")||localStorage.getItem("seo-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 <!-- Google tag (gtag.js) - GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L4E3D1YX9X"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  try{
+    var _c=localStorage.getItem('bj-consent');
+    gtag('consent','default',{analytics_storage:_c==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    if(_c==='rejected')window['ga-disable-G-L4E3D1YX9X']=true;
+  }catch(e){}
   gtag('js', new Date());
   gtag('config', 'G-L4E3D1YX9X');
 </script>
@@ -71,7 +77,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
 </div>
 <section class="seo-section">
   <h3 class="section-title">Departures at Howrah</h3>
-  <div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../bus-time-table/howrah-to-egra">
+  <div style="display:flex;gap:8px;align-items:center;margin:8px 0 12px"><input type="search" id="viaFilter" placeholder="Filter by destination or bus..." style="flex:1;padding:10px 12px;border:1px solid var(--line-strong,#d8cfc0);border-radius:10px;background:var(--surface,#fffcf4);color:var(--ink,#211c16);font:inherit;font-size:14px"></div><div id="viaRows"><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../bus-time-table/howrah-to-egra">
   <div class="dep">5:05 AM<small>→ Egra</small></div>
   <div class="bmid">
     <div class="op">K.G.N.</div>
@@ -134,7 +140,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Howrah → Jhikira</span><span>64 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/howrah-to-kamalgazi" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/howrah-to-kamalgazi">
   <div class="dep">6:00 AM<small>→ Kamalgazi</small></div>
   <div class="bmid">
     <div class="op">EB-24 · WBTC</div>
@@ -176,7 +182,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Shibrampur → Howrah</span><span>38 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/howrah-maidan-to-howrah-maidan-metro" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/howrah-maidan-to-howrah-maidan-metro">
   <div class="dep">6:03 AM<small>→ Howrah Maidan Metro</small></div>
   <div class="bmid">
     <div class="op">MIDI-1B · WBTC</div>
@@ -225,7 +231,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Ariadaha → Howrah</span><span>13 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../index.html#/bus/bussathi-dp-travels-204">
+</a><a class="bus-row" href="/#/bus/bussathi-dp-travels-204">
   <div class="dep">6:40 AM<small>→ Beta</small></div>
   <div class="bmid">
     <div class="op">DP TRAVELS · DP TRAVEL&#x27;S</div>
@@ -239,7 +245,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Joka → Howrah</span><span>40 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/howrah-maidan-to-howrah-maidan-metro" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/howrah-maidan-to-howrah-maidan-metro">
   <div class="dep">6:45 AM<small>→ Howrah Maidan Metro</small></div>
   <div class="bmid">
     <div class="op">MIDI-1B · WBTC</div>
@@ -281,7 +287,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Kolkata → Garhbhowanipur</span><span>6 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/howrah-to-karunamoyee" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/howrah-to-karunamoyee">
   <div class="dep">7:00 AM<small>→ Karunamoyee</small></div>
   <div class="bmid">
     <div class="op">AC-59L · WBTC</div>
@@ -323,7 +329,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Howrah → Nilgunge</span><span>24 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/howrah-to-kamalgazi" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/howrah-to-kamalgazi">
   <div class="dep">7:00 AM<small>→ Howrah</small></div>
   <div class="bmid">
     <div class="op">EB-24 · WBTC</div>
@@ -351,7 +357,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>New Town → Howrah</span><span>34 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/howrah-to-barasat" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/howrah-to-barasat">
   <div class="dep">7:00 AM<small>→ Barasat</small></div>
   <div class="bmid">
     <div class="op">NS-3 · WBTC</div>
@@ -435,14 +441,14 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Shyamnagar → Howrah</span><span>32 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/howrah-to-karunamoyee" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/howrah-to-karunamoyee">
   <div class="dep">7:29 AM<small>→ Howrah</small></div>
   <div class="bmid">
     <div class="op">AC-59L · WBTC</div>
     <div class="mrow"><span>Howrah → Karunamoyee</span><span>13 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/howrah-to-garia" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/howrah-to-garia">
   <div class="dep">7:30 AM<small>→ Garia</small></div>
   <div class="bmid">
     <div class="op">NS 5 · WBTC</div>
@@ -568,7 +574,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Bagpota → Howrah</span><span>46 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/nabanna-to-howrah" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/nabanna-to-howrah">
   <div class="dep">8:00 AM<small>→ Nabanna</small></div>
   <div class="bmid">
     <div class="op">NAB1 · WBTC</div>
@@ -610,7 +616,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Solpatta → Howrah</span><span>2 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/howrah-to-barasat" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/howrah-to-barasat">
   <div class="dep">8:12 AM<small>→ Howrah</small></div>
   <div class="bmid">
     <div class="op">NS-3 · WBTC</div>
@@ -624,7 +630,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Howrah Maidan → Jaya Cinema</span><span>13 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/nabanna-to-howrah" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/nabanna-to-howrah">
   <div class="dep">8:14 AM<small>→ Howrah</small></div>
   <div class="bmid">
     <div class="op">NAB1 · WBTC</div>
@@ -645,7 +651,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Howrah → Amtala</span><span>70 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/howrah-to-garia" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/howrah-to-garia">
   <div class="dep">8:15 AM<small>→ Howrah</small></div>
   <div class="bmid">
     <div class="op">NS 5 · WBTC</div>
@@ -1037,7 +1043,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Chandrakona Road → Howrah</span><span>16 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">AFTERNOON</div><a class="bus-row" href="../bus-time-table/khirpai-to-howrah">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">AFTERNOON</div><a class="bus-row" href="../bus-time-table/khirpai-to-howrah">
   <div class="dep">12:10 PM<small>→ Howrah</small></div>
   <div class="bmid">
     <div class="op">MAMATAMAYEE</div>
@@ -1170,7 +1176,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Howrah → Amlasuli</span><span>14 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EVENING</div><a class="bus-row" href="../bus-time-table/khirpai-to-howrah">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EVENING</div><a class="bus-row" href="../bus-time-table/khirpai-to-howrah">
   <div class="dep">5:40 PM<small>→ Khirpai</small></div>
   <div class="bmid">
     <div class="op">MAMATAMAYEE</div>
@@ -1233,7 +1239,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Howrah → Chandrakona Road</span><span>12 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><div style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">LATE NIGHT</div><a class="bus-row" href="../bus-time-table/digha-to-howrah">
+</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">LATE NIGHT</div><a class="bus-row" href="../bus-time-table/digha-to-howrah">
   <div class="dep">10:05 PM<small>→ Howrah</small></div>
   <div class="bmid">
     <div class="op">Santosh Bus Service Digha-Howrah · Santosh Bus Service</div>
@@ -1247,12 +1253,12 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Pratap Dighi → Howrah</span><span>2 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a>
+</a></div><div id="viaMoreWrap" style="text-align:center;margin:12px 0"><button type="button" id="viaMoreBtn" style="background:var(--surface,#fffcf4);border:1px solid var(--amber,#b8791f);color:var(--amber-ink,#6b4610);border-radius:999px;padding:9px 18px;font:700 13px inherit;cursor:pointer;min-height:38px">Show 30 more · 138 left</button></div><script>(function(){var box=document.getElementById("viaRows"),inp=document.getElementById("viaFilter"),btn=document.getElementById("viaMoreBtn"),wrap=document.getElementById("viaMoreWrap");if(!box)return;var rows=Array.prototype.slice.call(box.querySelectorAll(".bus-row")),bkts=Array.prototype.slice.call(box.querySelectorAll(".via-bkt")),lim=30;function sync(){var q=(inp&&inp.value||"").toLowerCase().trim(),vis=0;rows.forEach(function(r){var ok=!q||r.textContent.toLowerCase().indexOf(q)>-1;var show=ok&&(q||vis<lim);r.style.display=show?"":"none";if(ok)vis++;});bkts.forEach(function(b){if(q){b.style.display="none";return;}var n=b.nextElementSibling,any=false;while(n&&!n.classList.contains("via-bkt")){if(n.classList.contains("bus-row")&&n.style.display!=="none"){any=true;break;}n=n.nextElementSibling;}b.style.display=any?"":"none";});if(wrap&&btn){if(q||lim>=rows.length){wrap.style.display="none";}else{wrap.style.display="";btn.textContent="Show 30 more · "+(rows.length-lim)+" left";}}}sync();if(inp)inp.addEventListener("input",sync);if(btn)btn.addEventListener("click",function(){lim+=30;sync();});})();</script>
   
 </section>
 <section class="seo-section">
   <h3 class="section-title">Routes via Howrah</h3>
-  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/arambag-to-kolkata">Arambag → Kolkata (6)</a><a class="rel-chip" href="../bus-time-table/kolkata-to-arambag">Kolkata → Arambag (6)</a><a class="rel-chip" href="../bus-time-table/howrah-to-egra">Howrah → Egra (5)</a><a class="rel-chip" href="../bus-time-table/howrah-to-chandrakona-road">Howrah → Chandrakona Road (5)</a><a class="rel-chip" href="../bus-time-table/chandrakona-road-to-howrah">Chandrakona Road → Howrah (4)</a><a class="rel-chip" href="../bus-time-table/chandrakona-town-to-howrah">Chandrakona Town → Howrah (4)</a><a class="rel-chip" href="../bus-time-table/khirpai-to-howrah">Khirpai → Howrah (4)</a><a class="rel-chip" href="../bus-time-table/howrah-to-chandrakona-town">Howrah → Chandrakona Town (4)</a><a class="rel-chip" href="../bus-time-table/garhbeta-to-howrah">Garhbeta → Howrah (3)</a><a class="rel-chip" href="../bus-time-table/egra-to-howrah">Egra → Howrah (3)</a><a class="rel-chip" href="../bus-time-table/goaltore-to-howrah">Goaltore → Howrah (3)</a><a class="rel-chip" href="../bus-time-table/raipur-to-howrah">Raipur → Howrah (3)</a><a class="rel-chip" href="../bus-time-table/digha-to-howrah">Digha → Howrah (3)</a><a class="rel-chip" href="../bus-time-table/amlasuli-to-howrah" rel="nofollow">Amlasuli → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/sarenga-to-howrah" rel="nofollow">Sarenga → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/medinipur-to-howrah">Medinipur → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/argoal-to-howrah" rel="nofollow">Argoal → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/kolkata-to-garhbhowanipur">Kolkata → Garhbhowanipur (2)</a><a class="rel-chip" href="../bus-time-table/garhbhowanipur-to-kolkata">Garhbhowanipur → Kolkata (2)</a><a class="rel-chip" href="../bus-time-table/ramjibanpur-to-howrah">Ramjibanpur → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/chandrakona-road-central-bus-stand-to-howrah" rel="nofollow">Chandrakona Road Central Bus Stand → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/ramjibanpur-central-bus-stand-to-howrah" rel="nofollow">Ramjibanpur Central Bus Stand → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-amlasuli" rel="nofollow">Howrah → Amlasuli (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-garhbeta">Howrah → Garhbeta (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-sarenga" rel="nofollow">Howrah → Sarenga (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-dantan" rel="nofollow">Howrah → Dantan (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-new-barrackpore">Howrah → New Barrackpore (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-barrackpore">Howrah → Barrackpore (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-achipur" rel="nofollow">Howrah → Achipur (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-airport-gate-1">Howrah → Airport Gate 1 (2)</a><a class="rel-chip" href="../bus-time-table/airport-gate-1-to-howrah-maidan" rel="nofollow">Airport Gate 1 → Howrah Maidan (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-amtala" rel="nofollow">Howrah → Amtala (2)</a><a class="rel-chip" href="../bus-time-table/ariadaha-to-howrah" rel="nofollow">Ariadaha → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-bagdah" rel="nofollow">Howrah → Bagdah (2)</a><a class="rel-chip" href="../bus-time-table/bagpota-to-howrah">Bagpota → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/ballygunge-station-to-howrah" rel="nofollow">Ballygunge Station → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-barasat" rel="nofollow">Howrah → Barasat (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-champadali-more" rel="nofollow">Howrah → Champadali More (2)</a><a class="rel-chip" href="../bus-time-table/chandannagar-to-kc-das-more-esplanade" rel="nofollow">Chandannagar → KC Das More Esplanade (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-garia" rel="nofollow">Howrah → Garia (2)</a><a class="rel-chip" href="../bus-time-table/ghola-kadam-tala-to-howrah" rel="nofollow">Ghola Kadam Tala → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/habra-to-howrah" rel="nofollow">Habra → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-hind-cinema" rel="nofollow">Howrah → Hind Cinema (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-jhikira" rel="nofollow">Howrah → Jhikira (2)</a><a class="rel-chip" href="../bus-time-table/joka-to-howrah">Joka → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-kamalgazi" rel="nofollow">Howrah → Kamalgazi (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-kamal-gazi-bypass" rel="nofollow">Howrah → Kamal Gazi Bypass (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-karunamoyee" rel="nofollow">Howrah → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-kazipara" rel="nofollow">Howrah → Kazipara (2)</a><a class="rel-chip" href="../bus-time-table/nabanna-to-howrah" rel="nofollow">Nabanna → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/new-town-to-howrah">New Town → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-nilgunge" rel="nofollow">Howrah → Nilgunge (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-ramrajaatala" rel="nofollow">Howrah → Ramrajaatala (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-rathtala">Howrah → Rathtala (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-sasthir-more" rel="nofollow">Howrah → Sasthir More (2)</a><a class="rel-chip" href="../bus-time-table/shibrampur-to-howrah" rel="nofollow">Shibrampur → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/shyamnagar-to-howrah">Shyamnagar → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/howrah-maidan-to-howrah-maidan-metro" rel="nofollow">Howrah Maidan → Howrah Maidan Metro (2)</a><a class="rel-chip" href="../bus-time-table/howrah-maidan-to-jaya-cinema" rel="nofollow">Howrah Maidan → Jaya Cinema (2)</a><a class="rel-chip" href="../bus-time-table/deulihat-to-howrah" rel="nofollow">Deulihat → Howrah</a><a class="rel-chip" href="../bus-time-table/kuthighat-to-howrah" rel="nofollow">Kuthighat → Howrah</a><a class="rel-chip" href="../bus-time-table/dantan-to-howrah" rel="nofollow">Dantan → Howrah</a><span class="rel-chip">Kolkata (Esplanade) → Beta</span><a class="rel-chip" href="../bus-time-table/durgapur-to-howrah" rel="nofollow">Durgapur → Howrah</a><a class="rel-chip" href="../bus-time-table/rohini-to-howrah" rel="nofollow">Rohini → Howrah</a><a class="rel-chip" href="../bus-time-table/boga-to-howrah" rel="nofollow">Boga → Howrah</a><a class="rel-chip" href="../bus-time-table/sautia-to-howrah" rel="nofollow">Sautia → Howrah</a><a class="rel-chip" href="../bus-time-table/irhpala-to-howrah" rel="nofollow">Irhpala → Howrah</a><a class="rel-chip" href="../bus-time-table/khetua-to-howrah" rel="nofollow">Khetua → Howrah</a><a class="rel-chip" href="../bus-time-table/nandigram-to-howrah" rel="nofollow">Nandigram → Howrah</a><a class="rel-chip" href="../bus-time-table/turka-to-howrah">Turka → Howrah</a><a class="rel-chip" href="../bus-time-table/howrah-to-paniparul" rel="nofollow">Howrah → Paniparul</a><a class="rel-chip" href="../bus-time-table/solpatta-to-howrah" rel="nofollow">Solpatta → Howrah</a><a class="rel-chip" href="../bus-time-table/mangrul-to-howrah" rel="nofollow">Mangrul → Howrah</a><a class="rel-chip" href="../bus-time-table/fulkusma-to-howrah">Fulkusma → Howrah</a><a class="rel-chip" href="../bus-time-table/pratap-dighi-to-howrah">Pratap Dighi → Howrah</a><a class="rel-chip" href="../bus-time-table/ghasbagan-to-bikash-bhawan" rel="nofollow">Ghasbagan → Bikash Bhawan</a><a class="rel-chip" href="../bus-time-table/bikash-bhawan-to-howrah" rel="nofollow">Bikash Bhawan → Howrah</a><a class="rel-chip" href="../bus-time-table/dakshineswar-to-howrah">Dakshineswar → Howrah</a><a class="rel-chip" href="../bus-time-table/dum-dum-to-howrah">Dum Dum → Howrah</a></div>
+  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/arambag-to-kolkata">Arambag → Kolkata (6)</a><a class="rel-chip" href="../bus-time-table/kolkata-to-arambag">Kolkata → Arambag (6)</a><a class="rel-chip" href="../bus-time-table/howrah-to-egra">Howrah → Egra (5)</a><a class="rel-chip" href="../bus-time-table/howrah-to-chandrakona-road">Howrah → Chandrakona Road (5)</a><a class="rel-chip" href="../bus-time-table/chandrakona-road-to-howrah">Chandrakona Road → Howrah (4)</a><a class="rel-chip" href="../bus-time-table/chandrakona-town-to-howrah">Chandrakona Town → Howrah (4)</a><a class="rel-chip" href="../bus-time-table/khirpai-to-howrah">Khirpai → Howrah (4)</a><a class="rel-chip" href="../bus-time-table/howrah-to-chandrakona-town">Howrah → Chandrakona Town (4)</a><a class="rel-chip" href="../bus-time-table/garhbeta-to-howrah">Garhbeta → Howrah (3)</a><a class="rel-chip" href="../bus-time-table/egra-to-howrah">Egra → Howrah (3)</a><a class="rel-chip" href="../bus-time-table/goaltore-to-howrah">Goaltore → Howrah (3)</a><a class="rel-chip" href="../bus-time-table/raipur-to-howrah">Raipur → Howrah (3)</a><a class="rel-chip" href="../bus-time-table/digha-to-howrah">Digha → Howrah (3)</a><a class="rel-chip" href="../bus-time-table/amlasuli-to-howrah" rel="nofollow">Amlasuli → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/sarenga-to-howrah" rel="nofollow">Sarenga → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/medinipur-to-howrah">Medinipur → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/argoal-to-howrah" rel="nofollow">Argoal → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/kolkata-to-garhbhowanipur">Kolkata → Garhbhowanipur (2)</a><a class="rel-chip" href="../bus-time-table/garhbhowanipur-to-kolkata">Garhbhowanipur → Kolkata (2)</a><a class="rel-chip" href="../bus-time-table/ramjibanpur-to-howrah">Ramjibanpur → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/chandrakona-road-central-bus-stand-to-howrah" rel="nofollow">Chandrakona Road Central Bus Stand → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/ramjibanpur-central-bus-stand-to-howrah" rel="nofollow">Ramjibanpur Central Bus Stand → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-amlasuli" rel="nofollow">Howrah → Amlasuli (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-garhbeta">Howrah → Garhbeta (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-sarenga" rel="nofollow">Howrah → Sarenga (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-dantan" rel="nofollow">Howrah → Dantan (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-new-barrackpore">Howrah → New Barrackpore (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-barrackpore">Howrah → Barrackpore (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-achipur" rel="nofollow">Howrah → Achipur (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-airport-gate-1">Howrah → Airport Gate 1 (2)</a><a class="rel-chip" href="../bus-time-table/airport-gate-1-to-howrah-maidan" rel="nofollow">Airport Gate 1 → Howrah Maidan (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-amtala" rel="nofollow">Howrah → Amtala (2)</a><a class="rel-chip" href="../bus-time-table/ariadaha-to-howrah" rel="nofollow">Ariadaha → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-bagdah" rel="nofollow">Howrah → Bagdah (2)</a><a class="rel-chip" href="../bus-time-table/bagpota-to-howrah">Bagpota → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/ballygunge-station-to-howrah" rel="nofollow">Ballygunge Station → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-barasat">Howrah → Barasat (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-champadali-more" rel="nofollow">Howrah → Champadali More (2)</a><a class="rel-chip" href="../bus-time-table/chandannagar-to-kc-das-more-esplanade" rel="nofollow">Chandannagar → KC Das More Esplanade (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-garia">Howrah → Garia (2)</a><a class="rel-chip" href="../bus-time-table/ghola-kadam-tala-to-howrah" rel="nofollow">Ghola Kadam Tala → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/habra-to-howrah" rel="nofollow">Habra → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-hind-cinema" rel="nofollow">Howrah → Hind Cinema (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-jhikira" rel="nofollow">Howrah → Jhikira (2)</a><a class="rel-chip" href="../bus-time-table/joka-to-howrah">Joka → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-kamalgazi">Howrah → Kamalgazi (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-kamal-gazi-bypass" rel="nofollow">Howrah → Kamal Gazi Bypass (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-karunamoyee">Howrah → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-kazipara" rel="nofollow">Howrah → Kazipara (2)</a><a class="rel-chip" href="../bus-time-table/nabanna-to-howrah">Nabanna → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/new-town-to-howrah">New Town → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-nilgunge" rel="nofollow">Howrah → Nilgunge (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-ramrajaatala" rel="nofollow">Howrah → Ramrajaatala (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-rathtala">Howrah → Rathtala (2)</a><a class="rel-chip" href="../bus-time-table/howrah-to-sasthir-more" rel="nofollow">Howrah → Sasthir More (2)</a><a class="rel-chip" href="../bus-time-table/shibrampur-to-howrah" rel="nofollow">Shibrampur → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/shyamnagar-to-howrah">Shyamnagar → Howrah (2)</a><a class="rel-chip" href="../bus-time-table/howrah-maidan-to-howrah-maidan-metro">Howrah Maidan → Howrah Maidan Metro (2)</a><a class="rel-chip" href="../bus-time-table/howrah-maidan-to-jaya-cinema" rel="nofollow">Howrah Maidan → Jaya Cinema (2)</a><a class="rel-chip" href="../bus-time-table/deulihat-to-howrah" rel="nofollow">Deulihat → Howrah</a><a class="rel-chip" href="../bus-time-table/kuthighat-to-howrah" rel="nofollow">Kuthighat → Howrah</a><a class="rel-chip" href="../bus-time-table/dantan-to-howrah" rel="nofollow">Dantan → Howrah</a><span class="rel-chip">Kolkata (Esplanade) → Beta</span><a class="rel-chip" href="../bus-time-table/durgapur-to-howrah" rel="nofollow">Durgapur → Howrah</a><a class="rel-chip" href="../bus-time-table/rohini-to-howrah" rel="nofollow">Rohini → Howrah</a><a class="rel-chip" href="../bus-time-table/boga-to-howrah" rel="nofollow">Boga → Howrah</a><a class="rel-chip" href="../bus-time-table/sautia-to-howrah" rel="nofollow">Sautia → Howrah</a><a class="rel-chip" href="../bus-time-table/irhpala-to-howrah" rel="nofollow">Irhpala → Howrah</a><a class="rel-chip" href="../bus-time-table/khetua-to-howrah" rel="nofollow">Khetua → Howrah</a><a class="rel-chip" href="../bus-time-table/nandigram-to-howrah" rel="nofollow">Nandigram → Howrah</a><a class="rel-chip" href="../bus-time-table/turka-to-howrah">Turka → Howrah</a><a class="rel-chip" href="../bus-time-table/howrah-to-paniparul" rel="nofollow">Howrah → Paniparul</a><a class="rel-chip" href="../bus-time-table/solpatta-to-howrah" rel="nofollow">Solpatta → Howrah</a><a class="rel-chip" href="../bus-time-table/mangrul-to-howrah" rel="nofollow">Mangrul → Howrah</a><a class="rel-chip" href="../bus-time-table/fulkusma-to-howrah">Fulkusma → Howrah</a><a class="rel-chip" href="../bus-time-table/pratap-dighi-to-howrah">Pratap Dighi → Howrah</a><a class="rel-chip" href="../bus-time-table/ghasbagan-to-bikash-bhawan" rel="nofollow">Ghasbagan → Bikash Bhawan</a><a class="rel-chip" href="../bus-time-table/bikash-bhawan-to-howrah" rel="nofollow">Bikash Bhawan → Howrah</a><a class="rel-chip" href="../bus-time-table/dakshineswar-to-howrah">Dakshineswar → Howrah</a><a class="rel-chip" href="../bus-time-table/dum-dum-to-howrah">Dum Dum → Howrah</a></div>
 </section>
 <section class="seo-section">
   <a class="rel-chip" href="./">📚 Browse all stops A–Z</a>
@@ -1279,9 +1285,9 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     </div>
   </div>
 </footer>
-
+<script defer src="../js/lang.js?v=aa56435f"></script>
+<script defer src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="../js/route-slider.js?v=cf7aeeea"></script>
-<script src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="/js/cookie-consent.js?v=dcd71a76"></script>
 </body>
 </html>
