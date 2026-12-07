@@ -33,17 +33,17 @@
 <header class="header">
   <div class="container header-inner" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
     <div class="logo" onclick="location.href='index.html'">
-      <img class="brand-logo" src="/logo.png" alt="BusJatri" style="width:30px;height:30px;border-radius:50%;object-fit:contain">
+      <img class="brand-logo" src="/logo.png" alt="BusJatri" style="width:38px;height:38px;border-radius:50%;object-fit:contain">
       Bus<span>Jatri</span>
     </div>
     <style id="bjHdrCss">.label-bn{display:none!important}body.lang-bn .label-en{display:none!important}body.lang-bn .label-bn{display:inline!important}</style>
 <nav class="bj-nav" style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px;margin-left:auto;justify-content:flex-end">
       
       <span class="bj-lang" style="display:flex;gap:4px;margin-left:2px">
-        <button type="button" id="langEn" class="bj-langbtn" style="background:var(--amber-soft,#f6e7c6);border:1px solid var(--line,#d8cfc0);border-radius:999px;padding:3px 10px;font-weight:700;font-size:12px;cursor:pointer;color:var(--ink,#2b2118);font-family:inherit;line-height:1.2;white-space:nowrap;flex:0 0 auto">EN</button>
-        <button type="button" id="langBn" class="bj-langbtn" style="background:transparent;border:1px solid var(--line,#d8cfc0);border-radius:999px;padding:3px 10px;font-weight:700;font-size:12px;cursor:pointer;color:var(--ink,#2b2118);font-family:inherit;line-height:1.2;white-space:nowrap;flex:0 0 auto">বাংলা</button>
+        <button type="button" id="langEn" class="bj-langbtn" style="background:var(--amber-soft,#f6e7c6);border:1px solid var(--line,#d8cfc0);border-radius:999px;padding:6px 12px;min-height:38px;font-weight:700;font-size:12.5px;cursor:pointer;color:var(--ink,#2b2118);font-family:inherit;line-height:1.2;white-space:nowrap;flex:0 0 auto">EN</button>
+        <button type="button" id="langBn" class="bj-langbtn" style="background:transparent;border:1px solid var(--line,#d8cfc0);border-radius:999px;padding:6px 12px;min-height:38px;font-weight:700;font-size:12.5px;cursor:pointer;color:var(--ink,#2b2118);font-family:inherit;line-height:1.2;white-space:nowrap;flex:0 0 auto">বাংলা</button>
       </span>
-      <button type="button" id="themeBtn" class="bj-themebtn" aria-label="Toggle dark mode" title="Toggle dark mode" style="width:30px;height:30px;border-radius:50%;border:1px solid var(--line,#d8cfc0);background:transparent;color:var(--ink,#2b2118);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:0 0 auto"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg></button>
+      <button type="button" id="themeBtn" class="bj-themebtn" aria-label="Toggle dark mode" title="Toggle dark mode" style="width:38px;height:38px;border-radius:50%;border:1px solid var(--line,#d8cfc0);background:transparent;color:var(--ink,#2b2118);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:0 0 auto"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg></button>
     </nav>
   </div>
 </header>
@@ -138,18 +138,22 @@
 
 <footer class="footer">
   <div class="container">
-    <div class="footer-links">
-      <a href="index.html">Home</a>
-      <a href="about">About Us</a>
-      <a href="contact">Contact Us</a>
-      <a href="privacy-policy">Privacy Policy</a>
-      <a href="disclaimer">Disclaimer</a>
-      <a href="terms">Terms of Use</a>
-            <a href="bus-time-table/">All Bus Timetables</a>
+    <div class="footer-brand">
+      <div class="footer-brand-logo">
+        <img class="brand-logo" src="logo.png" alt="BusJatri" width="28" height="28" style="border-radius:50%;object-fit:contain">
+        <span>Bus<strong>Jatri</strong></span>
+      </div>
+      <p class="footer-brand-tag">
+        <span class="label-en">West Bengal's community bus timetable guide</span>
+        <span class="label-bn">পশ্চিমবঙ্গ বাস সময়সূচি ও রুট গাইড</span>
+      </p>
     </div>
-    <p><strong>BusJatri</strong> — West Bengal Bus Timetable<br>
-    Not affiliated with any transport corporation<br>
-    Contact: <a href="mailto:busjatri@zohomail.in">busjatri@zohomail.in</a></p>
+    <div class="footer-cols"><div class="fcol"><h4><span class="label-en">Explore</span><span class="label-bn">এক্সপ্লোর</span></h4><div class="fcol-links"><a href="bus-time-table/"><span class="label-en">All Bus Timetables</span><span class="label-bn">সব বাস টাইমটেবিল</span></a> <a href="via/"><span class="label-en">Bus Stops A–Z</span><span class="label-bn">সব বাস স্টপ</span></a> <a href="kolkata-city-routes"><span class="label-en">Kolkata City Routes</span><span class="label-bn">কলকাতা সিটি রুট</span></a> <a href="contribute"><span class="label-en">Bus Contribution</span><span class="label-bn">বাস তথ্য যোগ করুন</span></a></div></div><div class="fcol"><h4><span class="label-en">Company</span><span class="label-bn">কোম্পানি</span></h4><div class="fcol-links"><a href="about"><span class="label-en">About Us</span><span class="label-bn">আমাদের সম্পর্কে</span></a> <a href="contact"><span class="label-en">Contact Us</span><span class="label-bn">যোগাযোগ</span></a> <a href="about#credits"><span class="label-en">Credits</span><span class="label-bn">কৃতজ্ঞতা</span></a></div></div><div class="fcol"><h4><span class="label-en">Legal</span><span class="label-bn">আইনি তথ্য</span></h4><div class="fcol-links"><a href="privacy-policy"><span class="label-en">Privacy Policy</span><span class="label-bn">গোপনীয়তা নীতি</span></a> <a href="disclaimer"><span class="label-en">Disclaimer</span><span class="label-bn">দাবিত্যাগ</span></a> <a href="terms"><span class="label-en">Terms of Use</span><span class="label-bn">ব্যবহারের শর্তাবলী</span></a></div></div></div>
+    <div class="footer-bottom">
+      <p><strong>BusJatri</strong> — <span class="label-en">West Bengal Bus Timetable</span><span class="label-bn">পশ্চিমবঙ্গ বাস টাইমটেবিল</span><br>
+      <span class="label-en">Not affiliated with any transport corporation</span><span class="label-bn">কোনও পরিবহন সংস্থার সঙ্গে অনুমোদিত সম্পর্ক নেই</span><br>
+      <span class="label-en">Contact:</span><span class="label-bn">যোগাযোগ:</span> <a href="mailto:busjatri@zohomail.in">busjatri@zohomail.in</a></p>
+    </div>
   </div>
 </footer>
 <script src="js/extras.js?v=113c3985"></script>

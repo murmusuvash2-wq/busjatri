@@ -27,6 +27,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen_route_v2 as v2
+from components.footer import footer_html
 
 g = v2.g
 bnplace = v2.bnplace
@@ -233,7 +234,7 @@ PAGE_TMPL = """<!DOCTYPE html>
 <div class="note">📍 <span class="label-en"><b>Via page = buses that stop at @@V@@.</b> For the full @@O@@ → @@T@@ route, open the direct route page. Times can change — verify with the operator.</span><span class="label-bn"><b>ভায়া পেজ = @@VBN@@ থামা বাস।</b> পুরো @@OBN@@ → @@TBN@@ রুটের জন্য সরাসরি রুট পেজ খুলুন। সময় বদলাতে পারে।</span></div>
 <div class="sec"><h3>FAQ</h3></div>
 @@FAQ@@
-<footer><a href="../about.html">About</a><a href="../contribute.html">Contribute</a><a href="../privacy-policy.html">Privacy</a></footer>
+""" + footer_html("../") + """
 </div>
 <script src="../js/lang.js?v=lang20261005c"></script>
 <script src="../js/hdr.js?v=hdrunify20261005d"></script>

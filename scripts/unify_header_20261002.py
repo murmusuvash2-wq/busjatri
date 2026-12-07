@@ -132,6 +132,18 @@ def process(path: Path) -> str:
         return 'no-header'
     header = m.group(0)
     if 'bj-nav' in header:
+        # Upgrade legacy 30px header controls to unified 38px tap targets.
+        upgraded = header.replace(
+            'padding:3px 10px;font-weight:700;font-size:12px;',
+            'padding:6px 12px;min-height:38px;font-weight:700;font-size:12.5px;',
+        ).replace(
+            'width:30px;height:30px;border-radius:50%;',
+            'width:38px;height:38px;border-radius:50%;',
+        )
+        if upgraded != header:
+            html = html[:m.start()] + upgraded + html[m.end():]
+            path.write_text(html, encoding='utf-8')
+            return 'upgraded-38px'
         if cleaned:
             path.write_text(html, encoding='utf-8')
             return 'cleaned'

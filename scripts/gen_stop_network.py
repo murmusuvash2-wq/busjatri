@@ -82,19 +82,8 @@ HEADER = """<header class="header">
   </div>
 </header>"""
 
-FOOTER = """<footer class="footer">
-  <div class="container">
-    <div style="display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:center;font-size:13px">
-      <a href="../about.html">About Us</a>
-      <a href="../contact.html">Contact Us</a>
-      <a href="../privacy-policy.html">Privacy Policy</a>
-      <a href="../about.html#credits">Credits</a>
-    </div>
-    <p style="margin:14px 0 0;text-align:center">BusJatri — West Bengal Bus Timetable</p>
-    <p style="margin:6px 0 0;text-align:center">Not affiliated with any transport corporation</p>
-    <p style="margin:6px 0 0;text-align:center">Contact: busjatri@zohomail.in</p>
-  </div>
-</footer>"""
+from components.footer import footer_html
+FOOTER = footer_html("../")
 
 
 def slug(value):

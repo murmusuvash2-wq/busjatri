@@ -289,6 +289,7 @@
           var tcSet = new Set(bjFindCandidateBuses(to));
           cands = fc.filter(function (b) { return tcSet.has(b); });
         }
+        var rawRows = [];
         cands.forEach(function (b) {
           var fi = bjPosIn(b, from), ti = bjPosIn(b, to);
           if (fi < 0 || ti < 0 || fi === ti) return;
@@ -296,8 +297,31 @@
           var fwd = fi < ti;
           var depMin = fwd ? bjStopMin(b, fi, 'up') : bjStopMin(b, fi, 'down');
           if (depMin == null && fwd) depMin = parseTime(b.departure_time);
-          rows.push({ b: b, fwd: fwd, depMin: depMin, fi: fi, ti: ti });
+          rawRows.push({ b: b, fwd: fwd, depMin: depMin, fi: fi, ti: ti });
         });
+        function routeBusKey(b) {
+          var s = String(b.bus_name || '').toLowerCase()
+            .replace(/\([^)]*\)/g, ' ')
+            .replace(/\b(ac|non\s*ac|sleeper|express|travels|bus|service|private|govt|paribahan)\b/g, ' ')
+            .replace(/[^a-z0-9]+/g, ' ').trim();
+          var tok = s.split(/\s+/)[0] || '';
+          if (tok === 'sbstc' || tok === 'nbstc' || tok === 'wbtc' || tok === 'cstc') return s;
+          return tok || s;
+        }
+        var dedupMap = new Map();
+        rawRows.forEach(function (r) {
+          if (r.depMin == null) { rows.push(r); return; }
+          var rd = r.fwd ? r.b.destination : r.b.origin;
+          var dk = routeBusKey(r.b) + '|' + r.depMin + '|' + slug(canonName(rd || to));
+          var prev = dedupMap.get(dk);
+          if (!prev) {
+            dedupMap.set(dk, r);
+          } else {
+            var score = function (x) { return (x.fwd ? 1000 : 0) + (x.fi === 0 ? 100 : 0) + ((x.b.stoppages || []).length); };
+            if (score(r) > score(prev)) dedupMap.set(dk, r);
+          }
+        });
+        dedupMap.forEach(function (r) { rows.push(r); });
       } else if (stop) {
         var seenIds = {};
         var nBuses = 0;
@@ -333,20 +357,40 @@
         window.__bjTimeQuery = q;
       } else {
         var q = from || to;
-        rows = all.filter(function (b) {
+        var fromOnly = !!(from && !to);
+        var matched = all.filter(function (b) {
           return placeMatches(b.origin, q) || placeMatches(b.destination, q) ||
                  (b.bus_name || '').toLowerCase().includes(q) ||
                  (b.route || '').toLowerCase().includes(q) ||
                  (b.stoppages || []).some(function (s) { return placeMatches(s.name, q); });
-        }).map(function (b) { return { b: b, fwd: true, depMin: parseTime(b.departure_time) }; });
-        if (!rows.length && q.length >= 3) {
+        });
+        if (!matched.length && q.length >= 3) {
           var partial = q.slice(0, 5);
-          rows = Object.values(BUSES).filter(function (b) {
+          matched = Object.values(BUSES).filter(function (b) {
             return (b.origin || '').toLowerCase().startsWith(partial) ||
                     (b.destination || '').toLowerCase().startsWith(partial) ||
                     (b.stoppages || []).some(function (s) { return (s.name || '').toLowerCase().startsWith(partial); });
-          }).map(function (b) { return { b: b, fwd: true, depMin: parseTime(b.departure_time) }; });
+          });
         }
+        matched.forEach(function (b) {
+          if (fromOnly) {
+            var pos = bjPosIn(b, q);
+            var stsLen = (b.stoppages || []).length;
+            if (pos === 0) {
+              rows.push({ b: b, fwd: true, depMin: parseTime(b.departure_time) });
+              return;
+            }
+            if (pos > 0) {
+              var td = bjStopMin(b, pos, 'down');
+              var tu = pos <= stsLen ? bjStopMin(b, pos, 'up') : null;
+              if (td != null) rows.push({ b: b, fwd: false, depMin: td });
+              if (tu != null) rows.push({ b: b, fwd: true, depMin: tu });
+              if (td == null && tu == null) rows.push({ b: b, fwd: pos <= stsLen, depMin: null });
+              return;
+            }
+          }
+          rows.push({ b: b, fwd: true, depMin: parseTime(b.departure_time) });
+        });
       }
 
       if (opq) {
@@ -454,7 +498,7 @@
       function rowCard(r, i) {
           var b = r.b;
           var isNear = r.depMin != null && rel(r.depMin) <= 180;
-          var isRet = (routeMode || (stop && !from && !to)) && !r.fwd;
+          var isRet = !r.fwd;
           var revBadge = isRet ? '<span class="rc-ret"><span class="label-en">RETURN</span><span class="label-bn">ফেরার বাস</span></span>' : '';
           var ro = isRet ? b.destination : b.origin;
           var rd = isRet ? b.origin : b.destination;

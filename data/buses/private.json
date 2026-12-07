@@ -328681,7 +328681,7 @@
      {
       "no": 6,
       "name": "Contai",
-      "up_time": "5:20 PM",
+      "up_time": "",
       "down_time": "5:20 PM"
      },
      {
@@ -328694,7 +328694,7 @@
       "no": 8,
       "name": "Digha",
       "up_time": "3:45 PM",
-      "down_time": "3:45 PM"
+      "down_time": ""
      }
     ],
     "total_stoppages": 8,
@@ -328939,14 +328939,14 @@
      {
       "no": 6,
       "name": "Nabadwip",
-      "up_time": "9:10 AM",
+      "up_time": "",
       "down_time": "9:10 AM"
      },
      {
       "no": 7,
       "name": "Krishnanagar",
       "up_time": "7:55 AM",
-      "down_time": "7:55 AM"
+      "down_time": ""
      }
     ],
     "total_stoppages": 7,
@@ -362127,7 +362127,7 @@
      {
       "no": 3,
       "name": "Simlapal",
-      "up_time": "12:05 PM",
+      "up_time": "",
       "down_time": "12:05 PM"
      },
      {
@@ -362152,7 +362152,7 @@
       "no": 7,
       "name": "Bankura",
       "up_time": "10:30 AM",
-      "down_time": "10:30 AM"
+      "down_time": ""
      }
     ],
     "total_stoppages": 7,
@@ -362477,14 +362477,14 @@
      {
       "no": 19,
       "name": "Mechogram",
-      "up_time": "11:50 AM",
+      "up_time": "",
       "down_time": "11:50 AM"
      },
      {
       "no": 20,
       "name": "Mecheda",
       "up_time": "11:30 AM",
-      "down_time": "11:30 AM"
+      "down_time": ""
      }
     ],
     "total_stoppages": 20,
@@ -364123,14 +364123,14 @@
      {
       "no": 6,
       "name": "Illambazar",
-      "up_time": "5:10 PM",
+      "up_time": "",
       "down_time": "5:10 PM"
      },
      {
       "no": 7,
       "name": "Bolpur",
       "up_time": "4:35 PM",
-      "down_time": "4:35 PM"
+      "down_time": ""
      }
     ],
     "total_stoppages": 7,
@@ -365367,7 +365367,7 @@
      {
       "no": 13,
       "name": "Kamarpukur",
-      "up_time": "4:00 PM",
+      "up_time": "",
       "down_time": "4:00 PM"
      },
      {
@@ -365380,7 +365380,7 @@
       "no": 15,
       "name": "Arambagh",
       "up_time": "3:25 PM",
-      "down_time": "3:25 PM"
+      "down_time": ""
      }
     ],
     "total_stoppages": 15,
@@ -366019,20 +366019,20 @@
      {
       "no": 7,
       "name": "Puabagan",
-      "up_time": "11:00 AM",
+      "up_time": "",
       "down_time": "11:00 AM"
      },
      {
       "no": 8,
       "name": "Dhaldanga",
-      "up_time": "10:55 AM",
+      "up_time": "",
       "down_time": "10:55 AM"
      },
      {
       "no": 9,
       "name": "Bankura",
       "up_time": "10:35 AM",
-      "down_time": "10:35 AM"
+      "down_time": ""
      }
     ],
     "total_stoppages": 9,
@@ -367083,20 +367083,20 @@
      {
       "no": 5,
       "name": "Puabagan",
-      "up_time": "5:50 PM",
+      "up_time": "",
       "down_time": "5:50 PM"
      },
      {
       "no": 6,
       "name": "Dhaldanga",
-      "up_time": "5:45 PM",
+      "up_time": "",
       "down_time": "5:45 PM"
      },
      {
       "no": 7,
       "name": "Bankura",
       "up_time": "5:20 PM",
-      "down_time": "5:20 PM"
+      "down_time": ""
      }
     ],
     "total_stoppages": 7,
