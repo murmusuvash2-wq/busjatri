@@ -54,7 +54,15 @@ BUSES_BY_ID = {b['id']: b for b in DATA['buses']}
 
 slug_buses = {}
 for slug_key, r in ROUTES.items():
-    slug_buses[slug_key] = [BUSES_BY_ID[i] for i in (r.get('bus_ids') or []) if i in BUSES_BY_ID]
+    r_list = [BUSES_BY_ID[i] for i in (r.get('bus_ids') or []) if i in BUSES_BY_ID]
+    slug_buses[slug_key] = r_list
+    if r.get('from') and r.get('to'):
+        to_key = slug(f"{r['from']}-to-{r['to']}")
+        if to_key:
+            slug_buses.setdefault(to_key, [])
+            for b in r_list:
+                if b not in slug_buses[to_key]:
+                    slug_buses[to_key].append(b)
 for b in DATA['buses']:
     s = slug(f"{b.get('origin','')}-to-{b.get('destination','')}")
     if s:
@@ -121,11 +129,11 @@ def journey_mins(b):
             a += 720
     return a - d
 
-def build_qa(fr, to, buses):
+def build_qa(fr, to, buses, est_fare=None, from_dom=False):
     fr_t, to_t = (fr or '').strip(), (to or '').strip()
     frL, toL = fr_t.lower(), to_t.lower()
     fwd = [b for b in buses if (b.get('origin') or '').lower() == frL and (b.get('destination') or '').lower() == toL]
-    pool = fwd or buses
+    pool = buses if from_dom else (fwd or buses)
     deps = [d for d in (first_dep(b) for b in pool) if d is not None]
     qa = []
     if deps:
@@ -192,6 +200,9 @@ def build_qa(fr, to, buses):
         if bus_fare:
             qa.append((f"What is the bus fare from {fr_t} to {to_t}?",
                        f"The listed fare for this route is {bus_fare}. Fares vary by bus type and are approximate — confirm with the conductor."))
+        elif est_fare:
+            qa.append((f"What is the bus fare from {fr_t} to {to_t}?",
+                       f"Estimated bus fare for this route is around {est_fare} depending on bus type (non-AC/AC). Confirm exact fare with the conductor."))
         else:
             qa.append((f"What is the bus fare from {fr_t} to {to_t}?",
                        "Fares for this route are not listed yet. West Bengal bus fares depend on distance and bus type — confirm the exact fare with the conductor or the bus stand counter."))
@@ -215,17 +226,30 @@ def _clean_tags(txt):
     return re.sub(r'<[^>]+>', '', txt or '').strip()
 
 def _extract_dom_buses(s, fr_t, to_t):
-    """Fallback for reverse/pass-through pages whose buses aren't under ROUTES[key]."""
+    """Extract all buses rendered on the page (handles via-stop/passing-through and reverse pages)."""
     out = []
-    # 1) Try bus IDs linked right inside the HTML
     seen = set()
-    for bid in re.findall(r'href="\.\./#/bus/([^"#?]+)"', s):
-        if bid in BUSES_BY_ID and bid not in seen:
-            seen.add(bid)
-            out.append(BUSES_BY_ID[bid])
+    for row_m in re.finditer(r'class="bus-row"[^>]*>(.*?)</a>\s*</div>', s, re.S):
+        blk = row_m.group(0)
+        bm = re.search(r'#/bus/([^"#?\']+)', blk)
+        if not bm:
+            continue
+        bid = bm.group(1)
+        if bid not in BUSES_BY_ID or bid in seen:
+            continue
+        seen.add(bid)
+        b = dict(BUSES_BY_ID[bid])
+        dm = re.search(r'class="dep-t"[^>]*>\s*(?:<span class="label-en">)?([^<]+)', blk)
+        if dm and to_min(dm.group(1)):
+            b['departure_time'] = dm.group(1).strip()
+        out.append(b)
+    if not out:
+        for bid in re.findall(r'(?:href|location\.href)\s*=\s*["\'](?:\.\./|/)?(?:index\.html)?#/bus/([^"#?\']+)["\']', s):
+            if bid in BUSES_BY_ID and bid not in seen:
+                seen.add(bid)
+                out.append(BUSES_BY_ID[bid])
     if out:
         return out
-    # 2) Fallback: parse .bus-row items directly from HTML (e.g. reverse pages linking to forward slug)
     for m in re.finditer(r'class="bus-row"[^>]*>.*?<div class="dep"[^>]*>(.*?)</div>.*?<div class="op"[^>]*>(.*?)</div>', s, re.S):
         dep_block, op_txt = m.group(1), _clean_tags(m.group(2))
         dep_t = _clean_tags(dep_block.split('<small')[0])
@@ -302,8 +326,13 @@ def main():
         if not fr or not to:
             n_skip += 1
             continue
-        buses = slug_buses.get(key) or _extract_dom_buses(s, fr, to)
-        qa = build_qa(fr, to, buses)
+        dom_buses = _extract_dom_buses(s, fr, to)
+        db_buses = slug_buses.get(key) or []
+        from_dom = len(dom_buses) >= len(db_buses) and len(dom_buses) > 0
+        buses = dom_buses if from_dom else db_buses
+        fm = re.search(r'(?:Est\.\s*Bus Fare.*?<div class="bj-sum-v">\s*(?:<span class="label-en">)?|💰\s*(?:<span class="label-en">)?)(₹[^<]+)', s, re.S)
+        est_fare = fm.group(1).strip() if fm else None
+        qa = build_qa(fr, to, buses, est_fare=est_fare, from_dom=from_dom)
         sec, jsonld = render(qa, fr, to)
         s = FAQ_SECTION_RE.sub('', s)
         s = DIV_FAQ_RE.sub('', s)

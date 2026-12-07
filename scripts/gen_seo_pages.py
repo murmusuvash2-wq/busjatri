@@ -1292,13 +1292,18 @@ def generate_route_page(origin, destination, buses, robots=None):
     elif ops:
         op_tag = f"{ops[0]} & Others" if len(ops) > 1 else ops[0]
 
-    if op_tag and len(f"{d_origin} to {d_destination} Bus Timetable (Today) — {op_tag} | {SITE_NAME}") <= 70:
-        title = f"{d_origin} to {d_destination} Bus Timetable (Today) — {op_tag} | {SITE_NAME}"
-    elif len(f"{d_origin} to {d_destination} Bus Timetable (Today) — Timings & Fare | {SITE_NAME}") <= 70:
-        title = f"{d_origin} to {d_destination} Bus Timetable (Today) — Timings & Fare | {SITE_NAME}"
-    elif len(f"{d_origin} to {d_destination} Bus Timetable (Today) — Timings | {SITE_NAME}") <= 70:
-        title = f"{d_origin} to {d_destination} Bus Timetable (Today) — Timings | {SITE_NAME}"
-    elif len(f"{d_origin} to {d_destination} Bus Timetable 2026 | {SITE_NAME}") <= 70:
+    def _trim_desc(txt, limit=155):
+        txt = " ".join(str(txt or "").split())
+        if len(txt) <= limit:
+            return txt
+        cut = txt[:limit].rsplit(" ", 1)[0].rstrip(" ,;:-")
+        return (cut + ".") if cut and not cut.endswith((".", "!", "?")) else (cut or txt[:limit])
+
+    if op_tag and len(f"{d_origin} to {d_destination} Bus Timetable — {op_tag} | {SITE_NAME}") <= 65:
+        title = f"{d_origin} to {d_destination} Bus Timetable — {op_tag} | {SITE_NAME}"
+    elif len(f"{d_origin} to {d_destination} Bus Timetable 2026 — Timings & Fare | {SITE_NAME}") <= 65:
+        title = f"{d_origin} to {d_destination} Bus Timetable 2026 — Timings & Fare | {SITE_NAME}"
+    elif len(f"{d_origin} to {d_destination} Bus Timetable 2026 | {SITE_NAME}") <= 65:
         title = f"{d_origin} to {d_destination} Bus Timetable 2026 | {SITE_NAME}"
     else:
         title = f"{d_origin} to {d_destination} Bus Timetable | {SITE_NAME}"
@@ -1306,14 +1311,14 @@ def generate_route_page(origin, destination, buses, robots=None):
     op_str = f" run by {', '.join(ops[:2])}" if ops else ""
     if stats["first"] is not None and stats["last"] is not None:
         if count == 1:
-            description = (f"Check {d_origin} to {d_destination} bus timetable (today). 1 daily service departing {first}{op_str}. "
-                           f"View ticket fare, stops & return buses on {SITE_NAME}.")[:160]
+            description = _trim_desc(f"Check {d_origin} to {d_destination} bus timetable. 1 daily service departing {first}{op_str}. "
+                                     f"View ticket fare, stops & return buses on {SITE_NAME}.", 155)
         else:
-            description = (f"Check {d_origin} to {d_destination} bus timetable (today). {count} daily buses{op_str} "
-                           f"(first {first}, last {last}). View ticket fare, stops & return buses on {SITE_NAME}.")[:160]
+            description = _trim_desc(f"Check {d_origin} to {d_destination} bus timetable. {count} daily buses{op_str} "
+                                     f"(first {first}, last {last}). View ticket fare, stops & return buses on {SITE_NAME}.", 155)
     else:
-        description = (f"Check {d_origin} to {d_destination} bus timetable (today). Complete list of daily bus timings, "
-                       f"stoppages, operators & ticket fare on {SITE_NAME}.")[:160]
+        description = _trim_desc(f"Check {d_origin} to {d_destination} bus timetable. Complete list of daily bus timings, "
+                                 f"stoppages, operators & ticket fare on {SITE_NAME}.", 155)
     canonical = f"{BASE}/bus-time-table/{_clean_url(filename)}"
     major_stops = stoppage_summary(buses)
 
@@ -1822,11 +1827,8 @@ def generate_via_page(origin, destination, via_stop, buses):
     first = format_time(min(dep_times)) if dep_times else '—'
     last = format_time(max(dep_times)) if dep_times else '—'
     ntot = len(buses)
-    title = f'{origin} to {destination} via {via_stop} Bus Time Table'
-    if route_bn:
-        title += f' | {route_bn}'
-    if via_bn:
-        title += f' ({via_bn} হয়ে)'
+    _t_via = f'{origin} to {destination} via {via_stop} Bus Timetable | {SITE_NAME}'
+    title = _t_via if len(_t_via) <= 68 else f'{origin} to {destination} via {via_stop} | {SITE_NAME}'
     description = f'{origin} to {destination} buses via {via_stop}: {n} of {ntot} buses pass through {via_stop}. First bus {first}, last bus {last}.'
     canonical = f'{BASE}/bus-time-table/{_clean_url(filename)}'
     trows = ''

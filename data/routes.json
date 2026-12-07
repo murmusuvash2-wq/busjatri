@@ -601,13 +601,6 @@
    "wbtc-gov-wbtc-s-12d-1104"
   ]
  },
- "howrah-station-to-to-hiland-willow-picnic-park": {
-  "from": "Howrah Station to",
-  "to": "Hiland Willow/ Picnic Park",
-  "bus_ids": [
-   "wbtc-gov-wbtc-s-12e-1105"
-  ]
- },
  "garia-to-karunamoyee": {
   "from": "Garia",
   "to": "Karunamoyee",
@@ -22999,6 +22992,13 @@
   "to": "Asansol",
   "bus_ids": [
    "wbbustimecom-59"
+  ]
+ },
+ "howrah-station-hiland-willow-picnic-park": {
+  "from": "Howrah Station",
+  "to": "Hiland Willow/ Picnic Park",
+  "bus_ids": [
+   "wbtc-gov-wbtc-s-12e-1105"
   ]
  }
 }
