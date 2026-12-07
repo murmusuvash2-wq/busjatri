@@ -215,13 +215,25 @@ body.lang-bn .tagline.bn { font-family: var(--font-body); }
 .browse-btn { display:inline-flex; align-items:center; justify-content:center; margin-left:8px; padding:0 16px; min-height:44px; border:1px solid var(--line-strong); border-radius:11px; color:var(--amber-ink); font-size:13px; font-weight:700; white-space:nowrap; }
 .browse-btn:hover { background:var(--amber-soft); text-decoration:none; border-color:var(--amber); }
 .search-btn {
-  flex: 1; background: var(--amber); color: #fff9ee; border: none; border-radius: 11px;
+  flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--amber); color: #fff9ee; border: none; border-radius: 11px;
   padding: 13px 24px; font-size: 15px; font-weight: 700; font-family: var(--font-body); cursor: pointer;
-  transition: transform .15s, filter .15s; letter-spacing: .01em;
+  transition: transform .12s ease, filter .15s ease, box-shadow .15s ease; letter-spacing: .01em;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
 [data-theme="dark"] .search-btn, :root:not([data-theme="light"]) .search-btn { color: #241706; }
 .search-btn:hover { filter: brightness(1.08); }
-.search-btn:active { transform: scale(.98); }
+.search-btn:active { transform: scale(.96); filter: brightness(.95); box-shadow: inset 0 2px 6px rgba(0,0,0,.22); }
+.search-btn:focus-visible { outline: 2px solid var(--amber-ink); outline-offset: 2px; }
+.search-btn .bj-btn-busy { display: none; }
+.search-btn.is-busy .bj-btn-lbl, .search-btn.is-busy svg { display: none; }
+.search-btn.is-busy .bj-btn-busy { display: inline; }
+@keyframes bjBtnSpin { to { transform: rotate(360deg); } }
+.search-btn.is-busy::before {
+  content: ""; width: 15px; height: 15px; flex: 0 0 15px;
+  border: 2.5px solid currentColor; border-top-color: transparent;
+  border-radius: 50%; animation: bjBtnSpin .65s linear infinite;
+}
 
 /* ---------- Split-flap stats ---------- */
 .stats { display: flex; justify-content: center; gap: 34px; padding: 30px 0 6px; flex-wrap: wrap; }
@@ -479,7 +491,7 @@ body.lang-bn .label-bn { display: inline; }
 .field-geo { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); background: var(--surface-2); color: var(--amber-ink); border-radius: 999px; padding: 4px 10px; min-height: 30px; font-size: 11.5px; font-weight: 700; text-transform: none; letter-spacing: 0; cursor: pointer; font-family: var(--font-body); }
 .field-geo:hover { border-color: var(--amber); background: var(--amber-soft); }
 .field-geo.is-locating { opacity: .6; pointer-events: none; }
-.search-btn.is-busy { opacity: .82; pointer-events: none; }
+.search-btn.is-busy { opacity: .88; pointer-events: none; cursor: wait; }
 .search-box.bj-shake { animation: bjShake .32s ease; border-color: var(--maroon); }
 @keyframes bjShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
 .bj-recent-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 7px; margin: 12px auto 0; max-width: 680px; }

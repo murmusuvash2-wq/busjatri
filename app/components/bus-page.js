@@ -161,7 +161,9 @@ async function renderBus(el, id) {
   window.BJ_SHARE = { bus: b.bus_name, reg: b.reg_no || '', org: pn(b.origin), dest: pn(b.destination),
     dep: b.departure_time || '', stops: stops.map(function (s) { return { name: pn(s.name), up: s.up_time || '', down: s.down_time || '' }; }) };
   window.BJ_COPY_TEXT = buildBusCopyText(b, stops);
-  document.title = (b.bus_name || 'Bus') + (b.origin && b.destination ? ' (' + b.origin + ' \u2192 ' + b.destination + ')' : '') + ' | BusJatri';
+  if (typeof document !== 'undefined') {
+    document.title = (b.bus_name || 'Bus') + (b.origin && b.destination ? ' (' + b.origin + ' \u2192 ' + b.destination + ')' : '') + ' | BusJatri';
+  }
   /* approx travel time (kitna time lagega) — only when both dep & arr are known */
   var travelItem = (function () {
     function t2m(t) {

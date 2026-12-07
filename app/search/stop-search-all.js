@@ -575,7 +575,7 @@
         '<div class="search-field"><label><span class="label-en">To</span><span class="label-bn">কোথায়</span></label><div class="input-wrap"><input id="toInput" value="' + esc(rawTo) + '" placeholder="e.g. Digha" onkeydown="if(event.key===\'Enter\')doSearch()"><button type="button" class="field-clear" onclick="if(window.bjClearField)bjClearField(\'toInput\')" aria-label="Clear To">✕</button></div></div>' +
         '<div class="search-field"><label><span class="label-en">Stoppage</span><span class="label-bn">স্টপেজ</span></label><div class="input-wrap"><input id="stopInput" value="' + esc(rawStop) + '" placeholder="optional" onkeydown="if(event.key===\'Enter\')doSearch()"><button type="button" class="field-clear" onclick="if(window.bjClearField)bjClearField(\'stopInput\')" aria-label="Clear Stoppage">✕</button></div></div>' +
         '</div>' +
-        '<div class="search-actions"><button type="button" class="search-btn" onclick="doSearch()">' + icon('search') + ' <span class="label-en">Search buses</span><span class="label-bn">খুঁজুন</span></button></div>' +
+        '<div class="search-actions"><button type="button" class="search-btn" onclick="doSearch()">' + icon('search') + '<span class="bj-btn-lbl"> <span class="label-en">Search buses</span><span class="label-bn">খুঁজুন</span></span><span class="bj-btn-busy"><span class="label-en">Searching…</span><span class="label-bn">খোঁজা হচ্ছে…</span></span></button></div>' +
         '</div></div>';
       el.innerHTML =
         '<div class="container" style="padding-top:18px;padding-bottom:40px">' +

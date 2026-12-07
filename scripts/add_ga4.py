@@ -43,7 +43,11 @@ def inject_html(p):
 
 def main():
     count = 0
-    pages = list(ROOT.glob("*.html")) + list((ROOT / "bus-time-table").glob("*.html"))
+    pages = (
+        list(ROOT.glob("*.html"))
+        + list((ROOT / "bus-time-table").glob("*.html"))
+        + list((ROOT / "via").glob("*.html"))
+    )
     for p in pages:
         try:
             if inject_html(p):

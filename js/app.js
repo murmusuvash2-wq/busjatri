@@ -93,7 +93,12 @@ async function loadData() {
     TOP_ROUTES = home.top || [];
     BUSES = {}; ROUTES = {}; STOPS = {};
     window.addEventListener('hashchange', render);
-    render();
+    if (typeof window !== 'undefined' && window.__bjPendingSearch) {
+      window.__bjPendingSearch = false;
+      doSearch();
+    } else {
+      render();
+    }
     var kicked = false;
     var kick = function () {
       if (kicked) return;
@@ -316,6 +321,10 @@ function doSearch() {
   const to = (document.getElementById('toInput')?.value || '').trim();
   const stop = (document.getElementById('stopInput')?.value || '').trim();
   if (!from && !to && !stop) {
+    document.querySelectorAll('.search-btn.is-busy').forEach(b => {
+      b.classList.remove('is-busy');
+      b.removeAttribute('aria-busy');
+    });
     const emptyBox = document.querySelector('.empty-search');
     const sb = document.querySelector('.search-box');
     const fi = document.getElementById('fromInput');
@@ -326,8 +335,10 @@ function doSearch() {
   }
   const emptyBox = document.querySelector('.empty-search');
   if (emptyBox) emptyBox.classList.remove('show');
-  const sbtn = document.querySelector('.search-btn');
-  if (sbtn) sbtn.classList.add('is-busy');
+  document.querySelectorAll('.search-btn').forEach(b => {
+    b.classList.add('is-busy');
+    b.setAttribute('aria-busy', 'true');
+  });
   bjSaveRecent(from, to, stop);
   const q = new URLSearchParams();
   if (from) q.set('from', from);
@@ -335,7 +346,11 @@ function doSearch() {
   if (stop) q.set('stop', stop);
   const targetHash = '#/search?' + q.toString();
   if (window.__BJ_SEARCH_CACHE) delete window.__BJ_SEARCH_CACHE[targetHash];
-  location.hash = targetHash;
+  if (location.hash === targetHash) {
+    render();
+  } else {
+    location.hash = targetHash;
+  }
 }
 
 function swapFromTo() {
@@ -603,19 +618,24 @@ async function render() {
     }
     try { await ensureFullData(); } catch (e) {}
   }
-  if (hash === '/' || hash === '') { document.title = 'BusJatri — West Bengal Bus Timetable | বাস যাত্রী'; renderHome(app); }
-  else if (hash.startsWith('/search')) renderSearch(app);
-  else if (hash.startsWith('/route/')) renderRoute(app, decodeURIComponent(hash.slice(7)));
-  else if (hash.startsWith('/bus/')) {
-    app.innerHTML = `<div class="container" style="padding:40px"><div class="loading">Loading bus details…</div></div>`;
-    try { await renderBus(app, decodeURIComponent(hash.slice(5))); } catch (e) { app.innerHTML = `<div class="container"><div class="error-panel"><p><strong>Could not load bus details.</strong><br>${esc(e.message)}</p></div></div>`; }
+  try {
+    if (hash === '/' || hash === '') { document.title = 'BusJatri — West Bengal Bus Timetable | বাস যাত্রী'; renderHome(app); }
+    else if (hash.startsWith('/search')) await renderSearch(app);
+    else if (hash.startsWith('/route/')) renderRoute(app, decodeURIComponent(hash.slice(7)));
+    else if (hash.startsWith('/bus/')) {
+      app.innerHTML = `<div class="container" style="padding:40px"><div class="loading">Loading bus details…</div></div>`;
+      try { await renderBus(app, decodeURIComponent(hash.slice(5))); } catch (e) { app.innerHTML = `<div class="container"><div class="error-panel"><p><strong>Could not load bus details.</strong><br>${esc(e.message)}</p></div></div>`; }
+    }
+    else if (hash.startsWith('/stop/')) renderStop(app, decodeURIComponent(hash.slice(6)));
+    else if (hash.startsWith('/place/')) renderPlace(app, decodeURIComponent(hash.slice(7)));
+    else if (hash.startsWith('/about')) renderAbout(app);
+    else renderHome(app);
+  } finally {
+    document.querySelectorAll('.search-btn.is-busy').forEach(b => {
+      b.classList.remove('is-busy');
+      b.removeAttribute('aria-busy');
+    });
   }
-  else if (hash.startsWith('/stop/')) renderStop(app, decodeURIComponent(hash.slice(6)));
-  else if (hash.startsWith('/place/')) renderPlace(app, decodeURIComponent(hash.slice(7)));
-  else if (hash.startsWith('/about')) renderAbout(app);
-  else renderHome(app);
-  const sbtnDone = document.querySelector('.search-btn.is-busy');
-  if (sbtnDone) sbtnDone.classList.remove('is-busy');
   window.scrollTo(0, 0);
   animateStats();
 }
@@ -821,7 +841,7 @@ function renderHome(el) {
           </div>
         </div>
         <div class="search-actions">
-          <button type="button" class="search-btn" onclick="doSearch()">${icon('search')} <span class="label-en">Search buses</span><span class="label-bn">খুঁজুন</span></button>
+          <button type="button" class="search-btn" onclick="doSearch()">${icon('search')}<span class="bj-btn-lbl"> <span class="label-en">Search buses</span><span class="label-bn">খুঁজুন</span></span><span class="bj-btn-busy"><span class="label-en">Searching…</span><span class="label-bn">খোঁজা হচ্ছে…</span></span></button>
           <a class="browse-btn" href="bus-time-table/"><span class="label-en">All timetables</span><span class="label-bn">সব টাইমটেবিল</span> →</a>
         </div>
       </div>
@@ -1313,37 +1333,27 @@ function renderStop(el, slugKey) {
 }
 
 function renderAbout(el) {
-  const sources = (DATA.meta && DATA.meta.sources) || ['bussathi.in', 'wbbus.in', 'wbbustime.in', 'WBTC', 'NBSTC'];
+  const sources = (DATA.meta && DATA.meta.sources) || ['SBSTC (govt)', 'WBTC (govt)', 'nbstc.in', 'wbbus.in', 'bussathi.in'];
+  const busesCount = (DATA.meta?.total_buses || 5831).toLocaleString('en-IN');
+  const routesCount = (DATA.meta?.total_routes || 3499).toLocaleString('en-IN');
   el.innerHTML = `
   <div class="container" style="padding-top:26px;padding-bottom:40px">
     <div class="back-btn" onclick="location.hash='#/'">${icon('chevronLeft')} <span class="label-en">Back</span><span class="label-bn">পিছনে</span></div>
     <div class="about-card">
-      <h3>${icon('bus')} About BusJatri</h3>
+      <h3>${icon('bus')} <span class="label-en">About BusJatri</span><span class="label-bn">BusJatri সম্পর্কে</span></h3>
       <p>
-        BusJatri is an independent, community-oriented bus timetable for West Bengal.
-        We aggregate publicly available route and timing data so travellers can find buses faster.
-        This is <strong>not</strong> an official government or corporation site.
+        <span class="label-en">BusJatri is an independent, community-built bus timetable for West Bengal (${busesCount}+ services across ${routesCount}+ routes). Not affiliated with any government or transport corporation.</span>
+        <span class="label-bn">BusJatri পশ্চিমবঙ্গের যাত্রীদের জন্য একটি বিনামূল্যের বাস টাইমটেবিল (${busesCount}+ বাস, ${routesCount}+ রুট)। এটি কোনো সরকারি বা পরিবহণ সংস্থার অফিসিয়াল সাইট নয়।</span>
       </p>
+      <p style="margin-top:10px"><a href="about" style="color:var(--amber-ink);font-weight:700"><span class="label-en">Read full About, Methodology &amp; Credits →</span><span class="label-bn">সম্পূর্ণ তথ্য, যাচাই পদ্ধতি ও কৃতজ্ঞতা দেখুন →</span></a></p>
     </div>
     <div class="about-card">
-      <h3>${icon('data')} Data Sources &amp; Credits</h3>
-      <p>
-        Timetable data is compiled from public sources. All credit belongs to the original platforms and transport corporations:
-      </p>
+      <h3>${icon('data')} <span class="label-en">Data Sources &amp; Credits</span><span class="label-bn">তথ্যসূত্র ও কৃতজ্ঞতা</span></h3>
       <div class="source-list">
         ${sources.map(s => `<span class="source-chip">${esc(s)}</span>`).join('')}
-        <span class="source-chip">SBSTC</span>
-        <span class="source-chip">Public sources</span>
       </div>
       <p style="margin-top:14px;font-size:13px">
-        Last updated: ${esc(DATA.meta?.last_updated || '—')} · Version ${esc(DATA.meta?.version || '2.0')}
-      </p>
-    </div>
-    <div class="about-card">
-      <h3>${icon('info')} Disclaimer</h3>
-      <p>
-        Timings can change. Always verify with the operator or depot before travelling.
-        BusJatri does not guarantee accuracy of schedules.
+        <span class="label-en">Last updated:</span><span class="label-bn">সর্বশেষ হালনাগাদ:</span> ${esc(DATA.meta?.last_updated || '—')} · <a href="about#credits" style="color:var(--amber-ink);font-weight:600"><span class="label-en">Full credits</span><span class="label-bn">সব কৃতজ্ঞতা</span></a>
       </p>
     </div>
   </div>`;

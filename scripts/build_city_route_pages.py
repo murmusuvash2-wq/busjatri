@@ -34,6 +34,23 @@ def header():
         '  </div>\n'
         '</header>')
 
+GA4_SNIPPET = (
+    '<!-- Google tag (gtag.js) - GA4 -->\n'
+    '<script async src="https://www.googletagmanager.com/gtag/js?id=G-L4E3D1YX9X"></script>\n'
+    '<script>\n'
+    '  window.dataLayer = window.dataLayer || [];\n'
+    '  function gtag(){dataLayer.push(arguments);}\n'
+    '  try{\n'
+    "    var _c=localStorage.getItem('bj-consent');\n"
+    "    gtag('consent','default',{analytics_storage:_c==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});\n"
+    "    if(_c==='rejected')window['ga-disable-G-L4E3D1YX9X']=true;\n"
+    '  }catch(e){}\n'
+    "  gtag('js', new Date());\n"
+    "  gtag('config', 'G-L4E3D1YX9X');\n"
+    '</script>'
+)
+
+
 def shell(title, desc, canonical, body, jsonld, robots=None):
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False, separators=(",", ":"))}</script>' if jsonld else ''
     rob = f'<meta name="robots" content="{robots}">' if robots else ''
@@ -42,13 +59,14 @@ def shell(title, desc, canonical, body, jsonld, robots=None):
 <meta property="og:type" content="article"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:site_name" content="BusJatri"><meta property="og:image" content="{BASE}/og-image.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="theme-color" content="#b8791f">
 <link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../css/seo.css?v=city20261006"><link rel="stylesheet" href="../css/extras.css"><link rel="stylesheet" href="../css/cstc-city.css?v=city20261006">
-{CSS}{ld}</head><body>{header()}<main class="container seo-main">{body}</main>
+{CSS}{ld}{GA4_SNIPPET}</head><body>{header()}<main class="container seo-main">{body}</main>
 {footer_html("../")}
 <script defer src="../js/hdr.js?v=hdrunify20261005d"></script><script defer src="../js/lang.js?v=lang20261005c"></script>
 <script>function bjTheme(){{var d=document.body.classList.toggle('dark');try{{localStorage.setItem('seo-theme',d?'dark':'light')}}catch(e){{}}document.getElementById('themeBtn').textContent=d?'☀':'☾'}}
-try{{if(localStorage.getItem('seo-theme')==='dark')document.body.classList.add('dark')}}catch(e){{}}
+try{{if(localStorage.getItem('seo-theme')==='dark'||localStorage.getItem('bj-theme')==='dark')document.body.classList.add('dark')}}catch(e){{}}
 function sw(i,b){{document.querySelectorAll('.dswitch button').forEach(function(x){{x.classList.remove('on')}});b.classList.add('on');document.querySelectorAll('.dpanel').forEach(function(p){{p.classList.toggle('on',+p.dataset.dir===i)}});}}
 function pick(el){{var o=el.classList.contains('open');document.querySelectorAll('.trip.open').forEach(function(t){{t.classList.remove('open')}});if(!o)el.classList.add('open');}}</script>
+<script defer src="/js/cookie-consent.js"></script>
 </body></html>'''
 
 def popular_html(others):

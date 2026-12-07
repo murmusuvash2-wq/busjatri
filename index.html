@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://www.googletagmanager.com" />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Bengali:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Bengali:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="css/app.bundle.css?v=76229fde" />
+  <link rel="stylesheet" href="css/app.bundle.css?v=757299ec" />
 <!-- Google tag (gtag.js) - GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L4E3D1YX9X"></script>
 <script>
@@ -147,11 +147,12 @@
             </div>
           </div>
           <div class="search-actions">
-            <button type="button" class="search-btn" onclick="if(window.doSearch)doSearch()"><svg class="icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.3-4.3"/></svg> <span class="label-en">Search buses</span><span class="label-bn">খুঁজুন</span></button>
+            <button type="button" class="search-btn" onclick="if(window.doSearch){doSearch();}else{this.classList.add('is-busy');this.setAttribute('aria-busy','true');window.__bjPendingSearch=true;}"><svg class="icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.3-4.3"/></svg><span class="bj-btn-lbl"> <span class="label-en">Search buses</span><span class="label-bn">খুঁজুন</span></span><span class="bj-btn-busy"><span class="label-en">Searching…</span><span class="label-bn">খোঁজা হচ্ছে…</span></span></button>
             <a class="browse-btn" href="bus-time-table/"><span class="label-en">All timetables</span><span class="label-bn">সব টাইমটেবিল</span> &rarr;</a>
           </div>
         </div>
         <div id="bjRecentWrap" class="bj-recent-wrap" style="display:none"></div>
+        <div class="empty-search"><p><svg class="icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.3-4.3"/></svg> <span class="label-en">Fill <strong>From</strong> + <strong>To</strong> for routes, or just a <strong>Stoppage</strong> to see every bus that halts there.</span><span class="label-bn"><strong>কোথা থেকে</strong> ও <strong>কোথায়</strong> লিখুন, অথবা শুধু একটি <strong>স্টপেজ</strong> লিখলে সেখানে থামা সব বাস দেখা যাবে।</span></p></div>
         <div class="stats-inline stats-strip" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.12));border-radius:12px;padding:9px 4px;margin:14px auto 0;max-width:460px;box-shadow:0 1px 4px rgba(0,0,0,.03);text-align:center;align-items:center">
           <div class="stat-col" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 2px">
             <div class="stat-num" style="font-family:var(--font-mono,monospace);font-size:15px;font-weight:700;color:var(--amber-ink,#6b4610);line-height:1.2;white-space:nowrap">5,831+</div>
@@ -228,7 +229,7 @@
       </div>
     </div>
   </footer>
-  <script defer src="js/app.bundle.js?v=281394b4"></script>
+  <script defer src="js/app.bundle.js?v=3f297629"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {

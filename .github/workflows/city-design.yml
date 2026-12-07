@@ -33,6 +33,13 @@ jobs:
       - name: Patch hub (remove list + CSTC panel)
         run: python3 scripts/patch_city_hub.py
 
+      - name: Keep GA4, cookie consent, clean URLs & asset hashes synced
+        run: |
+          python3 scripts/add_ga4.py
+          python3 scripts/add_consent_banner.py --write
+          python3 scripts/fix_clean_urls.py
+          python3 scripts/bump_asset_versions.py
+
       - name: Validate
         run: |
           test $(ls bus-time-table/*.html | wc -l) -gt 1500

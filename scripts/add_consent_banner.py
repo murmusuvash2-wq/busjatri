@@ -11,7 +11,7 @@ for f in glob.glob("**/*.html", recursive=True):
     if f.startswith(".git/"):
         continue
     s = open(f, encoding="utf-8", errors="ignore").read()
-    if "cookie-consent.js" in s or "</body>" not in s:
+    if "cookie-consent.js" in s or "app.bundle.js" in s or "</body>" not in s:
         continue
     s2 = s.replace("</body>", TAG + "</body>", 1)
     changed += 1
