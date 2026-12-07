@@ -26,6 +26,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from components.header import header_html
+
+CANONICAL_HEADER = header_html()
 
 MOON = ('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" '
         'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
@@ -131,71 +135,31 @@ def process(path: Path) -> str:
             path.write_text(html, encoding='utf-8')
         return 'no-header'
     header = m.group(0)
-    if 'bj-nav' in header:
-        # Upgrade legacy 30px header controls to unified 38px tap targets.
-        upgraded = header.replace(
-            'padding:3px 10px;font-weight:700;font-size:12px;',
-            'padding:6px 12px;min-height:38px;font-weight:700;font-size:12.5px;',
-        ).replace(
-            'width:30px;height:30px;border-radius:50%;',
-            'width:38px;height:38px;border-radius:50%;',
-        )
-        if upgraded != header:
-            html = html[:m.start()] + upgraded + html[m.end():]
-            path.write_text(html, encoding='utf-8')
-            return 'upgraded-38px'
-        if cleaned:
-            path.write_text(html, encoding='utf-8')
-            return 'cleaned'
-        return 'already'
+    new_header = CANONICAL_HEADER
+    changed = (header != new_header)
+    if changed:
+        html = html[:m.start()] + new_header + html[m.end():]
 
-    # 1. logo block (anchor or div with class="logo")
-    lm = re.search(r'<a[^>]*class="[^"]*\blogo\b[^"]*"[^>]*>.*?</a>', header, re.S) or \
-         re.search(r'<div[^>]*class="[^"]*\blogo\b[^"]*"[^>]*>.*?</div>', header, re.S)
-    if not lm:
-        return 'no-logo'
-    logo = fix_logo_img(lm.group(0))
-
-    # 2. nav links = every <a> in the header except the logo one
-    rest = header.replace(lm.group(0), '')
-    links = re.findall(r'<a\b[^>]*>.*?</a>', rest, re.S)
-    # normalise each link's style so it looks the same regardless of page CSS
-    norm = []
-    for a in links:
-        a = re.sub(r'<a\b([^>]*)>', lambda mm: '<a' + re.sub(r'\s*style="[^"]*"', '', mm.group(1)) + f' style="{LINK_STYLE}">', a, count=1)
-        a = re.sub(r'\s+', ' ', a).strip()
-        norm.append(a)
-    links_html = '\n      '.join(norm)
-
-    # 3. rebuild the header
-    new_header = (
-        '<header class="header">\n'
-        '  <div class="container header-inner" style="display:flex;flex-wrap:wrap;align-items:center;'
-        'justify-content:space-between;gap:8px">\n'
-        f'    {logo}\n'
-        f'    {canonical_controls(links_html)}\n'
-        '  </div>\n'
-        '</header>'
-    )
-    html = html[:m.start()] + new_header + html[m.end():]
-
-    # 4. single controller, once per page
-    if 'js/hdr.js' not in html:
+    # single controller, once per page (SPA uses app.bundle.js which includes hdr.js)
+    if 'js/hdr.js' not in html and 'app.bundle.js' not in html:
         prefix = '../' if path.parent != ROOT else ''
-        tag = f'<script src="{prefix}js/hdr.js?v=hdrunify20261002"></script>'
+        tag = f'<script defer src="{prefix}js/hdr.js"></script>'
         if '</body>' in html:
             html = html.replace('</body>', f'{tag}\n</body>', 1)
         else:
             html += '\n' + tag
+        changed = True
 
-    path.write_text(html, encoding='utf-8')
-    return 'patched'
+    if changed or cleaned:
+        path.write_text(html, encoding='utf-8')
+        return 'patched'
+    return 'already'
 
 
 def main():
     stats = {}
     for p in sorted(ROOT.rglob('*.html')):
-        if any(part in {'.git', 'node_modules'} for part in p.parts):
+        if any(part in {'.git', 'node_modules'} for part in p.parts) or p.name == 'admin.html':
             continue
         r = process(p)
         stats[r] = stats.get(r, 0) + 1

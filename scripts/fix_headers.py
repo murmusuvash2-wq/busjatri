@@ -22,14 +22,8 @@ def _text(html):
 
 
 def fix_header(h):
-    # 1. drop nav links whose visible text is Home / Routes
-    def repl_a(m):
-        t = _text(m.group(0))
-        return '' if any(d in t for d in DROP) else m.group(0)
-    h = A_TAG.sub(repl_a, h)
-    # 2. drop the duplicate theme button
-    h = BTN.sub('', h)
-    return h
+    # drop only the legacy duplicate theme button; nav links stay unified via components/header.py
+    return BTN.sub('', h)
 
 
 def main():
