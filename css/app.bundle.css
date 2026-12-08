@@ -806,6 +806,33 @@ html,body{max-width:100%;overflow-x:clip}
 .place-card {
   padding: 13px 13px;
 }
+.place-card.place-card--img {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+a.place-card.place-card--img { display: flex; }
+.place-card--img > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--surface-2, #f6f0e2);
+  transition: transform .28s ease;
+}
+.place-card--img:hover > img { transform: scale(1.04); }
+.place-card-body {
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+.place-card--img .place-tag { margin-top: 3px; }
+[data-theme="dark"] .place-card--img > img { filter: brightness(.92) contrast(1.03); }
+@media (prefers-reduced-motion: reduce) { .place-card--img > img { transition: none !important; } .place-card--img:hover > img { transform: none; } }
 .place-card .icon-badge { width: 34px; height: 34px; margin-bottom: 8px; }
 .place-cards::-webkit-scrollbar { height: 6px; }
 .place-cards::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 99px; }
@@ -1254,6 +1281,8 @@ a.place-card{display:block}
   .route-chip .rcnt{margin-left:auto}
   .place-cards{gap:8px;padding-bottom:8px}
   .place-card{min-height:120px;padding:11px}
+  .place-card.place-card--img{min-height:0;padding:0}
+  .place-card-body{padding:9px 10px 10px}
 
   .bus-list{gap:8px}
   .bus-card{border-radius:13px}

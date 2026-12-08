@@ -778,18 +778,23 @@ function computePopularRoutes() {
 /* SEO/via pages that exist as real files (homepage chips/cards link to these) */
 const __BJ_SEO_SLUGS = new Set(['cooch-behar-to-siliguri', 'durgapur-to-karunamoyee', 'kolkata-to-haldia', 'burdwan-to-kolkata', 'durgapur-to-esplanade', 'burdwan-to-karunamoyee', 'kolkata-to-durgapur', 'kolkata-to-asansol', 'durgapur-to-kolkata', 'asansol-to-kolkata']);
 const __BJ_VIA_SLUGS = new Set(['digha', 'mukutmanipur', 'bishnupur', 'jhargram', 'purulia', 'tarapith', 'mayapur', 'bolpur', 'kolkata', 'mandarmani', 'bankura', 'darjeeling']);
+const __BJ_PLACE_IMAGES = new Set(['digha', 'mukutmanipur', 'bishnupur', 'jhargram', 'purulia', 'tarapith', 'mayapur', 'bolpur', 'kolkata', 'mandarmani', 'bankura', 'darjeeling']);
 function renderHome(el) {
   const placeCards = POPULAR_PLACES.map((p, i) => {
     const iconName = PLACE_ICONS[p.name] || 'pin';
     const featured = FEATURED_PLACES.includes(p.name) ? ' featured' : '';
     const vslug = String(p.name).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-');
-    const cardInner = `<div class="icon-badge">${icon(iconName)}</div>
+    const hasImg = __BJ_PLACE_IMAGES.has(vslug);
+    const cardInner = hasImg
+      ? `<img src="img/places/${vslug}.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><div class="place-card-body"><div class="name">${esc(p.name)}</div><div class="place-tag">${esc(p.tag || 'Explore')}</div></div>`
+      : `<div class="icon-badge">${icon(iconName)}</div>
       <div class="name">${esc(p.name)}</div>
       <div class="place-tag">${esc(p.tag || 'Explore')}</div>`;
+    const cls = `place-card${featured}${hasImg ? ' place-card--img' : ''}`;
     /* 2026-09-28: real link to via/ page; click still opens the SPA place view. */
     return __BJ_VIA_SLUGS.has(vslug)
-      ? `<a class="place-card${featured}" style="--i:${i}" href="via/${vslug}" onclick="event.preventDefault();location.hash='#/place/${encodeURIComponent(p.name)}'">${cardInner}</a>`
-      : `<div class="place-card${featured}" style="--i:${i}" onclick="location.hash='#/place/${encodeURIComponent(p.name)}'">${cardInner}</div>`;
+      ? `<a class="${cls}" style="--i:${i}" href="via/${vslug}" onclick="event.preventDefault();location.hash='#/place/${encodeURIComponent(p.name)}'">${cardInner}</a>`
+      : `<div class="${cls}" style="--i:${i}" onclick="location.hash='#/place/${encodeURIComponent(p.name)}'">${cardInner}</div>`;
   }).join('');
 
   const bjSlug = s => String(s).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-');
