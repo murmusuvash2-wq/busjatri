@@ -644666,6 +644666,879 @@
    "source": "calcutta-transport (Open GTFS/CSV)",
    "total_stoppages": 21,
    "detail_url": ""
+  },
+  {
+   "id": "nbstc-coochbehar-kolkata-5879",
+   "bus_name": "NBSTC Coochbehar-Kolkata",
+   "reg_no": "WB 63E 7307",
+   "operator": "NBSTC",
+   "bus_type": "Government",
+   "origin": "Coochbehar",
+   "destination": "Kolkata",
+   "departure_time": "3:00 PM",
+   "arrival_time": "",
+   "contact_number": "",
+   "depot_name": "Coochbehar",
+   "route": "Coochbehar - Siliguri - Malda - Kolkata",
+   "stoppages": [
+    {
+     "no": 1,
+     "name": "Coochbehar",
+     "up_time": "3:00 PM",
+     "down_time": ""
+    },
+    {
+     "no": 2,
+     "name": "Khagrabari Chowpathi",
+     "up_time": "",
+     "down_time": ""
+    },
+    {
+     "no": 3,
+     "name": "Pundibari",
+     "up_time": "",
+     "down_time": ""
+    },
+    {
+     "no": 4,
+     "name": "Ghoshkadanga",
+     "up_time": "",
+     "down_time": ""
+    },
+    {
+     "no": 5,
+     "name": "Falakata",
+     "up_time": "3:40 PM",
+     "down_time": ""
+    },
+    {
+     "no": 6,
+     "name": "Moranga Chowpathi",
+     "up_time": "",
+     "down_time": ""
+    },
+    {
+     "no": 7,
+     "name": "Dhupguri",
+     "up_time": "4:00 PM",
+     "down_time": ""
+    },
+    {
+     "no": 8,
+     "name": "Maynaguri Bypass",
+     "up_time": "",
+     "down_time": ""
+    },
+    {
+     "no": 9,
+     "name": "Goshala More",
+     "up_time": "4:30 PM",
+     "down_time": ""
+    },
+    {
+     "no": 10,
+     "name": "Fatapukur",
+     "up_time": "",
+     "down_time": ""
+    },
+    {
+     "no": 11,
+     "name": "Fulbari",
+     "up_time": "",
+     "down_time": ""
+    },
+    {
+     "no": 12,
+     "name": "Air View More",
+     "up_time": "",
+     "down_time": ""
+    },
+    {
+     "no": 13,
+     "name": "Siliguri",
+     "up_time": "6:50 PM",
+     "down_time": ""
+    },
+    {
+     "no": 14,
+     "name": "Islampur",
+     "up_time": "",
+     "down_time": ""
+    },
+    {
+     "no": 15,
+     "name": "Dalkhola",
+     "up_time": "",
+     "down_time": ""
+    },
+    {
+     "no": 16,
+     "name": "Raiganj",
+     "up_time": "",
+     "down_time": ""
+    },
+    {
+     "no": 17,
+     "name": "Gazole",
+     "up_time": "",
+     "down_time": ""
+    },
+    {
+     "no": 18,
+     "name": "Malda",
+     "up_time": "",
+     "down_time": ""
+    },
+    {
+     "no": 19,
+     "name": "Farakka",
+     "up_time": "",
+     "down_time": ""
+    },
+    {
+     "no": 20,
+     "name": "Omorpur",
+     "up_time": "",
+     "down_time": ""
+    },
+    {
+     "no": 21,
+     "name": "Morgram",
+     "up_time": "",
+     "down_time": ""
+    },
+    {
+     "no": 22,
+     "name": "Baharampur",
+     "up_time": "",
+     "down_time": ""
+    },
+    {
+     "no": 23,
+     "name": "Beldanga",
+     "up_time": "",
+     "down_time": ""
+    },
+    {
+     "no": 24,
+     "name": "Palashi",
+     "up_time": "",
+     "down_time": ""
+    },
+    {
+     "no": 25,
+     "name": "Debagram",
+     "up_time": "",
+     "down_time": ""
+    },
+    {
+     "no": 26,
+     "name": "Bethuadahari",
+     "up_time": "",
+     "down_time": ""
+    },
+    {
+     "no": 27,
+     "name": "Dhubulia",
+     "up_time": "",
+     "down_time": ""
+    },
+    {
+     "no": 28,
+     "name": "Krishnanagar",
+     "up_time": "",
+     "down_time": "10:20 PM"
+    },
+    {
+     "no": 29,
+     "name": "Santipur Bypass",
+     "up_time": "",
+     "down_time": ""
+    },
+    {
+     "no": 30,
+     "name": "Fulia",
+     "up_time": "",
+     "down_time": ""
+    },
+    {
+     "no": 31,
+     "name": "Ranaghat",
+     "up_time": "",
+     "down_time": ""
+    },
+    {
+     "no": 32,
+     "name": "Chakda",
+     "up_time": "",
+     "down_time": ""
+    },
+    {
+     "no": 33,
+     "name": "Kalyani More",
+     "up_time": "",
+     "down_time": ""
+    },
+    {
+     "no": 34,
+     "name": "Jaguli",
+     "up_time": "",
+     "down_time": ""
+    },
+    {
+     "no": 35,
+     "name": "Aowalsiddhi",
+     "up_time": "",
+     "down_time": ""
+    },
+    {
+     "no": 36,
+     "name": "Barasat",
+     "up_time": "",
+     "down_time": "8:05 PM"
+    },
+    {
+     "no": 37,
+     "name": "Madhyamgram",
+     "up_time": "",
+     "down_time": "7:55 PM"
+    },
+    {
+     "no": 38,
+     "name": "Airport",
+     "up_time": "",
+     "down_time": "7:35 PM"
+    },
+    {
+     "no": 39,
+     "name": "Kolkata (Dharmatala)",
+     "up_time": "",
+     "down_time": "6:50 PM"
+    }
+   ],
+   "source": "facebook (community report)",
+   "time_source": "facebook (community report)",
+   "total_stoppages": 39,
+   "detail_url": "",
+   "service_note": ""
+  },
+  {
+   "id": "joyveer-travel-with-smile-x-x-5880",
+   "bus_name": "JOYVEER জয়বীর (TRAVEL WITH SMILE",
+   "reg_no": "WB 37 G 5879",
+   "operator": "JOYVEER জয়বীর (TRAVEL WITH SMILE",
+   "bus_type": "Private - NON AC",
+   "origin": "বরাকর",
+   "destination": "বাঁকুড়া বাসস্ট্যান্ড",
+   "departure_time": "08:50",
+   "arrival_time": "12:20",
+   "contact_number": "Not Available !",
+   "depot_name": "",
+   "route": "বরাকর - বাঁকুড়া বাসস্ট্যান্ড",
+   "stoppages": [
+    {
+     "no": 1,
+     "name": "বরাকর",
+     "up_time": "08:50",
+     "down_time": ""
+    },
+    {
+     "no": 2,
+     "name": "আসানসোল",
+     "up_time": "09:35",
+     "down_time": "17:30"
+    },
+    {
+     "no": 3,
+     "name": "দুর্গাপুর স্টেশন",
+     "up_time": "10:55",
+     "down_time": "16:00"
+    },
+    {
+     "no": 4,
+     "name": "বাঁকুড়া বাসস্ট্যান্ড",
+     "up_time": "12:20",
+     "down_time": ""
+    },
+    {
+     "no": 5,
+     "name": "বাঁকুড়া",
+     "up_time": "",
+     "down_time": "14:25"
+    }
+   ],
+   "source": "facebook (community doc)",
+   "time_source": "facebook (community doc)",
+   "total_stoppages": 5,
+   "detail_url": "",
+   "service_note": ""
+  },
+  {
+   "id": "x-kalna-bus-stand-bolpur-jambuni-bus-stand-5881",
+   "bus_name": "মধুমীরা",
+   "reg_no": "WB 41 G 2955",
+   "operator": "মধুমীরা",
+   "bus_type": "Private - NON AC",
+   "origin": "Kalna Bus Stand",
+   "destination": "Bolpur Jambuni Bus Stand",
+   "departure_time": "05:20",
+   "arrival_time": "10:50",
+   "contact_number": "Not Available !",
+   "depot_name": "",
+   "route": "Kalna Bus Stand - Bolpur Jambuni Bus Stand",
+   "stoppages": [
+    {
+     "no": 1,
+     "name": "Kalna Bus Stand",
+     "up_time": "05:20",
+     "down_time": "17:20"
+    },
+    {
+     "no": 2,
+     "name": "Dhatrigram More",
+     "up_time": "05:35",
+     "down_time": "17:05"
+    },
+    {
+     "no": 3,
+     "name": "Kusumgram",
+     "up_time": "06:35",
+     "down_time": "16:05"
+    },
+    {
+     "no": 4,
+     "name": "Maldanga",
+     "up_time": "07:05",
+     "down_time": "15:30"
+    },
+    {
+     "no": 5,
+     "name": "Natunhat Bus Stand",
+     "up_time": "08:50",
+     "down_time": "13:50"
+    },
+    {
+     "no": 6,
+     "name": "Bolpur Jambuni Bus Stand",
+     "up_time": "10:50",
+     "down_time": "12:15"
+    }
+   ],
+   "source": "facebook (community doc)",
+   "time_source": "facebook (community doc)",
+   "total_stoppages": 6,
+   "detail_url": "",
+   "service_note": ""
+  },
+  {
+   "id": "x-bhedia-bus-stand-bardhaman-station-5882",
+   "bus_name": "অন্তরা তন্দ্রা",
+   "reg_no": "WB 41 D 3773",
+   "operator": "অন্তরা তন্দ্রা",
+   "bus_type": "Private - NON AC",
+   "origin": "Bhedia Bus Stand",
+   "destination": "Bardhaman Station",
+   "departure_time": "07:15",
+   "arrival_time": "10:15",
+   "contact_number": "Not Available !",
+   "depot_name": "",
+   "route": "Bhedia Bus Stand - Bardhaman Station",
+   "stoppages": [
+    {
+     "no": 1,
+     "name": "Bhedia Bus Stand",
+     "up_time": "07:15",
+     "down_time": "15:10"
+    },
+    {
+     "no": 2,
+     "name": "Kalidaha",
+     "up_time": "07:30",
+     "down_time": "14:55"
+    },
+    {
+     "no": 3,
+     "name": "Panduk",
+     "up_time": "07:45",
+     "down_time": "14:40"
+    },
+    {
+     "no": 4,
+     "name": "Morebandh",
+     "up_time": "07:55",
+     "down_time": "14:20"
+    },
+    {
+     "no": 5,
+     "name": "Ausgram",
+     "up_time": "08:20",
+     "down_time": "14:00"
+    },
+    {
+     "no": 6,
+     "name": "Guskara Bus Stand",
+     "up_time": "08:45",
+     "down_time": "13:30"
+    },
+    {
+     "no": 7,
+     "name": "Orgram",
+     "up_time": "09:20",
+     "down_time": "13:20"
+    },
+    {
+     "no": 8,
+     "name": "Kayrapur",
+     "up_time": "09:30",
+     "down_time": "13:00"
+    },
+    {
+     "no": 9,
+     "name": "Haldi",
+     "up_time": "09:40",
+     "down_time": "12:50"
+    },
+    {
+     "no": 10,
+     "name": "Bardhaman Nababhat Bus Stand",
+     "up_time": "10:00",
+     "down_time": "12:30"
+    },
+    {
+     "no": 11,
+     "name": "Bardhaman Station",
+     "up_time": "10:15",
+     "down_time": ""
+    }
+   ],
+   "source": "facebook (community doc)",
+   "time_source": "facebook (community doc)",
+   "total_stoppages": 11,
+   "detail_url": "",
+   "service_note": ""
+  },
+  {
+   "id": "x-x-x-5883",
+   "bus_name": "আপনজন",
+   "reg_no": "WB 23 C 8456",
+   "operator": "আপনজন",
+   "bus_type": "Private - NON AC",
+   "origin": "গুসকরা বাস স্ট্যান্ড",
+   "destination": "বেনাচিতি বাস স্ট্যান্ড",
+   "departure_time": "08:45",
+   "arrival_time": "11:15",
+   "contact_number": "Not Available !",
+   "depot_name": "",
+   "route": "গুসকরা বাস স্ট্যান্ড - বেনাচিতি বাস স্ট্যান্ড",
+   "stoppages": [
+    {
+     "no": 1,
+     "name": "গুসকরা বাস স্ট্যান্ড",
+     "up_time": "08:45",
+     "down_time": "16:45"
+    },
+    {
+     "no": 2,
+     "name": "আউশগ্রাম",
+     "up_time": "09:10",
+     "down_time": "16:20"
+    },
+    {
+     "no": 3,
+     "name": "বননবগ্রাম",
+     "up_time": "09:20",
+     "down_time": "16:10"
+    },
+    {
+     "no": 4,
+     "name": "ভাতকুন্ডা",
+     "up_time": "09:40",
+     "down_time": "15:50"
+    },
+    {
+     "no": 5,
+     "name": "ত্রিলোকচন্দ্রপুর",
+     "up_time": "10:05",
+     "down_time": "15:25"
+    },
+    {
+     "no": 6,
+     "name": "পানাগড় বাজার",
+     "up_time": "10:20",
+     "down_time": "15:00"
+    },
+    {
+     "no": 7,
+     "name": "দুর্গাপুর সিটি সেন্টার",
+     "up_time": "10:55",
+     "down_time": "14:25"
+    },
+    {
+     "no": 8,
+     "name": "বেনাচিতি বাস স্ট্যান্ড",
+     "up_time": "11:15",
+     "down_time": "14:10"
+    }
+   ],
+   "source": "facebook (community doc)",
+   "time_source": "facebook (community doc)",
+   "total_stoppages": 8,
+   "detail_url": "",
+   "service_note": ""
+  },
+  {
+   "id": "x-x-x-5884",
+   "bus_name": "জয় মা তারা",
+   "reg_no": "WB 39 A 9407",
+   "operator": "জয় মা তারা",
+   "bus_type": "Private - NON AC",
+   "origin": "করুই",
+   "destination": "বেনাচিতি (প্রান্তিকা) বাস স্ট্যান্ড",
+   "departure_time": "05:15",
+   "arrival_time": "09:50",
+   "contact_number": "Not Available !",
+   "depot_name": "",
+   "route": "করুই - বেনাচিতি (প্রান্তিকা) বাস স্ট্যান্ড",
+   "stoppages": [
+    {
+     "no": 1,
+     "name": "করুই",
+     "up_time": "05:15",
+     "down_time": "16:40"
+    },
+    {
+     "no": 2,
+     "name": "ক্ষীরগ্রাম",
+     "up_time": "05:35",
+     "down_time": "16:20"
+    },
+    {
+     "no": 3,
+     "name": "কৈচর",
+     "up_time": "05:45",
+     "down_time": "16:10"
+    },
+    {
+     "no": 4,
+     "name": "খুদরুন",
+     "up_time": "06:10",
+     "down_time": ""
+    },
+    {
+     "no": 5,
+     "name": "নতুনহাট বাস স্ট্যান্ড",
+     "up_time": "06:30",
+     "down_time": "15:30"
+    },
+    {
+     "no": 6,
+     "name": "গুসকরা বাস স্ট্যান্ড",
+     "up_time": "07:30",
+     "down_time": "13:50"
+    },
+    {
+     "no": 7,
+     "name": "মানকর হাটতলা মোড়",
+     "up_time": "08:24",
+     "down_time": "13:00"
+    },
+    {
+     "no": 8,
+     "name": "বুদবুদ বাজার",
+     "up_time": "08:39",
+     "down_time": "12:40"
+    },
+    {
+     "no": 9,
+     "name": "পানাগড় বাজার",
+     "up_time": "09:00",
+     "down_time": "12:20"
+    },
+    {
+     "no": 10,
+     "name": "দুর্গাপুর সিটি সেন্টার",
+     "up_time": "09:30",
+     "down_time": "11:45"
+    },
+    {
+     "no": 11,
+     "name": "বেনাচিতি (প্রান্তিকা) বাস স্ট্যান্ড",
+     "up_time": "09:50",
+     "down_time": "11:30"
+    }
+   ],
+   "source": "facebook (community doc)",
+   "time_source": "facebook (community doc)",
+   "total_stoppages": 11,
+   "detail_url": "",
+   "service_note": ""
+  },
+  {
+   "id": "x-x-x-5885",
+   "bus_name": "সোনার বাংলা",
+   "reg_no": "WB 41 D 2244",
+   "operator": "সোনার বাংলা",
+   "bus_type": "Private - NON AC",
+   "origin": "বলগোনা বাজার",
+   "destination": "বর্ধমান নবাবহাট বাস স্ট্যান্ড",
+   "departure_time": "07:10",
+   "arrival_time": "10:25",
+   "contact_number": "Not Available !",
+   "depot_name": "",
+   "route": "বলগোনা বাজার - বর্ধমান নবাবহাট বাস স্ট্যান্ড",
+   "stoppages": [
+    {
+     "no": 1,
+     "name": "বলগোনা বাজার",
+     "up_time": "07:10",
+     "down_time": "17:10"
+    },
+    {
+     "no": 2,
+     "name": "মু িপুর মোড়",
+     "up_time": "07:20",
+     "down_time": "16:50"
+    },
+    {
+     "no": 3,
+     "name": "গুসকরা বাস স্ট্যান্ড",
+     "up_time": "07:55",
+     "down_time": "16:00"
+    },
+    {
+     "no": 4,
+     "name": "মানকর হাটতলা মোড়",
+     "up_time": "09:00",
+     "down_time": "15:10"
+    },
+    {
+     "no": 5,
+     "name": "বুদবুদ বাজার",
+     "up_time": "09:15",
+     "down_time": "14:50"
+    },
+    {
+     "no": 6,
+     "name": "পারাজ মোড়",
+     "up_time": "09:40",
+     "down_time": ""
+    },
+    {
+     "no": 7,
+     "name": "গলসী বাজার",
+     "up_time": "10:00",
+     "down_time": "14:20"
+    },
+    {
+     "no": 8,
+     "name": "বর্ধমান নবাবহাট বাস স্ট্যান্ড",
+     "up_time": "10:25",
+     "down_time": "13:50"
+    }
+   ],
+   "source": "facebook (community doc)",
+   "time_source": "facebook (community doc)",
+   "total_stoppages": 8,
+   "detail_url": "",
+   "service_note": ""
+  },
+  {
+   "id": "x-x-x-5886",
+   "bus_name": "অভিষেক",
+   "reg_no": "WB 41 T 1448",
+   "operator": "অভিষেক",
+   "bus_type": "Private - NON AC",
+   "origin": "বেনাচিতি (প্রান্তিকা) বাস স্ট্যান্ড",
+   "destination": "কৃষ্ণনগর বাস স্ট্যান্ড",
+   "departure_time": "04:55",
+   "arrival_time": "09:40",
+   "contact_number": "Not Available !",
+   "depot_name": "",
+   "route": "বেনাচিতি (প্রান্তিকা) বাস স্ট্যান্ড - কৃষ্ণনগর বাস স্ট্যান্ড",
+   "stoppages": [
+    {
+     "no": 1,
+     "name": "বেনাচিতি (প্রান্তিকা) বাস স্ট্যান্ড",
+     "up_time": "04:55",
+     "down_time": "15:20"
+    },
+    {
+     "no": 2,
+     "name": "দুর্গাপুর সিটি সেন্টার",
+     "up_time": "05:10",
+     "down_time": "15:00"
+    },
+    {
+     "no": 3,
+     "name": "পানাগড় বাজার",
+     "up_time": "05:40",
+     "down_time": "14:30"
+    },
+    {
+     "no": 4,
+     "name": "বুদবুদ বাজার",
+     "up_time": "05:55",
+     "down_time": "02:10"
+    },
+    {
+     "no": 5,
+     "name": "গলসী বাজার",
+     "up_time": "06:15",
+     "down_time": "13:45"
+    },
+    {
+     "no": 6,
+     "name": "বর্ধমান নবাবহাট বাস স্ট্যান্ড",
+     "up_time": "06:40",
+     "down_time": "13:04"
+    },
+    {
+     "no": 7,
+     "name": "বর্ধমান স্টেশন মোড়",
+     "up_time": "07:00",
+     "down_time": ""
+    },
+    {
+     "no": 8,
+     "name": "সাতগেছিয়া বাজার",
+     "up_time": "08:00",
+     "down_time": "12:00"
+    },
+    {
+     "no": 9,
+     "name": "ধাত্রীগ্রাম (নবদ্বীপ মোড়)",
+     "up_time": "08:30",
+     "down_time": "11:20"
+    },
+    {
+     "no": 10,
+     "name": "নবদ্বীপ রেলগেট",
+     "up_time": "09:00",
+     "down_time": "10:50"
+    },
+    {
+     "no": 11,
+     "name": "কৃষ্ণনগর বাস স্ট্যান্ড",
+     "up_time": "09:40",
+     "down_time": "10:04"
+    },
+    {
+     "no": 12,
+     "name": "বর্ধমান রেল স্টেশন মোড়",
+     "up_time": "",
+     "down_time": "12:50"
+    }
+   ],
+   "source": "facebook (community doc)",
+   "time_source": "facebook (community doc)",
+   "total_stoppages": 12,
+   "detail_url": "",
+   "service_note": ""
+  },
+  {
+   "id": "sweety-x-x-5887",
+   "bus_name": "SWEETY",
+   "reg_no": "WB 41 J 6659",
+   "operator": "SWEETY",
+   "bus_type": "Private - NON AC",
+   "origin": "ভেদিয়া বাস স্ট্যান্ড",
+   "destination": "গুসকরা বাস স্ট্যান্ড",
+   "departure_time": "06:00",
+   "arrival_time": "10:10",
+   "contact_number": "Not Available !",
+   "depot_name": "",
+   "route": "ভেদিয়া বাস স্ট্যান্ড - গুসকরা বাস স্ট্যান্ড",
+   "stoppages": [
+    {
+     "no": 1,
+     "name": "ভেদিয়া বাস স্ট্যান্ড",
+     "up_time": "06:00",
+     "down_time": "17:10"
+    },
+    {
+     "no": 2,
+     "name": "কালিদহ",
+     "up_time": "06:15",
+     "down_time": "16:55"
+    },
+    {
+     "no": 3,
+     "name": "পান্ডুক ডাঙ্গা",
+     "up_time": "06:30",
+     "down_time": "16:40"
+    },
+    {
+     "no": 4,
+     "name": "মোড়বাঁধ",
+     "up_time": "06:40",
+     "down_time": "16:30"
+    },
+    {
+     "no": 5,
+     "name": "ভাতকুন্ডা",
+     "up_time": "07:10",
+     "down_time": "16:05"
+    },
+    {
+     "no": 6,
+     "name": "মানকর হাটতলা মোড়",
+     "up_time": "07:30",
+     "down_time": "15:35"
+    },
+    {
+     "no": 7,
+     "name": "বুদবুদ বাজার",
+     "up_time": "07:45",
+     "down_time": "15:10"
+    },
+    {
+     "no": 8,
+     "name": "পারাজ মোড়",
+     "up_time": "08:15",
+     "down_time": "14:50"
+    },
+    {
+     "no": 9,
+     "name": "গলসী বাজার",
+     "up_time": "08:35",
+     "down_time": "14:30"
+    },
+    {
+     "no": 10,
+     "name": "বর্ধমান নবাবহাট বাস স্ট্যান্ড",
+     "up_time": "09:00",
+     "down_time": "12:10"
+    },
+    {
+     "no": 11,
+     "name": "হলদি",
+     "up_time": "09:30",
+     "down_time": "11:50"
+    },
+    {
+     "no": 12,
+     "name": "কয়রাপুর",
+     "up_time": "09:40",
+     "down_time": "11:40"
+    },
+    {
+     "no": 13,
+     "name": "ওড়গ্রাম",
+     "up_time": "09:55",
+     "down_time": "11:25"
+    },
+    {
+     "no": 14,
+     "name": "গুসকরা বাস স্ট্যান্ড",
+     "up_time": "10:10",
+     "down_time": "11:10"
+    }
+   ],
+   "source": "facebook (community doc)",
+   "time_source": "facebook (community doc)",
+   "total_stoppages": 14,
+   "detail_url": "",
+   "service_note": ""
   }
  ],
  "routes": {
@@ -759030,7 +759903,7 @@
   }
  },
  "meta": {
-  "total_buses": 5878,
+  "total_buses": 5887,
   "total_routes": 3520,
   "total_stops": 6048,
   "version": "3.0.0",
