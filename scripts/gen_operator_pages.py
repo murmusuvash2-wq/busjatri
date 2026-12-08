@@ -1,672 +1,788 @@
 #!/usr/bin/env python3
-"""Generate operator/brand pages (SBSTC, NBSTC, WBTC, Shyamoli Paribahan,
-Volvo AC buses) under bus-time-table/ — same design language as the place
-pages — and register them in sitemap.xml. Idempotent: pages are regenerated,
-sitemap edits are guarded. The Operators chip row was REMOVED from the
-timetable index on user request (operators stay reachable from the home
-page); update_tti() now strips it if present.
-Run with no arguments (called from finalize_pages.py).
+"""Generate unified, bilingual, content-rich operator & service pages under bus-time-table/:
+  - sbstc-buses
+  - nbstc-buses
+  - wbtc-buses
+  - shyamoli-paribahan-buses
+  - volvo-ac-buses
+
+Features unified across all 5 pages:
+  - Canonical header & footer, dark-mode + EN/BN toggle CSS (.only-en / .only-bn)
+  - On-page instant search with From/To autocomplete, Date & Hour filters (#bjOpResults)
+  - Scheduled Depot Departure Board (#bjLive) with compact indexed JSON payload
+  - Top 18 Popular Routes + Top 40 Destinations (linking to buses-from-<hub> when available)
+  - 3 unique researched bilingual editorial sections + relevant /guides/ Stand Guide links
+  - 7 tailored bilingual FAQs + single-language FAQPage & BreadcrumbList schema
 """
-import json, re
-import sys as _sys, os as _os
-_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
-from components.footer import footer_html
-from pathlib import Path
+
 from collections import Counter
+import json
+import os
+from pathlib import Path
+import re
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ROOT / 'bus-time-table'
-DATA = json.loads((ROOT / 'data' / 'busjatri_data.json').read_text(encoding='utf-8'))
-BASE = 'https://busjatri.in'
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
+
+from components.footer import footer_html
+from components.header import header_html
+from content.route_content import bn_num, bn_place
+
+PAGES = ROOT / "bus-time-table"
+DATA = json.loads((ROOT / "data" / "busjatri_data.json").read_text(encoding="utf-8"))
+BASE = "https://busjatri.in"
+
 
 def slug(s):
-    return re.sub(r'[^a-z0-9]+', '-', (s or '').lower()).strip('-')
+    return re.sub(r"[^a-z0-9]+", "-", (s or "").lower()).strip("-")
 
-AMP = chr(38)
+
 def esc(s):
-    return (s or '').replace(AMP, AMP + 'amp;').replace('<', AMP + 'lt;').replace('>', AMP + 'gt;').replace('"', AMP + 'quot;')
+    return (
+        str(s or "")
+        .replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
+    )
+
+
+def _trim_desc(txt, limit=155):
+    txt = " ".join(str(txt or "").split())
+    if len(txt) <= limit:
+        return txt
+    cut = txt[:limit].rsplit(" ", 1)[0].rstrip(" ,;:-")
+    return (cut + ".") if cut and not cut.endswith((".", "!", "?")) else (cut or txt[:limit])
+
 
 def src(b):
-    return (b.get('source') or '').lower()
+    return (b.get("source") or "").lower()
+
 
 def btype(b):
-    return (b.get('bus_type') or '')
-
-def is_sbstc(b):
-    return 'sbstc' in src(b) or 'SBSTC' in btype(b) or _op(b) == 'sbstc'
+    return b.get("bus_type") or ""
 
 
 def _op(b):
-    return (b.get('operator') or '').strip().lower()
+    return (b.get("operator") or "").strip().lower()
+
+
+def is_sbstc(b):
+    return "sbstc" in src(b) or "sbstc" in btype(b).lower() or _op(b) == "sbstc"
+
 
 def is_nbstc(b):
-    return 'nbstc' in src(b) or _op(b) == 'nbstc'
+    return "nbstc" in src(b) or _op(b) == "nbstc"
+
 
 def is_wbtc(b):
-    return 'wbtc' in src(b) or _op(b) == 'wbtc'
+    return "wbtc" in src(b) or _op(b) == "wbtc"
+
 
 def is_shyamoli(b):
-    return 'shyamoli' in src(b) or 'shyamoli' in (b.get('bus_name') or '').lower() or _op(b) == 'shyamoli paribahan'
+    return (
+        "shyamoli" in src(b)
+        or "shyamoli" in (b.get("bus_name") or "").lower()
+        or _op(b) == "shyamoli paribahan"
+    )
+
 
 def is_volvo_ac(b):
-    t = btype(b)
-    return 'AC' in t and 'NON' not in t.upper()
-
-OPS_INFO = {'sbstc-buses': ('government (South Bengal State Transport Corporation)', 'সরকারি — দক্ষিণবঙ্গ রাজ্য পরিবহণ সংস্থা'), 'nbstc-buses': ('government (North Bengal State Transport Corporation)', 'সরকারি — উত্তরবঙ্গ রাজ্য পরিবহণ সংস্থা'), 'wbtc-buses': ('government (West Bengal Transport Corporation)', 'সরকারি — পশ্চিমবঙ্গ পরিবহণ নিগম'), 'shyamoli-paribahan-buses': ('a private operator', 'একটি বেসরকারি পরিবহন সংস্থা'), 'volvo-ac-buses': ('AC coach services — both government and private operators run Volvo AC buses', 'এসি কোচ পরিষেবা — সরকারি ও বেসরকারি দুই ধরনের অপারেটরই ভলভো এসি বাস চালায়')}
-OFFICIAL = {'sbstc-buses': ('https://sbstconline.co.in/reservation-home', 'Book tickets on SBSTC official site', 'এসবিএসটিসি অফিসিয়াল সাইটে টিকিট বুক করুন', 'sbstconline.co.in'), 'nbstc-buses': ('https://nbstc.in/online-booking.php', 'Book tickets on NBSTC official site', 'এনবিএসটিসি অফিসিয়াল সাইটে টিকিট বুক করুন', 'nbstc.in'), 'wbtc-buses': ('https://www.wbtconline.in/', 'Book tickets on WBTC official site', 'ডব্লিউবিটিসি অফিসিয়াল সাইটে টিকিট বুক করুন', 'wbtconline.in'), 'shyamoli-paribahan-buses': ('https://www.shyamolibus.com/', 'Book tickets on Shyamoli official site', 'শ্যামলী অফিসিয়াল সাইটে টিকিট বুক করুন', 'shyamolibus.com'), 'volvo-ac-buses': ('https://www.redbus.in/', 'Check AC bus fares on redBus', 'রেডবাসে এসি বাসের ভাড়া দেখুন', None)}
-BN_SHORT = {'sbstc-buses': 'এসবিএসটিসি', 'nbstc-buses': 'এনবিএসটিসি', 'wbtc-buses': 'ডব্লিউবিটিসি', 'shyamoli-paribahan-buses': 'শ্যামলী', 'volvo-ac-buses': 'এসি ভলভো'}
+    t = btype(b).upper()
+    return "AC" in t and "NON" not in t
 
 
 OPERATORS = [
-    dict(stem='sbstc-buses', name='SBSTC', title='SBSTC Bus Timetable 2026 — Route List & Timings',
-         h1='SBSTC Buses', bn='দক্ষিণবঙ্গ রাজ্য পরিবহণ সংস্থার বাস',
-         desc='SBSTC bus timetable 2026: all listed routes with departure times, destinations and operators across West Bengal. Timings and stoppages on BusJatri.',
-         ogt='SBSTC Bus Timetable 2026 — Route List & Timings | BusJatri',
-         ogd='SBSTC bus timetable 2026: all listed routes with departure times, destinations and operators across West Bengal — Kolkata, Digha, Durgapur and more. Timings on BusJatri.',
-         intro='Explore listed SBSTC (South Bengal State Transport Corporation) bus services with routes, departure times and destinations.',
-         pred=is_sbstc, tag='Government'),
-    dict(stem='nbstc-buses', name='NBSTC', title='NBSTC Bus Timetable 2026 — Route List & Timings',
-         h1='NBSTC Buses', bn='উত্তরবঙ্গ রাজ্য পরিবহণ সংস্থার বাস',
-         desc='NBSTC bus timetable 2026: all listed routes with departure times, destinations and operators across North Bengal. Timings and stoppages on BusJatri.',
-         ogt='NBSTC Bus Timetable 2026 — Route List & Timings | BusJatri',
-         ogd='NBSTC bus timetable 2026: all listed routes with departure times, destinations and operators across North Bengal — Siliguri, Cooch Behar, Malda and more. Timings on BusJatri.',
-         intro='Explore listed NBSTC (North Bengal State Transport Corporation) bus services with routes, departure times and destinations.',
-         pred=is_nbstc, tag='Government'),
-    dict(stem='wbtc-buses', name='WBTC', title='WBTC Bus Timetable 2026 — Route List & Timings',
-         h1='WBTC Buses', bn='পশ্চিমবঙ্গ পরিবহণ নিগমের বাস',
-         desc='WBTC (CSTC) bus timetable 2026: all listed routes with departure times, destinations and operators across Kolkata and West Bengal. Timings on BusJatri.',
-         ogt='WBTC Bus Timetable 2026 — Route List & Timings | BusJatri',
-         ogd='WBTC (CSTC) bus timetable 2026: all listed routes with departure times, destinations and operators across Kolkata and West Bengal. Timings on BusJatri.',
-         intro='Explore listed WBTC / CSTC (Calcutta State Transport Corporation) bus services with routes, departure times and destinations.',
-         pred=is_wbtc, tag='Government'),
-    dict(stem='shyamoli-paribahan-buses', name='Shyamoli Paribahan', title='Shyamoli Paribahan Bus Timetable 2026 — Routes & Timings',
-         h1='Shyamoli Paribahan Buses', bn='শ্যামলী পরিবহনের বাস',
-         desc='Shyamoli Paribahan AC Volvo bus timetable 2026: all listed routes with departure times, destinations and operators. Timings and stoppages on BusJatri.',
-         ogt='Shyamoli Paribahan Bus Timetable 2026 — Routes & Timings | BusJatri',
-         ogd='Shyamoli Paribahan AC Volvo bus timetable 2026: all listed routes with departure times, destinations and operators. Timings and stoppages on BusJatri.',
-         intro='Explore listed Shyamoli Paribahan AC Volvo bus services with routes, departure times and destinations.',
-         pred=is_shyamoli, tag='Private'),
-    dict(stem='volvo-ac-buses', name='Volvo AC', title='Volvo AC Bus Timetable 2026 — Routes & Timings',
-         h1='Volvo AC Buses', bn='এসি ভলভো বাস',
-         desc='Volvo AC bus timetable 2026: all listed AC coach routes with departure times, destinations and operators across West Bengal. Timings on BusJatri.',
-         ogt='Volvo AC Bus Timetable 2026 — Routes & Timings | BusJatri',
-         ogd='Volvo AC bus timetable 2026: all listed AC coach routes with departure times, destinations and operators across West Bengal. Timings on BusJatri.',
-         intro='Explore every listed AC / Volvo bus service in West Bengal with routes, departure times and destinations.',
-         pred=is_volvo_ac, tag='AC'),
+    dict(
+        stem="sbstc-buses",
+        badge="SBSTC",
+        label_en="Buses",
+        label_bn="বাস",
+        name="SBSTC",
+        bn_short="এসবিএসটিসি",
+        title="SBSTC Bus Timetable 2026 — Route List & Timings",
+        h1_sub_en="South Bengal State Transport Corporation — routes, depots & schedules",
+        h1_sub_bn="দক্ষিণবঙ্গ রাষ্ট্রীয় পরিবহণ সংস্থা (SBSTC) — রুট, ডিপো ও সময়সূচি",
+        desc="SBSTC bus timetable 2026: 600+ South Bengal routes across Kolkata, Digha, Durgapur, Asansol, Bankura & Burdwan with timings and depot guides on BusJatri.",
+        ex_from="Kolkata",
+        ex_to="Digha",
+        pred=is_sbstc,
+        type_en="government (South Bengal State Transport Corporation)",
+        type_bn="সরকারি (দক্ষিণবঙ্গ রাষ্ট্রীয় পরিবহণ সংস্থা)",
+        book_url="https://sbstconline.co.in/reservation-home",
+        book_domain="sbstconline.co.in",
+        guides=[
+            ("../guides/esplanade-babughat-bus-stand-guide", "🏛️", "Esplanade & Babughat Boarding", "এসপ্ল্যানেড ও বাবুঘাট বোর্ডিং"),
+            ("../guides/karunamoyee-salt-lake-bus-stand-guide", "🚇", "Karunamoyee Hub Guide", "করুণাময়ী টার্মিনাস গাইড"),
+            ("../guides/durgapur-asansol-burdwan-gt-road-guide", "🏭", "Durgapur & Burdwan Depots", "দুর্গাপুর ও বর্ধমান ডিপো"),
+            ("../guides/bankura-gobindanagar-bus-stand-guide", "🚌", "Bankura Gobindanagar Stand", "বাঁকুড়া গোবিন্দনগর স্ট্যান্ড"),
+        ],
+        sections=[
+            (
+                "South Bengal Network & Key Operating Depots",
+                "দক্ষিণবঙ্গে SBSTC নেটওয়ার্ক ও প্রধান ডিপো",
+                "<strong>SBSTC (South Bengal State Transport Corporation)</strong> anchors daily public bus connectivity across Paschim/Purba Bardhaman, Bankura, Purulia, Jhargram, Paschim/Purba Medinipur, Birbhum and Kolkata. Major originating depots run from <strong>Durgapur (City Centre / Prantika)</strong>, <strong>Esplanade (Dharmatala)</strong>, <strong>Karunamoyee (Salt Lake)</strong>, <strong>Bankura (Gobindanagar)</strong>, <strong>Midnapore</strong>, <strong>Asansol</strong>, <strong>Burdwan</strong> and <strong>Digha</strong>.",
+                "<strong>SBSTC (সাউথ বেঙ্গল স্টেট ট্রান্সপোর্ট কর্পোরেশন)</strong> দক্ষিণবঙ্গের বর্ধমান, দুর্গাপুর, আসানসোল, বাঁকুড়া, পুরুলিয়া, ঝাড়গ্রাম, মেদিনীপুর, বীরভূম ও কলকাতার মধ্যে দৈনিক বাস পরিষেবা চালায়। প্রধান ডিপোগুলো হলো <strong>দুর্গাপুর সিটি সেন্টার</strong>, <strong>এসপ্ল্যানেড</strong>, <strong>করুণাময়ী</strong>, <strong>বাঁকুড়া গোবিন্দনগর</strong>, <strong>মেদিনীপুর</strong> ও <strong>দীঘা</strong>।",
+            ),
+            (
+                "Fleet Categories: Volvo AC, Non-AC Express & Local Stage Coaches",
+                "বাসের ধরন: ভলভো এসি, নন-এসি এক্সপ্রেস ও লোকাল বাস",
+                "Corridors like Kolkata–Digha, Kolkata–Durgapur–Asansol, and Karunamoyee–Burdwan feature limited-stop <strong>AC Volvo / AC Seater</strong> slots alongside frequent Non-AC Express services. Sub-divisional routes linking Haldia, Arambagh, Khatra, Jhargram, Tarapith and Suri primarily run Non-AC Express and Ordinary stage coaches with broader intermediate halts.",
+                "কলকাতা–দীঘা, কলকাতা–দুর্গাপুর এবং করুণাময়ী–বর্ধমানের মতো ব্যস্ত রুটে সীমিত স্টপের <strong>এসি ভলভো ও এসি সিটার</strong> চলে। অন্যদিকে হলদিয়া, আরামবাগ, খাতড়া, ঝাড়গ্রাম, সিউড়ি ও তারাপীঠ রুটে সাধারণ এক্সপ্রেস বাস বেশি চলাচল করে।",
+            ),
+            (
+                "Online Reservation vs Counter Ticketing & Luggage Tips",
+                "অনলাইন বুকিং বনাম কাউন্টার টিকিট ও লাগেজ নিয়ম",
+                "Reserved AC Volvos and major long-distance express departures from Esplanade, Karunamoyee and Durgapur can be booked ahead on <a href='https://sbstconline.co.in/reservation-home' target='_blank' rel='noopener'>sbstconline.co.in</a> or official depot booths. Ordinary and district-link SBSTC buses issue tickets onboard via uniformed conductors — reach boarding bays 15–20 minutes early on Friday evenings and weekends.",
+                "দূরপাল্লার এসি ভলভো ও এক্সপ্রেস বাসের অগ্রিম আসন <a href='https://sbstconline.co.in/reservation-home' target='_blank' rel='noopener'>sbstconline.co.in</a> বা ডিপো কাউন্টার থেকে বুক করা যায়। সাধারণ লোকাল এক্সপ্রেসে বাসের ভেতর কন্ডাক্টরের কাছ থেকেই টিকিট মেলে; ছুটির দিনে অন্তত ২০ মিনিট আগে পৌঁছান।",
+            ),
+        ],
+    ),
+    dict(
+        stem="nbstc-buses",
+        badge="NBSTC",
+        label_en="Buses",
+        label_bn="বাস",
+        name="NBSTC",
+        bn_short="এনবিএসটিসি",
+        title="NBSTC Bus Timetable 2026 — Route List & Timings",
+        h1_sub_en="North Bengal State Transport Corporation — Siliguri, Cooch Behar & Rocket buses",
+        h1_sub_bn="উত্তরবঙ্গ রাষ্ট্রীয় পরিবহণ সংস্থা (NBSTC) — শিলিগুড়ি, কোচবিহার ও রকেট বাস",
+        desc="NBSTC bus timetable 2026: 500+ North Bengal & Dooars schedules across Siliguri, Cooch Behar, Malda, Alipurduar, Balurghat & Kolkata Rocket services.",
+        ex_from="Cooch Behar",
+        ex_to="Siliguri",
+        pred=is_nbstc,
+        type_en="government (North Bengal State Transport Corporation)",
+        type_bn="সরকারি (উত্তরবঙ্গ রাষ্ট্রীয় পরিবহণ সংস্থা)",
+        book_url="https://nbstc.in/online-booking.php",
+        book_domain="nbstc.in",
+        guides=[
+            ("../guides/siliguri-tenzing-norgay-north-bengal-guide", "⛰️", "Siliguri TNCBT Hub Guide", "শিলিগুড়ি TNCBT গাইড"),
+            ("../guides/cooch-behar-alipurduar-dooars-bus-guide", "🐘", "Cooch Behar & Dooars Depots", "কোচবিহার ও আলিপুরদুয়ার ডিপো"),
+            ("../guides/malda-rathbari-gourkanya-bus-guide", "🥭", "Malda Gourkanya Terminus", "মালদা গৌড়কন্যা টার্মিনাস"),
+            ("../guides/sbstc-nbstc-wbtc-bus-booking-guide", "🎫", "WB Govt Bus Ticket Guide", "সরকারি বাস টিকিট গাইড"),
+        ],
+        sections=[
+            (
+                "North Bengal Backbone: Cooch Behar HQ to Malda & Kolkata",
+                "উত্তরবঙ্গের প্রাণকেন্দ্র: কোচবিহার থেকে শিলিগুড়ি, মালদা ও কলকাতা",
+                "<strong>NBSTC (North Bengal State Transport Corporation)</strong> operates the widest public timetable across Cooch Behar, Alipurduar, Jalpaiguri, Darjeeling foothills, Uttar/Dakshin Dinajpur and Malda. Its densest daytime corridors connect <strong>Cooch Behar, Mathabhanga, Dinhata and Balurghat</strong> straight into <strong>Siliguri Tenzing Norgay Bus Terminus (TNCBT)</strong> and Malda Gourkanya.",
+                "<strong>NBSTC (নর্থ বেঙ্গল স্টেট ট্রান্সপোর্ট কর্পোরেশন)</strong> কোচবিহার, আলিপুরদুয়ার, জলপাইগুড়ি, শিলিগুড়ি, উত্তর/দক্ষিণ দিনাজপুর ও মালদা জুড়ে সবচেয়ে বড় সরকারি নেটওয়ার্ক চালায়। কোচবিহার, মাথাভাঙ্গা ও বালুরঘাট থেকে শিলিগুড়ি TNCBT-র দিকে সারা দিন ঘন ঘন বাস ছাড়ে।",
+            ),
+            (
+                "Rocket Night Coaches, Dooars Express & Hill Connections",
+                "রকেট নাইট সার্ভিস, ডুয়ার্স এক্সপ্রেস ও পাহাড়ি সংযোগ",
+                "Overnight <strong>NBSTC Rocket</strong> and AC sleeper/semi-sleeper coaches bridge Cooch Behar, Siliguri, Balurghat and Raiganj with <strong>Kolkata Esplanade</strong> via NH-12 (Malda–Farakka–Berhampore). Inside the Dooars belt, buses traverse NH-17 tea gardens through Falakata, Dhupguri, Birpara and Hasimara, while hill buses link Siliguri with Darjeeling and Kalimpong.",
+                "রাতের <strong>NBSTC রকেট</strong> ও এসি বাস কোচবিহার, শিলিগুড়ি, বালুরঘাট ও রায়গঞ্জকে মালদা–ফারাক্কা হয়ে কলকাতা এসপ্ল্যানেডের সাথে যুক্ত করে। ডুয়ার্সে ফালাকাটা, ধূপগুড়ি, বীরপাড়া হয়ে এবং পাহাড়ে দার্জিলিং ও কালিম্পং রুটেও বাস চলে।",
+            ),
+            (
+                "Monsoon, Farakka Crossing & Booking Rules",
+                "বর্ষা, ফারাক্কা ট্রাফিক ও টিকিট বুকিং পরামর্শ",
+                "Advance reservations for long-distance NBSTC Rocket and AC coaches are available via <a href='https://nbstc.in/online-booking.php' target='_blank' rel='noopener'>nbstc.in</a> and depot counters at TNCBT Siliguri, Cooch Behar and Esplanade. Allow 30–60 minutes buffer during June–September Dooars monsoon spells or overnight Farakka Barrage freight queues.",
+                "দূরপাল্লার রকেট ও এসি বাসের টিকিট <a href='https://nbstc.in/online-booking.php' target='_blank' rel='noopener'>nbstc.in</a> বা TNCBT/কোচবিহার/এসপ্ল্যানেড ডিপো কাউন্টার থেকে অগ্রিম কাটা যায়। বর্ষাকালে ডুয়ার্স ও ফারাক্কা ব্যারাজে বাড়তি সময় হাতে নিয়ে যাত্রা করুন।",
+            ),
+        ],
+    ),
+    dict(
+        stem="wbtc-buses",
+        badge="WBTC",
+        label_en="Buses",
+        label_bn="বাস",
+        name="WBTC",
+        bn_short="ডব্লিউবিটিসি",
+        title="WBTC Bus Timetable 2026 — Route List & Timings",
+        h1_sub_en="West Bengal Transport Corporation (CSTC) — Kolkata AC, Airport & Intercity routes",
+        h1_sub_bn="পশ্চিমবঙ্গ পরিবহণ নিগম (WBTC / CSTC) — কলকাতা সিটি, এয়ারপোর্ট ও দূরপাল্লা",
+        desc="WBTC & CSTC bus timetable 2026: 1,300+ Kolkata city AC/VS shuttles, New Town electric buses & intercity Haldia, Digha, Mayapur timings on BusJatri.",
+        ex_from="Kolkata",
+        ex_to="Haldia",
+        pred=is_wbtc,
+        type_en="government (West Bengal Transport Corporation / CSTC)",
+        type_bn="সরকারি (পশ্চিমবঙ্গ পরিবহণ নিগম / CSTC)",
+        book_url="https://www.wbtconline.in/",
+        book_domain="wbtconline.in",
+        guides=[
+            ("../guides/airport-newtown-ac-shuttle-bus-guide", "✈️", "Airport & New Town AC Guide", "এয়ারপোর্ট ও নিউটাউন এসি গাইড"),
+            ("../guides/karunamoyee-salt-lake-bus-stand-guide", "🚇", "Karunamoyee Salt Lake Hub", "করুণাময়ী সল্টলেক হাব"),
+            ("../guides/howrah-santragachi-airport-bus-guide", "🚆", "Howrah & Santragachi Transfers", "হাওড়া ও সাঁতরাগাছি সংযোগ"),
+            ("../guides/esplanade-babughat-bus-stand-guide", "🏛️", "Esplanade & Babughat Guide", "এসপ্ল্যানেড ও বাবুঘাট গাইড"),
+        ],
+        sections=[
+            (
+                "Kolkata Metro Shuttles, Airport VS/AC & Intercity Network",
+                "কলকাতা এসি/ভিএস শাটল, এয়ারপোর্ট ও দূরপাল্লার রুট",
+                "<strong>WBTC (incorporating CSTC & CTC)</strong> operates both high-frequency Kolkata city transit and long-distance district routes. Inside Kolkata, electric AC, V-series, S-series and <strong>Airport VS shuttles</strong> link Howrah Station, Sealdah, Esplanade, Garia, Salt Lake Sector V and New Town. Beyond the city, intercity coaches serve <strong>Haldia, Digha, Mayapur, Purulia, Tarapith and Habra</strong>.",
+                "<strong>WBTC (CSTC সহ)</strong> কলকাতা শহরের ভেতরে এসি, ইলেকট্রিক, ভি/এস-সিরিজ ও <strong>এয়ারপোর্ট VS শাটল</strong> চালানোর পাশাপাশি হলদিয়া, দীঘা, মায়াপুর, পুরুলিয়া, তারাপীঠ ও হাবড়ার মতো দূরপাল্লার রুটেও সরকারি বাস পরিচালনা করে।",
+            ),
+            (
+                "Fixed Timetable vs Headway Frequency Explained",
+                "নির্দিষ্ট সময়সূচি বনাম নিয়মিত বিরতি (Frequency) নিয়ম",
+                "Over 800 WBTC intercity and scheduled city trips follow listed departure times, while core intra-city routes (such as AC-9, S-12, VS-2, E-series) run every <strong>10–25 minutes throughout daytime</strong> rather than at a single fixed clock slot — so bus rows without a static time run at regular headway.",
+                "দূরপাল্লা ও নির্দিষ্ট WBTC রুটের ছাড়ার সময় এখানে তালিকাভুক্ত রয়েছে। তবে কলকাতা শহরের ব্যস্ত সিটি রুটগুলো (AC-9, S-12, VS-2 ইত্যাদি) একটি নির্দিষ্ট সময়ের বদলে সারা দিন <strong>১০–২৫ মিনিট অন্তর</strong> চলাচল করে।",
+            ),
+            (
+                "City Onboarding vs Outstation Reservation",
+                "সিটি বাসের টিকিট বনাম দূরপাল্লার বুকিং",
+                "On all Kolkata intra-city WBTC/CSTC routes, buy paper or digital tickets directly from the conductor inside the bus (no advance reservation needed). For long-distance AC coaches (Digha, Purulia, Tarapith, Haldia), check seat availability on <a href='https://www.wbtconline.in/' target='_blank' rel='noopener'>wbtconline.in</a> or Esplanade/Karunamoyee counters.",
+                "কলকাতা সিটি রুটে অগ্রিম বুকিং লাগে না — বাসে উঠে কন্ডাক্টরের কাছ থেকেই টিকিট মিলবে। তবে দীঘা বা দূরপাল্লার এসি কোচের আসন <a href='https://www.wbtconline.in/' target='_blank' rel='noopener'>wbtconline.in</a> অথবা এসপ্ল্যানেড/করুণাময়ী কাউন্টার থেকে বুক করা যায়।",
+            ),
+        ],
+    ),
+    dict(
+        stem="shyamoli-paribahan-buses",
+        badge="Shyamoli",
+        label_en="Paribahan Buses",
+        label_bn="পরিবহন বাস",
+        name="Shyamoli Paribahan",
+        bn_short="শ্যামলী পরিবহন",
+        title="Shyamoli Paribahan Bus Timetable 2026 — Routes & Timings",
+        h1_sub_en="Shyamoli Paribahan AC Volvo & Sleeper coaches — Kolkata, Digha & Siliguri",
+        h1_sub_bn="শ্যামলী পরিবহন এসি ভলভো ও স্লিপার কোচ — কলকাতা, দীঘা ও শিলিগুড়ি রুট",
+        desc="Shyamoli Paribahan bus timetable 2026: 170+ AC Volvo, semi-sleeper & sleeper schedules across Kolkata, Digha, Siliguri, Durgapur & interstate hubs.",
+        ex_from="Kolkata",
+        ex_to="Digha",
+        pred=is_shyamoli,
+        type_en="a private intercity AC coach operator",
+        type_bn="একটি বেসরকারি এসি ইন্টারসিটি কোচ অপারেটর",
+        book_url="https://www.shyamolibus.com/",
+        book_domain="shyamolibus.com",
+        guides=[
+            ("../guides/esplanade-babughat-bus-stand-guide", "🏛️", "Esplanade & Babughat Boarding", "এসপ্ল্যানেড ও বাবুঘাট বোর্ডিং"),
+            ("../guides/kolkata-to-digha-bus-travel-guide", "🏖️", "Kolkata to Digha Coach Guide", "কলকাতা–দীঘা ভ্রমণ গাইড"),
+            ("../guides/siliguri-tenzing-norgay-north-bengal-guide", "⛰️", "Siliguri TNCBT Overnight Guide", "শিলিগুড়ি TNCBT ও রাতের বাস"),
+            ("../guides/durgapur-asansol-burdwan-gt-road-guide", "🏭", "Durgapur & GT Road Halts", "দুর্গাপুর ও জিটি রোড বিরতি"),
+        ],
+        sections=[
+            (
+                "Major Corridors: Coastal Digha, Siliguri & Interstate Links",
+                "প্রধান রুট: দীঘা, শিলিগুড়ি, দুর্গাপুর ও আন্তঃরাজ্য সংযোগ",
+                "<strong>Shyamoli Paribahan</strong> operates multi-axle AC Volvo, semi-sleeper and sleeper services linking Kolkata with weekend, commercial and interstate corridors — especially high-demand runs to <strong>Digha, Siliguri, Cooch Behar, Durgapur, Asansol, Malda and Puri/Ranchi</strong> alongside regional West Bengal express timings.",
+                "<strong>শ্যামলী পরিবহন</strong> মূলত মাল্টি-এক্সেল এসি ভলভো, সেমি-স্লিপার ও স্লিপার কোচ পরিচালনা করে। কলকাতা থেকে দীঘা, শিলিগুড়ি, কোচবিহার, দুর্গাপুর, আসানসোল, মালদা এবং পুরী/রাঁচির মতো আন্তঃরাজ্য রুটে এদের জনপ্রিয় পরিষেবা রয়েছে।",
+            ),
+            (
+                "Kolkata Boarding Bays: Esplanade, Babughat & Bypass Pickups",
+                "কলকাতায় বোর্ডিং পয়েন্ট: এসপ্ল্যানেড, বাবুঘাট ও বাইপাস",
+                "Verify your pickup point carefully on the booking slip: Southbound Digha/coastal and GT Road coaches frequently depart near <strong>Esplanade (Dharmatala)</strong> or <strong>Karunamoyee</strong>, while North Bengal & interstate night sleepers often stage from <strong>Babughat (Strand Road)</strong> with en-route pickups at Ultadanga, Airport Gate 1, Barasat or Dankuni.",
+                "টিকিটে বোর্ডিং পয়েন্ট ভালো করে দেখে নিন: দীঘা বা দুর্গাপুরের কোচ সাধারণত <strong>এসপ্ল্যানেড</strong> ও করুণাময়ী থেকে এবং উত্তরবঙ্গ ও আন্তঃরাজ্য নাইট স্লিপার <strong>বাবুঘাট (স্ট্র্যান্ড রোড)</strong> থেকে ছেড়ে উল্টোডাঙ্গা, এয়ারপোর্ট বা বারাসাতে যাত্রী তোলে।",
+            ),
+            (
+                "Advance Booking, Baggage & Reporting Time",
+                "অগ্রিম বুকিং, লাগেজ ও রিপোর্টিং নিয়ম",
+                "Because weekend Digha and festival Siliguri departures fill rapidly, reserve seats ahead on <a href='https://www.shyamolibus.com/' target='_blank' rel='noopener'>shyamolibus.com</a> or authorized booking counters. Arrive at least 25 minutes before departure for under-floor luggage tagging, and re-confirm exact pickup gate numbers on night routes.",
+                "সপ্তাহান্তে দীঘা বা শিলিগুড়ির সিট দ্রুত ভর্তি হয় — তাই <a href='https://www.shyamolibus.com/' target='_blank' rel='noopener'>shyamolibus.com</a> বা কাউন্টার থেকে আগে বুক করুন এবং অন্তত ২৫ মিনিট আগে বোর্ডিং পয়েন্টে পৌঁছান।",
+            ),
+        ],
+    ),
+    dict(
+        stem="volvo-ac-buses",
+        badge="Volvo AC",
+        label_en="Buses",
+        label_bn="এসি ভলভো বাস",
+        name="Volvo AC",
+        bn_short="এসি ভলভো",
+        title="Volvo & AC Bus Timetable 2026 — WB Routes & Timings",
+        h1_sub_en="Air-conditioned & Volvo coaches across West Bengal — SBSTC, WBTC, NBSTC & Private",
+        h1_sub_bn="পশ্চিমবঙ্গের সমস্ত এসি ও ভলভো বাস — SBSTC, WBTC, NBSTC ও বেসরকারি কোচ",
+        desc="Volvo & AC bus timetable 2026: 640+ air-conditioned routes across Kolkata, Digha, Siliguri, Durgapur, Haldia & Airport shuttles on BusJatri.",
+        ex_from="Kolkata",
+        ex_to="Durgapur",
+        pred=is_volvo_ac,
+        type_en="AC & Volvo coach services across both government (SBSTC/NBSTC/WBTC) and private operators",
+        type_bn="সরকারি (SBSTC, NBSTC, WBTC) ও বেসরকারি উভয় সংস্থার এসি ও ভলভো কোচ পরিষেবা",
+        book_url="https://sbstconline.co.in/reservation-home",
+        book_domain="sbstconline.co.in",
+        guides=[
+            ("../guides/sbstc-nbstc-wbtc-bus-booking-guide", "🎫", "Govt vs Private AC Guide", "সরকারি বনাম প্রাইভেট এসি গাইড"),
+            ("../guides/kolkata-to-digha-bus-travel-guide", "🏖️", "Kolkata to Digha AC Guide", "কলকাতা–দীঘা এসি বাস গাইড"),
+            ("../guides/siliguri-tenzing-norgay-north-bengal-guide", "⛰️", "Siliguri Overnight Volvo Guide", "শিলিগুড়ি নাইট ভলভো গাইড"),
+            ("../guides/airport-newtown-ac-shuttle-bus-guide", "✈️", "Airport & New Town AC Shuttles", "এয়ারপোর্ট ও নিউটাউন এসি বাস"),
+        ],
+        sections=[
+            (
+                "All AC Fleets Compared: Govt Volvo vs Private Sleeper vs City AC",
+                "সরকারি ভলভো বনাম প্রাইভেট স্লিপার বনাম সিটি এসি তুলনা",
+                "This service index brings together every listed air-conditioned coach in West Bengal — spanning <strong>WBTC Airport/New Town VS &amp; AC city shuttles</strong>, <strong>SBSTC &amp; NBSTC Volvo AC highway expresses</strong> (Digha, Durgapur, Asansol, Siliguri, Cooch Behar, Haldia), and <strong>private multi-axle AC sleepers</strong> like Shyamoli Paribahan.",
+                "এই তালিকায় পশ্চিমবঙ্গের সব ধরনের শীতাতপ নিয়ন্ত্রিত বাস একত্রিত করা হয়েছে — কলকাতার <strong>WBTC সিটি ও এয়ারপোর্ট এসি শাটল</strong> থেকে শুরু করে <strong>SBSTC/NBSTC ভলভো এক্সপ্রেস</strong> এবং <strong>শ্যামলীসহ বেসরকারি এসি স্লিপার</strong> কোচ।",
+            ),
+            (
+                "Key AC Highway Windows: Morning Expresses & Night Sleepers",
+                "এসি বাসের প্রধান সময়: সকালের এক্সপ্রেস ও রাতের স্লিপার",
+                "Short-to-medium AC corridors (Kolkata–Durgapur, Esplanade–Haldia, Esplanade–Digha, Burdwan–Karunamoyee) peak between <strong>5:30 AM and 10:30 AM</strong> with 3.5–5 hour runs. Long-haul North Bengal &amp; interstate AC Volvos and 2+1 sleepers depart Kolkata Esplanade/Babughat mainly between <strong>5:30 PM and 10:30 PM</strong>.",
+                "দুর্গাপুর, হলদিয়া, বর্ধমান ও দীঘার মতো মাঝারি দূরত্বের এসি বাস <strong>ভোর সাড়ে ৫টা থেকে সকাল সাড়ে ১০টার মধ্যে</strong> সবচেয়ে বেশি ছাড়ে। অন্যদিকে শিলিগুড়ি, মালদা ও কোচবিহারের নাইট এসি/স্লিপার কোচ সন্ধ্যা ৫:৩০ থেকে রাত ১০:৩০-এর মধ্যে ছাড়ে।",
+            ),
+            (
+                "Booking Tips, Seasonal Fares & Airport/City AC Boarding",
+                "বুকিং টিপস, মৌসুমী ভাড়া ও এসি বাস বোর্ডিং",
+                "Govt corporation AC Volvos (SBSTC/NBSTC/WBTC) run on fixed slab fares and book via <a href='https://sbstconline.co.in/reservation-home' target='_blank' rel='noopener'>sbstconline.co.in</a>, <a href='https://nbstc.in/online-booking.php' target='_blank' rel='noopener'>nbstc.in</a> or <a href='https://www.wbtconline.in/' target='_blank' rel='noopener'>wbtconline.in</a>, while private sleepers follow dynamic weekend pricing. For intra-city WBTC AC/VS routes, pay onboard directly.",
+                "সরকারি এসি ভলভো বাস নির্দিষ্ট ভাড়ায় চলে এবং সংশ্লিষ্ট সরকারি পোর্টালে বুক হয়; বেসরকারি এসি স্লিপারে ছুটি বা সাপ্তাহিক ভিড়ে ভাড়া পরিবর্তিত হতে পারে। কলকাতা সিটি এসি/ভিএস বাসে ভেতরেই কন্ডাক্টর টিকিট দেন।",
+            ),
+        ],
+    ),
 ]
 
-HEAD = '''<!DOCTYPE html>
+
+def _hour_options():
+    opts = ['<option value="any" selected>Any time</option>']
+    for h in range(24):
+        disp = f"{h % 12 or 12} {'PM' if h >= 12 else 'AM'}"
+        opts.append(f'<option value="{h}">{disp}</option>')
+    return "\n".join(opts)
+
+
+SHARED_CSS = (
+    "<style id=\"bjLangToggle\">"
+    ".label-bn{display:none!important}"
+    "body.lang-bn .label-en{display:none!important}"
+    "body.lang-bn .label-bn{display:inline!important}"
+    ".only-bn{display:none!important}"
+    ".only-en{display:block}"
+    "body.lang-bn .only-bn{display:block!important}"
+    "body.lang-bn .only-en{display:none!important}"
+    ".hero-badge{display:inline-flex;align-items:center;background:linear-gradient(135deg,#c98a2b,#a13b2e);color:#fffcf4;font-weight:800;letter-spacing:.08em;border-radius:14px;padding:6px 18px;font-size:.72em;box-shadow:0 3px 14px rgba(184,121,31,.4);text-transform:uppercase}"
+    ".bj-op-search{background:var(--surface,#fffcf4);border:1.5px solid var(--line,rgba(33,28,22,.15));border-radius:14px;padding:16px;margin:18px 0 14px;box-shadow:0 2px 12px rgba(33,28,22,.06)}"
+    ".bj-op-search .lb{font-size:11px;letter-spacing:.12em;font-weight:700;color:var(--amber-ink,#6b4610);text-transform:uppercase;margin-bottom:10px}"
+    ".bj-op-search .row{display:flex;gap:8px;align-items:stretch}"
+    ".bj-op-search input,.bj-op-search select{flex:1;min-width:0;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line,rgba(33,28,22,.18));background:var(--bg,#fbf7ee);color:var(--ink,#211c16);font:inherit;font-size:15px}"
+    ".bj-op-search input:focus,.bj-op-search select:focus{outline:none;border-color:var(--amber,#b8791f)}"
+    ".bj-op-search .swap{flex:none;width:42px;border-radius:10px;border:1.5px solid var(--line,rgba(33,28,22,.18));background:var(--surface,#fffcf4);font-size:16px;cursor:pointer;color:var(--amber-ink,#6b4610)}"
+    ".bj-dt-row{display:flex;gap:10px;margin-top:10px}"
+    ".bj-dt{flex:1;min-width:0}"
+    ".bj-dt label{display:block;font-size:11px;letter-spacing:.1em;font-weight:700;color:var(--amber-ink,#6b4610);text-transform:uppercase;margin-bottom:5px}"
+    ".bj-op-search .go{display:block;width:100%;margin-top:10px;background:var(--amber,#b8791f);color:#fffcf4;border:none;border-radius:11px;padding:13px;font:inherit;font-size:15px;font-weight:800;cursor:pointer}"
+    ".op-res-card{background:var(--surface,#fffcf4);border:1.5px solid var(--line,rgba(33,28,22,.15));border-radius:14px;padding:14px 16px;margin:12px 0 18px}"
+    ".op-res-h{font-size:13.5px;font-weight:800;color:var(--amber-ink,#6b4610);margin-bottom:8px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}"
+    ".op-res-row{display:flex;gap:10px;align-items:center;padding:9px 6px;border-top:1px dashed var(--line,rgba(33,28,22,.12));cursor:pointer}"
+    ".op-res-row:hover{background:var(--amber-soft,rgba(184,121,31,.12))}"
+    ".op-res-row .t{font-family:var(--font-mono,monospace);font-weight:700;font-size:13px;color:var(--amber-ink,#6b4610);flex:none;min-width:68px}"
+    ".op-res-row .nm{font-weight:700;font-size:13.5px;color:var(--ink,#211c16)}"
+    ".op-res-row .dst{color:var(--ink-dim,#5e5546);font-size:12.5px}"
+    ".op-res-alt{margin-top:10px;padding-top:8px;border-top:1px solid var(--line,rgba(33,28,22,.1));font-size:13px}"
+    ".op-ed-grid{display:grid;gap:12px;margin:24px 0 16px}"
+    ".op-ed{background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.13));border-radius:15px;padding:16px 18px}"
+    ".op-ed h3{font-size:1.05rem;margin:0 0 8px;color:var(--ink,#211c16)}"
+    ".op-ed p{font-size:14px;line-height:1.68;color:var(--ink-dim,#4e463a);margin:0}"
+    ".op-ed a{color:var(--amber-ink,#6b4610);font-weight:700}"
+    ".op-guides{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:9px;margin:10px 0 24px}"
+    ".op-gcard{display:flex;align-items:center;gap:8px;background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.14));border-radius:12px;padding:10px 13px;text-decoration:none;color:var(--ink,#211c16);font-size:13px;font-weight:700;transition:border-color .15s}"
+    ".op-gcard:hover{border-color:var(--amber,#b8791f);color:var(--amber-ink,#6b4610);text-decoration:none}"
+    ".op-faq{border:1.5px solid var(--line,rgba(33,28,22,.15));border-radius:13px;background:var(--surface,#fffcf4);margin-bottom:9px;overflow:hidden}"
+    ".op-faq[open]{border-color:var(--amber,#b8791f)}"
+    ".op-faq summary{list-style:none;cursor:pointer;padding:13px 16px;font-weight:600;font-size:14.5px;line-height:1.45;display:flex;gap:10px;align-items:baseline}"
+    ".op-faq summary::-webkit-details-marker{display:none}"
+    ".op-faq summary::before{content:'+';color:var(--amber,#b8791f);font-weight:800;font-size:16px;flex:none}"
+    ".op-faq[open] summary::before{content:'–'}"
+    ".op-faq .fa-body{padding:0 16px 14px 36px;font-size:13.5px;line-height:1.7;color:var(--ink-dim,#665)}"
+    ".op-cta{display:inline-flex;gap:8px;align-items:center;background:var(--amber,#b8791f);color:#fffcf4;text-decoration:none;font-weight:800;border-radius:999px;padding:10px 18px;font-size:13.5px;margin-top:10px}"
+    "</style>"
+)
+
+
+def build_page(op, stems):
+    buses = [b for b in DATA["buses"] if op["pred"](b)]
+    routes = Counter()
+    dests = Counter()
+    for b in buses:
+        fr = (b.get("origin") or "").strip()
+        to = (b.get("destination") or "").strip()
+        if fr and to:
+            routes[(fr, to)] += 1
+        if to:
+            dests[to] += 1
+
+    # Top 18 popular routes with EN + BN translation
+    top = routes.most_common(18)
+    route_rows = []
+    for (fr, to), n in top:
+        target = f"{slug(fr)}-to-{slug(to)}"
+        href = target if target in stems else "./"
+        bn_fr, bn_to = bn_place(fr), bn_place(to)
+        route_rows.append(
+            f'<a href="{href}" class="op-card">'
+            f'<span class="rt"><span class="label-en">{esc(fr)} <span class="arr">&rarr;</span> {esc(to)}</span>'
+            f'<span class="label-bn">{esc(bn_fr)} <span class="arr">&rarr;</span> {esc(bn_to)}</span></span>'
+            f'<span class="meta">🚌 <span class="label-en">{n} bus{"es" if n != 1 else ""}</span>'
+            f'<span class="label-bn">{bn_num(n)}টি বাস</span></span>'
+            f'<span class="go"><span class="label-en">View Schedule &rsaquo;</span><span class="label-bn">সময়সূচি দেখুন &rsaquo;</span></span>'
+            f"</a>"
+        )
+
+    # Smart All Destinations: prefer buses-from-<city> stand hub when it exists
+    dest_href = {}
+    for (fr, to), _ in routes.most_common():
+        if to and to not in dest_href:
+            stand_stem = f"buses-from-{slug(to)}"
+            if stand_stem in stems:
+                dest_href[to] = stand_stem
+            else:
+                rt_stem = f"{slug(fr)}-to-{slug(to)}"
+                if rt_stem in stems:
+                    dest_href[to] = rt_stem
+
+    chips = []
+    for i, (name, n) in enumerate(dests.most_common(40)):
+        bn_n = bn_place(name)
+        lbl = (
+            f'<span class="label-en">{esc(name)} ({n})</span>'
+            f'<span class="label-bn">{esc(bn_n)} ({bn_num(n)})</span>'
+        )
+        href = dest_href.get(name)
+        if href:
+            chips.append(f'<a class="via-chip" style="--i:{min(i, 15)}" href="{href}">{lbl}</a>')
+        else:
+            chips.append(f'<span class="via-chip" style="--i:{min(i, 15)}">{lbl}</span>')
+
+    # Compact indexed payload for instant on-page search + depot board
+    places_set = {}
+    places_list = []
+
+    def p_idx(nm):
+        nm = (nm or "").strip()
+        if nm not in places_set:
+            places_set[nm] = len(places_list)
+            places_list.append(nm)
+        return places_set[nm]
+
+    lv_rows = []
+    timed_n = 0
+    for b in buses:
+        dep = (b.get("departure_time") or "").strip()
+        if dep:
+            timed_n += 1
+        lv_rows.append([
+            b.get("id", "") or "",
+            b.get("bus_name", "") or "",
+            p_idx(b.get("origin", "")),
+            p_idx(b.get("destination", "")),
+            dep,
+        ])
+
+    # Searchable autocomplete stop list: deduplicated origin+destination list (~3-6 KB max!)
+    op_stops_sorted = sorted(p for p in places_list if p)
+    op_bn_stops = {}
+    for p in op_stops_sorted:
+        tr = bn_place(p)
+        if tr and tr != p:
+            op_bn_stops[p] = tr
+    for extra in (op["ex_from"], op["ex_to"]):
+        tr = bn_place(extra)
+        if tr and tr != extra:
+            op_bn_stops[extra] = tr
+    bn_stops_json = json.dumps(op_bn_stops, ensure_ascii=False)
+    op_token = op["stem"].replace("-buses", "")
+    op_cfg = {
+        "name": op["name"],
+        "bn": op["bn_short"],
+        "token": op_token,
+        "count": len(buses),
+        "exFrom": op["ex_from"],
+        "exTo": op["ex_to"],
+        "places": places_list,
+    }
+
+    stats_html = (
+        "<section class='op-stats' style='background:var(--surface,#fffcf4);border:1.5px solid var(--line,rgba(33,28,22,.15));"
+        "border-radius:13px;padding:13px 16px;display:flex;gap:14px 18px;align-items:center;justify-content:center;flex-wrap:wrap'>"
+        f"<span style='font-size:14px;font-weight:700'>🚌 <span class='label-en'>{len(buses):,} buses listed</span><span class='label-bn'>{bn_num(len(buses))}টি বাস</span></span>"
+        "<span style='color:var(--line,rgba(33,28,22,.2));font-weight:800'>|</span>"
+        f"<span style='font-size:14px;font-weight:700'>🛣 <span class='label-en'>{len(routes):,} routes</span><span class='label-bn'>{bn_num(len(routes))}টি রুট</span></span>"
+        "<span style='color:var(--line,rgba(33,28,22,.2));font-weight:800'>|</span>"
+        f"<span style='font-size:14px;font-weight:700'>⏰ <span class='label-en'>{timed_n:,} timed departures</span><span class='label-bn'>{bn_num(timed_n)}টি নির্ধারিত সময়</span></span>"
+        "</section>"
+    )
+
+    search_card = f"""<section class="bj-op-search">
+  <div class="lb"><span class="label-en">Search {esc(op['name'])} buses</span><span class="label-bn">{esc(op['bn_short'])} বাস খুঁজুন</span></div>
+  <div class="row">
+    <input id="bjFrom" type="text" placeholder="e.g. {esc(op['ex_from'])}" autocomplete="off">
+    <button class="swap" onclick="bjSwap()" title="Swap" type="button">&rlarr;</button>
+    <input id="bjTo" type="text" placeholder="e.g. {esc(op['ex_to'])}" autocomplete="off">
+  </div>
+  <div class="bj-dt-row">
+    <div class="bj-dt"><label for="bjDate">📅 <span class="label-en">Date</span><span class="label-bn">তারিখ</span></label><input id="bjDate" type="date"></div>
+    <div class="bj-dt"><label for="bjHour">🕐 <span class="label-en">Time (hour)</span><span class="label-bn">সময় (ঘণ্টা)</span></label><select id="bjHour">{_hour_options()}</select></div>
+  </div>
+  <button class="go" onclick="bjSearchGo()" type="button">🚌 <span class="label-en">Search {esc(op['name'])} Timings</span><span class="label-bn">{esc(op['bn_short'])} বাস খুঁজুন</span></button>
+</section>
+<div id="bjOpResults"></div>"""
+
+    board_html = (
+        "<section id='bjLive' style='margin-top:14px'></section>\n"
+        f"<script>window.bjOpStops={json.dumps(op_stops_sorted, ensure_ascii=False)};"
+        f"window.bjStops={bn_stops_json};"
+        f"window.bjOpCfg={json.dumps(op_cfg, ensure_ascii=False)};"
+        f"window.bjOpData={json.dumps(lv_rows, ensure_ascii=False)};</script>\n"
+        "<script src='../js/op-board.js' defer></script>"
+    )
+
+    ed_cards = []
+    for h_en, h_bn, p_en, p_bn in op["sections"]:
+        ed_cards.append(
+            f"<article class='op-ed'>"
+            f"<h3><span class='label-en'>{esc(h_en)}</span><span class='label-bn'>{esc(h_bn)}</span></h3>"
+            f"<p><span class='label-en'>{p_en}</span><span class='label-bn'>{p_bn}</span></p>"
+            f"</article>"
+        )
+    editorial_html = (
+        f"<h2 class='op-h2' style='margin-top:26px'><span class='label-en'>{esc(op['name'])} Network, Depots &amp; Travel Rules</span>"
+        f"<span class='label-bn'>{esc(op['bn_short'])} নেটওয়ার্ক, ডিপো ও ভ্রমণ নির্দেশিকা</span></h2>"
+        f"<div class='op-ed-grid'>{''.join(ed_cards)}</div>"
+    )
+
+    guide_cards = "".join(
+        f"<a class='op-gcard' href='{esc(href)}'>{ic} <span class='label-en'>{esc(en)}</span><span class='label-bn'>{esc(bn)}</span></a>"
+        for href, ic, en, bn in op["guides"]
+    )
+    guides_html = (
+        f"<h2 class='op-h2' style='margin-top:22px'><span class='label-en'>Helpful Boarding &amp; Stand Guides</span>"
+        f"<span class='label-bn'>প্রয়োজনীয় বাস স্ট্যান্ড ও বোর্ডিং গাইড</span></h2>"
+        f"<div class='op-guides'>{guide_cards}</div>"
+    )
+
+    top_fr, top_to, top_n = ("", "", 0) if not top else (top[0][0][0], top[0][0][1], top[0][1])
+    dest_names = [d for d, _ in dests.most_common(6) if d]
+    cta_btn = (
+        f"<br><a class='op-cta' href='../#/search?op={esc(op_token)}'>"
+        f"<span class='label-en'>Open all {esc(op['name'])} buses in search &rarr;</span>"
+        f"<span class='label-bn'>সার্চে সব {esc(op['bn_short'])} বাস দেখুন &rarr;</span></a>"
+    )
+
+    faq_en = [
+        (
+            f"How many {op['name']} bus services are listed on BusJatri?",
+            f"{len(buses)} {op['name']} bus services are listed across {len(routes)} routes in West Bengal.",
+        ),
+        (
+            f"Which is the busiest {op['name']} corridor?",
+            f"{top_fr} to {top_to} ({top_n} listed trips) is currently the busiest corridor in our directory." if top_n else "Browse the popular route cards above.",
+        ),
+        (
+            f"Which major cities and hubs do {op['name']} buses cover?",
+            f"Key destinations include {', '.join(dest_names)} alongside district market stops." if dest_names else "Check the destination hubs listed above.",
+        ),
+        (
+            f"Is {op['name']} a government or private operator?",
+            f"{op['name']} consists of {op['type_en']}.",
+        ),
+        (
+            f"How can I filter {op['name']} buses by departure hour?",
+            "Enter From or To in the search card above and pick an hour from the Time selector to view matching departures on this page immediately.",
+        ),
+        (
+            f"Where do I book official {op['name']} tickets?",
+            f"Reserved long-distance AC/express seats can be booked via {op['book_domain']}, while ordinary and city stage buses issue tickets onboard via the conductor.",
+        ),
+        (
+            f"Can I see every {op['name']} bus in one live searchable list?",
+            f"Yes — tap Search above or open BusJatri search filtered to {op['name']} sorted by upcoming departure time.",
+        ),
+    ]
+    faq_bn = [
+        (
+            f"BusJatri-তে কতগুলো {op['bn_short']} বাস তালিকাভুক্ত আছে?",
+            f"{bn_num(len(routes))}টি রুটে মোট {bn_num(len(buses))}টি {op['bn_short']} বাস পরিষেবা তালিকাভুক্ত রয়েছে।",
+        ),
+        (
+            f"{op['bn_short']}-এর সবচেয়ে ব্যস্ত রুট কোনটি?",
+            f"{bn_place(top_fr)} থেকে {bn_place(top_to)} — {bn_num(top_n)}টি বাস তালিকাভুক্ত।" if top_n else "উপরের জনপ্রিয় রুট কার্ডগুলো দেখুন।",
+        ),
+        (
+            f"{op['bn_short']} বাস কোন কোন প্রধান শহরে যায়?",
+            f"প্রধান গন্তব্য: {', '.join(bn_place(d) for d in dest_names)} ও সংলগ্ন জেলা স্টপেজ।" if dest_names else "উপরের গন্তব্য তালিকা দেখুন।",
+        ),
+        (
+            f"{op['bn_short']} কি সরকারি না বেসরকারি পরিষেবা?",
+            f"{op['bn_short']} হলো {op['type_bn']}।",
+        ),
+        (
+            f"নির্দিষ্ট সময়ের {op['bn_short']} বাস কীভাবে খুঁজব?",
+            "উপরের সার্চ বক্সে স্থান লিখে 'সময় (ঘণ্টা)' ড্রপডাউন থেকে সময় বাছাই করলেই এই পাতাতেই তালিকা দেখতে পাবেন।",
+        ),
+        (
+            f"{op['bn_short']} বাসের অগ্রিম টিকিট কোথায় কাটা যায়?",
+            f"দূরপাল্লার সংরক্ষিত এসি/এক্সপ্রেস সিটের জন্য {op['book_domain']} ব্যবহার করুন; সাধারণ লোকাল ও সিটি বাসে কন্ডাক্টরের কাছ থেকেই টিকিট পাওয়া যায়।",
+        ),
+        (
+            f"সব {op['bn_short']} বাস একসঙ্গে সার্চে দেখা যাবে কি?",
+            "হ্যাঁ, উপরের সার্চ বক্সে বা নিচের লিঙ্কে ট্যাপ করে সব তালিকাভুক্ত বাস একসঙ্গে দেখতে পারবেন।" + cta_btn,
+        ),
+    ]
+
+    # Answer #7 EN also includes clean CTA button visibly (plain text stays in JSON-LD!)
+    faq_en_html = list(faq_en)
+    faq_en_html[-1] = (faq_en[-1][0], esc(faq_en[-1][1]) + cta_btn)
+
+    faq_items = "".join(
+        f'<details class="op-faq only-en"{" open" if i == 0 else ""}><summary>{esc(q)}</summary>'
+        f'<div class="fa-body">{a if i == len(faq_en_html) - 1 else esc(a)}</div></details>'
+        for i, (q, a) in enumerate(faq_en_html)
+    ) + "".join(
+        f'<details class="op-faq only-bn"{" open" if i == 0 else ""}><summary>{esc(q)}</summary>'
+        f'<div class="fa-body">{a if i == len(faq_bn) - 1 else esc(a)}</div></details>'
+        for i, (q, a) in enumerate(faq_bn)
+    )
+
+    faq_section = (
+        "<h2 class='op-h2' style='margin-top:26px'><span class='label-en'>Frequently Asked Questions</span>"
+        "<span class='label-bn'>সাধারণ প্রশ্নোত্তর</span></h2>" + faq_items
+    )
+
+    canonical = f"{BASE}/bus-time-table/{op['stem']}"
+    desc_clean = _trim_desc(op["desc"], 155)
+    title_full = f"{op['title']} | BusJatri"
+    schema_ld = (
+        '<script type="application/ld+json">'
+        + json.dumps(
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "BreadcrumbList",
+                        "itemListElement": [
+                            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{BASE}/"},
+                            {"@type": "ListItem", "position": 2, "name": "Bus Timetable", "item": f"{BASE}/bus-time-table/"},
+                            {"@type": "ListItem", "position": 3, "name": f"{op['name']} Buses", "item": canonical},
+                        ],
+                    },
+                    {
+                        "@type": "FAQPage",
+                        "mainEntity": [
+                            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                            for q, a in faq_en
+                        ],
+                    },
+                ],
+            },
+            ensure_ascii=False,
+        )
+        + "</script>"
+    )
+
+    popular_html = (
+        f"<h2 class='op-h2'><span class='label-en'>Popular {esc(op['name'])} Routes</span>"
+        f"<span class='label-bn'>জনপ্রিয় {esc(op['bn_short'])} রুট</span></h2>"
+        f"<div class='op-grid'>{''.join(route_rows)}</div>"
+    )
+    chiprow_html = (
+        "<h2 class='op-h2' style='margin-top:26px'><span class='label-en'>All Destinations</span>"
+        "<span class='label-bn'>সব গন্তব্য</span></h2>"
+        f"<div class='chip-row' aria-label='All destinations'>{''.join(chips)}</div>"
+    )
+
+    hdr = header_html()
+    ftr = footer_html("../")
+    return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{title} | BusJatri</title>
-<meta name="description" content="{desc}">
-<link rel="canonical" href="{BASE}/bus-time-table/{stem}">
-<meta property="og:title" content="{ogt}">
-<meta property="og:description" content="{ogd}">
+<meta name="color-scheme" content="light dark">
+<title>{esc(title_full)}</title>
+<meta name="description" content="{esc(desc_clean)}">
+<link rel="canonical" href="{esc(canonical)}">
+<meta property="og:title" content="{esc(title_full)}">
+<meta property="og:description" content="{esc(desc_clean)}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="{BASE}/bus-time-table/{stem}">
+<meta property="og:url" content="{esc(canonical)}">
 <meta property="og:image" content="{BASE}/og-image.png">
 <meta property="og:locale" content="en_IN">
 <meta property="og:locale:alternate" content="bn_IN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{ogt}">
-<meta name="twitter:description" content="{ogd}">
-<meta name="twitter:image" content="{BASE}/og-image.png">
+<meta name="twitter:title" content="{esc(title_full)}">
+<meta name="twitter:description" content="{esc(desc_clean)}">
 <meta name="theme-color" content="#b8791f">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="stylesheet" href="../css/seo.css?v=opt20261005a">
+<link rel="stylesheet" href="../css/seo.css">
 <link rel="stylesheet" href="../css/extras.css">
-<script type="application/ld+json">{{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{{"@type": "ListItem", "position": 1, "name": "Home", "item": "{BASE}/"}}, {{"@type": "ListItem", "position": 2, "name": "Bus Timetable", "item": "{BASE}/bus-time-table/"}}, {{"@type": "ListItem", "position": 3, "name": "{h1}", "item": "{BASE}/bus-time-table/{stem}.html"}}]}}</script>
-{faq_schema}
+{SHARED_CSS}
+{schema_ld}
 </head>
 <body>
-<header class="header">
-  <div class="container header-inner">
-    <a href="../index.html" class="logo" style="text-decoration:none;color:inherit">
-      <img class="brand-logo" src="/logo.png" alt="BusJatri" style="width:30px;height:30px;border-radius:50%">
-
-
-      Bus<span>Jatri</span>
-    </a>
-    <nav style="display:flex;gap:10px;align-items:center;font-size:13px">
-      <a href="../index.html" style="color:var(--ink-dim);text-decoration:none;font-weight:600"><span class="label-en">Home</span><span class="label-bn">হোম</span></a>
-      <a href="./" style="color:var(--ink-dim);text-decoration:none;font-weight:600"><span class="label-en">Routes</span><span class="label-bn">রুট</span></a>
-      <span class="lang-group" style="display:flex;gap:4px;margin-left:4px">
-        <button type="button" class="lang-btn" id="langEn" style="background:var(--amber-soft,#f6e7c6);border:1px solid var(--line,#ccc);border-radius:999px;padding:4px 10px;cursor:pointer;font-weight:700;font-size:12px;font-family:inherit">EN</button>
-        <button type="button" class="lang-btn" id="langBn" style="background:transparent;border:1px solid var(--line,#ccc);border-radius:999px;padding:4px 10px;cursor:pointer;font-weight:700;font-size:12px;font-family:inherit">বাংলা</button>
-      </span>
-      <button type="button" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark mode" style="width:30px;height:30px;border-radius:50%;border:1px solid var(--line,#ccc);background:transparent;color:var(--ink,#211c16);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg></button>
-    </nav>
-  </div>
-</header>
+{hdr}
 <main class="container seo-main" style="padding-top:18px;padding-bottom:48px;max-width:860px">
-<div class="crumbs"><a href="../index.html">Home</a> › <a href="./">Bus Timetable</a> › <span>{h1}</span></div>
+<div class="crumbs"><a href="../"><span class="label-en">Home</span><span class="label-bn">হোম</span></a> › <a href="./"><span class="label-en">Bus Timetable</span><span class="label-bn">বাস সময়সূচী</span></a> › <span><span class="label-en">{esc(op['name'])} Buses</span><span class="label-bn">{esc(op['bn_short'])} বাস</span></span></div>
 <div class="op-hero">
-<h1 style="font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.2;margin:0">{h1}</h1>
-<div class="bn-line only-bn" style="color:var(--ink-dim);margin-top:6px">{bn}</div>
+  <h1 style="font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.2;margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span class="hero-badge">{esc(op['badge'])}</span><span class="label-en">{esc(op['label_en'])}</span><span class="label-bn">{esc(op['label_bn'])}</span></h1>
+  <div class="only-en" style="color:var(--ink-dim);margin-top:8px;font-size:14.5px">{esc(op['h1_sub_en'])}</div>
+  <div class="bn-line only-bn" style="color:var(--ink-dim);margin-top:8px;font-size:14.5px">{esc(op['h1_sub_bn'])}</div>
 </div>
-'''
-
-ROW_T = '''<a href="{href}" class="op-card">
-  <span class="rt">{fr} <span class="arr">→</span> {to}</span>
-  <span class="meta">🚌 {n} <span class="label-en">buses</span><span class="label-bn">টি বাস</span></span>
-  <span class="go"><span class="label-en">View Schedule ›</span><span class="label-bn">সময়সূচি দেখুন ›</span></span>
-</a>'''
-
-FOOT = footer_html("../") + '''
-<style>.bj-pop-row{transition:background .15s}.bj-pop-row:hover{background:var(--amber-soft)}.bj-pop-row span:first-child{font-weight:600}.bj-pop-row:last-of-type{border-bottom-color:transparent}</style>
-<script src="../js/hdr.js?v=hdrunify20261005d"></script>
+{stats_html}
+{search_card}
+{board_html}
+{popular_html}
+{chiprow_html}
+{editorial_html}
+{guides_html}
+{faq_section}
+</main>
+{ftr}
+<script defer src="../js/lang.js"></script>
+<script defer src="../js/hdr.js"></script>
+<script defer src="/js/cookie-consent.js"></script>
 </body>
 </html>
-'''
-
-def _place_key(s):
-    k = re.sub(r'[^a-z0-9\u0980-\u09ff]+', '', s.lower())
-    return k.replace('center', 'centre')
-
-
-def _place_score(s):
-    sc = 0
-    if '(' not in s and '[' not in s:
-        sc += 4
-    if 'centre' in s.lower():
-        sc += 2
-    if s[:1].isupper():
-        sc += 1
-    return sc - len(s) * 0.001
-
-
-def places(buses):
-    """Sorted unique place names, collapsing near-duplicates (brackets,
-    Center/Centre) to a single, cleanest spelling."""
-    best = {}
-    order = []
-
-    def add(n):
-        n = (n or '').strip()
-        if not n:
-            return
-        k = _place_key(n)
-        if k not in best:
-            best[k] = n
-            order.append(k)
-        elif _place_score(n) > _place_score(best[k]):
-            best[k] = n
-
-    for b in buses:
-        add(b.get('origin'))
-        add(b.get('destination'))
-        for e in (b.get('stoppages') or []):
-            nm = e.get('name') if isinstance(e, dict) else (e if isinstance(e, str) else None)
-            add(nm)
-    return sorted(best[k] for k in order)
-
-
-def build_page(op, stems):
-    # Source-of-truth: operator HTML is regenerated by operator-pages-source-sync.yml.
-    buses = [b for b in DATA['buses'] if op['pred'](b)]
-    routes = Counter()
-    for b in buses:
-        routes[(b.get('origin', ''), b.get('destination', ''))] += 1
-    top = routes.most_common(15)
-    dests = Counter()
-    for b in buses:
-        dests[b.get('destination', '')] += 1
-
-    rows = []
-    for (fr, to), n in top:
-        target = f'{slug(fr)}-to-{slug(to)}'
-        if target in stems:
-            rows.append(ROW_T.format(href=target + '.html', fr=esc(fr), to=esc(to), n=n))
-        else:
-            rows.append(ROW_T.format(href='./', fr=esc(fr), to=esc(to), n=n))
-
-    dest_href = {}
-    for (fr, to), _n in routes.items():
-        if to and to not in dest_href:
-            t = f'{slug(fr)}-to-{slug(to)}'
-            if t in stems:
-                dest_href[to] = t + '.html'
-    chips = []
-    for i, (name, n) in enumerate(dests.most_common(40)):
-        label = f'{name} ({n})' if name else '—'
-        href = dest_href.get(name)
-        if href:
-            chips.append(f'<a class="via-chip" style="--i:{min(i, 15)}" href="{href}">{esc(label)}</a>')
-        else:
-            chips.append(f'<span class="via-chip" style="--i:{min(i, 15)}">{esc(label)}</span>')
-
-
-    popular = f'''<h2 class="op-h2"><span class="label-en">Popular {esc(op['name'])} Routes</span><span class="label-bn">{op['bn']} জনপ্রিয় রুট</span></h2>
-<div class="op-grid">
-{''.join(rows)}
-</div>'''
-
-    chiprow = f'''<h2 class="op-h2" style="margin-top:26px"><span class="label-en">All Destinations</span><span class="label-bn">সব গন্তব্য</span></h2>
-<div class="chip-row" aria-label="All destinations">{''.join(chips)}</div>'''
-
-    op_info = OPS_INFO.get(op["stem"], ("bus services", "বাস পরিষেবা"))
-    op_token = op['stem'].replace('-buses', '')
-    clean_name = op['name'].replace(' Buses', '')
-    cta_btn = ('<a class="op-cta" href="../index.html#/search?op=' + op_token + '">' +
-               '<span class="label-en">Open all ' + esc(op['name']) + ' buses in search</span>' +
-               '<span class="label-bn">সার্চে সব বাস দেখুন</span></a>')
-    cta_main = ('<a class="op-cta-big" href="../index.html#/search?op=' + op_token + '">' +
-                '<span class="label-en">🚌 View all ' + esc(clean_name) + ' buses — live</span>' +
-                '<span class="label-bn">🚌 লাইভ সব বাস দেখুন</span></a>')
-    FAQ_CSS = ('<style>'
-               '.op-faq{border:1.5px solid var(--line,rgba(33,28,22,.15));border-radius:13px;'
-               'background:var(--surface,#fffcf4);margin-bottom:9px;overflow:hidden}'
-               '.op-faq[open]{border-color:var(--amber,#b8791f)}'
-               '.op-faq summary{list-style:none;cursor:pointer;padding:13px 16px;font-weight:600;'
-               'font-size:14.5px;line-height:1.45;display:flex;gap:10px;align-items:baseline}'
-               '.op-faq summary::-webkit-details-marker{display:none}'
-               '.op-faq summary::before{content:"+";color:var(--amber,#b8791f);font-weight:800;'
-               'font-size:16px;flex:none}'
-               '.op-faq[open] summary::before{content:"–"}'
-               '.op-faq .fa-body{padding:0 16px 14px 36px;font-size:13.5px;line-height:1.7;color:var(--ink-dim,#665)}'
-               '.op-cta{display:inline-flex;gap:8px;align-items:center;background:var(--amber,#b8791f);'
-               'color:#fffcf4;text-decoration:none;font-weight:800;border-radius:999px;padding:10px 18px;'
-               'font-size:13.5px;margin-top:10px}'
-               '.op-cta-big{display:flex;gap:9px;align-items:center;justify-content:center;'
-               'background:var(--amber,#b8791f);color:#fffcf4;text-decoration:none;font-weight:800;'
-               'border-radius:13px;padding:14px 18px;font-size:15px;margin:16px 0 4px;'
-               'box-shadow:0 2px 10px rgba(184,121,31,.35)}'
-               '</style>')
-    top_fr, top_to, top_n = "", "", 0
-    if top:
-        (top_fr, top_to), top_n = top[0]
-    dest_names = [d for d, _ in dests.most_common(8) if d]
-    nb = op["bn"]
-    # --- compact stats + search card + depo board (2026-09-25) ---
-    stats = ("<section class='op-stats' style='background:var(--surface,#fffcf4);border:1.5px solid var(--line,rgba(33,28,22,.15));" +
-             "border-radius:13px;padding:14px 18px;display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap'>" +
-             "<span style='font-size:14px;font-weight:700'>🚌 " + str(len(buses)) + " <span class='label-en'>buses listed</span><span class='label-bn'>টি বাস তালিকাভুক্ত</span></span>" +
-             "<span style='color:var(--line,rgba(33,28,22,.15));font-weight:800'>|</span>" +
-             "<span style='font-size:14px;font-weight:700'>🛣 " + str(len(routes)) + " <span class='label-en'>routes covered</span><span class='label-bn'>টি রুট</span></span>" +
-             "</section>")
-    off = OFFICIAL.get(op['stem'])
-    bn_short = BN_SHORT.get(op['stem'], op['name'])
-    ph_fr = esc(top_fr) if top_fr else 'Burdwan'
-    ph_to = esc(top_to) if top_to else 'Kolkata'
-    off_link = ''
-    search_card = (
-        "<section class='bj-op-search'>" +
-        "<div class='lb'><span class='label-en'>Search " + esc(op['name']) + " buses</span><span class='label-bn'>" + bn_short + " বাস খুঁজুন</span></div>" +
-        "<div class='row'>" +
-        "<input id='bjFrom' type='text' placeholder='e.g. " + ph_fr + "' autocomplete='off'>" +
-        "<button class='swap' onclick='bjSwap()' title='Swap' type='button'>⇆</button>" +
-        "<input id='bjTo' type='text' placeholder='e.g. " + ph_to + "' autocomplete='off'>" +
-        "</div>" +
-        "<div class='row' style='margin-top:8px'>" +
-        "<input id='bjDate' type='date' style='flex:1.2'>" +
-        "<button class='go' style='margin-top:0;width:auto;flex:1.4' onclick='bjSearchGo()' type='button'>🚊 <span class='label-en'>Search</span><span class='label-bn'>সার্চ করুন</span></button>" +
-        "</div>" +
-        off_link +
-        "</section>" +
-        "<style>" +
-        ".bj-op-search{background:var(--surface,#fffcf4);border:1.5px solid var(--line,rgba(33,28,22,.15));border-radius:14px;padding:16px;margin:20px 0 14px;box-shadow:0 2px 12px rgba(33,28,22,.06)}" +
-        ".bj-op-search .lb{font-size:11px;letter-spacing:.12em;font-weight:700;color:var(--amber-ink,#6b4610);text-transform:uppercase;margin-bottom:10px}" +
-        ".bj-op-search .row{display:flex;gap:8px;align-items:stretch}" +
-        ".bj-op-search input{flex:1;min-width:0;padding:12px;border-radius:10px;border:1.5px solid var(--line,#ccc);background:var(--bg,#fff);font:inherit;font-size:15px}" +
-        ".bj-op-search input:focus{outline:none;border-color:var(--amber,#b8791f)}" +
-        ".bj-op-search .swap{flex:none;width:40px;border-radius:10px;border:1.5px solid var(--line,#ccc);background:var(--surface,#fffcf4);font-size:16px;cursor:pointer;color:var(--amber,#b8791f)}" +
-        ".bj-op-search .go{display:block;width:100%;margin-top:10px;background:var(--amber,#b8791f);color:#fffcf4;border:none;border-radius:11px;padding:13px;font:inherit;font-size:15px;font-weight:800;cursor:pointer}" +
-        ".bj-op-search .alt{text-align:center;font-size:12.5px;color:var(--ink-dim,#665);margin-top:10px}" +
-        ".bj-op-search .alt a{color:var(--amber,#b8791f);font-weight:700;text-decoration:none}" +
-        "</style>")
-    lv_rows = []
-    for b in buses:
-        lv_rows.append([b.get('id', '') or '', b.get('bus_name', '') or '', b.get('origin', '') or '', b.get('destination', '') or '', b.get('departure_time', '') or ''])
-    timed_n = sum(1 for r in lv_rows if r[4].strip())
-    if timed_n * 4 < len(lv_rows):
-        # operator has (almost) no departure times in our data (WBTC: 9/948):
-        # an empty 'No departures found' board would mislead - skip the board
-        board = ''
-    else:
-        board = ("<section id='bjLive' style='margin-top:16px'></section>" +
-            "<script>window.bjOpStops = " + json.dumps(places(buses), ensure_ascii=False) + "; window.bjOpCfg = " + json.dumps({'name': op['name'], 'bn': bn_short, 'token': op_token, 'count': len(buses)}, ensure_ascii=False) + "; window.bjOpData = " + json.dumps(lv_rows, ensure_ascii=False) + ";</script>" +
-            "<script src='../js/lang.js?v=lang20261005c'></script><script src='../js/op-board.js?v=opac20261012a' defer></script>")
-    booking_q = 'How do I book a ' + clean_name + ' bus ticket online?'
-    booking_q_bn = bn_short + ' বাসের টিকিট অনলাইনে কীভাবে বুক করব?'
-    if off and off[3]:
-        booking_a = ("Book on the official " + clean_name + " site <a href='" + off[0] + "' target='_blank' rel='noopener'>" + off[3] + "</a>, or compare fares and seats on <a href='https://www.redbus.in/' target='_blank' rel='nofollow noopener'>redBus</a>.")
-        booking_a_bn = ("অফিসিয়াল সাইট <a href='" + off[0] + "' target='_blank' rel='noopener'>" + off[3] + "</a>-তে বুক করুন, অথবা <a href='https://www.redbus.in/' target='_blank' rel='nofollow noopener'>রেডবাস</a>-এ ভাড়া ও সিট দেখুন।")
-    else:
-        booking_a = "Compare fares and book AC bus tickets on <a href='https://www.redbus.in/' target='_blank' rel='nofollow noopener'>redBus</a>."
-        booking_a_bn = "ভাড়া দেখে <a href='https://www.redbus.in/' target='_blank' rel='nofollow noopener'>রেডবাস</a>-এ এসি বাসের টিকিট বুক করুন।"
-
-    faq_en = [
-        ("How many " + op["name"] + " bus services are listed?",
-         str(len(buses)) + " " + op["name"] + " services are listed on BusJatri, covering " + str(len(routes)) + " routes."),
-        ("Which is the busiest " + op["name"] + " route?",
-         (esc(top_fr) + " to " + esc(top_to) + ", with " + str(top_n) + " listed buses." if top_n else "Open the route list below for currently listed services.")),
-        ("Where do " + op["name"] + " buses go?",
-         ("Popular destinations include " + ", ".join(esc(d) for d in dest_names) + "." if dest_names else "See the destinations listed below.")),
-        ("Are " + op["name"] + " buses government or private?",
-         op["name"] + " buses are " + op_info[0] + "."),
-        ("How do I check departure times for a " + op["name"] + " bus?",
-         "Open any route page from the lists above for the full timetable. Times can change — confirm at the bus stand counter before travel."),
-        ("How do I see all " + op["name"].replace(" Buses", "") + " buses in one place?",
-         "Tap the button below — BusJatri search opens with every listed " + op["name"] + " service, sorted by next departure." + cta_btn),
-        (booking_q, booking_a),
-    ]
-    faq_bn = [
-        (op["name"] + " বাস কতটি তালিকাভুক্ত?",
-         "BusJatri-তে " + str(len(buses)) + "টি " + op["name"] + " বাস তালিকাভুক্ত, " + str(len(routes)) + "টি রুট জুড়ে।"),
-        (op["name"] + "-এর সবচেয়ে ব্যস্ত রুট কোনটি?",
-         (esc(top_fr) + " থেকে " + esc(top_to) + " — " + str(top_n) + "টি বাস।" if top_n else "নিচের রুট তালিকা দেখুন।")),
-        (op["name"] + " বাস কোথায় যায়?",
-         ("জনপ্রিয় গন্তব্য: " + ", ".join(esc(d) for d in dest_names) + "।" if dest_names else "নিচের গন্তব্যের তালিকা দেখুন।")),
-        (op["name"] + " কি সরকারি না বেসরকারি?",
-         nb + " — " + op_info[1] + "।"),
-        (op["name"] + " বাসের সময় কোথায় দেখব?",
-         "উপরের যেকোনো রুট পেজ খুললে সম্পূর্ণ সময়সূচি পাবেন। সময় বদলাতে পারে — যাত্রার আগে কাউন্টারে নিশ্চিত করে নিন।"),
-        (op["name"].replace(" Buses", "") + " বাসগুলো একসঙ্গে দেখব কীভাবে?",
-         "নিচের বাটনে ট্যাপ করুন — BusJatri সার্চ খুলবে, তালিকাভুক্ত সব " + op["name"] + " বাস পরবর্তী ছাড়ার সময় অনুযায়ী সাজানো থাকবে।" + cta_btn),
-        (booking_q_bn, booking_a_bn),
-    ]
-    faq_items = "".join(
-        ('<details class="op-faq' + (' open' if i == 0 else '') + '"><summary>' + q + '</summary><div class="fa-body">' + a + '</div></details>')
-        for i, (q, a) in enumerate(faq_en))
-    faq_items += "".join(
-        ('<details class="op-faq only-bn' + (' open' if i == 0 else '') + '"><summary>' + q + '</summary><div class="fa-body">' + a + '</div></details>')
-        for i, (q, a) in enumerate(faq_bn))
-    faq_section = ('<h2 class="op-h2" style="margin-top:26px"><span class="label-en">FAQs</span>'
-                   '<span class="label-bn">সাধারণ প্রশ্ন</span></h2>' + FAQ_CSS + faq_items)
-    import json as _j
-    faq_schema = ('<script type="application/ld+json">' + _j.dumps(
-        {"@context": "https://schema.org", "@type": "FAQPage",
-         "mainEntity": [{"@type": "Question", "name": q,
-                         "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq_en + faq_bn]},
-        ensure_ascii=False) + "</script>")
-
-    body = HEAD.format(title=esc(op['title']), desc=esc(op['desc']), stem=op['stem'], ogt=esc(op['ogt']), ogd=esc(op['ogd']),
-                       BASE=BASE, h1=esc(op['h1']), bn=op['bn'], intro=esc(op['intro']), faq_schema=faq_schema)
-    body += stats + search_card + board + popular + chiprow + faq_section + chr(10) + '</main>' + chr(10) + FOOT
-    # Shared Bengali place-name map for every operator's departure board.
-    # This translates place names embedded in bus names while preserving operator/brand names.
-    body = body.replace('<script src="../js/op-board.js?v=opac20261012a"></script>',
-                        '<script src="../js/lang.js?v=lang20261005c"></script>\n'
-                        '<script>window.bjStops = ' + SBSTC_STOPS_JSON + ';</script>\n'
-                        '<script src="../js/op-board.js?v=opac20261012a"></script>', 1)
-    return apply_sbstc_toggle(body, op)
-
-
-
-SBSTC_STOPS = {'Kolkata': 'কলকাতা', 'Digha': 'দীঘা', 'Burdwan': 'বর্ধমান', 'Bardhaman': 'বর্ধমান', 'Karunamoyee': 'করুণাময়ী', 'Durgapur': 'দুর্গাপুর', 'Haldia': 'হলদিয়া', 'Asansol': 'আসানসোল', 'Midnapur': 'মেদিনীপুর', 'Midnapore': 'মেদিনীপুর', 'Medinipur': 'মেদিনীপুর', 'Bankura': 'বাঁকুড়া', 'Purulia': 'পুরুলিয়া', 'Garia': 'গড়িয়া', 'Arambag': 'আরামবাগ', 'Arambagh': 'আরামবাগ', 'Suri': 'সিউড়ি', 'Habra': 'হাবড়া', 'Barasat': 'বারাসাত', 'Dhamakhali': 'ধামাখালি', 'Jhargram': 'ঝাড়গ্রাম', 'Kandra': 'কান্দ্রা', 'Nagar': 'নগর', 'Nandigram': 'নন্দীগ্রাম', 'Garhbhowanipur': 'গড়ভবানীপুর', 'Gopiganj': 'গোপীগঞ্জ', 'Belghoria': 'বেলঘরিয়া', 'Falta': 'ফলতা', 'Thakurpukur': 'ঠাকুরপুকুর', 'Haldia Via-Kolkata': 'হলদিয়া (কলকাতা হয়ে)', 'Indus Via-Kolkata': 'ইন্দাস (কলকাতা হয়ে)', 'Durgapur (City Center)': 'দুর্গাপুর (সিটি সেন্টার)', 'Durgapur City Centre': 'দুর্গাপুর সিটি সেন্টার', 'Durgapur (Station)': 'দুর্গাপুর (স্টেশন)', 'Manbazar': 'মানবাজার', 'Nabadwip': 'নবদ্বীপ', 'Kalna': 'কালনা', 'Lalgola': 'লালগোলা', 'Diamond Harbour': 'ডায়মন্ড হারবার', 'Bishnupur': 'বিষ্ণুপুর', 'Khatra': 'খাতড়া', 'Jamuria': 'জামুরিয়া', 'Sonachura': 'সোনাচুড়া', 'Belpahari': 'বেলপাহাড়ি', 'Baruipur': 'বারুইপুর', 'Dumdum': 'ডামডাম', 'Goyespur': 'গয়েশপুর', 'Kakdwip': 'কাকদ্বীপ', 'Salar': 'সালার', 'Kirnahar': 'কির্নাহার', 'Naihati': 'নৈহাটি', 'Namkhana': 'নামখানা', 'Mohar': 'মোহর', 'Haldia Township': 'হলদিয়া টাউনশিপ', 'Malda': 'মালদা', 'Kolkata (Esplanade)': 'কলকাতা (এসপ্ল্যানেড)', 'Egra': 'এগরা', 'Balrampur': 'বলরামপুর', 'Chittaranjan': 'চিত্তরঞ্জন', 'Tarapith': 'তারাপীঠ', 'Kuli': 'কুলি', 'Barakar': 'বরাকর', 'Ramganj': 'রামগঞ্জ', 'Kabilepur': 'কবিলেপুর', 'Siliguri': 'শিলিগুড়ি', 'Gopiballabpur': 'গোপীবল্লভপুর', 'Bolpur': 'বোলপুর', 'Kharagpur': 'খড়্গপুর', 'Baghmundi': 'বাঘমুণ্ডি', 'Ajodhya Hills': 'অযোধ্যা পাহাড়', 'Bandwan': 'বান্দোয়ান', 'Kolkata A.C': 'কলকাতা এসি', 'Garia A.C': 'গড়িয়া এসি', 'Barasat A.C': 'বারাসাত এসি', 'Asansol A.C.': 'আসানসোল এসি', 'Baruipur A.C': 'বারুইপুর এসি', 'Diamond': 'ডায়মন্ড হারবার'}
-SBSTC_STOPS_JSON = '{"Kolkata": "কলকাতা", "Digha": "দীঘা", "Burdwan": "বর্ধমান", "Bardhaman": "বর্ধমান", "Karunamoyee": "করুণাময়ী", "Durgapur": "দুর্গাপুর", "Haldia": "হলদিয়া", "Asansol": "আসানসোল", "Midnapur": "মেদিনীপুর", "Midnapore": "মেদিনীপুর", "Medinipur": "মেদিনীপুর", "Bankura": "বাঁকুড়া", "Purulia": "পুরুলিয়া", "Garia": "গড়িয়া", "Arambag": "আরামবাগ", "Arambagh": "আরামবাগ", "Suri": "সিউড়ি", "Habra": "হাবড়া", "Barasat": "বারাসাত", "Dhamakhali": "ধামাখালি", "Jhargram": "ঝাড়গ্রাম", "Kandra": "কান্দ্রা", "Nagar": "নগর", "Nandigram": "নন্দীগ্রাম", "Garhbhowanipur": "গড়ভবানীপুর", "Gopiganj": "গোপীগঞ্জ", "Belghoria": "বেলঘরিয়া", "Falta": "ফলতা", "Thakurpukur": "ঠাকুরপুকুর", "Haldia Via-Kolkata": "হলদিয়া (কলকাতা হয়ে)", "Indus Via-Kolkata": "ইন্দাস (কলকাতা হয়ে)", "Durgapur (City Center)": "দুর্গাপুর (সিটি সেন্টার)", "Durgapur City Centre": "দুর্গাপুর সিটি সেন্টার", "Durgapur (Station)": "দুর্গাপুর (স্টেশন)", "Manbazar": "মানবাজার", "Nabadwip": "নবদ্বীপ", "Kalna": "কালনা", "Lalgola": "লালগোলা", "Diamond Harbour": "ডায়মন্ড হারবার", "Bishnupur": "বিষ্ণুপুর", "Khatra": "খাতড়া", "Jamuria": "জামুরিয়া", "Sonachura": "সোনাচুড়া", "Belpahari": "বেলপাহাড়ি", "Baruipur": "বারুইপুর", "Dumdum": "ডামডাম", "Goyespur": "গয়েশপুর", "Kakdwip": "কাকদ্বীপ", "Salar": "সালার", "Kirnahar": "কির্নাহার", "Naihati": "নৈহাটি", "Namkhana": "নামখানা", "Mohar": "মোহর", "Haldia Township": "হলদিয়া টাউনশিপ", "Malda": "মালদা", "Kolkata (Esplanade)": "কলকাতা (এসপ্ল্যানেড)", "Egra": "এগরা", "Balrampur": "বলরামপুর", "Chittaranjan": "চিত্তরঞ্জন", "Tarapith": "তারাপীঠ", "Kuli": "কুলি", "Barakar": "বরাকর", "Ramganj": "রামগঞ্জ", "Kabilepur": "কবিলেপুর", "Siliguri": "শিলিগুড়ি", "Gopiballabpur": "গোপীবল্লভপুর", "Bolpur": "বোলপুর", "Kharagpur": "খড়্গপুর", "Baghmundi": "বাঘমুণ্ডি", "Ajodhya Hills": "অযোধ্যা পাহাড়", "Bandwan": "বান্দোয়ান", "Kolkata A.C": "কলকাতা এসি", "Garia A.C": "গড়িয়া এসি", "Barasat A.C": "বারাসাত এসি", "Asansol A.C.": "আসানসোল এসি", "Baruipur A.C": "বারুইপুর এসি", "Diamond": "ডায়মন্ড হারবার"}'
-
-
-def sbstc_bn_name(s):
-    """Longest-match English -> Bengali stop-name mapping."""
-    r = str(s)
-    for k in sorted(SBSTC_STOPS, key=len, reverse=True):
-        if k in r:
-            r = r.replace(k, SBSTC_STOPS[k])
-    return r
-
-
-def _sbstc_bn_walk(html):
-    """Apply stop-name mapping to text nodes only (leave tags/attrs alone)."""
-    out = []
-    for part in re.split(r'(<[^>]+>)', html):
-        out.append(part if part.startswith('<') else sbstc_bn_name(part))
-    return ''.join(out)
-
-
-SBSTC_TOGGLE_CSS = ('<style id="bjLangToggle">.label-bn{display:none!important}'
-                    'body.lang-bn .label-en{display:none!important}'
-                    'body.lang-bn .label-bn{display:inline!important}'
-                    '.only-bn{display:none!important}'
-                    'body.lang-bn .only-bn{display:block!important}'
-                    'body.lang-bn .only-en{display:none!important}'
-                    '.lang-btn.on{background:var(--amber-soft,#f6e7c6)!important}'
-                    '.hero-badge{display:inline-flex;align-items:center;background:linear-gradient(135deg,#c98a2b,#a13b2e);'
-                    'color:#fffcf4;font-weight:800;letter-spacing:.08em;border-radius:14px;'
-                    'padding:6px 18px;font-size:.72em;box-shadow:0 3px 14px rgba(184,121,31,.4);text-transform:uppercase}'
-                    '.schip{border:1.5px solid var(--line,rgba(33,28,22,.15));background:var(--surface,#fffcf4);'
-                    'border-radius:999px;padding:6px 13px;font:inherit;font-size:12.5px;font-weight:600;'
-                    'cursor:pointer;margin:2px}'
-                    '.schip.on{background:var(--amber,#b8791f);color:#fffcf4;border-color:var(--amber,#b8791f)}'
-                    '.bj-chip-row{display:flex;flex-wrap:wrap;gap:2px;margin-top:8px}'
-                    '.bj-dt-row{display:flex;gap:10px;margin-top:10px}'
-                    '.bj-dt{flex:1;min-width:0}'
-                    '.bj-dt label{display:block;font-size:11px;letter-spacing:.12em;font-weight:700;color:var(--amber-ink,#6b4610);text-transform:uppercase;margin-bottom:6px}'
-                    '.bj-dt input,.bj-dt select{width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--line,#ccc);background:var(--bg,#fff);font:inherit;font-size:15px;color:var(--ink,#211c16)}'
-                    '.bj-dt input:focus,.bj-dt select:focus{outline:none;border-color:var(--amber,#b8791f)}'
-                    '.op-res-card{background:var(--surface,#fffcf4);border:1.5px solid var(--line,rgba(33,28,22,.15));'
-                    'border-radius:14px;padding:14px 16px;margin:14px 0}'
-                    '.op-res-h{font-size:13px;font-weight:800;color:var(--amber-ink,#6b4610);margin-bottom:8px}'
-                    '.op-res-row{display:flex;gap:10px;align-items:baseline;padding:8px 4px;border-top:1px dashed var(--line,rgba(33,28,22,.12));cursor:pointer}'
-                    '.op-res-row:hover{background:var(--amber-soft,rgba(184,121,31,.12))}'
-                    '.op-res-row .t{font-family:var(--font-mono,monospace);font-weight:700;font-size:13px;color:var(--amber,#b8791f);flex:none}'
-                    '.op-res-row .nm{font-weight:600;font-size:13.5px}'
-                    '.op-res-row .dst{color:var(--ink-dim,#665);font-size:12.5px}'
-                    '.op-res-alt{margin-top:9px;font-size:13px}'
-                    '</style>')
-
-
-def apply_sbstc_toggle(body, op):
-    """SBSTC only: full EN/BN toggle + v2 search/dark/names features."""
-    if op['stem'] != 'sbstc-buses':
-        return body
-    b = body
-
-    # ---- toggle CSS + color-scheme ----
-    b = b.replace('<link rel="stylesheet" href="../css/extras.css">',
-                  '<link rel="stylesheet" href="../css/extras.css">' + SBSTC_TOGGLE_CSS, 1)
-    assert 'bjLangToggle' in b
-
-    # ---- site-standard controls: theme button + seo-page.js ----
-    b = b.replace('<meta name="viewport" content="width=device-width, initial-scale=1.0">',
-                  '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
-                  '<meta name="color-scheme" content="light dark">', 1)
-    # Canonical theme/language controls are already in HEAD; do not inject a second theme button.
-    # Shared hdr.js now owns the canonical language/theme controls.
-    # SBSTC keeps seo-page.js only for its route-specific Bengali enhancements.
-    if 'seo-page.js?v=spg20260926' not in b:
-        b = b.replace('</main>', '<script src="../js/seo-page.js?v=spg20260926" defer></script>\n</main>', 1)
-    assert 'seo-page.js' in b
-
-    # ---- hero: badge + bilingual ----
-    old_h1 = '<h1 style="font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.2;margin:0">SBSTC Buses</h1>'
-    new_h1 = ('<h1 style="font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.2;margin:0;'
-              'display:flex;align-items:center;gap:12px;flex-wrap:wrap">'
-              '<span class="hero-badge">SBSTC</span>'
-              '<span class="label-en">Buses</span><span class="label-bn">\u09ac\u09be\u09b8</span></h1>'
-              '<div class="only-en" style="color:var(--ink-dim);margin-top:8px;font-size:14.5px">'
-              'South Bengal State Transport Corporation \u2014 routes, time tables & schedules</div>')
-    assert old_h1 in b, 'h1 not found'
-    b = b.replace(old_h1, new_h1, 1)
-    # Bengali subtitle: map is not needed (already Bengali); wrap for safety
-    b = b.replace('<div class="bn-line only-bn" style="color:var(--ink-dim);margin-top:6px">',
-                  '<div class="bn-line only-bn" style="color:var(--ink-dim);margin-top:8px;font-size:14.5px">', 1)
-
-    # ---- crumbs ----
-    b = b.replace('<a href="./">Bus Timetable</a>',
-                  '<a href="./"><span class="label-en">Bus Timetable</span>'
-                  '<span class="label-bn">\u09ac\u09be\u09b8 \u09b8\u09ae\u09df\u09b8\u09c2\u099a\u09bf</span></a>', 1)
-    b = b.replace('<span>SBSTC Buses</span>',
-                  '<span><span class="label-en">SBSTC Buses</span>'
-                  '<span class="label-bn">SBSTC \u09ac\u09be\u09b8</span></span>', 1)
-
-    # ---- section headings ----
-    b = b.replace('<h2 class="op-h2">Popular SBSTC Routes</h2>',
-                  '<h2 class="op-h2"><span class="label-en">Popular SBSTC Routes</span>'
-                  '<span class="label-bn">\u099c\u09a8\u09aa\u09cd\u09b0\u09bf\u09df SBSTC \u09b0\u09c1\u099f</span></h2>', 1)
-    b = b.replace('<h2 class="op-h2" style="margin-top:26px">All Destinations</h2>',
-                  '<h2 class="op-h2" style="margin-top:26px"><span class="label-en">All Destinations</span>'
-                  '<span class="label-bn">\u09b8\u09ac \u0997\u09a8\u09cd\u09a4\u09ac\u09cd\u09af</span></h2>', 1)
-
-    # ---- route cards: bilingual stop names ----
-    def rt_sub(m):
-        fr, to = m.group(1), m.group(2)
-        return ('<span class="rt"><span class="label-en">' + fr + ' <span class="arr">→</span> ' + to + '</span>'
-                '<span class="label-bn">' + sbstc_bn_name(fr) + ' <span class="arr">→</span> ' + sbstc_bn_name(to) + '</span></span>')
-    b = re.sub(r'<span class="rt">([^<]+) <span class="arr">→</span> ([^<]+)</span>', rt_sub, b)
-    # ---- destination chips: bilingual ----
-    def chip_sub(m):
-        return (m.group(1) + '<span class="label-en">' + m.group(2) + '</span>'
-                '<span class="label-bn">' + sbstc_bn_name(m.group(2)) + '</span>' + m.group(3))
-    b = re.sub(r'((?:<a|<span) class="via-chip"[^>]*>)([^<]+)(</(?:a|span)>)', chip_sub, b)
-    # ---- route row labels ----
-    b = b.replace(' buses</span>', ' <span class="label-en">buses</span>'
-                  '<span class="label-bn">\u099f\u09bf \u09ac\u09be\u09b8</span></span>')
-    b = b.replace('<span class="go">View Schedule \u203a</span>',
-                  '<span class="go"><span class="label-en">View Schedule \u203a</span>'
-                  '<span class="label-bn">\u09b8\u09ae\u09df\u09b8\u09c2\u099a\u09bf \u09a6\u09c7\u0996\u09c1\u09a8 \u203a</span></span>')
-
-    # ---- FAQ: hide EN blocks in BN mode; map stop names inside BN blocks ----
-    b = b.replace('<details class="op-faq open">', '<details class="op-faq only-en" open>')
-    b = b.replace('<details class="op-faq">', '<details class="op-faq only-en">')
-    def _faq_walk(m):
-        return _sbstc_bn_walk(m.group(1)) + m.group(2)
-    b = re.sub(r'(<details class="op-faq only-bn[\s\S]*?)(</main>)', _faq_walk, b, count=1)
-
-    # ---- footer ----
-    for en, bn in [('../about.html">About Us', '../about.html"><span class="label-en">About Us</span><span class="label-bn">\u0986\u09ae\u09be\u09a6\u09c7\u09b0 \u09b8\u09ae\u09cd\u09aa\u09b0\u09cd\u0995\u09c7</span>'),
-                   ('../contact.html">Contact Us', '../contact.html"><span class="label-en">Contact Us</span><span class="label-bn">\u09af\u09cb\u0997\u09be\u09af\u09cb\u0997</span>'),
-                   ('../privacy-policy.html">Privacy Policy', '../privacy-policy.html"><span class="label-en">Privacy Policy</span><span class="label-bn">\u0997\u09cb\u09aa\u09a8\u09c0\u09df\u09a4\u09be \u09a8\u09c0\u09a4\u09bf</span>'),
-                   ('../about.html#credits">Credits', '../about.html#credits"><span class="label-en">Credits</span><span class="label-bn">\u0995\u09c3\u09a4\u099c\u09cd\u099e\u09a4\u09be</span>'),
-                   ('./">All Bus Timetables', './"><span class="label-en">All Bus Timetables</span><span class="label-bn">\u09b8\u09ac \u09ac\u09be\u09b8 \u09b8\u09ae\u09df\u09b8\u09c2\u099a\u09bf</span>')]:
-        b = b.replace('<a href="' + en + '</a>', '<a href="' + bn + '</a>', 1)
-    b = b.replace('<strong>BusJatri</strong> \u2014 West Bengal Bus Timetable',
-                  '<strong>BusJatri</strong> \u2014 <span class="label-en">West Bengal Bus Timetable</span>'
-                  '<span class="label-bn">\u09aa\u09b6\u09cd\u099a\u09bf\u09ae\u09ac\u0999\u09cd\u0997\u09c7\u09b0 \u09ac\u09be\u09b8 \u09b8\u09ae\u09df\u09b8\u09c2\u099a\u09bf</span>', 1)
-    b = b.replace('Contact: <a href="mailto:busjatri@zohomail.in">busjatri@zohomail.in</a>',
-                  '<span class="label-en">Contact:</span>'
-                  '<span class="label-bn">\u09af\u09cb\u0997\u09be\u09af\u09cb\u0997:</span> <a href="mailto:busjatri@zohomail.in">busjatri@zohomail.in</a>', 1)
-    b = b.replace('    Not affiliated with any transport corporation',
-                  '    <span class="label-en">Not affiliated with any transport corporation</span>'
-                  '<span class="label-bn">\u0995\u09cb\u09a8\u09cb \u09aa\u09b0\u09bf\u09ac\u09b9\u09a3 \u09b8\u0982\u09b8\u09cd\u09a5\u09be\u09b0 \u09b8\u0999\u09cd\u0997\u09c7 \u0986\u09ae\u09be\u09a6\u09c7\u09b0 \u09b8\u09ae\u09cd\u09aa\u09b0\u09cd\u0995 \u09a8\u09c7\u0987</span>', 1)
-
-    # ---- Check Seat CTA (was Book tickets) ----
-    b = b.replace('>Book tickets on SBSTC official site</span>',
-                  '>Check Seat & Book on SBSTC official site</span>', 1)
-    b = b.replace(' \u099f\u09bf\u0995\u09bf\u099f \u09ac\u09c1\u0995 \u0995\u09b0\u09c1\u09a8</span>', ' \u09b8\u09bf\u099f \u09a6\u09c7\u0996\u09c7 \u09ac\u09c1\u0995 \u0995\u09b0\u09c1\u09a8</span>', 1)
-
-    # ---- search card v2: day chips + time chips + on-page results ----
-    ph_m = re.search(r"placeholder=['\"]e\.g\. ([^'\"]+)['\"]", b)
-    ph_fr = ph_m.group(1) if ph_m else 'Burdwan'
-    ph_m2 = re.search(r"placeholder=['\"]e\.g\. ([^'\"]+)['\"]", b[ph_m.end():]) if ph_m else None
-    ph_to = ph_m2.group(1) if ph_m2 else 'Kolkata'
-    off_link_v2 = ''
-    off_m = re.search(r"<div class='alt'>[\s\S]*?</div>", b)
-    if off_m:
-        off_link_v2 = _sbstc_bn_walk(off_m.group(0))
-    search_v2 = ('<section class="bj-op-search">'
-                 '<div class="lb"><span class="label-en">Search SBSTC buses</span>'
-                 '<span class="label-bn">\u098f\u09b8\u09ac\u09bf\u098f\u09b8\u099f\u09bf\u09b8\u09bf \u09ac\u09be\u09b8 \u0996\u09c1\u0981\u099c\u09c1\u09a8</span></div>'
-                 '<div class="row">'
-                 '<input id="bjFrom" type="text" placeholder="e.g. ' + ph_fr + '" autocomplete="off" style="color:var(--ink,#211c16)">'
-                 '<button class="swap" onclick="bjSwap()" title="Swap" type="button">\u21c6</button>'
-                 '<input id="bjTo" type="text" placeholder="e.g. ' + ph_to + '" autocomplete="off" style="color:var(--ink,#211c16)">'
-                 '</div>'
-'<div class="bj-dt-row">'
-'<div class="bj-dt"><label for="bjDate">\U0001F4C5 <span class="label-en">Date</span><span class="label-bn">\u09a4\u09be\u09b0\u09bf\u0996</span></label>'
-'<input id="bjDate" type="date"></div>'
-'<div class="bj-dt"><label for="bjHour">\U0001F550 <span class="label-en">Time (hour)</span><span class="label-bn">\u09b8\u09ae\u09df (\u0998\u09a3\u09cd\u099f\u09be)</span></label>'
-'<select id="bjHour">'
-'<option value="any" selected>Any time</option>'
-'<option value="0">12 AM</option>'
-'<option value="1">1 AM</option>'
-'<option value="2">2 AM</option>'
-'<option value="3">3 AM</option>'
-'<option value="4">4 AM</option>'
-'<option value="5">5 AM</option>'
-'<option value="6">6 AM</option>'
-'<option value="7">7 AM</option>'
-'<option value="8">8 AM</option>'
-'<option value="9">9 AM</option>'
-'<option value="10">10 AM</option>'
-'<option value="11">11 AM</option>'
-'<option value="12">12 PM</option>'
-'<option value="13">1 PM</option>'
-'<option value="14">2 PM</option>'
-'<option value="15">3 PM</option>'
-'<option value="16">4 PM</option>'
-'<option value="17">5 PM</option>'
-'<option value="18">6 PM</option>'
-'<option value="19">7 PM</option>'
-'<option value="20">8 PM</option>'
-'<option value="21">9 PM</option>'
-'<option value="22">10 PM</option>'
-'<option value="23">11 PM</option>'
-'</select></div>'
-'</div>'
-                 '<button class="go" style="margin-top:10px;width:100%" onclick="bjSearchGo()" type="button">'
-                 '\U0001F68A <span class="label-en">Search</span><span class="label-bn">\u09b8\u09be\u09b0\u09cd\u099a \u0995\u09b0\u09c1\u09a8</span></button>'
-                 + off_link_v2 +
-                 '</section>'
-                 '<div id="bjOpResults"></div>')
-    b = re.sub(r"<section class=['\"]bj-op-search['\"][\s\S]*?</section>", lambda m: search_v2, b, count=1)
-
-    # ---- embed stop mapping for op-board.js ----
-    b = b.replace('<script>window.bjOpCfg',
-                  '<script>window.bjStops = ' + SBSTC_STOPS_JSON + ';</scr' + 'ipt>\n<script>window.bjOpCfg', 1)
-    return b
+"""
 
 
 def update_sitemap(stems):
-    p = ROOT / 'sitemap.xml'
-    s = p.read_text(encoding='utf-8')
-    add = ''
-    for op in OPERATORS:
-        url = f'{BASE}/bus-time-table/{op["stem"]}'
-        if url not in s:
-            add += f'<url><loc>{url}</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>'
-    if add:
-        s = s.replace('</urlset>', add + '</urlset>')
-        p.write_text(s, encoding='utf-8')
-        print(f'  sitemap: +{len(OPERATORS)} operator pages')
-    else:
-        print('  sitemap: already up to date')
-
-TTI_MARKER = 'id="bjOpsRow"'
-TTI_BLOCK = '''<h3 class="section-title" style="margin-bottom:2px">Operators</h3>
-<div class="chip-row" id="bjOpsRow" style="margin:0 0 18px">
-  <a class="via-chip" href="sbstc-buses.html">SBSTC</a>
-  <a class="via-chip" href="nbstc-buses.html">NBSTC</a>
-  <a class="via-chip" href="wbtc-buses.html">WBTC</a>
-  <a class="via-chip" href="shyamoli-paribahan-buses.html">Shyamoli Paribahan</a>
-  <a class="via-chip" href="volvo-ac-buses.html">Volvo AC</a>
-</div>
-'''
-
-def update_tti():
-    """Remove the Operators chip row from the timetable index (user request:
-    operators stay reachable from the home page instead)."""
-    p = PAGES / 'index.html'
+    p = ROOT / "sitemap.xml"
     if not p.exists():
         return
-    s = p.read_text(encoding='utf-8')
+    s = p.read_text(encoding="utf-8")
+    add = ""
+    for op in OPERATORS:
+        url = f"{BASE}/bus-time-table/{op['stem']}"
+        if url not in s:
+            add += f"<url><loc>{url}</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>"
+    if add:
+        s = s.replace("</urlset>", add + "</urlset>")
+        p.write_text(s, encoding="utf-8")
+        print(f"  sitemap: +{len(OPERATORS)} operator pages")
+    else:
+        print("  sitemap: already up to date")
+
+
+TTI_MARKER = 'id="bjOpsRow"'
+
+
+def update_tti():
+    p = PAGES / "index.html"
+    if not p.exists():
+        return
+    s = p.read_text(encoding="utf-8")
     if TTI_MARKER not in s:
-        print('  tti: operators row not present')
+        print("  tti: operators row not present")
         return
     before = len(s)
-    s2 = s.replace('\n' + TTI_BLOCK, '', 1)
+    s2 = re.sub(
+        r'\n?<h3 class="section-title"[^>]*>Operators</h3>\s*\n?<div class="chip-row" id="bjOpsRow".*?</div>\n',
+        "",
+        s,
+        count=1,
+        flags=re.S,
+    )
     if TTI_MARKER in s2:
-        # fallback: strip from the Operators heading through the bjOpsRow chip-row
-        s2 = re.sub(r'\n?<h3 class="section-title"[^>]*>Operators</h3>\s*\n?<div class="chip-row" id="bjOpsRow".*?</div>\n', '', s, count=1, flags=re.S)
-    if TTI_MARKER in s2:
-        raise SystemExit('tti: operators row marker still present after strip - review bus-time-table/index.html')
-    p.write_text(s2, encoding='utf-8')
-    print(f'  tti: operators row removed ({before - len(s2)} bytes)')
+        raise SystemExit("tti: operators row marker still present")
+    p.write_text(s2, encoding="utf-8")
+    print(f"  tti: operators row removed ({before - len(s2)} bytes)")
+
 
 def main():
-    stems = {p.stem for p in PAGES.glob('*.html')}
+    stems = {p.stem for p in PAGES.glob("*.html")}
     for op in OPERATORS:
-        n = sum(1 for b in DATA['buses'] if op['pred'](b))
-        (PAGES / f"{op['stem']}.html").write_text(build_page(op, stems), encoding='utf-8')
-        print(f"  {op['stem']}.html: {n} buses")
+        html_out = build_page(op, stems)
+        out_path = PAGES / f"{op['stem']}.html"
+        out_path.write_text(html_out, encoding="utf-8")
+        print(f"  {op['stem']}.html: {len(html_out)//1024} KB")
     update_sitemap(stems)
     update_tti()
-    print('operator pages done')
+    print("operator pages done")
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     main()

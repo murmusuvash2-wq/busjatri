@@ -11,6 +11,7 @@ on:
       - 'scripts/gen_reverse_routes.py'
       - 'scripts/gen_stand_v2.py'
       - 'scripts/gen_guides.py'
+      - 'scripts/gen_operator_pages.py'
       - 'scripts/build_city_route_pages.py'
       - 'scripts/content/**'
       - 'content/about-route/**'
