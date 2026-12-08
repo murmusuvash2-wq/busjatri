@@ -74,6 +74,7 @@ def header_html() -> str:
         '      <a href="/bus-time-table/" class="bj-navlink"><span class="label-en">Routes</span><span class="label-bn">রুট</span></a>\n'
         '      <a href="/via/" class="bj-navlink"><span class="label-en">Stops</span><span class="label-bn">স্টপ</span></a>\n'
         '      <a href="/kolkata-city-bus-timetable" class="bj-navlink"><span class="label-en">Kolkata City</span><span class="label-bn">কলকাতা সিটি</span></a>\n'
+        '      <a href="/guides/" class="bj-navlink"><span class="label-en">Guides</span><span class="label-bn">গাইড</span></a>\n'
         '      <a href="/contribute" class="bj-navlink"><span class="label-en">Add Bus</span><span class="label-bn">বাস যোগ</span></a>\n'
         '    </nav>\n'
         '    <div class="bj-hdr-ctrl">\n'

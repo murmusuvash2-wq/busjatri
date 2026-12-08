@@ -917,7 +917,7 @@ function renderHome(el) {
   <section id="bjHomeGuides" class="home-guides" style="max-width:1160px;margin:18px auto 12px;padding:0 18px">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
       <h2 style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber-ink,#6b4610);font-weight:700;margin:0">🧭 <span class="label-en">West Bengal Bus &amp; Stand Guides</span><span class="label-bn">বাস স্ট্যান্ড ও ভ্রমণ গাইড</span></h2>
-      <a href="guides/" style="font-size:12.5px;font-weight:700;color:var(--amber-ink,#6b4610);text-decoration:none;white-space:nowrap"><span class="label-en">All 8 Guides &rarr;</span><span class="label-bn">সব গাইড &rarr;</span></a>
+      <a href="guides/" style="font-size:12.5px;font-weight:700;color:var(--amber-ink,#6b4610);text-decoration:none;white-space:nowrap"><span class="label-en">All 20 Guides &rarr;</span><span class="label-bn">সব গাইড (২০টি) &rarr;</span></a>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px">
       <a href="guides/esplanade-babughat-bus-stand-guide" style="display:block;background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.13));border-radius:14px;padding:13px 15px;text-decoration:none;color:inherit">
@@ -935,6 +935,14 @@ function renderHome(el) {
       <a href="guides/siliguri-tenzing-norgay-north-bengal-guide" style="display:block;background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.13));border-radius:14px;padding:13px 15px;text-decoration:none;color:inherit">
         <div style="font-size:13.5px;font-weight:700;color:var(--ink,#211c16);margin-bottom:4px">⛰️ <span class="label-en">Siliguri TNCBT &amp; Hills Guide</span><span class="label-bn">শিলিগুড়ি TNCBT ও পাহাড় গাইড</span></div>
         <div style="font-size:12.2px;line-height:1.45;color:var(--ink-dim,#6f6653)"><span class="label-en">NJP transfers, Dooars NH-17 &amp; Darjeeling hill buses.</span><span class="label-bn">এনজেপি সংযোগ, ডুয়ার্স ও দার্জিলিং রুট।</span></div>
+      </a>
+      <a href="guides/bankura-gobindanagar-bus-stand-guide" style="display:block;background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.13));border-radius:14px;padding:13px 15px;text-decoration:none;color:inherit">
+        <div style="font-size:13.5px;font-weight:700;color:var(--ink,#211c16);margin-bottom:4px">🚌 <span class="label-en">Bankura Gobindanagar Stand</span><span class="label-bn">বাঁকুড়া গোবিন্দনগর স্ট্যান্ড</span></div>
+        <div style="font-size:12.2px;line-height:1.45;color:var(--ink-dim,#6f6653)"><span class="label-en">Machantala pickups, Durgapur, Digha &amp; Mukutmanipur links.</span><span class="label-bn">মাচানতলা, দুর্গাপুর, দীঘা ও মুকুটমণিপুর রুট।</span></div>
+      </a>
+      <a href="guides/durgapur-asansol-burdwan-gt-road-guide" style="display:block;background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.13));border-radius:14px;padding:13px 15px;text-decoration:none;color:inherit">
+        <div style="font-size:13.5px;font-weight:700;color:var(--ink,#211c16);margin-bottom:4px">🏭 <span class="label-en">Durgapur, Asansol &amp; Burdwan</span><span class="label-bn">দুর্গাপুর, আসানসোল ও বর্ধমান</span></div>
+        <div style="font-size:12.2px;line-height:1.45;color:var(--ink-dim,#6f6653)"><span class="label-en">City Centre vs Station, Nawabhat vs Alisha NH-19 bays.</span><span class="label-bn">সিটি সেন্টার ও নবাহাট–আলিশা স্ট্যান্ড গাইড।</span></div>
       </a>
     </div>
   </section>`;
