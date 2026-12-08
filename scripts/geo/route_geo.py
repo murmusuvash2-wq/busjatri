@@ -38,9 +38,11 @@ def load_coords():
             with open(STOP_COORDS_FILE, "r", encoding="utf-8") as f:
                 raw = json.load(f)
                 for name, data in raw.items():
+                    k = slug(name)
                     if isinstance(data, dict) and "lat" in data and "lon" in data:
-                        k = slug(name)
                         coords[k] = (float(data["lat"]), float(data["lon"]))
+                    elif isinstance(data, (list, tuple)) and len(data) >= 2:
+                        coords[k] = (float(data[0]), float(data[1]))
         except Exception:
             pass
 
@@ -196,16 +198,20 @@ def calculate_route_distance(stoppages, origin=None, destination=None):
     if len(pts) < 2:
         return od_road_km
 
+    max_hop = 120.0 if (not od_road_km or od_road_km >= 80.0) else max(45.0, od_road_km * 1.4)
     total_km = 0.0
     for i in range(len(pts) - 1):
         d = haversine_km(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1])
-        # Ignore spurious jumps > 150km for single local stop hops
-        if d < 120:
+        # Ignore spurious jumps caused by ambiguous town names on short/local hops
+        if d < max_hop:
             total_km += d
 
     road_km = round(total_km * 1.25, 1)
     if od_road_km:
-        road_km = max(road_km, od_road_km)
+        if road_km > od_road_km * 2.2:
+            road_km = round(od_road_km * 1.15, 1)
+        else:
+            road_km = max(road_km, od_road_km)
 
     return road_km if road_km >= 3.0 else None
 

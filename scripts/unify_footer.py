@@ -70,15 +70,12 @@ def needs_footer_css(html: str) -> bool:
     return True
 
 
-def is_canonical_footer(ft: str) -> bool:
-    return (
-        "footer-cols" in ft
-        and "footer-brand" in ft
-        and "kolkata-city-routes" in ft
-        and "guides/" in ft
-        and "via/" in ft
-        and "about#credits" in ft
-    )
+def _norm_foot(ft: str) -> str:
+    return re.sub(r'\?v=[a-zA-Z0-9._-]+', '', ft).strip()
+
+
+def is_canonical_footer(cur_ft: str, target_ft: str) -> bool:
+    return _norm_foot(cur_ft) == _norm_foot(target_ft)
 
 
 def process(path: Path, write: bool) -> str:
@@ -100,7 +97,7 @@ def process(path: Path, write: bool) -> str:
             1,
         )
 
-    if not is_canonical_footer(cur_foot):
+    if not is_canonical_footer(cur_foot, target_foot):
         new_html = new_html[: m.start()] + target_foot + new_html[m.end() :]
         changed = True
 

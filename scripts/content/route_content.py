@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from scripts.components.icons import svg_icon
 from scripts.geo.route_geo import (
     calculate_route_distance,
     calculate_approx_time,
@@ -117,6 +118,36 @@ def bn_duration_str(dur_text):
 
 
 BN_PLACES = {
+    "aantpur": "আন্টপুর", "antpur": "আন্টপুর", "ahiritola": "আহিরীটোলা",
+    "alisha": "আলিশা (বর্ধমান)", "alisha-bus-stand": "আলিশা বাস স্ট্যান্ড",
+    "amity-university": "অ্যামিটি ইউনিভার্সিটি", "amlasuli": "আমলাশুলি", "amta": "আমতা",
+    "anandapur": "আনন্দপুর", "aurangabad-bihar": "ঔরঙ্গাবাদ (বিহার)",
+    "2-no-rail-gate": "২ নম্বর রেল গেট", "58-gate": "৫৮ গেট (গড়চুমুক)",
+    "baduria": "বাদুড়িয়া", "banduan": "বান্দোয়ান", "basanti-chowmatha": "বাসন্তী চৌমাথা",
+    "belgachia": "বেলগাছিয়া", "belpahari": "বেলপাহাড়ি", "bongaon": "বনগাঁ",
+    "chinsurah": "চুঁচুড়া", "daspur": "দাসপুর", "delhi": "দিল্লি",
+    "dhulagarh": "ধূলাগড়", "dhulian": "ধুলিয়ান", "dhumsai": "ধুমসাই", "dobhi": "ডোভি",
+    "esplanade-metro": "এসপ্ল্যানেড মেট্রো", "falta": "ফলতা", "gadiara": "গাদিয়াড়া",
+    "gadkhali": "গদখালি", "garchumuk": "গড়চুমুক", "ghatakpukur": "ঘটকপুকুর",
+    "goaltore": "গোয়ালতোড়", "golf-green": "গল্ফগ্রিন", "gosaba": "গোসাবা",
+    "haldia-via-kolkata": "হলদিয়া (ভায়া কলকাতা)", "hingalganj": "হিঙ্গলগঞ্জ",
+    "hoomgarh": "হুমগড়", "indas": "ইন্দাস", "itaberia": "ইটাবেড়িয়া",
+    "jhalda": "ঝালদা", "jharkhali": "ঝড়খালি", "joypur": "জয়পুর",
+    "kamalgazi": "কামালগাজি", "kanksa": "কাঁকসা", "kantakhali": "কাঁটাখালি",
+    "kashipur": "কাশীপুর", "kenjakura": "কেঞ্জাকুড়া", "keshiary": "কেশিয়ারি",
+    "khardah": "খড়দহ", "kolkata-a-c": "কলকাতা (এসি)", "konnagar": "কোন্নগর",
+    "kudghat": "কুঁদঘাট", "kukrahati": "কুঁকড়াহাটি", "lalgarh": "লালগড়",
+    "mandarmani": "মন্দারমণি", "mangalkot": "মঙ্গলকোট", "manihara": "মনিহারা",
+    "mayapur": "মায়াপুর", "moyna": "ময়না", "mukundapur": "মুকুন্দপুর",
+    "narayangarh": "নারায়ণগড়", "nayagram": "নয়াগ্রাম", "pandua": "পাণ্ডুয়া",
+    "park-circus": "পার্ক সার্কাস", "parnasree": "পর্ণশ্রী",
+    "patharchapuri": "পাথরচাপুরি", "patharpratima": "পাথরপ্রতিমা", "patrasayer": "পাত্রসায়ের",
+    "pingla": "পিংলা", "raghunathpur": "রঘুনাথপুর", "rajchandrapur": "রাজচন্দ্রপুর",
+    "ramgarh": "রামগড়", "ramnagar": "রামনগর", "ranchi": "রাঁচি", "ranibandh": "রানীবাঁধ",
+    "sabang": "সবং", "sankrail": "সাঁকরাইল", "sarenga": "সারেঙ্গা", "sasaram": "সাসারাম",
+    "shikarpur": "শিকারপুর", "shyampur": "শ্যামপুর", "siliguri-courtmore": "শিলিগুড়ি কোর্টমোড়",
+    "solpatta": "শোলপাট্টা", "sonakhali": "সোনাখালি", "sonamukhi": "সোনামুখী",
+    "titagarh": "টিটাগড়", "unitech-gate-1": "ইউনিটেক গেট ১", "varanasi": "বারাণসী",
     "adra": "আদ্রা", "ahiran": "আহিরণ", "airport": "এয়ারপোর্ট", "airport-gate": "এয়ারপোর্ট গেট",
     "airport-gate-1": "এয়ারপোর্ট গেট ১", "airport-gate-3": "এয়ারপোর্ট গেট ৩",
     "airport-gate-no-3": "এয়ারপোর্ট গেট নং ৩", "airport-terminal": "এয়ারপোর্ট টার্মিনাল",
@@ -603,6 +634,18 @@ STOP_CORRIDOR_HINTS = [
     ({"joka", "amtala", "kakdwip", "namkhana", "kulpi"},
      "the NH-117 Diamond Harbour Road South 24 Parganas corridor",
      "দক্ষিণ ২৪ পরগনার NH-117 ডায়মন্ড হারবার রোড"),
+    ({"canning", "basanti", "jharkhali", "gadkhali", "sonakhali", "gosaba", "baruipur"},
+     "the South 24 Parganas Sundarban approach corridor",
+     "দক্ষিণ ২৪ পরগনার সুন্দরবন সংযোগকারী সড়ক"),
+    ({"bagnan", "shyampur", "amta", "uluberia", "garchumuk", "domjur", "sankrail", "dhulagarh"},
+     "the Howrah rural and NH-16 connector corridor",
+     "হাওড়া গ্রামীণ ও NH-16 সংযোগকারী সড়ক"),
+    ({"habra", "basirhat", "bongaon", "taki", "baduria", "hasnabad", "barasat"},
+     "the North 24 Parganas Jessore / Taki Road corridor",
+     "উত্তর ২৪ পরগনার যশোর রোড ও টাকি রোড করিডোর"),
+    ({"arambagh", "ghatal", "tarakeswar", "kamarpukur", "chandrakona-road"},
+     "the SH-2 Hooghly–Ghatal rural highway stretch",
+     "হুগলি–ঘাটাল SH-2 গ্রামীণ সড়ক"),
 ]
 
 
@@ -647,13 +690,16 @@ def _infer_corridor(origin, destination, stoppages):
     o_prof = PLACE_PROFILES.get(oc)
     d_prof = PLACE_PROFILES.get(dc)
     if o_prof and d_prof and o_prof[4] == "north-bengal" and d_prof[4] == "north-bengal":
-        return ("the North Bengal regional highway network", "উত্তরবঙ্গের আঞ্চলিক হাইওয়ে নেটওয়ার্ক")
+        return ("North Bengal regional highways", "উত্তরবঙ্গের আঞ্চলিক হাইওয়ে")
     if o_prof and d_prof and o_prof[4] == "jangalmahal" and d_prof[4] == "jangalmahal":
-        return ("the Jangalmahal Rarh district highway network", "জঙ্গলমহল ও রাঢ় বাংলার জেলা সড়ক নেটওয়ার্ক")
-    return (
-        f"the West Bengal state highway network linking {origin} and {destination}",
-        f"{bn_place(origin)} ও {bn_place(destination)}-এর সংযোগকারী রাজ্য সড়ক",
-    )
+        return ("Jangalmahal district roads", "জঙ্গলমহল ও রাঢ় বাংলার জেলা সড়ক")
+    pick = int(hashlib.md5(f"{oc}-{dc}".encode("utf-8")).hexdigest()[:2], 16) % 3
+    fallbacks = [
+        (f"district roads linking {origin} and {destination}", f"{bn_place(origin)} ও {bn_place(destination)} সংযোগকারী জেলা সড়ক"),
+        (f"the {origin}–{destination} bus route corridor", f"{bn_place(origin)}–{bn_place(destination)} বাস রুট"),
+        (f"regional highways between {origin} and {destination}", f"{bn_place(origin)} থেকে {bn_place(destination)} রাজ্য সড়ক"),
+    ]
+    return fallbacks[pick]
 
 
 def _pick_guide_link(origin, destination):
@@ -863,69 +909,69 @@ def generate_about_route_html(origin, destination, buses, stoppages=None, fare_i
 
         if dist_km and dist_km >= 180:
             openers_en = [
-                f"Travelling by bus from <strong>{esc(origin)} to {esc(destination)}</strong> spans roughly <strong>{dist_txt_en}</strong> along {esc(corridor_en)}, {dur_part_en}.",
-                f"The long-distance <strong>{esc(origin)} to {esc(destination)} bus timetable</strong> covers ~<strong>{dist_txt_en}</strong> via {esc(corridor_en)}, with an average road journey {dur_part_en}.",
-                f"Connecting two major West Bengal hubs across <strong>{dist_txt_en}</strong>, buses between <strong>{esc(origin)}</strong> and <strong>{esc(destination)}</strong> follow {esc(corridor_en)}, {dur_part_en}.",
-                f"For inter-district passengers checking <strong>{esc(origin)} to {esc(destination)} bus timings</strong>, highway coaches cover around <strong>{dist_txt_en}</strong> via {esc(corridor_en)} ({dur_part_en}).",
-                f"Spanning approximately <strong>{dist_txt_en}</strong> over {esc(corridor_en)}, the <strong>{esc(origin)}–{esc(destination)}</strong> highway corridor provides regular public transit {dur_part_en}.",
-                f"Road travellers between <strong>{esc(origin)}</strong> and <strong>{esc(destination)}</strong> traverse roughly <strong>{dist_txt_en}</strong> along {esc(corridor_en)}, typically {dur_part_en}.",
+                f"Buses between <strong>{esc(origin)} and {esc(destination)}</strong> travel roughly <strong>{dist_txt_en}</strong> via {esc(corridor_en)}, {dur_part_en}.",
+                f"The <strong>{esc(origin)} to {esc(destination)}</strong> long-distance timetable covers ~<strong>{dist_txt_en}</strong> along {esc(corridor_en)} ({dur_part_en}).",
+                f"Coaches running from <strong>{esc(origin)}</strong> to <strong>{esc(destination)}</strong> take {esc(corridor_en)} for ~<strong>{dist_txt_en}</strong>, {dur_part_en}.",
+                f"Inter-district buses on the <strong>{esc(origin)}–{esc(destination)}</strong> route cover around <strong>{dist_txt_en}</strong> via {esc(corridor_en)} ({dur_part_en}).",
+                f"Along {esc(corridor_en)}, <strong>{esc(origin)} to {esc(destination)}</strong> coaches run ~<strong>{dist_txt_en}</strong> end to end, {dur_part_en}.",
+                f"Highway buses linking <strong>{esc(origin)}</strong> and <strong>{esc(destination)}</strong> cover ~<strong>{dist_txt_en}</strong> over {esc(corridor_en)} ({dur_part_en}).",
             ]
             openers_bn = [
-                f"<strong>{esc(bn_orig)} থেকে {esc(bn_dest)}</strong> দীর্ঘ দূরত্বের বাস যাত্রা {esc(corridor_bn)} দিয়ে প্রায় <strong>{dist_txt_bn}</strong> পথ অতিক্রম করে; {dur_part_bn}।",
-                f"<strong>{esc(bn_orig)}–{esc(bn_dest)} বাস সময়সূচি</strong> অনুযায়ী প্রায় <strong>{dist_txt_bn}</strong> পথ পাড়ি দিতে {dur_part_bn} ({esc(corridor_bn)})।",
-                f"পশ্চিমবঙ্গের দুটি গুরুত্বপূর্ণ কেন্দ্র <strong>{esc(bn_orig)}</strong> ও <strong>{esc(bn_dest)}</strong>-কে যুক্ত করে {esc(corridor_bn)}; মোট দূরত্ব ~<strong>{dist_txt_bn}</strong>, {dur_part_bn}।",
-                f"আন্তঃজেলা যাত্রীদের জন্য <strong>{esc(bn_orig)} থেকে {esc(bn_dest)}</strong> রুটে প্রায় <strong>{dist_txt_bn}</strong> যাত্রাপথে {dur_part_bn}।",
-                f"{esc(corridor_bn)} বরাবর প্রায় <strong>{dist_txt_bn}</strong> দূরত্বের এই রুটে {dur_part_bn}।",
-                f"<strong>{esc(bn_orig)}</strong> এবং <strong>{esc(bn_dest)}</strong>-এর মধ্যে নিয়মিত বাস পরিষেবা প্রায় <strong>{dist_txt_bn}</strong> পথ জুড়ে চলে ({dur_part_bn})।",
+                f"<strong>{esc(bn_orig)} থেকে {esc(bn_dest)}</strong> দূরপাল্লার বাস {esc(corridor_bn)} দিয়ে প্রায় <strong>{dist_txt_bn}</strong> পথ চলে; {dur_part_bn}।",
+                f"<strong>{esc(bn_orig)}–{esc(bn_dest)}</strong> সময়সূচি অনুযায়ী প্রায় <strong>{dist_txt_bn}</strong> পৌঁছাতে {dur_part_bn} ({esc(corridor_bn)})।",
+                f"<strong>{esc(bn_orig)}</strong> থেকে <strong>{esc(bn_dest)}</strong>-গামী বাস {esc(corridor_bn)} ধরে প্রায় <strong>{dist_txt_bn}</strong> যায় ({dur_part_bn})।",
+                f"আন্তঃজেলা <strong>{esc(bn_orig)}–{esc(bn_dest)}</strong> রুটে মোট দূরত্ব প্রায় <strong>{dist_txt_bn}</strong>, {dur_part_bn}।",
+                f"{esc(corridor_bn)} ধরে প্রায় <strong>{dist_txt_bn}</strong> দূরত্বের এই পথে {dur_part_bn}।",
+                f"<strong>{esc(bn_orig)}</strong> ও <strong>{esc(bn_dest)}</strong>-এর মধ্যে নিয়মিত বাস প্রায় <strong>{dist_txt_bn}</strong> পথ চলে ({dur_part_bn})।",
             ]
         elif dist_km and dist_km <= 45:
             openers_en = [
-                f"The short-haul <strong>{esc(origin)} to {esc(destination)} bus route</strong> runs ~<strong>{dist_txt_en}</strong> over {esc(corridor_en)}, usually {dur_part_en}.",
-                f"Daily commuters checking <strong>{esc(origin)} to {esc(destination)} bus timings</strong> can choose from <strong>{count} {bus_word}</strong> covering roughly <strong>{dist_txt_en}</strong> ({dur_part_en}).",
-                f"Ideal for daily office, market, and college travel, buses from <strong>{esc(origin)}</strong> to <strong>{esc(destination)}</strong> travel ~<strong>{dist_txt_en}</strong> along {esc(corridor_en)}.",
-                f"Linking nearby transit points over <strong>{dist_txt_en}</strong>, the <strong>{esc(origin)}–{esc(destination)}</strong> local corridor completes trips {dur_part_en}.",
-                f"Serving regional commuters across ~<strong>{dist_txt_en}</strong>, <strong>{esc(origin)} to {esc(destination)}</strong> buses operate via {esc(corridor_en)} ({dur_part_en}).",
-                f"Between <strong>{esc(origin)}</strong> and <strong>{esc(destination)}</strong>, frequent passenger buses bridge a compact <strong>{dist_txt_en}</strong> stretch along {esc(corridor_en)}.",
+                f"Local and short-haul buses from <strong>{esc(origin)} to {esc(destination)}</strong> run ~<strong>{dist_txt_en}</strong> along {esc(corridor_en)}, {dur_part_en}.",
+                f"<strong>{count} {bus_word}</strong> operate on the <strong>{esc(origin)}–{esc(destination)}</strong> short stretch (~<strong>{dist_txt_en}</strong>, {dur_part_en}).",
+                f"For daily work and market trips between <strong>{esc(origin)}</strong> and <strong>{esc(destination)}</strong>, buses cover ~<strong>{dist_txt_en}</strong> via {esc(corridor_en)}.",
+                f"Buses along the <strong>{esc(origin)}–{esc(destination)}</strong> local corridor cover <strong>{dist_txt_en}</strong>, usually {dur_part_en}.",
+                f"Daily transit between <strong>{esc(origin)}</strong> and <strong>{esc(destination)}</strong> covers ~<strong>{dist_txt_en}</strong> via {esc(corridor_en)} ({dur_part_en}).",
+                f"<strong>{esc(origin)} to {esc(destination)}</strong> buses bridge a <strong>{dist_txt_en}</strong> suburban/district link along {esc(corridor_en)}, {dur_part_en}.",
             ]
             openers_bn = [
-                f"স্বল্প দূরত্বের <strong>{esc(bn_orig)} থেকে {esc(bn_dest)}</strong> বাস রুটটি {esc(corridor_bn)} ধরে প্রায় <strong>{dist_txt_bn}</strong> বিস্তৃত; {dur_part_bn}।",
-                f"দৈনন্দিন যাত্রী, অফিস ও বাজারগামীদের জন্য <strong>{esc(bn_orig)}–{esc(bn_dest)}</strong> রুটে <strong>{bn_count}টি বাস</strong> চলে (~<strong>{dist_txt_bn}</strong>, {dur_part_bn})।",
-                f"<strong>{esc(bn_orig)}</strong> ও <strong>{esc(bn_dest)}</strong>-এর মধ্যে সংক্ষিপ্ত <strong>{dist_txt_bn}</strong> পথে নিয়মিত যাতায়াতের বাস চলে ({dur_part_bn})।",
-                f"আঞ্চলিক যোগাযোগে <strong>{esc(bn_orig)} থেকে {esc(bn_dest)}</strong> রুটটি গুরুত্বপূর্ণ; দূরত্ব ~<strong>{dist_txt_bn}</strong> ({esc(corridor_bn)})।",
+                f"স্বল্প দূরত্বের <strong>{esc(bn_orig)} থেকে {esc(bn_dest)}</strong> বাস রুটটি {esc(corridor_bn)} ধরে প্রায় <strong>{dist_txt_bn}</strong>; {dur_part_bn}।",
+                f"প্রতিদিনের অফিস ও বাজার যাতায়াতের জন্য <strong>{esc(bn_orig)}–{esc(bn_dest)}</strong> রুটে <strong>{bn_count}টি বাস</strong> চলে (~<strong>{dist_txt_bn}</strong>, {dur_part_bn})।",
+                f"<strong>{esc(bn_orig)}</strong> ও <strong>{esc(bn_dest)}</strong>-এর মধ্যে <strong>{dist_txt_bn}</strong> পথে নিয়মিত যাতায়াতের বাস মেলে ({dur_part_bn})।",
+                f"আঞ্চলিক <strong>{esc(bn_orig)} থেকে {esc(bn_dest)}</strong> রুটের দূরত্ব ~<strong>{dist_txt_bn}</strong> ({esc(corridor_bn)})।",
                 f"{esc(corridor_bn)} বরাবর প্রায় <strong>{dist_txt_bn}</strong> পথে <strong>{esc(bn_orig)}–{esc(bn_dest)}</strong> বাস চলাচল করে।",
-                f"প্রতিদিনের যাতায়াতে <strong>{esc(bn_orig)}</strong> থেকে <strong>{esc(bn_dest)}</strong> পৌঁছাতে {dur_part_bn} (দূরত্ব ~<strong>{dist_txt_bn}</strong>)।",
+                f"<strong>{esc(bn_orig)}</strong> থেকে <strong>{esc(bn_dest)}</strong> পৌঁছাতে {dur_part_bn} (দূরত্ব ~<strong>{dist_txt_bn}</strong>)।",
             ]
         elif not dist_km:
             openers_en = [
-                f"The <strong>{esc(origin)} to {esc(destination)} bus timetable</strong> lists <strong>{count} {bus_word}</strong> travelling via {esc(corridor_en)}, {dur_part_en}.",
-                f"Passengers commuting from <strong>{esc(origin)} to {esc(destination)}</strong> can check <strong>{count} scheduled {bus_word}</strong> along {esc(corridor_en)} ({dur_part_en}).",
-                f"Connecting <strong>{esc(origin)}</strong> directly with <strong>{esc(destination)}</strong>, buses along {esc(corridor_en)} complete trips {dur_part_en}.",
-                f"Serving regular commuters between <strong>{esc(origin)}</strong> and <strong>{esc(destination)}</strong> via {esc(corridor_en)}, this corridor carries daily transit ({dur_part_en}).",
-                f"Checking <strong>{esc(origin)} to {esc(destination)} bus timing and stoppages</strong>? Browse all <strong>{count} listed {bus_word}</strong> via {esc(corridor_en)}, {dur_part_en}.",
-                f"Daily buses link <strong>{esc(origin)}</strong> and <strong>{esc(destination)}</strong> along {esc(corridor_en)} ({dur_part_en}).",
+                f"<strong>{count} {bus_word}</strong> operate on the <strong>{esc(origin)} to {esc(destination)}</strong> route via {esc(corridor_en)}, with trip times {dur_part_en}.",
+                f"This corridor between <strong>{esc(origin)}</strong> and <strong>{esc(destination)}</strong> carries <strong>{count} listed {bus_word}</strong> along {esc(corridor_en)} ({dur_part_en}).",
+                f"Buses running from <strong>{esc(origin)}</strong> to <strong>{esc(destination)}</strong> follow {esc(corridor_en)}, with travel duration {dur_part_en}.",
+                f"Daily transit along {esc(corridor_en)} includes <strong>{count} scheduled {bus_word}</strong> between <strong>{esc(origin)}</strong> and <strong>{esc(destination)}</strong> ({dur_part_en}).",
+                f"The <strong>{esc(origin)} to {esc(destination)} timetable</strong> lists <strong>{count} {bus_word}</strong> via {esc(corridor_en)} ({dur_part_en}).",
+                f"Direct and via buses link <strong>{esc(origin)}</strong> and <strong>{esc(destination)}</strong> along {esc(corridor_en)} ({dur_part_en}).",
             ]
             openers_bn = [
-                f"<strong>{esc(bn_orig)} থেকে {esc(bn_dest)} বাস সময়সূচি</strong>-তে <strong>{bn_count}টি বাস</strong> তালিকাভুক্ত আছে ({esc(corridor_bn)}), {dur_part_bn}।",
-                f"<strong>{esc(bn_orig)}</strong> থেকে <strong>{esc(bn_dest)}</strong> রুটে নিয়মিত যাতায়াতের জন্য <strong>{bn_count}টি বাস</strong> রয়েছে ({dur_part_bn})।",
+                f"<strong>{esc(bn_orig)} থেকে {esc(bn_dest)}</strong> রুটে <strong>{bn_count}টি বাস</strong> তালিকাভুক্ত আছে ({esc(corridor_bn)}), {dur_part_bn}।",
+                f"<strong>{esc(bn_orig)}</strong> থেকে <strong>{esc(bn_dest)}</strong> করিডোরে <strong>{bn_count}টি বাস</strong> নিয়মিত চলে ({dur_part_bn})।",
                 f"{esc(corridor_bn)} ধরে <strong>{esc(bn_orig)} ও {esc(bn_dest)}</strong>-এর মধ্যে নিয়মিত বাস চলাচল করে ({dur_part_bn})।",
-                f"<strong>{esc(bn_orig)}–{esc(bn_dest)}</strong> রুটের বাস সময়সূচি, স্টপেজ ও অপারেটর তথ্য এখানে দেখুন; {dur_part_bn}।",
-                f"<strong>{esc(bn_orig)} থেকে {esc(bn_dest)}</strong> করিডোরে জেলা ও স্থানীয় যাত্রীবাহী বাস চলে ({esc(corridor_bn)})।",
+                f"<strong>{esc(bn_orig)}–{esc(bn_dest)}</strong> রুটের বাস সময়সূচি, স্টপেজ ও অপারেটর তথ্য নিচে দেখুন; {dur_part_bn}।",
+                f"<strong>{esc(bn_orig)} থেকে {esc(bn_dest)}</strong> পথে জেলা ও স্থানীয় যাত্রীবাহী বাস চলে ({esc(corridor_bn)})।",
                 f"{esc(corridor_bn)} বরাবর <strong>{esc(bn_orig)}</strong> ও <strong>{esc(bn_dest)}</strong>-এর মধ্যে যাতায়াতে {dur_part_bn}।",
             ]
         else:
             openers_en = [
-                f"The <strong>{esc(origin)} to {esc(destination)} bus timetable</strong> tracks <strong>{count} {bus_word}</strong> travelling ~<strong>{dist_txt_en}</strong> via {esc(corridor_en)}, {dur_part_en}.",
-                f"Travellers heading from <strong>{esc(origin)} to {esc(destination)}</strong> cover ~<strong>{dist_txt_en}</strong> along {esc(corridor_en)}, with typical travel time {dur_part_en}.",
-                f"Connecting <strong>{esc(origin)}</strong> with <strong>{esc(destination)}</strong> across <strong>{dist_txt_en}</strong>, buses along {esc(corridor_en)} complete the trip {dur_part_en}.",
-                f"Running across a <strong>{dist_txt_en}</strong> regional stretch via {esc(corridor_en)}, the <strong>{esc(origin)}–{esc(destination)}</strong> route carries daily commuters and inter-town travellers ({dur_part_en}).",
-                f"Looking for <strong>{esc(origin)} to {esc(destination)} bus timing and fare</strong>? This ~<strong>{dist_txt_en}</strong> route follows {esc(corridor_en)}, {dur_part_en}.",
-                f"Regular district and express buses connect <strong>{esc(origin)}</strong> and <strong>{esc(destination)}</strong> over <strong>{dist_txt_en}</strong> via {esc(corridor_en)} ({dur_part_en}).",
+                f"<strong>{count} {bus_word}</strong> run between <strong>{esc(origin)} and {esc(destination)}</strong> (~<strong>{dist_txt_en}</strong> via {esc(corridor_en)}), {dur_part_en}.",
+                f"Buses from <strong>{esc(origin)} to {esc(destination)}</strong> cover ~<strong>{dist_txt_en}</strong> along {esc(corridor_en)}, {dur_part_en}.",
+                f"Covering <strong>{dist_txt_en}</strong> between <strong>{esc(origin)}</strong> and <strong>{esc(destination)}</strong>, coaches follow {esc(corridor_en)} ({dur_part_en}).",
+                f"Along a <strong>{dist_txt_en}</strong> stretch via {esc(corridor_en)}, the <strong>{esc(origin)}–{esc(destination)}</strong> corridor carries both daily and inter-town services ({dur_part_en}).",
+                f"This ~<strong>{dist_txt_en}</strong> bus route from <strong>{esc(origin)}</strong> to <strong>{esc(destination)}</strong> follows {esc(corridor_en)} ({dur_part_en}).",
+                f"District and express buses link <strong>{esc(origin)}</strong> and <strong>{esc(destination)}</strong> over <strong>{dist_txt_en}</strong> via {esc(corridor_en)} ({dur_part_en}).",
             ]
             openers_bn = [
-                f"<strong>{esc(bn_orig)} থেকে {esc(bn_dest)} বাস সময়সূচি</strong>-তে <strong>{bn_count}টি বাস</strong> তালিকাভুক্ত আছে, যা {esc(corridor_bn)} দিয়ে ~<strong>{dist_txt_bn}</strong> পথ চলে ({dur_part_bn})।",
+                f"<strong>{esc(bn_orig)} থেকে {esc(bn_dest)}</strong> রুটে <strong>{bn_count}টি বাস</strong> তালিকাভুক্ত আছে, যা {esc(corridor_bn)} দিয়ে ~<strong>{dist_txt_bn}</strong> পথ চলে ({dur_part_bn})।",
                 f"<strong>{esc(bn_orig)}</strong> থেকে <strong>{esc(bn_dest)}</strong> রুটে প্রায় <strong>{dist_txt_bn}</strong> দূরত্ব অতিক্রম করতে {dur_part_bn}।",
                 f"{esc(corridor_bn)} ধরে <strong>{esc(bn_orig)} ও {esc(bn_dest)}</strong>-এর মধ্যে ~<strong>{dist_txt_bn}</strong> পথে নিয়মিত বাস চলাচল করে।",
-                f"<strong>{esc(bn_orig)}–{esc(bn_dest)}</strong> রুটের বাস সময়সূচি, ভাড়া ও স্টপেজ তথ্য এখানে পাবেন; মোট পথ ~<strong>{dist_txt_bn}</strong> ({dur_part_bn})।",
+                f"<strong>{esc(bn_orig)}–{esc(bn_dest)}</strong> রুটের মোট পথ ~<strong>{dist_txt_bn}</strong> ({dur_part_bn})।",
                 f"প্রায় <strong>{dist_txt_bn}</strong> দূরত্বের <strong>{esc(bn_orig)} থেকে {esc(bn_dest)}</strong> করিডোরে জেলা ও এক্সপ্রেস বাস চলে।",
                 f"{esc(corridor_bn)} বরাবর <strong>{esc(bn_orig)}</strong> ও <strong>{esc(bn_dest)}</strong>-এর মধ্যে যাতায়াতে {dur_part_bn}।",
             ]
@@ -939,41 +985,43 @@ def generate_about_route_html(origin, destination, buses, stoppages=None, fare_i
     else:
         g_list = _join_bn_en([esc(x) for x in a["govt_ops"][:3]])
         p_list = _join_bn_en([esc(x) for x in a["priv_ops"][:3]])
-        ac_note_en = f" {a['ac_n']} AC/Volvo coach{'es are' if a['ac_n'] > 1 else ' is'} also available for comfortable highway travel." if a["ac_n"] else " Standard non-AC express and ordinary stage-carriage coaches form the fleet."
-        ac_note_bn = f" আরামদায়ক যাত্রার জন্য {bn_num(a['ac_n'])}টি এসি/ভলভো বাসও রয়েছে।" if a["ac_n"] else " মূলত নন-এসি এক্সপ্রেস ও সাধারণ লাইন বাস এই রুটে চলাচল করে।"
+        ac_note_en = f" {a['ac_n']} AC or Volvo coach{'es run' if a['ac_n'] > 1 else ' runs'} on this stretch." if a["ac_n"] else " Services on this route are Non-AC express and ordinary stage-carriage buses."
+        ac_note_bn = f" এর মধ্যে {bn_num(a['ac_n'])}টি এসি/ভলভো বাস রয়েছে।" if a["ac_n"] else " মূলত নন-এসি এক্সপ্রেস ও সাধারণ লাইন বাস এই রুটে চলে।"
+        fare_note_en = f" Ordinary fares start around <strong>{esc(fare_en)}</strong> (Express and AC cost more)." if fare_info else " Confirm the current ticket fare at the booking counter or with the conductor."
+        fare_note_bn = f" সাধারণ বাসের আনুমানিক ভাড়া <strong>{esc(fare_bn)}</strong> (এসি/এক্সপ্রেসে ভাড়া বেশি)।" if fare_info else " সঠিক ভাড়া বাস কাউন্টার বা কন্ডাক্টরের কাছে জেনে নিন।"
 
         if a["govt_n"] and a["priv_n"]:
             g_lbl = g_list or "State Transport"
             p_lbl = p_list or "regional private line buses"
             operators_en = (
-                f"Both <strong>government state-transport buses ({g_lbl} — {a['govt_n']} service{'s' if a['govt_n'] > 1 else ''})</strong> "
-                f"and <strong>private operators ({p_lbl} — {a['priv_n']} service{'s' if a['priv_n'] > 1 else ''})</strong> operate on this corridor."
-                f"{ac_note_en} Estimated ordinary stage-carriage fare starts around <strong>{esc(fare_en)}</strong> (higher for Express/AC)."
+                f"Both <strong>government buses ({g_lbl} — {a['govt_n']} service{'s' if a['govt_n'] > 1 else ''})</strong> "
+                f"and <strong>private operators ({p_lbl} — {a['priv_n']} service{'s' if a['priv_n'] > 1 else ''})</strong> operate here."
+                f"{ac_note_en}{fare_note_en}"
             )
             operators_bn = (
                 f"এই রুটে <strong>সরকারি বাস ({g_lbl} — {bn_num(a['govt_n'])}টি)</strong> এবং "
                 f"<strong>বেসরকারি অপারেটর ({p_lbl} — {bn_num(a['priv_n'])}টি)</strong> উভয়ই চলাচল করে।"
-                f"{ac_note_bn} সাধারণ বাসের আনুমানিক ভাড়া <strong>{esc(fare_bn)}</strong> (এসি/এক্সপ্রেসে ভাড়া বেশি)।"
+                f"{ac_note_bn}{fare_note_bn}"
             )
         elif a["govt_n"]:
             g_lbl = g_list or "WB State Transport"
             operators_en = (
-                f"Operations on this route are handled primarily by government transport corporation <strong>{g_lbl}</strong> ({a['govt_n']} listed service{'s' if a['govt_n'] > 1 else ''})."
-                f"{ac_note_en} Standard govt fares are roughly <strong>{esc(fare_en)}</strong>."
+                f"Government operator <strong>{g_lbl}</strong> runs {a['govt_n']} listed service{'s' if a['govt_n'] > 1 else ''} on this corridor."
+                f"{ac_note_en}{fare_note_en}"
             )
             operators_bn = (
                 f"এই রুটটি মূলত সরকারি পরিবহন সংস্থা <strong>{g_lbl}</strong> ({bn_num(a['govt_n'])}টি বাস) পরিচালনা করে।"
-                f"{ac_note_bn} আনুমানিক ভাড়া প্রায় <strong>{esc(fare_bn)}</strong>।"
+                f"{ac_note_bn}{fare_note_bn}"
             )
         else:
             p_lbl = p_list or "private stage-carriage operators"
             operators_en = (
-                f"Private operators ({p_lbl}) run the scheduled departures on this route."
-                f"{ac_note_en} Typical estimated ticket fare is around <strong>{esc(fare_en)}</strong>; confirm exact AC/Express pricing at the counter or with the conductor."
+                f"Private operators ({p_lbl}) handle the scheduled trips on this corridor."
+                f"{ac_note_en}{fare_note_en}"
             )
             operators_bn = (
-                f"এই রুটে বেসরকারি লাইন অপারেটর ({p_lbl}) পরিষেবা পরিচালনা করে।"
-                f"{ac_note_bn} আনুমানিক ভাড়া <strong>{esc(fare_bn)}</strong>; এসি ও এক্সপ্রেস বাসের সঠিক ভাড়া কন্ডাক্টর বা কাউন্টারে জেনে নিন।"
+                f"এই রুটে বেসরকারি লাইন অপারেটর ({p_lbl}) পরিষেবা চালায়।"
+                f"{ac_note_bn}{fare_note_bn}"
             )
 
     # --- PARAGRAPH 3: Intermediate Stoppages + Departure Time-of-Day Waves ---
@@ -982,8 +1030,8 @@ def generate_about_route_html(origin, destination, buses, stoppages=None, fare_i
     if clean_stops:
         stops_en = ", ".join(clean_stops)
         stops_bn = ", ".join(bn_place(s) for s in clean_stops)
-        parts_en.append(f"<strong>Major Via Stoppages:</strong> Buses commonly halt at {esc(stops_en)} en route to {esc(destination)}.")
-        parts_bn.append(f"<strong>প্রধান মধ্যবর্তী স্টপেজ:</strong> যাত্রাপথে {esc(stops_bn)} হয়ে বাস {esc(bn_dest)} পৌঁছায়।")
+        parts_en.append(f"En route to {esc(destination)}, buses halt at {esc(stops_en)}.")
+        parts_bn.append(f"যাত্রাপথে {esc(stops_bn)} হয়ে বাস {esc(bn_dest)} পৌঁছায়।")
 
     w = a["waves"]
     wave_bits_en, wave_bits_bn = [], []
@@ -1004,8 +1052,8 @@ def generate_about_route_html(origin, destination, buses, stoppages=None, fare_i
         wave_bits_bn.append(f"রাতে {bn_num(w['night'])}টি")
 
     if wave_bits_en and a["timed_n"] >= 3:
-        parts_en.append(f"<strong>Departure Spread:</strong> Scheduled timings include {_join_bn_en(wave_bits_en)} services.")
-        parts_bn.append(f"<strong>সময়ের বিন্যাস:</strong> {', '.join(wave_bits_bn)} বাস নির্ধারিত রয়েছে।")
+        parts_en.append(f"Departures include {_join_bn_en(wave_bits_en)} trips.")
+        parts_bn.append(f"সময়সূচিতে {', '.join(wave_bits_bn)} বাস রয়েছে।")
 
     if parts_en:
         stoppages_html = f"""<p style="margin:0 0 10px">
@@ -1017,8 +1065,8 @@ def generate_about_route_html(origin, destination, buses, stoppages=None, fare_i
     stand_html = ""
     if custom_data.get("boarding_en") and custom_data.get("boarding_bn"):
         stand_html = f"""<p style="margin:0 0 10px">
-        <span class="label-en"><strong>Boarding &amp; Terminal Tip:</strong> {custom_data['boarding_en']}</span>
-        <span class="label-bn"><strong>বোর্ডিং ও স্ট্যান্ড তথ্য:</strong> {custom_data['boarding_bn']}</span>
+        <span class="label-en">{custom_data['boarding_en']}</span>
+        <span class="label-bn">{custom_data['boarding_bn']}</span>
       </p>"""
     elif o_prof or d_prof:
         b_en, b_bn = [], []
@@ -1062,8 +1110,8 @@ def generate_about_route_html(origin, destination, buses, stoppages=None, fare_i
     guide_html = ""
     if guide_link:
         g_href, g_en, g_bn = guide_link
-        guide_html = f"""<div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line,rgba(33,28,22,.15));font-size:13px">
-          🧭 <span class="label-en">Read detailed boarding &amp; route guide: <a href="..{esc(g_href)}" style="color:var(--amber-ink,#6b4610);font-weight:700;text-decoration:underline">{esc(g_en)} &rarr;</a></span>
+        guide_html = f"""<div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line,rgba(33,28,22,.15));font-size:13px;display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          {svg_icon("compass", 14)} <span class="label-en">Read detailed boarding &amp; route guide: <a href="..{esc(g_href)}" style="color:var(--amber-ink,#6b4610);font-weight:700;text-decoration:underline">{esc(g_en)} &rarr;</a></span>
           <span class="label-bn">বিস্তারিত স্ট্যান্ড ও ভ্রমণ গাইড পড়ুন: <a href="..{esc(g_href)}" style="color:var(--amber-ink,#6b4610);font-weight:700;text-decoration:underline">{esc(g_bn)} &rarr;</a></span>
         </div>"""
 
@@ -1075,7 +1123,7 @@ def generate_about_route_html(origin, destination, buses, stoppages=None, fare_i
   <details class="about-route-dropdown" open style="border:1px solid var(--line,rgba(33,28,22,.15));border-radius:14px;background:var(--surface,#fffdf7);overflow:hidden;margin:10px 0">
     <summary style="padding:14px 18px;cursor:pointer;font-weight:700;font-size:14.5px;color:var(--ink,#211c16);display:flex;justify-content:space-between;align-items:center;list-style:none;-webkit-tap-highlight-color:transparent;user-select:none">
       <span style="display:flex;align-items:center;gap:8px">
-        <span>ℹ️</span>
+        {svg_icon("info", 16)}
         <span class="label-en">About {esc(origin)} to {esc(destination)} Bus Route Guide</span>
         <span class="label-bn">{esc(bn_orig)} থেকে {esc(bn_dest)} বাস রুট গাইড ও তথ্য</span>
       </span>
@@ -1083,20 +1131,20 @@ def generate_about_route_html(origin, destination, buses, stoppages=None, fare_i
     </summary>
     <div style="padding:14px 18px 18px;border-top:1px solid var(--line,rgba(33,28,22,.12))">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px">
-        <div style="background:rgba(184,121,31,.08);border:1px solid rgba(184,121,31,.18);padding:10px 12px;border-radius:10px">
-          <div style="font-size:11px;color:var(--ink-dim,#665);text-transform:uppercase;font-weight:600">📏 <span class="label-en">Distance</span><span class="label-bn">দূরত্ব</span></div>
+        <div style="background:var(--amber-soft,rgba(184,121,31,.08));border:1px solid var(--line,rgba(184,121,31,.18));padding:10px 12px;border-radius:10px">
+          <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-dim,#665);text-transform:uppercase;font-weight:600">{svg_icon("ruler", 13)} <span class="label-en">Distance</span><span class="label-bn">দূরত্ব</span></div>
           <div style="font-size:15px;font-weight:700;color:var(--ink,#222);margin-top:2px"><span class="label-en">{dist_txt_en}</span><span class="label-bn">{dist_txt_bn}</span></div>
         </div>
-        <div style="background:rgba(184,121,31,.08);border:1px solid rgba(184,121,31,.18);padding:10px 12px;border-radius:10px">
-          <div style="font-size:11px;color:var(--ink-dim,#665);text-transform:uppercase;font-weight:600">⏱ <span class="label-en">Travel Time</span><span class="label-bn">যাত্রার সময়</span></div>
+        <div style="background:var(--amber-soft,rgba(184,121,31,.08));border:1px solid var(--line,rgba(184,121,31,.18));padding:10px 12px;border-radius:10px">
+          <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-dim,#665);text-transform:uppercase;font-weight:600">{svg_icon("clock", 13)} <span class="label-en">Travel Time</span><span class="label-bn">যাত্রার সময়</span></div>
           <div style="font-size:15px;font-weight:700;color:var(--ink,#222);margin-top:2px"><span class="label-en">{esc(dur_fmt['en'])}</span><span class="label-bn">{esc(dur_fmt['bn'])}</span></div>
         </div>
-        <div style="background:rgba(184,121,31,.08);border:1px solid rgba(184,121,31,.18);padding:10px 12px;border-radius:10px">
-          <div style="font-size:11px;color:var(--ink-dim,#665);text-transform:uppercase;font-weight:600">💰 <span class="label-en">Estimated Fare</span><span class="label-bn">আনুমানিক ভাড়া</span></div>
+        <div style="background:var(--amber-soft,rgba(184,121,31,.08));border:1px solid var(--line,rgba(184,121,31,.18));padding:10px 12px;border-radius:10px">
+          <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-dim,#665);text-transform:uppercase;font-weight:600">{svg_icon("wallet", 13)} <span class="label-en">Estimated Fare</span><span class="label-bn">আনুমানিক ভাড়া</span></div>
           <div style="font-size:15px;font-weight:700;color:var(--ink,#222);margin-top:2px"><span class="label-en">{esc(fare_en)}</span><span class="label-bn">{esc(fare_bn)}</span></div>
         </div>
-        <div style="background:rgba(184,121,31,.08);border:1px solid rgba(184,121,31,.18);padding:10px 12px;border-radius:10px">
-          <div style="font-size:11px;color:var(--ink-dim,#665);text-transform:uppercase;font-weight:600">🚌 <span class="label-en">Daily Buses</span><span class="label-bn">দৈনিক বাস</span></div>
+        <div style="background:var(--amber-soft,rgba(184,121,31,.08));border:1px solid var(--line,rgba(184,121,31,.18));padding:10px 12px;border-radius:10px">
+          <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-dim,#665);text-transform:uppercase;font-weight:600">{svg_icon("bus", 13)} <span class="label-en">Daily Buses</span><span class="label-bn">দৈনিক বাস</span></div>
           <div style="font-size:15px;font-weight:700;color:var(--ink,#222);margin-top:2px"><span class="label-en">{count} {bus_word}</span><span class="label-bn">{bn_count}টি বাস</span></div>
         </div>
       </div>
@@ -1112,7 +1160,7 @@ def generate_about_route_html(origin, destination, buses, stoppages=None, fare_i
         {stoppages_html}
         {stand_html}
         <div style="background:var(--surface-2,#f6f0e2);border-left:3px solid var(--amber,#b8791f);padding:10px 14px;border-radius:0 8px 8px 0;margin-top:12px;font-size:13px">
-          <strong>💡 <span class="label-en">Passenger Travel Tip:</span><span class="label-bn">যাত্রী পরামর্শ:</span></strong>
+          <strong style="display:inline-flex;align-items:center;gap:5px;color:var(--ink,#211c16)">{svg_icon("lightbulb", 13)} <span class="label-en">Passenger Note:</span><span class="label-bn">যাত্রী পরামর্শ:</span></strong>
           <span class="label-en">{tip_en}</span>
           <span class="label-bn">{tip_bn}</span>
         </div>
@@ -1147,9 +1195,10 @@ def generate_via_guide_html(origin, destination, via_stop, rows, via_first=None,
 
     return f"""<section class="seo-section about-route" aria-label="Via Route Guide" style="margin:26px 0 12px">
   <div style="border:1px solid var(--line,rgba(33,28,22,.15));border-radius:14px;background:var(--surface,#fffdf7);padding:16px 18px">
-    <h2 style="font-size:1.1rem;margin:0 0 10px;color:var(--ink,#211c16)">
-      <span class="label-en">ℹ️ About {esc(origin)} to {esc(destination)} via {esc(via_stop)} Corridor</span>
-      <span class="label-bn">ℹ️ {esc(bn_orig)} থেকে {esc(bn_dest)} ({esc(bn_via)} হয়ে) রুট গাইড</span>
+    <h2 style="font-size:1.1rem;margin:0 0 10px;color:var(--ink,#211c16);display:flex;align-items:center;gap:8px">
+      {svg_icon("info", 16)}
+      <span class="label-en">About {esc(origin)} to {esc(destination)} via {esc(via_stop)} Corridor</span>
+      <span class="label-bn">{esc(bn_orig)} থেকে {esc(bn_dest)} ({esc(bn_via)} হয়ে) রুট গাইড</span>
     </h2>
     <p style="margin:0 0 10px;font-size:14px;line-height:1.65;color:var(--ink-dim,#554)">
       <span class="label-en"><strong>{n} bus{'es' if n != 1 else ''}</strong> travelling from <strong>{esc(origin)} to {esc(destination)}</strong> take the <strong>via {esc(via_stop)}</strong> alignment along {esc(corridor_en)}, operated by {esc(op_txt)}.{via_win_en}</span>

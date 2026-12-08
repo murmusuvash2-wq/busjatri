@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from components.header import header_html
 from components.footer import footer_html
+from components.icons import svg_icon
 
 BASE = "https://busjatri.in"
 TODAY = date.today().isoformat()
@@ -945,6 +946,13 @@ def render_shell(title, desc, canonical, body_html, schema_json):
 .g-hero h1{{font-family:var(--font-display,'Fraunces',Georgia,serif);font-size:clamp(1.45rem,3.4vw,2rem);line-height:1.25;margin:0 0 10px;color:var(--ink,#211c16)}}
 .g-lead{{font-size:14.5px;line-height:1.65;color:var(--ink-dim,#5e5546);margin:0}}
 .g-meta{{font-size:12px;color:var(--ink-dim,#7a7060);margin-top:10px}}
+.g-visual{{margin:0 0 18px;background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.13));border-radius:16px;overflow:hidden}}
+.g-visual-row{{display:grid;grid-template-columns:1fr;gap:0}}
+@media(min-width:680px){{.g-visual-row.has-photo{{grid-template-columns:280px 1fr;align-items:stretch}}}}
+.g-visual img{{display:block;width:100%;height:100%;max-height:210px;object-fit:cover;background:var(--surface-2,#efe6d3)}}
+.g-svg-box{{padding:14px 16px;display:flex;flex-direction:column;justify-content:center}}
+.g-svg-box svg{{width:100%;height:auto;display:block}}
+.g-visual figcaption{{padding:8px 14px;font-size:12px;color:var(--ink-dim,#6f6653);border-top:1px dashed var(--line,rgba(33,28,22,.13));background:var(--surface-2,#efe6d3)}}
 .g-sec{{background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.12));border-radius:15px;padding:18px 20px;margin-bottom:16px}}
 .g-sec h2{{font-size:1.12rem;line-height:1.35;margin:0 0 10px;color:var(--ink,#211c16)}}
 .g-sec p{{font-size:14.5px;line-height:1.72;color:var(--ink-dim,#4e463a);margin:0}}
@@ -962,7 +970,7 @@ def render_shell(title, desc, canonical, body_html, schema_json):
 .g-card{{display:flex;flex-direction:column;justify-content:space-between;background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.14));border-radius:16px;padding:18px;text-decoration:none;color:inherit;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}}
 .g-card:hover{{transform:translateY(-2px);box-shadow:0 8px 20px rgba(50,35,10,.08);border-color:var(--amber,#b8791f);text-decoration:none}}
 .g-card-top{{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}}
-.g-card-ic{{font-size:22px}}
+.g-card-ic{{width:32px;height:32px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:var(--amber-soft,#f6e7c6);color:var(--amber-ink,#6b4610)}}
 .g-card-tag{{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--amber-soft,#f6e7c6);color:var(--amber-ink,#6b4610)}}
 .g-card h2{{font-size:1.02rem;line-height:1.35;margin:0 0 8px;color:var(--ink,#211c16)}}
 .g-card p{{font-size:13.2px;line-height:1.55;color:var(--ink-dim,#5e5546);margin:0 0 12px}}
@@ -1011,6 +1019,63 @@ REGION_MAP = {
     "cooch-behar-alipurduar-dooars-bus-guide": "north",
 }
 
+GUIDE_PLACE_IMG = {
+    "esplanade-babughat-bus-stand-guide": ("kolkata.webp", "Kolkata bus corridor & Esplanade heritage terminus", "কলকাতা ও এসপ্ল্যানেড বাস টার্মিনাস চিত্র"),
+    "kolkata-to-digha-bus-travel-guide": ("digha.webp", "Kolkata to Digha coastal route via Kolaghat & Contai", "কলকাতা থেকে দীঘা উপকূলীয় বাস রুট"),
+    "haldia-contai-purba-medinipur-bus-guide": ("mandarmani.webp", "Purba Medinipur coastal highway — Haldia, Contai & Mandarmani", "পূর্ব মেদিনীপুর উপকূলীয় হাইওয়ে"),
+    "siliguri-tenzing-norgay-north-bengal-guide": ("darjeeling.webp", "North Bengal foothills — Siliguri TNCBT to Darjeeling & Dooars", "শিলিগুড়ি TNCBT থেকে দার্জিলিং ও ডুয়ার্স রুট"),
+    "bankura-gobindanagar-bus-stand-guide": ("bankura.webp", "Bankura Gobindanagar bus hub connecting Durgapur & Rarh Bengal", "বাঁকুড়া গোবিন্দনগর বাস স্ট্যান্ড ও রুট"),
+    "bankura-purulia-jangalmahal-bus-guide": ("purulia.webp", "Purulia & Jangalmahal bus corridor across Ajodhya foothills", "পুরুলিয়া ও জঙ্গলমহল বাস করিডোর"),
+    "bishnupur-mukutmanipur-weekend-bus-guide": ("bishnupur.webp", "Bishnupur terracotta heritage & Mukutmanipur weekend route", "বিষ্ণুপুর ও মুকুটমণিপুর ভ্রমণ রুট"),
+    "bolpur-tarapith-suri-birbhum-bus-guide": ("bolpur.webp", "Bolpur Santiniketan, Suri & Tarapith Birbhum bus belt", "বোলপুর শান্তিনিকেতন, সিউড়ি ও তারাপীঠ রুট"),
+    "krishnanagar-mayapur-nadia-bus-guide": ("mayapur.webp", "Nadia transit corridor — Krishnanagar to Mayapur & Nabadwip", "কৃষ্ণনগর থেকে মায়াপুর ও নবদ্বীপ বাস রুট"),
+    "midnapore-kharagpur-bus-stand-guide": ("jhargram.webp", "Paschim Medinipur, Kharagpur & Jhargram highway links", "পশ্চিম মেদিনীপুর, খড়্গপুর ও ঝাড়গ্রাম রুট"),
+}
+
+
+def render_guide_visual(g):
+    """Render an authentic copyright-free visual (matching WebP illustration + corridor schematic SVG)."""
+    nodes = [l_en for _, l_en, _ in g["routes"][:4]]
+    pts_x = [55, 195, 335, 475][:len(nodes)]
+    node_svg = []
+    if len(pts_x) >= 2:
+        node_svg.append(
+            f'<line x1="{pts_x[0]}" y1="54" x2="{pts_x[-1]}" y2="54" '
+            'stroke="var(--amber,#b8791f)" stroke-width="3" stroke-dasharray="6 5" opacity="0.7"/>'
+        )
+    for x, lbl in zip(pts_x, nodes):
+        short = esc(lbl.replace("All Buses from ", "").replace("→", "->")[:20])
+        node_svg.append(
+            f'<circle cx="{x}" cy="54" r="6" fill="var(--surface,#fffcf4)" stroke="var(--amber-ink,#6b4610)" stroke-width="2.5"/>'
+            f'<text x="{x}" y="82" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink,#211c16)">{short}</text>'
+        )
+    corridor_svg = (
+        '<svg viewBox="0 0 530 105" role="img" aria-label="Corridor schematic">'
+        f'<text x="12" y="20" font-size="10.5" font-weight="700" letter-spacing="1" fill="var(--amber-ink,#6b4610)">CORRIDOR LINKS · {esc(g["tag_en"].upper())}</text>'
+        + "".join(node_svg)
+        + "</svg>"
+    )
+
+    photo = GUIDE_PLACE_IMG.get(g["slug"])
+    if photo:
+        fn, cap_en, cap_bn = photo
+        return (
+            '<figure class="g-visual">'
+            '<div class="g-visual-row has-photo">'
+            f'<img src="../img/places/{esc(fn)}" alt="{esc(cap_en)}" width="480" height="270" loading="eager" decoding="async">'
+            f'<div class="g-svg-box">{corridor_svg}</div>'
+            '</div>'
+            f'<figcaption><span class="label-en">{esc(cap_en)}</span><span class="label-bn">{esc(cap_bn)}</span></figcaption>'
+            '</figure>'
+        )
+    return (
+        '<figure class="g-visual">'
+        f'<div class="g-svg-box">{corridor_svg}</div>'
+        f'<figcaption><span class="label-en">{esc(g["title_en"])} — BusJatri route overview</span>'
+        f'<span class="label-bn">{esc(g["title_bn"])} — রুট সংযোগ চিত্র</span></figcaption>'
+        '</figure>'
+    )
+
 
 def build_index():
     cards = []
@@ -1019,7 +1084,7 @@ def build_index():
         cards.append(f"""<a class="g-card" data-reg="{esc(reg)}" href="{esc(g['slug'])}">
   <div>
     <div class="g-card-top">
-      <span class="g-card-ic" aria-hidden="true">{g['icon']}</span>
+      <span class="g-card-ic" aria-hidden="true">{svg_icon(g['icon'], 17)}</span>
       <span class="g-card-tag"><span class="label-en">{esc(g['tag_en'])}</span><span class="label-bn">{esc(g['tag_bn'])}</span></span>
     </div>
     <h2><span class="label-en">{esc(g['title_en'])}</span><span class="label-bn">{esc(g['title_bn'])}</span></h2>
@@ -1030,7 +1095,7 @@ def build_index():
 
     body = f"""<div class="g-crumb"><a href="../"><span class="label-en">Home</span><span class="label-bn">হোম</span></a> › <span class="label-en">Travel &amp; Bus Stand Guides</span><span class="label-bn">ভ্রমণ ও বাস স্ট্যান্ড গাইড</span></div>
 <section class="g-hero">
-  <span class="g-eyebrow">🧭 <span class="label-en">20 West Bengal Bus Stand &amp; Route Guides</span><span class="label-bn">পশ্চিমবঙ্গের ২০টি বাস স্ট্যান্ড ও ভ্রমণ গাইড</span></span>
+  <span class="g-eyebrow">{svg_icon("compass", 14)} <span class="label-en">20 West Bengal Bus Stand &amp; Route Guides</span><span class="label-bn">পশ্চিমবঙ্গের ২০টি বাস স্ট্যান্ড ও ভ্রমণ গাইড</span></span>
   <h1><span class="label-en">Bus Stand, Highway &amp; Ticketing Guides</span><span class="label-bn">বাস স্ট্যান্ড, হাইওয়ে ও টিকিট গাইড</span></h1>
   <p class="g-lead"><span class="label-en">Practical boarding bay maps, Metro &amp; railway station transfers, highway stoppages, and corporation rules across West Bengal — covering Kolkata hubs, South Bengal coast, GT Road, Jangalmahal, Nadia–Birbhum &amp; North Bengal.</span><span class="label-bn">কলকাতা, দক্ষিণবঙ্গ, জিটি রোড, জঙ্গলমহল, নদিয়া–মুর্শিদাবাদ–বীরভূম এবং উত্তরবঙ্গের প্রধান বাস টার্মিনাস, মেট্রো/রেল সংযোগ ও টিকিট নিয়মের সম্পূর্ণ ভ্রমণ সহায়িকা।</span></p>
   <div class="g-filters" id="gFilters" role="group" aria-label="Filter guides by region">
@@ -1087,7 +1152,7 @@ def build_guide(g):
     route_chips = []
     for href, l_en, l_bn in g["routes"]:
         route_chips.append(
-            f'<a class="g-chip" href="{esc(href)}">🚌 <span class="label-en">{esc(l_en)}</span><span class="label-bn">{esc(l_bn)}</span></a>'
+            f'<a class="g-chip" href="{esc(href)}">{svg_icon("bus", 14)} <span class="label-en">{esc(l_en)}</span><span class="label-bn">{esc(l_bn)}</span></a>'
         )
 
     faq_items = []
@@ -1108,17 +1173,19 @@ def build_guide(g):
         if o["slug"] == g["slug"]:
             continue
         other_cards.append(
-            f'<a class="g-chip" href="{esc(o["slug"])}">{o["icon"]} <span class="label-en">{esc(o["tag_en"])}</span><span class="label-bn">{esc(o["tag_bn"])}</span></a>'
+            f'<a class="g-chip" href="{esc(o["slug"])}">{svg_icon(o["icon"], 14)} <span class="label-en">{esc(o["tag_en"])}</span><span class="label-bn">{esc(o["tag_bn"])}</span></a>'
         )
 
+    visual_html = render_guide_visual(g)
     body = f"""<div class="g-crumb"><a href="../"><span class="label-en">Home</span><span class="label-bn">হোম</span></a> › <a href="./"><span class="label-en">Travel Guides</span><span class="label-bn">ভ্রমণ গাইড</span></a> › <span class="label-en">{esc(g['tag_en'])}</span><span class="label-bn">{esc(g['tag_bn'])}</span></div>
 <article>
 <header class="g-hero">
-  <span class="g-eyebrow">{g['icon']} <span class="label-en">{esc(g['tag_en'])}</span><span class="label-bn">{esc(g['tag_bn'])}</span></span>
+  <span class="g-eyebrow">{svg_icon(g['icon'], 14)} <span class="label-en">{esc(g['tag_en'])}</span><span class="label-bn">{esc(g['tag_bn'])}</span></span>
   <h1><span class="label-en">{esc(g['title_en'])}</span><span class="label-bn">{esc(g['title_bn'])}</span></h1>
   <p class="g-lead"><span class="label-en">{esc(g['summary_en'])}</span><span class="label-bn">{esc(g['summary_bn'])}</span></p>
-  <div class="g-meta"><span class="label-en">Updated {TODAY} · Researched for West Bengal commuters</span><span class="label-bn">আপডেট {TODAY} · পশ্চিমবঙ্গ যাত্রী নির্দেশিকা</span></div>
+  <div class="g-meta"><span class="label-en">Updated {TODAY} · West Bengal commuter reference</span><span class="label-bn">আপডেট {TODAY} · পশ্চিমবঙ্গ যাত্রী নির্দেশিকা</span></div>
 </header>
+{visual_html}
 {''.join(sec_html)}
 <section class="g-links">
   <h2><span class="label-en">Popular Timetables Covered in This Guide</span><span class="label-bn">এই গাইড সম্পর্কিত জনপ্রিয় রুট</span></h2>
@@ -1135,6 +1202,8 @@ def build_guide(g):
 </article>"""
 
     canonical = f"{BASE}/guides/{g['slug']}"
+    photo_info = GUIDE_PLACE_IMG.get(g["slug"])
+    art_img = f"{BASE}/img/places/{photo_info[0]}" if photo_info else f"{BASE}/og-image.png"
     schema = json.dumps({
         "@context": "https://schema.org",
         "@graph": [
@@ -1142,6 +1211,7 @@ def build_guide(g):
                 "@type": "Article",
                 "headline": g["title_en"],
                 "description": g["desc"],
+                "image": art_img,
                 "dateModified": TODAY,
                 "datePublished": "2026-12-08",
                 "author": {"@type": "Person", "name": "Suvash M"},

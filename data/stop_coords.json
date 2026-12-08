@@ -140,11 +140,11 @@
     "source": "legacy"
   },
   "Bagnan": {
-    "lat": 22.93338,
-    "lon": 88.13856,
+    "lat": 22.46256,
+    "lon": 87.97012,
     "confidence": "high",
     "score": 130,
-    "source": "legacy"
+    "source": "osm-nominatim"
   },
   "Bagula": {
     "lat": 23.33664,
@@ -2947,11 +2947,11 @@
     "source": "legacy"
   },
   "Shyampur": {
-    "lat": 22.279623,
-    "lon": 88.388263,
-    "confidence": "medium",
-    "score": 63,
-    "source": "nominatim"
+    "lat": 22.34363,
+    "lon": 88.00087,
+    "confidence": "high",
+    "score": 130,
+    "source": "osm-nominatim"
   },
   "Silda": {
     "lat": 22.61667,
@@ -5687,5 +5687,23 @@
   "Budhigram": [
     22.31386,
     88.15773
+  ],
+  "bagnan": {
+    "lat": 22.46256,
+    "lon": 87.97012,
+    "confidence": "high",
+    "score": 130,
+    "source": "osm-nominatim"
+  },
+  "shyampur": {
+    "lat": 22.34363,
+    "lon": 88.00087,
+    "confidence": "high",
+    "score": 130,
+    "source": "osm-nominatim"
+  },
+  "garchumuk": [
+    22.34678,
+    88.07436
   ]
 }

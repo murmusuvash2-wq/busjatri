@@ -31,6 +31,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen_route_v2 as v2
+from components.icons import svg_icon
 from content.route_content import _pick_guide_link
 
 g = v2.g
@@ -1219,7 +1220,7 @@ body.lang-bn .only-bn{display:block}"""
 JS = """var mstep=24;
 var MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
 var SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
-var PH={en:"\\uD83D\\uDD0E Search destination — e.g. Purulia, Kolkata\\u2026",bn:"\\uD83D\\uDD0E \\u0997\\u09A8\\u09CD\\u09A4\\u09AC\\u09CD\\u09AF \\u0996\\u09C1\\u0981\\u099C\\u09C1\\u09A8 \\u2014 \\u09AF\\u09C7\\u09AE\\u09A8 \\u09AA\\u09C1\\u09B0\\u09C1\\u09B2\\u09BF\\u09AF\\u09BC\\u09BE, \\u0995\\u09B2\\u0995\\u09BE\\u09A4\\u09BE\\u2026"};
+var PH={en:"Search destination — e.g. Purulia, Kolkata\u2026",bn:"\u0997\u09A8\u09CD\u09A4\u09AC\u09CD\u09AF \u0996\u09C1\u0981\u099C\u09C1\u09A8 \u2014 \u09AF\u09C7\u09AE\u09A8 \u09AA\u09C1\u09B0\u09C1\u09B2\u09BF\u09AF\u09BC\u09BE, \u0995\u09B2\u0995\u09BE\u09A4\u09BE\u2026"};
 function bnd(s){return String(s).replace(/[0-9]/g,function(d){return "\\u09E7\\u09E8\\u09E9\\u09EA\\u09EB\\u09EC\\u09ED\\u09EE\\u09EF\\u09E6"[d];});}
 function isBn(){return document.body.classList.contains('lang-bn');}
 function mcards(){return Array.prototype.slice.call(document.querySelectorAll('#minis .mcard'));}
@@ -1302,7 +1303,7 @@ def _popular_card(grp):
         chips += '<span class="tmore">+{} more times</span>'.format(len(grp["times"]) - 8)
     na = ""
     if grp["na"]:
-        na = '<div class="ntime">⏱ {} bus{} with Time N/A</div>'.format(grp["na"], "es" if grp["na"] > 1 else "")
+        na = '<div class="ntime">{} {} bus{} with Time N/A</div>'.format(svg_icon("clock", 12), grp["na"], "es" if grp["na"] > 1 else "")
     bn = v2.bnplace(grp["display"])
     bn_span = ' <span class="dbn">{}</span>'.format(g.esc(bn)) if bn and bn != grp["display"] else ""
     href = grp["link"] if grp["link"] else "#minis"
@@ -1327,6 +1328,14 @@ def _mini_card(grp):
                n=grp["count"], first=g.esc(first))
 
 
+def _replace_guide_emojis(text):
+    """Replace inline emojis inside landmark/stand guide notes with crisp SVGs."""
+    for emo, ic in (("🚌", "bus"), ("🚉", "train"), ("🛣️", "route"), ("🛣", "route"), ("📍", "map-pin"), ("⛰️", "mountain"), ("🛕", "landmark"), ("🏞️", "mountain"), ("🌿", "trees"), ("🕉️", "landmark"), ("🌳", "trees"), ("🏖️", "beach"), ("🏖", "beach")):
+        if emo in text:
+            text = text.replace(emo, svg_icon(ic, 13))
+    return text
+
+
 def _guide_section(slug, disp):
     guide = GUIDES.get(slug)
     if not guide:
@@ -1334,25 +1343,29 @@ def _guide_section(slug, disp):
     cards = []
     for c in guide["cards"]:
         if c.get("stay"):
-            stay_row = '🏨 <a href="{u}" target="_blank" rel="nofollow">{t}</a>'.format(
+            stay_row = '{} <a href="{u}" target="_blank" rel="nofollow">{t}</a>'.format(
+                svg_icon("hotel", 13),
                 u=_maps(c["stay"]),
                 t=L("Stay options on Maps", "ম্যাপে থাকার জায়গা"))
         else:
-            stay_row = "🏨 " + L(c["stay_extra"], c.get("stay_extra_bn", c["stay_extra"])).replace("{LINK}", '<a href="{u}" target="_blank" rel="nofollow">{t}</a>'.format(u=_maps(c["stay_link"]), t=L(c["stay_text"], c.get("stay_text_bn", c["stay_text"]))))
+            stay_row = svg_icon("hotel", 13) + " " + L(c["stay_extra"], c.get("stay_extra_bn", c["stay_extra"])).replace("{LINK}", '<a href="{u}" target="_blank" rel="nofollow">{t}</a>'.format(u=_maps(c["stay_link"]), t=L(c["stay_text"], c.get("stay_text_bn", c["stay_text"]))))
         cards.append("""<div class="tg-card">
   <div class="tg-ico">{ico}</div>
   <div class="tg-name">{name}</div>
   <div class="tg-desc">{desc}</div>
   <div class="tg-rows">
     <div class="tg-row">{bus}</div>
-    <div class="tg-row">🗺️ <a href="{maps}" target="_blank" rel="nofollow">{open_txt}</a></div>
-    <div class="tg-row">⭐ {why_txt}: {why}</div>
-    <div class="tg-row">🕐 {best_txt}: {when}</div>
+    <div class="tg-row">{map_ic} <a href="{maps}" target="_blank" rel="nofollow">{open_txt}</a></div>
+    <div class="tg-row">{star_ic} {why_txt}: {why}</div>
+    <div class="tg-row">{clk_ic} {best_txt}: {when}</div>
     <div class="tg-row">{stay}</div>
   </div>
-</div>""".format(ico=c["icon"], name=L(g.esc(c["name"]), g.esc(c["bn"])),
+</div>""".format(ico=svg_icon(c["icon"], 20), name=L(g.esc(c["name"]), g.esc(c["bn"])),
                  desc=L(g.esc(c["desc"]), g.esc(c.get("desc_bn", c["desc"]))),
-                 bus=L(c["bus"], c.get("bus_bn", c["bus"])),
+                 bus=_replace_guide_emojis(L(c["bus"], c.get("bus_bn", c["bus"]))),
+                 map_ic=svg_icon("map", 13),
+                 star_ic=svg_icon("star", 13),
+                 clk_ic=svg_icon("clock", 13),
                  maps=_maps(c["maps"]),
                  open_txt=L("Open in Google Maps", "গুগল ম্যাপে খুলুন"),
                  why_txt=L("Why go", "কেন যাবেন"),
@@ -1366,7 +1379,7 @@ def _guide_section(slug, disp):
 <div class="tg-note">{note}</div>""".format(
         tg=L("Travel Guide", "ভ্রমণ গাইড"),
         intro=L(g.esc(intro_en), g.esc(intro_bn)),
-        cards="".join(cards), note=L(guide["note"], guide.get("note_bn", guide["note"])))
+        cards="".join(cards), note=_replace_guide_emojis(L(guide["note"], guide.get("note_bn", guide["note"]))))
 
 
 def generate_stand_page_v2(stand):
@@ -1393,12 +1406,12 @@ def generate_stand_page_v2(stand):
 
     # ---- hero chips (bilingual) ----
     if count == 0:
-        chips = '<span class="schip">🚌 ' + L("No buses listed yet", "এখনও কোনো বাস তালিকাভুক্ত নেই") + "</span>"
+        chips = '<span class="schip">' + svg_icon("bus", 13) + ' ' + L("No buses listed yet", "এখনও কোনো বাস তালিকাভুক্ত নেই") + "</span>"
     else:
-        chips = ('<span class="schip">🚌 ' + L("{} buses listed".format(count), "{}টি বাস তালিকাভুক্ত".format(bn_num(count))) + "</span>"
-                 + '<span class="schip">📍 ' + L("{} destinations".format(len(dest_groups)), "{}টি গন্তব্য".format(bn_num(len(dest_groups)))) + "</span>"
-                 + ('<span class="schip hot">⏰ ' + L("First", "প্রথম") + " {}</span>".format(g.esc(g.format_time(first))) if first is not None else "")
-                 + ('<span class="schip hot">⏰ ' + L("Last", "শেষ") + " {}</span>".format(g.esc(g.format_time(last))) if last is not None else ""))
+        chips = ('<span class="schip">' + svg_icon("bus", 13) + ' ' + L("{} buses listed".format(count), "{}টি বাস তালিকাভুক্ত".format(bn_num(count))) + "</span>"
+                 + '<span class="schip">' + svg_icon("map-pin", 13) + ' ' + L("{} destinations".format(len(dest_groups)), "{}টি গন্তব্য".format(bn_num(len(dest_groups)))) + "</span>"
+                 + ('<span class="schip hot">' + svg_icon("clock", 13) + ' ' + L("First", "প্রথম") + " {}</span>".format(g.esc(g.format_time(first))) if first is not None else "")
+                 + ('<span class="schip hot">' + svg_icon("clock", 13) + ' ' + L("Last", "শেষ") + " {}</span>".format(g.esc(g.format_time(last))) if last is not None else ""))
 
     # ---- popular routes (top 12) + all destinations (rest, A-Z) ----
     popular = dest_groups[:12]
@@ -1426,7 +1439,7 @@ def generate_stand_page_v2(stand):
     # ---- FAQ (language buttons switch EN/BN blocks) ----
     en, bn = faq_pairs_stand(stand, buses, dest_groups)
     faq_html = "".join('<details class="faq only-en"><summary>{}</summary><p>{}</p></details>'.format(g.esc(q), g.esc(a)) for q, a in en)
-    faq_html += "".join('<details class="faq only-bn"><summary>📌 {}</summary><p>{}</p></details>'.format(q, a) for q, a in bn)
+    faq_html += "".join('<details class="faq only-bn"><summary>{}</summary><p>{}</p></details>'.format(q, a) for q, a in bn)
     faq_section = '<div class="sec"><h3>' + L("FAQ", "প্রশ্নোত্তর") + '</h3></div>' + faq_html
 
     guide_link = _pick_guide_link(stand, stand)
@@ -1438,7 +1451,7 @@ def generate_stand_page_v2(stand):
             '<a href="' + g.esc(g_href) + '" style="display:inline-flex;align-items:center;gap:6px;padding:7px 13px;'
             'border-radius:999px;background:var(--amber-soft,#f6e7c6);color:var(--amber-ink,#6b4610);'
             'font-weight:700;font-size:12.5px;text-decoration:none">'
-            '🧭 ' + L(g.esc(g_en) + " &rarr;", g.esc(g_bn) + " &rarr;") + '</a></div>'
+            + svg_icon("compass", 14) + ' ' + L(g.esc(g_en) + " &rarr;", g.esc(g_bn) + " &rarr;") + '</a></div>'
         )
     guide_section = _guide_section(g.slug(stand), disp)
 
@@ -1453,7 +1466,7 @@ def generate_stand_page_v2(stand):
 </div>
 {popular}
 {allsec}
-<div class="note">📍 {note}</div>
+<div class="note">{pin_ic} {note}</div>
 {guide}
 {faq}
 <footer>{disp} · {n} listed buses · {d} destinations (alias-merged) · <a href="../about.html">About</a><a href="../contribute.html">Contribute</a><a href="../privacy-policy.html">Privacy</a></footer>
@@ -1464,7 +1477,7 @@ def generate_stand_page_v2(stand):
 </body></html>""".format(header=HEADER,
                          home=L("Home", "হোম"), btt=L("Bus Timetable", "বাস টাইম টেবিল"),
                          disp=g.esc(disp), bn=g.esc(v2.bnplace(stand)), chips=chips,
-                         popular=popular_section, allsec=all_section, note=note,
+                         popular=popular_section, allsec=all_section, note=note, pin_ic=svg_icon("map-pin", 14),
                          guide=guide_section, guide_pill=guide_pill, faq=faq_section,
                          n=count, d=len(dest_groups), js=JS)
 

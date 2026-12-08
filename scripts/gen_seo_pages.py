@@ -26,6 +26,7 @@ _ROOT = Path(__file__).resolve().parents[1]
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
+from scripts.components.icons import svg_icon
 from scripts.geo.route_geo import (
     calculate_route_distance,
     calculate_fare,
@@ -1218,8 +1219,8 @@ def bus_card(bus):
     if fare != "—":
         meta_bits.append(f'<span class="fare"><span class="label-en">{esc(fare)}</span><span class="label-bn">{bn_num(fare)}</span></span>')
     if dur_text and dur_text != "—":
-        meta_bits.append(f'⏱ ~<span class="label-en">{esc(dur_text)}</span><span class="label-bn">{bn_duration(dur_text)}</span>')
-    meta_bits.append(f'🚏 <span class="label-en">{stops or 0} stops</span><span class="label-bn">{bn_num(stops or 0)}টি স্টপ</span>')
+        meta_bits.append(f'{svg_icon("clock", 12)} ~<span class="label-en">{esc(dur_text)}</span><span class="label-bn">{bn_duration(dur_text)}</span>')
+    meta_bits.append(f'{svg_icon("map-pin", 12)} <span class="label-en">{stops or 0} stops</span><span class="label-bn">{bn_num(stops or 0)}টি স্টপ</span>')
     if bus.get("_segment") and bus.get("_orig_origin"):
         meta_bits.append(f'<span class="bj-thru-tag"><span class="label-en">Via bus (from {esc(bus["_orig_origin"])})</span><span class="label-bn">ভায়া বাস ({esc(bn_place(bus["_orig_origin"]))} থেকে)</span></span>')
     link = ""
@@ -1383,17 +1384,17 @@ def generate_route_page(origin, destination, buses, robots=None):
             f"{bn_orig} থেকে {bn_dest} বাসের আনুমানিক ভাড়া {fare_info['label_bn']} (সাধারণ/এক্সপ্রেস বাস)।",
         ))
 
-    schips = [f'<span class="schip">🚌 <span class="label-en">{count} bus{"es" if count != 1 else ""}</span><span class="label-bn">{bn_num(count)}টি বাস</span></span>']
+    schips = [f'<span class="schip">{svg_icon("bus", 13)} <span class="label-en">{count} bus{"es" if count != 1 else ""}</span><span class="label-bn">{bn_num(count)}টি বাস</span></span>']
     if stats["first"] is not None:
-        schips.append(f'<span class="schip hot">⏰ <span class="label-en">First {esc(first)}</span><span class="label-bn">প্রথম {bn_time(first)}</span></span>')
+        schips.append(f'<span class="schip hot">{svg_icon("clock", 13)} <span class="label-en">First {esc(first)}</span><span class="label-bn">প্রথম {bn_time(first)}</span></span>')
     if stats["last"] is not None:
-        schips.append(f'<span class="schip">⏰ <span class="label-en">Last {esc(last)}</span><span class="label-bn">শেষ {bn_time(last)}</span></span>')
+        schips.append(f'<span class="schip">{svg_icon("clock", 13)} <span class="label-en">Last {esc(last)}</span><span class="label-bn">শেষ {bn_time(last)}</span></span>')
     if dur_text and dur_text != "—":
-        schips.append(f'<span class="schip">⏱ ~<span class="label-en">{esc(dur_text)}</span><span class="label-bn">{bn_duration(dur_text)}</span></span>')
+        schips.append(f'<span class="schip">{svg_icon("clock", 13)} ~<span class="label-en">{esc(dur_text)}</span><span class="label-bn">{bn_duration(dur_text)}</span></span>')
     if dist_km:
-        schips.append(f'<span class="schip">📏 ~<span class="label-en">{dist_km} km</span><span class="label-bn">{bn_num(dist_km)} কিমি</span></span>')
+        schips.append(f'<span class="schip">{svg_icon("ruler", 13)} ~<span class="label-en">{dist_km} km</span><span class="label-bn">{bn_num(dist_km)} কিমি</span></span>')
     if fare_info:
-        schips.append(f'<span class="schip">💰 <span class="label-en">{esc(fare_info["label_en"])}</span><span class="label-bn">{esc(fare_info["label_bn"])}</span></span>')
+        schips.append(f'<span class="schip">{svg_icon("wallet", 13)} <span class="label-en">{esc(fare_info["label_en"])}</span><span class="label-bn">{esc(fare_info["label_bn"])}</span></span>')
 
     schips_html = "\n    ".join(schips)
 
@@ -1455,7 +1456,7 @@ def generate_route_page(origin, destination, buses, robots=None):
   <details class="via-dropdown">
     <summary class="via-summary">
       <div class="via-summary-left">
-        <span class="via-icon">🚏</span>
+        <span class="via-icon">{svg_icon("map-pin", 16)}</span>
         <div class="via-title-wrap">
           <span class="label-en">Via Stoppages ({st_count} stops)</span>
           <span class="label-bn">ভায়া স্টপেজসমূহ ({bn_st_count}টি স্টপ)</span>
@@ -1501,7 +1502,7 @@ def generate_route_page(origin, destination, buses, robots=None):
         reverse_section = f"""<section class="seo-section rev-hero-card">
   <div class="rev-card-inner">
     <div class="rev-card-text">
-      <span class="rev-badge">🔄 <span class="label-en">Return Journey</span><span class="label-bn">ফেরার বাস সময়সূচী</span></span>
+      <span class="rev-badge">{svg_icon("refresh", 12)} <span class="label-en">Return Journey</span><span class="label-bn">ফেরার বাস সময়সূচী</span></span>
       <div class="rev-title"><span class="label-en">{esc(d_destination)} → {esc(d_origin)}</span><span class="label-bn">{esc(bn_dest)} → {esc(bn_orig)}</span></div>
       <p class="rev-sub"><span class="label-en">{rev_count} return {rev_bus_word} listed with departure times &amp; stops</span><span class="label-bn">{bn_num(rev_count)}টি ফেরার বাসের সময়সূচী ও স্টপ তালিকা দেখুন</span></p>
     </div>
@@ -1593,7 +1594,7 @@ def generate_place_page(place, buses):
         route_links.append(
             f'<a href="{href}" class="op-card">'
             f'<span class="rt"><span class="label-en">{esc(place)} <span class="arr">→</span> {esc(destination)}</span><span class="label-bn">{esc(bengali)} <span class="arr">→</span> {esc(bn_place(destination))}</span></span>'
-            f'<span class="meta">🚌 <span class="label-en">{number} bus{"es" if number != 1 else ""}</span><span class="label-bn">{bn_num(number)}টি বাস</span></span>'
+            f'<span class="meta">{svg_icon("bus", 13)} <span class="label-en">{number} bus{"es" if number != 1 else ""}</span><span class="label-bn">{bn_num(number)}টি বাস</span></span>'
             f'<span class="go"><span class="label-en">View Schedule ›</span><span class="label-bn">সময়সূচী দেখুন ›</span></span>'
             f'</a>'
         )
@@ -1616,7 +1617,7 @@ def generate_place_page(place, buses):
             '<div style="margin:14px 0 4px">'
             f'<a href="{esc(g_href)}" style="display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;'
             'background:var(--amber-soft,#f6e7c6);color:var(--amber-ink,#6b4610);font-weight:700;font-size:13px;text-decoration:none">'
-            f'🧭 <span class="label-en">{esc(g_en)} &rarr;</span><span class="label-bn">{esc(g_bn)} &rarr;</span></a></div>'
+            f'{svg_icon("compass", 14)} <span class="label-en">{esc(g_en)} &rarr;</span><span class="label-bn">{esc(g_bn)} &rarr;</span></a></div>'
         )
 
     dest_spans = []
@@ -1668,8 +1669,8 @@ def generate_place_page(place, buses):
 </section>
 
 <section class="op-stats">
-  <div class="op-stat"><div class="lbl">🚌 <span class="label-en">Listed services</span><span class="label-bn">তালিকাভুক্ত বাস</span></div><div class="val"><span class="label-en">{count}</span><span class="label-bn">{bn_num(count)}</span></div></div>
-  <div class="op-stat"><div class="lbl">📍 <span class="label-en">Destinations</span><span class="label-bn">গন্তব্য</span></div><div class="val"><span class="label-en">{len(destinations)}</span><span class="label-bn">{bn_num(len(destinations))}</span></div></div>
+  <div class="op-stat"><div class="lbl">{svg_icon("bus", 13)} <span class="label-en">Listed services</span><span class="label-bn">তালিকাভুক্ত বাস</span></div><div class="val"><span class="label-en">{count}</span><span class="label-bn">{bn_num(count)}</span></div></div>
+  <div class="op-stat"><div class="lbl">{svg_icon("map-pin", 13)} <span class="label-en">Destinations</span><span class="label-bn">গন্তব্য</span></div><div class="val"><span class="label-en">{len(destinations)}</span><span class="label-bn">{bn_num(len(destinations))}</span></div></div>
 </section>
 
 <section>

@@ -30,7 +30,8 @@ if str(ROOT / "scripts") not in sys.path:
 
 from components.footer import footer_html
 from components.header import header_html
-from content.route_content import bn_num, bn_place
+from components.icons import svg_icon
+from content.route_content import bn_num, bn_place, canon_place
 
 PAGES = ROOT / "bus-time-table"
 DATA = json.loads((ROOT / "data" / "busjatri_data.json").read_text(encoding="utf-8"))
@@ -404,20 +405,22 @@ def build_page(op, stems):
             f'<a href="{href}" class="op-card">'
             f'<span class="rt"><span class="label-en">{esc(fr)} <span class="arr">&rarr;</span> {esc(to)}</span>'
             f'<span class="label-bn">{esc(bn_fr)} <span class="arr">&rarr;</span> {esc(bn_to)}</span></span>'
-            f'<span class="meta">🚌 <span class="label-en">{n} bus{"es" if n != 1 else ""}</span>'
+            f'<span class="meta">{svg_icon("bus", 13)} <span class="label-en">{n} bus{"es" if n != 1 else ""}</span>'
             f'<span class="label-bn">{bn_num(n)}টি বাস</span></span>'
             f'<span class="go"><span class="label-en">View Schedule &rsaquo;</span><span class="label-bn">সময়সূচি দেখুন &rsaquo;</span></span>'
             f"</a>"
         )
 
-    # Smart All Destinations: prefer buses-from-<city> stand hub when it exists
+    # Smart All Destinations: prefer buses-from-<city> stand hub (or canonical hub) when it exists
     dest_href = {}
     for (fr, to), _ in routes.most_common():
         if to and to not in dest_href:
-            stand_stem = f"buses-from-{slug(to)}"
-            if stand_stem in stems:
-                dest_href[to] = stand_stem
-            else:
+            for cand in (slug(to), canon_place(to)):
+                stand_stem = f"buses-from-{cand}"
+                if stand_stem in stems:
+                    dest_href[to] = stand_stem
+                    break
+            if to not in dest_href:
                 rt_stem = f"{slug(fr)}-to-{slug(to)}"
                 if rt_stem in stems:
                     dest_href[to] = rt_stem
@@ -486,11 +489,11 @@ def build_page(op, stems):
     stats_html = (
         "<section class='op-stats' style='background:var(--surface,#fffcf4);border:1.5px solid var(--line,rgba(33,28,22,.15));"
         "border-radius:13px;padding:13px 16px;display:flex;gap:14px 18px;align-items:center;justify-content:center;flex-wrap:wrap'>"
-        f"<span style='font-size:14px;font-weight:700'>🚌 <span class='label-en'>{len(buses):,} buses listed</span><span class='label-bn'>{bn_num(len(buses))}টি বাস</span></span>"
+        f"<span style='font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px'>{svg_icon('bus', 14)} <span class='label-en'>{len(buses):,} buses listed</span><span class='label-bn'>{bn_num(len(buses))}টি বাস</span></span>"
         "<span style='color:var(--line,rgba(33,28,22,.2));font-weight:800'>|</span>"
-        f"<span style='font-size:14px;font-weight:700'>🛣 <span class='label-en'>{len(routes):,} routes</span><span class='label-bn'>{bn_num(len(routes))}টি রুট</span></span>"
+        f"<span style='font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px'>{svg_icon('route', 14)} <span class='label-en'>{len(routes):,} routes</span><span class='label-bn'>{bn_num(len(routes))}টি রুট</span></span>"
         "<span style='color:var(--line,rgba(33,28,22,.2));font-weight:800'>|</span>"
-        f"<span style='font-size:14px;font-weight:700'>⏰ <span class='label-en'>{timed_n:,} timed departures</span><span class='label-bn'>{bn_num(timed_n)}টি নির্ধারিত সময়</span></span>"
+        f"<span style='font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px'>{svg_icon('clock', 14)} <span class='label-en'>{timed_n:,} timed departures</span><span class='label-bn'>{bn_num(timed_n)}টি নির্ধারিত সময়</span></span>"
         "</section>"
     )
 
@@ -502,10 +505,10 @@ def build_page(op, stems):
     <input id="bjTo" type="text" placeholder="e.g. {esc(op['ex_to'])}" autocomplete="off">
   </div>
   <div class="bj-dt-row">
-    <div class="bj-dt"><label for="bjDate">📅 <span class="label-en">Date</span><span class="label-bn">তারিখ</span></label><input id="bjDate" type="date"></div>
-    <div class="bj-dt"><label for="bjHour">🕐 <span class="label-en">Time (hour)</span><span class="label-bn">সময় (ঘণ্টা)</span></label><select id="bjHour">{_hour_options()}</select></div>
+    <div class="bj-dt"><label for="bjDate" style="display:inline-flex;align-items:center;gap:5px">{svg_icon("calendar", 12)} <span class="label-en">Date</span><span class="label-bn">তারিখ</span></label><input id="bjDate" type="date"></div>
+    <div class="bj-dt"><label for="bjHour" style="display:inline-flex;align-items:center;gap:5px">{svg_icon("clock", 12)} <span class="label-en">Time (hour)</span><span class="label-bn">সময় (ঘণ্টা)</span></label><select id="bjHour">{_hour_options()}</select></div>
   </div>
-  <button class="go" onclick="bjSearchGo()" type="button">🚌 <span class="label-en">Search {esc(op['name'])} Timings</span><span class="label-bn">{esc(op['bn_short'])} বাস খুঁজুন</span></button>
+  <button class="go" onclick="bjSearchGo()" type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:8px">{svg_icon("bus", 16, style="color:#fffcf4;flex:none")} <span class="label-en">Search {esc(op['name'])} Timings</span><span class="label-bn">{esc(op['bn_short'])} বাস খুঁজুন</span></button>
 </section>
 <div id="bjOpResults"></div>"""
 
@@ -533,7 +536,7 @@ def build_page(op, stems):
     )
 
     guide_cards = "".join(
-        f"<a class='op-gcard' href='{esc(href)}'>{ic} <span class='label-en'>{esc(en)}</span><span class='label-bn'>{esc(bn)}</span></a>"
+        f"<a class='op-gcard' href='{esc(href)}'>{svg_icon(ic, 15)} <span class='label-en'>{esc(en)}</span><span class='label-bn'>{esc(bn)}</span></a>"
         for href, ic, en, bn in op["guides"]
     )
     guides_html = (
