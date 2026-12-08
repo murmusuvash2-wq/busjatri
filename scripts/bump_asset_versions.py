@@ -17,13 +17,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def hash_assets():
     h = {}
-    for pat in ("js/*.js", "css/*.css"):
+    for pat in ("js/*.js", "css/*.css", "logo.png", "favicon.svg", "favicon.png", "apple-touch-icon.png"):
         for f in glob.glob(os.path.join(ROOT, pat)):
             h[os.path.basename(f)] = hashlib.sha1(open(f, "rb").read()).hexdigest()[:8]
     return h
 
-# (optional ../) js|css / name . ext   with optional ?v=...
-REF = re.compile(r'((?:\.\./)*)((?:js|css)/([A-Za-z0-9_.\-]+\.(?:js|css)))(?:\?v=[A-Za-z0-9_.\-]+)?')
+# (src|href= with optional / or ../) js|css|brand-icon with optional ?v=...
+REF = re.compile(r'((?:src|href)=["\'](?:/|\.\./)*)((?:(?:js|css)/[A-Za-z0-9_.\-]+\.(?:js|css)|(?:logo\.png|favicon\.svg|favicon\.png|apple-touch-icon\.png)))(?:\?v=[A-Za-z0-9_.\-]+)?')
 
 def main():
     hashes = hash_assets()
@@ -36,7 +36,8 @@ def main():
         s = open(path, encoding="utf-8").read()
         box = {"n": 0}
         def repl(m):
-            prefix, rel, base = m.group(1), m.group(2), m.group(3)
+            prefix, rel = m.group(1), m.group(2)
+            base = os.path.basename(rel)
             h = hashes.get(base)
             if not h:
                 return m.group(0)

@@ -116,10 +116,18 @@ def ensure_sitewide_polish():
         'if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))'
         'document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>'
     )
+    fonts_head = (
+        '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
+        '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+        '<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Bengali:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">\n'
+        '<noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Bengali:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet"></noscript>'
+    )
     og_tag = '<meta property="og:image" content="https://busjatri.in/og-image.png">'
     patched = 0
     files = list(ROOT.glob('*.html')) + list((ROOT / 'bus-time-table').glob('*.html')) + list((ROOT / 'via').glob('*.html')) + list((ROOT / 'guides').glob('*.html'))
     for f in files:
+        if f.name == 'admin.html' and f.parent == ROOT:
+            continue
         s = f.read_text(encoding='utf-8', errors='ignore')
         ns = s
         is_sub = f.parent != ROOT
@@ -129,6 +137,15 @@ def ensure_sitewide_polish():
             head_part = ns[:head_end]
             if not re.search(r'bj-theme|seo-theme', head_part):
                 ns = ns[:head_end] + head_dark + '\n' + ns[head_end:]
+                head_end = ns.find('</head>')
+                head_part = ns[:head_end]
+            if 'fonts.googleapis.com' not in head_part:
+                ns = ns[:head_end] + fonts_head + '\n' + ns[head_end:]
+                head_end = ns.find('</head>')
+                head_part = ns[:head_end]
+            if 'href="/favicon.svg' not in head_part and f.name != '404.html':
+                fav_tags = '<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n<link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">'
+                ns = ns[:head_end] + fav_tags + '\n' + ns[head_end:]
                 head_end = ns.find('</head>')
                 head_part = ns[:head_end]
             if 'og:image' not in head_part and f.name != '404.html':
