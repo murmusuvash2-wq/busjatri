@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Generate unified, theme-matched BusJatri brand emblem assets.
+"""Generate unified BusJatri Option-B brand emblem assets:
+3/4 Perspective Express Coach + Dual Tapered Heritage Swooshes.
 
-Produces identical Warm Amber (#b8791f) + Espresso (#211c16) + Cream (#fffcf4)
-emblems across:
+Produces visually identical emblems across:
   - favicon.svg
-  - favicon.png (48x48, transparent circle)
-  - logo.png (192x192, transparent circle)
-  - apple-touch-icon.png (180x180, opaque cream card + centered amber badge)
-  - icons/icon-192.png & icons/icon-512.png (transparent circle)
-  - icons/icon-maskable-192.png & icons/icon-maskable-512.png (maskable safe-zone)
+  - favicon.png (48x48, transparent background)
+  - logo.png (192x192, transparent background)
+  - apple-touch-icon.png (180x180, cream card + centered emblem)
+  - icons/icon-192.png & icons/icon-512.png (transparent background)
+  - icons/icon-maskable-192.png & icons/icon-maskable-512.png (amber maskable)
 
 Pure Python (4x4 supersampled anti-aliasing + zlib PNG writer); deterministic.
 """
@@ -20,19 +20,68 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# Color palette aligned with design/tokens.css
-CREAM = (255, 252, 244, 255)       # #fffcf4
-BG_CREAM = (245, 239, 225, 255)    # #f5efe1
-AMBER_TOP = (214, 145, 45)         # #d6912d
-AMBER_BOT = (142, 86, 16)          # #8e5610
-RIM_GOLD = (247, 226, 178, 255)    # soft warm gold ring
-ESPRESSO = (33, 28, 22, 255)       # #211c16
-MAROON = (161, 59, 46, 255)        # #a13b2e
-AMBER_LAMP = (246, 198, 92, 255)   # headlamp gold
+CREAM = (255, 252, 244, 255)      # #fffcf4
+SAND_RIM = (232, 214, 174, 255)   # #e8d6ae
+AMBER_TOP = (224, 154, 48)        # #e09a30
+AMBER_BOT = (161, 59, 46)         # #a13b2e terracotta fade
+ESPRESSO = (33, 28, 22, 255)      # #211c16
+TERRACOTTA = (161, 59, 46, 255)   # #a13b2e
+GOLD = (245, 197, 90, 255)        # #f5c55a
+AMBER_SOLID = (214, 145, 45, 255) # #d6912d
+
+# Polygon primitives shared between rasterizer and SVG
+COACH_BODY = [
+    (12.4, 24.4),
+    (13.6, 21.8),
+    (25.0, 15.8),
+    (36.8, 14.7),
+    (46.5, 15.8),
+    (48.8, 18.6),
+    (49.2, 39.8),
+    (47.2, 42.2),
+    (25.6, 42.5),
+    (12.4, 39.8),
+]
+
+ROOF_SHIM = [
+    (14.5, 22.0),
+    (25.4, 16.5),
+    (36.8, 15.5),
+    (45.5, 16.4),
+    (45.2, 17.5),
+    (36.8, 16.6),
+    (25.7, 17.6),
+    (15.0, 22.8),
+]
+
+SIDE_WIN_1 = [(13.8, 25.4), (16.5, 24.2), (16.5, 31.0), (13.8, 31.3)]
+SIDE_WIN_2 = [(17.5, 23.7), (20.4, 22.4), (20.4, 30.8), (17.5, 31.0)]
+SIDE_WIN_3 = [(21.4, 21.9), (24.5, 20.6), (24.5, 30.6), (21.4, 30.8)]
+
+FLANK_STRIPE_GOLD = [(12.4, 33.6), (25.6, 32.0), (25.6, 33.4), (12.4, 34.9)]
+FLANK_STRIPE_TER = [(12.4, 34.7), (25.6, 33.2), (25.6, 35.6), (12.4, 36.7)]
+
+
+def _in_round_rect(x, y, x0, y0, w, h, r):
+    if x < x0 or x > x0 + w or y < y0 or y > y0 + h:
+        return False
+    cx = min(max(x, x0 + r), x0 + w - r)
+    cy = min(max(y, y0 + r), y0 + h - r)
+    return (x - cx) ** 2 + (y - cy) ** 2 <= r * r
+
+
+def _in_poly(x, y, pts):
+    inside = False
+    n = len(pts)
+    x1, y1 = pts[-1]
+    for x2, y2 in pts:
+        if ((y2 > y) != (y1 > y)) and (x < (x1 - x2) * (y - y2) / ((y1 - y2) or 1e-9) + x2):
+            inside = not inside
+        x1, y1 = x2, y2
+    return inside
 
 
 def _blend(dst, src):
-    """Alpha-composite src over dst (both RGBA 0..255 tuples)."""
     sa = src[3] / 255.0
     if sa <= 0:
         return dst
@@ -48,108 +97,113 @@ def _blend(dst, src):
     return (r, g, b, int(round(out_a * 255)))
 
 
-def _in_round_rect(x, y, x0, y0, w, h, r):
-    """Exact point-in-rounded-rect test in normalized 0..64 coordinate space."""
-    if x < x0 or x > x0 + w or y < y0 or y > y0 + h:
-        return False
-    cx = min(max(x, x0 + r), x0 + w - r)
-    cy = min(max(y, y0 + r), y0 + h - r)
-    dx, dy = x - cx, y - cy
-    return (dx * dx + dy * dy) <= r * r
-
-
 def _sample_pixel(nx, ny, mode="circle"):
-    """Evaluate exact color at normalized point (nx, ny) in 0..64 coordinate space."""
-    # Map maskable safe zone (zoom emblem slightly inward into central 80%)
     if mode == "maskable":
-        # Background gradient across entire canvas
-        t = max(0.0, min(1.0, (ny * 0.75 + nx * 0.25) / 64.0))
+        t = max(0.0, min(1.0, (ny * 0.7 + nx * 0.3) / 64.0))
         bg = (
             int(round(AMBER_TOP[0] * (1 - t) + AMBER_BOT[0] * t)),
             int(round(AMBER_TOP[1] * (1 - t) + AMBER_BOT[1] * t)),
             int(round(AMBER_TOP[2] * (1 - t) + AMBER_BOT[2] * t)),
             255,
         )
-        # Scale motif coordinates into inner 78% around center (32, 32)
         ux = 32.0 + (nx - 32.0) / 0.78
         uy = 32.0 + (ny - 32.0) / 0.78
     elif mode == "apple":
-        ux = 32.0 + (nx - 32.0) / 0.84
-        uy = 32.0 + (ny - 32.0) / 0.84
+        ux = 32.0 + (nx - 32.0) / 0.86
+        uy = 32.0 + (ny - 32.0) / 0.86
         bg = CREAM
     else:
         ux, uy = nx, ny
         bg = (0, 0, 0, 0)
 
-    dx, dy = ux - 32.0, uy - 32.0
-    dist = math.hypot(dx, dy)
-
     c = bg
-    # Outer circular medallion (radius 30.2)
-    if dist <= 30.2:
-        t = max(0.0, min(1.0, (uy * 0.8 + ux * 0.2) / 64.0))
-        med = (
+    d_center = math.hypot(ux - 32.0, uy - 32.0)
+
+    # Central crisp warm-cream emblem badge filling inside the outer swooshes
+    if d_center <= 28.4:
+        c = CREAM
+        if 27.6 <= d_center <= 28.4:
+            c = _blend(c, SAND_RIM)
+
+    # Subtle horizon road line beneath coach wheels
+    if _in_round_rect(ux, uy, 16.0, 46.6, 31.0, 1.8, 0.9):
+        c = AMBER_SOLID
+
+    # Right outer rear-view mirror + mirror arm
+    if _in_round_rect(ux, uy, 48.0, 22.4, 3.2, 1.2, 0.5) or _in_round_rect(ux, uy, 50.0, 21.0, 2.7, 6.0, 1.2):
+        c = ESPRESSO
+
+    # Front wheels (peeking below chassis)
+    if _in_round_rect(ux, uy, 27.5, 41.2, 5.2, 4.4, 1.8) or _in_round_rect(ux, uy, 42.5, 41.0, 4.8, 4.4, 1.8):
+        c = ESPRESSO
+
+    # Main 3/4 perspective coach shell
+    if _in_poly(ux, uy, COACH_BODY):
+        c = ESPRESSO
+        if _in_poly(ux, uy, ROOF_SHIM):
+            c = CREAM
+        elif _in_poly(ux, uy, SIDE_WIN_1) or _in_poly(ux, uy, SIDE_WIN_2) or _in_poly(ux, uy, SIDE_WIN_3):
+            c = CREAM
+        elif _in_poly(ux, uy, FLANK_STRIPE_GOLD):
+            c = AMBER_SOLID
+        elif _in_poly(ux, uy, FLANK_STRIPE_TER):
+            c = TERRACOTTA
+        # Destination LED board strip
+        elif _in_round_rect(ux, uy, 30.8, 17.5, 12.6, 2.1, 1.0):
+            c = GOLD
+        # Panoramic 2-pane split front windshield
+        elif _in_round_rect(ux, uy, 27.5, 20.8, 19.2, 10.1, 2.2):
+            if 36.5 <= ux <= 37.8:
+                c = ESPRESSO
+            else:
+                c = CREAM
+        # Front express livery belt (gold top edge + terracotta strip)
+        elif _in_round_rect(ux, uy, 25.6, 32.0, 23.6, 1.4, 0.3):
+            c = AMBER_SOLID
+        elif _in_round_rect(ux, uy, 25.6, 33.2, 23.6, 2.4, 0.3):
+            c = TERRACOTTA
+        # Twin round gold headlamps + front grille bars
+        elif math.hypot(ux - 30.2, uy - 38.6) <= 2.1 or math.hypot(ux - 44.6, uy - 38.6) <= 2.1:
+            c = AMBER_SOLID
+            if math.hypot(ux - 30.2, uy - 38.6) <= 1.3 or math.hypot(ux - 44.6, uy - 38.6) <= 1.3:
+                c = GOLD
+        elif _in_round_rect(ux, uy, 34.0, 37.5, 6.8, 1.1, 0.5) or _in_round_rect(ux, uy, 34.8, 39.3, 5.2, 1.1, 0.5):
+            c = CREAM
+
+    # Rear left wheel cutout (drawn on top of lower flank for crisp separation)
+    d_wheel = math.hypot(ux - 18.8, uy - 40.4)
+    if d_wheel <= 4.3:
+        c = CREAM
+    if d_wheel <= 3.4:
+        c = ESPRESSO
+    if d_wheel <= 1.4:
+        c = AMBER_SOLID
+    if d_wheel <= 0.65:
+        c = ESPRESSO
+
+    # Dual tapered outer heritage swooshes (overlapping crescent tips)
+    # 1. Bottom-Right Amber -> Terracotta Swoosh
+    if math.hypot(ux - 33.0, uy - 33.0) <= 30.8 and math.hypot(ux - 30.9, uy - 30.9) >= 30.0:
+        t = max(0.0, min(1.0, (uy * 0.75 + ux * 0.25) / 64.0))
+        c = (
             int(round(AMBER_TOP[0] * (1 - t) + AMBER_BOT[0] * t)),
             int(round(AMBER_TOP[1] * (1 - t) + AMBER_BOT[1] * t)),
             int(round(AMBER_TOP[2] * (1 - t) + AMBER_BOT[2] * t)),
             255,
         )
-        c = med
-        # Subtle warm gold inner rim ring (radius 27.6 .. 28.9)
-        if 27.5 <= dist <= 28.8 and mode != "maskable":
-            c = _blend(c, (RIM_GOLD[0], RIM_GOLD[1], RIM_GOLD[2], 175))
-        elif 27.5 <= dist <= 28.8 and mode == "maskable":
-            c = _blend(c, (RIM_GOLD[0], RIM_GOLD[1], RIM_GOLD[2], 190))
-
-    # Left & Right mirrors (Espresso #211c16)
-    if _in_round_rect(ux, uy, 12.2, 20.5, 3.0, 7.2, 1.3) or _in_round_rect(ux, uy, 48.8, 20.5, 3.0, 7.2, 1.3):
-        c = CREAM
-    if _in_round_rect(ux, uy, 12.9, 21.3, 1.7, 5.6, 0.8) or _in_round_rect(ux, uy, 49.4, 21.3, 1.7, 5.6, 0.8):
+    # 2. Top-Left Deep Espresso Swoosh
+    if math.hypot(ux - 31.0, uy - 31.0) <= 30.8 and math.hypot(ux - 33.1, uy - 33.1) >= 30.0:
         c = ESPRESSO
-
-    # Tires (Espresso #211c16) under coach body
-    if _in_round_rect(ux, uy, 18.2, 46.2, 6.2, 5.4, 2.2) or _in_round_rect(ux, uy, 39.6, 46.2, 6.2, 5.4, 2.2):
-        c = ESPRESSO
-
-    # Main coach body (Cream #fffcf4 rounded rect)
-    if _in_round_rect(ux, uy, 15.8, 13.0, 32.4, 34.4, 6.2):
-        c = CREAM
-        # Roof destination strip (Espresso #211c16)
-        if _in_round_rect(ux, uy, 23.0, 15.0, 18.0, 3.0, 1.4):
-            c = ESPRESSO
-        # Panoramic split windshield (Espresso)
-        elif _in_round_rect(ux, uy, 18.8, 19.8, 26.4, 13.2, 2.6):
-            # Center pillar in cream
-            if 31.3 <= ux <= 32.7:
-                c = CREAM
-            else:
-                c = ESPRESSO
-        # Maroon express livery stripe under windshield
-        elif _in_round_rect(ux, uy, 15.8, 35.4, 32.4, 2.8, 0.6):
-            c = MAROON
-        # Front grille lines (Espresso)
-        elif _in_round_rect(ux, uy, 26.5, 40.3, 11.0, 1.3, 0.6) or _in_round_rect(ux, uy, 27.6, 42.6, 8.8, 1.3, 0.6):
-            c = ESPRESSO
-        # Twin round amber headlamps
-        elif math.hypot(ux - 21.2, uy - 41.8) <= 2.2 or math.hypot(ux - 42.8, uy - 41.8) <= 2.2:
-            c = AMBER_BOT + (255,)
-            if math.hypot(ux - 21.2, uy - 41.8) <= 1.3 or math.hypot(ux - 42.8, uy - 41.8) <= 1.3:
-                c = AMBER_LAMP
-
-    # Subtle bottom highway road horizon bar inside medallion
-    if dist <= 26.0 and _in_round_rect(ux, uy, 14.0, 52.2, 36.0, 1.8, 0.9):
-        c = (RIM_GOLD[0], RIM_GOLD[1], RIM_GOLD[2], 210)
 
     return c
 
 
 def render_png(size, out_path, mode="circle", ss=4):
-    """Render supersampled RGBA PNG at exact pixel size."""
     rows = bytearray()
     inv_ss2 = 1.0 / (ss * ss)
     offsets = [(i + 0.5) / ss for i in range(ss)]
     for py in range(size):
-        rows.append(0)  # filter type 0
+        rows.append(0)
         for px in range(size):
             r_sum = g_sum = b_sum = a_sum = 0.0
             for oy in offsets:
@@ -157,7 +211,6 @@ def render_png(size, out_path, mode="circle", ss=4):
                 for ox in offsets:
                     nx = (px + ox) * 64.0 / size
                     cr, cg, cb, ca = _sample_pixel(nx, ny, mode=mode)
-                    # Premultiplied accumulation prevents dark fringes on alpha edges
                     a = ca / 255.0
                     r_sum += cr * a
                     g_sum += cg * a
@@ -184,33 +237,45 @@ def render_png(size, out_path, mode="circle", ss=4):
     out_path.write_bytes(png)
 
 
-SVG_CONTENT = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+def _pts(poly):
+    return " ".join(f"{x:g},{y:g}" for x, y in poly)
+
+
+SVG_CONTENT = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="bjAmb" x1="12%" y1="0%" x2="88%" y2="100%">
-      <stop offset="0%" stop-color="#d6912d"/>
-      <stop offset="100%" stop-color="#8e5610"/>
+    <linearGradient id="bjSwAmb" x1="25%" y1="0%" x2="75%" y2="100%">
+      <stop offset="0%" stop-color="#e09a30"/>
+      <stop offset="100%" stop-color="#a13b2e"/>
     </linearGradient>
   </defs>
-  <circle cx="32" cy="32" r="30.2" fill="url(#bjAmb)"/>
-  <circle cx="32" cy="32" r="28.1" fill="none" stroke="#f7e2b2" stroke-opacity="0.72" stroke-width="1.3"/>
-  <rect x="12.2" y="20.5" width="3.0" height="7.2" rx="1.3" fill="#fffcf4"/>
-  <rect x="12.9" y="21.3" width="1.7" height="5.6" rx="0.8" fill="#211c16"/>
-  <rect x="48.8" y="20.5" width="3.0" height="7.2" rx="1.3" fill="#fffcf4"/>
-  <rect x="49.4" y="21.3" width="1.7" height="5.6" rx="0.8" fill="#211c16"/>
-  <rect x="18.2" y="46.2" width="6.2" height="5.4" rx="2.2" fill="#211c16"/>
-  <rect x="39.6" y="46.2" width="6.2" height="5.4" rx="2.2" fill="#211c16"/>
-  <rect x="15.8" y="13.0" width="32.4" height="34.4" rx="6.2" fill="#fffcf4"/>
-  <rect x="23.0" y="15.0" width="18.0" height="3.0" rx="1.4" fill="#211c16"/>
-  <rect x="18.8" y="19.8" width="26.4" height="13.2" rx="2.6" fill="#211c16"/>
-  <rect x="31.3" y="19.8" width="1.4" height="13.2" fill="#fffcf4"/>
-  <rect x="15.8" y="35.4" width="32.4" height="2.8" rx="0.6" fill="#a13b2e"/>
-  <rect x="26.5" y="40.3" width="11.0" height="1.3" rx="0.6" fill="#211c16"/>
-  <rect x="27.6" y="42.6" width="8.8" height="1.3" rx="0.6" fill="#211c16"/>
-  <circle cx="21.2" cy="41.8" r="2.2" fill="#8e5610"/>
-  <circle cx="21.2" cy="41.8" r="1.3" fill="#f6c65c"/>
-  <circle cx="42.8" cy="41.8" r="2.2" fill="#8e5610"/>
-  <circle cx="42.8" cy="41.8" r="1.3" fill="#f6c65c"/>
-  <rect x="14.0" y="52.2" width="36.0" height="1.8" rx="0.9" fill="#f7e2b2" fill-opacity="0.82"/>
+  <circle cx="32" cy="32" r="28.4" fill="#fffcf4" stroke="#e8d6ae" stroke-width="0.8"/>
+  <rect x="16.0" y="46.6" width="31.0" height="1.8" rx="0.9" fill="#d6912d"/>
+  <rect x="48.0" y="22.4" width="3.2" height="1.2" rx="0.5" fill="#211c16"/>
+  <rect x="50.0" y="21.0" width="2.7" height="6.0" rx="1.2" fill="#211c16"/>
+  <rect x="27.5" y="41.2" width="5.2" height="4.4" rx="1.8" fill="#211c16"/>
+  <rect x="42.5" y="41.0" width="4.8" height="4.4" rx="1.8" fill="#211c16"/>
+  <polygon points="{_pts(COACH_BODY)}" fill="#211c16"/>
+  <polygon points="{_pts(ROOF_SHIM)}" fill="#fffcf4"/>
+  <polygon points="{_pts(SIDE_WIN_1)}" fill="#fffcf4"/>
+  <polygon points="{_pts(SIDE_WIN_2)}" fill="#fffcf4"/>
+  <polygon points="{_pts(SIDE_WIN_3)}" fill="#fffcf4"/>
+  <polygon points="{_pts(FLANK_STRIPE_GOLD)}" fill="#d6912d"/>
+  <polygon points="{_pts(FLANK_STRIPE_TER)}" fill="#a13b2e"/>
+  <rect x="30.8" y="17.5" width="12.6" height="2.1" rx="1.0" fill="#f5c55a"/>
+  <rect x="27.5" y="20.8" width="19.2" height="10.1" rx="2.2" fill="#fffcf4"/>
+  <rect x="36.5" y="20.8" width="1.3" height="10.1" fill="#211c16"/>
+  <rect x="25.6" y="32.0" width="23.6" height="1.4" rx="0.3" fill="#d6912d"/>
+  <rect x="25.6" y="33.2" width="23.6" height="2.4" rx="0.3" fill="#a13b2e"/>
+  <circle cx="30.2" cy="38.6" r="2.1" fill="#d6912d"/><circle cx="30.2" cy="38.6" r="1.3" fill="#f5c55a"/>
+  <circle cx="44.6" cy="38.6" r="2.1" fill="#d6912d"/><circle cx="44.6" cy="38.6" r="1.3" fill="#f5c55a"/>
+  <rect x="34.0" y="37.5" width="6.8" height="1.1" rx="0.5" fill="#fffcf4"/>
+  <rect x="34.8" y="39.3" width="5.2" height="1.1" rx="0.5" fill="#fffcf4"/>
+  <circle cx="18.8" cy="40.4" r="4.3" fill="#fffcf4"/>
+  <circle cx="18.8" cy="40.4" r="3.4" fill="#211c16"/>
+  <circle cx="18.8" cy="40.4" r="1.4" fill="#d6912d"/>
+  <circle cx="18.8" cy="40.4" r="0.65" fill="#211c16"/>
+  <path d="M 46.84 5.48 A 30.8 30.8 0 1 1 5.48 46.84 A 30.0 30.0 0 1 0 46.84 5.48 Z" fill="url(#bjSwAmb)"/>
+  <path d="M 17.16 58.52 A 30.8 30.8 0 1 1 58.52 17.16 A 30.0 30.0 0 1 0 17.16 58.52 Z" fill="#211c16"/>
 </svg>
 """
 
@@ -224,7 +289,7 @@ def main():
     render_png(512, ROOT / "icons" / "icon-512.png", mode="circle", ss=2)
     render_png(192, ROOT / "icons" / "icon-maskable-192.png", mode="maskable", ss=3)
     render_png(512, ROOT / "icons" / "icon-maskable-512.png", mode="maskable", ss=2)
-    print("Built unified BusJatri logo, favicon.svg, favicon.png, apple-touch-icon.png, and PWA icons.")
+    print("Built Option-B BusJatri emblem across SVG, PNGs & PWA icons.")
 
 
 if __name__ == "__main__":

@@ -1,28 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="bjAmb" x1="12%" y1="0%" x2="88%" y2="100%">
-      <stop offset="0%" stop-color="#d6912d"/>
-      <stop offset="100%" stop-color="#8e5610"/>
+    <linearGradient id="bjSwAmb" x1="25%" y1="0%" x2="75%" y2="100%">
+      <stop offset="0%" stop-color="#e09a30"/>
+      <stop offset="100%" stop-color="#a13b2e"/>
     </linearGradient>
   </defs>
-  <circle cx="32" cy="32" r="30.2" fill="url(#bjAmb)"/>
-  <circle cx="32" cy="32" r="28.1" fill="none" stroke="#f7e2b2" stroke-opacity="0.72" stroke-width="1.3"/>
-  <rect x="12.2" y="20.5" width="3.0" height="7.2" rx="1.3" fill="#fffcf4"/>
-  <rect x="12.9" y="21.3" width="1.7" height="5.6" rx="0.8" fill="#211c16"/>
-  <rect x="48.8" y="20.5" width="3.0" height="7.2" rx="1.3" fill="#fffcf4"/>
-  <rect x="49.4" y="21.3" width="1.7" height="5.6" rx="0.8" fill="#211c16"/>
-  <rect x="18.2" y="46.2" width="6.2" height="5.4" rx="2.2" fill="#211c16"/>
-  <rect x="39.6" y="46.2" width="6.2" height="5.4" rx="2.2" fill="#211c16"/>
-  <rect x="15.8" y="13.0" width="32.4" height="34.4" rx="6.2" fill="#fffcf4"/>
-  <rect x="23.0" y="15.0" width="18.0" height="3.0" rx="1.4" fill="#211c16"/>
-  <rect x="18.8" y="19.8" width="26.4" height="13.2" rx="2.6" fill="#211c16"/>
-  <rect x="31.3" y="19.8" width="1.4" height="13.2" fill="#fffcf4"/>
-  <rect x="15.8" y="35.4" width="32.4" height="2.8" rx="0.6" fill="#a13b2e"/>
-  <rect x="26.5" y="40.3" width="11.0" height="1.3" rx="0.6" fill="#211c16"/>
-  <rect x="27.6" y="42.6" width="8.8" height="1.3" rx="0.6" fill="#211c16"/>
-  <circle cx="21.2" cy="41.8" r="2.2" fill="#8e5610"/>
-  <circle cx="21.2" cy="41.8" r="1.3" fill="#f6c65c"/>
-  <circle cx="42.8" cy="41.8" r="2.2" fill="#8e5610"/>
-  <circle cx="42.8" cy="41.8" r="1.3" fill="#f6c65c"/>
-  <rect x="14.0" y="52.2" width="36.0" height="1.8" rx="0.9" fill="#f7e2b2" fill-opacity="0.82"/>
+  <circle cx="32" cy="32" r="28.4" fill="#fffcf4" stroke="#e8d6ae" stroke-width="0.8"/>
+  <rect x="16.0" y="46.6" width="31.0" height="1.8" rx="0.9" fill="#d6912d"/>
+  <rect x="48.0" y="22.4" width="3.2" height="1.2" rx="0.5" fill="#211c16"/>
+  <rect x="50.0" y="21.0" width="2.7" height="6.0" rx="1.2" fill="#211c16"/>
+  <rect x="27.5" y="41.2" width="5.2" height="4.4" rx="1.8" fill="#211c16"/>
+  <rect x="42.5" y="41.0" width="4.8" height="4.4" rx="1.8" fill="#211c16"/>
+  <polygon points="12.4,24.4 13.6,21.8 25,15.8 36.8,14.7 46.5,15.8 48.8,18.6 49.2,39.8 47.2,42.2 25.6,42.5 12.4,39.8" fill="#211c16"/>
+  <polygon points="14.5,22 25.4,16.5 36.8,15.5 45.5,16.4 45.2,17.5 36.8,16.6 25.7,17.6 15,22.8" fill="#fffcf4"/>
+  <polygon points="13.8,25.4 16.5,24.2 16.5,31 13.8,31.3" fill="#fffcf4"/>
+  <polygon points="17.5,23.7 20.4,22.4 20.4,30.8 17.5,31" fill="#fffcf4"/>
+  <polygon points="21.4,21.9 24.5,20.6 24.5,30.6 21.4,30.8" fill="#fffcf4"/>
+  <polygon points="12.4,33.6 25.6,32 25.6,33.4 12.4,34.9" fill="#d6912d"/>
+  <polygon points="12.4,34.7 25.6,33.2 25.6,35.6 12.4,36.7" fill="#a13b2e"/>
+  <rect x="30.8" y="17.5" width="12.6" height="2.1" rx="1.0" fill="#f5c55a"/>
+  <rect x="27.5" y="20.8" width="19.2" height="10.1" rx="2.2" fill="#fffcf4"/>
+  <rect x="36.5" y="20.8" width="1.3" height="10.1" fill="#211c16"/>
+  <rect x="25.6" y="32.0" width="23.6" height="1.4" rx="0.3" fill="#d6912d"/>
+  <rect x="25.6" y="33.2" width="23.6" height="2.4" rx="0.3" fill="#a13b2e"/>
+  <circle cx="30.2" cy="38.6" r="2.1" fill="#d6912d"/><circle cx="30.2" cy="38.6" r="1.3" fill="#f5c55a"/>
+  <circle cx="44.6" cy="38.6" r="2.1" fill="#d6912d"/><circle cx="44.6" cy="38.6" r="1.3" fill="#f5c55a"/>
+  <rect x="34.0" y="37.5" width="6.8" height="1.1" rx="0.5" fill="#fffcf4"/>
+  <rect x="34.8" y="39.3" width="5.2" height="1.1" rx="0.5" fill="#fffcf4"/>
+  <circle cx="18.8" cy="40.4" r="4.3" fill="#fffcf4"/>
+  <circle cx="18.8" cy="40.4" r="3.4" fill="#211c16"/>
+  <circle cx="18.8" cy="40.4" r="1.4" fill="#d6912d"/>
+  <circle cx="18.8" cy="40.4" r="0.65" fill="#211c16"/>
+  <path d="M 46.84 5.48 A 30.8 30.8 0 1 1 5.48 46.84 A 30.0 30.0 0 1 0 46.84 5.48 Z" fill="url(#bjSwAmb)"/>
+  <path d="M 17.16 58.52 A 30.8 30.8 0 1 1 58.52 17.16 A 30.0 30.0 0 1 0 17.16 58.52 Z" fill="#211c16"/>
 </svg>
