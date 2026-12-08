@@ -37,22 +37,30 @@
   }
 
   function canonName(q) {
+    var qNorm = String(q || '').trim();
+    if (/[\u0980-\u09ff]/.test(qNorm) && typeof bnToEnVariants === 'function') {
+      var bnList = bnToEnVariants(qNorm);
+      if (bnList.length) qNorm = bnList[0];
+    }
+    var qSlug = slug(qNorm);
     var best = null;
-    Object.values(STOPS || {}).forEach(function (s) {
-      if (!best && slug(s.name) === slug(q)) best = s.name;
-    });
-    if (!best) {
-      Object.values(BUSES).forEach(function (b) {
-        if (!best) {
-          if (slug(b.origin) === slug(q)) best = b.origin;
-          else if (slug(b.destination) === slug(q)) best = b.destination;
-        }
+    if (qSlug) {
+      Object.values(STOPS || {}).forEach(function (s) {
+        if (!best && slug(s.name) === qSlug) best = s.name;
       });
+      if (!best) {
+        Object.values(BUSES).forEach(function (b) {
+          if (!best) {
+            if (slug(b.origin) === qSlug) best = b.origin;
+            else if (slug(b.destination) === qSlug) best = b.destination;
+          }
+        });
+      }
     }
     if (!best) {
       /* fuzzy tiers: prefix, then placeMatches (typos + aliases), so a
          misspelled query still gets the real place name in the title */
-      var t = String(q || '').toLowerCase();
+      var t = qNorm.toLowerCase();
       acNames().forEach(function (n) {
         if (!best) {
           if (n.toLowerCase().indexOf(t) === 0) best = n;
@@ -142,13 +150,25 @@
   function acFind(q) {
     var t = (q || '').toLowerCase().trim();
     if (!t) return [];
+    var hasBn = /[\u0980-\u09ff]/.test(t);
+    var tComp = t.replace(/\s+/g, '');
+    var bnMap = (typeof window !== 'undefined' && window.BJLang && window.BJLang.places) ||
+      (typeof BN_PLACES !== 'undefined' ? BN_PLACES : {});
     var t1 = [], t2 = [], t3 = [];
     var names = acNames();
     for (var i = 0; i < names.length; i++) {
       var n = names[i], ln = n.toLowerCase();
-      if (ln.indexOf(t) === 0) t1.push(n);
-      else if (ln.indexOf(t) !== -1) t2.push(n);
-      else if (t.length >= 4 && placeMatches(n, t)) t3.push(n);
+      if (hasBn) {
+        var bLbl = String(bnMap[n] || '').toLowerCase();
+        var bComp = bLbl.replace(/\s+/g, '');
+        if (ln.indexOf(t) === 0 || (bLbl && (bLbl.indexOf(t) === 0 || bComp.indexOf(tComp) === 0))) t1.push(n);
+        else if (ln.indexOf(t) !== -1 || (bLbl && (bLbl.indexOf(t) !== -1 || bComp.indexOf(tComp) !== -1))) t2.push(n);
+        else if (tComp.length >= 2 && placeMatches(n, t)) t3.push(n);
+      } else {
+        if (ln.indexOf(t) === 0) t1.push(n);
+        else if (ln.indexOf(t) !== -1) t2.push(n);
+        else if (t.length >= 4 && placeMatches(n, t)) t3.push(n);
+      }
     }
     var rank = function (a, b) {
       var la = a.toLowerCase(), lb = b.toLowerCase();
@@ -275,7 +295,8 @@
       var from = rawFrom.toLowerCase();
       var to = rawTo.toLowerCase();
       var stop = rawStop.toLowerCase();
-      var opq = (params.get('op') || '').toLowerCase().trim();
+      var opRaw = (params.get('op') || '').toLowerCase().trim();
+      var opq = opRaw ? opRaw.replace(/-/g, ' ') : '';
       var routeMode = !!(from && to);
 
       var all = (FULL_BUSES && Object.keys(FULL_BUSES).length >= Object.keys(BUSES).length) ? Object.values(FULL_BUSES) : ((typeof DATA !== 'undefined' && DATA && Array.isArray(DATA.buses)) ? DATA.buses : Object.values(BUSES));
@@ -396,12 +417,12 @@
       if (opq) {
         rows = rows.filter(function (r) {
           var bb = r.b || {};
-          if (opq === 'volvo-ac' || opq === 'ac') {
+          if (opRaw === 'volvo-ac' || opq === 'volvo ac' || opq === 'ac') {
             var bt = (bb.bus_type || '').toUpperCase();
             return bt.indexOf('AC') > -1 && bt.indexOf('NON') === -1;
           }
-          var hay = ((bb.operator || '') + ' ' + (bb.bus_name || '') + ' ' + (bb.bus_type || '') + ' ' + (bb.source || '')).toLowerCase();
-          return hay.indexOf(opq) > -1;
+          var hay = ((bb.operator || '') + ' ' + (bb.bus_name || '') + ' ' + (bb.bus_type || '') + ' ' + (bb.source || '') + ' ' + (bb.id || '')).toLowerCase();
+          return hay.indexOf(opq) > -1 || (opRaw !== opq && hay.indexOf(opRaw) > -1);
         });
       }
       var now = minutesNow();
@@ -478,7 +499,7 @@
         var MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
         var onw = d.getDate() + '-' + MN[d.getMonth()] + '-' + d.getFullYear();
         var u = 'https://www.redbus.in/bus-tickets/' + F[1] + '-to-' + T[1] + '?fromCityName=' + encodeURIComponent(F[0]) + '&toCityName=' + encodeURIComponent(T[0]) + '&onward=' + onw + '&srcCountry=IND&destCountry=IND';
-        return '<a class="rc-seat-btn" href="' + u + '" target="_blank" rel="noopener nofollow" onclick="event.stopPropagation()" title="Check seat availability on redBus">' + String.fromCharCode(127915) + ' <span class="label-en">Check Seat</span><span class="label-bn">' + '\u09b8\u09bf\u099f \u09a6\u09c7\u0996\u09c1\u09a8' + '</span></a>';
+        return '<a class="rc-seat-btn" href="' + u + '" target="_blank" rel="noopener nofollow" onclick="event.stopPropagation()" title="Check seat availability on redBus">' + icon('ticket') + ' <span class="label-en">Check Seat</span><span class="label-bn">' + '\u09b8\u09bf\u099f \u09a6\u09c7\u0996\u09c1\u09a8' + '</span></a>';
       }
       var opHtml = opq ? ('<p style="text-align:center;font-size:13px;margin:4px 0 12px"><span onclick="bjOpChipClear()" ' +
         'style="display:inline-flex;align-items:center;gap:8px;background:var(--amber-soft,#f6e7c6);border:1.5px solid var(--amber,#b8791f);border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer">' +

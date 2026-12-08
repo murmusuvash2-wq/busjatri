@@ -19,21 +19,27 @@ global.MutationObserver = class {
   observe() {}
   disconnect() {}
 };
+global.NodeFilter = { SHOW_TEXT: 4, FILTER_ACCEPT: 1, FILTER_REJECT: 2 };
 global.document = {
   addEventListener: () => {},
+  dispatchEvent: () => {},
   querySelectorAll: () => [],
   querySelector: () => null,
+  createTreeWalker: () => ({ nextNode: () => null }),
   getElementById: (id) => ({
     id,
     value: '',
     innerHTML: '',
+    style: {},
     appendChild: () => {},
-    classList: { add: () => {}, remove: () => {} },
+    setAttribute: () => {},
+    classList: { add: () => {}, remove: () => {}, toggle: () => {}, contains: () => false },
     scrollIntoView: () => {}
   }),
-  documentElement: { setAttribute: () => {} },
-  body: { classList: { toggle: () => {} } }
+  documentElement: { setAttribute: () => {}, classList: { add: () => {}, remove: () => {}, toggle: () => {}, contains: () => false } },
+  body: { classList: { add: () => {}, remove: () => {}, toggle: () => {}, contains: () => false } }
 };
+global.CustomEvent = function () {};
 global.location = global.window.location;
 global.localStorage = global.window.localStorage;
 global.navigator = { serviceWorker: { register: () => Promise.resolve() } };
@@ -54,8 +60,9 @@ global.fetch = async (url) => {
   throw new Error(`File not found: ${url} (${filePath})`);
 };
 
-// Evaluate scripts in order
+// Evaluate scripts in order (matching app.bundle.js)
 const rootDir = path.join(__dirname, '..');
+const langJs = fs.readFileSync(path.join(rootDir, 'js', 'lang.js'), 'utf8');
 const appJs = fs.readFileSync(path.join(rootDir, 'js', 'app.js'), 'utf8');
 const uxFixesJs = fs.readFileSync(path.join(rootDir, 'js', 'ux-fixes.js'), 'utf8');
 const stopSearchJs = fs.readFileSync(path.join(rootDir, 'js', 'stop-search-all.js'), 'utf8');
@@ -63,6 +70,7 @@ const altRouteJs = fs.readFileSync(path.join(rootDir, 'js', 'alt-route.js'), 'ut
 
 const vm = require('vm');
 const patchVars = (code) => code.replace(/^let (DATA|BUSES|ROUTES|STOPS|FULL_BUSES|LANG|SN|TOP_ROUTES|FULL_PROMISE)/m, 'var $1');
+vm.runInThisContext(langJs);
 vm.runInThisContext(patchVars(appJs));
 vm.runInThisContext(uxFixesJs);
 vm.runInThisContext(stopSearchJs);
@@ -82,6 +90,10 @@ async function runTests() {
     { name: 'Single place search: Bankura', hash: '#/search?from=Bankura', minResults: 1 },
     { name: 'Time query: 8:00 AM', hash: '#/search?from=8:00+AM', minResults: 1 },
     { name: 'Operator filter: SBSTC', hash: '#/search?op=sbstc', minResults: 1 },
+    { name: 'Operator filter: Shyamoli Paribahan (hyphenated)', hash: '#/search?op=shyamoli-paribahan', minResults: 100 },
+    { name: 'Bengali route: Kolkata to Digha', hash: '#/search?from=' + encodeURIComponent('কলকাতা') + '&to=' + encodeURIComponent('দীঘা'), minResults: 100 },
+    { name: 'Bengali single place: Digha (not all 5887 buses)', hash: '#/search?from=' + encodeURIComponent('দীঘা'), minResults: 50, maxResults: 1000 },
+    { name: 'Bengali stop: Kolaghat (not 7628 buses)', hash: '#/search?stop=' + encodeURIComponent('কোলাঘাট'), minResults: 50, maxResults: 2000 },
     { name: 'Empty / No route', hash: '#/search?from=Nowhere1234&to=Somewhere9999', minResults: 0, maxResults: 0 },
     { name: 'Alt route query: Khatra to Durgapur (1-change)', hash: '#/search?from=Khatra&to=Durgapur', checkAlt: true }
   ];
@@ -168,6 +180,14 @@ async function runTests() {
       console.error(`[FAIL] acFind("${q}") returned 0 suggestions`);
       failed++;
     }
+  }
+  const bnAc = window.acFind ? window.acFind('দীঘা') : [];
+  if (bnAc && bnAc.includes('Digha')) {
+    console.log(`[PASS] acFind("দীঘা") includes Digha: ${bnAc.slice(0, 3).join(', ')}`);
+    passed++;
+  } else {
+    console.error(`[FAIL] acFind("দীঘা") returned wrong suggestions: ${JSON.stringify(bnAc)}`);
+    failed++;
   }
 
   console.log(`\nResults: ${passed} passed, ${failed} failed.`);

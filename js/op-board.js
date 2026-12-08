@@ -53,18 +53,36 @@
   var OP_DATA = RAW.map(function (r) {
     var orig = PLACES && typeof r[2] === 'number' ? (PLACES[r[2]] || '') : (r[2] || '');
     var dest = PLACES && typeof r[3] === 'number' ? (PLACES[r[3]] || '') : (r[3] || '');
-    return [r[0] || '', r[1] || '', orig, dest, r[4] || ''];
+    var stops = Array.isArray(r[5])
+      ? r[5].map(function (idx) { return PLACES && typeof idx === 'number' ? (PLACES[idx] || '') : String(idx || ''); }).filter(Boolean)
+      : [];
+    return [r[0] || '', r[1] || '', orig, dest, r[4] || '', stops];
   });
 
   var STOPS = window.bjStops || null;
   var BJ_LANG = window.BJLang || null;
   var STKEYS = STOPS ? Object.keys(STOPS).sort(function (a, b) { return b.length - a.length; }) : [];
   var RSTOPS = {};
+  function addRevStop(en, bn) {
+    var bk = String(bn || '').trim().toLowerCase();
+    var ek = String(en || '').trim().toLowerCase();
+    if (!bk || !ek) return;
+    if (!RSTOPS[bk]) RSTOPS[bk] = [];
+    if (RSTOPS[bk].indexOf(ek) === -1) RSTOPS[bk].push(ek);
+    var bkNoSp = bk.replace(/\s+/g, '');
+    if (bkNoSp && bkNoSp !== bk) {
+      if (!RSTOPS[bkNoSp]) RSTOPS[bkNoSp] = [];
+      if (RSTOPS[bkNoSp].indexOf(ek) === -1) RSTOPS[bkNoSp].push(ek);
+    }
+  }
   if (STOPS) {
     for (var sk in STOPS) {
-      if (Object.prototype.hasOwnProperty.call(STOPS, sk)) {
-        RSTOPS[String(STOPS[sk]).toLowerCase()] = sk.toLowerCase();
-      }
+      if (Object.prototype.hasOwnProperty.call(STOPS, sk)) addRevStop(sk, STOPS[sk]);
+    }
+  }
+  if (BJ_LANG && BJ_LANG.places) {
+    for (var pk in BJ_LANG.places) {
+      if (Object.prototype.hasOwnProperty.call(BJ_LANG.places, pk)) addRevStop(pk, BJ_LANG.places[pk]);
     }
   }
 
@@ -79,20 +97,40 @@
     baharampur: ['berhampore'],
     kolkata: ['esplanade', 'babughat', 'karunamoyee', 'dumdum', 'garia', 'santragachi', 'howrah', 'barasat'],
     esplanade: ['kolkata', 'dharmatala'],
+    contai: ['kanthi'],
+    kanthi: ['contai'],
     arambag: ['arambagh'],
     arambagh: ['arambag'],
     tarakeswar: ['tarkeshwar'],
     tarkeshwar: ['tarakeswar'],
     krishnagar: ['krishnanagar'],
-    krishnanagar: ['krishnagar']
+    krishnanagar: ['krishnagar'],
+    bolpur: ['santiniketan'],
+    santiniketan: ['bolpur']
   };
 
   function expandQuery(q) {
     q = String(q || '').trim().toLowerCase();
     if (!q) return [];
-    if (RSTOPS[q]) q = RSTOPS[q];
-    var out = [q];
-    if (ALIASES[q]) out = out.concat(ALIASES[q]);
+    var seeds = [q];
+    var rev = RSTOPS[q] || RSTOPS[q.replace(/\s+/g, '')];
+    if (rev && rev.length) seeds = rev.slice();
+    else if (/[\u0980-\u09ff]/.test(q)) {
+      var qc = q.replace(/\s+/g, '');
+      if (qc.length >= 2) {
+        Object.keys(RSTOPS).forEach(function (bk) {
+          if (bk.indexOf(qc) === 0 || (qc.length >= 3 && bk.indexOf(qc) > -1)) {
+            RSTOPS[bk].forEach(function (en) { if (seeds.indexOf(en) === -1) seeds.push(en); });
+          }
+        });
+      }
+    }
+    var out = seeds.slice();
+    seeds.forEach(function (s) {
+      if (ALIASES[s]) {
+        ALIASES[s].forEach(function (a) { if (out.indexOf(a) === -1) out.push(a); });
+      }
+    });
     return out;
   }
 
@@ -103,6 +141,17 @@
       if (low.indexOf(terms[i]) > -1) return true;
     }
     return false;
+  }
+
+  function posInOp(b, terms) {
+    if (!terms.length) return -1;
+    if (matchField(b[2], terms)) return 0;
+    var sts = b[5] || [];
+    for (var i = 0; i < sts.length; i++) {
+      if (matchField(sts[i], terms)) return i + 1;
+    }
+    if (matchField(b[3], terms)) return sts.length + 2;
+    return -1;
   }
 
   function bnName(s) {
@@ -172,7 +221,7 @@
     var hrVal = hourS ? hourS.value : 'any';
     var isBn = document.body.classList.contains('lang-bn');
 
-    if (!fRaw && !tRaw && hrVal === 'any') {
+    if (!fRaw && !tRaw && (!hrVal || hrVal === 'any')) {
       resEl.innerHTML = '';
       showErr(isBn ? 'শুরু বা গন্তব্য বা সময় বেছে নিন' : 'Enter From, To, or pick a Time');
       if (fromI) fromI.focus();
@@ -181,17 +230,55 @@
 
     var fTerms = expandQuery(fRaw);
     var tTerms = expandQuery(tRaw);
-    var hrNum = hrVal !== 'any' ? parseInt(hrVal, 10) : null;
+    var hrNum = (hrVal && hrVal !== 'any') ? parseInt(hrVal, 10) : null;
+    if (hrNum !== null && isNaN(hrNum)) hrNum = null;
     var now = minutesNow();
     var todayMode = !dateI || !dateI.value || dateI.value === bjTodayStr();
 
-    var matches = OP_DATA.filter(function (b) {
-      if (fTerms.length && !matchField(b[2], fTerms)) return false;
-      if (tTerms.length && !matchField(b[3], tTerms)) return false;
-      var tm = parseTime(b[4]);
-      if (hrNum !== null && (tm === null || Math.floor(tm / 60) !== hrNum)) return false;
-      return true;
-    }).map(function (b) {
+    function runFilter(allowReverse) {
+      return OP_DATA.filter(function (b) {
+        if (fTerms.length && tTerms.length) {
+          var fi = posInOp(b, fTerms), ti = posInOp(b, tTerms);
+          if (!(fi >= 0 && ti >= 0 && (allowReverse ? fi !== ti : fi < ti))) return false;
+        } else if (fTerms.length) {
+          if (posInOp(b, fTerms) < 0) return false;
+        } else if (tTerms.length) {
+          if (posInOp(b, tTerms) < 0) return false;
+        }
+        var tm = parseTime(b[4]);
+        if (hrNum !== null && (tm === null || Math.floor(tm / 60) !== hrNum)) return false;
+        return true;
+      });
+    }
+
+    var filtered = runFilter(false);
+    if (!filtered.length && fTerms.length && tTerms.length) {
+      filtered = runFilter(true);
+    }
+
+    if (!filtered.length && (fRaw || tRaw) && !window.__bjOpStopsHydrated && typeof fetch === 'function') {
+      window.__bjOpStopsHydrated = true;
+      fetch('../data/app-index.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (full) {
+        if (!full || !Array.isArray(full.buses)) return;
+        var sn = full.sn || [], byId = {};
+        for (var i = 0; i < full.buses.length; i++) {
+          var fb = full.buses[i];
+          if (fb && fb.id) byId[fb.id] = fb;
+        }
+        for (var j = 0; j < OP_DATA.length; j++) {
+          var row = OP_DATA[j], m = byId[row[0]];
+          if (!m || row[5].length) continue;
+          if (Array.isArray(m.sx) && sn.length) {
+            row[5] = m.sx.map(function (ix) { return sn[ix] || ''; }).filter(Boolean);
+          } else if (Array.isArray(m.stoppages)) {
+            row[5] = m.stoppages.map(function (s) { return s.name || ''; }).filter(Boolean);
+          }
+        }
+        renderSearchResults();
+      }).catch(function () {});
+    }
+
+    var matches = filtered.map(function (b) {
       return { b: b, t: parseTime(b[4]) };
     });
 
@@ -286,11 +373,21 @@
     function acFind(q) {
       q = String(q || '').trim().toLowerCase();
       if (!q) return [];
+      var hasBn = /[\u0980-\u09ff]/.test(q);
+      var qComp = q.replace(/\s+/g, '');
+      var bnMap = (BJ_LANG && BJ_LANG.places) || STOPS || {};
       var t1 = [], t2 = [];
       for (var i = 0; i < LIST.length; i++) {
-        var ln = LOW[i];
-        if (ln.indexOf(q) === 0) t1.push(LIST[i]);
-        else if (ln.indexOf(q) > -1) t2.push(LIST[i]);
+        var n = LIST[i], ln = LOW[i];
+        if (hasBn) {
+          var bLbl = String(bnMap[n] || '').toLowerCase();
+          var bComp = bLbl.replace(/\s+/g, '');
+          if (ln.indexOf(q) === 0 || (bLbl && (bLbl.indexOf(q) === 0 || bComp.indexOf(qComp) === 0))) t1.push(n);
+          else if (ln.indexOf(q) > -1 || (bLbl && (bLbl.indexOf(q) > -1 || bComp.indexOf(qComp) > -1))) t2.push(n);
+        } else {
+          if (ln.indexOf(q) === 0) t1.push(n);
+          else if (ln.indexOf(q) > -1) t2.push(n);
+        }
       }
       return t1.concat(t2).slice(0, 8);
     }
@@ -322,8 +419,39 @@
     document.addEventListener('input', function (e) {
       if (!isIn(e.target)) return;
       if (tm) clearTimeout(tm);
-      tm = setTimeout(function () { acShow(e.target); }, 120);
+      tm = setTimeout(function () { acShow(e.target); }, 90);
     });
+    document.addEventListener('keydown', function (e) {
+      if (!isIn(e.target)) return;
+      if (e.key === 'Escape' || e.key === 'Tab') { acHide(); return; }
+      var d = document.querySelector('.bj-ac');
+      if (!d || d.__bjInput !== e.target) {
+        if (e.key === 'Enter') { e.preventDefault(); renderSearchResults(); }
+        return;
+      }
+      var items = d.querySelectorAll('.bj-ac-i');
+      if (!items.length) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        var cur = d.querySelector('.bj-ac-i.on');
+        var idx = cur ? Array.prototype.indexOf.call(items, cur) : -1;
+        if (cur) cur.classList.remove('on');
+        idx = e.key === 'ArrowDown' ? (idx + 1) % items.length : (idx <= 0 ? items.length - 1 : idx - 1);
+        items[idx].classList.add('on');
+        if (items[idx].scrollIntoView) items[idx].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        var act = d.querySelector('.bj-ac-i.on');
+        if (act) {
+          e.target.value = act.textContent;
+          acHide();
+        } else {
+          acHide();
+          renderSearchResults();
+        }
+      }
+    });
+    window.addEventListener('resize', acHide, { passive: true });
     document.addEventListener('click', function (e) {
       var it = e.target.closest ? e.target.closest('.bj-ac-i') : null;
       if (it) {
@@ -337,13 +465,7 @@
     });
   })();
 
-  /* ---- Enter triggers search cleanly ---- */
-  [fromI, toI].forEach(function (inp) {
-    if (!inp) return;
-    inp.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') { e.preventDefault(); renderSearchResults(); }
-    });
-  });
+  /* Enter without ac-drop already handled in keydown listener above */
 
   updPh();
 
@@ -447,6 +569,9 @@
     renderRows();
     if (fromI && toI && (fromI.value.trim() || toI.value.trim() || TOD !== 'any')) {
       renderSearchResults();
+    } else if (resEl) {
+      clearErr();
+      resEl.innerHTML = '';
     }
   }
   if (dateI) dateI.addEventListener('change', syncFilters);

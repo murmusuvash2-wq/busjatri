@@ -665,13 +665,16 @@ function placeMatchesCore(value, query) {
   const v = String(value || '').toLowerCase().trim();
   const q = String(query || '').toLowerCase().trim();
   if (!v || !q) return false;
-  const _tc = s => s.replace(/[^a-z0-9]/g, '');
-  if (PLACE_TRAPS[_tc(v)] && PLACE_TRAPS[_tc(v)].indexOf(_tc(q)) > -1) return false;
+  const compact = s => s.replace(/[^a-z0-9\u0980-\u09ff]/g, '');
+  const _vcRaw = compact(v);
+  const _qcRaw = compact(q);
+  if (!_vcRaw || !_qcRaw) return false;
+  if (PLACE_TRAPS[_vcRaw] && PLACE_TRAPS[_vcRaw].indexOf(_qcRaw) > -1) return false;
   if (v.includes(q)) return true;
-  const compact = s => s.replace(/[^a-z0-9]/g, '');
-  const vc = compact(v).replace(/ac$/, '');
-  const qc = compact(q).replace(/ac$/, '');
-  if (vc === qc || vc.includes(qc)) return true;
+  const vc = _vcRaw.replace(/ac$/, '');
+  const qc = _qcRaw.replace(/ac$/, '');
+  if (!vc || !qc) return false;
+  if (vc === qc || (qc.length >= 2 && vc.includes(qc))) return true;
   if (distinctPlaceBlocked(v, q)) return false;
   /* Fuzzy tier for Bengali transliteration variants: compare consonant
      skeletons (Mallarpur/Mollarpur, Medinipur/Midnapore, Tarapith/...
@@ -750,10 +753,53 @@ function dispName(name, operator) {
   if (/WBTC|Mini Bus/i.test(String(operator || ''))) return name;
   return d;
 }
+let __BN_REV = null;
+function bnRevMap() {
+  if (__BN_REV && __BN_REV.size) return __BN_REV;
+  const m = new Map();
+  const src = (typeof window !== 'undefined' && window.BJLang && window.BJLang.places) || BN_PLACES || {};
+  Object.keys(src).forEach(function (en) {
+    const bn = String(src[en] || '').trim();
+    if (!bn) return;
+    const keys = [bn, bn.replace(/\s+/g, '')];
+    keys.forEach(function (k) {
+      let arr = m.get(k);
+      if (!arr) { arr = []; m.set(k, arr); }
+      const el = en.toLowerCase();
+      if (arr.indexOf(el) === -1) arr.push(el);
+    });
+  });
+  if (m.size) __BN_REV = m;
+  return m;
+}
+function bnToEnVariants(q) {
+  const raw = String(q || '').trim();
+  if (!/[\u0980-\u09ff]/.test(raw)) return [];
+  const rev = bnRevMap();
+  const compactBn = raw.replace(/\s+/g, '');
+  const out = [];
+  const addAll = arr => { if (arr) arr.forEach(x => { if (out.indexOf(x) === -1) out.push(x); }); };
+  addAll(rev.get(raw));
+  addAll(rev.get(compactBn));
+  if (!out.length && compactBn.length >= 2) {
+    rev.forEach(function (ens, bnKey) {
+      if (bnKey.indexOf(compactBn) === 0 || (compactBn.length >= 3 && bnKey.indexOf(compactBn) > -1)) addAll(ens);
+    });
+  }
+  return out;
+}
+if (typeof window !== 'undefined') window.bnToEnVariants = bnToEnVariants;
 function aliasVariants(name) {
   const k = String(name || '').toLowerCase().trim();
-  const g = PLACE_ALIAS[k];
-  return g ? [k].concat(g) : [k];
+  const out = [k];
+  const bnEn = bnToEnVariants(k);
+  const seeds = bnEn.length ? out.concat(bnEn) : out;
+  const expanded = seeds.slice();
+  seeds.forEach(function (s) {
+    const g = PLACE_ALIAS[s];
+    if (g) g.forEach(function (a) { if (expanded.indexOf(a) === -1) expanded.push(a); });
+  });
+  return expanded;
 }
 const __PM_Q = new Map();
 function placeMatches(value, query) {
@@ -1138,32 +1184,32 @@ function renderHome(el) {
       </div>
   </div>
   </div>
-    <section class="home-ops" data-keep="1" style="max-width:1160px;margin:10px auto 16px;padding:0 18px">
-    <div class="home-ops-head" style="text-align:center;margin-bottom:10px">
-      <h2 style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber-ink,#6b4610);font-weight:700;margin:0;text-align:center"><span class="label-en">Popular Operators &amp; Services</span><span class="label-bn">জনপ্রিয় বাস ও পরিষেবা</span></h2>
+    <section class="home-ops" data-keep="1">
+    <div class="home-ops-head">
+      <h2><span class="label-en">Popular Operators &amp; Services</span><span class="label-bn">জনপ্রিয় বাস ও পরিষেবা</span></h2>
     </div>
-    <div class="op-chips-wrap" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center">
-      <a href="bus-time-table/sbstc-buses" class="op-chip" style="background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.14));border-radius:999px;padding:8px 15px;font-size:13px;font-weight:700;color:var(--ink,#211c16);text-decoration:none;min-height:38px;display:inline-flex;align-items:center;gap:7px;box-shadow:0 1px 3px rgba(0,0,0,.03);white-space:nowrap">
+    <div class="op-chips-wrap">
+      <a href="bus-time-table/sbstc-buses" class="op-chip">
         <svg class="chip-ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--govt,#35608a);flex-shrink:0"><path d="M4 10h16L12 4z"/><path d="M5 10v9M9 10v9M15 10v9M19 10v9"/><path d="M3 21h18"/></svg>
         <span>SBSTC</span>
       </a>
-      <a href="bus-time-table/wbtc-buses" class="op-chip" style="background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.14));border-radius:999px;padding:8px 15px;font-size:13px;font-weight:700;color:var(--ink,#211c16);text-decoration:none;min-height:38px;display:inline-flex;align-items:center;gap:7px;box-shadow:0 1px 3px rgba(0,0,0,.03);white-space:nowrap">
+      <a href="bus-time-table/wbtc-buses" class="op-chip">
         <svg class="chip-ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--govt,#35608a);flex-shrink:0"><path d="M4 10h16L12 4z"/><path d="M5 10v9M9 10v9M15 10v9M19 10v9"/><path d="M3 21h18"/></svg>
         <span>WBTC</span>
       </a>
-      <a href="bus-time-table/nbstc-buses" class="op-chip" style="background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.14));border-radius:999px;padding:8px 15px;font-size:13px;font-weight:700;color:var(--ink,#211c16);text-decoration:none;min-height:38px;display:inline-flex;align-items:center;gap:7px;box-shadow:0 1px 3px rgba(0,0,0,.03);white-space:nowrap">
+      <a href="bus-time-table/nbstc-buses" class="op-chip">
         <svg class="chip-ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--govt,#35608a);flex-shrink:0"><path d="M4 10h16L12 4z"/><path d="M5 10v9M9 10v9M15 10v9M19 10v9"/><path d="M3 21h18"/></svg>
         <span>NBSTC</span>
       </a>
-      <a href="kolkata-city-bus-timetable" class="op-chip" style="background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.14));border-radius:999px;padding:8px 15px;font-size:13px;font-weight:700;color:var(--ink,#211c16);text-decoration:none;min-height:38px;display:inline-flex;align-items:center;gap:7px;box-shadow:0 1px 3px rgba(0,0,0,.03);white-space:nowrap">
+      <a href="kolkata-city-bus-timetable" class="op-chip">
         <svg class="chip-ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--amber-ink,#6b4610);flex-shrink:0"><path d="M4 16V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10"/><path d="M4 16h16"/><path d="M4 16v2a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-2"/><path d="M17 16v2a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-2"/><path d="M6 10h12"/><circle cx="7.5" cy="16" r="0"/></svg>
         <span class="label-en">Kolkata City Bus</span><span class="label-bn">কলকাতা সিটি বাস</span>
       </a>
-      <a href="bus-time-table/shyamoli-paribahan-buses" class="op-chip" style="background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.14));border-radius:999px;padding:8px 15px;font-size:13px;font-weight:700;color:var(--ink,#211c16);text-decoration:none;min-height:38px;display:inline-flex;align-items:center;gap:7px;box-shadow:0 1px 3px rgba(0,0,0,.03);white-space:nowrap">
+      <a href="bus-time-table/shyamoli-paribahan-buses" class="op-chip">
         <svg class="chip-ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--maroon,#a13b2e);flex-shrink:0"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         <span class="label-en">Shyamoli</span><span class="label-bn">শ্যামলী</span>
       </a>
-      <a href="bus-time-table/volvo-ac-buses" class="op-chip" style="background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.14));border-radius:999px;padding:8px 15px;font-size:13px;font-weight:700;color:var(--ink,#211c16);text-decoration:none;min-height:38px;display:inline-flex;align-items:center;gap:7px;box-shadow:0 1px 3px rgba(0,0,0,.03);white-space:nowrap">
+      <a href="bus-time-table/volvo-ac-buses" class="op-chip">
         <svg class="chip-ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--green,#3f6b42);flex-shrink:0"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/></svg>
         <span class="label-en">Volvo AC</span><span class="label-bn">ভলভো এসি</span>
       </a>
@@ -1184,35 +1230,35 @@ function renderHome(el) {
       </div>
     </div>
   </div>
-  <section id="bjHomeGuides" class="home-guides" style="max-width:1160px;margin:18px auto 12px;padding:0 18px">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
-      <h2 style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber-ink,#6b4610);font-weight:700;margin:0">🧭 <span class="label-en">West Bengal Bus &amp; Stand Guides</span><span class="label-bn">বাস স্ট্যান্ড ও ভ্রমণ গাইড</span></h2>
-      <a href="guides/" style="font-size:12.5px;font-weight:700;color:var(--amber-ink,#6b4610);text-decoration:none;white-space:nowrap"><span class="label-en">All 20 Guides &rarr;</span><span class="label-bn">সব গাইড (২০টি) &rarr;</span></a>
+  <section id="bjHomeGuides" class="home-guides">
+    <div class="hg-head">
+      <h2><svg class="hg-ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg> <span class="label-en">West Bengal Bus &amp; Stand Guides</span><span class="label-bn">বাস স্ট্যান্ড ও ভ্রমণ গাইড</span></h2>
+      <a class="hg-all" href="guides/"><span class="label-en">All 20 Guides &rarr;</span><span class="label-bn">সব গাইড (২০টি) &rarr;</span></a>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px">
-      <a href="guides/esplanade-babughat-bus-stand-guide" style="display:block;background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.13));border-radius:14px;padding:13px 15px;text-decoration:none;color:inherit">
-        <div style="font-size:13.5px;font-weight:700;color:var(--ink,#211c16);margin-bottom:4px">🏛️ <span class="label-en">Esplanade &amp; Babughat Stand</span><span class="label-bn">এসপ্ল্যানেড ও বাবুঘাট স্ট্যান্ড</span></div>
-        <div style="font-size:12.2px;line-height:1.45;color:var(--ink-dim,#6f6653)"><span class="label-en">Metro gates, SBSTC/NBSTC bays &amp; night boarding tips.</span><span class="label-bn">মেট্রো গেট, সরকারি বাস বে ও বোর্ডিং গাইড।</span></div>
+    <div class="hg-grid">
+      <a class="hg-card" href="guides/esplanade-babughat-bus-stand-guide">
+        <div class="hg-title"><svg class="hg-ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg> <span class="label-en">Esplanade &amp; Babughat Stand</span><span class="label-bn">এসপ্ল্যানেড ও বাবুঘাট স্ট্যান্ড</span></div>
+        <div class="hg-sub"><span class="label-en">Metro gates, SBSTC/NBSTC bays &amp; night boarding tips.</span><span class="label-bn">মেট্রো গেট, সরকারি বাস বে ও বোর্ডিং গাইড।</span></div>
       </a>
-      <a href="guides/karunamoyee-salt-lake-bus-stand-guide" style="display:block;background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.13));border-radius:14px;padding:13px 15px;text-decoration:none;color:inherit">
-        <div style="font-size:13.5px;font-weight:700;color:var(--ink,#211c16);margin-bottom:4px">🚇 <span class="label-en">Karunamoyee (Salt Lake) Hub</span><span class="label-bn">করুণাময়ী (সল্টলেক) টার্মিনাস</span></div>
-        <div style="font-size:12.2px;line-height:1.45;color:var(--ink-dim,#6f6653)"><span class="label-en">Green Line Metro, Sector V &amp; Durgapur/Burdwan expresses.</span><span class="label-bn">গ্রিন লাইন মেট্রো ও দুর্গাপুর–বর্ধমান এক্সপ্রেস।</span></div>
+      <a class="hg-card" href="guides/karunamoyee-salt-lake-bus-stand-guide">
+        <div class="hg-title"><svg class="hg-ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 19-2 3"/><path d="m18 22-2-3"/><circle cx="8" cy="15" r="1"/><circle cx="16" cy="15" r="1"/></svg> <span class="label-en">Karunamoyee (Salt Lake) Hub</span><span class="label-bn">করুণাময়ী (সল্টলেক) টার্মিনাস</span></div>
+        <div class="hg-sub"><span class="label-en">Green Line Metro, Sector V &amp; Durgapur/Burdwan expresses.</span><span class="label-bn">গ্রিন লাইন মেট্রো ও দুর্গাপুর–বর্ধমান এক্সপ্রেস।</span></div>
       </a>
-      <a href="guides/kolkata-to-digha-bus-travel-guide" style="display:block;background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.13));border-radius:14px;padding:13px 15px;text-decoration:none;color:inherit">
-        <div style="font-size:13.5px;font-weight:700;color:var(--ink,#211c16);margin-bottom:4px">🏖️ <span class="label-en">Kolkata to Digha Travel Guide</span><span class="label-bn">কলকাতা–দীঘা ভ্রমণ গাইড</span></div>
-        <div style="font-size:12.2px;line-height:1.45;color:var(--ink-dim,#6f6653)"><span class="label-en">Kolaghat halts, Mandarmani drops &amp; Sunday return tips.</span><span class="label-bn">কোলাঘাট বিরতি, মন্দারমণি ড্রপ ও ফেরার টিপস।</span></div>
+      <a class="hg-card" href="guides/kolkata-to-digha-bus-travel-guide">
+        <div class="hg-title"><svg class="hg-ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10.06 10.06 1 0 0-20 0Z"/><path d="M12 12v8a2 2 0 0 0 4 0"/><path d="M12 2v1"/></svg> <span class="label-en">Kolkata to Digha Travel Guide</span><span class="label-bn">কলকাতা–দীঘা ভ্রমণ গাইড</span></div>
+        <div class="hg-sub"><span class="label-en">Kolaghat halts, Mandarmani drops &amp; Sunday return tips.</span><span class="label-bn">কোলাঘাট বিরতি, মন্দারমণি ড্রপ ও ফেরার টিপস।</span></div>
       </a>
-      <a href="guides/siliguri-tenzing-norgay-north-bengal-guide" style="display:block;background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.13));border-radius:14px;padding:13px 15px;text-decoration:none;color:inherit">
-        <div style="font-size:13.5px;font-weight:700;color:var(--ink,#211c16);margin-bottom:4px">⛰️ <span class="label-en">Siliguri TNCBT &amp; Hills Guide</span><span class="label-bn">শিলিগুড়ি TNCBT ও পাহাড় গাইড</span></div>
-        <div style="font-size:12.2px;line-height:1.45;color:var(--ink-dim,#6f6653)"><span class="label-en">NJP transfers, Dooars NH-17 &amp; Darjeeling hill buses.</span><span class="label-bn">এনজেপি সংযোগ, ডুয়ার্স ও দার্জিলিং রুট।</span></div>
+      <a class="hg-card" href="guides/siliguri-tenzing-norgay-north-bengal-guide">
+        <div class="hg-title"><svg class="hg-ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg> <span class="label-en">Siliguri TNCBT &amp; Hills Guide</span><span class="label-bn">শিলিগুড়ি TNCBT ও পাহাড় গাইড</span></div>
+        <div class="hg-sub"><span class="label-en">NJP transfers, Dooars NH-17 &amp; Darjeeling hill buses.</span><span class="label-bn">এনজেপি সংযোগ, ডুয়ার্স ও দার্জিলিং রুট।</span></div>
       </a>
-      <a href="guides/bankura-gobindanagar-bus-stand-guide" style="display:block;background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.13));border-radius:14px;padding:13px 15px;text-decoration:none;color:inherit">
-        <div style="font-size:13.5px;font-weight:700;color:var(--ink,#211c16);margin-bottom:4px">🚌 <span class="label-en">Bankura Gobindanagar Stand</span><span class="label-bn">বাঁকুড়া গোবিন্দনগর স্ট্যান্ড</span></div>
-        <div style="font-size:12.2px;line-height:1.45;color:var(--ink-dim,#6f6653)"><span class="label-en">Machantala pickups, Durgapur, Digha &amp; Mukutmanipur links.</span><span class="label-bn">মাচানতলা, দুর্গাপুর, দীঘা ও মুকুটমণিপুর রুট।</span></div>
+      <a class="hg-card" href="guides/bankura-gobindanagar-bus-stand-guide">
+        <div class="hg-title"><svg class="hg-ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg> <span class="label-en">Bankura Gobindanagar Stand</span><span class="label-bn">বাঁকুড়া গোবিন্দনগর স্ট্যান্ড</span></div>
+        <div class="hg-sub"><span class="label-en">Machantala pickups, Durgapur, Digha &amp; Mukutmanipur links.</span><span class="label-bn">মাচানতলা, দুর্গাপুর, দীঘা ও মুকুটমণিপুর রুট।</span></div>
       </a>
-      <a href="guides/durgapur-asansol-burdwan-gt-road-guide" style="display:block;background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.13));border-radius:14px;padding:13px 15px;text-decoration:none;color:inherit">
-        <div style="font-size:13.5px;font-weight:700;color:var(--ink,#211c16);margin-bottom:4px">🏭 <span class="label-en">Durgapur, Asansol &amp; Burdwan</span><span class="label-bn">দুর্গাপুর, আসানসোল ও বর্ধমান</span></div>
-        <div style="font-size:12.2px;line-height:1.45;color:var(--ink-dim,#6f6653)"><span class="label-en">City Centre vs Station, Nawabhat vs Alisha NH-19 bays.</span><span class="label-bn">সিটি সেন্টার ও নবাহাট–আলিশা স্ট্যান্ড গাইড।</span></div>
+      <a class="hg-card" href="guides/durgapur-asansol-burdwan-gt-road-guide">
+        <div class="hg-title"><svg class="hg-ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V9l7-4 7 4v12"/><path d="M9 21v-6h6v6"/></svg> <span class="label-en">Durgapur, Asansol &amp; Burdwan</span><span class="label-bn">দুর্গাপুর, আসানসোল ও বর্ধমান</span></div>
+        <div class="hg-sub"><span class="label-en">City Centre vs Station, Nawabhat vs Alisha NH-19 bays.</span><span class="label-bn">সিটি সেন্টার ও নবাহাট–আলিশা স্ট্যান্ড গাইড।</span></div>
       </a>
     </div>
   </section>`;
@@ -3138,22 +3184,30 @@ async function renderBus(el, id) {
   }
 
   function canonName(q) {
+    var qNorm = String(q || '').trim();
+    if (/[\u0980-\u09ff]/.test(qNorm) && typeof bnToEnVariants === 'function') {
+      var bnList = bnToEnVariants(qNorm);
+      if (bnList.length) qNorm = bnList[0];
+    }
+    var qSlug = slug(qNorm);
     var best = null;
-    Object.values(STOPS || {}).forEach(function (s) {
-      if (!best && slug(s.name) === slug(q)) best = s.name;
-    });
-    if (!best) {
-      Object.values(BUSES).forEach(function (b) {
-        if (!best) {
-          if (slug(b.origin) === slug(q)) best = b.origin;
-          else if (slug(b.destination) === slug(q)) best = b.destination;
-        }
+    if (qSlug) {
+      Object.values(STOPS || {}).forEach(function (s) {
+        if (!best && slug(s.name) === qSlug) best = s.name;
       });
+      if (!best) {
+        Object.values(BUSES).forEach(function (b) {
+          if (!best) {
+            if (slug(b.origin) === qSlug) best = b.origin;
+            else if (slug(b.destination) === qSlug) best = b.destination;
+          }
+        });
+      }
     }
     if (!best) {
       /* fuzzy tiers: prefix, then placeMatches (typos + aliases), so a
          misspelled query still gets the real place name in the title */
-      var t = String(q || '').toLowerCase();
+      var t = qNorm.toLowerCase();
       acNames().forEach(function (n) {
         if (!best) {
           if (n.toLowerCase().indexOf(t) === 0) best = n;
@@ -3243,13 +3297,25 @@ async function renderBus(el, id) {
   function acFind(q) {
     var t = (q || '').toLowerCase().trim();
     if (!t) return [];
+    var hasBn = /[\u0980-\u09ff]/.test(t);
+    var tComp = t.replace(/\s+/g, '');
+    var bnMap = (typeof window !== 'undefined' && window.BJLang && window.BJLang.places) ||
+      (typeof BN_PLACES !== 'undefined' ? BN_PLACES : {});
     var t1 = [], t2 = [], t3 = [];
     var names = acNames();
     for (var i = 0; i < names.length; i++) {
       var n = names[i], ln = n.toLowerCase();
-      if (ln.indexOf(t) === 0) t1.push(n);
-      else if (ln.indexOf(t) !== -1) t2.push(n);
-      else if (t.length >= 4 && placeMatches(n, t)) t3.push(n);
+      if (hasBn) {
+        var bLbl = String(bnMap[n] || '').toLowerCase();
+        var bComp = bLbl.replace(/\s+/g, '');
+        if (ln.indexOf(t) === 0 || (bLbl && (bLbl.indexOf(t) === 0 || bComp.indexOf(tComp) === 0))) t1.push(n);
+        else if (ln.indexOf(t) !== -1 || (bLbl && (bLbl.indexOf(t) !== -1 || bComp.indexOf(tComp) !== -1))) t2.push(n);
+        else if (tComp.length >= 2 && placeMatches(n, t)) t3.push(n);
+      } else {
+        if (ln.indexOf(t) === 0) t1.push(n);
+        else if (ln.indexOf(t) !== -1) t2.push(n);
+        else if (t.length >= 4 && placeMatches(n, t)) t3.push(n);
+      }
     }
     var rank = function (a, b) {
       var la = a.toLowerCase(), lb = b.toLowerCase();
@@ -3376,7 +3442,8 @@ async function renderBus(el, id) {
       var from = rawFrom.toLowerCase();
       var to = rawTo.toLowerCase();
       var stop = rawStop.toLowerCase();
-      var opq = (params.get('op') || '').toLowerCase().trim();
+      var opRaw = (params.get('op') || '').toLowerCase().trim();
+      var opq = opRaw ? opRaw.replace(/-/g, ' ') : '';
       var routeMode = !!(from && to);
 
       var all = (FULL_BUSES && Object.keys(FULL_BUSES).length >= Object.keys(BUSES).length) ? Object.values(FULL_BUSES) : ((typeof DATA !== 'undefined' && DATA && Array.isArray(DATA.buses)) ? DATA.buses : Object.values(BUSES));
@@ -3497,12 +3564,12 @@ async function renderBus(el, id) {
       if (opq) {
         rows = rows.filter(function (r) {
           var bb = r.b || {};
-          if (opq === 'volvo-ac' || opq === 'ac') {
+          if (opRaw === 'volvo-ac' || opq === 'volvo ac' || opq === 'ac') {
             var bt = (bb.bus_type || '').toUpperCase();
             return bt.indexOf('AC') > -1 && bt.indexOf('NON') === -1;
           }
-          var hay = ((bb.operator || '') + ' ' + (bb.bus_name || '') + ' ' + (bb.bus_type || '') + ' ' + (bb.source || '')).toLowerCase();
-          return hay.indexOf(opq) > -1;
+          var hay = ((bb.operator || '') + ' ' + (bb.bus_name || '') + ' ' + (bb.bus_type || '') + ' ' + (bb.source || '') + ' ' + (bb.id || '')).toLowerCase();
+          return hay.indexOf(opq) > -1 || (opRaw !== opq && hay.indexOf(opRaw) > -1);
         });
       }
       var now = minutesNow();
@@ -3579,7 +3646,7 @@ async function renderBus(el, id) {
         var MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
         var onw = d.getDate() + '-' + MN[d.getMonth()] + '-' + d.getFullYear();
         var u = 'https://www.redbus.in/bus-tickets/' + F[1] + '-to-' + T[1] + '?fromCityName=' + encodeURIComponent(F[0]) + '&toCityName=' + encodeURIComponent(T[0]) + '&onward=' + onw + '&srcCountry=IND&destCountry=IND';
-        return '<a class="rc-seat-btn" href="' + u + '" target="_blank" rel="noopener nofollow" onclick="event.stopPropagation()" title="Check seat availability on redBus">' + String.fromCharCode(127915) + ' <span class="label-en">Check Seat</span><span class="label-bn">' + '\u09b8\u09bf\u099f \u09a6\u09c7\u0996\u09c1\u09a8' + '</span></a>';
+        return '<a class="rc-seat-btn" href="' + u + '" target="_blank" rel="noopener nofollow" onclick="event.stopPropagation()" title="Check seat availability on redBus">' + icon('ticket') + ' <span class="label-en">Check Seat</span><span class="label-bn">' + '\u09b8\u09bf\u099f \u09a6\u09c7\u0996\u09c1\u09a8' + '</span></a>';
       }
       var opHtml = opq ? ('<p style="text-align:center;font-size:13px;margin:4px 0 12px"><span onclick="bjOpChipClear()" ' +
         'style="display:inline-flex;align-items:center;gap:8px;background:var(--amber-soft,#f6e7c6);border:1.5px solid var(--amber,#b8791f);border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer">' +

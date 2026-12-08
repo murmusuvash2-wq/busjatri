@@ -378,6 +378,7 @@ SHARED_CSS = (
     ".op-faq[open] summary::before{content:'–'}"
     ".op-faq .fa-body{padding:0 16px 14px 36px;font-size:13.5px;line-height:1.7;color:var(--ink-dim,#665)}"
     ".op-cta{display:inline-flex;gap:8px;align-items:center;background:var(--amber,#b8791f);color:#fffcf4;text-decoration:none;font-weight:800;border-radius:999px;padding:10px 18px;font-size:13.5px;margin-top:10px}"
+    ".bj-ac-i:hover,.bj-ac-i.on{background:var(--amber-soft,rgba(184,121,31,.14));color:var(--amber-ink,#6b4610)}"
     "</style>"
 )
 
@@ -449,19 +450,33 @@ def build_page(op, stems):
             places_list.append(nm)
         return places_set[nm]
 
+    include_stops = len(buses) <= 700
     lv_rows = []
     timed_n = 0
     for b in buses:
         dep = (b.get("departure_time") or "").strip()
         if dep:
             timed_n += 1
-        lv_rows.append([
+        row = [
             b.get("id", "") or "",
             b.get("bus_name", "") or "",
             p_idx(b.get("origin", "")),
             p_idx(b.get("destination", "")),
             dep,
-        ])
+        ]
+        if include_stops:
+            orig_l = (b.get("origin") or "").strip().lower()
+            dest_l = (b.get("destination") or "").strip().lower()
+            s_idx = []
+            for s in (b.get("stoppages") or []):
+                snm = (s.get("name") or "").strip()
+                if snm and snm.lower() not in (orig_l, dest_l):
+                    idx = p_idx(snm)
+                    if not s_idx or s_idx[-1] != idx:
+                        s_idx.append(idx)
+            if s_idx:
+                row.append(s_idx)
+        lv_rows.append(row)
 
     # Searchable autocomplete stop list: deduplicated origin+destination list (~3-6 KB max!)
     op_stops_sorted = sorted(p for p in places_list if p)
