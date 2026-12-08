@@ -3,6 +3,52 @@
 Permanent memory of all work done on this site. Read this before starting any new task.
 Newest entries first.
 
+## 2026-12-08 — Cloudflare Caching, Bundle Minification & Instant Home Board (`2757a1fb98`)
+- **What:**
+  - Extended `_headers` with cache rules for `/founder.webp` (`immutable`), `/img/*` (`max-age=2592000, stale-while-revalidate=604800`), `/sw.js` (`must-revalidate`), `/manifest.json`, `/sitemap*.xml`, and tightened `/data/*` (`max-age=1800, stale-while-revalidate=43200`).
+  - Extended `scripts/bump_asset_versions.py` to stamp content hashes (`?v=`) on `founder.webp` and `img/places/*.webp` references across HTML pages (updated 11 pages, 12 refs).
+  - Upgraded `scripts/build_bundles.py` with pure-Python CSS minification and ASI-safe state-machine JS minification (`app.bundle.css`: `82.4 KB -> 72.2 KB` / `15,023 B` Brotli; `app.bundle.js`: `258.8 KB -> 220.1 KB` / `60,615 B` Brotli).
+  - Updated `scripts/build_client_data.py` to include compact 5-hub `lv` schedules (`kolkata: 352`, `digha: 476`, `burdwan: 215`, `siliguri: 205`, `bankura: 963`) in `data/home-index.json`, and updated `app/components/ux-fixes.js` + `app/search/app.js` so `#lvBoard` renders 10 rows immediately from `home-index.json` while deferring the `2.55 MB` (`441 KB` Brotli) `app-index.json` fetch to 4s idle (skipped on `saveData`/2G) or instant user intent (`focusin`/`input`/`pointerdown`).
+  - Synced static counts (`5,887+` buses, `3,532+` routes, `6,198+` stops) in `index.html` and `about.html`, and bumped `sw.js` (`bj-shell-20261208g`).
+- **Verified:**
+  - `node scripts/test_search_flow.js`: 20 passed, 0 failed; `node scripts/render_test.js`: RENDER OK; `scripts/check_duplicate_titles.py`: 0 duplicates across 11,091 served pages; `scripts/check_content.py`: 0 problems; minified `js/app.bundle.js` VM test: 10 instant `#lvBoard` rows without fetching `app-index.json`.
+  - CI & Live: `Workers Builds: busjatri`, `Regenerate SEO Pages`, `Check duplicate page titles` all `completed (success)`; live CDN verified HTTP/2 200 and updated `Cache-Control` headers.
+- **Files:** `_headers`, `sw.js`, `index.html`, `about.html`, `app/search/app.js`, `app/components/ux-fixes.js`, `js/app.js`, `js/ux-fixes.js`, `js/app.bundle.js`, `css/app.bundle.css`, `data/home-index.json`, `scripts/build_bundles.py`, `scripts/build_client_data.py`, `scripts/bump_asset_versions.py`, `guides/*.html`.
+- **Next / Open:**
+  - Batch C: Homepage `.home-ops` Popular Operators & Services redesign + `kolkata-city-bus-timetable.html` layout parity.
+  - Monitor Cloudflare Workers `20,000` free static asset limit (`17,107 / 20,000` currently deployed; `data/bus-details/` 64-shard packing saves `~5,823` file slots whenever needed).
+
+---
+
+## 2026-12-08 — Search Bug Fixes (`Shyamoli`, Bengali Query/AC, Operator Stoppages) (`d1b2068bb3`)
+- **What:**
+  - Fixed `#/search?op=shyamoli-paribahan` returning `0` results (`app/search/stop-search-all.js` now normalizes hyphens to match all `178` Shyamoli Paribahan services).
+  - Fixed Bengali search & autocomplete bugs (`app/search/app.js`, `app/search/stop-search-all.js`): preserved `[\u0980-\u09ff]` in `placeMatchesCore`, guarded empty normalized strings so Bengali single-stop queries no longer match all `5,887` buses, added `bnRevMap()` / `bnToEnVariants()` via `BJLang.places`, guarded empty slugs in `canonName()`, and updated `acFind()` for Bengali lookups (`acFind("দীঘা")` suggests `Digha`).
+  - Upgraded `scripts/gen_operator_pages.py` & `app/components/op-board.js` with inline intermediate stoppage search (`sbstc`, `nbstc`, `shyamoli-paribahan`, `volvo-ac` + lazy `app-index.json` fallback for `wbtc`), Bengali query expansion, keyboard navigation (`ArrowDown`/`Up`/`Enter`/`Escape`), and clean `empty hr` guard.
+  - Replaced remaining homepage Back-render guide emojis in `app.js` with SVG cards matching `index.html` and replaced the `Check Seat` emoji in `stop-search-all.js` with SVG `icon('ticket')`.
+- **Verified:**
+  - Added 5 regression tests to `scripts/test_search_flow.js` (`20 passed, 0 failed`); verified SBSTC `Kolaghat -> Digha` (`46`), `কলকাতা -> দীঘা` (`44`); `Workers Builds: busjatri`, `regenerate`, `duplicate-titles` all `completed (success)`.
+- **Files:** `app/search/app.js`, `app/search/stop-search-all.js`, `app/components/op-board.js`, `css/style.css`, `scripts/gen_operator_pages.py`, `scripts/test_search_flow.js`, `bus-time-table/*-buses.html`, `js/*`, `css/app.bundle.css`, `sw.js`.
+
+---
+
+## 2026-12-08 — WebP Founder Portrait (`59cafe8cda`)
+- **What:** Converted uploaded portrait (`1086x1448` JPG) to `288x288` EXIF-stripped `founder.webp` (`18,484` bytes), updated `about.html` (`src="founder.webp?v=044d3818"`, `object-position:center 20%`), removed `founder.jpg`.
+- **Verified:** `Workers Builds: busjatri` & `duplicate-titles` `completed (success)`; live `/founder.webp` `HTTP/2 200` (`image/webp`).
+- **Files:** `founder.webp`, `about.html`, removed `founder.jpg`.
+
+---
+
+## 2026-12-08 — De-AI Polish, Geo Fixes, Guide Visuals & Footer Tagline (`ee66683014`)
+- **What:**
+  - Replaced footer tagline across `11,152` HTML pages (`"District-by-district bus timings, stoppages & routes across West Bengal"` / Bengali) via `scripts/components/footer.py` & `scripts/unify_footer.py`.
+  - Replaced page-wide emojis with inline SVGs (`scripts/components/icons.py`), humanized repetitive route/stop copy (`scripts/content/route_content.py`), expanded `BN_PLACES` (`75+` towns), fixed `[lat, lon]` list coord parsing in `scripts/geo/route_geo.py` (`58 Gate -> Bagnan` `96.4 km -> 26.5 km`), and added `img/places/*.webp` + SVG Corridor Schematic banners (`.g-visual`) across all `20` guides in `guides/`.
+  - Installed `31` global workflow skills (plus `tool-router` and `worklog-tracker` added in `~/.gemini/config/skills/`).
+- **Verified:** Live `Workers Builds: busjatri` & `duplicate-titles` `completed (success)` on `ee66683014` (`5,887` buses, `3,532` routes).
+- **Files:** `index.html`, `data/stop_coords.json`, `data/places/places.json`, `scripts/components/icons.py`, `scripts/components/footer.py`, `scripts/unify_footer.py`, `scripts/geo/route_geo.py`, `scripts/content/route_content.py`, `scripts/gen_*.py`, generated HTML.
+
+---
+
 ## 2026-10-20 — Discovery of New WB Portals (wbbus.in & wbbustime.com) & Master Ingestion of 161 New Buses
 - What: Researched and identified new West Bengal timetable portals, built polite scraping engines, and ingested 161 brand-new unique bus services with complete stoppage timetables:
   - **New Website Portals Discovered:**
