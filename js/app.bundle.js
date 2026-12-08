@@ -1178,7 +1178,31 @@ function renderHome(el) {
         <div class="place-cards">${placeCards}</div>
       </div>
     </div>
-  </div>`;
+  </div>
+  <section id="bjHomeGuides" class="home-guides" style="max-width:1160px;margin:18px auto 12px;padding:0 18px">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
+      <h2 style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber-ink,#6b4610);font-weight:700;margin:0">🧭 <span class="label-en">West Bengal Bus &amp; Stand Guides</span><span class="label-bn">বাস স্ট্যান্ড ও ভ্রমণ গাইড</span></h2>
+      <a href="guides/" style="font-size:12.5px;font-weight:700;color:var(--amber-ink,#6b4610);text-decoration:none;white-space:nowrap"><span class="label-en">All 8 Guides &rarr;</span><span class="label-bn">সব গাইড &rarr;</span></a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px">
+      <a href="guides/esplanade-babughat-bus-stand-guide" style="display:block;background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.13));border-radius:14px;padding:13px 15px;text-decoration:none;color:inherit">
+        <div style="font-size:13.5px;font-weight:700;color:var(--ink,#211c16);margin-bottom:4px">🏛️ <span class="label-en">Esplanade &amp; Babughat Stand</span><span class="label-bn">এসপ্ল্যানেড ও বাবুঘাট স্ট্যান্ড</span></div>
+        <div style="font-size:12.2px;line-height:1.45;color:var(--ink-dim,#6f6653)"><span class="label-en">Metro gates, SBSTC/NBSTC bays &amp; night boarding tips.</span><span class="label-bn">মেট্রো গেট, সরকারি বাস বে ও বোর্ডিং গাইড।</span></div>
+      </a>
+      <a href="guides/karunamoyee-salt-lake-bus-stand-guide" style="display:block;background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.13));border-radius:14px;padding:13px 15px;text-decoration:none;color:inherit">
+        <div style="font-size:13.5px;font-weight:700;color:var(--ink,#211c16);margin-bottom:4px">🚇 <span class="label-en">Karunamoyee (Salt Lake) Hub</span><span class="label-bn">করুণাময়ী (সল্টলেক) টার্মিনাস</span></div>
+        <div style="font-size:12.2px;line-height:1.45;color:var(--ink-dim,#6f6653)"><span class="label-en">Green Line Metro, Sector V &amp; Durgapur/Burdwan expresses.</span><span class="label-bn">গ্রিন লাইন মেট্রো ও দুর্গাপুর–বর্ধমান এক্সপ্রেস।</span></div>
+      </a>
+      <a href="guides/kolkata-to-digha-bus-travel-guide" style="display:block;background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.13));border-radius:14px;padding:13px 15px;text-decoration:none;color:inherit">
+        <div style="font-size:13.5px;font-weight:700;color:var(--ink,#211c16);margin-bottom:4px">🏖️ <span class="label-en">Kolkata to Digha Travel Guide</span><span class="label-bn">কলকাতা–দীঘা ভ্রমণ গাইড</span></div>
+        <div style="font-size:12.2px;line-height:1.45;color:var(--ink-dim,#6f6653)"><span class="label-en">Kolaghat halts, Mandarmani drops &amp; Sunday return tips.</span><span class="label-bn">কোলাঘাট বিরতি, মন্দারমণি ড্রপ ও ফেরার টিপস।</span></div>
+      </a>
+      <a href="guides/siliguri-tenzing-norgay-north-bengal-guide" style="display:block;background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.13));border-radius:14px;padding:13px 15px;text-decoration:none;color:inherit">
+        <div style="font-size:13.5px;font-weight:700;color:var(--ink,#211c16);margin-bottom:4px">⛰️ <span class="label-en">Siliguri TNCBT &amp; Hills Guide</span><span class="label-bn">শিলিগুড়ি TNCBT ও পাহাড় গাইড</span></div>
+        <div style="font-size:12.2px;line-height:1.45;color:var(--ink-dim,#6f6653)"><span class="label-en">NJP transfers, Dooars NH-17 &amp; Darjeeling hill buses.</span><span class="label-bn">এনজেপি সংযোগ, ডুয়ার্স ও দার্জিলিং রুট।</span></div>
+      </a>
+    </div>
+  </section>`;
   /* 2026-09-25: keep the already-painted static hero (from index.html)
      instead of re-rendering it - the identical re-paint after data
      arrives was becoming the LCP element in PSI. Nothing is injected:
@@ -1202,6 +1226,8 @@ function renderHome(el) {
     var keepOps = el.querySelector('[data-keep="1"]');
     var freshOps = tmp.querySelector('[data-keep="1"]');
     if (keepOps && freshOps) freshOps.remove();
+    var oldGuides = el.querySelector('#bjHomeGuides');
+    if (oldGuides) oldGuides.remove();
     var sib = keepHero.nextElementSibling;
     while (sib) { var nx2 = sib.nextElementSibling; if (sib.getAttribute && sib.getAttribute('data-keep') === '1') break; sib.remove(); sib = nx2; }
     while (tmp.firstChild) el.appendChild(tmp.firstChild);

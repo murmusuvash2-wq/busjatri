@@ -8,6 +8,11 @@ on:
     paths:
       - 'data/busjatri_data.json'
       - 'scripts/gen_seo_pages.py'
+      - 'scripts/gen_reverse_routes.py'
+      - 'scripts/gen_guides.py'
+      - 'scripts/build_city_route_pages.py'
+      - 'scripts/content/**'
+      - 'content/about-route/**'
       - 'scripts/finalize_pages.py'
       - 'scripts/add_faq.py'
       - 'scripts/polish_route_pages.py'

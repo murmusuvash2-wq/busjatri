@@ -179,10 +179,22 @@ def cstc_page(route, obj, others):
             (f'How many stops does route {route} have?', f'Route {route} has {len(stops0)} stops: {", ".join(stops0[:8])}.'),
             (f'How many {route} trips run per day?', f'About {total} trips per day across both directions.'),
             (f'Is route {route} a CSTC Kolkata city bus?', f'Yes — {route} is an official CSTC city route ({a0} ⇄ {b0}).')]
-    about = (f'<p>Route <b>{route}</b> is an official CSTC (Calcutta State Transport Corporation) Kolkata city bus route '
-             f'connecting <b>{esc(a0)}</b> and <b>{esc(b0)}</b> in both directions, with {total} scheduled trips per day and {len(stops0)} stoppages.</p>'
-             f'<p>Times are from the published West Bengal Transport Department / CSTC schedule. Timings can change — verify before travel. '
-             f'Spotted a change? <a href="../contact">Tell us</a>.</p>')
+    mid_stops = [s for s in stops0[1:-1] if s and s not in (a0, b0)]
+    key_mid = ', '.join(mid_stops[::max(1, len(mid_stops)//5)][:5]) if mid_stops else ', '.join(stops0[:5])
+    rc_u = route.upper()
+    if rc_u.startswith('VS') or 'AIRPORT' in (a0 + ' ' + b0).upper():
+        svc_note = f'Route <b>{esc(route)}</b> serves airport and express urban corridors with limited stops.'
+        guide_href, guide_lbl = '../guides/howrah-santragachi-airport-bus-guide', 'Howrah & Airport Bus Guide'
+    elif rc_u.startswith(('AC', 'E-')):
+        svc_note = f'Route <b>{esc(route)}</b> operates air-conditioned WBTC/CSTC city coaches across key Kolkata offices and residential hubs.'
+        guide_href, guide_lbl = '../guides/karunamoyee-salt-lake-bus-stand-guide', 'Salt Lake & Kolkata City Bus Guide'
+    else:
+        svc_note = f'Route <b>{esc(route)}</b> runs regular WBTC/CSTC city services linking <b>{esc(a0)}</b> and <b>{esc(b0)}</b>.'
+        guide_href, guide_lbl = '../guides/esplanade-babughat-bus-stand-guide', 'Kolkata Terminus & City Bus Guide'
+    about = (f'<p>{svc_note} Across both directions, <b>{total} scheduled trips/day</b> operate between <b>{esc(f12(first_all))}</b> and <b>{esc(f12(last_all))}</b> covering <b>{len(stops0)} stops</b>.</p>'
+             + (f'<p><b>Major intermediate stops:</b> {esc(key_mid)}.</p>' if key_mid else '')
+             + f'<p>Schedules reflect official West Bengal Transport Department / CSTC charts; traffic along central intersections may shift arrival times by 10–15 minutes. '
+             f'Read our <a href="{guide_href}">{guide_lbl}</a> or <a href="../contact">report a timing update</a>.</p>')
     jsonld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
     body += popular_html(others) + faq_html(faqs) + about_html(about)
@@ -217,8 +229,18 @@ def private_page(o, d, buses, others, robots=None, canon_slug=None):
             (f'What are the {o} to {d} bus timings?', f'Route {rn} runs as a daytime frequency service between {o} and {d} across {n} stops; confirm exact departure frequency at the local bus stand.'),
             (f'Is {rn} a Kolkata city bus?', f'Yes — {rn} is a Kolkata city bus route ({o} ⇄ {d}).'),
             (f'How many stops are on this route?', f'{n} stops are listed on this route.')]
-    about = (f'<p><b>{rn}</b> is a Kolkata city bus route between <b>{esc(o)}</b> and <b>{esc(d)}</b>, '
-             f'covering {n} stoppages. Intra-city buses operate on regular daytime frequency across these stops.</p>')
+    mid_stops = [s for s in stops[1:-1] if s and s.lower() not in (o.lower(), d.lower())]
+    key_mid = ', '.join(mid_stops[::max(1, len(mid_stops)//5)][:6]) if mid_stops else ', '.join(stops[:6])
+    bt_all = ' '.join((b.get('bus_type') or '') for b in buses).lower()
+    if 'ac' in bt_all and 'non' not in bt_all:
+        cat_txt = 'an air-conditioned (AC) Kolkata city corridor'
+    elif 'mini' in bt_all:
+        cat_txt = 'a Kolkata Mini Bus city corridor'
+    else:
+        cat_txt = 'a daily stage-carriage Kolkata city bus corridor'
+    about = (f'<p>Route <b>{esc(rn)}</b> ({esc(op)}) operates as {cat_txt} linking <b>{esc(o)}</b> and <b>{esc(d)}</b> across <b>{n} listed stoppages</b>.</p>'
+             + (f'<p><b>Key halts along the alignment:</b> {esc(key_mid)}.</p>' if key_mid else '')
+             + f'<p>Unlike long-distance reservation coaches, intra-city buses on <b>{esc(o)} ⇄ {esc(d)}</b> run to daytime interval frequency rather than fixed counter departure charts. Confirm fare and return timings at your boarding stop or explore our <a href="../guides/sbstc-nbstc-wbtc-bus-booking-guide">Kolkata &amp; WB Bus Guide</a>.</p>')
     jsonld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
     body += popular_html(others) + faq_html(faqs) + about_html(about)

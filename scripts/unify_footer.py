@@ -75,6 +75,7 @@ def is_canonical_footer(ft: str) -> bool:
         "footer-cols" in ft
         and "footer-brand" in ft
         and "kolkata-city-routes" in ft
+        and "guides/" in ft
         and "via/" in ft
         and "about#credits" in ft
     )
@@ -119,6 +120,7 @@ def main() -> int:
         sorted(ROOT.glob("*.html"))
         + sorted((ROOT / "bus-time-table").glob("*.html"))
         + sorted((ROOT / "via").glob("*.html"))
+        + sorted((ROOT / "guides").glob("*.html"))
     )
     stats = {}
     for p in files:

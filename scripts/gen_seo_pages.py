@@ -34,7 +34,7 @@ from scripts.geo.route_geo import (
     get_stop_coords,
     haversine_km,
 )
-from scripts.content.route_content import generate_about_route_html
+from scripts.content.route_content import generate_about_route_html, generate_via_guide_html
 
 
 DATA = "data/busjatri_data.json"
@@ -1513,7 +1513,7 @@ def generate_route_page(origin, destination, buses, robots=None):
 </section>"""
 
     about_route_section = generate_about_route_html(
-        d_origin, d_destination, buses, seq, fare_info=fare_info, dist_km=dist_km, dur_text=dur_text
+        d_origin, d_destination, sorted_buses, seq, fare_info=fare_info, dist_km=dist_km, dur_text=dur_text
     )
 
     govt_n = sum(1 for b in buses if any(k in ((b.get("bus_type") or "") + " " + (b.get("operator") or "")).lower() for k in ("gov", "sbstc", "nbstc", "wbtc", "cstc")))
@@ -1878,6 +1878,13 @@ def generate_via_page(origin, destination, via_stop, buses):
     body += '</div>'
     body += '<h2 style="font-size:1.35rem;margin:28px 0 12px"><span class="label-en">' + esc(origin) + ' to ' + esc(destination) + ' - via ' + esc(via_stop) + ' Timings</span><span class="label-bn">' + esc(bn_orig) + ' থেকে ' + esc(bn_dest) + ' (' + esc(via_bn) + ' হয়ে) সময়সূচী</span></h2>'
     body += '<div style="overflow-x:auto;border:1px solid var(--border);border-radius:12px"><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr style="background:var(--panel);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.5px"><th style="padding:10px 12px;text-align:left"><span class="label-en">Bus</span><span class="label-bn">বাস</span></th><th style="padding:10px 12px;text-align:left"><span class="label-en">Departure</span><span class="label-bn">ছাড়ার সময়</span></th><th style="padding:10px 12px;text-align:left"><span class="label-en">At ' + esc(via_stop) + '</span><span class="label-bn">' + esc(via_bn) + '-এ</span></th><th style="padding:10px 12px;text-align:left"><span class="label-en">Arrival</span><span class="label-bn">পৌঁছানোর সময়</span></th><th style="padding:10px 12px;text-align:center"><span class="label-en">Stops</span><span class="label-bn">স্টপ</span></th></tr></thead><tbody>' + trows + '</tbody></table></div>'
+    via_guide = generate_via_guide_html(
+        origin, destination, via_stop, rows,
+        via_first=_m2t(via_mins[0]) if via_mins else None,
+        via_last=_m2t(via_mins[-1]) if via_mins else None,
+        first=first, last=last,
+    )
+    body += via_guide
     body += '<h2 style="font-size:1.35rem;margin:36px 0 12px"><span class="label-en">FAQ</span><span class="label-bn">সাধারণ প্রশ্ন (FAQ)</span></h2>' + faq_html
     body += '<h2 style="font-size:1.35rem;margin:36px 0 12px"><span class="label-en">Related Routes</span><span class="label-bn">সম্পর্কিত রুট</span></h2><div style="background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden">' + related_links + '</div>'
     body += '</section>'

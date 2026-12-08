@@ -15,6 +15,7 @@ GROUPS = [
         ("All Bus Timetables",   "{p}bus-time-table/",     True),
         ("Bus Stops A–Z",        "{p}via/",                True),
         ("Kolkata City Routes",  "{p}kolkata-city-routes", True),
+        ("Travel Guides",        "{p}guides/",             True),
         ("Bus Contribution",     "{p}contribute",          True),
     ]),
     ("Company", [

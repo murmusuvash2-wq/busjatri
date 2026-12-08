@@ -127,7 +127,7 @@
     .about-route-dropdown summary::-webkit-details-marker{display:none}
     .about-route-dropdown[open] summary .ar-arrow{transform:rotate(180deg)}
   </style>
-  <details class="about-route-dropdown" style="border:1px solid var(--line,rgba(33,28,22,.15));border-radius:14px;background:var(--surface,#fffdf7);overflow:hidden;margin:10px 0">
+  <details class="about-route-dropdown" open style="border:1px solid var(--line,rgba(33,28,22,.15));border-radius:14px;background:var(--surface,#fffdf7);overflow:hidden;margin:10px 0">
     <summary style="padding:14px 18px;cursor:pointer;font-weight:700;font-size:14.5px;color:var(--ink,#211c16);display:flex;justify-content:space-between;align-items:center;list-style:none;-webkit-tap-highlight-color:transparent;user-select:none">
       <span style="display:flex;align-items:center;gap:8px">
         <span>ℹ️</span>
@@ -140,7 +140,7 @@
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px">
         <div style="background:rgba(184,121,31,.08);border:1px solid rgba(184,121,31,.18);padding:10px 12px;border-radius:10px">
           <div style="font-size:11px;color:var(--ink-dim,#665);text-transform:uppercase;font-weight:600">📏 <span class="label-en">Distance</span><span class="label-bn">দূরত্ব</span></div>
-          <div style="font-size:15px;font-weight:700;color:var(--ink,#222);margin-top:2px"><span class="label-en">Distance not listed</span><span class="label-bn">দূরত্ব নির্ধারিত নয়</span></div>
+          <div style="font-size:15px;font-weight:700;color:var(--ink,#222);margin-top:2px"><span class="label-en">Route distance varies</span><span class="label-bn">রুট ভেদে পরিবর্তিত</span></div>
         </div>
         <div style="background:rgba(184,121,31,.08);border:1px solid rgba(184,121,31,.18);padding:10px 12px;border-radius:10px">
           <div style="font-size:11px;color:var(--ink-dim,#665);text-transform:uppercase;font-weight:600">⏱ <span class="label-en">Travel Time</span><span class="label-bn">যাত্রার সময়</span></div>
@@ -148,7 +148,7 @@
         </div>
         <div style="background:rgba(184,121,31,.08);border:1px solid rgba(184,121,31,.18);padding:10px 12px;border-radius:10px">
           <div style="font-size:11px;color:var(--ink-dim,#665);text-transform:uppercase;font-weight:600">💰 <span class="label-en">Estimated Fare</span><span class="label-bn">আনুমানিক ভাড়া</span></div>
-          <div style="font-size:15px;font-weight:700;color:var(--ink,#222);margin-top:2px"><span class="label-en">Confirm at bus stand</span><span class="label-bn">কাউন্টারে নিশ্চিত করুন</span></div>
+          <div style="font-size:15px;font-weight:700;color:var(--ink,#222);margin-top:2px"><span class="label-en">Confirm at stand</span><span class="label-bn">কাউন্টারে নিশ্চিত করুন</span></div>
         </div>
         <div style="background:rgba(184,121,31,.08);border:1px solid rgba(184,121,31,.18);padding:10px 12px;border-radius:10px">
           <div style="font-size:11px;color:var(--ink-dim,#665);text-transform:uppercase;font-weight:600">🚌 <span class="label-en">Daily Buses</span><span class="label-bn">দৈনিক বাস</span></div>
@@ -157,29 +157,31 @@
       </div>
       <div style="font-size:14px;line-height:1.65;color:var(--ink-dim,#554)">
         <p style="margin:0 0 10px">
-          <span class="label-en">The bus journey from <strong>Kolkata (Taratala)</strong> to <strong>Achipur</strong> covers a road distance of roughly <strong>Distance not listed</strong> in approximately <strong>—</strong>. Stage carriage services operate along the direct West Bengal state highway corridor connecting Kolkata (Taratala) and Achipur, connecting local communities and regional transit hubs.</span>
-          <span class="label-bn"><strong>Kolkata (Taratala)</strong> থেকে <strong>Achipur</strong> বাসের সড়ক দূরত্ব প্রায় <strong>দূরত্ব নির্ধারিত নয়</strong> এবং পৌঁছাতে আনুমানিক <strong>—</strong> সময় লাগে। Kolkata (Taratala) ও Achipur-এর মধ্যে সংযোগকারী প্রধান স্টেট হাইওয়ে করিডোর ধরে বাস পরিষেবা চলাচল করে আঞ্চলিক যাত্রীদের নিয়মিত যাতায়াত নিশ্চিত করে।</span>
+          <span class="label-en">The <strong>Kolkata (Taratala) to Achipur bus timetable</strong> lists <strong>1 bus</strong> travelling via the West Bengal state highway network linking Kolkata (Taratala) and Achipur, varying by traffic and stoppage halts.</span>
+          <span class="label-bn"><strong>Kolkata (Taratala) থেকে Achipur বাস সময়সূচি</strong>-তে <strong>১টি বাস</strong> তালিকাভুক্ত আছে (Kolkata (Taratala) ও Achipur-এর সংযোগকারী রাজ্য সড়ক), যানজট ও স্টপেজ অনুযায়ী সময় পরিবর্তিত হয়।</span>
         </p>
         <p style="margin:0 0 10px">
-          <span class="label-en">This corridor is served predominantly by state transport services (WBTC) offering reliable point-to-point travel.</span>
-          <span class="label-bn">এই রুটে মূলত সরকারি পরিবহন সংস্থা (WBTC) বিশ্বস্ত বাস পরিষেবা পরিচালনা করে।</span>
+          <span class="label-en">Operations on this route are handled primarily by government transport corporation <strong>WBTC</strong> (1 listed service). Standard non-AC express and ordinary stage-carriage coaches form the fleet. Standard govt fares are roughly <strong>Confirm at stand</strong>.</span>
+          <span class="label-bn">এই রুটটি মূলত সরকারি পরিবহন সংস্থা <strong>WBTC</strong> (১টি বাস) পরিচালনা করে। মূলত নন-এসি এক্সপ্রেস ও সাধারণ লাইন বাস এই রুটে চলাচল করে। আনুমানিক ভাড়া প্রায় <strong>কাউন্টারে নিশ্চিত করুন</strong>।</span>
         </p>
         <p style="margin:0 0 10px">
-        <span class="label-en"><strong>Key Intermediate Stoppages:</strong> Major passenger halts along the corridor include Jingira Bazar, Mollar Gate, Dakghar, Nungi/Eden City, Budge Budge Hospital, Charial.</span>
-        <span class="label-bn"><strong>যাত্রাপথের প্রধান স্টপেজ:</strong> এই রুটের প্রধান প্রধান স্টপেজের মধ্যে রয়েছে Jingira Bazar, Mollar Gate, Dakghar, Nungi/Eden City, Budge Budge Hospital, Charial।</span>
+        <span class="label-en"><strong>Major Via Stoppages:</strong> Buses commonly halt at Jingira Bazar, Mollar Gate, Dakghar, Nungi/Eden City, Budge Budge Hospital, Charial en route to Achipur.</span>
+        <span class="label-bn"><strong>প্রধান মধ্যবর্তী স্টপেজ:</strong> যাত্রাপথে Jingira Bazar, Mollar Gate, Dakghar, Nungi/Eden City, Budge Budge Hospital, Charial হয়ে বাস Achipur পৌঁছায়।</span>
       </p>
+        
         <div style="background:var(--surface-2,#f6f0e2);border-left:3px solid var(--amber,#b8791f);padding:10px 14px;border-radius:0 8px 8px 0;margin-top:12px;font-size:13px">
           <strong>💡 <span class="label-en">Passenger Travel Tip:</span><span class="label-bn">যাত্রী পরামর্শ:</span></strong>
-          <span class="label-en">Departure timings may shift depending on seasonal traffic and passenger volume. Always verify return departures with conductors or at the terminal enquiry counter.</span>
-          <span class="label-bn">যাত্রীচাপ ও আবহাওয়ার কারণে বাসের সময়সূচীতে সামান্য পরিবর্তন হতে পারে। বাস স্ট্যান্ড বা কন্ডাক্টরের কাছ থেকে সঠিক সময় নিশ্চিত করে নেওয়া ভালো।</span>
+          <span class="label-en">Departure slots on local/frequency corridors can vary based on traffic and passenger demand. Confirm current counter or conductor timings at the stand before starting.</span>
+          <span class="label-bn">লোকাল বা ফ্রিকোয়েন্সি রুটে যাত্রীচাপ ও রাস্তার পরিস্থিতির ওপর নির্ভর করে বাস ছাড়ার সময় কিছুটা বদলাতে পারে; যাত্রার আগে স্ট্যান্ড কাউন্টারে নিশ্চিত হন।</span>
         </div>
+        
       </div>
     </div>
   </details>
 </section>
-<section class="related-routes" style="margin:26px 0 10px"><h2 style="font-size:1.05rem;margin:0 0 10px">Related routes &amp; operators — Kolkata (Taratala) to Achipur</h2><div class="via-chips"><a class="rel-chip" href="./bbd-bag-to-achipur">BBD Bag → Achipur</a><a class="rel-chip" href="./taratala-to-achipur">Taratala → Achipur</a><a class="rel-chip" href="./howrah-to-achipur">Howrah → Achipur</a></div></section><style>.bj-faq{margin:26px 0 6px}.bj-faq h2{font-size:1.12rem;margin:0 0 10px}.bj-faq details{border:1px solid var(--line,rgba(33,28,22,.13));border-radius:10px;margin:8px 0;background:var(--surface,#fffdf7)}.bj-faq summary{padding:10px 14px;cursor:pointer;font-weight:600;font-size:.92rem;list-style:none;color:var(--ink,#211c16)}.bj-faq summary::-webkit-details-marker{display:none}.bj-faq summary::after{content:"+";float:right;color:var(--amber,#b8791f);font-weight:700}.bj-faq details[open] summary::after{content:"\2013"}.bj-faq .bjfa{padding:0 14px 12px;color:var(--ink-dim,#6f6653);font-size:.88rem;line-height:1.55}</style>
+<style>.bj-faq{margin:26px 0 6px}.bj-faq h2{font-size:1.12rem;margin:0 0 10px}.bj-faq details{border:1px solid var(--line,rgba(33,28,22,.13));border-radius:10px;margin:8px 0;background:var(--surface,#fffdf7)}.bj-faq summary{padding:10px 14px;cursor:pointer;font-weight:600;font-size:.92rem;list-style:none;color:var(--ink,#211c16)}.bj-faq summary::-webkit-details-marker{display:none}.bj-faq summary::after{content:"+";float:right;color:var(--amber,#b8791f);font-weight:700}.bj-faq details[open] summary::after{content:"\2013"}.bj-faq .bjfa{padding:0 14px 12px;color:var(--ink-dim,#6f6653);font-size:.88rem;line-height:1.55}</style>
 <section class="bj-faq" aria-label="FAQ"><h2>Frequently Asked Questions — Kolkata (Taratala) to Achipur</h2><details class="faq-item"><summary>What is the bus timing from Kolkata (Taratala) to Achipur?</summary><div class="bjfa">Timings for this route are still being collected. Please check the timetable above for any listed services, or ask at the bus stand.</div></details><details class="faq-item"><summary>How many buses run from Kolkata (Taratala) to Achipur?</summary><div class="bjfa">1 bus services are listed on this route.</div></details><details class="faq-item"><summary>Which operators run buses on the Kolkata (Taratala) to Achipur route?</summary><div class="bjfa">Services include government operators such as WBTC S-61.</div></details><details class="faq-item"><summary>Which places does the Kolkata (Taratala) to Achipur bus pass through (via)?</summary><div class="bjfa">The main stoppages on the way are Mollar Gate, Dakghar, Nungi/Eden City, Budge Budge Hospital, Charial, Pujali CESC Plant.</div></details><details class="faq-item"><summary>What is the bus fare from Kolkata (Taratala) to Achipur?</summary><div class="bjfa">Fares for this route are not listed yet. West Bengal bus fares depend on distance and bus type — confirm the exact fare with the conductor or the bus stand counter.</div></details></section>
-</main>
+<section class="related-routes" style="margin:26px 0 10px"><h2 style="font-size:1.05rem;margin:0 0 10px">Related routes &amp; operators — Kolkata (Taratala) to Achipur</h2><div class="via-chips"><a class="rel-chip" href="./bbd-bag-to-achipur">BBD Bag → Achipur</a><a class="rel-chip" href="./taratala-to-achipur">Taratala → Achipur</a><a class="rel-chip" href="./howrah-to-achipur">Howrah → Achipur</a></div></section></main>
 <footer class="footer">
   <div class="container">
     <div class="footer-brand">
@@ -192,7 +194,7 @@
         <span class="label-bn">পশ্চিমবঙ্গ বাস সময়সূচি ও রুট গাইড</span>
       </p>
     </div>
-    <div class="footer-cols"><div class="fcol"><h4><span class="label-en">Explore</span><span class="label-bn">এক্সপ্লোর</span></h4><div class="fcol-links"><a href="../bus-time-table/"><span class="label-en">All Bus Timetables</span><span class="label-bn">সব বাস টাইমটেবিল</span></a> <a href="../via/"><span class="label-en">Bus Stops A–Z</span><span class="label-bn">সব বাস স্টপ</span></a> <a href="../kolkata-city-routes"><span class="label-en">Kolkata City Routes</span><span class="label-bn">কলকাতা সিটি রুট</span></a> <a href="../contribute"><span class="label-en">Bus Contribution</span><span class="label-bn">বাস তথ্য যোগ করুন</span></a></div></div><div class="fcol"><h4><span class="label-en">Company</span><span class="label-bn">কোম্পানি</span></h4><div class="fcol-links"><a href="../about"><span class="label-en">About Us</span><span class="label-bn">আমাদের সম্পর্কে</span></a> <a href="../contact"><span class="label-en">Contact Us</span><span class="label-bn">যোগাযোগ</span></a> <a href="../about#credits"><span class="label-en">Credits</span><span class="label-bn">কৃতজ্ঞতা</span></a></div></div><div class="fcol"><h4><span class="label-en">Legal</span><span class="label-bn">আইনি তথ্য</span></h4><div class="fcol-links"><a href="../privacy-policy"><span class="label-en">Privacy Policy</span><span class="label-bn">গোপনীয়তা নীতি</span></a> <a href="../disclaimer"><span class="label-en">Disclaimer</span><span class="label-bn">দাবিত্যাগ</span></a> <a href="../terms"><span class="label-en">Terms of Use</span><span class="label-bn">ব্যবহারের শর্তাবলী</span></a></div></div></div>
+    <div class="footer-cols"><div class="fcol"><h4><span class="label-en">Explore</span><span class="label-bn">এক্সপ্লোর</span></h4><div class="fcol-links"><a href="../bus-time-table/"><span class="label-en">All Bus Timetables</span><span class="label-bn">সব বাস টাইমটেবিল</span></a> <a href="../via/"><span class="label-en">Bus Stops A–Z</span><span class="label-bn">সব বাস স্টপ</span></a> <a href="../kolkata-city-routes"><span class="label-en">Kolkata City Routes</span><span class="label-bn">কলকাতা সিটি রুট</span></a> <a href="../guides/"><span class="label-en">Travel Guides</span><span class="label-bn">ভ্রমণ গাইড</span></a> <a href="../contribute"><span class="label-en">Bus Contribution</span><span class="label-bn">বাস তথ্য যোগ করুন</span></a></div></div><div class="fcol"><h4><span class="label-en">Company</span><span class="label-bn">কোম্পানি</span></h4><div class="fcol-links"><a href="../about"><span class="label-en">About Us</span><span class="label-bn">আমাদের সম্পর্কে</span></a> <a href="../contact"><span class="label-en">Contact Us</span><span class="label-bn">যোগাযোগ</span></a> <a href="../about#credits"><span class="label-en">Credits</span><span class="label-bn">কৃতজ্ঞতা</span></a></div></div><div class="fcol"><h4><span class="label-en">Legal</span><span class="label-bn">আইনি তথ্য</span></h4><div class="fcol-links"><a href="../privacy-policy"><span class="label-en">Privacy Policy</span><span class="label-bn">গোপনীয়তা নীতি</span></a> <a href="../disclaimer"><span class="label-en">Disclaimer</span><span class="label-bn">দাবিত্যাগ</span></a> <a href="../terms"><span class="label-en">Terms of Use</span><span class="label-bn">ব্যবহারের শর্তাবলী</span></a></div></div></div>
     <div class="footer-bottom">
       <p><strong>BusJatri</strong> — <span class="label-en">West Bengal Bus Timetable</span><span class="label-bn">পশ্চিমবঙ্গ বাস টাইমটেবিল</span><br>
       <span class="label-en">Not affiliated with any transport corporation</span><span class="label-bn">কোনও পরিবহন সংস্থার সঙ্গে অনুমোদিত সম্পর্ক নেই</span><br>

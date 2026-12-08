@@ -23,6 +23,9 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from scripts.content.route_content import generate_about_route_html
 BASE = "https://busjatri.in"
 TODAY = date.today().isoformat()
 
@@ -212,6 +215,20 @@ def main():
         items = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq)
         faq_visible = f'<div class="bj-faq"><h2>FAQs — {esc(dd)} to {esc(o)}</h2>{items}</div>'
 
+        rev_buses = []
+        rev_stops = []
+        for m, dep, arr, b in rows:
+            b_rev = {
+                "bus_name": b.get("bus_name"),
+                "operator": b.get("operator"),
+                "bus_type": b.get("bus_type"),
+                "departure_time": dep if dep and dep != "—" else "",
+                "is_government": b.get("is_government"),
+            }
+            rev_buses.append(b_rev)
+            if not rev_stops and b.get("stoppages"):
+                rev_stops = [s.get("name") for s in reversed(b.get("stoppages") or []) if s.get("name")]
+        about_rev = generate_about_route_html(dd, o, rev_buses, rev_stops)
         page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -261,6 +278,7 @@ def main():
 <section class="seo-section">
   <a class="rel-chip" href="{slug(o)}-to-{slug(dd)}.html">↩ {esc(o)} → {esc(dd)} (main service)</a>
 </section>
+{about_rev}
 {faq_visible}
 </main>
 {FOOTER}

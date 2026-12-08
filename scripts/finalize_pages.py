@@ -105,6 +105,9 @@ subprocess.run([sys.executable, str(ROOT / 'scripts' / 'add_related_links.py')],
 #     page with no H2. Idempotent. ---
 subprocess.run([sys.executable, str(ROOT / 'scripts' / 'patch_home_seo_20261009.py')], check=True)
 
+# --- Travel & Bus Stand Guides (/guides/ hub + 8 unique researched guides) ---
+subprocess.run([sys.executable, str(ROOT / 'scripts' / 'gen_guides.py')], check=True)
+
 # --- Keep headers, footers, cookie-consent, clean URLs and cache-busters synced ---
 def ensure_sitewide_polish():
     """Guarantee instant head dark-mode init, lang.js, og:image, and clean subdir links across all HTML pages."""
@@ -115,7 +118,7 @@ def ensure_sitewide_polish():
     )
     og_tag = '<meta property="og:image" content="https://busjatri.in/og-image.png">'
     patched = 0
-    files = list(ROOT.glob('*.html')) + list((ROOT / 'bus-time-table').glob('*.html')) + list((ROOT / 'via').glob('*.html'))
+    files = list(ROOT.glob('*.html')) + list((ROOT / 'bus-time-table').glob('*.html')) + list((ROOT / 'via').glob('*.html')) + list((ROOT / 'guides').glob('*.html'))
     for f in files:
         s = f.read_text(encoding='utf-8', errors='ignore')
         ns = s
