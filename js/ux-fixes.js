@@ -336,7 +336,26 @@
       var origins = lvGetOrigins();
       var now = minutesNow();
       var clockT = new Date().toLocaleTimeString('en-IN', { hour12: false, timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      var deps = bjDepsAt(slug(lvOrigin), 10);
+      var oSlug = slug(lvOrigin);
+      var hasFull = !!(typeof DATA !== 'undefined' && DATA && DATA.buses);
+      var deps = [];
+      if (hasFull) {
+        deps = bjDepsAt(oSlug, 10);
+      } else if (typeof DATA !== 'undefined' && DATA && DATA.lv && DATA.lv[oSlug]) {
+        var snArr = (typeof SN !== 'undefined' && SN) ? SN : [];
+        deps = DATA.lv[oSlug].map(function (r) {
+          var t = r[3], d = t - now;
+          if (d < -10) d += 1440;
+          var headNm = snArr[r[2]] || '';
+          var isDown = r[4] === 1;
+          return {
+            b: { id: r[0], bus_name: r[1], origin: isDown ? headNm : '', destination: isDown ? '' : headNm },
+            t: t,
+            diff: d,
+            dir: isDown ? 'down' : 'up'
+          };
+        }).sort(function (x, y) { return x.diff - y.diff; }).slice(0, 10);
+      }
       var rows = '';
       if (deps.length) {
         var nextIdx = -1;
@@ -361,6 +380,9 @@
             '<span class="ldst">→ ' + esc(pn(head)) + '</span>' +
             right + '</div>';
         }).join('');
+      } else if (!hasFull) {
+        rows = '<div class="lv-row"><span class="lnm">' + (LANG === 'bn' ? 'বাস সময়সূচি লোড হচ্ছে…' : 'Loading departures…') + '</span></div>';
+        if (typeof ensureFullData === 'function') ensureFullData().then(renderBoard).catch(function () {});
       } else {
         rows = '<div class="lv-row"><span class="lnm">' + (LANG === 'bn' ? 'সময়ের তথ্য নেই' : 'No timed departures listed') + '</span></div>';
       }

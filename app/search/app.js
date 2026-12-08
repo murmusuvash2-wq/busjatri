@@ -88,7 +88,7 @@ async function loadData() {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       home = await res.json();
     }
-    DATA = { meta: home.meta || {} };
+    DATA = { meta: home.meta || {}, lv: home.lv || null };
     SN = home.sn || [];
     TOP_ROUTES = home.top || [];
     BUSES = {}; ROUTES = {}; STOPS = {};
@@ -106,10 +106,14 @@ async function loadData() {
       kicked = true;
       ensureFullData().then(function () { renderBoard(); }).catch(function () {});
     };
-    if (typeof requestIdleCallback === 'function') {
-      requestIdleCallback(function () { setTimeout(kick, 250); }, { timeout: 1000 });
-    } else {
-      setTimeout(kick, 700);
+    var conn = navigator && navigator.connection;
+    var saveNet = !!(conn && (conn.saveData || /(^2g|slow-2g)/.test(conn.effectiveType || '')));
+    if (!saveNet) {
+      if (typeof requestIdleCallback === 'function') {
+        requestIdleCallback(function () { setTimeout(kick, 3500); }, { timeout: 4500 });
+      } else {
+        setTimeout(kick, 4000);
+      }
     }
     document.addEventListener('input', function () {
       if (DATA && DATA.buses) return;
@@ -121,7 +125,7 @@ async function loadData() {
     }, { passive: true, capture: true });
     document.addEventListener('pointerdown', function (ev) {
       if (DATA && DATA.buses) return;
-      if (ev.target && ev.target.closest && ev.target.closest('.search-box, .route-chips, .place-cards')) kick();
+      if (ev.target && ev.target.closest && ev.target.closest('.search-box, .route-chips, .place-cards, .lv-board, .lv-findbtn, .lv-tabs')) kick();
     }, { passive: true });
   } catch (e) {
     try {

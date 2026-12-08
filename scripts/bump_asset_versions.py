@@ -17,13 +17,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def hash_assets():
     h = {}
-    for pat in ("js/*.js", "css/*.css", "logo.png", "favicon.svg", "favicon.png", "apple-touch-icon.png"):
+    for pat in ("js/*.js", "css/*.css", "img/places/*.webp", "founder.webp", "logo.png", "favicon.svg", "favicon.png", "apple-touch-icon.png"):
         for f in glob.glob(os.path.join(ROOT, pat)):
-            h[os.path.basename(f)] = hashlib.sha1(open(f, "rb").read()).hexdigest()[:8]
+            rel = os.path.relpath(f, ROOT).replace(os.sep, "/")
+            h[rel] = hashlib.sha1(open(f, "rb").read()).hexdigest()[:8]
+            if "/" not in rel or rel.startswith(("js/", "css/")):
+                h[os.path.basename(f)] = h[rel]
     return h
 
-# (src|href= with optional / or ../) js|css|brand-icon with optional ?v=...
-REF = re.compile(r'((?:src|href)=["\'](?:/|\.\./)*)((?:(?:js|css)/[A-Za-z0-9_.\-]+\.(?:js|css)|(?:logo\.png|favicon\.svg|favicon\.png|apple-touch-icon\.png)))(?:\?v=[A-Za-z0-9_.\-]+)?')
+# (src|href= with optional / or ../) js|css|img/places/*.webp|founder.webp|brand-icon with optional ?v=...
+REF = re.compile(r'((?:src|href)=["\'](?:/|\.\./)*)((?:(?:js|css)/[A-Za-z0-9_.\-]+\.(?:js|css)|img/places/[A-Za-z0-9_.\-]+\.webp|(?:founder\.webp|logo\.png|favicon\.svg|favicon\.png|apple-touch-icon\.png)))(?:\?v=[A-Za-z0-9_.\-]+)?')
 
 def main():
     hashes = hash_assets()
@@ -37,8 +40,7 @@ def main():
         box = {"n": 0}
         def repl(m):
             prefix, rel = m.group(1), m.group(2)
-            base = os.path.basename(rel)
-            h = hashes.get(base)
+            h = hashes.get(rel) or hashes.get(os.path.basename(rel))
             if not h:
                 return m.group(0)
             new = "%s%s?v=%s" % (prefix, rel, h)

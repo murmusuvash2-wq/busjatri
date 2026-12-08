@@ -93,8 +93,58 @@ for _bus in source["buses"]:
     _d = tidy(_bus.get("destination"))
     if _o and _d and _o != _d:
         _pair[(_o, _d)] += 1
+
+def _slug(s):
+    import re as _re
+    return _re.sub(r"[^a-z0-9]+", "-", str(s or "").lower()).strip("-")
+
+LV_HUBS = ("kolkata", "digha", "burdwan", "siliguri", "bankura")
+_lv = {h: [] for h in LV_HUBS}
+_lv_seen = {h: set() for h in LV_HUBS}
+for b in search_buses:
+    bid = b.get("id", "")
+    bname = b.get("bus_name", "")
+    orig_nm = b.get("origin", "")
+    dest_nm = b.get("destination", "")
+    orig_slug = _slug(orig_nm)
+    sx = b.get("sx") or []
+    ux = b.get("ux") or []
+    dx = b.get("dx") or []
+    for h in LV_HUBS:
+        added_up = False
+        for k, ix in enumerate(sx):
+            if _slug(sn[ix]) != h:
+                continue
+            tu = ux[k] if k < len(ux) else 0
+            td = dx[k] if k < len(dx) else 0
+            if tu:
+                added_up = True
+                h_idx = stop_id(dest_nm)
+                dk = (tu, bname.lower().strip(), dest_nm.lower().strip(), 0)
+                if dk not in _lv_seen[h]:
+                    _lv_seen[h].add(dk)
+                    _lv[h].append([bid, bname, h_idx, tu])
+            if td:
+                h_idx = stop_id(orig_nm)
+                dk = (td, bname.lower().strip(), orig_nm.lower().strip(), 1)
+                if dk not in _lv_seen[h]:
+                    _lv_seen[h].add(dk)
+                    _lv[h].append([bid, bname, h_idx, td, 1])
+            break
+        if not added_up and orig_slug == h:
+            tu2 = t2m(b.get("departure_time"))
+            if tu2:
+                h_idx = stop_id(dest_nm)
+                dk = (tu2, bname.lower().strip(), dest_nm.lower().strip(), 0)
+                if dk not in _lv_seen[h]:
+                    _lv_seen[h].add(dk)
+                    _lv[h].append([bid, bname, h_idx, tu2])
+for h in LV_HUBS:
+    _lv[h].sort(key=lambda r: r[3])
+
 _home = {"meta": index["meta"], "sn": sn,
-         "top": [{"from": _o, "to": _d, "n": _c} for (_o, _d), _c in _pair.most_common(10)]}
+         "top": [{"from": _o, "to": _d, "n": _c} for (_o, _d), _c in _pair.most_common(10)],
+         "lv": _lv}
 (ROOT / "data" / "home-index.json").write_text(json.dumps(_home, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 lite = dict(index)
 lite["buses"] = [{k: v for k, v in b.items() if k not in ("sx", "ux", "dx")} for b in search_buses]

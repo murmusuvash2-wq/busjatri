@@ -8,6 +8,7 @@ static subpages and automated tests.
 Idempotent: only rewrites bundles when contents actually change.
 """
 import os
+import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -33,6 +34,204 @@ JS_FILES = [
     "cookie-consent.js",
 ]
 
+_REGEX_KW = frozenset((
+    "return", "typeof", "void", "delete", "throw", "case",
+    "in", "instanceof", "new", "else", "do", "await", "yield",
+))
+
+
+def minify_css(css):
+    """Strip CSS comments outside strings and collapse redundant whitespace."""
+    out = []
+    i, n = 0, len(css)
+    while i < n:
+        c = css[i]
+        if c in ('"', "'"):
+            q = c
+            j = i + 1
+            while j < n:
+                if css[j] == "\\":
+                    j += 2
+                    continue
+                if css[j] == q:
+                    j += 1
+                    break
+                j += 1
+            out.append(css[i:j])
+            i = j
+        elif c == "/" and i + 1 < n and css[i + 1] == "*":
+            end = css.find("*/", i + 2)
+            out.append(" ")
+            i = n if end == -1 else end + 2
+        else:
+            out.append(c)
+            i += 1
+    s = "".join(out)
+    s = re.sub(r"[ \t\r\n]+", " ", s)
+    s = re.sub(r" ?([{};:,>~]) ?", r"\1", s)
+    s = s.replace(";}", "}")
+    return s.strip()
+
+
+def _scan_js_expr(s, i, n, stop_brace=False):
+    """Lex JS code stripping comments safely while keeping line boundaries (ASI-safe)."""
+    out = []
+    brace_depth = 0
+    # Track what can legally precede a regex literal vs division `/`
+    can_regex = True
+    while i < n:
+        c = s[i]
+        if stop_brace and c == "}":
+            if brace_depth == 0:
+                return "".join(out), i + 1
+            brace_depth -= 1
+            out.append(c)
+            can_regex = False
+            i += 1
+            continue
+        if stop_brace and c == "{":
+            brace_depth += 1
+            out.append(c)
+            can_regex = True
+            i += 1
+            continue
+
+        # Single / Double quoted strings
+        if c in ('"', "'"):
+            q = c
+            j = i + 1
+            while j < n:
+                if s[j] == "\\":
+                    j += 2
+                    continue
+                if s[j] == q:
+                    j += 1
+                    break
+                j += 1
+            out.append(s[i:j])
+            can_regex = False
+            i = j
+            continue
+
+        # Template literal `...${expr}...`
+        if c == "`":
+            out.append("`")
+            i += 1
+            while i < n:
+                tc = s[i]
+                if tc == "\\":
+                    out.append(s[i : i + 2])
+                    i += 2
+                elif tc == "`":
+                    out.append("`")
+                    i += 1
+                    break
+                elif tc == "$" and i + 1 < n and s[i + 1] == "{":
+                    out.append("${")
+                    sub, i = _scan_js_expr(s, i + 2, n, stop_brace=True)
+                    out.append(sub)
+                    out.append("}")
+                else:
+                    out.append(tc)
+                    i += 1
+            can_regex = False
+            continue
+
+        # Comments or regex or division
+        if c == "/" and i + 1 < n:
+            nc = s[i + 1]
+            if nc == "/":
+                nl = s.find("\n", i + 2)
+                i = n if nl == -1 else nl
+                continue
+            if nc == "*":
+                end = s.find("*/", i + 2)
+                blk = s[i:n] if end == -1 else s[i : end + 2]
+                out.append("\n" if "\n" in blk else " ")
+                i = n if end == -1 else end + 2
+                continue
+            if can_regex:
+                j = i + 1
+                in_cls = False
+                while j < n:
+                    rc = s[j]
+                    if rc == "\\":
+                        j += 2
+                        continue
+                    if rc == "[":
+                        in_cls = True
+                    elif rc == "]" and in_cls:
+                        in_cls = False
+                    elif rc == "/" and not in_cls:
+                        j += 1
+                        while j < n and s[j].isalpha():
+                            j += 1
+                        break
+                    elif rc == "\n":
+                        break
+                    j += 1
+                out.append(s[i:j])
+                can_regex = False
+                i = j
+                continue
+
+        # Identifiers / keywords / numbers
+        if c.isalpha() or c in ("_", "$"):
+            j = i + 1
+            while j < n and (s[j].isalnum() or s[j] in ("_", "$")):
+                j += 1
+            tok = s[i:j]
+            out.append(tok)
+            can_regex = tok in _REGEX_KW
+            i = j
+            continue
+
+        if c.isdigit():
+            j = i + 1
+            while j < n and (s[j].isalnum() or s[j] in (".", "_")):
+                j += 1
+            out.append(s[i:j])
+            can_regex = False
+            i = j
+            continue
+
+        # Whitespace preserves `can_regex` cleanly (keep `\n`, collapse runs of spaces/tabs)
+        if c in (" ", "\t", "\r"):
+            j = i + 1
+            while j < n and s[j] in (" ", "\t", "\r"):
+                j += 1
+            # Keep a single space only when both neighbors might join tokens
+            if out and not out[-1].endswith((" ", "\n")):
+                out.append(" ")
+            i = j
+            continue
+
+        if c == "\n":
+            out.append("\n")
+            can_regex = True
+            i += 1
+            continue
+
+        # Operators / Punctuators
+        out.append(c)
+        if c in ("(", "[", "{", ",", ";", ":", "?", "=", "!", "~", "&", "|", "^", "<", ">", "*", "%", "/"):
+            can_regex = True
+        elif c in ("+", "-"):
+            # `++` / `--` postfix prevents regex, unary/binary `+` `-` allows it
+            prev = s[i - 1] if i > 0 else ""
+            can_regex = prev != c
+        else:
+            can_regex = False
+        i += 1
+    return "".join(out), i
+
+
+def minify_js(js):
+    """Strip comments and redundant indentation/blank lines without altering JS line structure (ASI-safe)."""
+    text, _ = _scan_js_expr(js, 0, len(js), stop_brace=False)
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    return "\n".join(lines)
+
 
 def _write_if_changed(path, text):
     data = text.encode("utf-8")
@@ -50,17 +249,17 @@ def main():
     for name in CSS_FILES:
         p = os.path.join(ROOT, "css", name)
         with open(p, encoding="utf-8") as fh:
-            css_parts.append(f"/* === {name} === */\n" + fh.read().strip())
+            css_parts.append(minify_css(fh.read()))
     css_bundle_path = os.path.join(ROOT, "css", "app.bundle.css")
-    css_changed = _write_if_changed(css_bundle_path, "\n\n".join(css_parts) + "\n")
+    css_changed = _write_if_changed(css_bundle_path, "\n".join(css_parts) + "\n")
 
     js_parts = []
     for name in JS_FILES:
         p = os.path.join(ROOT, "js", name)
         with open(p, encoding="utf-8") as fh:
-            js_parts.append(f"/* === {name} === */\n" + fh.read().strip())
+            js_parts.append(minify_js(fh.read()))
     js_bundle_path = os.path.join(ROOT, "js", "app.bundle.js")
-    js_changed = _write_if_changed(js_bundle_path, "\n;\n".join(js_parts) + "\n")
+    js_changed = _write_if_changed(js_bundle_path, ";\n".join(js_parts) + "\n")
 
     print(
         f"build_bundles: css={'updated' if css_changed else 'ok'} "
