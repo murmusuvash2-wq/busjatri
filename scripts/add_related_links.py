@@ -121,6 +121,9 @@ def build_block(origin, dest):
     place = f'buses-from-{slug(origin)}'
     if place in PAGES:
         chips.append(chip(f'./{place}', f'All buses from {origin}'))
+    dest_place = f'buses-from-{slug(dest)}'
+    if dest_place in PAGES and dest_place != place:
+        chips.append(chip(f'./{dest_place}', f'All buses from {dest}'))
     if not chips:
         return ''
     return (

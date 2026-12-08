@@ -31,6 +31,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen_route_v2 as v2
+from content.route_content import _pick_guide_link
 
 g = v2.g
 L = v2.L
@@ -1385,7 +1386,8 @@ def generate_stand_page_v2(stand):
         if first is not None:
             description += ", first {}, last {}".format(g.format_time(first), g.format_time(last))
         description += ". Popular routes, all destinations and FAQs on {}.".format(g.SITE_NAME)
-    description = description[:300]
+    if len(description) > 155:
+        description = description[:155].rsplit(" ", 1)[0].rstrip(" ,;:-") + "."
     _urlname = filename[:-5] if filename.endswith(".html") else filename
     canonical = "{}/bus-time-table/{}".format(g.BASE, _urlname)
 
@@ -1427,6 +1429,17 @@ def generate_stand_page_v2(stand):
     faq_html += "".join('<details class="faq only-bn"><summary>📌 {}</summary><p>{}</p></details>'.format(q, a) for q, a in bn)
     faq_section = '<div class="sec"><h3>' + L("FAQ", "প্রশ্নোত্তর") + '</h3></div>' + faq_html
 
+    guide_link = _pick_guide_link(stand, stand)
+    guide_pill = ""
+    if guide_link:
+        g_href, g_en, g_bn = guide_link
+        guide_pill = (
+            '<div style="margin-top:12px">'
+            '<a href="' + g.esc(g_href) + '" style="display:inline-flex;align-items:center;gap:6px;padding:7px 13px;'
+            'border-radius:999px;background:var(--amber-soft,#f6e7c6);color:var(--amber-ink,#6b4610);'
+            'font-weight:700;font-size:12.5px;text-decoration:none">'
+            '🧭 ' + L(g.esc(g_en) + " &rarr;", g.esc(g_bn) + " &rarr;") + '</a></div>'
+        )
     guide_section = _guide_section(g.slug(stand), disp)
 
     body = """{header}
@@ -1436,6 +1449,7 @@ def generate_stand_page_v2(stand):
   <h1>{disp}</h1>
   <div class="hbn">{bn} — ছাড়ার সময়সূচি</div>
   <div class="chips">{chips}</div>
+  {guide_pill}
 </div>
 {popular}
 {allsec}
@@ -1451,7 +1465,7 @@ def generate_stand_page_v2(stand):
                          home=L("Home", "হোম"), btt=L("Bus Timetable", "বাস টাইম টেবিল"),
                          disp=g.esc(disp), bn=g.esc(v2.bnplace(stand)), chips=chips,
                          popular=popular_section, allsec=all_section, note=note,
-                         guide=guide_section, faq=faq_section,
+                         guide=guide_section, guide_pill=guide_pill, faq=faq_section,
                          n=count, d=len(dest_groups), js=JS)
 
     schema = (g.faq_schema(en + bn) + "\n"

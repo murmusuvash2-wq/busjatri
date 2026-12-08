@@ -34,7 +34,7 @@ from scripts.geo.route_geo import (
     get_stop_coords,
     haversine_km,
 )
-from scripts.content.route_content import generate_about_route_html, generate_via_guide_html
+from scripts.content.route_content import generate_about_route_html, generate_via_guide_html, _pick_guide_link
 
 
 DATA = "data/busjatri_data.json"
@@ -1400,7 +1400,7 @@ def generate_route_page(origin, destination, buses, robots=None):
     hero = f"""<div class="crumbs"><a href="../"><span class="label-en">Home</span><span class="label-bn">হোম</span></a> › <a href="./"><span class="label-en">Bus Timetable</span><span class="label-bn">বাস সময়সূচী</span></a> › <span><span class="label-en">{esc(d_origin)} → {esc(d_destination)}</span><span class="label-bn">{esc(bn_orig)} → {esc(bn_dest)}</span></span></div>
 <div class="seo-hero">
   <h1><span class="label-en">{esc(d_origin)} <span class="arr">→</span> {esc(d_destination)}</span><span class="label-bn">{esc(bn_orig)} <span class="arr">→</span> {esc(bn_dest)}</span></h1>
-  <p class="bn-sub"><span class="label-en">{esc(d_origin)} to {esc(d_destination)} bus timings, first &amp; last bus</span><span class="label-bn">{esc(route_bn)} বাসের সময়সূচী ও সমস্ত স্টপেজ</span></p>
+  <p class="bn-sub"><span class="label-en">{esc(d_origin)} to {esc(d_destination)} bus timings, fare, stops &amp; first/last bus</span><span class="label-bn">{esc(route_bn)} বাসের সময়সূচী, ভাড়া ও সমস্ত স্টপেজ</span></p>
   <div class="stat-chips">
     {schips_html}
   </div>
@@ -1562,7 +1562,7 @@ def generate_place_page(place, buses):
         and clean_text(bus.get("destination")) != "—"
     )
 
-    top_destinations = destinations.most_common(15)
+    top_destinations = destinations.most_common(24)
 
     filename = f"buses-from-{slug(place)}.html"
 
@@ -1608,10 +1608,27 @@ def generate_place_page(place, buses):
 """
         ]
 
-    dest_spans = [
-        f'<span class="label-en">{esc(destination)} ({number})</span><span class="label-bn">{esc(bn_place(destination))} ({bn_num(number)})</span>'
-        for destination, number in destinations.most_common()
-    ]
+    guide_link = _pick_guide_link(place, place)
+    guide_box = ""
+    if guide_link:
+        g_href, g_en, g_bn = guide_link
+        guide_box = (
+            '<div style="margin:14px 0 4px">'
+            f'<a href="{esc(g_href)}" style="display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;'
+            'background:var(--amber-soft,#f6e7c6);color:var(--amber-ink,#6b4610);font-weight:700;font-size:13px;text-decoration:none">'
+            f'🧭 <span class="label-en">{esc(g_en)} &rarr;</span><span class="label-bn">{esc(g_bn)} &rarr;</span></a></div>'
+        )
+
+    dest_spans = []
+    for destination, number in destinations.most_common():
+        r_key = (place, destination)
+        lbl = f'<span class="label-en">{esc(destination)} ({number})</span><span class="label-bn">{esc(bn_place(destination))} ({bn_num(number)})</span>'
+        if r_key in route_meta:
+            rf = f"{slug(place)}-to-{slug(destination)}.html"
+            rel_attr = ' rel="nofollow"' if number <= 1 else ''
+            dest_spans.append(f'<a href="{rf}"{rel_attr} style="color:var(--amber-ink,#6b4610);text-decoration:underline;text-underline-offset:2px">{lbl}</a>')
+        else:
+            dest_spans.append(lbl)
 
     body = f"""
 <section class="op-hero">
@@ -1646,6 +1663,7 @@ def generate_place_page(place, buses):
     <span class="label-en">Explore listed bus services departing from {esc(place)}, including destinations, operators and available timetable information.</span>
     <span class="label-bn">{esc(bengali)} থেকে সমস্ত বাস পরিষেবা, গন্তব্য, অপারেটর ও উপলব্ধ সময়সূচী দেখুন।</span>
   </p>
+  {guide_box}
 
 </section>
 
