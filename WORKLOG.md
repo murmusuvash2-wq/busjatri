@@ -3,6 +3,21 @@
 Permanent memory of all work done on this site. Read this before starting any new task.
 Newest entries first.
 
+## 2026-12-09 — Visual Upgrade: 13 WebP Posters, 20/20 Guides, 6 Operator Hubs, Route Corridor Visuals & Custom SVG Badges (`d14059ea83`)
+- **What:**
+  - **13 New Cohesive `480×270` WebP Posters (`img/places/`, `img/ops/`):** Generated `9` missing Bengal regional hub posters (`durgapur.webp`, `howrah.webp`, `karunamoyee.webp`, `airport-newtown.webp`, `barasat.webp`, `berhampore.webp`, `malda.webp`, `cooch-behar.webp`, `arambagh.webp`) and `4` operator posters (`sbstc.webp`, `wbtc.webp`, `nbstc.webp`, `kolkata-city.webp`) in the existing vintage flat-vector amber/ochre/teal style, compressed via `cwebp -resize 480 270 -q 82` (`17–37 KB` each). *(Shyamoli & Volvo AC hero showcases cleanly reuse `places/durgapur.webp` and `places/airport-newtown.webp` after hitting image-gen quota limit.)*
+  - **Homepage Popular Operators SVG Badges (`index.html`, `app/search/app.js`, `css/extras.css`):** Replaced repeated temple icon across SBSTC/WBTC/NBSTC with `6` distinct color-coded SVG vector emblems (`.hop-sbstc`, `.hop-wbtc`, `.hop-nbstc`, `.hop-city`, `.hop-pvt`, `.hop-ac`, dark-mode tuned, `0` extra bitmap requests).
+  - **20/20 Travel Guides (`scripts/gen_guides.py`):** Mapped all `20` guides to WebP visuals (`0` remaining `NO_PHOTO`), added lazy-loaded `16:9` thumbnails (`.g-card-thumb`) on `/guides/` index, and set guide-specific `og:image` / `twitter:image`.
+  - **All `6` Operator & Kolkata City Hub Pages (`scripts/gen_operator_pages.py`, `kolkata-city-bus-timetable.html`):** Added responsive `.hero-split` `.hero-poster` artwork + operator-specific `og:image` across `sbstc-buses`, `wbtc-buses`, `nbstc-buses`, `shyamoli-paribahan-buses`, `volvo-ac-buses`, and `kolkata-city-bus-timetable`.
+  - **Route Corridor Visuals (`scripts/gen_seo_pages.py`):** Added `.bj-route-visual` (lazy-loaded destination/origin matched hub WebP + inline Origin → Via → Destination SVG schematic) below the bus list on route pages + matched `og:image` across **`3,046 / 7,084`** `*-to-*.html` route pages with `0` extra per-route image files (`12,333 / 20,000` CF asset ceiling). Bumped `sw.js` (`bj-shell-20261209d` / `bj-data-20261209d`).
+- **Verified:**
+  - `node scripts/test_search_flow.js`: `26 passed, 0 failed`; `node scripts/render_test.js`: `RENDER OK`; `check_duplicate_titles.py` (`11,775` served pages): `0` duplicates; `check_content.py`: `0 problem(s)`.
+  - Verified `Guides NO_PHOTO: 0`, `Guides broken imgs: 0`, all `6/6` operator/Kolkata hub hero posters present on disk, `Route pages with hub photo: 3046 / 7084`, deployable CF assets: `12,333 / 20,000`.
+  - CI & Live (`d14059ea83`): `Workers Builds: busjatri` & `duplicate-titles` `completed -> success`; live CDN returned `200 OK` with expected markers on `/`, `/img/places/durgapur.webp`, `/img/ops/sbstc.webp`, `/img/ops/kolkata-city.webp`, `/guides/durgapur-asansol-burdwan-gt-road-guide`, `/bus-time-table/sbstc-buses`, `/kolkata-city-bus-timetable`, and `/bus-time-table/raniganj-to-asansol`.
+- **Files:** `img/places/{airport-newtown,arambagh,barasat,berhampore,cooch-behar,durgapur,howrah,karunamoyee,malda}.webp`, `img/ops/{kolkata-city,nbstc,sbstc,wbtc}.webp`, `index.html`, `app/search/app.js`, `js/app.js`, `js/app.bundle.js`, `css/extras.css`, `css/app.bundle.css`, `kolkata-city-bus-timetable.html`, `scripts/{gen_guides,gen_operator_pages,gen_seo_pages}.py`, `sw.js`, `guides/*.html`, `bus-time-table/*.html`, `sitemap*.xml`.
+
+---
+
 ## 2026-12-09 — Database & Search Result Deduplication (`8a11dc9d2d`)
 - **What:**
   - **Master Database Cleanup (`scripts/dedup_buses.py` → `data/busjatri_data.json`):** Reduced `5,887` → `5,591` buses (`-296` exact duplicates) across 4 idempotent passes while preserving distinct trips, AC/Non-AC variants, and numbered govt routes (`WBTC AC-5` / `AC-6`):
