@@ -1359,7 +1359,9 @@ def bus_card(bus):
         badge = '<span class="badge badge-priv"><span class="label-en">Private</span><span class="label-bn">বেসরকারি</span></span>'
     op_line = esc(name)
     if operator:
-        op_line += f' · {esc(operator)}'
+        nl, ol = name.lower().strip(), operator.lower().strip()
+        if ol not in nl and nl not in ol:
+            op_line += f' · {esc(operator)}'
     clock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
     if dep == "—":
         _src = (bus.get("source") or "").lower()
@@ -1378,7 +1380,9 @@ def bus_card(bus):
         meta_bits.append(f'{svg_icon("clock", 12)} ~<span class="label-en">{esc(dur_text)}</span><span class="label-bn">{bn_duration(dur_text)}</span>')
     meta_bits.append(f'{svg_icon("map-pin", 12)} <span class="label-en">{stops or 0} stops</span><span class="label-bn">{bn_num(stops or 0)}টি স্টপ</span>')
     if bus.get("_segment") and bus.get("_orig_origin"):
-        meta_bits.append(f'<span class="bj-thru-tag"><span class="label-en">Via bus (from {esc(bus["_orig_origin"])})</span><span class="label-bn">ভায়া বাস ({esc(bn_place(bus["_orig_origin"]))} থেকে)</span></span>')
+        _orig_clean = re.sub(r"\s*\(([^)]+)\)", r" \1", str(bus["_orig_origin"])).strip()
+        _bn_orig_clean = re.sub(r"\s*\(([^)]+)\)", r" \1", str(bn_place(bus["_orig_origin"]))).strip()
+        meta_bits.append(f'<span class="bj-thru-tag"><span class="label-en">Via · from {esc(_orig_clean)}</span><span class="label-bn">ভায়া · {esc(_bn_orig_clean)} থেকে</span></span>')
     link = ""
     row_attr = ""
     if bid:
@@ -2203,7 +2207,7 @@ for origin, destination in route_meta:
 
 _total_places = len(by_origin)
 _total_routes = len(route_meta)
-_total_buses = sum(len(v) for v in route_meta.values())
+_total_buses = len(BUSES)
 
 
 # Popular: top 16 by total buses
@@ -2291,30 +2295,38 @@ _quick_html = "".join(
 )
 
 
-# FAQ
+# FAQ (bilingual EN/BN)
 _faqs = [
     (
         "How many bus routes are listed on BusJatri?",
-        f"The timetable covers {_total_routes:,} bus routes connecting {_total_places} places across West Bengal, with {_total_buses:,} daily bus services listed.",
+        f"The timetable covers {_total_routes:,} bus routes connecting {_total_places} places across West Bengal, with {_total_buses:,} listed bus services.",
+        "BusJatri-তে মোট কতগুলো বাস ও রুট আছে?",
+        f"টাইমটেবিলে পশ্চিমবঙ্গের {_total_places}টি স্থানের {_total_routes:,}টি রুট জুড়ে মোট {bn_num(_total_buses)}টি বাস পরিষেবা তালিকাভুক্ত আছে।",
     ),
     (
         "How do I find a bus time table on this page?",
-        "Use the search box to type a place name (e.g. Esplanade, Digha). Matching places and routes appear instantly. You can also browse places alphabetically with the A-Z index.",
+        "Type a city (e.g. Esplanade, Digha) or a route like 'Raniganj to Asansol' in the search box above, or browse alphabetically with the A-Z index.",
+        "এই পাতায় কীভাবে বাসের সময়সূচি খুঁজব?",
+        "উপরের সার্চ বক্সে স্থানের নাম (যেমন: এসপ্ল্যানেড, দীঘা) অথবা 'Raniganj to Asansol' লিখুন, কিংবা নিচের A–Z তালিকা দেখুন।",
     ),
     (
         "Which places have the most bus connections?",
-        "Esplanade, Howrah Station, Digha, Kolkata and Karunamoyee are the busiest starting points, with the widest choice of long-distance and local buses.",
+        "Esplanade, Howrah Station, Digha, Kolkata, Durgapur and Karunamoyee are the busiest hubs with the widest long-distance and express coverage.",
+        "কোন কোন জায়গা থেকে সবচেয়ে বেশি বাস চলে?",
+        "এসপ্ল্যানেড, হাওড়া স্টেশন, দীঘা, কলকাতা, দুর্গাপুর ও করুণাময়ী থেকে সবচেয়ে বেশি রুটের বাস ছাড়ে।",
     ),
     (
         "Are the bus timings updated?",
         "Timetable data is refreshed regularly from published SBSTC, WBTC, NBSTC and private operator schedules. Always confirm the current departure at the bus stand.",
+        "বাসের সময়সূচি কি নিয়মিত আপডেট হয়?",
+        "SBSTC, WBTC, NBSTC ও বেসরকারি বাসের প্রকাশিত সময়সূচি নিয়মিত হালনাগাদ করা হয়। তবে যাত্রার আগে স্ট্যান্ডে যাচাই করে নিন।",
     ),
 ]
 _faq_html = "\n".join(
     f'<div class="faq-item" style="--i:{i}" onclick="this.classList.toggle(\'open\')">'
-    f'<div class="faq-q">{esc(q)}<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>'
-    f'<div class="faq-a"><p>{esc(a)}</p></div></div>'
-    for i, (q, a) in enumerate(_faqs)
+    f'<div class="faq-q"><span><span class="label-en">{esc(q_en)}</span><span class="label-bn">{esc(q_bn)}</span></span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div>'
+    f'<div class="faq-a"><p><span class="label-en">{esc(a_en)}</span><span class="label-bn">{esc(a_bn)}</span></p></div></div>'
+    for i, (q_en, a_en, q_bn, a_bn) in enumerate(_faqs)
 )
 
 
@@ -2424,46 +2436,74 @@ function togglePlace(head,e){
   if(!inner.children.length){
     var routes=BTT[place]||[];
     inner.innerHTML=routes.map(function(r,ci){
-      var href=slug(place)+'-to-'+slug(r[0])+'.html';
+      var href=slug(place)+'-to-'+slug(r[0]);
       return '<a class="route-chip" style="--i:'+ci+'" href="'+href+'"><span class="arr">\\u2192</span><span class="to">'+r[0]+'</span><span class="n">'+r[1]+((r[1]===1)?' bus':' buses')+'</span></a>';
-    }).join("")||'<div class="pr-empty">No routes</div>';
+    }).join("")||'<div class="pr-empty"><span class="label-en">No routes</span><span class="label-bn">কোনো রুট নেই</span></div>';
   }
   row.classList.toggle("open");
 }
+var __bttTimer=null;
 function qsearch(q){
-  document.getElementById("q").value=q;doSearch();
+  document.getElementById("q").value=q;doSearchNow();
   var t=document.getElementById("routeMatchesSec");
   if(t&&t.style.display!=="none")t.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function doSearch(){
-  var q=document.getElementById("q").value.trim().toLowerCase();
+  if(__bttTimer)clearTimeout(__bttTimer);
+  __bttTimer=setTimeout(doSearchNow,90);
+}
+function doSearchNow(){
+  var qRaw=document.getElementById("q").value.trim(),q=qRaw.toLowerCase();
+  var isBn=document.body.classList.contains("lang-bn");
   var info=document.getElementById("resultInfo"),empty=document.getElementById("emptyState");
   var rm=document.getElementById("routeMatchesSec"),rmc=document.getElementById("rmChips");
   var pop=document.getElementById("popSection");
-  document.querySelectorAll(".letter-group").forEach(function(g){g.style.display="";g.classList.add("in")});
-  document.querySelectorAll(".place-row").forEach(function(r){r.style.display="";r.classList.remove("open")});
-  if(!q){info.style.display="none";empty.style.display="none";rm.style.display="none";pop.style.display="";return}
+  var groups=document.querySelectorAll(".letter-group");
+  if(!q){
+    groups.forEach(function(g){g.style.display="";g.classList.add("in");g.querySelectorAll(".place-row").forEach(function(r){r.style.display="";r.classList.remove("open")});});
+    info.style.display="none";empty.style.display="none";rm.style.display="none";pop.style.display="";
+    return;
+  }
   pop.style.display="none";
+  var twoPart=q.match(/^(.+?)\\s+(?:to|->|-)\\s+(.+)$/i);
+  var p1=twoPart?twoPart[1].trim():"",p2=twoPart?twoPart[2].trim():"";
   var shown=0,routeChips=[];
-  document.querySelectorAll(".letter-group").forEach(function(g){
+  groups.forEach(function(g){
     var any=false;
     g.querySelectorAll(".place-row").forEach(function(r){
-      var n=r.getAttribute("data-place"),hit=n.toLowerCase().indexOf(q)>=0;
-      if(hit){any=true;shown++;r.style.display=""}else r.style.display="none";
+      var n=r.getAttribute("data-place"),nl=n.toLowerCase();
       var rs=BTT[n]||[];
+      if(twoPart){
+        var oHit=nl.indexOf(p1)>=0,oRev=nl.indexOf(p2)>=0;
+        var rowHit=false;
+        if(oHit||oRev){
+          rs.forEach(function(rt){
+            var dl=rt[0].toLowerCase();
+            if(((oHit&&dl.indexOf(p2)>=0)||(oRev&&dl.indexOf(p1)>=0))&&routeChips.length<30){
+              rowHit=true;
+              var href=slug(n)+'-to-'+slug(rt[0]);
+              routeChips.push('<a class="rm-chip" href="'+href+'">'+n+' <span class="arr">\\u2192</span> '+rt[0]+' <span class="n">'+rt[1]+((rt[1]===1)?' bus':' buses')+'</span></a>');
+            }
+          });
+        }
+        if(rowHit){any=true;shown++;r.style.display="";}else{r.style.display="none";}
+        return;
+      }
+      var hit=nl.indexOf(q)>=0;
+      if(hit){any=true;shown++;r.style.display=""}else r.style.display="none";
       rs.forEach(function(rt){
         if(rt[0].toLowerCase().indexOf(q)>=0&&routeChips.length<24){
-          var href=slug(n)+'-to-'+slug(rt[0])+'.html';
+          var href=slug(n)+'-to-'+slug(rt[0]);
           routeChips.push('<a class="rm-chip" href="'+href+'">'+n+' <span class="arr">\\u2192</span> '+rt[0]+' <span class="n">'+rt[1]+((rt[1]===1)?' bus':' buses')+'</span></a>');
         }
       });
     });
     g.style.display=any?"":"none";
-    if(any)g.classList.add("in");
+    if(any){g.classList.add("in");if(twoPart||shown<=20)g.open=true;}
   });
   rmc.innerHTML=routeChips.join("");
   rm.style.display=routeChips.length?"":"none";
-  info.textContent="Showing "+shown+" places and "+routeChips.length+(routeChips.length>=24?"+":"")+" routes matching \\u201c"+q+"\\u201d";
+  info.textContent=isBn?("“"+qRaw+"” — "+shown+"টি স্থান, "+routeChips.length+(routeChips.length>=24?"+":"")+"টি রুট"):("Showing "+shown+" places and "+routeChips.length+(routeChips.length>=24?"+":"")+" routes matching \\u201c"+qRaw+"\\u201d");
   info.style.display="block";
   if(!shown&&!routeChips.length){bjBusSearch(q,rm,rmc,info,empty);}else{empty.style.display="none";}
 }
@@ -2520,56 +2560,34 @@ function initAnim(){
 }
 (function(){
   try{
-    var t=localStorage.getItem("seo-theme");
-    if(t==="dark")document.body.classList.add("dark");
+    var t=localStorage.getItem("bj-theme")||localStorage.getItem("seo-theme");
+    if(t==="dark")document.documentElement.setAttribute("data-theme","dark");
     var l=null;
     try{l=localStorage.getItem("bj-lang")||localStorage.getItem("seo-lang")}catch(e){}
     if(!l&&((navigator.language||"").toLowerCase().indexOf("bn")===0))l="bn";
-    if(l==="bn"){document.body.classList.add("lang-bn");if(document.getElementById("langBtn"))document.getElementById("langBtn").textContent="English"}
+    if(l==="bn"){
+      document.body.classList.add("lang-bn");
+      var q=document.getElementById("q");
+      if(q)q.placeholder="যেমন: এসপ্ল্যানেড, দীঘা, বাঁকুড়া...";
+    }
   }catch(e){}
   renderAZ();
   initAnim();
 })();
-function toggleLang(){
-  var bnMode=document.body.classList.toggle("lang-bn");
-  try{localStorage.setItem("bj-lang",bnMode?"bn":"en")}catch(e){}
-  var b=document.getElementById("langBtn");
-  if(b)b.textContent=bnMode?"English":"বাংলা";
-  var q=document.getElementById("q");
-  if(q)q.placeholder=bnMode?"যেমন: এসপ্লেন্ড, দীঘা, বাঁকুড়া...":"e.g. Esplanade, Digha, Bankura...";
-}
-(function(){
-  var nav=document.querySelector(".header-inner nav");
-  if(nav && !document.getElementById("langEn")){
-    var b=document.createElement("button");
-    b.id="langBtn";
-    b.type="button";
-    b.textContent="বাংলা";
-    if(document.body.classList.contains("lang-bn")){
-      b.textContent="English";
-      var q=document.getElementById("q");
-      if(q)q.placeholder="যেমন: এসপ্লেন্ড, দীঘা, বাঁকুড়া...";
-    }
-    b.style.cssText="font-family:var(--font-body);font-size:13px;font-weight:700;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;color:var(--ink-dim);min-height:34px;line-height:1";
-    b.onclick=toggleLang;
-    nav.appendChild(b);
-  }
-})();
 </script>"""
-
 
 _index_body = f"""{_btt_css}
 
-<div class="breadcrumb"><a href="../">Home</a><span class="sep">/</span><span>Bus Time Table</span></div>
+<div class="breadcrumb"><a href="../"><span class="label-en">Home</span><span class="label-bn">হোম</span></a><span class="sep">/</span><span><span class="label-en">Bus Time Table</span><span class="label-bn">বাস টাইমটেবিল</span></span></div>
 
 <div class="hero">
-  <span class="eyebrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10"/><path d="M4 16h16"/></svg> West Bengal Bus Routes</span>
+  <span class="eyebrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10"/><path d="M4 16h16"/></svg> <span class="label-en">West Bengal Bus Routes</span><span class="label-bn">পশ্চিমবঙ্গ বাস রুট</span></span>
   <h1><span class="label-en">West Bengal <span class="accent">Bus Time Table</span></span><span class="label-bn">পশ্চিমবঙ্গ <span class="accent">বাস টাইম টেবিল</span></span></h1>
   <p class="tagline"><span class="label-en">Complete bus timings for every route — SBSTC, WBTC, NBSTC and private operators across all districts.</span><span class="label-bn">প্রতিটি রুটের বাসের সম্পূর্ণ সময়সূচী — SBSTC, WBTC, NBSTC ও প্রাইভেট অপারেটর।</span></p>
   <div class="stat-chips">
     <span class="stat-chip"><strong data-count="{_total_places}">{_total_places:,}</strong> <span class="label-en">places</span><span class="label-bn">স্থান</span></span>
     <span class="stat-chip"><strong data-count="{_total_routes}">{_total_routes:,}</strong> <span class="label-en">routes</span><span class="label-bn">রুট</span></span>
-    <span class="stat-chip"><strong data-count="{_total_buses}">{_total_buses:,}</strong> <span class="label-en">bus services</span><span class="label-bn">বাস সার্ভিস</span></span>
+    <span class="stat-chip"><strong data-count="{_total_buses}">{_total_buses:,}</strong> <span class="label-en">buses</span><span class="label-bn">বাস</span></span>
   </div>
 </div>
 
@@ -2577,10 +2595,10 @@ _index_body = f"""{_btt_css}
   <div class="search-row">
     <div class="search-field">
       <label><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.3-4.3"/></svg> <span class="live-dot"></span> <span class="label-en">Search place or route</span><span class="label-bn">স্থান বা রুট খুঁজুন</span></label>
-      <input id="q" type="text" placeholder="e.g. Esplanade, Digha, Bankura..." oninput="doSearch()" autocomplete="off">
+      <input id="q" type="text" placeholder="e.g. Esplanade, Digha, Bankura..." oninput="doSearch()" onkeydown="if(event.key==='Enter')doSearchNow()" autocomplete="off">
     </div>
-    <button class="search-go" id="goBtn" type="button" onclick="doSearch()">Search</button>
-    <button class="clear-btn" id="clearBtn" onclick="document.getElementById('q').value='';doSearch()" title="Clear"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <button class="search-go" id="goBtn" type="button" onclick="doSearchNow()"><span class="label-en">Search</span><span class="label-bn">খুঁজুন</span></button>
+    <button class="clear-btn" id="clearBtn" onclick="document.getElementById('q').value='';doSearchNow()" title="Clear"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
   </div>
   <div class="qchips">
     <span class="qchips-l"><span class="label-en">Quick:</span><span class="label-bn">দ্রুত:</span></span>
@@ -2616,7 +2634,7 @@ _index_body = f"""{_btt_css}
 <div class="ad-zone" id="ad2"></div>
 
 <section class="section">
-  <h2 class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></svg> Frequently Asked Questions</h2>
+  <h2 class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></svg> <span class="label-en">Frequently Asked Questions</span><span class="label-bn">সাধারণ প্রশ্নোত্তর</span></h2>
   <div class="faq-list">
 {_faq_html}
   </div>

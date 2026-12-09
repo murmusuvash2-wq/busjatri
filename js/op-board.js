@@ -50,13 +50,31 @@
   var cfg = window.bjOpCfg || {};
   var RAW = window.bjOpData || [];
   var PLACES = Array.isArray(cfg.places) ? cfg.places : null;
+  function tokStr(s) {
+    return String(s || '').toLowerCase().split(/[^a-z0-9\u0980-\u09ff]+/).filter(Boolean);
+  }
   var OP_DATA = RAW.map(function (r) {
     var orig = PLACES && typeof r[2] === 'number' ? (PLACES[r[2]] || '') : (r[2] || '');
     var dest = PLACES && typeof r[3] === 'number' ? (PLACES[r[3]] || '') : (r[3] || '');
     var stops = Array.isArray(r[5])
       ? r[5].map(function (idx) { return PLACES && typeof idx === 'number' ? (PLACES[idx] || '') : String(idx || ''); }).filter(Boolean)
       : [];
-    return [r[0] || '', r[1] || '', orig, dest, r[4] || '', stops];
+    var oLow = orig.toLowerCase(), dLow = dest.toLowerCase();
+    return {
+      id: r[0] || '',
+      nm: r[1] || '',
+      o: orig,
+      d: dest,
+      dep: r[4] || '',
+      tm: parseTime(r[4]),
+      st: stops,
+      hasPage: r[6] === 1,
+      oL: oLow,
+      dL: dLow,
+      oT: tokStr(oLow),
+      dT: tokStr(dLow),
+      sT: stops.map(function (x) { return { l: x.toLowerCase(), t: tokStr(x) }; })
+    };
   });
 
   var STOPS = window.bjStops || null;
@@ -134,11 +152,7 @@
     return out;
   }
 
-  function wordMatch(low, term) {
-    if (!low || !term) return false;
-    if (low === term) return true;
-    var vt = low.split(/[^a-z0-9\u0980-\u09ff]+/).filter(Boolean);
-    var qt = term.split(/[^a-z0-9\u0980-\u09ff]+/).filter(Boolean);
+  function wordMatchFast(low, vt, qt) {
     if (!vt.length || !qt.length) return false;
     if (qt.length === 1) {
       var w = qt[0];
@@ -159,23 +173,25 @@
     return false;
   }
 
-  function matchField(val, terms) {
-    if (!terms.length) return true;
-    var low = String(val || '').toLowerCase();
-    for (var i = 0; i < terms.length; i++) {
-      if (wordMatch(low, terms[i])) return true;
+  function prepTerms(terms) {
+    return terms.map(function (t) { return { raw: t, tok: tokStr(t) }; }).filter(function (x) { return x.tok.length; });
+  }
+
+  function matchFieldFast(low, vt, pTerms) {
+    for (var i = 0; i < pTerms.length; i++) {
+      if (low === pTerms[i].raw || wordMatchFast(low, vt, pTerms[i].tok)) return true;
     }
     return false;
   }
 
-  function posInOp(b, terms) {
-    if (!terms.length) return -1;
-    if (matchField(b[2], terms)) return 0;
-    var sts = b[5] || [];
-    for (var i = 0; i < sts.length; i++) {
-      if (matchField(sts[i], terms)) return i + 1;
+  function posInOp(b, pTerms) {
+    if (!pTerms.length) return -1;
+    if (matchFieldFast(b.oL, b.oT, pTerms)) return 0;
+    var sT = b.sT;
+    for (var i = 0; i < sT.length; i++) {
+      if (matchFieldFast(sT[i].l, sT[i].t, pTerms)) return i + 1;
     }
-    if (matchField(b[3], terms)) return sts.length + 2;
+    if (matchFieldFast(b.dL, b.dT, pTerms)) return sT.length + 2;
     return -1;
   }
 
@@ -238,6 +254,63 @@
     card.appendChild(errEl);
   }
 
+  function syncClearBtns() {
+    [fromI, toI].forEach(function (inp) {
+      if (!inp || !inp.parentElement) return;
+      var btn = inp.parentElement.querySelector('.bj-op-clr');
+      if (btn) btn.classList.toggle('on', !!inp.value);
+    });
+  }
+  window.bjOpClear = function (id) {
+    var el = document.getElementById(id);
+    if (el) { el.value = ''; syncClearBtns(); el.focus(); }
+  };
+  if (fromI) fromI.addEventListener('input', syncClearBtns);
+  if (toI) toI.addEventListener('input', syncClearBtns);
+  syncClearBtns();
+
+  function skelName(nm) {
+    var s = String(nm || '').toLowerCase().replace(/\([^)]*\)/g, ' ')
+      .replace(/\b(ac|non\s*ac|sleeper|express|travels|bus|service|private|govt|paribahan|\d{4})\b/g, ' ')
+      .replace(/[^a-z0-9]+/g, ' ').trim();
+    return s.split(/\s+/)[0] || s;
+  }
+
+  var __opShown = 20;
+  var __opLastMatches = [];
+
+  function renderResultSlice(isBn, opName, globalHref, allWbHref) {
+    var shown = __opLastMatches.slice(0, __opShown);
+    var rowsHtml = shown.map(function (m) {
+      var b = m.b;
+      var tmStr = m.t !== null ? fmtTime(m.t) : (isBn ? 'নিয়মিত/দৈনিক' : 'Daily / Freq.');
+      var busHref = '/#/bus/' + encodeURIComponent(b.id);
+      var retPill = m.rev ? '<span class="op-ret-pill">' + (isBn ? 'ফেরা' : 'Return') + '</span>' : '';
+      var routeLink = b.hasPage
+        ? '<a class="op-res-link" href="./' + encodeURIComponent(slug(b.o) + '-to-' + slug(b.d)) + '" onclick="event.stopPropagation()">' + (isBn ? 'রুট &rsaquo;' : 'Route &rsaquo;') + '</a>'
+        : '';
+      return '<div class="op-res-row" onclick="location.href=' + Q + busHref + Q + '">' +
+        '<span class="t">' + esc(tmStr) + '</span>' +
+        '<span class="op-res-mid"><span class="nm">' + esc(bnName(b.nm)) + retPill + '</span>' +
+        '<span class="dst">' + esc(bnName(b.o)) + ' &rarr; ' + esc(bnName(b.d)) + '</span></span>' +
+        routeLink + '</div>';
+    }).join('');
+    var moreBtn = __opLastMatches.length > __opShown
+      ? '<button type="button" class="op-more-btn" onclick="bjOpMore()">' +
+        (isBn ? 'আরও ' + Math.min(20, __opLastMatches.length - __opShown) + 'টি দেখুন (' + (__opLastMatches.length - __opShown) + ' বাকি)' : 'Show ' + Math.min(20, __opLastMatches.length - __opShown) + ' more (' + (__opLastMatches.length - __opShown) + ' left)') +
+        '</button>'
+      : '';
+    var extra = __opLastMatches.length > 20
+      ? ' <a href="' + globalHref + '" style="font-weight:700;color:var(--amber,#b8791f)">' +
+        (isBn ? 'সার্চে সব ' + __opLastMatches.length + 'টি দেখুন ↗' : 'Open all ' + __opLastMatches.length + ' in Search ↗') + '</a>'
+      : '';
+    resEl.innerHTML = '<div class="op-res-card">' +
+      '<div class="op-res-h"><span>' + __opLastMatches.length + ' ' + esc(opName) + (isBn ? ' বাস পাওয়া গেছে' : ' matching buses') + '</span>' + extra + '</div>' +
+      rowsHtml + moreBtn +
+      '<div class="op-res-alt"><a href="' + allWbHref + '" style="color:var(--amber-ink,#6b4610);font-weight:700;text-decoration:none">' +
+      (isBn ? 'সব সরকারি ও প্রাইভেট অপারেটরের বাস দেখুন ↗' : 'Compare all WB operators on this route ↗') + '</a></div></div>';
+  }
+
   function renderSearchResults() {
     if (!resEl) return;
     clearErr();
@@ -253,62 +326,65 @@
       return;
     }
 
-    var fTerms = expandQuery(fRaw);
-    var tTerms = expandQuery(tRaw);
+    var fTerms = prepTerms(expandQuery(fRaw));
+    var tTerms = prepTerms(expandQuery(tRaw));
     var hrNum = (hrVal && hrVal !== 'any') ? parseInt(hrVal, 10) : null;
     if (hrNum !== null && isNaN(hrNum)) hrNum = null;
     var now = minutesNow();
     var todayMode = !dateI || !dateI.value || dateI.value === bjTodayStr();
 
-    function runFilter(allowReverse) {
-      return OP_DATA.filter(function (b) {
-        if (fTerms.length && tTerms.length) {
-          var fi = posInOp(b, fTerms), ti = posInOp(b, tTerms);
-          if (!(fi >= 0 && ti >= 0 && (allowReverse ? fi !== ti : fi < ti))) return false;
-        } else if (fTerms.length) {
-          if (posInOp(b, fTerms) < 0) return false;
-        } else if (tTerms.length) {
-          if (posInOp(b, tTerms) < 0) return false;
-        }
-        var tm = parseTime(b[4]);
-        if (hrNum !== null && (tm === null || Math.floor(tm / 60) !== hrNum)) return false;
-        return true;
-      });
+    var matches = [];
+    var dedup = Object.create(null);
+    for (var i = 0; i < OP_DATA.length; i++) {
+      var b = OP_DATA[i];
+      if (hrNum !== null && (b.tm === null || Math.floor(b.tm / 60) !== hrNum)) continue;
+      var rev = false;
+      if (fTerms.length && tTerms.length) {
+        var fi = posInOp(b, fTerms), ti = posInOp(b, tTerms);
+        if (fi < 0 || ti < 0 || fi === ti) continue;
+        rev = fi > ti;
+      } else if (fTerms.length) {
+        if (posInOp(b, fTerms) < 0) continue;
+      } else if (tTerms.length) {
+        if (posInOp(b, tTerms) < 0) continue;
+      }
+      if (b.tm !== null) {
+        var dk = skelName(b.nm) + '|' + b.tm + '|' + slug(b.d) + '|' + (rev ? 1 : 0);
+        if (dedup[dk]) continue;
+        dedup[dk] = 1;
+      }
+      matches.push({ b: b, t: b.tm, rev: rev });
     }
 
-    var filtered = runFilter(false);
-    if (!filtered.length && fTerms.length && tTerms.length) {
-      filtered = runFilter(true);
+    // Prefer forward orientation if forward matches exist; keep return matches labeled cleanly otherwise
+    var fwdCount = 0;
+    for (var fi2 = 0; fi2 < matches.length; fi2++) if (!matches[fi2].rev) fwdCount++;
+    if (fwdCount > 0) {
+      matches = matches.filter(function (m) { return !m.rev; });
     }
 
-    if (!filtered.length && (fRaw || tRaw) && !window.__bjOpStopsHydrated && typeof fetch === 'function') {
+    if (!matches.length && (fRaw || tRaw) && !window.__bjOpStopsHydrated && OP_DATA.some(function (x) { return !x.st.length; }) && typeof fetch === 'function') {
       window.__bjOpStopsHydrated = true;
       fetch('../data/app-index.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (full) {
         if (!full || !Array.isArray(full.buses)) return;
         var sn = full.sn || [], byId = {};
-        for (var i = 0; i < full.buses.length; i++) {
-          var fb = full.buses[i];
+        for (var i2 = 0; i2 < full.buses.length; i2++) {
+          var fb = full.buses[i2];
           if (fb && fb.id) byId[fb.id] = fb;
         }
-        for (var j = 0; j < OP_DATA.length; j++) {
-          var row = OP_DATA[j], m = byId[row[0]];
-          if (!m || row[5].length) continue;
-          if (Array.isArray(m.sx) && sn.length) {
-            row[5] = m.sx.map(function (ix) { return sn[ix] || ''; }).filter(Boolean);
-          } else if (Array.isArray(m.stoppages)) {
-            row[5] = m.stoppages.map(function (s) { return s.name || ''; }).filter(Boolean);
-          }
+        for (var j2 = 0; j2 < OP_DATA.length; j2++) {
+          var row = OP_DATA[j2], m = byId[row.id];
+          if (!m || row.st.length) continue;
+          var sts = Array.isArray(m.sx) && sn.length ? m.sx.map(function (ix) { return sn[ix] || ''; }).filter(Boolean) : [];
+          row.st = sts;
+          row.sT = sts.map(function (x) { return { l: x.toLowerCase(), t: tokStr(x) }; });
         }
         renderSearchResults();
       }).catch(function () {});
     }
 
-    var matches = filtered.map(function (b) {
-      return { b: b, t: parseTime(b[4]) };
-    });
-
     matches.sort(function (a, b) {
-      if (a.t === null && b.t === null) return String(a.b[1]).localeCompare(String(b.b[1]));
+      if (a.t === null && b.t === null) return a.b.nm.localeCompare(b.b.nm);
       if (a.t === null) return 1;
       if (b.t === null) return -1;
       if (todayMode) {
@@ -334,30 +410,13 @@
       return;
     }
 
-    var shown = matches.slice(0, 20);
-    var rowsHtml = shown.map(function (m) {
-      var b = m.b;
-      var tmStr = m.t !== null ? fmtTime(m.t) : (isBn ? 'নিয়মিত/দৈনিক' : 'Daily / Freq.');
-      var busHref = '/#/bus/' + encodeURIComponent(b[0]);
-      var routeHref = './' + encodeURIComponent(slug(b[2]) + '-to-' + slug(b[3]));
-      return '<div class="op-res-row" onclick="location.href=' + Q + busHref + Q + '">' +
-        '<span class="t">' + esc(tmStr) + '</span>' +
-        '<span style="flex:1;min-width:0"><span class="nm">' + esc(bnName(b[1])) + '</span> ' +
-        '<span class="dst">' + esc(bnName(b[2])) + ' &rarr; ' + esc(bnName(b[3])) + '</span></span>' +
-        '<a href="' + routeHref + '" onclick="event.stopPropagation()" style="font-size:11.5px;font-weight:700;color:var(--amber-ink,#6b4610);white-space:nowrap;text-decoration:none">' +
-        (isBn ? 'রুট &rsaquo;' : 'Route &rsaquo;') + '</a></div>';
-    }).join('');
-
-    var extra = matches.length > 20
-      ? ' <a href="' + globalHref + '" style="font-weight:700;color:var(--amber,#b8791f);margin-left:8px">' +
-        (isBn ? 'সব ' + matches.length + 'টি দেখুন ↗' : 'View all ' + matches.length + ' ↗') + '</a>'
-      : '';
-
-    resEl.innerHTML = '<div class="op-res-card">' +
-      '<div class="op-res-h">' + matches.length + ' ' + esc(opName) + (isBn ? ' বাস পাওয়া গেছে' : ' matching buses') + extra + '</div>' +
-      rowsHtml +
-      '<div class="op-res-alt"><a href="' + allWbHref + '" style="color:var(--amber-ink,#6b4610);font-weight:700;text-decoration:none">' +
-      (isBn ? 'অন্যান্য অপারেটরের বাসও দেখুন ↗' : 'Compare all WB operators on this route ↗') + '</a></div></div>';
+    __opShown = 20;
+    __opLastMatches = matches;
+    window.bjOpMore = function () {
+      __opShown += 20;
+      renderResultSlice(isBn, opName, globalHref, allWbHref);
+    };
+    renderResultSlice(isBn, opName, globalHref, allWbHref);
   }
 
   window.bjSwap = function () {
@@ -365,6 +424,7 @@
     var v = fromI.value;
     fromI.value = toI.value;
     toI.value = v;
+    syncClearBtns();
   };
 
   window.bjSearchGo = function () {
@@ -482,7 +542,7 @@
       if (it) {
         var d = it.closest('.bj-ac');
         var inp = d && d.__bjInput ? d.__bjInput : (d && d.parentElement ? d.parentElement.querySelector('input') : null);
-        if (inp) { inp.value = it.textContent; acHide(); inp.focus(); }
+        if (inp) { inp.value = it.textContent; acHide(); syncClearBtns(); inp.focus(); }
         return;
       }
       if (isIn(e.target)) { acShow(e.target); return; }
@@ -504,10 +564,10 @@
 
   var lvOps = {};
   OP_DATA.forEach(function (b) {
-    if (b[2] && parseTime(b[4]) !== null) lvOps[b[2]] = (lvOps[b[2]] || 0) + 1;
+    if (b.o && b.tm !== null) lvOps[b.o] = (lvOps[b.o] || 0) + 1;
   });
   if (!Object.keys(lvOps).length) {
-    OP_DATA.forEach(function (b) { if (b[2]) lvOps[b[2]] = (lvOps[b[2]] || 0) + 1; });
+    OP_DATA.forEach(function (b) { if (b.o) lvOps[b.o] = (lvOps[b.o] || 0) + 1; });
   }
   var origins = Object.keys(lvOps).map(function (n) { return { name: n, n: lvOps[n] }; })
     .sort(function (a, b) { return b.n - a.n; }).slice(0, 6);
@@ -548,10 +608,8 @@
   }
 
   function originOf(b) {
-    if (!lvQ) return b[2] === lvOrigin;
-    return String(b[2] || '').toLowerCase().indexOf(lvQ) > -1 ||
-      String(b[3] || '').toLowerCase().indexOf(lvQ) > -1 ||
-      String(b[1] || '').toLowerCase().indexOf(lvQ) > -1;
+    if (!lvQ) return b.o === lvOrigin;
+    return b.oL.indexOf(lvQ) > -1 || b.dL.indexOf(lvQ) > -1 || b.nm.toLowerCase().indexOf(lvQ) > -1;
   }
 
   function renderRows() {
@@ -564,8 +622,8 @@
     }
     var inp = document.getElementById('bjLvSearch');
     if (inp) inp.placeholder = document.body.classList.contains('lang-bn') ? 'স্টপ বা গন্তব্য লিখুন' : 'Search origin / stop';
-    var rows = OP_DATA.filter(function (b) { return originOf(b) && parseTime(b[4]) !== null && todOK(parseTime(b[4])); })
-      .map(function (b) { return { b: b, t: parseTime(b[4]) }; })
+    var rows = OP_DATA.filter(function (b) { return originOf(b) && b.tm !== null && todOK(b.tm); })
+      .map(function (b) { return { b: b, t: b.tm }; })
       .sort(!dateIsToday()
         ? function (x, y) { return x.t - y.t; }
         : function (x, y) { return ((x.t < now - 30 ? x.t + 1440 : x.t) - now) - ((y.t < now - 30 ? y.t + 1440 : y.t) - now); })
@@ -573,10 +631,10 @@
     var el2 = document.getElementById('lvRows');
     if (el2) {
       el2.innerHTML = rows.length ? rows.map(function (r) {
-        return '<div class="lv-row" onclick="location.href=' + Q + '/#/bus/' + encodeURIComponent(r.b[0]) + Q + '">' +
+        return '<div class="lv-row" onclick="location.href=' + Q + '/#/bus/' + encodeURIComponent(r.b.id) + Q + '">' +
           '<span class="lt">' + fmtTime(r.t).replace(' ', '') + '</span>' +
-          '<span class="lnm">' + esc(bnName(r.b[1])) + '</span>' +
-          '<span class="ldst">' + String.fromCharCode(8594) + ' ' + esc(bnName(r.b[3])) + '</span>' +
+          '<span class="lnm">' + esc(bnName(r.b.nm)) + '</span>' +
+          '<span class="ldst">' + String.fromCharCode(8594) + ' ' + esc(bnName(r.b.d)) + '</span>' +
           lvTag(r.t, now) + '</div>';
       }).join('') : '<div class="lv-row"><span class="lnm"><span class="label-en">No departures found for selected time</span><span class="label-bn">এই সময়ে কোনো বাস নেই</span></span></div>';
     }

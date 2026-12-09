@@ -108,7 +108,7 @@ OPERATORS = [
         title="SBSTC Bus Time Table, Depot List & Volvo AC Schedules",
         h1_sub_en="South Bengal State Transport Corporation — Kolkata, Digha, Durgapur, Asansol & Bankura routes",
         h1_sub_bn="দক্ষিণবঙ্গ রাষ্ট্রীয় পরিবহণ সংস্থা (SBSTC) — কলকাতা, দীঘা, দুর্গাপুর, আসানসোল ও বাঁকুড়া রুট",
-        desc="SBSTC bus time table across West Bengal: 603+ South Bengal govt & Volvo AC buses from Esplanade, Karunamoyee, Durgapur, Burdwan, Asansol, Bankura & Digha.",
+        desc="SBSTC bus time table across West Bengal: 597+ South Bengal govt & Volvo AC buses from Esplanade, Karunamoyee, Durgapur, Burdwan, Asansol, Bankura & Digha.",
         ex_from="Kolkata",
         ex_to="Digha",
         pred=is_sbstc,
@@ -153,7 +153,7 @@ OPERATORS = [
         title="NBSTC Bus Time Table, Rocket Coaches & Siliguri Routes",
         h1_sub_en="North Bengal State Transport Corporation — Siliguri, Cooch Behar & Rocket buses",
         h1_sub_bn="উত্তরবঙ্গ রাষ্ট্রীয় পরিবহণ সংস্থা (NBSTC) — শিলিগুড়ি, কোচবিহার ও রকেট বাস",
-        desc="NBSTC bus time table across North Bengal: 500+ schedules across Siliguri, Cooch Behar, Malda, Alipurduar, Balurghat & Kolkata Rocket services on BusJatri.",
+        desc="NBSTC bus time table across North Bengal: 493+ schedules across Siliguri, Cooch Behar, Malda, Alipurduar, Balurghat & Kolkata Rocket services on BusJatri.",
         ex_from="Cooch Behar",
         ex_to="Siliguri",
         pred=is_nbstc,
@@ -198,7 +198,7 @@ OPERATORS = [
         title="WBTC & CSTC Bus Time Table — AC Volvo, Airport & City Routes",
         h1_sub_en="West Bengal Transport Corporation (CSTC) — Kolkata AC, Airport & Intercity routes",
         h1_sub_bn="পশ্চিমবঙ্গ পরিবহণ নিগম (WBTC / CSTC) — কলকাতা সিটি, এয়ারপোর্ট ও দূরপাল্লা",
-        desc="WBTC & CSTC bus time table: 1,350+ Kolkata city AC/VS shuttles, New Town electric buses & intercity Haldia, Digha, Mayapur timings on BusJatri.",
+        desc="WBTC & CSTC bus time table: 1,291+ Kolkata city AC/VS shuttles, New Town electric buses & intercity Haldia, Digha, Mayapur timings on BusJatri.",
         ex_from="Kolkata",
         ex_to="Haldia",
         pred=is_wbtc,
@@ -288,7 +288,7 @@ OPERATORS = [
         title="Volvo & AC Bus Time Table West Bengal — SBSTC, WBTC & Private",
         h1_sub_en="Air-conditioned & Volvo coaches across West Bengal — SBSTC, WBTC, NBSTC & Private",
         h1_sub_bn="পশ্চিমবঙ্গের সমস্ত এসি ও ভলভো বাস — SBSTC, WBTC, NBSTC ও বেসরকারি কোচ",
-        desc="Volvo & AC bus time table in West Bengal: 645+ air-conditioned routes across Kolkata, Digha, Siliguri, Durgapur, Haldia & Airport shuttles on BusJatri.",
+        desc="Volvo & AC bus time table in West Bengal: 631+ air-conditioned routes across Kolkata, Digha, Siliguri, Durgapur, Haldia & Airport shuttles on BusJatri.",
         ex_from="Kolkata",
         ex_to="Durgapur",
         pred=is_volvo_ac,
@@ -343,41 +343,61 @@ SHARED_CSS = (
     ".only-en{display:block}"
     "body.lang-bn .only-bn{display:block!important}"
     "body.lang-bn .only-en{display:none!important}"
-    ".hero-badge{display:inline-flex;align-items:center;background:linear-gradient(135deg,#c98a2b,#a13b2e);color:#fffcf4;font-weight:800;letter-spacing:.08em;border-radius:14px;padding:6px 18px;font-size:.72em;box-shadow:0 3px 14px rgba(184,121,31,.4);text-transform:uppercase}"
-    ".bj-op-search{background:var(--surface,#fffcf4);border:1.5px solid var(--line,rgba(33,28,22,.15));border-radius:14px;padding:16px;margin:18px 0 14px;box-shadow:0 2px 12px rgba(33,28,22,.06)}"
-    ".bj-op-search .lb{font-size:11px;letter-spacing:.12em;font-weight:700;color:var(--amber-ink,#6b4610);text-transform:uppercase;margin-bottom:10px}"
+    ".hero-badge{display:inline-flex;align-items:center;background:var(--maroon,#a13b2e);color:#fffcf4;font-weight:800;letter-spacing:.07em;border-radius:999px;padding:4px 12px;font-size:12px;text-transform:uppercase;vertical-align:middle}"
+    ".op-stats{background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.15));border-radius:14px;padding:12px 10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px;text-align:center}"
+    ".op-stat{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 6px;min-width:0;position:relative}"
+    ".op-stat:not(:last-child)::after{content:'';position:absolute;right:0;top:15%;height:70%;width:1px;background:var(--line,rgba(33,28,22,.14))}"
+    ".op-stat-num{font-family:var(--font-mono,monospace);font-size:clamp(1.02rem,2.6vw,1.25rem);font-weight:700;color:var(--amber-ink,#6b4610);font-variant-numeric:tabular-nums;line-height:1.2}"
+    ".op-stat-lbl{font-size:11.5px;color:var(--ink-dim,#6f6653);margin-top:3px;font-weight:600;display:inline-flex;align-items:center;gap:4px}"
+    ".bj-op-search{background:var(--surface,#fffcf4);border:1.5px solid var(--line,rgba(33,28,22,.15));border-radius:16px;padding:16px;margin:18px 0 14px;box-shadow:0 2px 12px rgba(33,28,22,.05)}"
+    ".bj-op-search .lb{font-size:11.5px;letter-spacing:.1em;font-weight:700;color:var(--amber-ink,#6b4610);text-transform:uppercase;margin-bottom:10px}"
+    "body.lang-bn .bj-op-search .lb{text-transform:none;letter-spacing:0}"
     ".bj-op-search .row{display:flex;gap:8px;align-items:stretch}"
-    ".bj-op-search input,.bj-op-search select{flex:1;min-width:0;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line,rgba(33,28,22,.18));background:var(--bg,#fbf7ee);color:var(--ink,#211c16);font:inherit;font-size:15px}"
+    ".bj-op-fld{position:relative;flex:1;min-width:0;display:flex}"
+    ".bj-op-search input,.bj-op-search select{flex:1;width:100%;min-width:0;min-height:44px;padding:10px 32px 10px 12px;border-radius:10px;border:1.5px solid var(--line,rgba(33,28,22,.18));background:var(--bg,#fbf7ee);color:var(--ink,#211c16);font:inherit;font-size:15px}"
+    ".bj-op-search select{padding-right:12px}"
+    ".bj-op-clr{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:none;background:none;color:var(--ink-dim,#6f6653);cursor:pointer;font-size:14px;width:24px;height:24px;display:none;align-items:center;justify-content:center;border-radius:50%}"
+    ".bj-op-clr.on{display:inline-flex}"
+    ".bj-op-clr:hover{background:var(--amber-soft,rgba(184,121,31,.14));color:var(--amber-ink,#6b4610)}"
     ".bj-op-search input:focus,.bj-op-search select:focus{outline:none;border-color:var(--amber,#b8791f)}"
-    ".bj-op-search .swap{flex:none;width:42px;border-radius:10px;border:1.5px solid var(--line,rgba(33,28,22,.18));background:var(--surface,#fffcf4);font-size:16px;cursor:pointer;color:var(--amber-ink,#6b4610)}"
+    ".bj-op-search .swap{flex:none;width:44px;min-height:44px;border-radius:10px;border:1.5px solid var(--line,rgba(33,28,22,.18));background:var(--surface,#fffcf4);font-size:16px;cursor:pointer;color:var(--amber-ink,#6b4610);transition:transform .15s,border-color .15s}"
+    ".bj-op-search .swap:hover{border-color:var(--amber,#b8791f)}"
     ".bj-dt-row{display:flex;gap:10px;margin-top:10px}"
     ".bj-dt{flex:1;min-width:0}"
-    ".bj-dt label{display:block;font-size:11px;letter-spacing:.1em;font-weight:700;color:var(--amber-ink,#6b4610);text-transform:uppercase;margin-bottom:5px}"
-    ".bj-op-search .go{display:block;width:100%;margin-top:10px;background:var(--amber,#b8791f);color:#fffcf4;border:none;border-radius:11px;padding:13px;font:inherit;font-size:15px;font-weight:800;cursor:pointer}"
-    ".op-res-card{background:var(--surface,#fffcf4);border:1.5px solid var(--line,rgba(33,28,22,.15));border-radius:14px;padding:14px 16px;margin:12px 0 18px}"
-    ".op-res-h{font-size:13.5px;font-weight:800;color:var(--amber-ink,#6b4610);margin-bottom:8px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}"
-    ".op-res-row{display:flex;gap:10px;align-items:center;padding:9px 6px;border-top:1px dashed var(--line,rgba(33,28,22,.12));cursor:pointer}"
-    ".op-res-row:hover{background:var(--amber-soft,rgba(184,121,31,.12))}"
-    ".op-res-row .t{font-family:var(--font-mono,monospace);font-weight:700;font-size:13px;color:var(--amber-ink,#6b4610);flex:none;min-width:68px}"
-    ".op-res-row .nm{font-weight:700;font-size:13.5px;color:var(--ink,#211c16)}"
-    ".op-res-row .dst{color:var(--ink-dim,#5e5546);font-size:12.5px}"
-    ".op-res-alt{margin-top:10px;padding-top:8px;border-top:1px solid var(--line,rgba(33,28,22,.1));font-size:13px}"
-    ".op-ed-grid{display:grid;gap:12px;margin:24px 0 16px}"
-    ".op-ed{background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.13));border-radius:15px;padding:16px 18px}"
-    ".op-ed h3{font-size:1.05rem;margin:0 0 8px;color:var(--ink,#211c16)}"
-    ".op-ed p{font-size:14px;line-height:1.68;color:var(--ink-dim,#4e463a);margin:0}"
+    ".bj-dt label{display:block;font-size:11px;letter-spacing:.08em;font-weight:700;color:var(--amber-ink,#6b4610);text-transform:uppercase;margin-bottom:5px}"
+    "body.lang-bn .bj-dt label{text-transform:none;letter-spacing:0}"
+    ".bj-op-search .go{display:inline-flex;width:100%;min-height:46px;margin-top:11px;background:var(--amber,#b8791f);color:#fffcf4;border:none;border-radius:11px;padding:12px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;align-items:center;justify-content:center;gap:8px;transition:background .15s}"
+    ".bj-op-search .go:hover{background:#9f6617}"
+    "@media(max-width:560px){.bj-op-search .row{flex-direction:column;gap:6px}.bj-op-search .swap{align-self:center;width:36px;height:36px;min-height:36px;border-radius:50%;transform:rotate(90deg);margin:-2px 0}.op-stat-lbl{font-size:10.5px}}"
+    ".op-res-card{background:var(--surface,#fffcf4);border:1.5px solid var(--line,rgba(33,28,22,.15));border-radius:15px;padding:14px 16px;margin:12px 0 18px}"
+    ".op-res-h{font-size:13.5px;font-weight:700;color:var(--amber-ink,#6b4610);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}"
+    ".op-res-row{display:flex;gap:10px;align-items:center;padding:10px 8px;border-top:1px dashed var(--line,rgba(33,28,22,.12));cursor:pointer;border-radius:8px;transition:background .12s}"
+    ".op-res-row:hover{background:var(--amber-soft,rgba(184,121,31,.1))}"
+    ".op-res-row .t{font-family:var(--font-mono,monospace);font-weight:700;font-size:12.5px;color:var(--amber-ink,#6b4610);background:var(--amber-soft,rgba(184,121,31,.13));padding:4px 9px;border-radius:8px;flex:none;min-width:74px;text-align:center;font-variant-numeric:tabular-nums}"
+    ".op-res-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}"
+    ".op-res-row .nm{font-weight:700;font-size:13.8px;color:var(--ink,#211c16);line-height:1.3}"
+    ".op-res-row .dst{color:var(--ink-dim,#5e5546);font-size:12.5px;line-height:1.3}"
+    ".op-ret-pill{display:inline-block;font-size:10px;font-weight:700;background:var(--maroon-soft,rgba(161,59,46,.13));color:var(--maroon,#a13b2e);padding:1px 6px;border-radius:5px;margin-left:5px;vertical-align:middle}"
+    ".op-res-link{font-size:12px;font-weight:700;color:var(--amber-ink,#6b4610);white-space:nowrap;text-decoration:none;padding:5px 10px;border-radius:999px;background:var(--surface-2,#efe6d3);flex:none}"
+    ".op-res-link:hover{background:var(--amber-soft,rgba(184,121,31,.2))}"
+    ".op-more-btn{width:100%;margin-top:10px;padding:10px;border-radius:10px;border:1px dashed var(--line-strong,rgba(33,28,22,.22));background:var(--surface-2,#efe6d3);color:var(--amber-ink,#6b4610);font:inherit;font-size:13px;font-weight:700;cursor:pointer;min-height:42px}"
+    ".op-res-alt{margin-top:10px;padding-top:9px;border-top:1px solid var(--line,rgba(33,28,22,.1));font-size:13px}"
+    ".op-ed-grid{display:grid;gap:13px;margin:20px 0 18px}"
+    ".op-ed{background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.13));border-radius:15px;padding:18px 20px}"
+    ".op-ed h3{font-size:1.06rem;line-height:1.35;margin:0 0 8px;color:var(--ink,#211c16);letter-spacing:-.01em}"
+    ".op-ed p{font-size:14.5px;line-height:1.72;color:var(--ink-dim,#4e463a);margin:0;max-width:68ch}"
     ".op-ed a{color:var(--amber-ink,#6b4610);font-weight:700}"
-    ".op-guides{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:9px;margin:10px 0 24px}"
-    ".op-gcard{display:flex;align-items:center;gap:8px;background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.14));border-radius:12px;padding:10px 13px;text-decoration:none;color:var(--ink,#211c16);font-size:13px;font-weight:700;transition:border-color .15s}"
-    ".op-gcard:hover{border-color:var(--amber,#b8791f);color:var(--amber-ink,#6b4610);text-decoration:none}"
-    ".op-faq{border:1.5px solid var(--line,rgba(33,28,22,.15));border-radius:13px;background:var(--surface,#fffcf4);margin-bottom:9px;overflow:hidden}"
+    ".op-guides{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:10px 0 24px}"
+    ".op-gcard{display:flex;align-items:center;gap:9px;background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.14));border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink,#211c16);font-size:13px;font-weight:700;min-height:46px;transition:border-color .15s,transform .15s}"
+    ".op-gcard:hover{border-color:var(--amber,#b8791f);color:var(--amber-ink,#6b4610);transform:translateY(-1px);text-decoration:none}"
+    ".op-faq{border:1px solid var(--line,rgba(33,28,22,.15));border-radius:13px;background:var(--surface,#fffcf4);margin-bottom:9px;overflow:hidden}"
     ".op-faq[open]{border-color:var(--amber,#b8791f)}"
-    ".op-faq summary{list-style:none;cursor:pointer;padding:13px 16px;font-weight:600;font-size:14.5px;line-height:1.45;display:flex;gap:10px;align-items:baseline}"
+    ".op-faq summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:600;font-size:14.5px;line-height:1.45;display:flex;justify-content:space-between;gap:12px;align-items:center}"
     ".op-faq summary::-webkit-details-marker{display:none}"
-    ".op-faq summary::before{content:'+';color:var(--amber,#b8791f);font-weight:800;font-size:16px;flex:none}"
-    ".op-faq[open] summary::before{content:'–'}"
-    ".op-faq .fa-body{padding:0 16px 14px 36px;font-size:13.5px;line-height:1.7;color:var(--ink-dim,#665)}"
-    ".op-cta{display:inline-flex;gap:8px;align-items:center;background:var(--amber,#b8791f);color:#fffcf4;text-decoration:none;font-weight:800;border-radius:999px;padding:10px 18px;font-size:13.5px;margin-top:10px}"
+    ".op-faq summary::after{content:'';width:8px;height:8px;border-right:2px solid var(--amber-ink,#6b4610);border-bottom:2px solid var(--amber-ink,#6b4610);transform:rotate(45deg);transition:transform .2s;flex:none;margin-right:2px}"
+    ".op-faq[open] summary::after{transform:rotate(225deg)}"
+    ".op-faq .fa-body{padding:0 16px 15px;font-size:14px;line-height:1.7;color:var(--ink-dim,#5e5546);max-width:68ch}"
+    ".op-cta{display:inline-flex;gap:8px;align-items:center;background:var(--amber,#b8791f);color:#fffcf4;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 18px;font-size:13.5px;margin-top:10px;min-height:42px}"
     ".bj-ac-i:hover,.bj-ac-i.on{background:var(--amber-soft,rgba(184,121,31,.14));color:var(--amber-ink,#6b4610)}"
     "</style>"
 )
@@ -459,32 +479,33 @@ def build_page(op, stems):
             places_list.append(nm)
         return places_set[nm]
 
-    include_stops = len(buses) <= 700
     lv_rows = []
     timed_n = 0
     for b in buses:
         dep = (b.get("departure_time") or "").strip()
         if dep:
             timed_n += 1
+        orig_s = (b.get("origin") or "").strip()
+        dest_s = (b.get("destination") or "").strip()
+        orig_l = orig_s.lower()
+        dest_l = dest_s.lower()
+        s_idx = []
+        for s in (b.get("stoppages") or []):
+            snm = (s.get("name") or "").strip()
+            if snm and snm.lower() not in (orig_l, dest_l):
+                idx = p_idx(snm)
+                if not s_idx or s_idx[-1] != idx:
+                    s_idx.append(idx)
+        has_page = 1 if f"{slug(orig_s)}-to-{slug(dest_s)}" in stems else 0
         row = [
             b.get("id", "") or "",
             b.get("bus_name", "") or "",
-            p_idx(b.get("origin", "")),
-            p_idx(b.get("destination", "")),
+            p_idx(orig_s),
+            p_idx(dest_s),
             dep,
+            s_idx,
+            has_page,
         ]
-        if include_stops:
-            orig_l = (b.get("origin") or "").strip().lower()
-            dest_l = (b.get("destination") or "").strip().lower()
-            s_idx = []
-            for s in (b.get("stoppages") or []):
-                snm = (s.get("name") or "").strip()
-                if snm and snm.lower() not in (orig_l, dest_l):
-                    idx = p_idx(snm)
-                    if not s_idx or s_idx[-1] != idx:
-                        s_idx.append(idx)
-            if s_idx:
-                row.append(s_idx)
         lv_rows.append(row)
 
     # Searchable autocomplete stop list: deduplicated origin+destination list (~3-6 KB max!)
@@ -511,28 +532,25 @@ def build_page(op, stems):
     }
 
     stats_html = (
-        "<section class='op-stats' style='background:var(--surface,#fffcf4);border:1.5px solid var(--line,rgba(33,28,22,.15));"
-        "border-radius:13px;padding:13px 16px;display:flex;gap:14px 18px;align-items:center;justify-content:center;flex-wrap:wrap'>"
-        f"<span style='font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px'>{svg_icon('bus', 14)} <span class='label-en'>{len(buses):,} buses listed</span><span class='label-bn'>{bn_num(len(buses))}টি বাস</span></span>"
-        "<span style='color:var(--line,rgba(33,28,22,.2));font-weight:800'>|</span>"
-        f"<span style='font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px'>{svg_icon('route', 14)} <span class='label-en'>{len(routes):,} routes</span><span class='label-bn'>{bn_num(len(routes))}টি রুট</span></span>"
-        "<span style='color:var(--line,rgba(33,28,22,.2));font-weight:800'>|</span>"
-        f"<span style='font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px'>{svg_icon('clock', 14)} <span class='label-en'>{timed_n:,} timed departures</span><span class='label-bn'>{bn_num(timed_n)}টি নির্ধারিত সময়</span></span>"
+        "<section class='op-stats' aria-label='Operator summary metrics'>"
+        f"<div class='op-stat'><div class='op-stat-num'>{len(buses):,}</div><div class='op-stat-lbl'>{svg_icon('bus', 13)} <span class='label-en'>Buses listed</span><span class='label-bn'>টি বাস</span></div></div>"
+        f"<div class='op-stat'><div class='op-stat-num'>{len(routes):,}</div><div class='op-stat-lbl'>{svg_icon('route', 13)} <span class='label-en'>Routes</span><span class='label-bn'>টি রুট</span></div></div>"
+        f"<div class='op-stat'><div class='op-stat-num'>{timed_n:,}</div><div class='op-stat-lbl'>{svg_icon('clock', 13)} <span class='label-en'>Timed</span><span class='label-bn'>নির্ধারিত সময়</span></div></div>"
         "</section>"
     )
 
     search_card = f"""<section class="bj-op-search">
   <div class="lb"><span class="label-en">Search {esc(op['name'])} buses</span><span class="label-bn">{esc(op['bn_short'])} বাস খুঁজুন</span></div>
   <div class="row">
-    <input id="bjFrom" type="text" placeholder="e.g. {esc(op['ex_from'])}" autocomplete="off">
-    <button class="swap" onclick="bjSwap()" title="Swap" type="button">&rlarr;</button>
-    <input id="bjTo" type="text" placeholder="e.g. {esc(op['ex_to'])}" autocomplete="off">
+    <div class="bj-op-fld"><input id="bjFrom" type="text" placeholder="e.g. {esc(op['ex_from'])}" autocomplete="off"><button type="button" class="bj-op-clr" onclick="bjOpClear('bjFrom')" aria-label="Clear From">&times;</button></div>
+    <button class="swap" onclick="bjSwap()" title="Swap" aria-label="Swap From and To" type="button">&rlarr;</button>
+    <div class="bj-op-fld"><input id="bjTo" type="text" placeholder="e.g. {esc(op['ex_to'])}" autocomplete="off"><button type="button" class="bj-op-clr" onclick="bjOpClear('bjTo')" aria-label="Clear To">&times;</button></div>
   </div>
   <div class="bj-dt-row">
     <div class="bj-dt"><label for="bjDate" style="display:inline-flex;align-items:center;gap:5px">{svg_icon("calendar", 12)} <span class="label-en">Date</span><span class="label-bn">তারিখ</span></label><input id="bjDate" type="date"></div>
     <div class="bj-dt"><label for="bjHour" style="display:inline-flex;align-items:center;gap:5px">{svg_icon("clock", 12)} <span class="label-en">Time (hour)</span><span class="label-bn">সময় (ঘণ্টা)</span></label><select id="bjHour">{_hour_options()}</select></div>
   </div>
-  <button class="go" onclick="bjSearchGo()" type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:8px">{svg_icon("bus", 16, style="color:#fffcf4;flex:none")} <span class="label-en">Search {esc(op['name'])} Timings</span><span class="label-bn">{esc(op['bn_short'])} বাস খুঁজুন</span></button>
+  <button class="go" onclick="bjSearchGo()" type="button">{svg_icon("bus", 16, style="color:#fffcf4;flex:none")} <span class="label-en">Search {esc(op['name'])} Timings</span><span class="label-bn">{esc(op['bn_short'])} বাস খুঁজুন</span></button>
 </section>
 <div id="bjOpResults"></div>"""
 

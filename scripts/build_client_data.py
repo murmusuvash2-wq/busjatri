@@ -87,16 +87,66 @@ index = {
 (ROOT / "data" / "app-index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 from collections import Counter as _Counter
-_pair = _Counter()
-for _bus in source["buses"]:
-    _o = tidy(_bus.get("origin"))
-    _d = tidy(_bus.get("destination"))
-    if _o and _d and _o != _d:
-        _pair[(_o, _d)] += 1
 
 def _slug(s):
     import re as _re
     return _re.sub(r"[^a-z0-9]+", "-", str(s or "").lower()).strip("-")
+
+_CANON_HUB = {
+    "esplanade": "Kolkata", "dharmatala": "Kolkata", "babughat": "Kolkata",
+    "karunamoyee": "Kolkata", "kolkata": "Kolkata",
+    "burdwan": "Bardhaman", "bardhaman": "Bardhaman", "barddhaman": "Bardhaman",
+    "alisha": "Bardhaman", "nababhat": "Bardhaman", "tinkonia": "Bardhaman",
+    "durgapur": "Durgapur", "durgapur station": "Durgapur", "durgapur city center": "Durgapur",
+    "asansol": "Asansol", "raniganj": "Raniganj", "bankura": "Bankura",
+    "digha": "Digha", "old digha": "Digha", "new digha": "Digha",
+    "howrah": "Howrah", "howrah station": "Howrah",
+    "siliguri": "Siliguri", "cooch behar": "Cooch Behar",
+    "haldia": "Haldia", "barasat": "Barasat", "bishnupur": "Bishnupur",
+    "midnapore": "Midnapore", "medinipur": "Midnapore", "kharagpur": "Kharagpur",
+    "bolpur": "Bolpur", "suri": "Suri", "malda": "Malda",
+    "berhampore": "Berhampore", "krishnanagar": "Krishnanagar",
+}
+
+def _hub_of(name):
+    import re as _re
+    k = _re.sub(r"\([^)]*\)", " ", str(name or "").lower())
+    k = _re.sub(r"\s+", " ", k).strip()
+    return _CANON_HUB.get(k, "")
+
+_corridor_buses = _Counter()
+for _bus in source["buses"]:
+    _seq = []
+    for _raw in [_bus.get("origin")] + [s.get("name") for s in (_bus.get("stoppages") or [])] + [_bus.get("destination")]:
+        _h = _hub_of(_raw)
+        if _h and _h not in _seq:
+            _seq.append(_h)
+    _seen_pairs = set()
+    for _i in range(len(_seq)):
+        for _j in range(_i + 1, len(_seq)):
+            _pr = (_seq[_i], _seq[_j])
+            if _pr not in _seen_pairs:
+                _seen_pairs.add(_pr)
+                _corridor_buses[_pr] += 1
+
+_top_corridors = []
+_used_undir = set()
+for (_o, _d), _cnt in _corridor_buses.most_common():
+    if _o == _d:
+        continue
+    # Skip adjacent suburban hop & Durgapur-Raniganj sub-leg so major corridors stay diverse
+    if {_o, _d} in ({"Kolkata", "Howrah"}, {"Durgapur", "Raniganj"}):
+        continue
+    _uk = tuple(sorted((_o, _d)))
+    if _uk in _used_undir:
+        continue
+    _html_ok = (ROOT / "bus-time-table" / f"{_slug(_o)}-to-{_slug(_d)}.html").exists()
+    if not _html_ok:
+        continue
+    _used_undir.add(_uk)
+    _top_corridors.append({"from": _o, "to": _d, "n": _cnt})
+    if len(_top_corridors) >= 10:
+        break
 
 LV_HUBS = ("kolkata", "digha", "burdwan", "siliguri", "bankura")
 _lv = {h: [] for h in LV_HUBS}
@@ -143,7 +193,7 @@ for h in LV_HUBS:
     _lv[h].sort(key=lambda r: r[3])
 
 _home = {"meta": index["meta"], "sn": sn,
-         "top": [{"from": _o, "to": _d, "n": _c} for (_o, _d), _c in _pair.most_common(10)],
+         "top": _top_corridors,
          "lv": _lv}
 (ROOT / "data" / "home-index.json").write_text(json.dumps(_home, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 lite = dict(index)

@@ -46,6 +46,21 @@ const PLACE_ICONS = {
 };
 const FEATURED_PLACES = ['Kolkata', 'Digha'];
 
+const TAG_BN = {
+  'Sea Beach': 'সমুদ্র সৈকত',
+  'Lake & Dam': 'হ্রদ ও ড্যাম',
+  'Terracotta Temples': 'টেরাকোটা মন্দির',
+  'Forest & Palaces': 'অরণ্য ও প্রাসাদ',
+  'Hills & Falls': 'পাহাড় ও ঝরনা',
+  'Temple Town': 'তীর্থ শহর',
+  Pilgrimage: 'পুণ্যতীর্থ',
+  Shantiniketan: 'শান্তিনিকেতন',
+  'City of Joy': 'আনন্দের শহর',
+  'Beach Resort': 'সৈকত রিসর্ট',
+  'Heritage Trails': 'ঐতিহ্য ভ্রমণ',
+  'Hill Station': 'শৈলশহর',
+};
+
 const POPULAR_PLACES = [
   { name: 'Digha', tag: 'Sea Beach' },
   { name: 'Mukutmanipur', tag: 'Lake & Dam' },
@@ -876,7 +891,7 @@ function computePopularRoutes() {
 
 
 /* SEO/via pages that exist as real files (homepage chips/cards link to these) */
-const __BJ_SEO_SLUGS = new Set(['cooch-behar-to-siliguri', 'durgapur-to-karunamoyee', 'kolkata-to-haldia', 'burdwan-to-kolkata', 'durgapur-to-esplanade', 'burdwan-to-karunamoyee', 'kolkata-to-durgapur', 'kolkata-to-asansol', 'durgapur-to-kolkata', 'asansol-to-kolkata']);
+const __BJ_SEO_SLUGS = new Set(['kolkata-to-bardhaman', 'durgapur-to-kolkata', 'bankura-to-durgapur', 'durgapur-to-bardhaman', 'durgapur-to-asansol', 'raniganj-to-asansol', 'kolkata-to-digha', 'bardhaman-to-asansol', 'bishnupur-to-bankura', 'bardhaman-to-raniganj', 'cooch-behar-to-siliguri', 'kolkata-to-haldia', 'kolkata-to-durgapur', 'kolkata-to-asansol', 'asansol-to-kolkata']);
 const __BJ_VIA_SLUGS = new Set(['digha', 'mukutmanipur', 'bishnupur', 'jhargram', 'purulia', 'tarapith', 'mayapur', 'bolpur', 'kolkata', 'mandarmani', 'bankura', 'darjeeling']);
 const __BJ_PLACE_IMAGES = new Set(['digha', 'mukutmanipur', 'bishnupur', 'jhargram', 'purulia', 'tarapith', 'mayapur', 'bolpur', 'kolkata', 'mandarmani', 'bankura', 'darjeeling']);
 function renderHome(el) {
@@ -885,11 +900,13 @@ function renderHome(el) {
     const featured = FEATURED_PLACES.includes(p.name) ? ' featured' : '';
     const vslug = String(p.name).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-');
     const hasImg = __BJ_PLACE_IMAGES.has(vslug);
+    const pTitle = `<span class="label-en">${esc(p.name)}</span><span class="label-bn">${esc(pn(p.name))}</span>`;
+    const pTag = `<span class="label-en">${esc(p.tag || 'Explore')}</span><span class="label-bn">${esc(TAG_BN[p.tag] || p.tag || 'ভ্রমণ')}</span>`;
     const cardInner = hasImg
-      ? `<img src="img/places/${vslug}.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><div class="place-card-body"><div class="name">${esc(p.name)}</div><div class="place-tag">${esc(p.tag || 'Explore')}</div></div>`
+      ? `<img src="img/places/${vslug}.webp" alt="" width="480" height="270" loading="lazy" decoding="async"><div class="place-card-body"><div class="name">${pTitle}</div><div class="place-tag">${pTag}</div></div>`
       : `<div class="icon-badge">${icon(iconName)}</div>
-      <div class="name">${esc(p.name)}</div>
-      <div class="place-tag">${esc(p.tag || 'Explore')}</div>`;
+      <div class="name">${pTitle}</div>
+      <div class="place-tag">${pTag}</div>`;
     const cls = `place-card${featured}${hasImg ? ' place-card--img' : ''}`;
     /* 2026-09-28: real link to via/ page; click still opens the SPA place view. */
     return __BJ_VIA_SLUGS.has(vslug)
@@ -901,7 +918,7 @@ function renderHome(el) {
   const routeChips = computePopularRoutes().map(p => {
     const hashNav = `location.hash='#/search?from=${encodeURIComponent(p.from)}&to=${encodeURIComponent(p.to)}'`;
     const slug = bjSlug(p.from) + '-to-' + bjSlug(p.to);
-    const inner = `${esc(pn(p.from))} <span class="rarr">→</span> ${esc(pn(p.to))}<span class="rcnt">${p.n}</span>`;
+    const inner = `<span class="rtxt"><span class="label-en">${esc(p.from)} <span class="rarr">→</span> ${esc(p.to)}</span><span class="label-bn">${esc(pn(p.from))} <span class="rarr">→</span> ${esc(pn(p.to))}</span></span><span class="rcnt">${p.n}</span>`;
     /* 2026-09-28: chips are real <a> links to the SEO page for Google, but
        onclick preventDefault keeps the in-app SPA search UX unchanged. */
     return __BJ_SEO_SLUGS.has(slug)
@@ -913,7 +930,7 @@ function renderHome(el) {
   <div class="hero">
     <div class="hero-route-line">${icon('bus')}</div>
     <div class="container hero-inner">
-      <span class="eyebrow">${icon('ticket')} West Bengal · Route Data</span>
+      <span class="eyebrow">${icon('ticket')} <span class="label-en">West Bengal &middot; Route Data</span><span class="label-bn">পশ্চিমবঙ্গ &middot; বাস রুট তথ্য</span></span>
       <h1>Bus<span class="accent">Jatri</span></h1>
       <p class="tagline en">West Bengal's largest bus timetable</p>
       <p class="tagline bn">পশ্চিমবঙ্গের সবচেয়ে বড় বাস টাইম টেবিল</p>
@@ -927,7 +944,7 @@ function renderHome(el) {
               <input id="fromInput" placeholder="e.g. Bankura" onkeydown="if(event.key==='Enter')doSearch()">
               <button type="button" class="field-clear" onclick="bjClearField('fromInput')" aria-label="Clear From">✕</button>
             </div>
-            <div class="geo-hint">${icon('pin')} <span class="label-en">Detected:</span> <span class="geo-city"></span></div>
+            <div class="geo-hint">${icon('pin')} <span class="label-en">Detected:</span><span class="label-bn">শনাক্ত:</span> <span class="geo-city"></span></div>
           </div>
           <button type="button" class="swap-btn" onclick="swapFromTo()" title="Swap From & To" aria-label="Swap origin and destination"><svg class="icon" viewBox="0 0 24 24"><path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg></button>
           <div class="search-field">
@@ -938,7 +955,7 @@ function renderHome(el) {
             </div>
           </div>
           <div class="search-field">
-            <label>${icon('stops')} <span class="label-en">Stoppage</span><span class="label-bn">স্টপেজ</span> <span class="via-hint">(optional)</span></label>
+            <label>${icon('stops')} <span class="label-en">Stoppage</span><span class="label-bn">স্টপেজ</span> <span class="via-hint"><span class="label-en">(optional)</span><span class="label-bn">(ঐচ্ছিক)</span></span></label>
             <div class="input-wrap">
               <input id="stopInput" placeholder="e.g. Kolaghat" onkeydown="if(event.key==='Enter')doSearch()">
               <button type="button" class="field-clear" onclick="bjClearField('stopInput')" aria-label="Clear Stoppage">✕</button>
@@ -978,7 +995,7 @@ function renderHome(el) {
         <span class="hop-icon hop-sbstc"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="14" rx="3"/><path d="M4 11h16M8 18v2M16 18v2M7.5 14.5h.01M16.5 14.5h.01M8 4V2.5h8V4"/></svg></span>
         <span class="hop-info">
           <span class="hop-name">SBSTC</span>
-          <span class="hop-sub"><span class="label-en">603 buses &middot; 208 routes</span><span class="label-bn">৬০৩ বাস &middot; ২০৮ রুট</span></span>
+          <span class="hop-sub"><span class="label-en">597 buses &middot; 205 routes</span><span class="label-bn">৫৯৭ বাস &middot; ২০৫ রুট</span></span>
         </span>
         <svg class="hop-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
       </a>
@@ -986,7 +1003,7 @@ function renderHome(el) {
         <span class="hop-icon hop-wbtc"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v3M8 5h8M5 8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8Z"/><path d="M5 12h14M8 18l-1.5 3M16 18l1.5 3M8.5 15h.01M15.5 15h.01"/></svg></span>
         <span class="hop-info">
           <span class="hop-name">WBTC</span>
-          <span class="hop-sub"><span class="label-en">1,353 buses &middot; 1,024 routes</span><span class="label-bn">১,৩৫৩ বাস &middot; ১,০২৪ রুট</span></span>
+          <span class="hop-sub"><span class="label-en">1,291 buses &middot; 971 routes</span><span class="label-bn">১,২৯১ বাস &middot; ৯৭১ রুট</span></span>
         </span>
         <svg class="hop-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
       </a>
@@ -994,7 +1011,7 @@ function renderHome(el) {
         <span class="hop-icon hop-nbstc"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 18 6-9 4 5 3-4 5 8H3Z"/><circle cx="17.5" cy="6.5" r="2"/></svg></span>
         <span class="hop-info">
           <span class="hop-name">NBSTC</span>
-          <span class="hop-sub"><span class="label-en">507 buses &middot; 229 routes</span><span class="label-bn">৫০৭ বাস &middot; ২২৯ রুট</span></span>
+          <span class="hop-sub"><span class="label-en">493 buses &middot; 227 routes</span><span class="label-bn">৪৯৩ বাস &middot; ২২৭ রুট</span></span>
         </span>
         <svg class="hop-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
       </a>
@@ -1018,7 +1035,7 @@ function renderHome(el) {
         <span class="hop-icon hop-ac"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/><path d="m9.5 4.5 2.5 2.5 2.5-2.5M9.5 19.5l2.5-2.5 2.5 2.5"/></svg></span>
         <span class="hop-info">
           <span class="hop-name"><span class="label-en">Volvo AC</span><span class="label-bn">ভলভো এসি</span></span>
-          <span class="hop-sub"><span class="label-en">645 AC &middot; 420 routes</span><span class="label-bn">৬৪৫ এসি &middot; ৪২০ রুট</span></span>
+          <span class="hop-sub"><span class="label-en">631 AC &middot; 410 routes</span><span class="label-bn">৬৩১ এসি &middot; ৪১০ রুট</span></span>
         </span>
         <svg class="hop-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
       </a>
