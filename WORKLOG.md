@@ -3,6 +3,21 @@
 Permanent memory of all work done on this site. Read this before starting any new task.
 Newest entries first.
 
+## 2026-12-09 — SEO Keywords, `Raniganj <-> Asansol` + 326 Corridors, SBSTC & Voice Speakable + IndexNow (`0e2fcac847`)
+- **What:**
+  - **Missing High-Demand Corridors Unlocked:** Added `32` `_SECONDARY_HUBS` (`Raniganj`, `Panagarh`, `Budbud`, `Andal`, `Dankuni`, `Bagnan`, `Dhulagarh`, `Uluberia`, `Beliatore`, `Barjora`, `Ramnagar`, `Tarapith`, `Tarakeswar`, `Mayapur`, `Santiniketan`, `Nabadwip`, `Ranaghat`, `Habra`, `Bagdogra`, `Mainaguri`, `Dhupguri`, `Falakata`, `Islampur`, `Khatra`, `Sonamukhi`, `Ilambazar`, `Guskara`, `Memari`, `Pandua`, `Chakdaha`, `Bongaon`, `Basirhat`) at threshold `>= 10` buses in `scripts/gen_seo_pages.py`, unlocking `raniganj-to-asansol` (`106` timed buses), `asansol-to-raniganj` (`110`), `kolaghat-to-bagnan`, `rampurhat-to-tarapith`, etc. (`4,424` route pages, `4,198` `sitemap.xml` URLs, `7,492` total across sitemaps). Added `Uluberia`, `Santiniketan`, `Chakdaha` Bengali names and wired fallback to `route_content.bn_place` so `Raniganj -> রানিগঞ্জ` translates cleanly.
+  - **Voice Search, CTR & `<h1>` Intent Upgrade (`gen_seo_pages.py`, `css/extras.css`, `scripts/add_faq.py`):** Added primary keyword subtitle inside `<h1>` (`<Origin> → <Dest> Bus Timetable, Timings & Fare`), concise top direct-answer paragraph (`.seo-voice-ans`), and `WebPage` JSON-LD with `SpeakableSpecification`. Fixed `_extract_dom_buses()` in `scripts/add_faq.py` (`_slice_segment`) so pass-through route pages report accurate segment via-stops and segment fare estimates (e.g. `Kalipahari More`, `₹30 – ₹35` on `Raniganj -> Asansol`) rather than full-journey stops/fares.
+  - **SBSTC & Operator Pages Boost (`scripts/gen_operator_pages.py`):** Upgraded all 5 operator pages — especially `SBSTC Bus Time Table, Depot List & Volvo AC Schedules` (`603` buses / `208` routes), added `.op-voice-ans` spoken summary, `SpeakableSpecification`, `Organization` `@id`, and replaced leftover guide-link emojis with inline `svg_icon` glyphs.
+  - **Brand Entity & Instant Indexing:** Added `@id`-linked `Organization` (`alternateName`: `Bus Jatri`, `BusJatri.in`, `বাসযাত্রী`, `বাস যাত্রী`; `areaServed: West Bengal`; `founder: Suvash Murmu`) + `WebSite` JSON-LD on `index.html`, `about.html`, and generated pages; added IndexNow verification key `bc2ee2e9a7af6b8cd60201f285243288.txt`, `scripts/submit_indexnow.py`, and `.github/workflows/indexnow.yml`.
+- **Verified:**
+  - `node scripts/test_search_flow.js`: `21 passed, 0 failed`; `node scripts/render_test.js`: `RENDER OK: action row + timetable render correctly (6943 chars, 4 icon buttons)`; `check_duplicate_titles.py`: `0` duplicates (`11,979` served pages); `check_content.py`: `0 problem(s)`.
+  - Deployable CF assets: `12,155 / 20,000` (`+1` IndexNow `.txt`), leaving `~7,844` slots headroom.
+  - CI & Live (`0e2fcac847`): `Workers Builds: busjatri` & `duplicate-titles` `completed (success)`; live CDN confirmed `HTTP 200` on `/bus-time-table/raniganj-to-asansol`, `/bus-time-table/asansol-to-raniganj`, `/bc2ee2e9a7af6b8cd60201f285243288.txt`, updated `sbstc-buses`, `SpeakableSpecification` + `seo-voice-ans` + `Kalipahari More` + `রানিগঞ্জ`, and `IndexNow` submission (`HTTP 200`).
+- **Next / Open:**
+  - Configure `www.busjatri.in` → `https://busjatri.in` `301` redirect in Cloudflare Rules + check Google Search Console Indexing / Coverage after `sitemap-index.xml` refresh.
+
+---
+
 ## 2026-12-09 — Batch C (`.home-ops` Grid & Kolkata Hub Parity) + 64-Shard Cloudflare Asset Optimization (`7edcbca78e`)
 - **What:**
   - **Homepage Popular Operators & Services Grid (Batch C1):** Replaced plain `.op-chip` pills in `index.html` and `app/search/app.js` (`renderHome`) with the responsive 6-card `.home-ops-grid` / `.hop-card` layout in `css/extras.css` + inline `index.html` polish (`2×3` mobile, `3×2` desktop/tablet) showing real bilingual operator counts (`SBSTC 603/208`, `WBTC 1,353/1,024`, `NBSTC 507/229`, `Kolkata City Bus 73 CSTC + 254 pvt`, `Shyamoli 178/112`, `Volvo AC 645/420`).

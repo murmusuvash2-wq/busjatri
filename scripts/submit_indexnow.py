@@ -70,7 +70,10 @@ def submit(key, urls):
     req = urllib.request.Request(
         "https://api.indexnow.org/indexnow",
         data=payload,
-        headers={"Content-Type": "application/json; charset=utf-8"},
+        headers={
+            "Content-Type": "application/json; charset=utf-8",
+            "User-Agent": "BusJatriBot/1.0 (+https://busjatri.in/)",
+        },
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=20) as resp:
