@@ -3,6 +3,24 @@
 Permanent memory of all work done on this site. Read this before starting any new task.
 Newest entries first.
 
+## 2026-12-09 — Database & Search Result Deduplication (`8a11dc9d2d`)
+- **What:**
+  - **Master Database Cleanup (`scripts/dedup_buses.py` → `data/busjatri_data.json`):** Reduced `5,887` → `5,591` buses (`-296` exact duplicates) across 4 idempotent passes while preserving distinct trips, AC/Non-AC variants, and numbered govt routes (`WBTC AC-5` / `AC-6`):
+    - Removed `159` redundant `ktr-*-1` / `*-dn` mirror twins whose base records already carried `down_time` (`pass1_twin_removed: 159`).
+    - Merged `99` duplicate records sharing `(reg_no, departure_time)` across West Bengal stand aliases (`Alisha`/`Nababhat`/`Tinkonia` ↔ `Bardhaman`, `Esplanade`/`Dharmatala` ↔ `Kolkata`, `Mougram`/`Maugram`, etc.) (`pass2_reg_dep_merged: 99`).
+    - Merged `36` cross-source same-corridor/same-minute duplicates + `2` empty-reg `wbbustimecom` partial sub-route stubs (`pass3_od_dep_merged: 36`, `pass3b_subroute_stub_removed: 2`).
+    - Stripped colliding `down_time` on `350` records where a separate active reverse-direction record already departed within `±5 min`, eliminating `FWD`+`RET` double cards (`pass4_down_time_stripped: 350`).
+  - **Unified Frontend Search Deduplication (`app/search/stop-search-all.js` → `js/stop-search-all.js`, `js/app.bundle.js`):** Replaced `routeMode`-only `dedupMap` with unified `dedupRows(list, isRoute)` shared across route (`from && to`), `stop`, single-place (`fromOnly`), time, and operator queries, keyed by `(normRegKey, depMin)` and phonetic `routeBusKey` + stand-aliased endpoint (`STAND_ALIAS`), keeping valid destination splits (verified `Shyamoli Paribahan`: `178` intact) and govt route codes distinct.
+  - **Static Pages, Shards & Regression Guard (`scripts/finalize_pages.py`, `scripts/test_search_flow.js`, `sw.js`):** Rebuilt `64` shards, `app-index.json`, and all static route/operator HTML pages (`5,591` buses, `3,416` routes, `6,048` stops), bumped `sw.js` (`bj-shell-20261209c` / `bj-data-20261209c`), and added 5 `No dupes:` regression tests (`Asansol -> Raniganj`, `Raniganj -> Asansol`, `Stop Raniganj`, `From Bankura`, `Operator SBSTC`) to `scripts/test_search_flow.js`.
+- **Verified:**
+  - `node scripts/test_search_flow.js`: `26 passed, 0 failed` (`No dupes`: `Asansol -> Raniganj` `275` cards / `0` dupes; `Raniganj -> Asansol` `272` / `0`; `Stop Raniganj` `426` / `0`; `From Bankura` `959` / `0`; `Operator SBSTC` `599` / `0`; `Shyamoli Paribahan` `178`).
+  - `node scripts/render_test.js`: `RENDER OK: action row + timetable render correctly (6943 chars, 4 icon buttons)`; `check_duplicate_titles.py`: `0` duplicates (`11,979` served pages); `check_content.py`: `0 problem(s)`.
+  - Deployable CF assets: `12,524 / 20,000`.
+  - CI & Live (`8a11dc9d2d`): `Workers Builds: busjatri` & `duplicate-titles` `completed -> success`; live CDN confirmed `200 OK` on `/js/stop-search-all.js` (`dedupRows`, `normRegKey`), `/data/app-index.json` (`5591` buses), and `/bus-time-table/raniganj-to-asansol.html` (`106` static cards, `0` dupes).
+- **Files:** `scripts/dedup_buses.py`, `data/busjatri_data.json`, `data/app-index.json`, `data/app-index-lite.json`, `data/home-index.json`, `data/bus-details/s00.json`..`s3f.json`, `app/search/stop-search-all.js`, `js/stop-search-all.js`, `js/app.bundle.js`, `scripts/test_search_flow.js`, `sw.js`, regenerated `bus-time-table/*.html` & operator HTMLs.
+
+---
+
 ## 2026-12-09 — SEO Keywords, `Raniganj <-> Asansol` + 326 Corridors, SBSTC & Voice Speakable + IndexNow (`0e2fcac847`)
 - **What:**
   - **Missing High-Demand Corridors Unlocked:** Added `32` `_SECONDARY_HUBS` (`Raniganj`, `Panagarh`, `Budbud`, `Andal`, `Dankuni`, `Bagnan`, `Dhulagarh`, `Uluberia`, `Beliatore`, `Barjora`, `Ramnagar`, `Tarapith`, `Tarakeswar`, `Mayapur`, `Santiniketan`, `Nabadwip`, `Ranaghat`, `Habra`, `Bagdogra`, `Mainaguri`, `Dhupguri`, `Falakata`, `Islampur`, `Khatra`, `Sonamukhi`, `Ilambazar`, `Guskara`, `Memari`, `Pandua`, `Chakdaha`, `Bongaon`, `Basirhat`) at threshold `>= 10` buses in `scripts/gen_seo_pages.py`, unlocking `raniganj-to-asansol` (`106` timed buses), `asansol-to-raniganj` (`110`), `kolaghat-to-bagnan`, `rampurhat-to-tarapith`, etc. (`4,424` route pages, `4,198` `sitemap.xml` URLs, `7,492` total across sitemaps). Added `Uluberia`, `Santiniketan`, `Chakdaha` Bengali names and wired fallback to `route_content.bn_place` so `Raniganj -> রানিগঞ্জ` translates cleanly.
