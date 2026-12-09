@@ -3,6 +3,18 @@
 Permanent memory of all work done on this site. Read this before starting any new task.
 Newest entries first.
 
+## 2026-12-09 — Unified Header/Footer Logo, 1200×630 OG Share Card & Minimal Operator Pages (`76923fa838`)
+- **What:**
+  - **Unified Header & Footer Logo (`scripts/components/footer.py`, `scripts/unify_footer.py`, `css/extras.css`, `css/cstc-city.css`, `index.html`):** Synced footer brand markup to root-relative `/logo.png` at matching `38×38` dimensions and matching `Fraunces` `1.3rem` `BusJatri` typography; updated Organization JSON-LD `"logo"` to `https://busjatri.in/logo.png` and bus count to `5,591+`. Ran `unify_footer.py --write` + `bump_asset_versions.py` so every page loads `/logo.png?v=0b876a2b` in both header and footer (`11,819` pages stamped).
+  - **New Facebook / WhatsApp Share Preview (`og-image.png`, `index.html`, `scripts/finalize_pages.py`, `scripts/bump_asset_versions.py`):** Generated new `1200×630` PNG social card using the actual round `logo.png`, `Fraunces` + `IBM Plex Sans Bengali`, verified stats (`5,591+ Buses`, `3,416+ Routes`, `6,048+ Stoppages`), and Bengal highway poster artwork; added `og:image:width`/`height`/`type`/`og:locale` and automated `og-image.png?v=87ab872c` cache-busting so social crawlers refresh immediately.
+  - **Clean Minimal Operator Pages (`scripts/gen_operator_pages.py`):** Shortened H1 subtitles to 1-liners, removed the repetitive `.op-voice-ans` summary paragraph above the search box, trimmed Popular Routes (`18 → 12`) and Destinations (`40 → 24`), and converted the 3 open editorial walls into collapsible `<details class="op-faq op-ed-details">` guides (`~1,433` visible words → `599` initial visible words on `sbstc-buses.html`). *(Untimed/reg-number database records intentionally left untouched per user directive.)*
+  - Bumped [sw.js](sw.js) (`bj-shell-20261209h` / `bj-data-20261209h`).
+- **Verified:**
+  - `check_duplicate_titles.py` (`11,775` served pages): `0` duplicates; `check_content.py`: `0 problem(s)`; `render_test.js`: `RENDER OK (6943 chars, 4 icon buttons)`; Node VM operator search: `sbstc-buses` `24` matches (`16.20ms`), `wbtc-buses` `22` matches (`40.75ms`).
+  - CI (`Workers Builds: busjatri`, `duplicate-titles`) `success`; live CDN returned `200 OK` on `/`, `/bus-time-table/sbstc-buses`, `/bus-time-table/`, `/og-image.png?v=87ab872c` (`458,158` bytes), and `/sw.js`.
+
+---
+
 ## 2026-12-09 — Remove Redundant Footer Brand Tagline Sitewide (`1a0b2a5b26`)
 - **What:** Removed `<p class="footer-brand-tag">` (`"District-by-district bus timings, stoppages & routes across West Bengal"`) from [scripts/components/footer.py](scripts/components/footer.py), synced all `11,818` HTML pages via [scripts/unify_footer.py](scripts/unify_footer.py), and bumped [sw.js](sw.js) (`bj-shell-20261209g` / `bj-data-20261209g`), leaving just the clean `BusJatri` logo mark in `.footer-brand`.
 - **Verified:** `0` matches of `District-by-district` in static HTML, `check_duplicate_titles.py` (`11,775` served pages): `0`, `check_content.py`: `0 problem(s)`, `render_test.js`: `RENDER OK`. CI (`Workers Builds: busjatri`, `duplicate-titles`) `success`; live `/`, `/bus-time-table/`, `/bus-time-table/sbstc-buses`, `/guides/`, and `/sw.js` verified `200 OK`.
