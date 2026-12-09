@@ -962,8 +962,124 @@ from components.footer import footer_html  # noqa: E402
 
 
 
-def shell(title, description, canonical, body, schema="", robots=None):
+PLACE_POSTERS = {
+    "kolkata": "kolkata.webp",
+    "esplanade": "kolkata.webp",
+    "dharmatala": "kolkata.webp",
+    "babughat": "kolkata.webp",
+    "karunamoyee": "karunamoyee.webp",
+    "salt lake": "karunamoyee.webp",
+    "howrah": "howrah.webp",
+    "howrah station": "howrah.webp",
+    "santragachi": "howrah.webp",
+    "airport": "airport-newtown.webp",
+    "new town": "airport-newtown.webp",
+    "barasat": "barasat.webp",
+    "habra": "barasat.webp",
+    "bongaon": "barasat.webp",
+    "durgapur": "durgapur.webp",
+    "asansol": "durgapur.webp",
+    "raniganj": "durgapur.webp",
+    "bardhaman": "durgapur.webp",
+    "burdwan": "durgapur.webp",
+    "panagarh": "durgapur.webp",
+    "digha": "digha.webp",
+    "mandarmani": "mandarmani.webp",
+    "haldia": "mandarmani.webp",
+    "contai": "mandarmani.webp",
+    "arambagh": "arambagh.webp",
+    "tarakeswar": "arambagh.webp",
+    "tarkeshwar": "arambagh.webp",
+    "bankura": "bankura.webp",
+    "bishnupur": "bishnupur.webp",
+    "mukutmanipur": "mukutmanipur.webp",
+    "purulia": "purulia.webp",
+    "bolpur": "bolpur.webp",
+    "santiniketan": "bolpur.webp",
+    "suri": "bolpur.webp",
+    "tarapith": "tarapith.webp",
+    "rampurhat": "tarapith.webp",
+    "mayapur": "mayapur.webp",
+    "krishnanagar": "mayapur.webp",
+    "nabadwip": "mayapur.webp",
+    "berhampore": "berhampore.webp",
+    "malda": "malda.webp",
+    "siliguri": "darjeeling.webp",
+    "darjeeling": "darjeeling.webp",
+    "cooch behar": "cooch-behar.webp",
+    "alipurduar": "cooch-behar.webp",
+    "jalpaiguri": "cooch-behar.webp",
+    "jhargram": "jhargram.webp",
+    "midnapore": "jhargram.webp",
+    "kharagpur": "jhargram.webp",
+}
+
+
+def pick_place_poster(*places):
+    for p in places:
+        key = re.sub(r"\([^)]*\)", " ", str(p or "").lower()).strip()
+        key = re.sub(r"\s+", " ", key)
+        if key in PLACE_POSTERS:
+            return PLACE_POSTERS[key]
+        first = key.split()[0] if key else ""
+        if first in PLACE_POSTERS:
+            return PLACE_POSTERS[first]
+    return ""
+
+
+def render_route_visual(d_origin, d_destination, major_stops=None):
+    nodes = [d_origin]
+    for s in (major_stops or [])[:2]:
+        if s and s not in nodes and s != d_destination:
+            nodes.append(s)
+    if d_destination and d_destination != d_origin:
+        nodes.append(d_destination)
+    n_len = len(nodes)
+    pts_x = [60] if n_len == 1 else [60 + round(i * (410 / (n_len - 1))) for i in range(n_len)]
+    svg_nodes = []
+    if len(pts_x) >= 2:
+        svg_nodes.append(
+            f'<line x1="{pts_x[0]}" y1="54" x2="{pts_x[-1]}" y2="54" '
+            'stroke="var(--amber,#b8791f)" stroke-width="3" stroke-dasharray="6 5" opacity="0.72"/>'
+        )
+    for idx, (x, lbl) in enumerate(zip(pts_x, nodes)):
+        is_end = (idx == 0 or idx == len(pts_x) - 1)
+        fill = "var(--amber,#b8791f)" if idx == 0 else ("var(--maroon,#a13b2e)" if idx == len(pts_x) - 1 else "var(--surface,#fffcf4)")
+        short = esc(str(lbl)[:16])
+        svg_nodes.append(
+            f'<circle cx="{x}" cy="54" r="{6 if is_end else 4.5}" fill="{fill}" stroke="var(--amber-ink,#6b4610)" stroke-width="2"/>'
+            f'<text x="{x}" y="82" text-anchor="middle" font-size="11" font-weight="{"700" if is_end else "600"}" fill="var(--ink,#211c16)">{short}</text>'
+        )
+    corridor_svg = (
+        '<svg viewBox="0 0 530 105" role="img" aria-label="Route corridor schematic">'
+        f'<text x="12" y="20" font-size="10.5" font-weight="700" letter-spacing="1" fill="var(--amber-ink,#6b4610)">ROUTE CORRIDOR · {esc(d_origin.upper())} → {esc(d_destination.upper())}</text>'
+        + "".join(svg_nodes)
+        + "</svg>"
+    )
+    poster = pick_place_poster(d_destination, d_origin)
+    cap_en = f"{d_origin} to {d_destination} highway corridor &amp; key halts"
+    cap_bn = f"{bn_place(d_origin)} থেকে {bn_place(d_destination)} বাস রুট ও প্রধান স্টপেজ"
+    if poster:
+        return (
+            '<figure class="bj-route-visual">'
+            '<div class="bj-rv-grid has-photo">'
+            f'<div class="bj-rv-photo"><img src="../img/places/{esc(poster)}" alt="{esc(d_origin)} to {esc(d_destination)} bus corridor" width="480" height="270" loading="lazy" decoding="async"></div>'
+            f'<div class="bj-rv-svg">{corridor_svg}</div>'
+            '</div>'
+            f'<figcaption class="bj-rv-cap"><span class="label-en">{cap_en}</span><span class="label-bn">{cap_bn}</span></figcaption>'
+            '</figure>'
+        )
+    return (
+        '<figure class="bj-route-visual">'
+        f'<div class="bj-rv-svg">{corridor_svg}</div>'
+        f'<figcaption class="bj-rv-cap"><span class="label-en">{cap_en}</span><span class="label-bn">{cap_bn}</span></figcaption>'
+        '</figure>'
+    )
+
+
+def shell(title, description, canonical, body, schema="", robots=None, og_img=None):
     robots_tag = f'\n<meta name="robots" content="{esc(robots)}">' if robots else ""
+    og_image_url = og_img or f"{BASE}/og-image.png"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -976,10 +1092,11 @@ def shell(title, description, canonical, body, schema="", robots=None):
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{esc(canonical)}">
-<meta property="og:image" content="https://busjatri.in/og-image.png">
+<meta property="og:image" content="{esc(og_image_url)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(description)}">
+<meta name="twitter:image" content="{esc(og_image_url)}">
 <meta name="theme-color" content="#b8791f">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
@@ -1588,14 +1705,18 @@ def generate_route_page(origin, destination, buses, robots=None):
   </div>
 </section>"""
 
-    body = hero + summary_card + reverse_section + timetable + route_section + major_section + related_section + faq_section + about_route_section
+    route_visual = render_route_visual(d_origin, d_destination, major_stops)
+    route_poster = pick_place_poster(d_destination, d_origin)
+    route_og_img = f"{BASE}/img/places/{route_poster}" if route_poster else None
+
+    body = hero + summary_card + reverse_section + timetable + route_visual + route_section + major_section + related_section + faq_section + about_route_section
 
     schema = (
         faq_schema([(q_en, a_en) for q_en, a_en, _, _ in faqs]) + "\n" +
         breadcrumb_schema([("Home", "/"), ("Bus Timetable", "/bus-time-table/"), (f"{d_origin} to {d_destination}", f"/bus-time-table/{filename}")]) + "\n" +
         webpage_schema(title, description, canonical, is_route=True)
     )
-    return filename, shell(title, description, canonical, body, schema, robots=robots)
+    return filename, shell(title, description, canonical, body, schema, robots=robots, og_img=route_og_img)
 
 
 def generate_place_page(place, buses):
@@ -1756,6 +1877,9 @@ def generate_place_page(place, buses):
         ),
     ])
 
+    place_poster = pick_place_poster(place)
+    place_og_img = f"{BASE}/img/places/{place_poster}" if place_poster else None
+
     return filename, shell(
         title,
         description,
@@ -1763,6 +1887,7 @@ def generate_place_page(place, buses):
         body,
         schema,
         robots="noindex, follow" if len(destinations) <= 2 else None,
+        og_img=place_og_img,
     )
 
 

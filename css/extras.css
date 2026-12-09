@@ -429,6 +429,9 @@ body.lang-bn .home-ops-head h2 {
   background: var(--govt-soft, rgba(53,96,138,.12));
   color: var(--govt, #35608a);
 }
+.hop-sbstc { background: rgba(192,86,33,.13); color: #b84a14; }
+.hop-wbtc  { background: rgba(33,94,168,.13); color: #1c4f91; }
+.hop-nbstc { background: rgba(38,108,68,.13); color: #22633e; }
 .hop-city {
   background: var(--amber-soft, rgba(184,121,31,.14));
   color: var(--amber-ink, #6b4610);
@@ -438,9 +441,13 @@ body.lang-bn .home-ops-head h2 {
   color: var(--maroon, #a13b2e);
 }
 .hop-ac {
-  background: var(--green-soft, rgba(63,107,66,.13));
-  color: var(--green, #3f6b42);
+  background: rgba(20,120,130,.13);
+  color: #136973;
 }
+[data-theme="dark"] .hop-sbstc { background: rgba(242,155,100,.16); color: #f29b64; }
+[data-theme="dark"] .hop-wbtc  { background: rgba(124,180,245,.16); color: #7cb4f5; }
+[data-theme="dark"] .hop-nbstc { background: rgba(117,207,155,.16); color: #75cf9b; }
+[data-theme="dark"] .hop-ac    { background: rgba(98,200,209,.16); color: #62c8d1; }
 .hop-info {
   display: flex;
   flex-direction: column;
@@ -698,3 +705,17 @@ a.place-card{display:block}
   .route-chip{min-height:44px}
   .bus-meta-grid{grid-template-columns:1fr}
 }
+
+/* Shared editorial hero & route corridor visuals */
+.hero-split{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:center}
+@media(min-width:720px){.hero-split{grid-template-columns:minmax(0,1fr) 290px;gap:20px}}
+.hero-poster{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line,rgba(33,28,22,.14));background:var(--surface-2,#efe6d3);aspect-ratio:16/9;box-shadow:0 4px 14px rgba(33,28,22,.08)}
+.hero-poster img{width:100%;height:100%;object-fit:cover;display:block}
+.bj-route-visual{margin:16px 0 22px;background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.13));border-radius:16px;overflow:hidden}
+.bj-rv-grid{display:grid;grid-template-columns:1fr}
+@media(min-width:680px){.bj-rv-grid.has-photo{grid-template-columns:250px 1fr;align-items:stretch}}
+.bj-rv-photo{margin:0;background:var(--surface-2,#efe6d3)}
+.bj-rv-photo img{width:100%;height:100%;max-height:170px;object-fit:cover;display:block}
+.bj-rv-svg{padding:12px 16px;display:flex;flex-direction:column;justify-content:center}
+.bj-rv-svg svg{width:100%;height:auto;display:block}
+.bj-rv-cap{padding:7px 14px;font-size:12px;color:var(--ink-dim,#6f6653);border-top:1px dashed var(--line,rgba(33,28,22,.13));background:var(--surface-2,#efe6d3)}

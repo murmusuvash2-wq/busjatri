@@ -914,9 +914,10 @@ GUIDES = [
 ]
 
 
-def render_shell(title, desc, canonical, body_html, schema_json):
+def render_shell(title, desc, canonical, body_html, schema_json, og_img=None):
     hdr = header_html()
     ftr = footer_html("../")
+    og_image_url = og_img or f"{BASE}/og-image.png"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -929,8 +930,9 @@ def render_shell(title, desc, canonical, body_html, schema_json):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="article">
 <meta property="og:url" content="{esc(canonical)}">
-<meta property="og:image" content="{BASE}/og-image.png">
+<meta property="og:image" content="{esc(og_image_url)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{esc(og_image_url)}">
 <meta name="theme-color" content="#b8791f">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
@@ -967,14 +969,17 @@ def render_shell(title, desc, canonical, body_html, schema_json):
 .g-flt:hover{{border-color:var(--amber,#b8791f);color:var(--ink,#211c16)}}
 .g-flt.is-on{{background:var(--amber-soft,#f6e7c6);border-color:var(--amber,#b8791f);color:var(--amber-ink,#6b4610)}}
 .g-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:16px}}
-.g-card{{display:flex;flex-direction:column;justify-content:space-between;background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.14));border-radius:16px;padding:18px;text-decoration:none;color:inherit;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}}
+.g-card{{display:flex;flex-direction:column;justify-content:space-between;background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.14));border-radius:16px;padding:0;overflow:hidden;text-decoration:none;color:inherit;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}}
 .g-card:hover{{transform:translateY(-2px);box-shadow:0 8px 20px rgba(50,35,10,.08);border-color:var(--amber,#b8791f);text-decoration:none}}
+.g-card-thumb{{width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--surface-2,#efe6d3);border-bottom:1px solid var(--line,rgba(33,28,22,.1))}}
+.g-card-thumb img{{width:100%;height:100%;object-fit:cover;display:block}}
+.g-card-body{{padding:14px 16px 6px}}
 .g-card-top{{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}}
-.g-card-ic{{width:32px;height:32px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:var(--amber-soft,#f6e7c6);color:var(--amber-ink,#6b4610)}}
+.g-card-ic{{width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;background:var(--amber-soft,#f6e7c6);color:var(--amber-ink,#6b4610)}}
 .g-card-tag{{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--amber-soft,#f6e7c6);color:var(--amber-ink,#6b4610)}}
 .g-card h2{{font-size:1.02rem;line-height:1.35;margin:0 0 8px;color:var(--ink,#211c16)}}
-.g-card p{{font-size:13.2px;line-height:1.55;color:var(--ink-dim,#5e5546);margin:0 0 12px}}
-.g-card-go{{font-size:12.5px;font-weight:700;color:var(--amber-ink,#6b4610)}}
+.g-card p{{font-size:13.2px;line-height:1.55;color:var(--ink-dim,#5e5546);margin:0 0 10px}}
+.g-card-go{{display:block;padding:0 16px 14px;font-size:12.5px;font-weight:700;color:var(--amber-ink,#6b4610)}}
 .g-faq details{{background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.13));border-radius:12px;margin:8px 0}}
 .g-faq summary{{padding:12px 15px;cursor:pointer;font-weight:600;font-size:14px;color:var(--ink,#211c16);list-style:none}}
 .g-faq summary::-webkit-details-marker{{display:none}}
@@ -1020,16 +1025,26 @@ REGION_MAP = {
 }
 
 GUIDE_PLACE_IMG = {
-    "esplanade-babughat-bus-stand-guide": ("kolkata.webp", "Kolkata bus corridor & Esplanade heritage terminus", "কলকাতা ও এসপ্ল্যানেড বাস টার্মিনাস চিত্র"),
-    "kolkata-to-digha-bus-travel-guide": ("digha.webp", "Kolkata to Digha coastal route via Kolaghat & Contai", "কলকাতা থেকে দীঘা উপকূলীয় বাস রুট"),
-    "haldia-contai-purba-medinipur-bus-guide": ("mandarmani.webp", "Purba Medinipur coastal highway — Haldia, Contai & Mandarmani", "পূর্ব মেদিনীপুর উপকূলীয় হাইওয়ে"),
-    "siliguri-tenzing-norgay-north-bengal-guide": ("darjeeling.webp", "North Bengal foothills — Siliguri TNCBT to Darjeeling & Dooars", "শিলিগুড়ি TNCBT থেকে দার্জিলিং ও ডুয়ার্স রুট"),
-    "bankura-gobindanagar-bus-stand-guide": ("bankura.webp", "Bankura Gobindanagar bus hub connecting Durgapur & Rarh Bengal", "বাঁকুড়া গোবিন্দনগর বাস স্ট্যান্ড ও রুট"),
-    "bankura-purulia-jangalmahal-bus-guide": ("purulia.webp", "Purulia & Jangalmahal bus corridor across Ajodhya foothills", "পুরুলিয়া ও জঙ্গলমহল বাস করিডোর"),
-    "bishnupur-mukutmanipur-weekend-bus-guide": ("bishnupur.webp", "Bishnupur terracotta heritage & Mukutmanipur weekend route", "বিষ্ণুপুর ও মুকুটমণিপুর ভ্রমণ রুট"),
-    "bolpur-tarapith-suri-birbhum-bus-guide": ("bolpur.webp", "Bolpur Santiniketan, Suri & Tarapith Birbhum bus belt", "বোলপুর শান্তিনিকেতন, সিউড়ি ও তারাপীঠ রুট"),
-    "krishnanagar-mayapur-nadia-bus-guide": ("mayapur.webp", "Nadia transit corridor — Krishnanagar to Mayapur & Nabadwip", "কৃষ্ণনগর থেকে মায়াপুর ও নবদ্বীপ বাস রুট"),
-    "midnapore-kharagpur-bus-stand-guide": ("jhargram.webp", "Paschim Medinipur, Kharagpur & Jhargram highway links", "পশ্চিম মেদিনীপুর, খড়্গপুর ও ঝাড়গ্রাম রুট"),
+    "esplanade-babughat-bus-stand-guide": ("places/kolkata.webp", "Kolkata bus corridor & Esplanade heritage terminus", "কলকাতা ও এসপ্ল্যানেড বাস টার্মিনাস চিত্র"),
+    "karunamoyee-salt-lake-bus-stand-guide": ("places/karunamoyee.webp", "Karunamoyee Central Bus Terminus & Salt Lake Sector V metro hub", "করুণাময়ী সেন্ট্রাল বাস টার্মিনাস ও সল্টলেক হাব"),
+    "howrah-santragachi-airport-bus-guide": ("places/howrah.webp", "Howrah Station riverfront bus terminus & rail-to-bus transfer bays", "হাওড়া স্টেশন ও নদীর পাড়ের বাস টার্মিনাস"),
+    "airport-newtown-ac-shuttle-bus-guide": ("places/airport-newtown.webp", "Kolkata Airport & New Town Biswa Bangla Gate AC shuttle corridor", "কলকাতা এয়ারপোর্ট ও নিউটাউন বিশ্ব বাংলা গেট এসি বাস রুট"),
+    "barasat-champadali-north-24parganas-guide": ("places/barasat.webp", "Barasat Champadali & North 24 Parganas highway bus gateway", "বারাসাত চম্পাদালি ও উত্তর ২৪ পরগনা বাস রুট"),
+    "kolkata-to-digha-bus-travel-guide": ("places/digha.webp", "Kolkata to Digha coastal route via Kolaghat & Contai", "কলকাতা থেকে দীঘা উপকূলীয় বাস রুট"),
+    "haldia-contai-purba-medinipur-bus-guide": ("places/mandarmani.webp", "Purba Medinipur coastal highway — Haldia, Contai & Mandarmani", "পূর্ব মেদিনীপুর উপকূলীয় হাইওয়ে"),
+    "arambagh-tarakeswar-hooghly-bus-guide": ("places/arambagh.webp", "Arambagh, Tarakeswar & Hooghly rural Bengal bus corridor", "আরামবাগ, তারকেশ্বর ও হুগলি গ্রামীণ বাস রুট"),
+    "durgapur-asansol-burdwan-gt-road-guide": ("places/durgapur.webp", "Durgapur, Asansol & Burdwan NH-19 GT Road express corridor", "দুর্গাপুর, আসানসোল ও বর্ধমান জিটি রোড এক্সপ্রেস রুট"),
+    "sbstc-nbstc-wbtc-bus-booking-guide": ("ops/sbstc.webp", "West Bengal state corporation buses — SBSTC, NBSTC & WBTC booking", "পশ্চিমবঙ্গ সরকারি বাস (SBSTC, NBSTC, WBTC) বুকিং"),
+    "siliguri-tenzing-norgay-north-bengal-guide": ("places/darjeeling.webp", "North Bengal foothills — Siliguri TNCBT to Darjeeling & Dooars", "শিলিগুড়ি TNCBT থেকে দার্জিলিং ও ডুয়ার্স রুট"),
+    "malda-rathbari-gourkanya-bus-guide": ("places/malda.webp", "Malda Rathbari & Gourkanya highway hub on NH-12", "মালদা রথবাড়ি ও গৌড়কন্যা NH-12 বাস হাব"),
+    "cooch-behar-alipurduar-dooars-bus-guide": ("places/cooch-behar.webp", "Cooch Behar, Alipurduar & Dooars North Bengal bus network", "কোচবিহার, আলিপুরদুয়ার ও ডুয়ার্স বাস নেটওয়ার্ক"),
+    "bankura-gobindanagar-bus-stand-guide": ("places/bankura.webp", "Bankura Gobindanagar bus hub connecting Durgapur & Rarh Bengal", "বাঁকুড়া গোবিন্দনগর বাস স্ট্যান্ড ও রুট"),
+    "bankura-purulia-jangalmahal-bus-guide": ("places/purulia.webp", "Purulia & Jangalmahal bus corridor across Ajodhya foothills", "পুরুলিয়া ও জঙ্গলমহল বাস করিডোর"),
+    "bishnupur-mukutmanipur-weekend-bus-guide": ("places/bishnupur.webp", "Bishnupur terracotta heritage & Mukutmanipur weekend route", "বিষ্ণুপুর ও মুকুটমণিপুর ভ্রমণ রুট"),
+    "bolpur-tarapith-suri-birbhum-bus-guide": ("places/bolpur.webp", "Bolpur Santiniketan, Suri & Tarapith Birbhum bus belt", "বোলপুর শান্তিনিকেতন, সিউড়ি ও তারাপীঠ রুট"),
+    "krishnanagar-mayapur-nadia-bus-guide": ("places/mayapur.webp", "Nadia transit corridor — Krishnanagar to Mayapur & Nabadwip", "কৃষ্ণনগর থেকে মায়াপুর ও নবদ্বীপ বাস রুট"),
+    "berhampore-mohana-murshidabad-bus-guide": ("places/berhampore.webp", "Berhampore Mohana & Murshidabad Hazarduari highway corridor", "বহরমপুর মোহনা ও মুর্শিদাবাদ বাস করিডোর"),
+    "midnapore-kharagpur-bus-stand-guide": ("places/jhargram.webp", "Paschim Medinipur, Kharagpur & Jhargram highway links", "পশ্চিম মেদিনীপুর, খড়্গপুর ও ঝাড়গ্রাম রুট"),
 }
 
 
@@ -1058,11 +1073,11 @@ def render_guide_visual(g):
 
     photo = GUIDE_PLACE_IMG.get(g["slug"])
     if photo:
-        fn, cap_en, cap_bn = photo
+        rel_fn, cap_en, cap_bn = photo
         return (
             '<figure class="g-visual">'
             '<div class="g-visual-row has-photo">'
-            f'<img src="../img/places/{esc(fn)}" alt="{esc(cap_en)}" width="480" height="270" loading="eager" decoding="async">'
+            f'<img src="../img/{esc(rel_fn)}" alt="{esc(cap_en)}" width="480" height="270" loading="eager" decoding="async">'
             f'<div class="g-svg-box">{corridor_svg}</div>'
             '</div>'
             f'<figcaption><span class="label-en">{esc(cap_en)}</span><span class="label-bn">{esc(cap_bn)}</span></figcaption>'
@@ -1081,14 +1096,22 @@ def build_index():
     cards = []
     for g in GUIDES:
         reg = REGION_MAP.get(g["slug"], "south")
+        photo = GUIDE_PLACE_IMG.get(g["slug"])
+        thumb_html = (
+            f'<div class="g-card-thumb"><img src="../img/{esc(photo[0])}" alt="{esc(photo[1])}" width="480" height="270" loading="lazy" decoding="async"></div>'
+            if photo else ""
+        )
         cards.append(f"""<a class="g-card" data-reg="{esc(reg)}" href="{esc(g['slug'])}">
   <div>
-    <div class="g-card-top">
-      <span class="g-card-ic" aria-hidden="true">{svg_icon(g['icon'], 17)}</span>
-      <span class="g-card-tag"><span class="label-en">{esc(g['tag_en'])}</span><span class="label-bn">{esc(g['tag_bn'])}</span></span>
+    {thumb_html}
+    <div class="g-card-body">
+      <div class="g-card-top">
+        <span class="g-card-ic" aria-hidden="true">{svg_icon(g['icon'], 16)}</span>
+        <span class="g-card-tag"><span class="label-en">{esc(g['tag_en'])}</span><span class="label-bn">{esc(g['tag_bn'])}</span></span>
+      </div>
+      <h2><span class="label-en">{esc(g['title_en'])}</span><span class="label-bn">{esc(g['title_bn'])}</span></h2>
+      <p><span class="label-en">{esc(g['summary_en'])}</span><span class="label-bn">{esc(g['summary_bn'])}</span></p>
     </div>
-    <h2><span class="label-en">{esc(g['title_en'])}</span><span class="label-bn">{esc(g['title_bn'])}</span></h2>
-    <p><span class="label-en">{esc(g['summary_en'])}</span><span class="label-bn">{esc(g['summary_bn'])}</span></p>
   </div>
   <span class="g-card-go"><span class="label-en">Read Guide &rarr;</span><span class="label-bn">গাইড পড়ুন &rarr;</span></span>
 </a>""")
@@ -1203,7 +1226,7 @@ def build_guide(g):
 
     canonical = f"{BASE}/guides/{g['slug']}"
     photo_info = GUIDE_PLACE_IMG.get(g["slug"])
-    art_img = f"{BASE}/img/places/{photo_info[0]}" if photo_info else f"{BASE}/og-image.png"
+    art_img = f"{BASE}/img/{photo_info[0]}" if photo_info else f"{BASE}/og-image.png"
     schema = json.dumps({
         "@context": "https://schema.org",
         "@graph": [
@@ -1233,7 +1256,7 @@ def build_guide(g):
         ],
     }, ensure_ascii=False)
 
-    return render_shell(g["seo_title"], g["desc"], canonical, body, schema)
+    return render_shell(g["seo_title"], g["desc"], canonical, body, schema, og_img=art_img)
 
 
 def update_sitemap():

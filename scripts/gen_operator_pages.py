@@ -383,6 +383,15 @@ SHARED_CSS = (
 )
 
 
+OP_HERO_IMG = {
+    "sbstc-buses": ("ops/sbstc.webp", "SBSTC South Bengal express bus along rural highway"),
+    "wbtc-buses": ("ops/wbtc.webp", "WBTC blue electric AC city bus along Kolkata Maidan"),
+    "nbstc-buses": ("ops/nbstc.webp", "NBSTC North Bengal bus climbing misty Dooars tea hills"),
+    "shyamoli-paribahan-buses": ("places/durgapur.webp", "Intercity luxury coach on West Bengal NH-19 express corridor"),
+    "volvo-ac-buses": ("places/airport-newtown.webp", "Sleek AC express bus on modern West Bengal highway"),
+}
+
+
 def build_page(op, stems):
     buses = [b for b in DATA["buses"] if op["pred"](b)]
     routes = Counter()
@@ -727,10 +736,11 @@ def build_page(op, stems):
 <meta property="og:description" content="{esc(desc_clean)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{esc(canonical)}">
-<meta property="og:image" content="{BASE}/og-image.png">
+<meta property="og:image" content="{BASE}/img/{OP_HERO_IMG.get(op['stem'], ('ops/sbstc.webp', ''))[0]}">
 <meta property="og:locale" content="en_IN">
 <meta property="og:locale:alternate" content="bn_IN">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{BASE}/img/{OP_HERO_IMG.get(op['stem'], ('ops/sbstc.webp', ''))[0]}">
 <meta name="twitter:title" content="{esc(title_full)}">
 <meta name="twitter:description" content="{esc(desc_clean)}">
 <meta name="theme-color" content="#b8791f">
@@ -746,10 +756,13 @@ def build_page(op, stems):
 {hdr}
 <main class="container seo-main" style="padding-top:18px;padding-bottom:48px;max-width:860px">
 <div class="crumbs"><a href="../"><span class="label-en">Home</span><span class="label-bn">হোম</span></a> › <a href="./"><span class="label-en">Bus Timetable</span><span class="label-bn">বাস সময়সূচী</span></a> › <span><span class="label-en">{esc(op['name'])} Buses</span><span class="label-bn">{esc(op['bn_short'])} বাস</span></span></div>
-<div class="op-hero">
-  <h1 style="font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.2;margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span class="hero-badge">{esc(op['badge'])}</span><span class="label-en">{esc(op['label_en'])}</span><span class="label-bn">{esc(op['label_bn'])}</span></h1>
-  <div class="only-en" style="color:var(--ink-dim);margin-top:8px;font-size:14.5px">{esc(op['h1_sub_en'])}</div>
-  <div class="bn-line only-bn" style="color:var(--ink-dim);margin-top:8px;font-size:14.5px">{esc(op['h1_sub_bn'])}</div>
+<div class="op-hero hero-split">
+  <div>
+    <h1 style="font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.2;margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span class="hero-badge">{esc(op['badge'])}</span><span class="label-en">{esc(op['label_en'])}</span><span class="label-bn">{esc(op['label_bn'])}</span></h1>
+    <div class="only-en" style="color:var(--ink-dim);margin-top:8px;font-size:14.5px">{esc(op['h1_sub_en'])}</div>
+    <div class="bn-line only-bn" style="color:var(--ink-dim);margin-top:8px;font-size:14.5px">{esc(op['h1_sub_bn'])}</div>
+  </div>
+  <figure class="hero-poster"><img src="../img/{OP_HERO_IMG[op['stem']][0]}" alt="{esc(OP_HERO_IMG[op['stem']][1])}" width="480" height="270" loading="eager" decoding="async"></figure>
 </div>
 {stats_html}
 {op_voice_html}
