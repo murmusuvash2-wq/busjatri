@@ -3,6 +3,21 @@
 Permanent memory of all work done on this site. Read this before starting any new task.
 Newest entries first.
 
+## 2026-12-09 — Batch C (`.home-ops` Grid & Kolkata Hub Parity) + 64-Shard Cloudflare Asset Optimization (`7edcbca78e`)
+- **What:**
+  - **Homepage Popular Operators & Services Grid (Batch C1):** Replaced plain `.op-chip` pills in `index.html` and `app/search/app.js` (`renderHome`) with the responsive 6-card `.home-ops-grid` / `.hop-card` layout in `css/extras.css` + inline `index.html` polish (`2×3` mobile, `3×2` desktop/tablet) showing real bilingual operator counts (`SBSTC 603/208`, `WBTC 1,353/1,024`, `NBSTC 507/229`, `Kolkata City Bus 73 CSTC + 254 pvt`, `Shyamoli 178/112`, `Volvo AC 645/420`).
+  - **Kolkata City Hub Parity (Batch C2):** Upgraded `kolkata-city-bus-timetable.html` and `css/cstc-city.css`: replaced all 10 leftover emojis (`🚌🚐🕐🏛📍`) with inline SVGs (`schip-ic`, `pl-ic`), swapped the loud red/amber uppercase `.hero-badge` gradient pill in `<h1>` for a matching `.eyebrow` pill above `<h1>`, aligned desktop `.seo-main` to `980px` matching the sticky header, turned `.hub-search #ftPane` into a side-by-side 3-track desktop grid (`From · Swap · To`), fixed `#popGrid .bus-row .broute` 2-line wrapping, and localized search result labels.
+  - **Cloudflare Asset File Optimization:** Packed `5,887` individual `data/bus-details/<id>.json` files into `64` deterministic FNV-1a hex shards (`data/bus-details/s00.json`..`s3f.json`; `68–111` buses per shard) across `scripts/build_client_data.py`, `app/search/app.js` (`busDetailShard` / `Object.assign(FULL_BUSES, shard)`), `app/components/time-overrides.js` (`isShard` patching), `scripts/fill_wbtc_stops.py`, and `.github/workflows/{auto-update,fill-missing-times,apply-overrides}.yml`, freeing `5,823` Cloudflare static file slots (`17,107 -> 11,284` deployable assets under the `20,000` free ceiling). Bumped `sw.js` (`bj-shell-20261209b` / `bj-data-20261209b`).
+- **Verified:**
+  - `node scripts/test_search_flow.js`: `21 passed, 0 failed`; `node scripts/render_test.js`: `RENDER OK: action row + timetable render correctly (6943 chars, 4 icon buttons)`; `check_duplicate_titles.py`: `0` duplicates across `11091` served pages; `check_content.py`: `0 problem(s)`.
+  - Verified Python/JS `busDetailShard` agreement & shard resolution across all `5,887` buses in `64` shards, `time-overrides.js` sharded fetch patching in Node VM (`s00.json`), `index.html` (`6` `.hop-card`, `0` `.op-chip`), `kolkata-city-bus-timetable.html` (`0` emojis, `0` `private-routes-section`, `0` `<section class="cstc-panel"`, `hub-search: true`), and CF deployable file count (`11284` total, `64` shards).
+  - CI & Live (`7edcbca78e`): `Workers Builds: busjatri` and `duplicate-titles` both `completed (success)`; live CDN confirmed `home-ops-grid` + `hop-card` (`app.bundle.css?v=79e2ad71`, `app.bundle.js?v=d367c222`), `bj-shell-20261209b`, `s00.json` (`HTTP 200`, `151,585 B`), `s18.json` (`Neha` / `WB536392`), and legacy per-bus `.json` `404`.
+- **Files:** `index.html`, `kolkata-city-bus-timetable.html`, `css/extras.css`, `css/cstc-city.css`, `app/search/app.js`, `app/components/time-overrides.js`, `js/app.js`, `js/time-overrides.js`, `js/app.bundle.js`, `css/app.bundle.css`, `sw.js`, `scripts/build_client_data.py`, `scripts/fill_wbtc_stops.py`, `.github/workflows/{auto-update,fill-missing-times,apply-overrides}.yml`, `data/bus-details/s00.json`..`s3f.json`, regenerated `?v=` refs in HTML.
+- **Next / Open:**
+  - Monitor `11,284 / 20,000` Cloudflare static asset ceiling (`~8,716` free slots remaining); next optional optimizations are image/font LCP further tuning or merging low-traffic alias pages if scaling toward `+10,000` more static routes.
+
+---
+
 ## 2026-12-09 — Bus Name/Number Separation & Word-Boundary Stop Search Fix (`e1860ee9b7` / `6628e521b4`)
 - **What:**
   - Created `scripts/clean_bus_names_reg.py` and separated embedded vehicle registration plates from `bus_name`/`operator` across `86` records in `data/busjatri_data.json` (`Neha-WB536392` -> `"bus_name": "Neha", "reg_no": "WB536392"`; `69` backfilled empty `reg_no`, `17` cleaned duplicates/multi-plates).
