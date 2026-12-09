@@ -302,6 +302,110 @@
       var all = (FULL_BUSES && Object.keys(FULL_BUSES).length >= Object.keys(BUSES).length) ? Object.values(FULL_BUSES) : ((typeof DATA !== 'undefined' && DATA && Array.isArray(DATA.buses)) ? DATA.buses : Object.values(BUSES));
       var rows = [];
 
+      var STAND_ALIAS = {
+        alisha: 'bardhaman', 'alisha bus stand': 'bardhaman', 'alisha stand': 'bardhaman',
+        nababhat: 'bardhaman', 'nababhat bus stand': 'bardhaman',
+        tinkonia: 'bardhaman', 'tinkonia bus stand': 'bardhaman',
+        ullash: 'bardhaman', ulla: 'bardhaman', 'bardhaman alisha': 'bardhaman',
+        esplanade: 'kolkata', dharmatala: 'kolkata', babughat: 'kolkata',
+        mango: 'tatanagar',
+        'panskura station': 'panskura', 'panskura bus stand': 'panskura',
+        'kharagpur station': 'kharagpur',
+        medinipur: 'midnapore', midnapur: 'midnapore',
+        tarakeswar: 'tarkeshwar', tarakeshwar: 'tarkeshwar',
+        banduan: 'bandwan', mougram: 'maugram', siuri: 'suri',
+        'durgapur station': 'durgapur', 'durgapur city center': 'durgapur',
+        'durgapur city centre': 'durgapur', prantika: 'durgapur',
+        'tncbt siliguri': 'siliguri', 'siliguri tncbt': 'siliguri'
+      };
+      function normPlaceAlias(name) {
+        var raw = String(canonName(name || '') || '').toLowerCase().trim();
+        if (!raw) return '';
+        var full = raw.replace(/[^a-z0-9]+/g, ' ').trim();
+        if (STAND_ALIAS[full]) return slug(STAND_ALIAS[full]);
+        var s = raw.replace(/\([^)]*\)/g, ' ')
+          .replace(/\b(bus\s*stand|bus\s*terminus|terminus|stand|more|station|crossing)\b/g, ' ')
+          .replace(/[^a-z0-9]+/g, ' ').trim();
+        return slug(STAND_ALIAS[s] || s);
+      }
+      function normRegKey(b) {
+        var r = String((b && b.reg_no) || '');
+        if (!r || /[&\/]|\bor\b/i.test(r)) return '';
+        var s = r.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/TYPE$/, '');
+        return (s.length >= 6 && s.length <= 12 && /\d/.test(s)) ? s : '';
+      }
+      function isAcBus(b) {
+        var txt = ((b && b.bus_name) || '') + ' ' + ((b && b.bus_type) || '');
+        return /\bac\b|\ba\.c\./i.test(txt) && !/non[\s-]*ac/i.test(txt);
+      }
+      function routeBusKey(b) {
+        var raw = String((b && b.bus_name) || '');
+        var s = raw.toLowerCase()
+          .replace(/\([^)]*\)/g, ' ')
+          .replace(/\b(ac|non\s*ac|sleeper|seater|express|super\s*fast|travels|travel|bus|service|private|govt|paribahan|coach)\b/g, ' ')
+          .replace(/[^a-z0-9]+/g, ' ').trim();
+        var toks = s ? s.split(/\s+/) : [];
+        var tok = toks[0] || '';
+        if (tok === 'sbstc' || tok === 'nbstc' || tok === 'wbtc' || tok === 'cstc') {
+          var rc = raw.toUpperCase().match(/\b((?:AC|VS|MW|MX|DN|EB|JM|KB|KT|ST|C|E|M|S|T)[-\s]?\d+[A-Z]?)\b/);
+          if (rc) return tok + '-' + rc[1].replace(/[^A-Z0-9]/g, '').toLowerCase();
+          return tok + (isAcBus(b) ? ':ac' : '');
+        }
+        tok = tok.replace(/[^a-z0-9]/g, '')
+          .replace(/ee/g, 'i').replace(/oo/g, 'u')
+          .replace(/bh/g, 'b').replace(/chh/g, 'ch').replace(/dh/g, 'd')
+          .replace(/gh/g, 'g').replace(/jh/g, 'j').replace(/kh/g, 'k')
+          .replace(/ph/g, 'p').replace(/th/g, 't').replace(/sh/g, 's').replace(/w/g, 'v')
+          .replace(/(.)\1+/g, '$1');
+        return tok || s;
+      }
+      function rowScore(x) {
+        var b = x.b || {};
+        var isStub = String(b.id || '').indexOf('wbbustimecom') === 0 ? -50 : 0;
+        return (normRegKey(b) ? 5000 : 0) + (x.fwd ? 1000 : 0) + (x.fi === 0 ? 100 : 0) + ((b.stoppages || []).length * 2) + isStub;
+      }
+      function dedupRows(list, isRoute) {
+        var out = [], byReg = new Map(), byName = new Map();
+        list.forEach(function (r) {
+          if (r.depMin == null) { out.push(r); return; }
+          var reg = normRegKey(r.b);
+          if (reg) {
+            var rk = reg + '|' + r.depMin;
+            if (byReg.has(rk)) {
+              var ri = byReg.get(rk);
+              if (rowScore(r) > rowScore(out[ri])) out[ri] = r;
+              return;
+            }
+          }
+          var sk = routeBusKey(r.b);
+          var rd = normPlaceAlias((r.fwd ? r.b.destination : r.b.origin) || (isRoute ? to : ''));
+          var ro = normPlaceAlias((r.fwd ? r.b.origin : r.b.destination) || '');
+          var nk = sk + '|' + r.depMin + '|' + rd + (isRoute ? '' : '|' + ro);
+          var candIdxs = byName.get(nk) || [];
+          var hitIdx = -1;
+          for (var i = 0; i < candIdxs.length; i++) {
+            var idx = candIdxs[i], p = out[idx];
+            var pReg = normRegKey(p.b);
+            if (!reg || !pReg || reg === pReg) {
+              hitIdx = idx;
+              break;
+            }
+          }
+          if (hitIdx >= 0) {
+            if (rowScore(r) > rowScore(out[hitIdx])) out[hitIdx] = r;
+            var keptReg = normRegKey(out[hitIdx].b) || reg;
+            if (keptReg) byReg.set(keptReg + '|' + r.depMin, hitIdx);
+            return;
+          }
+          var newIdx = out.length;
+          out.push(r);
+          if (reg) byReg.set(reg + '|' + r.depMin, newIdx);
+          candIdxs.push(newIdx);
+          byName.set(nk, candIdxs);
+        });
+        return out;
+      }
+
       if (routeMode) {
         /* compact index has full stop coverage — intersect inverted candidates first */
         var cands = all;
@@ -320,32 +424,9 @@
           if (depMin == null && fwd) depMin = parseTime(b.departure_time);
           rawRows.push({ b: b, fwd: fwd, depMin: depMin, fi: fi, ti: ti });
         });
-        function routeBusKey(b) {
-          var s = String(b.bus_name || '').toLowerCase()
-            .replace(/\([^)]*\)/g, ' ')
-            .replace(/\b(ac|non\s*ac|sleeper|express|travels|bus|service|private|govt|paribahan)\b/g, ' ')
-            .replace(/[^a-z0-9]+/g, ' ').trim();
-          var tok = s.split(/\s+/)[0] || '';
-          if (tok === 'sbstc' || tok === 'nbstc' || tok === 'wbtc' || tok === 'cstc') return s;
-          return tok || s;
-        }
-        var dedupMap = new Map();
-        rawRows.forEach(function (r) {
-          if (r.depMin == null) { rows.push(r); return; }
-          var rd = r.fwd ? r.b.destination : r.b.origin;
-          var dk = routeBusKey(r.b) + '|' + r.depMin + '|' + slug(canonName(rd || to));
-          var prev = dedupMap.get(dk);
-          if (!prev) {
-            dedupMap.set(dk, r);
-          } else {
-            var score = function (x) { return (x.fwd ? 1000 : 0) + (x.fi === 0 ? 100 : 0) + ((x.b.stoppages || []).length); };
-            if (score(r) > score(prev)) dedupMap.set(dk, r);
-          }
-        });
-        dedupMap.forEach(function (r) { rows.push(r); });
+        rows = dedupRows(rawRows, true);
       } else if (stop) {
-        var seenIds = {};
-        var nBuses = 0;
+        var rawStopRows = [];
         var sCands = (typeof bjFindCandidateBuses === 'function') ? bjFindCandidateBuses(stop) : all;
         sCands.forEach(function (b) {
           var mS = null;
@@ -355,18 +436,20 @@
           var isO = placeMatches(b.origin, stop);
           var isD = placeMatches(b.destination, stop);
           if (!mS && !isO && !isD) return;
-          if (!seenIds[b.id]) { seenIds[b.id] = 1; nBuses++; }
           var tU = mS ? bjFromStop(mS, 'up') : null;
           var tD = mS ? bjFromStop(mS, 'down') : null;
           if (isO) {
             var dO = parseTime(b.departure_time);
             if (dO != null) tU = dO;
           }
-          if (tU != null) rows.push({ b: b, fwd: true, depMin: tU });
-          if (tD != null) rows.push({ b: b, fwd: false, depMin: tD });
-          if (tU == null && tD == null) rows.push({ b: b, fwd: true, depMin: null, untimed: true });
+          if (tU != null) rawStopRows.push({ b: b, fwd: true, depMin: tU });
+          if (tD != null) rawStopRows.push({ b: b, fwd: false, depMin: tD });
+          if (tU == null && tD == null) rawStopRows.push({ b: b, fwd: true, depMin: null, untimed: true });
         });
-        window.__bjStopCount = nBuses;
+        rows = dedupRows(rawStopRows, false);
+        var seenStopIds = {};
+        rows.forEach(function (r) { if (r.b && r.b.id) seenStopIds[r.b.id] = 1; });
+        window.__bjStopCount = Object.keys(seenStopIds).length;
         window.__bjDepCount = rows.filter(function (r) { return r.depMin != null; }).length;
       } else if ((from || to) && looksLikeTime(from || to) && parseClock(from || to) != null) {
         var q = from || to;
@@ -375,6 +458,7 @@
         rows = all.filter(function (b) { return parseTime(b.departure_time) != null && bjDist(parseTime(b.departure_time)) <= 90; })
           .map(function (b) { return { b: b, fwd: true, depMin: parseTime(b.departure_time) }; });
         rows.sort(function (x, y) { return bjDist(x.depMin) - bjDist(y.depMin); });
+        rows = dedupRows(rows, false);
         window.__bjTimeQuery = q;
       } else {
         var q = from || to;
@@ -393,25 +477,27 @@
                     (b.stoppages || []).some(function (s) { return (s.name || '').toLowerCase().startsWith(partial); });
           });
         }
+        var rawSingleRows = [];
         matched.forEach(function (b) {
           if (fromOnly) {
             var pos = bjPosIn(b, q);
             var stsLen = (b.stoppages || []).length;
             if (pos === 0) {
-              rows.push({ b: b, fwd: true, depMin: parseTime(b.departure_time) });
+              rawSingleRows.push({ b: b, fwd: true, depMin: parseTime(b.departure_time) });
               return;
             }
             if (pos > 0) {
               var td = bjStopMin(b, pos, 'down');
               var tu = pos <= stsLen ? bjStopMin(b, pos, 'up') : null;
-              if (td != null) rows.push({ b: b, fwd: false, depMin: td });
-              if (tu != null) rows.push({ b: b, fwd: true, depMin: tu });
-              if (td == null && tu == null) rows.push({ b: b, fwd: pos <= stsLen, depMin: null });
+              if (td != null) rawSingleRows.push({ b: b, fwd: false, depMin: td });
+              if (tu != null) rawSingleRows.push({ b: b, fwd: true, depMin: tu });
+              if (td == null && tu == null) rawSingleRows.push({ b: b, fwd: pos <= stsLen, depMin: null });
               return;
             }
           }
-          rows.push({ b: b, fwd: true, depMin: parseTime(b.departure_time) });
+          rawSingleRows.push({ b: b, fwd: true, depMin: parseTime(b.departure_time) });
         });
+        rows = dedupRows(rawSingleRows, false);
       }
 
       if (opq) {

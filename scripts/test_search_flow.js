@@ -175,6 +175,41 @@ async function runTests() {
     }
   }
 
+  // Duplicate regression guard across route, stop, single-place, and operator searches
+  console.log('\nTesting Duplicate Prevention...');
+  const dupCases = [
+    { name: 'No dupes: Asansol to Raniganj', hash: '#/search?from=Asansol&to=Raniganj', min: 200 },
+    { name: 'No dupes: Raniganj to Asansol', hash: '#/search?from=Raniganj&to=Asansol', min: 200 },
+    { name: 'No dupes: Stop Raniganj', hash: '#/search?stop=Raniganj', min: 350 },
+    { name: 'No dupes: From Bankura', hash: '#/search?from=Bankura', min: 800 },
+    { name: 'No dupes: Operator SBSTC', hash: '#/search?op=sbstc', min: 500 },
+  ];
+  for (const dc of dupCases) {
+    location.hash = dc.hash;
+    window.__bjCards = null;
+    const mockEl = { _html: '', get innerHTML() { return this._html; }, set innerHTML(v) { this._html = v; }, querySelector: () => null, querySelectorAll: () => [] };
+    await renderSearch(mockEl);
+    const allCards = window.__bjCards || (mockEl.innerHTML.match(/<(?:a|div)[^>]+class="bus-card[\s\S]*?(?:<\/a>|<\/div>)/g) || []);
+    const seen = new Map();
+    let dupCount = 0;
+    for (const c of allCards) {
+      const nm = ((c.match(/class="bus-name"[^>]*>([\s\S]*?)<\/div>/) || [])[1] || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+      const tm = ((c.match(/class="bus-time"[^>]*>([\s\S]*?)<\/div>/) || [])[1] || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+      if (!tm) continue;
+      const sk = nm.toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/\b(ac|non\s*ac|sleeper|express|travels|bus|service|private|govt|paribahan|\d{4})\b/g, ' ').replace(/[^a-z]+/g, ' ').trim().split(/\s+/)[0] || '';
+      const k = sk + '|' + tm;
+      if (seen.has(k)) dupCount++;
+      else seen.set(k, true);
+    }
+    if (allCards.length >= dc.min && dupCount === 0) {
+      console.log(`[PASS] ${dc.name} -> ${allCards.length} cards, 0 duplicates`);
+      passed++;
+    } else {
+      console.error(`[FAIL] ${dc.name} -> cards=${allCards.length} (min ${dc.min}), dupes=${dupCount}`);
+      failed++;
+    }
+  }
+
   // Test Autocomplete
   console.log('\nTesting Autocomplete (acFind)...');
   const acTests = ['Kol', 'Bank', 'Digh', 'Silig', 'Sant'];
