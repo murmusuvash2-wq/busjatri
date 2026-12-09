@@ -3,6 +3,12 @@
 Permanent memory of all work done on this site. Read this before starting any new task.
 Newest entries first.
 
+## 2026-12-09 — Remove Redundant Footer Brand Tagline Sitewide (`1a0b2a5b26`)
+- **What:** Removed `<p class="footer-brand-tag">` (`"District-by-district bus timings, stoppages & routes across West Bengal"`) from [scripts/components/footer.py](scripts/components/footer.py), synced all `11,818` HTML pages via [scripts/unify_footer.py](scripts/unify_footer.py), and bumped [sw.js](sw.js) (`bj-shell-20261209g` / `bj-data-20261209g`), leaving just the clean `BusJatri` logo mark in `.footer-brand`.
+- **Verified:** `0` matches of `District-by-district` in static HTML, `check_duplicate_titles.py` (`11,775` served pages): `0`, `check_content.py`: `0 problem(s)`, `render_test.js`: `RENDER OK`. CI (`Workers Builds: busjatri`, `duplicate-titles`) `success`; live `/`, `/bus-time-table/`, `/bus-time-table/sbstc-buses`, `/guides/`, and `/sw.js` verified `200 OK`.
+
+---
+
 ## 2026-12-09 — Remove Homepage Hero Eyebrow (`30d04698ef`)
 - **What:** Removed `"West Bengal · Route Data"` / `"পশ্চিমবঙ্গ · বাস রুট তথ্য"` `<span class="eyebrow">` from [index.html](index.html) and [app/search/app.js](app/search/app.js) while keeping `"West Bengal's largest bus timetable"`; rebuilt JS bundles and bumped [sw.js](sw.js) (`bj-shell-20261209f` / `bj-data-20261209f`).
 - **Verified:** `impeccable detect --json index.html`: `hero-eyebrow-chip: 0`; `check_duplicate_titles.py` (`11,775` served pages): `0`; `check_content.py`: `0 problem(s)`; `render_test.js`: `RENDER OK`. CI (`Workers Builds: busjatri`, `duplicate-titles`) `success`; live `/` , `/js/app.js`, `/js/app.bundle.js`, and `/sw.js` verified `200 OK`.
