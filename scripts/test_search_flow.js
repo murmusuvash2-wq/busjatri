@@ -94,6 +94,7 @@ async function runTests() {
     { name: 'Bengali route: Kolkata to Digha', hash: '#/search?from=' + encodeURIComponent('কলকাতা') + '&to=' + encodeURIComponent('দীঘা'), minResults: 100 },
     { name: 'Bengali single place: Digha (not all 5887 buses)', hash: '#/search?from=' + encodeURIComponent('দীঘা'), minResults: 50, maxResults: 1000 },
     { name: 'Bengali stop: Kolaghat (not 7628 buses)', hash: '#/search?stop=' + encodeURIComponent('কোলাঘাট'), minResults: 50, maxResults: 2000 },
+    { name: 'Word boundary: Suri stop excludes Desuria (Bankura -> Asansol)', hash: '#/search?stop=Suri', minResults: 100, forbidText: 'Bankura → Asansol' },
     { name: 'Empty / No route', hash: '#/search?from=Nowhere1234&to=Somewhere9999', minResults: 0, maxResults: 0 },
     { name: 'Alt route query: Khatra to Durgapur (1-change)', hash: '#/search?from=Khatra&to=Durgapur', checkAlt: true }
   ];
@@ -153,6 +154,12 @@ async function runTests() {
       } else if (tc.maxResults !== undefined && count > tc.maxResults) {
         ok = false;
         reason = `Expected <= ${tc.maxResults} results, got ${count}`;
+      } else if (tc.forbidText) {
+        const allCardsHtml = (global.__bjCards || [html]).join('');
+        if (allCardsHtml.includes(tc.forbidText)) {
+          ok = false;
+          reason = `Unexpected substring match found: ${tc.forbidText}`;
+        }
       }
 
       if (ok) {

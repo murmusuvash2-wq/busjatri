@@ -134,11 +134,36 @@
     return out;
   }
 
+  function wordMatch(low, term) {
+    if (!low || !term) return false;
+    if (low === term) return true;
+    var vt = low.split(/[^a-z0-9\u0980-\u09ff]+/).filter(Boolean);
+    var qt = term.split(/[^a-z0-9\u0980-\u09ff]+/).filter(Boolean);
+    if (!vt.length || !qt.length) return false;
+    if (qt.length === 1) {
+      var w = qt[0];
+      for (var j = 0; j < vt.length; j++) {
+        if (vt[j] === w) return true;
+        if (w.length >= 4 && vt[j].indexOf(w) === 0) {
+          var rem = vt[j].slice(w.length);
+          if (/^(more|stand|busstand|bazar|bazaar|bypass|station|stn|bridge|gate|town|crossing|depot|terminal)$/.test(rem)) return true;
+        }
+      }
+      return false;
+    }
+    for (var i = 0; i <= vt.length - qt.length; i++) {
+      var ok = true;
+      for (var k = 0; k < qt.length; k++) { if (vt[i + k] !== qt[k]) { ok = false; break; } }
+      if (ok) return true;
+    }
+    return false;
+  }
+
   function matchField(val, terms) {
     if (!terms.length) return true;
     var low = String(val || '').toLowerCase();
     for (var i = 0; i < terms.length; i++) {
-      if (low.indexOf(terms[i]) > -1) return true;
+      if (wordMatch(low, terms[i])) return true;
     }
     return false;
   }

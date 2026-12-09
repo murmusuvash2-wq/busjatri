@@ -44,7 +44,8 @@ function timeCell(stop, stopIndex, direction, busId) {
 }
 
 function fmtRegNo(r) {
-  var m = String(r || '').trim().toUpperCase().match(/^([A-Z]{2})(\d{2}[A-Z]?)(\d{4})$/);
+  var compact = String(r || '').trim().toUpperCase().replace(/[-\s]+/g, '');
+  var m = compact.match(/^([A-Z]{2})(\d{2}[A-Z]{0,3})(\d{4})$/);
   return m ? (m[1] + ' ' + m[2] + ' ' + m[3]) : String(r || '').trim();
 }
 function buildBusCopyText(b, stops) {
@@ -190,7 +191,7 @@ async function renderBus(el, id) {
       '<div class="back-btn" onclick="history.length>1?history.back():location.hash=\'#/\'">' + icon('chevronLeft') + ' <span class="label-en">Back</span><span class="label-bn">পিছনে</span></div>' +
       '<div class="bus-head">' +
         '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">' +
-        '<h2 style="flex:1 1 auto;min-width:0">' + esc(b.bus_name) + (b.reg_no ? ' <span class="reg">' + esc(b.reg_no) + '</span>' : '') + ' ' + busTypeBadge(b.bus_type) + '</h2>' +
+        '<h2 style="flex:1 1 auto;min-width:0">' + esc(b.bus_name) + ' ' + busTypeBadge(b.bus_type) + '</h2>' +
         '<button onclick="copyBusDetails(this)" title="Copy bus details" aria-label="Copy bus details" style="flex:0 0 auto;width:42px;height:42px;border-radius:12px;border:1px solid #e5dcc9;background:linear-gradient(135deg,#fdf6e6,#f7ecd4);display:flex;align-items:center;justify-content:center;cursor:pointer;margin-top:2px;padding:0">' + BJ_COPY_ICON + '</button>' +
       '</div>' +
         '<div class="route-line">' + icon('bus') + ' ' + esc(pn(b.origin)) + ' \u21c4 ' + esc(pn(b.destination)) + '</div>' +
@@ -198,6 +199,7 @@ async function renderBus(el, id) {
           (b.departure_time ? '<div class="info-item"><div class="lbl">Departure</div><div class="val">' + esc(b.departure_time) + '</div></div>' : '') +
           (b.arrival_time ? '<div class="info-item"><div class="lbl">Arrival</div><div class="val">' + esc(b.arrival_time) + '</div></div>' : '') +
           travelItem +
+          (b.reg_no ? '<div class="info-item"><div class="lbl"><span class="label-en">Bus Number</span><span class="label-bn">\u09ac\u09be\u09b8 \u09a8\u09ae\u09cd\u09ac\u09b0</span></div><div class="val" style="font-family:var(--font-mono)">' + esc(fmtRegNo(b.reg_no)) + '</div></div>' : '') +
           '<div class="info-item"><div class="lbl">Stops</div><div class="val">' + (stops.length || b.total_stoppage_pages || 0) + '</div></div>' +
           (b.fare ? '<div class="info-item"><div class="lbl">Fare</div><div class="val">' + esc(b.fare) + '</div></div>' : '') +
           (b.operator ? '<div class="info-item"><div class="lbl">Operator</div><div class="val">' + esc(b.operator) + '</div></div>' : '') +

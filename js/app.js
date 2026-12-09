@@ -395,6 +395,43 @@ function distinctPlaceBlocked(v, q) {
   }
   return false;
 }
+function wordMatches(v, q) {
+  if (/[\u0980-\u09ff]/.test(q)) {
+    const vtBn = v.split(/[\s,()\[\]\-–—/.]+/).filter(Boolean);
+    const qtBn = q.split(/[\s,()\[\]\-–—/.]+/).filter(Boolean);
+    if (!vtBn.length || !qtBn.length) return false;
+    for (let i = 0; i <= vtBn.length - qtBn.length; i++) {
+      let ok = true;
+      for (let k = 0; k < qtBn.length; k++) {
+        if (vtBn[i + k] !== qtBn[k]) { ok = false; break; }
+      }
+      if (ok) return true;
+    }
+    return false;
+  }
+  const vt = v.split(/[^a-z0-9]+/).filter(Boolean);
+  const qt = q.split(/[^a-z0-9]+/).filter(Boolean);
+  if (!vt.length || !qt.length) return false;
+  if (qt.length === 1) {
+    const w = qt[0];
+    for (let i = 0; i < vt.length; i++) {
+      if (vt[i] === w) return true;
+      if (w.length >= 4 && vt[i].startsWith(w)) {
+        const rem = vt[i].slice(w.length);
+        if (/^(more|stand|busstand|bazar|bazaar|bypass|station|stn|bridge|gate|town|crossing|depot|terminal)$/.test(rem)) return true;
+      }
+    }
+    return false;
+  }
+  for (let i = 0; i <= vt.length - qt.length; i++) {
+    let ok = true;
+    for (let k = 0; k < qt.length; k++) {
+      if (vt[i + k] !== qt[k]) { ok = false; break; }
+    }
+    if (ok) return true;
+  }
+  return false;
+}
 function placeMatchesCore(value, query) {
   const v = String(value || '').toLowerCase().trim();
   const q = String(query || '').toLowerCase().trim();
@@ -404,11 +441,11 @@ function placeMatchesCore(value, query) {
   const _qcRaw = compact(q);
   if (!_vcRaw || !_qcRaw) return false;
   if (PLACE_TRAPS[_vcRaw] && PLACE_TRAPS[_vcRaw].indexOf(_qcRaw) > -1) return false;
-  if (v.includes(q)) return true;
+  if (v === q || wordMatches(v, q)) return true;
   const vc = _vcRaw.replace(/ac$/, '');
   const qc = _qcRaw.replace(/ac$/, '');
   if (!vc || !qc) return false;
-  if (vc === qc || (qc.length >= 2 && vc.includes(qc))) return true;
+  if (vc === qc) return true;
   if (distinctPlaceBlocked(v, q)) return false;
   /* Fuzzy tier for Bengali transliteration variants: compare consonant
      skeletons (Mallarpur/Mollarpur, Medinipur/Midnapore, Tarapith/...
@@ -1294,11 +1331,12 @@ async function renderBus(el, id) {
     ${freshnessNote()}
     <div class="back-btn" onclick="history.length>1?history.back():location.hash='#/'">${icon('chevronLeft')} <span class="label-en">Back</span><span class="label-bn">পিছনে</span></div>
     <div class="bus-detail">
-      <h2>${esc(bnBusName(b.bus_name))} ${b.reg_no ? `<span style="font-size:14px;color:var(--ink-dim);font-weight:500;font-family:var(--font-mono)">${esc(b.reg_no)}</span>` : ''}</h2>
+      <h2>${esc(bnBusName(b.bus_name))}</h2>
       <div class="route-line">${esc(pn(b.origin))} → ${esc(pn(b.destination))} ${busTypeBadge(b.bus_type)}</div>
       <div class="info-grid">
         ${b.departure_time ? `<div class="info-item"><div class="lbl"><span class="label-en">Departure</span><span class="label-bn">ছাড়ার সময়</span></div><div class="val">${esc(b.departure_time)}</div></div>` : ''}
         ${b.arrival_time ? `<div class="info-item"><div class="lbl"><span class="label-en">Arrival</span><span class="label-bn">পৌঁছানোর সময়</span></div><div class="val">${b.is_estimated_arrival ? '~' : ''}${esc(b.arrival_time)} ${b.is_estimated_arrival ? '<span style="font-size:11px;color:var(--amber-ink);font-weight:600"><span class="label-en">(Est.)</span><span class="label-bn">(আনুমানিক)</span></span>' : ''}</div></div>` : ''}
+        ${b.reg_no ? `<div class="info-item"><div class="lbl"><span class="label-en">Bus Number</span><span class="label-bn">বাস নম্বর</span></div><div class="val" style="font-family:var(--font-mono)">${esc(b.reg_no)}</div></div>` : ''}
         ${b.operator ? `<div class="info-item"><div class="lbl"><span class="label-en">Operator</span><span class="label-bn">অপারেটর</span></div><div class="val">${esc(b.operator)}</div></div>` : ''}
         ${b.depot_name ? `<div class="info-item"><div class="lbl"><span class="label-en">Depot</span><span class="label-bn">ডিপো</span></div><div class="val">${esc(b.depot_name)}</div></div>` : ''}
         ${b.contact_number && b.contact_number !== 'Not Available !' ? `<div class="info-item"><div class="lbl"><span class="label-en">Contact</span><span class="label-bn">যোগাযোগ</span></div><div class="val"><a href="tel:${esc(b.contact_number)}">${esc(b.contact_number)}</a></div></div>` : ''}

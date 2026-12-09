@@ -604,6 +604,43 @@ if (hasB && !hasA && q.includes(a) && !q.includes(b)) return true;
 }
 return false;
 }
+function wordMatches(v, q) {
+if (/[\u0980-\u09ff]/.test(q)) {
+const vtBn = v.split(/[\s,()\[\]\-–—/.]+/).filter(Boolean);
+const qtBn = q.split(/[\s,()\[\]\-–—/.]+/).filter(Boolean);
+if (!vtBn.length || !qtBn.length) return false;
+for (let i = 0; i <= vtBn.length - qtBn.length; i++) {
+let ok = true;
+for (let k = 0; k < qtBn.length; k++) {
+if (vtBn[i + k] !== qtBn[k]) { ok = false; break; }
+}
+if (ok) return true;
+}
+return false;
+}
+const vt = v.split(/[^a-z0-9]+/).filter(Boolean);
+const qt = q.split(/[^a-z0-9]+/).filter(Boolean);
+if (!vt.length || !qt.length) return false;
+if (qt.length === 1) {
+const w = qt[0];
+for (let i = 0; i < vt.length; i++) {
+if (vt[i] === w) return true;
+if (w.length >= 4 && vt[i].startsWith(w)) {
+const rem = vt[i].slice(w.length);
+if (/^(more|stand|busstand|bazar|bazaar|bypass|station|stn|bridge|gate|town|crossing|depot|terminal)$/.test(rem)) return true;
+}
+}
+return false;
+}
+for (let i = 0; i <= vt.length - qt.length; i++) {
+let ok = true;
+for (let k = 0; k < qt.length; k++) {
+if (vt[i + k] !== qt[k]) { ok = false; break; }
+}
+if (ok) return true;
+}
+return false;
+}
 function placeMatchesCore(value, query) {
 const v = String(value || '').toLowerCase().trim();
 const q = String(query || '').toLowerCase().trim();
@@ -613,11 +650,11 @@ const _vcRaw = compact(v);
 const _qcRaw = compact(q);
 if (!_vcRaw || !_qcRaw) return false;
 if (PLACE_TRAPS[_vcRaw] && PLACE_TRAPS[_vcRaw].indexOf(_qcRaw) > -1) return false;
-if (v.includes(q)) return true;
+if (v === q || wordMatches(v, q)) return true;
 const vc = _vcRaw.replace(/ac$/, '');
 const qc = _qcRaw.replace(/ac$/, '');
 if (!vc || !qc) return false;
-if (vc === qc || (qc.length >= 2 && vc.includes(qc))) return true;
+if (vc === qc) return true;
 if (distinctPlaceBlocked(v, q)) return false;
 const skel = s => s.replace(/[^bcdfghjklmnpqrstvwxyz]/g, '');
 const vs = skel(v), qs = skel(q);
@@ -1416,11 +1453,12 @@ el.innerHTML = `
 ${freshnessNote()}
 <div class="back-btn" onclick="history.length>1?history.back():location.hash='#/'">${icon('chevronLeft')} <span class="label-en">Back</span><span class="label-bn">পিছনে</span></div>
 <div class="bus-detail">
-<h2>${esc(bnBusName(b.bus_name))} ${b.reg_no ? `<span style="font-size:14px;color:var(--ink-dim);font-weight:500;font-family:var(--font-mono)">${esc(b.reg_no)}</span>` : ''}</h2>
+<h2>${esc(bnBusName(b.bus_name))}</h2>
 <div class="route-line">${esc(pn(b.origin))} → ${esc(pn(b.destination))} ${busTypeBadge(b.bus_type)}</div>
 <div class="info-grid">
 ${b.departure_time ? `<div class="info-item"><div class="lbl"><span class="label-en">Departure</span><span class="label-bn">ছাড়ার সময়</span></div><div class="val">${esc(b.departure_time)}</div></div>` : ''}
 ${b.arrival_time ? `<div class="info-item"><div class="lbl"><span class="label-en">Arrival</span><span class="label-bn">পৌঁছানোর সময়</span></div><div class="val">${b.is_estimated_arrival ? '~' : ''}${esc(b.arrival_time)} ${b.is_estimated_arrival ? '<span style="font-size:11px;color:var(--amber-ink);font-weight:600"><span class="label-en">(Est.)</span><span class="label-bn">(আনুমানিক)</span></span>' : ''}</div></div>` : ''}
+${b.reg_no ? `<div class="info-item"><div class="lbl"><span class="label-en">Bus Number</span><span class="label-bn">বাস নম্বর</span></div><div class="val" style="font-family:var(--font-mono)">${esc(b.reg_no)}</div></div>` : ''}
 ${b.operator ? `<div class="info-item"><div class="lbl"><span class="label-en">Operator</span><span class="label-bn">অপারেটর</span></div><div class="val">${esc(b.operator)}</div></div>` : ''}
 ${b.depot_name ? `<div class="info-item"><div class="lbl"><span class="label-en">Depot</span><span class="label-bn">ডিপো</span></div><div class="val">${esc(b.depot_name)}</div></div>` : ''}
 ${b.contact_number && b.contact_number !== 'Not Available !' ? `<div class="info-item"><div class="lbl"><span class="label-en">Contact</span><span class="label-bn">যোগাযোগ</span></div><div class="val"><a href="tel:${esc(b.contact_number)}">${esc(b.contact_number)}</a></div></div>` : ''}
@@ -1848,7 +1886,8 @@ if (userTime) return '<span class="community-time">' + esc(userTime) + '<small>U
 return '<button class="add-time-btn" onclick="addCommunityTime(\'' + esc(busId) + '\',' + stopIndex + ',\'' + direction + '\',\'' + esc(stop.name) + '\')">+ Add time</button>';
 }
 function fmtRegNo(r) {
-var m = String(r || '').trim().toUpperCase().match(/^([A-Z]{2})(\d{2}[A-Z]?)(\d{4})$/);
+var compact = String(r || '').trim().toUpperCase().replace(/[-\s]+/g, '');
+var m = compact.match(/^([A-Z]{2})(\d{2}[A-Z]{0,3})(\d{4})$/);
 return m ? (m[1] + ' ' + m[2] + ' ' + m[3]) : String(r || '').trim();
 }
 function buildBusCopyText(b, stops) {
@@ -1988,7 +2027,7 @@ el.innerHTML =
 '<div class="back-btn" onclick="history.length>1?history.back():location.hash=\'#/\'">' + icon('chevronLeft') + ' <span class="label-en">Back</span><span class="label-bn">পিছনে</span></div>' +
 '<div class="bus-head">' +
 '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">' +
-'<h2 style="flex:1 1 auto;min-width:0">' + esc(b.bus_name) + (b.reg_no ? ' <span class="reg">' + esc(b.reg_no) + '</span>' : '') + ' ' + busTypeBadge(b.bus_type) + '</h2>' +
+'<h2 style="flex:1 1 auto;min-width:0">' + esc(b.bus_name) + ' ' + busTypeBadge(b.bus_type) + '</h2>' +
 '<button onclick="copyBusDetails(this)" title="Copy bus details" aria-label="Copy bus details" style="flex:0 0 auto;width:42px;height:42px;border-radius:12px;border:1px solid #e5dcc9;background:linear-gradient(135deg,#fdf6e6,#f7ecd4);display:flex;align-items:center;justify-content:center;cursor:pointer;margin-top:2px;padding:0">' + BJ_COPY_ICON + '</button>' +
 '</div>' +
 '<div class="route-line">' + icon('bus') + ' ' + esc(pn(b.origin)) + ' \u21c4 ' + esc(pn(b.destination)) + '</div>' +
@@ -1996,6 +2035,7 @@ el.innerHTML =
 (b.departure_time ? '<div class="info-item"><div class="lbl">Departure</div><div class="val">' + esc(b.departure_time) + '</div></div>' : '') +
 (b.arrival_time ? '<div class="info-item"><div class="lbl">Arrival</div><div class="val">' + esc(b.arrival_time) + '</div></div>' : '') +
 travelItem +
+(b.reg_no ? '<div class="info-item"><div class="lbl"><span class="label-en">Bus Number</span><span class="label-bn">\u09ac\u09be\u09b8 \u09a8\u09ae\u09cd\u09ac\u09b0</span></div><div class="val" style="font-family:var(--font-mono)">' + esc(fmtRegNo(b.reg_no)) + '</div></div>' : '') +
 '<div class="info-item"><div class="lbl">Stops</div><div class="val">' + (stops.length || b.total_stoppage_pages || 0) + '</div></div>' +
 (b.fare ? '<div class="info-item"><div class="lbl">Fare</div><div class="val">' + esc(b.fare) + '</div></div>' : '') +
 (b.operator ? '<div class="info-item"><div class="lbl">Operator</div><div class="val">' + esc(b.operator) + '</div></div>' : '') +

@@ -43,6 +43,8 @@ eval(fs.readFileSync('js/bus-page.js', 'utf8'));
     ['toggleReport(this)', 'report wiring'],
     ['shareBusWhatsApp()', 'whatsapp wiring'],
     ['shareBusFacebook()', 'facebook wiring'],
+    ['Bus Number', 'bus number grid item'],
+    ['WB 29B 1394', 'formatted bus number'],
     ['Route Timetable', 'timetable heading'],
     ['schedule-table', 'timetable table'],
     ['stop-list', 'stoppage list'],
