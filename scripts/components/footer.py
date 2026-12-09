@@ -82,7 +82,7 @@ def footer_html(prefix: str = "", groups=None) -> str:
         '  <div class="container">\n'
         '    <div class="footer-brand">\n'
         f'      <div class="footer-brand-logo">\n'
-        f'        <img class="brand-logo" src="{prefix}logo.png" alt="BusJatri" width="28" height="28" style="border-radius:50%;object-fit:contain">\n'
+        f'        <img class="brand-logo" src="/logo.png" alt="BusJatri" width="38" height="38" style="width:38px;height:38px;border-radius:50%;object-fit:contain">\n'
         '        <span>Bus<strong>Jatri</strong></span>\n'
         '      </div>\n'
         '    </div>\n'
@@ -109,7 +109,7 @@ if __name__ == "__main__":
     for u in links:
         print("   ", u)
     assert groups == ["Explore", "Company", "Legal"], groups
-    assert len(links) == 10, len(links)
+    assert len(links) == 11, len(links)
     assert "fcol" in root and "footer-cols" in root
     assert 'href="../about"' in sub and 'href="about"' in root
     print("OK")

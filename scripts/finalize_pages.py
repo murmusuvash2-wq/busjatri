@@ -125,7 +125,12 @@ def ensure_sitewide_polish():
         '<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Bengali:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">\n'
         '<noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Bengali:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet"></noscript>'
     )
-    og_tag = '<meta property="og:image" content="https://busjatri.in/og-image.png">'
+    og_tag = (
+        '<meta property="og:image" content="https://busjatri.in/og-image.png">\n'
+        '<meta property="og:image:width" content="1200">\n'
+        '<meta property="og:image:height" content="630">\n'
+        '<meta property="og:image:type" content="image/png">'
+    )
     patched = 0
     files = list(ROOT.glob('*.html')) + list((ROOT / 'bus-time-table').glob('*.html')) + list((ROOT / 'via').glob('*.html')) + list((ROOT / 'guides').glob('*.html'))
     for f in files:

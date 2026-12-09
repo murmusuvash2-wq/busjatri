@@ -106,8 +106,8 @@ OPERATORS = [
         name="SBSTC",
         bn_short="এসবিএসটিসি",
         title="SBSTC Bus Time Table, Depot List & Volvo AC Schedules",
-        h1_sub_en="South Bengal State Transport Corporation — Kolkata, Digha, Durgapur, Asansol & Bankura routes",
-        h1_sub_bn="দক্ষিণবঙ্গ রাষ্ট্রীয় পরিবহণ সংস্থা (SBSTC) — কলকাতা, দীঘা, দুর্গাপুর, আসানসোল ও বাঁকুড়া রুট",
+        h1_sub_en="South Bengal govt Express & Volvo AC — Kolkata, Digha, Durgapur & Bankura",
+        h1_sub_bn="দক্ষিণবঙ্গ সরকারি ও ভলভো এসি বাস — কলকাতা, দীঘা, দুর্গাপুর ও বাঁকুড়া",
         desc="SBSTC bus time table across West Bengal: 597+ South Bengal govt & Volvo AC buses from Esplanade, Karunamoyee, Durgapur, Burdwan, Asansol, Bankura & Digha.",
         ex_from="Kolkata",
         ex_to="Digha",
@@ -151,8 +151,8 @@ OPERATORS = [
         name="NBSTC",
         bn_short="এনবিএসটিসি",
         title="NBSTC Bus Time Table, Rocket Coaches & Siliguri Routes",
-        h1_sub_en="North Bengal State Transport Corporation — Siliguri, Cooch Behar & Rocket buses",
-        h1_sub_bn="উত্তরবঙ্গ রাষ্ট্রীয় পরিবহণ সংস্থা (NBSTC) — শিলিগুড়ি, কোচবিহার ও রকেট বাস",
+        h1_sub_en="North Bengal govt & Rocket coaches — Siliguri, Cooch Behar & Malda",
+        h1_sub_bn="উত্তরবঙ্গ সরকারি ও রকেট বাস — শিলিগুড়ি, কোচবিহার ও মালদা",
         desc="NBSTC bus time table across North Bengal: 493+ schedules across Siliguri, Cooch Behar, Malda, Alipurduar, Balurghat & Kolkata Rocket services on BusJatri.",
         ex_from="Cooch Behar",
         ex_to="Siliguri",
@@ -196,8 +196,8 @@ OPERATORS = [
         name="WBTC",
         bn_short="ডব্লিউবিটিসি",
         title="WBTC & CSTC Bus Time Table — AC Volvo, Airport & City Routes",
-        h1_sub_en="West Bengal Transport Corporation (CSTC) — Kolkata AC, Airport & Intercity routes",
-        h1_sub_bn="পশ্চিমবঙ্গ পরিবহণ নিগম (WBTC / CSTC) — কলকাতা সিটি, এয়ারপোর্ট ও দূরপাল্লা",
+        h1_sub_en="Kolkata city AC/VS shuttles, Airport & South Bengal routes",
+        h1_sub_bn="কলকাতা সিটি এসি, এয়ারপোর্ট শাটল ও দূরপাল্লা বাস",
         desc="WBTC & CSTC bus time table: 1,291+ Kolkata city AC/VS shuttles, New Town electric buses & intercity Haldia, Digha, Mayapur timings on BusJatri.",
         ex_from="Kolkata",
         ex_to="Haldia",
@@ -241,8 +241,8 @@ OPERATORS = [
         name="Shyamoli Paribahan",
         bn_short="শ্যামলী পরিবহন",
         title="Shyamoli Paribahan Bus Time Table, Volvo AC & Sleeper Routes",
-        h1_sub_en="Shyamoli Paribahan AC Volvo & Sleeper coaches — Kolkata, Digha & Siliguri",
-        h1_sub_bn="শ্যামলী পরিবহন এসি ভলভো ও স্লিপার কোচ — কলকাতা, দীঘা ও শিলিগুড়ি রুট",
+        h1_sub_en="AC Volvo & sleeper coaches — Kolkata, Digha & Siliguri",
+        h1_sub_bn="এসি ভলভো ও স্লিপার কোচ — কলকাতা, দীঘা ও শিলিগুড়ি",
         desc="Shyamoli Paribahan bus time table: 178+ AC Volvo, semi-sleeper & sleeper schedules across Kolkata, Digha, Siliguri, Durgapur & interstate hubs on BusJatri.",
         ex_from="Kolkata",
         ex_to="Digha",
@@ -286,8 +286,8 @@ OPERATORS = [
         name="Volvo AC",
         bn_short="এসি ভলভো",
         title="Volvo & AC Bus Time Table West Bengal — SBSTC, WBTC & Private",
-        h1_sub_en="Air-conditioned & Volvo coaches across West Bengal — SBSTC, WBTC, NBSTC & Private",
-        h1_sub_bn="পশ্চিমবঙ্গের সমস্ত এসি ও ভলভো বাস — SBSTC, WBTC, NBSTC ও বেসরকারি কোচ",
+        h1_sub_en="Govt & private AC coaches across West Bengal",
+        h1_sub_bn="পশ্চিমবঙ্গের সরকারি ও বেসরকারি এসি ভলভো বাস",
         desc="Volvo & AC bus time table in West Bengal: 631+ air-conditioned routes across Kolkata, Digha, Siliguri, Durgapur, Haldia & Airport shuttles on BusJatri.",
         ex_from="Kolkata",
         ex_to="Durgapur",
@@ -424,8 +424,8 @@ def build_page(op, stems):
         if to:
             dests[to] += 1
 
-    # Top 18 popular routes with EN + BN translation
-    top = routes.most_common(18)
+    # Top 12 popular routes with EN + BN translation
+    top = routes.most_common(12)
     route_rows = []
     for (fr, to), n in top:
         target = f"{slug(fr)}-to-{slug(to)}"
@@ -456,7 +456,7 @@ def build_page(op, stems):
                     dest_href[to] = rt_stem
 
     chips = []
-    for i, (name, n) in enumerate(dests.most_common(40)):
+    for i, (name, n) in enumerate(dests.most_common(24)):
         bn_n = bn_place(name)
         lbl = (
             f'<span class="label-en">{esc(name)} ({n})</span>'
@@ -566,15 +566,15 @@ def build_page(op, stems):
     ed_cards = []
     for h_en, h_bn, p_en, p_bn in op["sections"]:
         ed_cards.append(
-            f"<article class='op-ed'>"
-            f"<h3><span class='label-en'>{esc(h_en)}</span><span class='label-bn'>{esc(h_bn)}</span></h3>"
-            f"<p><span class='label-en'>{p_en}</span><span class='label-bn'>{p_bn}</span></p>"
-            f"</article>"
+            f"<details class='op-faq op-ed-details'>"
+            f"<summary><span class='label-en'>{esc(h_en)}</span><span class='label-bn'>{esc(h_bn)}</span></summary>"
+            f"<div class='fa-body'><span class='label-en'>{p_en}</span><span class='label-bn'>{p_bn}</span></div>"
+            f"</details>"
         )
     editorial_html = (
-        f"<h2 class='op-h2' style='margin-top:26px'><span class='label-en'>{esc(op['name'])} Network, Depots &amp; Travel Rules</span>"
-        f"<span class='label-bn'>{esc(op['bn_short'])} নেটওয়ার্ক, ডিপো ও ভ্রমণ নির্দেশিকা</span></h2>"
-        f"<div class='op-ed-grid'>{''.join(ed_cards)}</div>"
+        f"<h2 class='op-h2' style='margin-top:26px'><span class='label-en'>{esc(op['name'])} Network &amp; Ticket Guide</span>"
+        f"<span class='label-bn'>{esc(op['bn_short'])} নেটওয়ার্ক ও টিকিট তথ্য</span></h2>"
+        f"{''.join(ed_cards)}"
     )
 
     guide_cards = "".join(
@@ -719,7 +719,7 @@ def build_page(op, stems):
                         "description": desc_clean,
                         "isPartOf": {"@id": f"{BASE}/#website"},
                         "publisher": {"@type": "Organization", "@id": f"{BASE}/#organization", "name": "BusJatri", "url": f"{BASE}/"},
-                        "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".op-voice-ans", ".op-faq"]},
+                        "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".op-hero", ".op-faq"]},
                     },
                 ],
             },
@@ -783,7 +783,6 @@ def build_page(op, stems):
   <figure class="hero-poster"><img src="../img/{OP_HERO_IMG[op['stem']][0]}" alt="{esc(OP_HERO_IMG[op['stem']][1])}" width="480" height="270" loading="eager" decoding="async"></figure>
 </div>
 {stats_html}
-{op_voice_html}
 {search_card}
 {board_html}
 {popular_html}

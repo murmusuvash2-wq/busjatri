@@ -17,7 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def hash_assets():
     h = {}
-    for pat in ("js/*.js", "css/*.css", "img/places/*.webp", "founder.webp", "logo.png", "favicon.svg", "favicon.png", "apple-touch-icon.png"):
+    for pat in ("js/*.js", "css/*.css", "img/places/*.webp", "founder.webp", "logo.png", "favicon.svg", "favicon.png", "apple-touch-icon.png", "og-image.png"):
         for f in glob.glob(os.path.join(ROOT, pat)):
             rel = os.path.relpath(f, ROOT).replace(os.sep, "/")
             h[rel] = hashlib.sha1(open(f, "rb").read()).hexdigest()[:8]
@@ -27,6 +27,7 @@ def hash_assets():
 
 # (src|href= with optional / or ../) js|css|img/places/*.webp|founder.webp|brand-icon with optional ?v=...
 REF = re.compile(r'((?:src|href)=["\'](?:/|\.\./)*)((?:(?:js|css)/[A-Za-z0-9_.\-]+\.(?:js|css)|img/places/[A-Za-z0-9_.\-]+\.webp|(?:founder\.webp|logo\.png|favicon\.svg|favicon\.png|apple-touch-icon\.png)))(?:\?v=[A-Za-z0-9_.\-]+)?')
+OG_REF = re.compile(r'(content=["\']https://busjatri\.in/)(og-image\.png)(?:\?v=[A-Za-z0-9_.\-]+)?')
 
 def main():
     hashes = hash_assets()
@@ -48,6 +49,7 @@ def main():
                 box["n"] += 1
             return new
         ns = REF.sub(repl, s)
+        ns = OG_REF.sub(repl, ns)
         if ns != s:
             open(path, "w", encoding="utf-8").write(ns)
             pages += 1; refs += box["n"]
