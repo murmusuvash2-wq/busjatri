@@ -3,6 +3,12 @@
 Permanent memory of all work done on this site. Read this before starting any new task.
 Newest entries first.
 
+## 2026-12-09 — Remove Homepage Hero Eyebrow (`30d04698ef`)
+- **What:** Removed `"West Bengal · Route Data"` / `"পশ্চিমবঙ্গ · বাস রুট তথ্য"` `<span class="eyebrow">` from [index.html](index.html) and [app/search/app.js](app/search/app.js) while keeping `"West Bengal's largest bus timetable"`; rebuilt JS bundles and bumped [sw.js](sw.js) (`bj-shell-20261209f` / `bj-data-20261209f`).
+- **Verified:** `impeccable detect --json index.html`: `hero-eyebrow-chip: 0`; `check_duplicate_titles.py` (`11,775` served pages): `0`; `check_content.py`: `0 problem(s)`; `render_test.js`: `RENDER OK`. CI (`Workers Builds: busjatri`, `duplicate-titles`) `success`; live `/` , `/js/app.js`, `/js/app.bundle.js`, and `/sw.js` verified `200 OK`.
+
+---
+
 ## 2026-12-09 — Homepage Popular Routes, Operator Search Speed & Timetable UX Audit Fixes (`411e71e29a`)
 - **What:**
   - **Homepage Popular Routes & Translation Sync (`scripts/build_client_data.py`, `data/home-index.json`, `css/extras.css`, `app/search/app.js`, `index.html`):** Replaced raw origin/destination counting with canonical Bengal hub corridor counting (`_CANON_HUB`, excluding adjacent `{Kolkata, Howrah}` & `{Durgapur, Raniganj}` legs and requiring verified `bus-time-table/<o>-to-<d>.html` pages), eliminating Burdwan/Kolkata/Karunamoyee/Esplanade stand duplicates in Top 10 routes (`Kolkata -> Bardhaman` 151, `Durgapur -> Kolkata` 133, `Bankura -> Durgapur` 128, `Durgapur -> Bardhaman` 113, `Durgapur -> Asansol` 111, `Raniganj -> Asansol` 110, `Kolkata -> Digha` 87, `Bardhaman -> Asansol` 77, `Bishnupur -> Bankura` 67, `Bardhaman -> Raniganj` 66). Fixed `.route-chips` CSS overflow/nowrap conflict with `.section .route-chips` 2-col grid (`1fr` `<= 400px`, `white-space: normal`, `.rtxt` `overflow-wrap: anywhere`). Synced stale homepage/operator counts (`5,591+ Buses · 3,416+ Routes · 6,048+ Stoppages`, `SBSTC 597/205`, `WBTC 1,291/971`, `NBSTC 493/227`, `Shyamoli 178/112`, `Volvo AC 631/410`) and completed `POPULAR_PLACES` Bengali tag translations (`TAG_BN`).
