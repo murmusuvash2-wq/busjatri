@@ -348,103 +348,82 @@ a.place-card.place-card--img { display: flex; }
   gap: 3px;
 }
 
-/* Popular Operators & Services Chips */
+/* Popular Operators & Services Grid */
 .home-ops {
-  max-width: 720px;
-  margin: 10px auto 16px;
-  padding: 0 16px;
+  max-width: 980px;
+  margin: 14px auto 18px;
+  padding: 0 18px;
 }
 .home-ops-head {
   display: flex;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  margin-bottom: 10px;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 11px;
 }
 .home-ops-head h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-size: 12px;
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--amber-ink, #6b4610);
   font-weight: 700;
   margin: 0;
-  text-align: center;
 }
-.op-chips-wrap {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: center;
-  align-items: center;
+body.lang-bn .home-ops-head h2 {
+  text-transform: none;
+  letter-spacing: 0;
 }
-.op-chip {
-  background: var(--surface, #fffcf4);
-  border: 1px solid var(--line, rgba(33,28,22,.14));
-  border-radius: 999px;
-  padding: 8px 15px;
-  font-size: 13px;
+.home-ops-all {
+  font-size: 12.5px;
   font-weight: 700;
-  color: var(--ink, #211c16);
-  text-decoration: none;
-  min-height: 38px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  box-shadow: 0 1px 3px rgba(0,0,0,.03);
-  white-space: nowrap;
-  transition: transform .15s ease, border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
-  cursor: pointer;
-}
-.op-chip:hover, .op-chip:active {
-  transform: translateY(-1.5px);
-  border-color: var(--amber, #b8791f);
-  background: var(--amber-soft, rgba(184,121,31,.12));
   color: var(--amber-ink, #6b4610);
-  box-shadow: 0 3px 10px rgba(184,121,31,.14);
+  text-decoration: none;
+  white-space: nowrap;
 }
-.chip-ic {
-  width: 15px;
-  height: 15px;
-  flex: 0 0 auto;
+.home-ops-all:hover {
+  text-decoration: underline;
 }
 .home-ops-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 9px;
 }
 .hop-card {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   background: var(--surface, #fffcf4);
-  border: 1px solid var(--line, rgba(33,28,22,.12));
+  border: 1px solid var(--line, rgba(33,28,22,.13));
   border-radius: 14px;
-  padding: 11px 12px;
+  padding: 12px 13px;
   text-decoration: none;
   color: var(--ink, #211c16);
-  min-height: 52px;
-  box-shadow: 0 1px 3px rgba(0,0,0,.02);
-  transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+  min-height: 60px;
+  box-shadow: 0 1px 2px rgba(33,28,22,.03);
+  transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
   min-width: 0;
 }
 .hop-card:hover, .hop-card:active {
-  transform: translateY(-2px);
+  transform: translateY(-1.5px);
   border-color: var(--amber, #b8791f);
-  box-shadow: 0 4px 14px rgba(184,121,31,.12);
+  box-shadow: 0 6px 16px rgba(50,35,10,.08);
+  text-decoration: none;
 }
 .hop-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
 }
 .hop-icon .icon {
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
 }
 .hop-gov {
   background: var(--govt-soft, rgba(53,96,138,.12));
@@ -478,39 +457,59 @@ a.place-card.place-card--img { display: flex; }
   text-overflow: ellipsis;
 }
 .hop-sub {
-  font-size: 10.5px;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
   color: var(--ink-dim, #6f6653);
   margin-top: 2px;
-  line-height: 1.2;
+  line-height: 1.25;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.hop-chev {
+  width: 14px;
+  height: 14px;
+  color: var(--ink-dim, #6f6653);
+  opacity: .55;
+  flex: 0 0 auto;
+  transition: transform .15s ease, color .15s ease, opacity .15s ease;
+}
+.hop-card:hover .hop-chev {
+  color: var(--amber-ink, #6b4610);
+  opacity: 1;
+  transform: translateX(2px);
 }
 
 @media (min-width: 640px) {
   .home-ops-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    gap: 11px;
+  }
+  .hop-card {
+    padding: 13px 15px;
   }
 }
-@media (max-width: 360px) {
+@media (max-width: 390px) {
   .hop-card {
-    padding: 8px 10px;
-    gap: 8px;
+    padding: 10px;
+    gap: 9px;
   }
   .hop-icon {
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
   }
   .hop-icon .icon {
-    width: 15px;
-    height: 15px;
+    width: 16px;
+    height: 16px;
   }
   .hop-name {
     font-size: 12.5px;
   }
   .hop-sub {
-    font-size: 10px;
+    font-size: 10.5px;
+  }
+  .hop-chev {
+    display: none;
   }
   .stats-inline .stat-num {
     font-size: 14px;

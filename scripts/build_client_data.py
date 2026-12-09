@@ -150,15 +150,29 @@ lite = dict(index)
 lite["buses"] = [{k: v for k, v in b.items() if k not in ("sx", "ux", "dx")} for b in search_buses]
 (ROOT / "data" / "app-index-lite.json").write_text(json.dumps(lite, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 (ROOT / "data" / "bus-details.json").write_text(json.dumps({b["id"]: b for b in source["buses"]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+def bus_shard(bus_id):
+    """Return 2-char hex shard name s00..s3f using FNV-1a 32-bit mod 64."""
+    h = 0x811C9DC5
+    for byte in str(bus_id).encode("utf-8"):
+        h = ((h ^ byte) * 0x01000193) & 0xFFFFFFFF
+    return f"s{h & 63:02x}"
+
+
 import shutil
 details_dir = ROOT / "data" / "bus-details"
 if details_dir.exists():
     shutil.rmtree(details_dir)
 details_dir.mkdir(parents=True)
+shards = {}
 for bus in source["buses"]:
-    (details_dir / (bus["id"] + ".json")).write_text(json.dumps(bus, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-print("Built app-index.json, home-index.json, app-index-lite.json and per-bus details")
+    shards.setdefault(bus_shard(bus["id"]), {})[bus["id"]] = bus
+for shard_name, bucket in sorted(shards.items()):
+    (details_dir / (shard_name + ".json")).write_text(
+        json.dumps(bucket, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+print("Built app-index.json, home-index.json, app-index-lite.json and sharded bus-details")
 print("Lite index bytes:", (ROOT / "data" / "app-index-lite.json").stat().st_size)
 print("Full index bytes:", (ROOT / "data" / "app-index.json").stat().st_size)
-print("Per-bus detail files:", len(list(details_dir.glob("*.json"))))
+print("Bus-detail shard files:", len(list(details_dir.glob("*.json"))))
 print("Legacy bulk detail bytes:", (ROOT / "data" / "bus-details.json").stat().st_size)

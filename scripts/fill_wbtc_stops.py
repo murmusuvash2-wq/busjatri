@@ -139,21 +139,30 @@ def main():
     print(f"filled from WBTC PDF: {filled_pdf} | from siblings: {filled_sib} | still without: {still}")
 
     DATA.write_text(json.dumps(raw, ensure_ascii=False), encoding="utf-8")
-    # refresh per-bus detail files for the buses we changed
+    # refresh sharded bus-detail files for the buses we changed
     DETAIL.mkdir(parents=True, exist_ok=True)
+    shard_cache = {}
+    dirty_shards = set()
+    for p in DETAIL.glob("s[0-9a-f][0-9a-f].json"):
+        shard_cache[p.name] = json.loads(p.read_text(encoding="utf-8"))
     n = 0
     for b in buses:
         if not b.get("stoppages"):
             continue
-        p = DETAIL / (str(b.get("id")) + ".json")
-        if p.exists():
-            d = json.loads(p.read_text(encoding="utf-8"))
-            if not d.get("stoppages"):
-                d["stoppages"] = b["stoppages"]
-                d["total_stoppages"] = len(b["stoppages"])
-                p.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
-                n += 1
-    print(f"detail files updated: {n}")
+        bid = str(b.get("id"))
+        h = 0x811C9DC5
+        for byte in bid.encode("utf-8"):
+            h = ((h ^ byte) * 0x01000193) & 0xFFFFFFFF
+        sname = f"s{h & 63:02x}.json"
+        bucket = shard_cache.get(sname)
+        if bucket and bid in bucket and not bucket[bid].get("stoppages"):
+            bucket[bid]["stoppages"] = b["stoppages"]
+            bucket[bid]["total_stoppages"] = len(b["stoppages"])
+            dirty_shards.add(sname)
+            n += 1
+    for sname in sorted(dirty_shards):
+        (DETAIL / sname).write_text(json.dumps(shard_cache[sname], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"detail records updated across {len(dirty_shards)} shards: {n}")
 
 
 if __name__ == "__main__":

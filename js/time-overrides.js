@@ -55,16 +55,17 @@
     var self = this, args = arguments;
     return orig.apply(self, args).then(function (resp) {
       if (!resp.ok) return resp;
-      var isDetail = /data\/bus-details\/([^\/?]+)\.json/.test(url) && !/bus-details\.json/.test(url.match(/([^\/?]+)\.json/)[0]);
+      var isShard = /data\/bus-details\/s[0-9a-f]{2}\.json(\?|$)/.test(url);
+      var isDetail = !isShard && /data\/bus-details\/([^\/?]+)\.json/.test(url) && !/bus-details\.json/.test(url.match(/([^\/?]+)\.json/)[0]);
       var isAgg = /data\/bus-details\.json/.test(url);
       var isIndex = /data\/app-index(-lite)?\.json/.test(url);
-      if (!(isDetail || isAgg || isIndex)) return resp;
+      if (!(isShard || isDetail || isAgg || isIndex)) return resp;
       return ready.then(function () {
         return resp.clone().json().then(function (j) {
           var out = j;
           try {
             if (isDetail) out = patchBusDetail(j);
-            else if (isAgg) { Object.keys(j).forEach(function (k) { patchBusDetail(j[k]); }); }
+            else if (isShard || isAgg) { Object.keys(j).forEach(function (k) { patchBusDetail(j[k]); }); }
             else if (isIndex) out = patchIndex(j);
           } catch (e) { /* never break the app */ }
           return new Response(JSON.stringify(out), {
