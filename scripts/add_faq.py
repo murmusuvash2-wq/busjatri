@@ -178,7 +178,10 @@ def build_qa(fr, to, buses, est_fare=None, from_dom=False):
     # via stoppages from the bus with the most stops
     best = max(pool, key=lambda b: len(b.get('stoppages') or []), default=None)
     if best and best.get('stoppages'):
-        via = [s.get('name') for s in best['stoppages'] if s.get('name')][1:9]
+        via = [
+            s.get('name') for s in best['stoppages']
+            if s.get('name') and s.get('name').strip().lower() not in (frL, toL)
+        ][:8]
         if len(via) >= 2:
             qa.append((f"Which places does the {fr_t} to {to_t} bus pass through (via)?",
                        "The main stoppages on the way are " + ", ".join(via) + "."))
@@ -225,6 +228,44 @@ def render(qa, fr_t, to_t):
 def _clean_tags(txt):
     return re.sub(r'<[^>]+>', '', txt or '').strip()
 
+def _slice_segment(b, fr_t, to_t):
+    """Trim pass-through bus metadata to the requested origin->destination segment."""
+    orig = (b.get('origin') or '').strip()
+    dest = (b.get('destination') or '').strip()
+    if orig.lower() == fr_t.lower() and dest.lower() == to_t.lower():
+        return b
+    seq = []
+    if orig:
+        seq.append({'name': orig, 't': b.get('departure_time') or ''})
+    for s in (b.get('stoppages') or []):
+        nm = (s.get('name') or '').strip()
+        if nm:
+            seq.append({'name': nm, 't': s.get('up_time') or ''})
+    if dest:
+        seq.append({'name': dest, 't': b.get('arrival_time') or ''})
+    names_l = [x['name'].lower() for x in seq]
+    fr_l, to_l = fr_t.lower(), to_t.lower()
+    io = next((i for i, x in enumerate(names_l) if x == fr_l), None)
+    it = next((i for i, x in enumerate(names_l) if io is not None and i > io and x == to_l), None)
+    if io is None or it is None:
+        return b
+    seg = seq[io:it + 1]
+    out = dict(b)
+    out['origin'] = fr_t
+    out['destination'] = to_t
+    if seg[0]['t'] and to_min(seg[0]['t']):
+        out['departure_time'] = seg[0]['t']
+    if seg[-1]['t'] and to_min(seg[-1]['t']):
+        out['arrival_time'] = seg[-1]['t']
+    else:
+        out['arrival_time'] = ''
+    out['stoppages'] = [{'name': x['name'], 'up_time': x['t']} for x in seg[1:-1]]
+    out['fare'] = ''
+    out['via_note'] = ''
+    out['service_note'] = ''
+    return out
+
+
 def _extract_dom_buses(s, fr_t, to_t):
     """Extract all buses rendered on the page (handles via-stop/passing-through and reverse pages)."""
     out = []
@@ -238,7 +279,7 @@ def _extract_dom_buses(s, fr_t, to_t):
         if bid not in BUSES_BY_ID or bid in seen:
             continue
         seen.add(bid)
-        b = dict(BUSES_BY_ID[bid])
+        b = _slice_segment(dict(BUSES_BY_ID[bid]), fr_t, to_t)
         dm = re.search(r'class="dep-t"[^>]*>\s*(?:<span class="label-en">)?([^<]+)', blk)
         if dm and to_min(dm.group(1)):
             b['departure_time'] = dm.group(1).strip()
@@ -247,7 +288,7 @@ def _extract_dom_buses(s, fr_t, to_t):
         for bid in re.findall(r'(?:href|location\.href)\s*=\s*["\'](?:\.\./|/)?(?:index\.html)?#/bus/([^"#?\']+)["\']', s):
             if bid in BUSES_BY_ID and bid not in seen:
                 seen.add(bid)
-                out.append(BUSES_BY_ID[bid])
+                out.append(_slice_segment(dict(BUSES_BY_ID[bid]), fr_t, to_t))
     if out:
         return out
     for m in re.finditer(r'class="bus-row"[^>]*>.*?<div class="dep"[^>]*>(.*?)</div>.*?<div class="op"[^>]*>(.*?)</div>', s, re.S):

@@ -127,6 +127,7 @@ BN_PLACES = {
     "belgachia": "বেলগাছিয়া", "belpahari": "বেলপাহাড়ি", "bongaon": "বনগাঁ",
     "chinsurah": "চুঁচুড়া", "daspur": "দাসপুর", "delhi": "দিল্লি",
     "dhulagarh": "ধূলাগড়", "dhulian": "ধুলিয়ান", "dhumsai": "ধুমসাই", "dobhi": "ডোভি",
+    "chakdaha": "চাকদহ", "santiniketan": "শান্তিনিকেতন", "uluberia": "উলুবেড়িয়া",
     "esplanade-metro": "এসপ্ল্যানেড মেট্রো", "falta": "ফলতা", "gadiara": "গাদিয়াড়া",
     "gadkhali": "গদখালি", "garchumuk": "গড়চুমুক", "ghatakpukur": "ঘটকপুকুর",
     "goaltore": "গোয়ালতোড়", "golf-green": "গল্ফগ্রিন", "gosaba": "গোসাবা",

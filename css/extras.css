@@ -511,6 +511,29 @@ body.lang-bn .home-ops-head h2 {
   .hop-chev {
     display: none;
   }
+}
+
+/* Route & Operator SEO Typography + Voice Direct-Answer Summary */
+.h1-sub {
+  display: block;
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: clamp(.86rem, 2.2vw, 1.02rem);
+  font-weight: 600;
+  color: var(--amber-ink, #6b4610);
+  letter-spacing: 0;
+  margin-top: 4px;
+}
+.seo-voice-ans,
+.op-voice-ans {
+  margin: 10px 0 12px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--amber, #b8791f);
+  background: var(--surface-2, #efe6d3);
+  border-radius: 0 10px 10px 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink, #211c16);
+}
   .stats-inline .stat-num {
     font-size: 14px;
   }

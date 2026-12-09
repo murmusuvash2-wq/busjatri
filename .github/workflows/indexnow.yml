@@ -1,0 +1,28 @@
+name: Notify IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'sitemap.xml'
+      - 'sitemap-popular.xml'
+      - 'sitemap-city.xml'
+      - 'sitemap-extra.xml'
+      - 'bus-time-table/sbstc-buses.html'
+      - 'bus-time-table/raniganj-to-asansol.html'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Wait briefly for Cloudflare edge propagation
+        run: sleep 45
+      - name: Submit priority sitemap URLs to IndexNow
+        continue-on-error: true
+        run: python3 scripts/submit_indexnow.py

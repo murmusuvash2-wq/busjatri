@@ -35,7 +35,7 @@ from scripts.geo.route_geo import (
     get_stop_coords,
     haversine_km,
 )
-from scripts.content.route_content import generate_about_route_html, generate_via_guide_html, _pick_guide_link
+from scripts.content.route_content import generate_about_route_html, generate_via_guide_html, _pick_guide_link, bn_place as _rc_bn_place
 
 
 DATA = "data/busjatri_data.json"
@@ -118,6 +118,9 @@ BN = {
     "Oodlabari": "ওদলাবাড়ি",
     "Odlabari": "ওদলাবাড়ি",
     "Damdim": "ডামডিম",
+    "Uluberia": "উলুবেড়িয়া",
+    "Santiniketan": "শান্তিনিকেতন",
+    "Chakdaha": "চাকদহ",
     "Malbazar": "মালবাজার",
     "Kishanganj": "কিশনগঞ্জ",
     "Dalkhola": "ডালখোলা",
@@ -505,7 +508,8 @@ def bn_place(name):
     for k, v in BN.items():
         if k.lower() == n.lower():
             return v
-    return n
+    rc = _rc_bn_place(n)
+    return rc if rc and rc != n else n
 
 
 def bn(name):
@@ -861,6 +865,14 @@ _MAJOR_HUBS = [
     "Kalna", "Arambagh", "Tarakeshwar", "Tamluk", "Barasat", "Baruipur",
     "Diamond Harbour", "Kakdwip", "Namkhana",
 ]
+_SECONDARY_HUBS = [
+    "Raniganj", "Panagarh", "Budbud", "Andal", "Dankuni", "Bagnan", "Dhulagarh",
+    "Uluberia", "Beliatore", "Barjora", "Ramnagar", "Tarapith", "Tarakeswar",
+    "Mayapur", "Santiniketan", "Nabadwip", "Ranaghat", "Habra", "Bagdogra",
+    "Mainaguri", "Dhupguri", "Falakata", "Islampur", "Khatra", "Sonamukhi",
+    "Ilambazar", "Guskara", "Memari", "Pandua", "Chakdaha", "Bongaon", "Basirhat",
+]
+_SECONDARY_SET = {norm_place(h) for h in _SECONDARY_HUBS}
 _REDIR_SRCS = set()
 if os.path.exists("_redirects"):
     with open("_redirects", encoding="utf-8") as _rf:
@@ -871,8 +883,9 @@ if os.path.exists("_redirects"):
                 if _ps:
                     _REDIR_SRCS.add(_ps[0].lstrip("/").removesuffix(".html"))
 
-for _h1 in _MAJOR_HUBS:
-    for _h2 in _MAJOR_HUBS:
+_ALL_CORRIDOR_HUBS = list(dict.fromkeys(_MAJOR_HUBS + _SECONDARY_HUBS))
+for _h1 in _ALL_CORRIDOR_HUBS:
+    for _h2 in _ALL_CORRIDOR_HUBS:
         if _h1 == _h2:
             continue
         _o1, _t1 = norm_place(_h1), norm_place(_h2)
@@ -882,7 +895,8 @@ for _h1 in _MAJOR_HUBS:
         if _sl in _REDIR_SRCS or not slug(_o1) or not slug(_t1):
             continue
         _thru = buses_for(_o1, _t1)
-        if len(_thru) >= 5:
+        _min_need = 10 if (_o1 in _SECONDARY_SET or _t1 in _SECONDARY_SET) else 5
+        if len(_thru) >= _min_need:
             route_meta[(_o1, _t1)] = _thru
 
 
@@ -1037,8 +1051,33 @@ def website_schema():
     return jsonld({
         "@context": "https://schema.org",
         "@type": "WebSite",
+        "@id": f"{BASE}/#website",
         "name": SITE_NAME,
-        "url": BASE,
+        "alternateName": ["Bus Jatri", "BusJatri.in", "বাসযাত্রী", "বাস যাত্রী"],
+        "url": f"{BASE}/",
+    })
+
+
+def webpage_schema(title, description, canonical, is_route=True):
+    return jsonld({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "url": canonical,
+        "name": title,
+        "description": description,
+        "isPartOf": {"@id": f"{BASE}/#website"},
+        "publisher": {
+            "@type": "Organization",
+            "@id": f"{BASE}/#organization",
+            "name": SITE_NAME,
+            "alternateName": ["Bus Jatri", "বাসযাত্রী"],
+            "url": f"{BASE}/",
+            "logo": f"{BASE}/og-image.png",
+        },
+        "speakable": {
+            "@type": "SpeakableSpecification",
+            "cssSelector": [".seo-voice-ans", ".bj-summary-card", ".bj-faq"] if is_route else [".op-voice-ans", ".op-faq"],
+        },
     })
 
 
@@ -1300,14 +1339,13 @@ def generate_route_page(origin, destination, buses, robots=None):
         cut = txt[:limit].rsplit(" ", 1)[0].rstrip(" ,;:-")
         return (cut + ".") if cut and not cut.endswith((".", "!", "?")) else (cut or txt[:limit])
 
-    if op_tag and len(f"{d_origin} to {d_destination} Bus Timetable — {op_tag} | {SITE_NAME}") <= 65:
-        title = f"{d_origin} to {d_destination} Bus Timetable — {op_tag} | {SITE_NAME}"
-    elif len(f"{d_origin} to {d_destination} Bus Timetable 2026 — Timings & Fare | {SITE_NAME}") <= 65:
-        title = f"{d_origin} to {d_destination} Bus Timetable 2026 — Timings & Fare | {SITE_NAME}"
-    elif len(f"{d_origin} to {d_destination} Bus Timetable 2026 | {SITE_NAME}") <= 65:
-        title = f"{d_origin} to {d_destination} Bus Timetable 2026 | {SITE_NAME}"
+    _t_base = f"{d_origin} to {d_destination} Bus Timetable"
+    if op_tag and len(f"{_t_base} — {op_tag} | {SITE_NAME}") <= 66:
+        title = f"{_t_base} — {op_tag} | {SITE_NAME}"
+    elif len(f"{_t_base} — Timings, Fare & Stops | {SITE_NAME}") <= 68:
+        title = f"{_t_base} — Timings, Fare & Stops | {SITE_NAME}"
     else:
-        title = f"{d_origin} to {d_destination} Bus Timetable | {SITE_NAME}"
+        title = f"{_t_base} | {SITE_NAME}"
 
     op_str = f" run by {', '.join(ops[:2])}" if ops else ""
     if stats["first"] is not None and stats["last"] is not None:
@@ -1398,10 +1436,17 @@ def generate_route_page(origin, destination, buses, robots=None):
 
     schips_html = "\n    ".join(schips)
 
+    _voice_op = f" ({op_tag})" if op_tag else ""
+    _voice_tm = f"First bus departs at {first} and last bus at {last}." if (stats["first"] is not None and stats["last"] is not None) else "Check departure timings below."
+    _voice_dur = f" Travel time is ~{dur_text}." if (dur_text and dur_text != "—") else ""
+    _voice_en = f"{d_origin} to {d_destination} has {count} daily {bus_word}{_voice_op}. {_voice_tm}{_voice_dur}"
+    _voice_tm_bn = f"প্রথম বাস {bn_time(first)}-এ এবং শেষ বাস {bn_time(last)}-এ ছাড়ে।" if (stats["first"] is not None and stats["last"] is not None) else "নিচে সময়সূচি দেখুন।"
+    _voice_bn = f"{bn_orig} থেকে {bn_dest} রুটে প্রতিদিন {bn_num(count)}টি বাস চলে। {_voice_tm_bn}"
+
     hero = f"""<div class="crumbs"><a href="../"><span class="label-en">Home</span><span class="label-bn">হোম</span></a> › <a href="./"><span class="label-en">Bus Timetable</span><span class="label-bn">বাস সময়সূচী</span></a> › <span><span class="label-en">{esc(d_origin)} → {esc(d_destination)}</span><span class="label-bn">{esc(bn_orig)} → {esc(bn_dest)}</span></span></div>
 <div class="seo-hero">
-  <h1><span class="label-en">{esc(d_origin)} <span class="arr">→</span> {esc(d_destination)}</span><span class="label-bn">{esc(bn_orig)} <span class="arr">→</span> {esc(bn_dest)}</span></h1>
-  <p class="bn-sub"><span class="label-en">{esc(d_origin)} to {esc(d_destination)} bus timings, fare, stops &amp; first/last bus</span><span class="label-bn">{esc(route_bn)} বাসের সময়সূচী, ভাড়া ও সমস্ত স্টপেজ</span></p>
+  <h1><span class="label-en">{esc(d_origin)} <span class="arr">→</span> {esc(d_destination)}</span><span class="label-bn">{esc(bn_orig)} <span class="arr">→</span> {esc(bn_dest)}</span><span class="h1-sub"><span class="label-en">Bus Timetable, Timings &amp; Fare</span><span class="label-bn">বাসের সময়সূচি, ছাড়ার সময় ও ভাড়া</span></span></h1>
+  <p class="seo-voice-ans"><span class="label-en">{esc(_voice_en)}</span><span class="label-bn">{esc(_voice_bn)}</span></p>
   <div class="stat-chips">
     {schips_html}
   </div>
@@ -1547,7 +1592,8 @@ def generate_route_page(origin, destination, buses, robots=None):
 
     schema = (
         faq_schema([(q_en, a_en) for q_en, a_en, _, _ in faqs]) + "\n" +
-        breadcrumb_schema([("Home", "/"), ("Bus Timetable", "/bus-time-table/"), (f"{d_origin} to {d_destination}", f"/bus-time-table/{filename}")])
+        breadcrumb_schema([("Home", "/"), ("Bus Timetable", "/bus-time-table/"), (f"{d_origin} to {d_destination}", f"/bus-time-table/{filename}")]) + "\n" +
+        webpage_schema(title, description, canonical, is_route=True)
     )
     return filename, shell(title, description, canonical, body, schema, robots=robots)
 

@@ -101,14 +101,14 @@ OPERATORS = [
     dict(
         stem="sbstc-buses",
         badge="SBSTC",
-        label_en="Buses",
-        label_bn="বাস",
+        label_en="Bus Time Table & Depot Routes",
+        label_bn="বাস সময়সূচি ও ডিপো রুট",
         name="SBSTC",
         bn_short="এসবিএসটিসি",
-        title="SBSTC Bus Timetable 2026 — Route List & Timings",
-        h1_sub_en="South Bengal State Transport Corporation — routes, depots & schedules",
-        h1_sub_bn="দক্ষিণবঙ্গ রাষ্ট্রীয় পরিবহণ সংস্থা (SBSTC) — রুট, ডিপো ও সময়সূচি",
-        desc="SBSTC bus timetable 2026: 600+ South Bengal routes across Kolkata, Digha, Durgapur, Asansol, Bankura & Burdwan with timings and depot guides on BusJatri.",
+        title="SBSTC Bus Time Table, Depot List & Volvo AC Schedules",
+        h1_sub_en="South Bengal State Transport Corporation — Kolkata, Digha, Durgapur, Asansol & Bankura routes",
+        h1_sub_bn="দক্ষিণবঙ্গ রাষ্ট্রীয় পরিবহণ সংস্থা (SBSTC) — কলকাতা, দীঘা, দুর্গাপুর, আসানসোল ও বাঁকুড়া রুট",
+        desc="SBSTC bus time table across West Bengal: 603+ South Bengal govt & Volvo AC buses from Esplanade, Karunamoyee, Durgapur, Burdwan, Asansol, Bankura & Digha.",
         ex_from="Kolkata",
         ex_to="Digha",
         pred=is_sbstc,
@@ -117,10 +117,10 @@ OPERATORS = [
         book_url="https://sbstconline.co.in/reservation-home",
         book_domain="sbstconline.co.in",
         guides=[
-            ("../guides/esplanade-babughat-bus-stand-guide", "🏛️", "Esplanade & Babughat Boarding", "এসপ্ল্যানেড ও বাবুঘাট বোর্ডিং"),
-            ("../guides/karunamoyee-salt-lake-bus-stand-guide", "🚇", "Karunamoyee Hub Guide", "করুণাময়ী টার্মিনাস গাইড"),
-            ("../guides/durgapur-asansol-burdwan-gt-road-guide", "🏭", "Durgapur & Burdwan Depots", "দুর্গাপুর ও বর্ধমান ডিপো"),
-            ("../guides/bankura-gobindanagar-bus-stand-guide", "🚌", "Bankura Gobindanagar Stand", "বাঁকুড়া গোবিন্দনগর স্ট্যান্ড"),
+            ("../guides/esplanade-babughat-bus-stand-guide", "landmark", "Esplanade & Babughat Boarding", "এসপ্ল্যানেড ও বাবুঘাট বোর্ডিং"),
+            ("../guides/karunamoyee-salt-lake-bus-stand-guide", "train", "Karunamoyee Hub Guide", "করুণাময়ী টার্মিনাস গাইড"),
+            ("../guides/durgapur-asansol-burdwan-gt-road-guide", "building", "Durgapur & Burdwan Depots", "দুর্গাপুর ও বর্ধমান ডিপো"),
+            ("../guides/bankura-gobindanagar-bus-stand-guide", "bus", "Bankura Gobindanagar Stand", "বাঁকুড়া গোবিন্দনগর স্ট্যান্ড"),
         ],
         sections=[
             (
@@ -146,14 +146,14 @@ OPERATORS = [
     dict(
         stem="nbstc-buses",
         badge="NBSTC",
-        label_en="Buses",
-        label_bn="বাস",
+        label_en="Bus Time Table & Rocket Routes",
+        label_bn="বাস সময়সূচি ও রকেট রুট",
         name="NBSTC",
         bn_short="এনবিএসটিসি",
-        title="NBSTC Bus Timetable 2026 — Route List & Timings",
+        title="NBSTC Bus Time Table, Rocket Coaches & Siliguri Routes",
         h1_sub_en="North Bengal State Transport Corporation — Siliguri, Cooch Behar & Rocket buses",
         h1_sub_bn="উত্তরবঙ্গ রাষ্ট্রীয় পরিবহণ সংস্থা (NBSTC) — শিলিগুড়ি, কোচবিহার ও রকেট বাস",
-        desc="NBSTC bus timetable 2026: 500+ North Bengal & Dooars schedules across Siliguri, Cooch Behar, Malda, Alipurduar, Balurghat & Kolkata Rocket services.",
+        desc="NBSTC bus time table across North Bengal: 500+ schedules across Siliguri, Cooch Behar, Malda, Alipurduar, Balurghat & Kolkata Rocket services on BusJatri.",
         ex_from="Cooch Behar",
         ex_to="Siliguri",
         pred=is_nbstc,
@@ -162,10 +162,10 @@ OPERATORS = [
         book_url="https://nbstc.in/online-booking.php",
         book_domain="nbstc.in",
         guides=[
-            ("../guides/siliguri-tenzing-norgay-north-bengal-guide", "⛰️", "Siliguri TNCBT Hub Guide", "শিলিগুড়ি TNCBT গাইড"),
-            ("../guides/cooch-behar-alipurduar-dooars-bus-guide", "🐘", "Cooch Behar & Dooars Depots", "কোচবিহার ও আলিপুরদুয়ার ডিপো"),
-            ("../guides/malda-rathbari-gourkanya-bus-guide", "🥭", "Malda Gourkanya Terminus", "মালদা গৌড়কন্যা টার্মিনাস"),
-            ("../guides/sbstc-nbstc-wbtc-bus-booking-guide", "🎫", "WB Govt Bus Ticket Guide", "সরকারি বাস টিকিট গাইড"),
+            ("../guides/siliguri-tenzing-norgay-north-bengal-guide", "mountain", "Siliguri TNCBT Hub Guide", "শিলিগুড়ি TNCBT গাইড"),
+            ("../guides/cooch-behar-alipurduar-dooars-bus-guide", "trees", "Cooch Behar & Dooars Depots", "কোচবিহার ও আলিপুরদুয়ার ডিপো"),
+            ("../guides/malda-rathbari-gourkanya-bus-guide", "compass", "Malda Gourkanya Terminus", "মালদা গৌড়কন্যা টার্মিনাস"),
+            ("../guides/sbstc-nbstc-wbtc-bus-booking-guide", "ticket", "WB Govt Bus Ticket Guide", "সরকারি বাস টিকিট গাইড"),
         ],
         sections=[
             (
@@ -191,14 +191,14 @@ OPERATORS = [
     dict(
         stem="wbtc-buses",
         badge="WBTC",
-        label_en="Buses",
-        label_bn="বাস",
+        label_en="Bus Time Table & City AC Routes",
+        label_bn="বাস সময়সূচি ও সিটি এসি রুট",
         name="WBTC",
         bn_short="ডব্লিউবিটিসি",
-        title="WBTC Bus Timetable 2026 — Route List & Timings",
+        title="WBTC & CSTC Bus Time Table — AC Volvo, Airport & City Routes",
         h1_sub_en="West Bengal Transport Corporation (CSTC) — Kolkata AC, Airport & Intercity routes",
         h1_sub_bn="পশ্চিমবঙ্গ পরিবহণ নিগম (WBTC / CSTC) — কলকাতা সিটি, এয়ারপোর্ট ও দূরপাল্লা",
-        desc="WBTC & CSTC bus timetable 2026: 1,300+ Kolkata city AC/VS shuttles, New Town electric buses & intercity Haldia, Digha, Mayapur timings on BusJatri.",
+        desc="WBTC & CSTC bus time table: 1,350+ Kolkata city AC/VS shuttles, New Town electric buses & intercity Haldia, Digha, Mayapur timings on BusJatri.",
         ex_from="Kolkata",
         ex_to="Haldia",
         pred=is_wbtc,
@@ -207,10 +207,10 @@ OPERATORS = [
         book_url="https://www.wbtconline.in/",
         book_domain="wbtconline.in",
         guides=[
-            ("../guides/airport-newtown-ac-shuttle-bus-guide", "✈️", "Airport & New Town AC Guide", "এয়ারপোর্ট ও নিউটাউন এসি গাইড"),
-            ("../guides/karunamoyee-salt-lake-bus-stand-guide", "🚇", "Karunamoyee Salt Lake Hub", "করুণাময়ী সল্টলেক হাব"),
-            ("../guides/howrah-santragachi-airport-bus-guide", "🚆", "Howrah & Santragachi Transfers", "হাওড়া ও সাঁতরাগাছি সংযোগ"),
-            ("../guides/esplanade-babughat-bus-stand-guide", "🏛️", "Esplanade & Babughat Guide", "এসপ্ল্যানেড ও বাবুঘাট গাইড"),
+            ("../guides/airport-newtown-ac-shuttle-bus-guide", "plane", "Airport & New Town AC Guide", "এয়ারপোর্ট ও নিউটাউন এসি গাইড"),
+            ("../guides/karunamoyee-salt-lake-bus-stand-guide", "train", "Karunamoyee Salt Lake Hub", "করুণাময়ী সল্টলেক হাব"),
+            ("../guides/howrah-santragachi-airport-bus-guide", "train", "Howrah & Santragachi Transfers", "হাওড়া ও সাঁতরাগাছি সংযোগ"),
+            ("../guides/esplanade-babughat-bus-stand-guide", "landmark", "Esplanade & Babughat Guide", "এসপ্ল্যানেড ও বাবুঘাট গাইড"),
         ],
         sections=[
             (
@@ -236,14 +236,14 @@ OPERATORS = [
     dict(
         stem="shyamoli-paribahan-buses",
         badge="Shyamoli",
-        label_en="Paribahan Buses",
-        label_bn="পরিবহন বাস",
+        label_en="Paribahan Bus Time Table & Routes",
+        label_bn="পরিবহন বাস সময়সূচি ও রুট",
         name="Shyamoli Paribahan",
         bn_short="শ্যামলী পরিবহন",
-        title="Shyamoli Paribahan Bus Timetable 2026 — Routes & Timings",
+        title="Shyamoli Paribahan Bus Time Table, Volvo AC & Sleeper Routes",
         h1_sub_en="Shyamoli Paribahan AC Volvo & Sleeper coaches — Kolkata, Digha & Siliguri",
         h1_sub_bn="শ্যামলী পরিবহন এসি ভলভো ও স্লিপার কোচ — কলকাতা, দীঘা ও শিলিগুড়ি রুট",
-        desc="Shyamoli Paribahan bus timetable 2026: 170+ AC Volvo, semi-sleeper & sleeper schedules across Kolkata, Digha, Siliguri, Durgapur & interstate hubs.",
+        desc="Shyamoli Paribahan bus time table: 178+ AC Volvo, semi-sleeper & sleeper schedules across Kolkata, Digha, Siliguri, Durgapur & interstate hubs on BusJatri.",
         ex_from="Kolkata",
         ex_to="Digha",
         pred=is_shyamoli,
@@ -252,10 +252,10 @@ OPERATORS = [
         book_url="https://www.shyamolibus.com/",
         book_domain="shyamolibus.com",
         guides=[
-            ("../guides/esplanade-babughat-bus-stand-guide", "🏛️", "Esplanade & Babughat Boarding", "এসপ্ল্যানেড ও বাবুঘাট বোর্ডিং"),
-            ("../guides/kolkata-to-digha-bus-travel-guide", "🏖️", "Kolkata to Digha Coach Guide", "কলকাতা–দীঘা ভ্রমণ গাইড"),
-            ("../guides/siliguri-tenzing-norgay-north-bengal-guide", "⛰️", "Siliguri TNCBT Overnight Guide", "শিলিগুড়ি TNCBT ও রাতের বাস"),
-            ("../guides/durgapur-asansol-burdwan-gt-road-guide", "🏭", "Durgapur & GT Road Halts", "দুর্গাপুর ও জিটি রোড বিরতি"),
+            ("../guides/esplanade-babughat-bus-stand-guide", "landmark", "Esplanade & Babughat Boarding", "এসপ্ল্যানেড ও বাবুঘাট বোর্ডিং"),
+            ("../guides/kolkata-to-digha-bus-travel-guide", "beach", "Kolkata to Digha Coach Guide", "কলকাতা–দীঘা ভ্রমণ গাইড"),
+            ("../guides/siliguri-tenzing-norgay-north-bengal-guide", "mountain", "Siliguri TNCBT Overnight Guide", "শিলিগুড়ি TNCBT ও রাতের বাস"),
+            ("../guides/durgapur-asansol-burdwan-gt-road-guide", "building", "Durgapur & GT Road Halts", "দুর্গাপুর ও জিটি রোড বিরতি"),
         ],
         sections=[
             (
@@ -281,14 +281,14 @@ OPERATORS = [
     dict(
         stem="volvo-ac-buses",
         badge="Volvo AC",
-        label_en="Buses",
-        label_bn="এসি ভলভো বাস",
+        label_en="Bus Time Table & Routes",
+        label_bn="বাস সময়সূচি ও রুট",
         name="Volvo AC",
         bn_short="এসি ভলভো",
-        title="Volvo & AC Bus Timetable 2026 — WB Routes & Timings",
+        title="Volvo & AC Bus Time Table West Bengal — SBSTC, WBTC & Private",
         h1_sub_en="Air-conditioned & Volvo coaches across West Bengal — SBSTC, WBTC, NBSTC & Private",
         h1_sub_bn="পশ্চিমবঙ্গের সমস্ত এসি ও ভলভো বাস — SBSTC, WBTC, NBSTC ও বেসরকারি কোচ",
-        desc="Volvo & AC bus timetable 2026: 640+ air-conditioned routes across Kolkata, Digha, Siliguri, Durgapur, Haldia & Airport shuttles on BusJatri.",
+        desc="Volvo & AC bus time table in West Bengal: 645+ air-conditioned routes across Kolkata, Digha, Siliguri, Durgapur, Haldia & Airport shuttles on BusJatri.",
         ex_from="Kolkata",
         ex_to="Durgapur",
         pred=is_volvo_ac,
@@ -297,10 +297,10 @@ OPERATORS = [
         book_url="https://sbstconline.co.in/reservation-home",
         book_domain="sbstconline.co.in",
         guides=[
-            ("../guides/sbstc-nbstc-wbtc-bus-booking-guide", "🎫", "Govt vs Private AC Guide", "সরকারি বনাম প্রাইভেট এসি গাইড"),
-            ("../guides/kolkata-to-digha-bus-travel-guide", "🏖️", "Kolkata to Digha AC Guide", "কলকাতা–দীঘা এসি বাস গাইড"),
-            ("../guides/siliguri-tenzing-norgay-north-bengal-guide", "⛰️", "Siliguri Overnight Volvo Guide", "শিলিগুড়ি নাইট ভলভো গাইড"),
-            ("../guides/airport-newtown-ac-shuttle-bus-guide", "✈️", "Airport & New Town AC Shuttles", "এয়ারপোর্ট ও নিউটাউন এসি বাস"),
+            ("../guides/sbstc-nbstc-wbtc-bus-booking-guide", "ticket", "Govt vs Private AC Guide", "সরকারি বনাম প্রাইভেট এসি গাইড"),
+            ("../guides/kolkata-to-digha-bus-travel-guide", "beach", "Kolkata to Digha AC Guide", "কলকাতা–দীঘা এসি বাস গাইড"),
+            ("../guides/siliguri-tenzing-norgay-north-bengal-guide", "mountain", "Siliguri Overnight Volvo Guide", "শিলিগুড়ি নাইট ভলভো গাইড"),
+            ("../guides/airport-newtown-ac-shuttle-bus-guide", "plane", "Airport & New Town AC Shuttles", "এয়ারপোর্ট ও নিউটাউন এসি বাস"),
         ],
         sections=[
             (
@@ -562,6 +562,19 @@ def build_page(op, stems):
 
     top_fr, top_to, top_n = ("", "", 0) if not top else (top[0][0][0], top[0][0][1], top[0][1])
     dest_names = [d for d, _ in dests.most_common(6) if d]
+    op_voice_en = (
+        f"BusJatri lists {len(buses):,} {op['name']} bus services across {len(routes):,} routes "
+        f"({timed_n:,} with scheduled departure times). "
+        + (f"Top destinations include {', '.join(dest_names[:5])}. Busiest corridor: {top_fr} to {top_to} ({top_n} buses)." if top_n and dest_names else "")
+    )
+    op_voice_bn = (
+        f"BusJatri-তে {bn_num(len(routes))}টি রুটে মোট {bn_num(len(buses))}টি {op['bn_short']} বাস তালিকাভুক্ত রয়েছে। "
+        + (f"প্রধান গন্তব্য: {', '.join(bn_place(d) for d in dest_names[:5])}।" if dest_names else "")
+    )
+    op_voice_html = (
+        f'<p class="op-voice-ans"><span class="label-en">{esc(op_voice_en)}</span>'
+        f'<span class="label-bn">{esc(op_voice_bn)}</span></p>'
+    )
     cta_btn = (
         f"<br><a class='op-cta' href='../#/search?op={esc(op_token)}'>"
         f"<span class='label-en'>Open all {esc(op['name'])} buses in search &rarr;</span>"
@@ -672,6 +685,15 @@ def build_page(op, stems):
                             for q, a in faq_en
                         ],
                     },
+                    {
+                        "@type": "WebPage",
+                        "url": canonical,
+                        "name": title_full,
+                        "description": desc_clean,
+                        "isPartOf": {"@id": f"{BASE}/#website"},
+                        "publisher": {"@type": "Organization", "@id": f"{BASE}/#organization", "name": "BusJatri", "url": f"{BASE}/"},
+                        "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".op-voice-ans", ".op-faq"]},
+                    },
                 ],
             },
             ensure_ascii=False,
@@ -730,6 +752,7 @@ def build_page(op, stems):
   <div class="bn-line only-bn" style="color:var(--ink-dim);margin-top:8px;font-size:14.5px">{esc(op['h1_sub_bn'])}</div>
 </div>
 {stats_html}
+{op_voice_html}
 {search_card}
 {board_html}
 {popular_html}
