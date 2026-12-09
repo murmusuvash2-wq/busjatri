@@ -1082,7 +1082,6 @@ var homeHTML = `
 <div class="hero">
 <div class="hero-route-line">${icon('bus')}</div>
 <div class="container hero-inner">
-<span class="eyebrow">${icon('ticket')} <span class="label-en">West Bengal &middot; Route Data</span><span class="label-bn">পশ্চিমবঙ্গ &middot; বাস রুট তথ্য</span></span>
 <h1>Bus<span class="accent">Jatri</span></h1>
 <p class="tagline en">West Bengal's largest bus timetable</p>
 <p class="tagline bn">পশ্চিমবঙ্গের সবচেয়ে বড় বাস টাইম টেবিল</p>
