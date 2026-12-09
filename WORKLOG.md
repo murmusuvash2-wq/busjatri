@@ -3,6 +3,24 @@
 Permanent memory of all work done on this site. Read this before starting any new task.
 Newest entries first.
 
+## 2026-12-09 — Bus Name/Number Separation & Word-Boundary Stop Search Fix (`e1860ee9b7` / `6628e521b4`)
+- **What:**
+  - Created `scripts/clean_bus_names_reg.py` and separated embedded vehicle registration plates from `bus_name`/`operator` across `86` records in `data/busjatri_data.json` (`Neha-WB536392` -> `"bus_name": "Neha", "reg_no": "WB536392"`; `69` backfilled empty `reg_no`, `17` cleaned duplicates/multi-plates).
+  - Updated `app/components/bus-page.js` and fallback `renderBus` in `app/search/app.js` to keep clean bus names in the `<h2>` heading, render formatted **Bus Number** inside `.info-grid` right beside Travel time (`fmtRegNo` updated for 2-letter series like `JH05AM2275`), and avoid an empty info-grid cell next to Travel time.
+  - Replaced mid-word substring matching in `app/search/app.js` (`wordMatches` / `placeMatchesCore`) and `app/components/op-board.js` (`wordMatch` / `matchField`) with token/word-boundary matching + whitelisted glued suffixes (`more|stand|busstand|bazar|bazaar|bypass|station|stn|bridge|gate|town|crossing|depot|terminal`), preventing `"Suri"` from matching `Desuria` (e.g., Bankura–Asansol), `Asuria More`, `Putsuri`, `Ghusuri`, `Casurina`, or `Suriyapark`, and `"Digha"` from matching `Nodighat` / `Nadighat`.
+  - Rebuilt bundles (`app.bundle.js`, `client_data`, operator pages), bumped `sw.js` (`bj-data-20261209a`), stamped asset `?v=` hashes, and pushed `e1860ee9b7`, triggering `Regenerate SEO Pages` (`6628e521b4`, `6735` files regenerated).
+- **Verified:**
+  - `node scripts/test_search_flow.js`: `21 passed, 0 failed` (includes `"Suri"` -> `199` results forbidding `Bankura → Asansol`).
+  - `node scripts/render_test.js`: `RENDER OK: action row + timetable render correctly (6943 chars, 4 icon buttons)` (includes `Bus Number` / `WB 29B 1394` check).
+  - `scripts/check_duplicate_titles.py`: `0` duplicates across `11091` served pages; `scripts/check_content.py`: `0 problem(s)`; `node --check` passed on `js/app.bundle.js`, `js/bus-page.js`, `js/op-board.js`, `js/app.js`.
+  - CI & Live: `e1860ee9b7` (`Workers Builds: busjatri`, `regenerate`, `duplicate-titles`) and `6628e521b4` (`Workers Builds: busjatri`) all `completed (success)`; live CDN confirmed `"bus_name":"Neha","reg_no":"WB536392"`, `/bus-time-table/patharchapuri-to-nababhat` showing `Neha`, `/js/app.bundle.js?v=b46704a2` containing `Bus Number` + `wordMatches`, and `/via/suri` having `0` matches for `Bankura → Asansol`.
+- **Files:** `data/busjatri_data.json`, `scripts/clean_bus_names_reg.py`, `app/components/bus-page.js`, `app/search/app.js`, `app/components/op-board.js`, `js/app.bundle.js`, `js/bus-page.js`, `js/op-board.js`, `js/app.js`, `sw.js`, `scripts/test_search_flow.js`, `scripts/render_test.js`, plus regenerated `data/*`, `operators/*`, `bus-time-table/*`, `via/*`.
+- **Next / Open:**
+  - Batch C: Homepage `.home-ops` Popular Operators & Services redesign + `kolkata-city-bus-timetable.html` layout parity.
+  - Optional: Pack `data/bus-details/` into 64 shards whenever needed to reclaim `~5,823` Cloudflare static asset slots (`17,107 / 20,000` free limit).
+
+---
+
 ## 2026-12-08 — Cloudflare Caching, Bundle Minification & Instant Home Board (`2757a1fb98`)
 - **What:**
   - Extended `_headers` with cache rules for `/founder.webp` (`immutable`), `/img/*` (`max-age=2592000, stale-while-revalidate=604800`), `/sw.js` (`must-revalidate`), `/manifest.json`, `/sitemap*.xml`, and tightened `/data/*` (`max-age=1800, stale-while-revalidate=43200`).
