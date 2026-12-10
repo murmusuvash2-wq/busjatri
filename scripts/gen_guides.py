@@ -941,8 +941,9 @@ def render_shell(title, desc, canonical, body_html, schema_json, og_img=None):
 <link rel="stylesheet" href="../css/extras.css">
 {HEAD_DARK}{GA4}<style>
 .g-wrap{{max-width:820px;margin:0 auto;padding:18px 18px 52px}}
-.g-crumb{{font-size:12.5px;color:var(--ink-dim,#6f6653);margin:0 0 14px}}
-.g-crumb a{{color:var(--amber-ink,#6b4610);text-decoration:none;font-weight:600}}
+.g-crumb{{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:13px;font-weight:500;line-height:1.4;color:var(--ink-dim,#5e5645);margin:0 0 14px}}
+.g-crumb a{{color:var(--amber-ink,#6b4610);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:30px}}
+.g-crumb>span{{display:inline-flex;align-items:center;min-height:30px}}
 .g-hero{{background:linear-gradient(135deg,var(--surface,#fffcf4),var(--surface-2,#f6f0e2));border:1px solid var(--line,rgba(33,28,22,.13));border-radius:18px;padding:22px 22px 20px;margin-bottom:20px}}
 .g-eyebrow{{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:var(--amber-soft,#f6e7c6);color:var(--amber-ink,#6b4610);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}}
 .g-hero h1{{font-family:var(--font-display,'Fraunces',Georgia,serif);font-size:clamp(1.45rem,3.4vw,2rem);line-height:1.25;margin:0 0 10px;color:var(--ink,#211c16)}}
