@@ -1,6 +1,3 @@
-# canonical domain redirect (www -> non-www)
-https://www.busjatri.in/* https://busjatri.in/:splat 301
-
 # retired blog URLs -> matching route pages or home
 /blog /bus-time-table/ 301
 /blog/ /bus-time-table/ 301
