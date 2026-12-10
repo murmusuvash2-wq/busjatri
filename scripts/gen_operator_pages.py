@@ -343,13 +343,19 @@ SHARED_CSS = (
     ".only-en{display:block}"
     "body.lang-bn .only-bn{display:block!important}"
     "body.lang-bn .only-en{display:none!important}"
-    ".hero-badge{display:inline-flex;align-items:center;background:var(--maroon,#a13b2e);color:#fffcf4;font-weight:800;letter-spacing:.07em;border-radius:999px;padding:4px 12px;font-size:12px;text-transform:uppercase;vertical-align:middle}"
-    ".op-stats{background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.15));border-radius:14px;padding:12px 10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px;text-align:center}"
-    ".op-stat{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 6px;min-width:0;position:relative}"
-    ".op-stat:not(:last-child)::after{content:'';position:absolute;right:0;top:15%;height:70%;width:1px;background:var(--line,rgba(33,28,22,.14))}"
-    ".op-stat-num{font-family:var(--font-mono,monospace);font-size:clamp(1.02rem,2.6vw,1.25rem);font-weight:700;color:var(--amber-ink,#6b4610);font-variant-numeric:tabular-nums;line-height:1.2}"
-    ".op-stat-lbl{font-size:11.5px;color:var(--ink-dim,#6f6653);margin-top:3px;font-weight:600;display:inline-flex;align-items:center;gap:4px}"
-    ".bj-op-search{background:var(--surface,#fffcf4);border:1.5px solid var(--line,rgba(33,28,22,.15));border-radius:16px;padding:16px;margin:18px 0 14px;box-shadow:0 2px 12px rgba(33,28,22,.05)}"
+    ".op-hero{padding:16px 18px!important;margin:4px 0 14px!important}"
+    ".op-hero-top{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:16px;align-items:center}"
+    ".op-kicker{display:inline-flex;align-items:center;gap:6px;background:var(--amber-soft,rgba(184,121,31,.14));color:var(--amber-ink,#6b4610);font-weight:700;letter-spacing:.04em;border-radius:999px;padding:3px 10px;font-size:11.5px;margin-bottom:7px}"
+    ".op-hero h1{font-size:clamp(1.48rem,4.4vw,2.15rem);line-height:1.15;margin:0;color:var(--ink,#211c16);letter-spacing:-.02em}"
+    ".op-sub{color:var(--ink-dim,#5e5645);margin:6px 0 0;font-size:13.5px;line-height:1.45;max-width:48ch}"
+    ".op-poster{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line,rgba(33,28,22,.14));background:var(--surface-2,#efe6d3);aspect-ratio:16/9;box-shadow:0 3px 10px rgba(33,28,22,.08)}"
+    ".op-poster img{width:100%;height:100%;object-fit:cover;display:block}"
+    ".op-metrics{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line,rgba(33,28,22,.15))}"
+    ".op-m{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--ink-dim,#5e5645);font-weight:600}"
+    ".op-m strong{font-family:var(--font-mono,monospace);font-size:13.5px;color:var(--amber-ink,#6b4610);font-variant-numeric:tabular-nums}"
+    ".op-m svg{color:var(--amber-ink,#6b4610)}"
+    "@media(max-width:640px){.op-hero{padding:13px 14px!important}.op-hero-top{grid-template-columns:minmax(0,1fr) 88px;gap:12px;align-items:start}.op-poster{width:88px;height:66px;aspect-ratio:auto;border-radius:10px;margin-top:2px}.op-sub{font-size:13px}.op-metrics{gap:6px 12px;margin-top:10px;padding-top:8px}.op-m{font-size:12px}}"
+    ".bj-op-search{background:var(--surface,#fffcf4);border:1.5px solid var(--line,rgba(33,28,22,.15));border-radius:16px;padding:14px 16px;margin:0 0 14px;box-shadow:0 2px 12px rgba(33,28,22,.05)}"
     ".bj-op-search .lb{font-size:11.5px;letter-spacing:.1em;font-weight:700;color:var(--amber-ink,#6b4610);text-transform:uppercase;margin-bottom:10px}"
     "body.lang-bn .bj-op-search .lb{text-transform:none;letter-spacing:0}"
     ".bj-op-search .row{display:flex;gap:8px;align-items:stretch}"
@@ -368,17 +374,17 @@ SHARED_CSS = (
     "body.lang-bn .bj-dt label{text-transform:none;letter-spacing:0}"
     ".bj-op-search .go{display:inline-flex;width:100%;min-height:46px;margin-top:11px;background:var(--amber-btn,#965d0f);color:#fffcf4;border:none;border-radius:11px;padding:12px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;align-items:center;justify-content:center;gap:8px;transition:background .15s}"
     ".bj-op-search .go:hover{background:#7d4d0c}"
-    "@media(max-width:560px){.bj-op-search .row{flex-direction:column;gap:6px}.bj-op-search .swap{align-self:center;width:36px;height:36px;min-height:36px;border-radius:50%;transform:rotate(90deg);margin:-2px 0}.op-stat-lbl{font-size:11.5px}}"
+    "@media(max-width:560px){.bj-op-search .row{flex-direction:column;gap:6px}.bj-op-search .swap{align-self:center;width:36px;height:36px;min-height:36px;border-radius:50%;transform:rotate(90deg);margin:-2px 0}}"
     ".op-res-card{background:var(--surface,#fffcf4);border:1.5px solid var(--line,rgba(33,28,22,.15));border-radius:15px;padding:14px 16px;margin:12px 0 18px}"
     ".op-res-h{font-size:13.5px;font-weight:700;color:var(--amber-ink,#6b4610);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}"
-    ".op-res-row{display:flex;gap:10px;align-items:center;padding:10px 8px;border-top:1px dashed var(--line,rgba(33,28,22,.12));cursor:pointer;border-radius:8px;transition:background .12s}"
+    ".op-res-row{display:flex;gap:10px;align-items:center;padding:11px 8px;border-top:1px dashed var(--line,rgba(33,28,22,.12));cursor:pointer;border-radius:8px;transition:background .12s}"
     ".op-res-row:hover{background:var(--amber-soft,rgba(184,121,31,.1))}"
-    ".op-res-row .t{font-family:var(--font-mono,monospace);font-weight:700;font-size:12.5px;color:var(--amber-ink,#6b4610);background:var(--amber-soft,rgba(184,121,31,.13));padding:4px 9px;border-radius:8px;flex:none;min-width:74px;text-align:center;font-variant-numeric:tabular-nums}"
+    ".op-res-row .t{font-family:var(--font-mono,monospace);font-weight:700;font-size:12.5px;color:var(--amber-ink,#6b4610);background:var(--amber-soft,rgba(184,121,31,.13));padding:5px 8px;border-radius:8px;flex:none;min-width:68px;text-align:center;font-variant-numeric:tabular-nums}"
     ".op-res-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}"
-    ".op-res-row .nm{font-weight:700;font-size:13.8px;color:var(--ink,#211c16);line-height:1.3}"
-    ".op-res-row .dst{color:var(--ink-dim,#5e5546);font-size:12.5px;line-height:1.3}"
-    ".op-ret-pill{display:inline-block;font-size:10px;font-weight:700;background:var(--maroon-soft,rgba(161,59,46,.13));color:var(--maroon,#a13b2e);padding:1px 6px;border-radius:5px;margin-left:5px;vertical-align:middle}"
-    ".op-res-link{font-size:12px;font-weight:700;color:var(--amber-ink,#6b4610);white-space:nowrap;text-decoration:none;padding:5px 10px;border-radius:999px;background:var(--surface-2,#efe6d3);flex:none}"
+    ".op-res-row .nm{font-weight:700;font-size:13.8px;color:var(--ink,#211c16);line-height:1.3;overflow-wrap:anywhere}"
+    ".op-res-row .dst{color:var(--ink-dim,#5e5645);font-size:12.5px;line-height:1.3}"
+    ".op-ret-pill{display:inline-block;font-size:11px;font-weight:700;background:var(--maroon-soft,rgba(161,59,46,.13));color:var(--maroon,#a13b2e);padding:1px 6px;border-radius:5px;margin-left:5px;vertical-align:middle}"
+    ".op-res-link{font-size:12px;font-weight:700;color:var(--amber-ink,#6b4610);white-space:nowrap;text-decoration:none;padding:6px 12px;min-height:36px;display:inline-flex;align-items:center;border-radius:999px;background:var(--surface-2,#efe6d3);flex:none}"
     ".op-res-link:hover{background:var(--amber-soft,rgba(184,121,31,.2))}"
     ".op-more-btn{width:100%;margin-top:10px;padding:10px;border-radius:10px;border:1px dashed var(--line-strong,rgba(33,28,22,.22));background:var(--surface-2,#efe6d3);color:var(--amber-ink,#6b4610);font:inherit;font-size:13px;font-weight:700;cursor:pointer;min-height:42px}"
     ".op-res-alt{margin-top:10px;padding-top:9px;border-top:1px solid var(--line,rgba(33,28,22,.1));font-size:13px}"
@@ -409,6 +415,14 @@ OP_HERO_IMG = {
     "nbstc-buses": ("ops/nbstc.webp", "NBSTC North Bengal bus climbing misty Dooars tea hills"),
     "shyamoli-paribahan-buses": ("places/durgapur.webp", "Intercity luxury coach on West Bengal NH-19 express corridor"),
     "volvo-ac-buses": ("places/airport-newtown.webp", "Sleek AC express bus on modern West Bengal highway"),
+}
+
+OP_HERO_META = {
+    "sbstc-buses": ("South Bengal Govt", "দক্ষিণবঙ্গ সরকারি", "SBSTC Buses", "এসবিএসটিসি বাস"),
+    "nbstc-buses": ("North Bengal Govt", "উত্তরবঙ্গ সরকারি", "NBSTC Buses", "এনবিএসটিসি বাস"),
+    "wbtc-buses": ("Kolkata & State Govt", "কলকাতা ও রাজ্য সরকারি", "WBTC & CSTC Buses", "ডব্লিউবিটিসি বাস"),
+    "shyamoli-paribahan-buses": ("Private AC Coach", "বেসরকারি এসি কোচ", "Shyamoli Paribahan", "শ্যামলী পরিবহন"),
+    "volvo-ac-buses": ("Govt & Private AC", "সরকারি ও বেসরকারি এসি", "Volvo AC Buses", "ভলভো এসি বাস"),
 }
 
 
@@ -531,13 +545,14 @@ def build_page(op, stems):
         "places": places_list,
     }
 
-    stats_html = (
-        "<section class='op-stats' aria-label='Operator summary metrics'>"
-        f"<div class='op-stat'><div class='op-stat-num'>{len(buses):,}</div><div class='op-stat-lbl'>{svg_icon('bus', 13)} <span class='label-en'>Buses listed</span><span class='label-bn'>টি বাস</span></div></div>"
-        f"<div class='op-stat'><div class='op-stat-num'>{len(routes):,}</div><div class='op-stat-lbl'>{svg_icon('route', 13)} <span class='label-en'>Routes</span><span class='label-bn'>টি রুট</span></div></div>"
-        f"<div class='op-stat'><div class='op-stat-num'>{timed_n:,}</div><div class='op-stat-lbl'>{svg_icon('clock', 13)} <span class='label-en'>Timed</span><span class='label-bn'>নির্ধারিত সময়</span></div></div>"
-        "</section>"
+    metrics_html = (
+        "<div class='op-metrics' aria-label='Operator summary metrics'>"
+        f"<span class='op-m'>{svg_icon('bus', 13)} <strong>{len(buses):,}</strong> <span class='label-en'>Buses</span><span class='label-bn'>টি বাস</span></span>"
+        f"<span class='op-m'>{svg_icon('route', 13)} <strong>{len(routes):,}</strong> <span class='label-en'>Routes</span><span class='label-bn'>টি রুট</span></span>"
+        f"<span class='op-m'>{svg_icon('clock', 13)} <strong>{timed_n:,}</strong> <span class='label-en'>Timed</span><span class='label-bn'>নির্ধারিত সময়</span></span>"
+        "</div>"
     )
+    hk_en, hk_bn, h1_en, h1_bn = OP_HERO_META[op["stem"]]
 
     search_card = f"""<section class="bj-op-search">
   <div class="lb"><span class="label-en">Search {esc(op['name'])} buses</span><span class="label-bn">{esc(op['bn_short'])} বাস খুঁজুন</span></div>
@@ -774,15 +789,17 @@ def build_page(op, stems):
 {hdr}
 <main class="container seo-main" style="padding-top:18px;padding-bottom:48px;max-width:860px">
 <div class="crumbs"><a href="../"><span class="label-en">Home</span><span class="label-bn">হোম</span></a> › <a href="./"><span class="label-en">Bus Timetable</span><span class="label-bn">বাস সময়সূচী</span></a> › <span><span class="label-en">{esc(op['name'])} Buses</span><span class="label-bn">{esc(op['bn_short'])} বাস</span></span></div>
-<div class="op-hero hero-split">
-  <div>
-    <h1 style="font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.2;margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span class="hero-badge">{esc(op['badge'])}</span><span class="label-en">{esc(op['label_en'])}</span><span class="label-bn">{esc(op['label_bn'])}</span></h1>
-    <div class="only-en" style="color:var(--ink-dim);margin-top:8px;font-size:14.5px">{esc(op['h1_sub_en'])}</div>
-    <div class="bn-line only-bn" style="color:var(--ink-dim);margin-top:8px;font-size:14.5px">{esc(op['h1_sub_bn'])}</div>
+<div class="op-hero">
+  <div class="op-hero-top">
+    <div class="op-hero-copy">
+      <div class="op-kicker"><span class="label-en">{esc(hk_en)}</span><span class="label-bn">{esc(hk_bn)}</span></div>
+      <h1><span class="label-en">{esc(h1_en)}</span><span class="label-bn">{esc(h1_bn)}</span></h1>
+      <p class="op-sub"><span class="label-en">{esc(op['h1_sub_en'])}</span><span class="label-bn">{esc(op['h1_sub_bn'])}</span></p>
+    </div>
+    <figure class="op-poster"><img src="../img/{OP_HERO_IMG[op['stem']][0]}" alt="{esc(OP_HERO_IMG[op['stem']][1])}" width="480" height="270" loading="eager" decoding="async"></figure>
   </div>
-  <figure class="hero-poster"><img src="../img/{OP_HERO_IMG[op['stem']][0]}" alt="{esc(OP_HERO_IMG[op['stem']][1])}" width="480" height="270" loading="eager" decoding="async"></figure>
+  {metrics_html}
 </div>
-{stats_html}
 {search_card}
 {board_html}
 {popular_html}

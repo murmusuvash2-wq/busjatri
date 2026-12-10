@@ -73,16 +73,17 @@
 </header>
 <main class="container seo-main" style="padding-top:18px;padding-bottom:48px;max-width:860px">
 <style>
-.hero h1{font-size:clamp(1.6rem,5vw,2.4rem)}
+.hero{padding:10px 0 8px}
+.hero h1{font-size:clamp(1.55rem,4.8vw,2.25rem);margin-bottom:4px}
+.tagline{margin-bottom:10px;font-size:13.5px}
+.stat-chips{margin-bottom:8px}
 .stat-chip strong{font-variant-numeric:tabular-nums}
-.eyebrow svg{animation:wiggle 2.6s ease-in-out infinite}
-@keyframes wiggle{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
 .live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;animation:lvPulse 1.8s infinite;flex-shrink:0}
 .result-info{font-family:var(--font-mono);font-size:12px;color:var(--ink-dim);padding:10px 4px 0;display:none}
 .clear-btn{background:none;border:none;cursor:pointer;color:var(--ink-dim);padding:6px;display:none}
-.qchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.qchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .qchips-l{font-family:var(--font-mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim);align-self:center;font-weight:600}
-.qchip{background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:12px;font-weight:600;color:var(--ink-dim);cursor:pointer;font-family:var(--font-body);transition:all .15s;min-height:32px}
+.qchip{background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:600;color:var(--ink-dim);cursor:pointer;font-family:var(--font-body);transition:all .15s;min-height:36px;display:inline-flex;align-items:center}
 .qchip:hover{border-color:var(--amber);color:var(--amber);background:var(--amber-soft)}
 .place-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
 .place-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;cursor:pointer;color:var(--ink);transition:all .15s;animation:fadeUp .4s ease both;animation-delay:calc(var(--i)*35ms);display:flex;flex-direction:column;gap:3px;text-decoration:none}
@@ -93,7 +94,8 @@
 .pc-meta{font-size:11.5px;color:var(--ink-dim);display:flex;align-items:center;gap:4px}
 .pc-meta svg{transition:transform .15s}
 .place-card:hover .pc-meta svg{transform:translateX(3px);color:var(--amber)}
-.rm-chip{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;transition:all .15s;animation:fadeUp .3s ease both;text-decoration:none}
+.rm-chip{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;transition:all .15s;animation:fadeUp .3s ease both;text-decoration:none;min-height:40px}
+#rmChips{display:flex;flex-wrap:wrap;gap:8px}
 .rm-chip:hover{border-color:var(--amber);background:var(--amber-soft)}
 .rm-chip .arr{color:var(--amber-ink);font-family:var(--font-mono)}
 .rm-chip .n{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-dim);background:var(--surface-2);border-radius:999px;padding:1px 8px}
@@ -120,7 +122,7 @@
 .pr-head:hover{background:var(--surface-2)}
 .pr-dots{width:9px;height:9px;border-radius:50%;background:var(--amber);flex-shrink:0}
 .pr-name{flex:1;font-weight:700;font-size:14px;text-decoration:none;color:inherit}
-.pr-n{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-dim);white-space:nowrap}
+.pr-n{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-dim);white-space:nowrap}
 .pr-chev{color:var(--ink-dim);transition:transform .25s;flex-shrink:0}
 .place-row.open .pr-chev{transform:rotate(180deg)}
 .pr-body{max-height:0;overflow:hidden;transition:max-height .3s ease}
@@ -128,8 +130,8 @@
 .pr-inner{padding:4px 14px 12px;border-top:1px dashed var(--line-strong)}
 .route-chip{display:inline-flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;transition:all .13s;margin:3px 4px 3px 0;text-decoration:none;opacity:0}
 .route-chip:hover{border-color:var(--amber);background:var(--amber-soft);color:var(--ink)}
-.route-chip .arr{color:var(--amber);font-family:var(--font-mono);font-size:11px}
-.route-chip .n{font-family:var(--font-mono);font-size:9.5px;color:var(--ink-dim)}
+.route-chip .arr{color:var(--amber-ink);font-family:var(--font-mono);font-size:11.5px}
+.route-chip .n{font-family:var(--font-mono);font-size:11px;color:var(--ink-dim)}
 .place-row .route-chip{opacity:0}
 .place-row.open .route-chip{animation:popIn .34s cubic-bezier(.22,.61,.36,1) both;animation-delay:calc(min(var(--i),42)*13ms)}
 @keyframes popIn{0%{opacity:0;transform:scale(.82) translateY(6px)}100%{opacity:1;transform:none}}
@@ -146,9 +148,8 @@
 <div class="breadcrumb"><a href="../"><span class="label-en">Home</span><span class="label-bn">হোম</span></a><span class="sep">/</span><span><span class="label-en">Bus Time Table</span><span class="label-bn">বাস টাইমটেবিল</span></span></div>
 
 <div class="hero">
-  <span class="eyebrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10"/><path d="M4 16h16"/></svg> <span class="label-en">West Bengal Bus Routes</span><span class="label-bn">পশ্চিমবঙ্গ বাস রুট</span></span>
   <h1><span class="label-en">West Bengal <span class="accent">Bus Time Table</span></span><span class="label-bn">পশ্চিমবঙ্গ <span class="accent">বাস টাইম টেবিল</span></span></h1>
-  <p class="tagline"><span class="label-en">Complete bus timings for every route — SBSTC, WBTC, NBSTC and private operators across all districts.</span><span class="label-bn">প্রতিটি রুটের বাসের সম্পূর্ণ সময়সূচী — SBSTC, WBTC, NBSTC ও প্রাইভেট অপারেটর।</span></p>
+  <p class="tagline"><span class="label-en">Daily timings across SBSTC, WBTC, NBSTC &amp; private operators.</span><span class="label-bn">SBSTC, WBTC, NBSTC ও বেসরকারি বাসের দৈনিক সময়সূচী।</span></p>
   <div class="trust-note" role="note"><span class="label-en"><strong>Schedule data refreshed 2026-12-08</strong> · Listed schedules can change; confirm with the operator before travel.</span><span class="label-bn"><strong>সময়সূচি আপডেট 2026-12-08</strong> · বাস ছাড়ার সময় পরিবর্তন হতে পারে; যাত্রার আগে অপারেটরের সাথে যাচাই করুন।</span></div><div class="stat-chips">
     <span class="stat-chip"><strong data-count="933">933</strong> <span class="label-en">places</span><span class="label-bn">স্থান</span></span>
     <span class="stat-chip"><strong data-count="4301">4,301</strong> <span class="label-en">routes</span><span class="label-bn">রুট</span></span>
@@ -176,7 +177,7 @@
 
 <section class="section" id="routeMatchesSec" style="display:none">
   <h2 class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M10 6v12" stroke-dasharray="2 3"/></svg> <span class="label-en">Matching Routes</span><span class="label-bn">মিলছে এমন রুট</span></h2>
-  <div class="chip-row hscroll" id="rmChips"></div>
+  <div class="chip-row" id="rmChips"></div>
 </section>
 
 <section class="section" id="popSection">
@@ -287,7 +288,7 @@ function doSearchNow(){
   pop.style.display="none";
   var twoPart=q.match(/^(.+?)\s+(?:to|->|-)\s+(.+)$/i);
   var p1=twoPart?twoPart[1].trim():"",p2=twoPart?twoPart[2].trim():"";
-  var shown=0,routeChips=[];
+  var shown=0,routeChips=[],firstHead=null;
   groups.forEach(function(g){
     var any=false;
     g.querySelectorAll(".place-row").forEach(function(r){
@@ -310,7 +311,7 @@ function doSearchNow(){
         return;
       }
       var hit=nl.indexOf(q)>=0;
-      if(hit){any=true;shown++;r.style.display=""}else r.style.display="none";
+      if(hit){any=true;shown++;r.style.display="";if(!firstHead)firstHead=r.querySelector(".pr-head");}else r.style.display="none";
       rs.forEach(function(rt){
         if(rt[0].toLowerCase().indexOf(q)>=0&&routeChips.length<24){
           var href=slug(n)+'-to-'+slug(rt[0]);
@@ -321,6 +322,7 @@ function doSearchNow(){
     g.style.display=any?"":"none";
     if(any){g.classList.add("in");if(twoPart||shown<=20)g.open=true;}
   });
+  if(shown===1&&firstHead&&!firstHead.parentElement.classList.contains("open")){togglePlace(firstHead);}
   rmc.innerHTML=routeChips.join("");
   rm.style.display=routeChips.length?"":"none";
   info.textContent=isBn?("“"+qRaw+"” — "+shown+"টি স্থান, "+routeChips.length+(routeChips.length>=24?"+":"")+"টি রুট"):("Showing "+shown+" places and "+routeChips.length+(routeChips.length>=24?"+":"")+" routes matching \u201c"+qRaw+"\u201d");
