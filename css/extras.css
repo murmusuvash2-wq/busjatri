@@ -726,3 +726,26 @@ a.place-card{display:block}
 .bj-rv-svg{padding:12px 16px;display:flex;flex-direction:column;justify-content:center}
 .bj-rv-svg svg{width:100%;height:auto;display:block}
 .bj-rv-cap{padding:7px 14px;font-size:12px;color:var(--ink-dim,#6f6653);border-top:1px dashed var(--line,rgba(33,28,22,.13));background:var(--surface-2,#efe6d3)}
+
+/* Nearest highway stop (GPS + unlisted stoppage fallback) */
+.geo-hint{flex-wrap:wrap;gap:5px 6px}
+.bj-geo-lbl{font-weight:700;color:var(--govt)}
+.bj-geo-chips{display:inline-flex;flex-wrap:wrap;gap:5px}
+.bj-geo-chip{border:1px solid var(--line-strong,rgba(33,28,22,.2));background:var(--surface,#fffcf4);color:var(--ink,#211c16);border-radius:999px;padding:3px 9px;min-height:28px;font:600 11.5px var(--font-body);cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.bj-geo-chip span{font-family:var(--font-mono);font-size:11px;color:var(--ink-dim,#5e5645)}
+.bj-geo-chip.on{border-color:var(--amber,#b8791f);background:var(--amber-soft);color:var(--amber-ink,#6b4610)}
+.bj-near-loading{text-align:center;padding:16px 12px;font-size:13px;color:var(--ink-dim,#5e5645)}
+.bj-near-box{margin:8px 0 18px}
+.bj-near-banner{background:var(--amber-soft);border:1.5px solid var(--amber,#b8791f);border-radius:14px;padding:13px 15px;margin-bottom:14px}
+.bj-near-banner strong{display:block;font-size:14.5px;color:var(--amber-ink,#6b4610);margin-bottom:4px}
+.bj-near-banner p{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink-dim,#5e5645)}
+.bj-near-dists{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.bj-near-dchip{border:1px solid var(--line-strong);background:var(--surface,#fffcf4);color:var(--ink);border-radius:999px;padding:5px 12px;min-height:34px;font:700 12px var(--font-body);cursor:pointer}
+.bj-near-dchip.on{background:var(--amber-btn,#965d0f);color:#fffcf4;border-color:var(--amber-btn,#965d0f)}
+.bj-near-sec{margin-bottom:16px}
+.bj-near-sub{font-size:13px;color:var(--ink);margin:0 0 8px}
+.bj-near-stops{display:flex;flex-wrap:wrap;gap:8px}
+.bj-near-chip{display:inline-flex;align-items:center;gap:7px;background:var(--surface,#fffcf4);border:1.5px solid var(--line-strong);border-radius:999px;padding:8px 14px;min-height:40px;font-size:13px;color:var(--ink);text-decoration:none;transition:border-color .15s,background .15s}
+.bj-near-chip:hover{border-color:var(--amber,#b8791f);background:var(--amber-soft);text-decoration:none}
+.bj-near-meta{font-family:var(--font-mono);font-size:11.5px;color:var(--amber-ink,#6b4610)}
+.bj-corr-tag{display:inline-block;font-size:11.5px;font-weight:600;color:var(--govt,#35608a);background:var(--govt-soft);padding:2px 8px;border-radius:6px;margin-top:3px}

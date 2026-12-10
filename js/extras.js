@@ -46,9 +46,8 @@ function shareTwitter(data) {
 function detectLocation(manual) {
   if (!manual || !navigator.geolocation) return;
   var geoBtn = document.querySelector('.field-geo');
-  if (geoBtn) geoBtn.classList.add('is-locating');
-  navigator.geolocation.getCurrentPosition(function (pos) {
-    fetch("https://nominatim.openstreetmap.org/reverse?lat=" + pos.coords.latitude + "&lon=" + pos.coords.longitude + "&format=json&accept-language=en")
+  var nominatimAt = function (lat, lon) {
+    fetch("https://nominatim.openstreetmap.org/reverse?lat=" + lat + "&lon=" + lon + "&format=json&accept-language=en")
       .then(function (r) { return r.json(); })
       .then(function (data) {
         var a = data.address || {};
@@ -70,6 +69,14 @@ function detectLocation(manual) {
       })
       .catch(function () { /* silent */ })
       .finally(function () { if (geoBtn) geoBtn.classList.remove("is-locating"); });
+  };
+  if (window.bjNearStop && typeof window.bjNearStop.detectGps === "function") {
+    window.bjNearStop.detectGps(geoBtn, nominatimAt);
+    return;
+  }
+  if (geoBtn) geoBtn.classList.add('is-locating');
+  navigator.geolocation.getCurrentPosition(function (pos) {
+    nominatimAt(pos.coords.latitude, pos.coords.longitude);
   }, function () {
     if (geoBtn) geoBtn.classList.remove("is-locating");
   }, { timeout: 8000 });

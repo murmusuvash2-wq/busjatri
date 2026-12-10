@@ -120,6 +120,12 @@ ALIASES = {
     "ecospace": "shapoorji",
     "eco-space": "shapoorji",
     "technopolis": "saltlake",
+    "nababhat": "bardhaman",
+    "nababhat-bus-stand-bardhaman": "bardhaman",
+    "dewandighi": "bardhaman",
+    "mechogram": "panskura",
+    "barddhaman-station": "bardhaman",
+    "durgapur-city-centre": "durgapur",
 }
 
 

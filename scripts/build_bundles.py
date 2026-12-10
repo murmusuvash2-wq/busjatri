@@ -28,6 +28,7 @@ JS_FILES = [
     "lang-persist.js",
     "ux-fixes.js",
     "stop-search-all.js",
+    "near-stop.js",
     "alt-route.js",
     "pwa-install.js",
     "hdr.js",

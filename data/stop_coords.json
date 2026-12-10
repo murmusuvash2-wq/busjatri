@@ -384,13 +384,6 @@
     "score": -70,
     "source": "legacy"
   },
-  "Belatikri": {
-    "lat": 24.97843,
-    "lon": 84.981353,
-    "confidence": "medium",
-    "score": 65,
-    "source": "rail-soft"
-  },
   "Belda": {
     "lat": 22.08427,
     "lon": 87.35204,
@@ -1217,13 +1210,6 @@
     "score": -70,
     "source": "legacy"
   },
-  "Guptamoni": {
-    "lat": 26.448121,
-    "lon": 92.919609,
-    "confidence": "medium",
-    "score": 65,
-    "source": "rail-soft"
-  },
   "Guskara": {
     "lat": 23.489998,
     "lon": 87.733397,
@@ -1293,13 +1279,6 @@
     "confidence": "high",
     "score": 130,
     "source": "legacy"
-  },
-  "Hematpur": {
-    "lat": 24.57969,
-    "lon": 85.22925,
-    "confidence": "low",
-    "score": 25,
-    "source": "open-meteo"
   },
   "Henria": {
     "lat": 21.968524,
@@ -1601,13 +1580,6 @@
     "confidence": "high",
     "score": 130,
     "source": "legacy"
-  },
-  "Katin": {
-    "lat": 26.465652,
-    "lon": 94.002692,
-    "confidence": "medium",
-    "score": 65,
-    "source": "rail-soft"
   },
   "Katwa": {
     "lat": 23.64558,
@@ -2443,11 +2415,11 @@
     "source": "nominatim"
   },
   "Panskura": {
-    "lat": 22.40418,
-    "lon": 87.71746,
+    "lat": 22.39259,
+    "lon": 87.74277,
     "confidence": "high",
-    "score": 130,
-    "source": "legacy"
+    "score": 100,
+    "source": "arcgis-verified"
   },
   "Parihati": {
     "lat": 22.51978,
@@ -2518,13 +2490,6 @@
     "confidence": "high",
     "score": 130,
     "source": "legacy"
-  },
-  "Piyariganj": {
-    "lat": 26.644544,
-    "lon": 85.425711,
-    "confidence": "medium",
-    "score": 65,
-    "source": "rail-soft"
   },
   "Poradih": {
     "lat": 23.6144,
@@ -2602,13 +2567,6 @@
     "confidence": "medium",
     "score": 53,
     "source": "nominatim"
-  },
-  "Ramdiha": {
-    "lat": 25.2653,
-    "lon": 85.51065,
-    "confidence": "low",
-    "score": -15,
-    "source": "open-meteo"
   },
   "Ramgarh": {
     "lat": 22.69295,
@@ -5705,5 +5663,68 @@
   "garchumuk": [
     22.34678,
     88.07436
-  ]
+  ],
+  "Salap": {
+    "lat": 22.6042,
+    "lon": 88.2456,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis-verified"
+  },
+  "Muchipara": {
+    "lat": 23.50516,
+    "lon": 87.33849,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis-verified"
+  },
+  "Airport Gate 3": {
+    "lat": 22.65005,
+    "lon": 88.43729,
+    "confidence": "high",
+    "score": 95,
+    "source": "arcgis-verified"
+  },
+  "Hazra": {
+    "lat": 22.52303,
+    "lon": 88.35058,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis-verified"
+  },
+  "Dhulagarh": {
+    "lat": 22.58213,
+    "lon": 88.171,
+    "confidence": "high",
+    "score": 97,
+    "source": "arcgis-verified"
+  },
+  "Shaktigarh": {
+    "lat": 23.20898,
+    "lon": 87.97337,
+    "confidence": "high",
+    "score": 98,
+    "source": "arcgis-verified"
+  },
+  "Nimtouri": {
+    "lat": 22.2692,
+    "lon": 87.89179,
+    "confidence": "high",
+    "score": 97,
+    "source": "arcgis-verified"
+  },
+  "Andal More": {
+    "lat": 23.5907,
+    "lon": 87.2062,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis-verified"
+  },
+  "Kanksa": {
+    "lat": 23.4582,
+    "lon": 87.4572,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis-verified"
+  }
 }
