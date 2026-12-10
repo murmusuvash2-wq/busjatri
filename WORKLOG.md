@@ -3,6 +3,17 @@
 Permanent memory of all work done on this site. Read this before starting any new task.
 Newest entries first.
 
+## 2026-12-10 — Breadcrumb Alignment & Sizing, Micro-Typography >=11.5px & WCAG Contrast Polish (`6167f70dd5`)
+- **What:**
+  - **Breadcrumb Alignment & Readability ([css/seo.css](css/seo.css), [kolkata-city-bus-timetable.html](kolkata-city-bus-timetable.html), [scripts/gen_guides.py](scripts/gen_guides.py)):** Added `align-items: center`, `crumbs > span` flex-centering, `text-transform: none`, `var(--font-body)`, and increased size across `.crumbs` (`10.5px` uppercase mono → `13px` body), `.breadcrumb` (`11px` → `13px`), `.g-crumb` (`12.5px` inline → `13px` flex), and Kolkata mobile override (`10px!important` → `13px!important`), eliminating vertical stagger (`Home` at center vs `›` & route name stuck at top).
+  - **Micro-Typography Floor (`>= 11.5px`) ([css/seo.css](css/seo.css), [css/style.css](css/style.css), [css/extras.css](css/extras.css), [scripts/gen_operator_pages.py](scripts/gen_operator_pages.py), [scripts/gen_seo_pages.py](scripts/gen_seo_pages.py)):** Raised undersized functional labels (`.bus-row .dep small`, `.bus-row .mrow`, `.bj-sum-k`, `.bj-thru-tag`, `.schip` mobile, `.lv-clock-label`, `.lv-geo`, `.lv-row .ldst`, `.lv-row .ltag`, `.lv-row .lgone`, `.route-chip .rcnt`, `.op-stat-lbl`, `.pc-count`, `.pc-meta`, `.rm-chip .n`, `.qchips-l`, `.result-info`) to `11.5px–12px`.
+  - **Sunlight Contrast & Button Selector Bug Fix ([css/style.css](css/style.css), [css/seo.css](css/seo.css), [css/extras.css](css/extras.css)):** Darkened `--ink-dim` (`#6f6653` → `#5e5645`), raised placeholder opacity (`.55` → `.85`), introduced `--amber-btn: #965d0f` (`5.14:1` on `#fffcf4`) for white-text primary CTA/active buttons, scoped `[data-theme="dark"] .search-btn` + `@media (prefers-color-scheme: dark)` properly so light-mode buttons no longer inherit dark `#241706` text (caught by `impeccable detect`), and moved readable amber text tokens to `var(--amber-ink)`. Bumped [sw.js](sw.js) (`bj-shell-20261210a` / `bj-data-20261210a`).
+- **Verified:**
+  - `check_duplicate_titles.py` (`11,775` served pages): `0` duplicates; `check_content.py`: `0 problem(s)`; `render_test.js`: `RENDER OK (6943 chars, 4 icon buttons)`; `impeccable detect --json index.html`: reduced low-contrast findings to `1` (`#b8791f` inline/JS stats icon).
+  - CI (`Workers Builds: busjatri`, `duplicate-titles`) `success` on `6167f70dd5`; live CDN `200 OK` on `/css/seo.css`, `/css/app.bundle.css`, `/kolkata-city-bus-timetable`, `/guides/`, `/sw.js`; live mobile WebView verified `.crumbs` on `/bus-time-table/raniganj-to-asansol` and `.breadcrumb` on `/bus-time-table/` both aligned at `13px` (`midY: 152px` and `154px` across every node).
+
+---
+
 ## 2026-12-09 — Unified Header/Footer Logo, 1200×630 OG Share Card & Minimal Operator Pages (`76923fa838`)
 - **What:**
   - **Unified Header & Footer Logo (`scripts/components/footer.py`, `scripts/unify_footer.py`, `css/extras.css`, `css/cstc-city.css`, `index.html`):** Synced footer brand markup to root-relative `/logo.png` at matching `38×38` dimensions and matching `Fraunces` `1.3rem` `BusJatri` typography; updated Organization JSON-LD `"logo"` to `https://busjatri.in/logo.png` and bus count to `5,591+`. Ran `unify_footer.py --write` + `bump_asset_versions.py` so every page loads `/logo.png?v=0b876a2b` in both header and footer (`11,819` pages stamped).
