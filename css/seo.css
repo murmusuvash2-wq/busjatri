@@ -40,10 +40,10 @@ body.lang-bn .uppercase-text,body.lang-bn .lv-clock-label,body.lang-bn .eyebrow,
 
 /* breadcrumb */
 .breadcrumb{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:500;color:var(--ink-dim);font-family:var(--font-body);margin:14px 0 6px;flex-wrap:wrap;line-height:1.4}
-.breadcrumb a{color:var(--amber-ink);font-weight:600;display:inline-flex;align-items:center;min-height:32px;padding:2px 0}
-.breadcrumb a:hover{color:var(--amber);text-decoration:underline}
+.breadcrumb a{color:var(--ink-dim)}
+.breadcrumb a:hover{color:var(--amber)}
 .breadcrumb>span{display:inline-flex;align-items:center;min-height:32px}
-.breadcrumb .sep{opacity:.65}
+.breadcrumb .sep{opacity:.5}
 
 /* hero */
 .hero{position:relative;padding:40px 0 12px}
