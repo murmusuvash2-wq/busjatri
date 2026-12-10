@@ -332,7 +332,15 @@
         var r = String((b && b.reg_no) || '');
         if (!r || /[&\/]|\bor\b/i.test(r)) return '';
         var s = r.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/TYPE$/, '');
+        if (/^\d{4}$/.test(s)) return s;
         return (s.length >= 6 && s.length <= 12 && /\d/.test(s)) ? s : '';
+      }
+      function sameReg(a, b) {
+        if (!a || !b) return true;
+        if (a === b) return true;
+        if (a.length === 4 && b.length > 4 && b.slice(-4) === a) return true;
+        if (b.length === 4 && a.length > 4 && a.slice(-4) === b) return true;
+        return false;
       }
       function isAcBus(b) {
         var txt = ((b && b.bus_name) || '') + ' ' + ((b && b.bus_type) || '');
@@ -386,7 +394,7 @@
           for (var i = 0; i < candIdxs.length; i++) {
             var idx = candIdxs[i], p = out[idx];
             var pReg = normRegKey(p.b);
-            if (!reg || !pReg || reg === pReg) {
+            if (sameReg(reg, pReg)) {
               hitIdx = idx;
               break;
             }
@@ -609,7 +617,8 @@
           var revBadge = isRet ? '<span class="rc-ret"><span class="label-en">RETURN</span><span class="label-bn">ফেরার বাস</span></span>' : '';
           var ro = isRet ? b.destination : b.origin;
           var rd = isRet ? b.origin : b.destination;
-          var isFreq = /^(cstc|wbtc|ac-|s-|e-|eb-|c-|v-|d-|m-|[0-9]{1,3}[a-z]?\b)/i.test(b.bus_name || '') || (b.bus_type && b.bus_type.toLowerCase().indexOf('city') !== -1);
+          var isFreq = /^(cstc|wbtc|ac-|s-|e-|eb-|c-|v-|d-|m-|[0-9]{1,3}[a-z]?\b)/i.test(b.bus_name || '') ||
+            /(city|wbtc|cstc|mini\s*bus)/i.test((b.bus_type || '') + ' ' + (b.operator || ''));
           var noTimeText = isFreq ? '<span class="label-en">Frequent (~10-15m)</span><span class="label-bn">ঘন ঘন (১০-১৫ মি.)</span>' : '<span class="label-en">Time not listed</span><span class="label-bn">সময় জানা নেই</span>';
           var tPill = r.depMin != null ? '<span class="time-pill">' + icon('clock') + ' ' + fmtTime(r.depMin) + (r.depMin < now ? ' · <span class="label-en">tomorrow</span><span class="label-bn">আগামীকাল</span>' : '') + (isNear ? ' · <b style="color:var(--amber)">' + countdownText(rel(r.depMin)) + '</b>' : '') + '</span>' : '<span class="time-pill" style="opacity:' + (isFreq ? '.85' : '.55') + ';font-weight:500">' + icon('clock') + ' ' + noTimeText + '</span>';
           var seatBtn = bookChip(b, ro, rd, r.depMin != null && r.depMin < now);

@@ -281,9 +281,11 @@
 
   function renderResultSlice(isBn, opName, globalHref, allWbHref) {
     var shown = __opLastMatches.slice(0, __opShown);
+    var isCityOp = cfg.token === 'wbtc';
     var rowsHtml = shown.map(function (m) {
       var b = m.b;
-      var tmStr = m.t !== null ? fmtTime(m.t) : (isBn ? 'নিয়মিত/দৈনিক' : 'Daily / Freq.');
+      var isFreq = isCityOp || /^(cstc|wbtc|ac-|s-|e-|eb-|c-|v-|d-|m-|[0-9]{1,3}[a-z]?\b)/i.test(b.nm || '');
+      var tmStr = m.t !== null ? fmtTime(m.t) : (isFreq ? (isBn ? 'নিয়মিত বিরতি' : 'Freq. / Daily') : (isBn ? 'সময় নেই' : 'Time N/A'));
       var busHref = '/#/bus/' + encodeURIComponent(b.id);
       var retPill = m.rev ? '<span class="op-ret-pill">' + (isBn ? 'ফেরা' : 'Return') + '</span>' : '';
       var routeLink = b.hasPage
@@ -301,7 +303,7 @@
         '</button>'
       : '';
     var extra = __opLastMatches.length > 20
-      ? ' <a href="' + globalHref + '" style="font-weight:700;color:var(--amber,#b8791f)">' +
+      ? ' <a class="op-res-all" href="' + globalHref + '">' +
         (isBn ? 'সার্চে সব ' + __opLastMatches.length + 'টি দেখুন ↗' : 'Open all ' + __opLastMatches.length + ' in Search ↗') + '</a>'
       : '';
     resEl.innerHTML = '<div class="op-res-card">' +

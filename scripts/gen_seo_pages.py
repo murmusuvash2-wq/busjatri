@@ -1364,11 +1364,16 @@ def bus_card(bus):
             op_line += f' · {esc(operator)}'
     clock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
     if dep == "—":
-        _src = (bus.get("source") or "").lower()
-        _city = ("kolkata-travel-router" in _src or "kolbusopedia" in _src
-                 or "wbbustime" in _src)
+        _op_bt = f"{bus.get('operator') or ''} {bus.get('bus_type') or ''}".lower()
+        _city = (
+            "wbtc" in _op_bt
+            or "cstc" in _op_bt
+            or "mini bus" in _op_bt
+            or "city" in _op_bt
+            or bool(re.match(r"^(?:[A-Za-z]{1,4}[-\s/]*)?\d{1,3}(?:[A-Za-z]|/[A-Za-z0-9]+)?$", name))
+        )
         _label_en = "Runs to frequency" if _city else "Time N/A"
-        _label_bn = "নির্দিষ্ট ব্যবধানে চলাচল" if _city else "সময় জানা নেই"
+        _label_bn = "নিয়মিত ব্যবধানে চলাচল" if _city else "সময় জানা নেই"
         dep_html = f'{clock}<span class="no-time"><span class="label-en">{_label_en}</span><span class="label-bn">{_label_bn}</span></span>'
     else:
         small = f'<small><span class="label-en">{esc(arr)} arr</span><span class="label-bn">{bn_time(arr)} পৌঁছাবে</span></small>' if arr != "—" else ""
@@ -1573,7 +1578,10 @@ def generate_route_page(origin, destination, buses, robots=None):
   </div>
 </div>"""
 
-    sorted_buses = sorted(buses, key=lambda b: parse_time(b.get("departure_time")) or 9999)
+    sorted_buses = sorted(
+        buses,
+        key=lambda b: (lambda t: (0, t) if t is not None else (1, 9999))(parse_time(b.get("departure_time"))),
+    )
     timetable = f"""<section class="seo-section">
   <h3 class="section-title"><span class="label-en">Today's Departures</span><span class="label-bn">আজকের বাস সময়সূচী</span></h3>
   {''.join(bus_card(b) for b in sorted_buses)}
@@ -2355,6 +2363,8 @@ _btt_css = """<style>
 .place-card:hover .pc-meta svg{transform:translateX(3px);color:var(--amber)}
 .rm-chip{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;transition:all .15s;animation:fadeUp .3s ease both;text-decoration:none;min-height:40px}
 #rmChips{display:flex;flex-wrap:wrap;gap:8px}
+.rm-more-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:7px 14px;border-radius:999px;border:1px dashed var(--amber-ink,#6b4610);background:var(--amber-soft);color:var(--amber-ink);font:700 12.5px var(--font-body);cursor:pointer}
+.rm-more-btn:hover{background:var(--surface-2)}
 .rm-chip:hover{border-color:var(--amber);background:var(--amber-soft)}
 .rm-chip .arr{color:var(--amber-ink);font-family:var(--font-mono)}
 .rm-chip .n{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-dim);background:var(--surface-2);border-radius:999px;padding:1px 8px}
@@ -2504,11 +2514,31 @@ function doSearchNow(){
     if(any){g.classList.add("in");if(twoPart||shown<=20)g.open=true;}
   });
   if(shown===1&&firstHead&&!firstHead.parentElement.classList.contains("open")){togglePlace(firstHead);}
-  rmc.innerHTML=routeChips.join("");
+  window.__rmAll=routeChips;
+  window.__rmExpanded=false;
+  if(routeChips.length>10){
+    var moreLbl=isBn?("সব "+routeChips.length+"টি রুট দেখুন"):"Show all "+routeChips.length+" routes";
+    rmc.innerHTML=routeChips.slice(0,10).join("")+'<button type="button" class="rm-more-btn" id="rmMoreBtn" onclick="bjToggleRmAll()">'+moreLbl+'</button>';
+  }else{
+    rmc.innerHTML=routeChips.join("");
+  }
   rm.style.display=routeChips.length?"":"none";
   info.textContent=isBn?("“"+qRaw+"” — "+shown+"টি স্থান, "+routeChips.length+(routeChips.length>=24?"+":"")+"টি রুট"):("Showing "+shown+" places and "+routeChips.length+(routeChips.length>=24?"+":"")+" routes matching \\u201c"+qRaw+"\\u201d");
   info.style.display="block";
   if(!shown&&!routeChips.length){bjBusSearch(q,rm,rmc,info,empty);}else{empty.style.display="none";}
+}
+function bjToggleRmAll(){
+  var rmc=document.getElementById("rmChips");
+  if(!rmc||!window.__rmAll)return;
+  var isBn=document.body.classList.contains("lang-bn");
+  window.__rmExpanded=!window.__rmExpanded;
+  if(window.__rmExpanded){
+    var lessLbl=isBn?"কম রুট দেখুন":"Show fewer routes";
+    rmc.innerHTML=window.__rmAll.join("")+'<button type="button" class="rm-more-btn" id="rmMoreBtn" onclick="bjToggleRmAll()">'+lessLbl+'</button>';
+  }else{
+    var moreLbl=isBn?("সব "+window.__rmAll.length+"টি রুট দেখুন"):"Show all "+window.__rmAll.length+" routes";
+    rmc.innerHTML=window.__rmAll.slice(0,10).join("")+'<button type="button" class="rm-more-btn" id="rmMoreBtn" onclick="bjToggleRmAll()">'+moreLbl+'</button>';
+  }
 }
 function bjBusSearch(q,rm,rmc,info,empty){
   if(window.__bjBuses){

@@ -96,6 +96,8 @@
 .place-card:hover .pc-meta svg{transform:translateX(3px);color:var(--amber)}
 .rm-chip{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;transition:all .15s;animation:fadeUp .3s ease both;text-decoration:none;min-height:40px}
 #rmChips{display:flex;flex-wrap:wrap;gap:8px}
+.rm-more-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:7px 14px;border-radius:999px;border:1px dashed var(--amber-ink,#6b4610);background:var(--amber-soft);color:var(--amber-ink);font:700 12.5px var(--font-body);cursor:pointer}
+.rm-more-btn:hover{background:var(--surface-2)}
 .rm-chip:hover{border-color:var(--amber);background:var(--amber-soft)}
 .rm-chip .arr{color:var(--amber-ink);font-family:var(--font-mono)}
 .rm-chip .n{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-dim);background:var(--surface-2);border-radius:999px;padding:1px 8px}
@@ -150,7 +152,7 @@
 <div class="hero">
   <h1><span class="label-en">West Bengal <span class="accent">Bus Time Table</span></span><span class="label-bn">পশ্চিমবঙ্গ <span class="accent">বাস টাইম টেবিল</span></span></h1>
   <p class="tagline"><span class="label-en">Daily timings across SBSTC, WBTC, NBSTC &amp; private operators.</span><span class="label-bn">SBSTC, WBTC, NBSTC ও বেসরকারি বাসের দৈনিক সময়সূচী।</span></p>
-  <a href="../via/" style="display:inline-block;margin:6px 8px 6px 0;padding:8px 14px;border:1px solid var(--line,#e5dcc7);border-radius:999px;text-decoration:none;color:var(--amber);font-weight:600;font-size:13px">📍 Browse all stops A–Z</a><div class="trust-note" role="note"><span class="label-en"><strong>Schedule data refreshed 2026-12-08</strong> · Listed schedules can change; confirm with the operator before travel.</span><span class="label-bn"><strong>সময়সূচি আপডেট 2026-12-08</strong> · বাস ছাড়ার সময় পরিবর্তন হতে পারে; যাত্রার আগে অপারেটরের সাথে যাচাই করুন।</span></div><div class="stat-chips">
+  <div class="trust-note" role="note"><span class="label-en"><strong>Schedule data refreshed 2026-12-08</strong> · Listed schedules can change; confirm with the operator before travel.</span><span class="label-bn"><strong>সময়সূচি আপডেট 2026-12-08</strong> · বাস ছাড়ার সময় পরিবর্তন হতে পারে; যাত্রার আগে অপারেটরের সাথে যাচাই করুন।</span></div><div class="stat-chips">
     <span class="stat-chip"><strong data-count="933">933</strong> <span class="label-en">places</span><span class="label-bn">স্থান</span></span>
     <span class="stat-chip"><strong data-count="4301">4,301</strong> <span class="label-en">routes</span><span class="label-bn">রুট</span></span>
     <span class="stat-chip"><strong data-count="5591">5,591</strong> <span class="label-en">buses</span><span class="label-bn">বাস</span></span>
@@ -323,11 +325,31 @@ function doSearchNow(){
     if(any){g.classList.add("in");if(twoPart||shown<=20)g.open=true;}
   });
   if(shown===1&&firstHead&&!firstHead.parentElement.classList.contains("open")){togglePlace(firstHead);}
-  rmc.innerHTML=routeChips.join("");
+  window.__rmAll=routeChips;
+  window.__rmExpanded=false;
+  if(routeChips.length>10){
+    var moreLbl=isBn?("সব "+routeChips.length+"টি রুট দেখুন"):"Show all "+routeChips.length+" routes";
+    rmc.innerHTML=routeChips.slice(0,10).join("")+'<button type="button" class="rm-more-btn" id="rmMoreBtn" onclick="bjToggleRmAll()">'+moreLbl+'</button>';
+  }else{
+    rmc.innerHTML=routeChips.join("");
+  }
   rm.style.display=routeChips.length?"":"none";
   info.textContent=isBn?("“"+qRaw+"” — "+shown+"টি স্থান, "+routeChips.length+(routeChips.length>=24?"+":"")+"টি রুট"):("Showing "+shown+" places and "+routeChips.length+(routeChips.length>=24?"+":"")+" routes matching \u201c"+qRaw+"\u201d");
   info.style.display="block";
   if(!shown&&!routeChips.length){bjBusSearch(q,rm,rmc,info,empty);}else{empty.style.display="none";}
+}
+function bjToggleRmAll(){
+  var rmc=document.getElementById("rmChips");
+  if(!rmc||!window.__rmAll)return;
+  var isBn=document.body.classList.contains("lang-bn");
+  window.__rmExpanded=!window.__rmExpanded;
+  if(window.__rmExpanded){
+    var lessLbl=isBn?"কম রুট দেখুন":"Show fewer routes";
+    rmc.innerHTML=window.__rmAll.join("")+'<button type="button" class="rm-more-btn" id="rmMoreBtn" onclick="bjToggleRmAll()">'+lessLbl+'</button>';
+  }else{
+    var moreLbl=isBn?("সব "+window.__rmAll.length+"টি রুট দেখুন"):"Show all "+window.__rmAll.length+" routes";
+    rmc.innerHTML=window.__rmAll.slice(0,10).join("")+'<button type="button" class="rm-more-btn" id="rmMoreBtn" onclick="bjToggleRmAll()">'+moreLbl+'</button>';
+  }
 }
 function bjBusSearch(q,rm,rmc,info,empty){
   if(window.__bjBuses){

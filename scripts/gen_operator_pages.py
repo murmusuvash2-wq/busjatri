@@ -377,6 +377,8 @@ SHARED_CSS = (
     "@media(max-width:560px){.bj-op-search .row{flex-direction:column;gap:6px}.bj-op-search .swap{align-self:center;width:36px;height:36px;min-height:36px;border-radius:50%;transform:rotate(90deg);margin:-2px 0}}"
     ".op-res-card{background:var(--surface,#fffcf4);border:1.5px solid var(--line,rgba(33,28,22,.15));border-radius:15px;padding:14px 16px;margin:12px 0 18px}"
     ".op-res-h{font-size:13.5px;font-weight:700;color:var(--amber-ink,#6b4610);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}"
+    ".op-res-all{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border-radius:999px;background:var(--surface-2,#efe6d3);border:1px solid var(--line,rgba(33,28,22,.14));font-size:12.5px;font-weight:700;color:var(--amber-ink,#6b4610);text-decoration:none;white-space:nowrap}"
+    ".op-res-all:hover{background:var(--amber-soft,rgba(184,121,31,.2))}"
     ".op-res-row{display:flex;gap:10px;align-items:center;padding:11px 8px;border-top:1px dashed var(--line,rgba(33,28,22,.12));cursor:pointer;border-radius:8px;transition:background .12s}"
     ".op-res-row:hover{background:var(--amber-soft,rgba(184,121,31,.1))}"
     ".op-res-row .t{font-family:var(--font-mono,monospace);font-weight:700;font-size:12.5px;color:var(--amber-ink,#6b4610);background:var(--amber-soft,rgba(184,121,31,.13));padding:5px 8px;border-radius:8px;flex:none;min-width:68px;text-align:center;font-variant-numeric:tabular-nums}"

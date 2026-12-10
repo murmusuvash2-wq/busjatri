@@ -11,6 +11,8 @@ DATA_PATH = ROOT / "data" / "busjatri_data.json"
 
 REG_RE = re.compile(r"\b((?:WB|JH|OD|OR|BR|AS)[-\s]?\d{1,2}[-\s]?[A-Z]{0,3}[-\s]?\d{3,4})\b", re.I)
 HAS_REG_RE = re.compile(r"(WB|JH|OD|OR|BR|AS)[-\s]?\d{2}", re.I)
+TRAIL_4_TO_RE = re.compile(r"^(.+\bto\b.+?)[-\s]+(\d{4})$", re.I)
+TRAIL_4_DASH_RE = re.compile(r"^([A-Za-z][A-Za-z\s.&]+?)[-/](\d{4})$")
 
 
 def clean_bus_name_and_reg(bn, cur_reg=""):
@@ -38,8 +40,13 @@ def clean_bus_name_and_reg(bn, cur_reg=""):
             cleaned_parts.append(p2)
 
     clean_name = " / ".join(cleaned_parts) if cleaned_parts else s
+    m4 = TRAIL_4_TO_RE.match(clean_name) or TRAIL_4_DASH_RE.match(clean_name)
+    if m4:
+        clean_name = m4.group(1).strip()
+        regs.append(m4.group(2))
+
     final_reg = str(cur_reg or "").strip()
-    if not final_reg and regs:
+    if (not final_reg or final_reg == "—") and regs:
         final_reg = regs[0]
     return clean_name, final_reg
 
@@ -52,7 +59,7 @@ def main():
         op = b.get("operator") or ""
         reg = b.get("reg_no") or ""
         dirty = False
-        if HAS_REG_RE.search(bn):
+        if HAS_REG_RE.search(bn) or TRAIL_4_TO_RE.match(bn.strip()) or TRAIL_4_DASH_RE.match(bn.strip()):
             cn, nreg = clean_bus_name_and_reg(bn, reg)
             if cn != bn or nreg != reg:
                 b["bus_name"] = cn
