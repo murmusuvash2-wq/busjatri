@@ -3878,11 +3878,30 @@ return Promise.resolve(obj.hits);
 }
 }
 } catch (e) {}
+var tryOpenMeteo = function () {
+return fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(q) + '&count=5&countryCode=IN&format=json')
+.then(function (r2) { return r2.ok ? r2.json() : null; })
+.then(function (d2) {
+var res = (d2 && Array.isArray(d2.results)) ? d2.results : [];
+var om = [];
+for (var j = 0; j < res.length; j++) {
+var r = res[j];
+if (!inWB(r.latitude, r.longitude)) continue;
+if (r.admin1 && !/west\s*bengal|bengal/i.test(r.admin1)) continue;
+om.push({ lat: r.latitude, lon: r.longitude, label: r.admin2 || 'West Bengal', address: r.name || q, score: 90 });
+}
+om = dedupePlaces(om);
+if (om.length) {
+try { localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), hits: om })); } catch (e) {}
+}
+return om;
+}).catch(function () { return []; });
+};
 var arcUrl = 'https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=' +
 encodeURIComponent(q + ', West Bengal, India') +
 '&f=json&countryCode=IND&maxLocations=5&outFields=Match_addr,Region,Subregion,City';
 var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-var tm = ctrl ? setTimeout(function () { ctrl.abort(); }, 5500) : null;
+var tm = ctrl ? setTimeout(function () { ctrl.abort(); }, 8500) : null;
 return fetch(arcUrl, ctrl ? { signal: ctrl.signal } : undefined)
 .then(function (r) { return r.ok ? r.json() : null; })
 .then(function (d) {
@@ -3904,27 +3923,11 @@ if (hits.length) {
 try { localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), hits: hits })); } catch (e) {}
 return hits;
 }
-return fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(q) + '&count=5&countryCode=IN&format=json')
-.then(function (r2) { return r2.ok ? r2.json() : null; })
-.then(function (d2) {
-var res = (d2 && Array.isArray(d2.results)) ? d2.results : [];
-var om = [];
-for (var j = 0; j < res.length; j++) {
-var r = res[j];
-if (!inWB(r.latitude, r.longitude)) continue;
-if (r.admin1 && !/west\s*bengal|bengal/i.test(r.admin1)) continue;
-om.push({ lat: r.latitude, lon: r.longitude, label: r.admin2 || 'West Bengal', address: r.name || q, score: 90 });
-}
-om = dedupePlaces(om);
-if (om.length) {
-try { localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), hits: om })); } catch (e) {}
-}
-return om;
-}).catch(function () { return []; });
+return tryOpenMeteo();
 })
 .catch(function () {
 if (tm) clearTimeout(tm);
-return [];
+return tryOpenMeteo();
 });
 }
 function fmtDist(km) {

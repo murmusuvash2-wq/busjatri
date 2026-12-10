@@ -5,8 +5,8 @@
                  in the background for next visit.
    HTML pages -> network-first, offline falls back to cached index.html.
    Cross-origin requests (analytics, fonts) are never intercepted. */
-var SHELL = 'bj-shell-20261210d';
-var DATA_CACHE = 'bj-data-20261210d';
+var SHELL = 'bj-shell-20261210e';
+var DATA_CACHE = 'bj-data-20261210e';
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(SHELL).then(function (c) {

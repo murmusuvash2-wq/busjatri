@@ -3,6 +3,20 @@
 Permanent memory of all work done on this site. Read this before starting any new task.
 Newest entries first.
 
+## 2026-12-10 — Nearest Highway Stop GPS, Unknown Stoppage Fallback & Highway Corridor Pass-Through (`1288905c20` + polish)
+- **What:**
+  - **Cleaned Coordinates & `data/stop-points.json` ([scripts/build_stop_points.py](scripts/build_stop_points.py), [scripts/geo/route_geo.py](scripts/geo/route_geo.py), `data/stop_coords.json`, `data/stop-points.json`):** Removed `6` corrupted out-of-WB coordinates (`Belatikri`, `Guptamoni`, `Hematpur`, `Katin`, `Piyariganj`, `Ramdiha`), upserted `10` ArcGIS-verified highway/city stops (`Salap`, `Muchipara`, `Airport Gate 3`, `Hazra`, `Dhulagarh`, `Shaktigarh`, `Nimtouri`, `Panskura`, `Andal More`, `Kanksa`), excluded `low`-confidence pins, expanded `route_geo.ALIASES`, and built compact `data/stop-points.json` (`1,146` active WB stops, `38,287` bytes).
+  - **Smart `Near me` GPS + Unknown Stoppage & Corridor Engine ([app/components/near-stop.js](app/components/near-stop.js), [app/components/extras.js](app/components/extras.js), [app/search/stop-search-all.js](app/search/stop-search-all.js), [css/extras.css](css/extras.css), [scripts/build_bundles.py](scripts/build_bundles.py), [sw.js](sw.js)):**
+    - Upgraded homepage `Near me` GPS to match WB coordinates offline against `data/stop-points.json` with bus-frequency weighting & `< 1.2 km` stand dedup, filling `#fromInput` and showing Top 3 clickable nearby bus stands in `.geo-hint`.
+    - Added on-demand `0 results` fallback for unmapped towns/villages (`geocodeWB` via ArcGIS World GeocodeServer `score >= 93` + `8.5s` timeout + Open-Meteo fallback, strict WB bounds, `localStorage` cache, and district disambiguation chips) showing: (1) **Top 4 nearest highway stands** (`km · buses`), and (2) **Corridor Pass-Through buses** (`distToSegKm <= 3.0 km`, segment `<= 45 km`, cross-source twin dedup) that run between consecutive mapped stops right past the searched location (including direction-aware `From → To` filtering), clearly labeled to verify AC/Express halts with the conductor.
+    - Fixed `.empty-state` visibility inside `#bj-search-list` (`display: block` when `#bjNearFallback` yields nothing) and bumped [sw.js](sw.js) (`bj-shell-20261210e` / `bj-data-20261210e`).
+- **Verified:**
+  - `node --check js/near-stop.js js/app.bundle.js`, `node scripts/render_test.js` (`RENDER OK`), `check_content.py` (`0 problem(s)`), `check_duplicate_titles.py` (`11,747` served pages: `0` duplicates on `1288905c20`, re-run after final edit).
+  - Node VM verification (`Kanksa` GPS -> `Panagarh (1.05km, 380 buses)`, `Kanksa -> Asansol` -> `25` deduped NH-19 corridor buses, `Andal More` -> `25` corridor buses); `node scripts/test_search_flow.js`: `26 passed, 0 failed` (run prior to final `near-stop.js` timeout & CSS fallback edit; `stop-search-all.js` & `app.js` unchanged).
+  - Live CDN & Mobile Blink (`1288905c20` deploy): `Workers Builds: busjatri` & `duplicate-titles` `success`; `Near me` GPS @ Kanksa filled `Panagarh` + 3 `.bj-geo-chip`s (`docSW: 540`); `#/search?from=Kanksa&to=Asansol` showed `kanksa → Asansol (0)`, `#/search?from=Panagarh&to=Asansol` chip, and `25` corridor buses (`Umesh`, `Sahin Kalyani To Asansol`, `AMIT`, `CHAITANYA`) with `0` overflow (`docSW: 360`).
+
+---
+
 ## 2026-12-10 — 4-Digit Reg-Name Cleanup, Untimed Sort/Labels & Mobile UX Polish (`f8d9a0885f` / `a229f348b7`)
 - **What:**
   - **4-Digit Trailing Registration Cleanup ([scripts/clean_bus_names_reg.py](scripts/clean_bus_names_reg.py), `data/busjatri_data.json`):** Extended cleanup regexes (`TRAIL_4_TO_RE`, `TRAIL_4_DASH_RE`) to strip trailing 4-digit registration numbers from `bus_name` into `reg_no` across `221` records (idempotent `0` on second run; e.g., `Sweety Manihara to Barddhaman 4536` → `bus_name: "Sweety Manihara to Barddhaman"`, `reg_no: "4536"`; `Ishika-9980` → `Ishika` / `9980`; preserved existing full plates like `WB39B0655`). Rebuilt `data/app-index*.json`, `64` `bus-details` shards, and JS bundles ([app/build.py](app/build.py)).

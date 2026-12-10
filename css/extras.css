@@ -749,3 +749,4 @@ a.place-card{display:block}
 .bj-near-chip:hover{border-color:var(--amber,#b8791f);background:var(--amber-soft);text-decoration:none}
 .bj-near-meta{font-family:var(--font-mono);font-size:11.5px;color:var(--amber-ink,#6b4610)}
 .bj-corr-tag{display:inline-block;font-size:11.5px;font-weight:600;color:var(--govt,#35608a);background:var(--govt-soft);padding:2px 8px;border-radius:6px;margin-top:3px}
+#bj-search-list .empty-state{display:block}
