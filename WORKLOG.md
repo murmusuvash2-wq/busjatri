@@ -3,6 +3,16 @@
 Permanent memory of all work done on this site. Read this before starting any new task.
 Newest entries first.
 
+## 2026-12-10 — Compact Operator Hero, Above-the-Fold Search & All-Timetable Mobile UX (`62ff4b5586`)
+- **What:**
+  - **Operator Pages Compact Hero & Results ([scripts/gen_operator_pages.py](scripts/gen_operator_pages.py)):** Replaced the stacked hero + poster + separate stats grid on all 5 operator/service pages (`volvo-ac-buses`, `sbstc-buses`, `wbtc-buses`, `nbstc-buses`, `shyamoli-paribahan-buses`) with a compact `.op-kicker` editorial header, `<h1>` operator title, 1-line subtitle, compact `88×66` corner thumbnail on mobile (`210px` 16:9 on desktop), and inline `.op-metrics` strip, moving `.bj-op-search` cleanly above the mobile fold; raised `.op-res-link` tap target height to `min-height: 36px` and added `overflow-wrap: anywhere` on `.nm`.
+  - **All Bus Timetable Mobile UX ([scripts/gen_seo_pages.py](scripts/gen_seo_pages.py)):** Removed redundant `.hero .eyebrow`, shortened `.tagline`, tightened `.hero` padding, raised `.qchip` tap height (`min-height: 36px`), changed `#rmChips` from horizontal scroll (`hscroll`) to wrapped `flex-wrap: wrap` (`min-height: 40px` chips), bumped `.pr-n` / `.route-chip .n` readability (`11px–11.5px`), and auto-expanded `.place-row` on single-place searches. Bumped [sw.js](sw.js) (`bj-shell-20261210b` / `bj-data-20261210b`).
+- **Verified (live CDN & mobile Blink `540×960` after deploy):**
+  - GitHub Actions on `62ff4b5586` (`Regenerate` auto-commit `a224232ef7`, `Notify`, `Check duplicate titles`): all `success`; `volvo-ac-buses` live: hero `151px` (`y: 178..329`), poster `88×66`, search box `y: 343..672` with `Search Volvo AC Timings` button bottom `656 <= 960` (above fold), `Kolkata → Digha` live search `84ms` (`33 Volvo AC matching buses`, `20` rows rendered, `.op-res-link` `36px` tall, `0` horizontal overflow at `540px`).
+  - `/bus-time-table/` live: `hasEyebrow: false`, hero `200px`, search box `y: 398..635` (above fold), `.qchip` `36px` tall, `"raniganj"` auto-expanded `1` place (`164ms`), `"durgapur"` `#rmChips` `flexWrap: "wrap"` with `24` chips (`40px` tall, `0` horizontal overflow).
+
+---
+
 ## 2026-12-10 — Breadcrumb Alignment & Sizing, Micro-Typography >=11.5px & WCAG Contrast Polish (`6167f70dd5`)
 - **What:**
   - **Breadcrumb Alignment & Readability ([css/seo.css](css/seo.css), [kolkata-city-bus-timetable.html](kolkata-city-bus-timetable.html), [scripts/gen_guides.py](scripts/gen_guides.py)):** Added `align-items: center`, `crumbs > span` flex-centering, `text-transform: none`, `var(--font-body)`, and increased size across `.crumbs` (`10.5px` uppercase mono → `13px` body), `.breadcrumb` (`11px` → `13px`), `.g-crumb` (`12.5px` inline → `13px` flex), and Kolkata mobile override (`10px!important` → `13px!important`), eliminating vertical stagger (`Home` at center vs `›` & route name stuck at top).
