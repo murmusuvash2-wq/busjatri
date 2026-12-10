@@ -11,6 +11,7 @@ Newest entries first.
 - **Verified:**
   - Pre-push tests on `f8d9a0885f`: `check_duplicate_titles.py` (`11,742` served pages): `0`; `check_content.py`: `0 problem(s)`; `node scripts/render_test.js`: `RENDER OK`; `node scripts/test_search_flow.js`: `26 passed, 0 failed`; `node --check` passed on built JS files.
   - CI & Live (`a229f348b7`): `Workers Builds: busjatri` & `duplicate-titles` `completed / success`; live `/sw.js` `bj-shell-20261210c`, `/bus-time-table/manihara-to-barddhaman-nawabhat-bus-stand` (`Sweety Manihara to Barddhaman · Private`, `Time N/A`), live `/bus-time-table/volvo-ac-buses` `.op-res-all` `36px` tall (`docSW: 540`), live `/bus-time-table/` `"durgapur"` collapsed to `10` chips (`472px`, `#rmMoreBtn` `"Show all 24 routes"` `40px` tall → toggles to `24` chips / `1096px`), live `#/bus/ktr-private-sweety-manihara-to-barddhaman-4536` showing `Sweety Manihara to Barddhaman` + `BUS NUMBER: 4536`.
+  - **Cloudflare `www → non-www` 301 Verified Live:** User deployed Cloudflare Dashboard Redirect Rule (`https://www.busjatri.in/*` → `https://busjatri.in/${1}`, `301`, preserve query string); live `curl -sI` confirmed `HTTP/2 301` across root, subpaths (`?from=Raniganj&to=Asansol` preserved), and `http://www.` chain (`301 -> 301 -> 200`).
 
 ---
 
