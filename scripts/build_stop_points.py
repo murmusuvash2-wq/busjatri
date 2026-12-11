@@ -16,6 +16,7 @@ import route_geo  # noqa: E402
 
 DATA_FILE = ROOT / "data" / "busjatri_data.json"
 SC_FILE = ROOT / "data" / "stop_coords.json"
+HOMONYMS_FILE = ROOT / "data" / "stop_homonyms.json"
 KTR_FILE = ROOT / "data" / "ktr_stop_coords.json"
 OUT_FILE = ROOT / "data" / "stop-points.json"
 
@@ -95,8 +96,28 @@ def main():
             continue
         points.append([name, round(lat, 4), round(lon, 4), int(count)])
 
+    # Append secondary verified homonym locations (>= 15 km from primary) AFTER primary entries
+    # so byKey[name] stays locked to dominant corridor while GPS search sees all locations.
+    hom_added = 0
+    if HOMONYMS_FILE.exists():
+        hom = json.loads(HOMONYMS_FILE.read_text(encoding="utf-8"))
+        prim_coords = {route_geo.slug(p[0]): (p[1], p[2]) for p in points}
+        for name, sec_list in hom.items():
+            sk = route_geo.slug(name)
+            if sk in low_slugs or sk not in prim_coords:
+                continue
+            p_lat, p_lon = prim_coords[sk]
+            for h in (sec_list or []):
+                h_lat, h_lon = float(h.get("lat", 0)), float(h.get("lon", 0))
+                if not in_wb(h_lat, h_lon):
+                    continue
+                if ((h_lat - p_lat) * 111.0) ** 2 + ((h_lon - p_lon) * 102.0) ** 2 < 225.0:
+                    continue
+                points.append([name, round(h_lat, 4), round(h_lon, 4), int(h.get("buses") or 2)])
+                hom_added += 1
+
     OUT_FILE.write_text(json.dumps({"s": points}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"Cleaned bad pins: {removed} | Verified pins upserted: {added}")
+    print(f"Cleaned bad pins: {removed} | Verified pins upserted: {added} | Homonyms added: {hom_added}")
     print(f"Built {OUT_FILE.name}: {len(points)} WB active stops ({OUT_FILE.stat().st_size:,} bytes)")
 
 

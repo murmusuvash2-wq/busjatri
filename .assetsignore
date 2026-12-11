@@ -47,6 +47,7 @@ data-time-fix-report.csv
 /data/sbstc-official-times.json
 /data/sbstc_routes.json
 /data/stop_coords.json
+/data/stop_homonyms.json
 /data/stops.json
 /data/wbtc_official_longdistance.csv
 /data/wbtc_official_suburban.csv
