@@ -2429,11 +2429,11 @@
     "source": "legacy"
   },
   "Parulia": {
-    "lat": 22.21277,
-    "lon": 88.17515,
-    "confidence": "low",
-    "score": -70,
-    "source": "legacy"
+    "lat": 22.895868,
+    "lon": 88.62217,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
   },
   "Patamda": {
     "lat": 22.90612,
@@ -12275,6 +12275,1308 @@
   "Patharghata": {
     "lat": 26.587621,
     "lon": 88.478152,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Nababhat Bus Stand(Bardhaman)": {
+    "lat": 23.268347,
+    "lon": 87.826598,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Kalipahari More": {
+    "lat": 23.428834,
+    "lon": 86.878165,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Nawabhat Bus Stand": {
+    "lat": 23.268347,
+    "lon": 87.826598,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Bankra Bazar": {
+    "lat": 22.608487,
+    "lon": 88.267219,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Rajpur Bazar": {
+    "lat": 26.250417,
+    "lon": 89.320661,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Tikiapara Bypass": {
+    "lat": 22.59776,
+    "lon": 88.3284,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Belgharia Station": {
+    "lat": 25.293841,
+    "lon": 88.819844,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Bankra More": {
+    "lat": 22.608487,
+    "lon": 88.267219,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Nimta Bazar": {
+    "lat": 22.667638,
+    "lon": 88.407654,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Khanna More": {
+    "lat": 22.591761,
+    "lon": 88.376955,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Siriti More": {
+    "lat": 23.229483,
+    "lon": 86.324033,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Siddha Bazar": {
+    "lat": 22.428145,
+    "lon": 87.788545,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Kultali Bazar": {
+    "lat": 22.050186,
+    "lon": 88.580025,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Joka Depot": {
+    "lat": 22.487301,
+    "lon": 87.967007,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Baranagar Station": {
+    "lat": 24.903672,
+    "lon": 88.073246,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Sulekha More": {
+    "lat": 22.513733,
+    "lon": 88.370225,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Burul Bazar": {
+    "lat": 22.384449,
+    "lon": 88.147385,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Dakbangla Hat": {
+    "lat": 25.22736,
+    "lon": 88.780391,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Joydeb More": {
+    "lat": 25.195836,
+    "lon": 87.941331,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Kantatala Bazar": {
+    "lat": 22.50093,
+    "lon": 88.501592,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Nilgunge Depot": {
+    "lat": 22.733915,
+    "lon": 88.408135,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Narja More": {
+    "lat": 23.382175,
+    "lon": 87.896671,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Dharmatala (Kolkata)": {
+    "lat": 22.563752,
+    "lon": 88.353457,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Shimultala Bazar": {
+    "lat": 23.038667,
+    "lon": 88.846716,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Krishnanagar Bus stand": {
+    "lat": 23.40576,
+    "lon": 88.49073,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Maldanga Bus Stand": {
+    "lat": 23.357751,
+    "lon": 87.176232,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "SAPUIPARA": {
+    "lat": 22.638074,
+    "lon": 88.32281,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "CHINGRIHATA": {
+    "lat": 22.55639,
+    "lon": 88.388719,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Rathtala More": {
+    "lat": 25.231819,
+    "lon": 88.773852,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "LalBazar": {
+    "lat": 23.746238,
+    "lon": 87.143959,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Narayanpur More": {
+    "lat": 25.257343,
+    "lon": 88.713086,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Chatra Bazar": {
+    "lat": 24.371271,
+    "lon": 87.849616,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Nababhat Mor": {
+    "lat": 23.268347,
+    "lon": 87.826598,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Dharmatala(Kolkata)": {
+    "lat": 22.563752,
+    "lon": 88.353457,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Belghoria Station": {
+    "lat": 22.660822,
+    "lon": 88.388371,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Chandpara Bazar": {
+    "lat": 22.749577,
+    "lon": 86.966819,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Memari (Chakdighi More)": {
+    "lat": 23.17647,
+    "lon": 88.09749,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Nabadwip Bus stand": {
+    "lat": 23.4067,
+    "lon": 88.36861,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Dum Dum Stn": {
+    "lat": 22.633253,
+    "lon": 88.414136,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "MOMINPUR": {
+    "lat": 25.392639,
+    "lon": 88.789035,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Nilgunge Bazar": {
+    "lat": 22.733915,
+    "lon": 88.408135,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Liluah Station": {
+    "lat": 22.625071,
+    "lon": 88.329508,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Dakbangla More": {
+    "lat": 25.22736,
+    "lon": 88.780391,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Gajar More": {
+    "lat": 22.467934,
+    "lon": 87.815791,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Narja Mor": {
+    "lat": 23.382175,
+    "lon": 87.896671,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Hinjuri More": {
+    "lat": 23.123682,
+    "lon": 87.402468,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Chandrapur Bus Stand": {
+    "lat": 22.566018,
+    "lon": 88.029252,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Sehagori More": {
+    "lat": 22.588053,
+    "lon": 87.961386,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Hide Road More": {
+    "lat": 22.527179,
+    "lon": 88.30642,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Banstala More": {
+    "lat": 22.403074,
+    "lon": 88.932871,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Machhlandapur Station": {
+    "lat": 22.177206,
+    "lon": 87.959429,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Gaighata (Habra)": {
+    "lat": 22.936058,
+    "lon": 88.743338,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Kona Expressway Crossing (Nibra)": {
+    "lat": 22.599087,
+    "lon": 88.261721,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Bhedia Bus Stand": {
+    "lat": 23.587999,
+    "lon": 87.70863,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Kusumgram Bus Stand": {
+    "lat": 23.389846,
+    "lon": 88.127861,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Nawabhat": {
+    "lat": 23.268347,
+    "lon": 87.826598,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Memari Bus Stand": {
+    "lat": 23.17647,
+    "lon": 88.09749,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Burdwan Bus Stand": {
+    "lat": 23.2324,
+    "lon": 87.8615,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Nadanghat Bus Stand": {
+    "lat": 23.373418,
+    "lon": 88.253147,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Nawabhat Bus stand": {
+    "lat": 23.268347,
+    "lon": 87.826598,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "BEHALA": {
+    "lat": 22.906332,
+    "lon": 87.856613,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Lake Town (Jaya Cinema)": {
+    "lat": 22.604267,
+    "lon": 88.407007,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "HOWRAH BRIDGE EAST": {
+    "lat": 22.587039,
+    "lon": 88.340466,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "MANICKTALA": {
+    "lat": 22.745736,
+    "lon": 88.353435,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "GOLF GREEN": {
+    "lat": 22.491954,
+    "lon": 88.361515,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "NARKEL BAGAN": {
+    "lat": 22.466652,
+    "lon": 88.322163,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Kalitala bazar": {
+    "lat": 22.981172,
+    "lon": 88.385521,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Kestor More": {
+    "lat": 24.420796,
+    "lon": 87.869244,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Taratala xing": {
+    "lat": 22.534384,
+    "lon": 88.292237,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Nababhat Bus Stand": {
+    "lat": 23.268347,
+    "lon": 87.826598,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Joydeb Bus Stand": {
+    "lat": 25.195836,
+    "lon": 87.941331,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Chandrapur More": {
+    "lat": 22.566018,
+    "lon": 88.029252,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Palitpur More": {
+    "lat": 23.289729,
+    "lon": 87.856501,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Mayo Road Crossing": {
+    "lat": 22.560349,
+    "lon": 88.348442,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Chander More": {
+    "lat": 23.125049,
+    "lon": 88.455886,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Boro More": {
+    "lat": 22.923362,
+    "lon": 86.599376,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Palitpur Mor": {
+    "lat": 23.289729,
+    "lon": 87.856501,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Muratipur Mor": {
+    "lat": 23.00255,
+    "lon": 88.451937,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Chatra More": {
+    "lat": 24.371271,
+    "lon": 87.849616,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Nawabhat Bypass": {
+    "lat": 23.268347,
+    "lon": 87.826598,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Nababhat More (Bardhaman)": {
+    "lat": 23.268347,
+    "lon": 87.826598,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Nababhat(Bardhaman)": {
+    "lat": 23.268347,
+    "lon": 87.826598,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Nababhat Bypass": {
+    "lat": 23.268347,
+    "lon": 87.826598,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Ranchi Bus Stand": {
+    "lat": 23.345868,
+    "lon": 86.34904,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Kudi Bazar": {
+    "lat": 21.863859,
+    "lon": 87.511783,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Nababhat More(Bardhaman)": {
+    "lat": 23.268347,
+    "lon": 87.826598,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Nayabad Stand": {
+    "lat": 22.485653,
+    "lon": 88.412459,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Mohani More": {
+    "lat": 23.153507,
+    "lon": 86.474981,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Marishda Bazar": {
+    "lat": 21.841669,
+    "lon": 87.751933,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Charial Bazar": {
+    "lat": 25.405382,
+    "lon": 88.466794,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Gaighata Bazar": {
+    "lat": 22.936058,
+    "lon": 88.743338,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Belghoria Bazar": {
+    "lat": 22.660822,
+    "lon": 88.388371,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Makrampur More": {
+    "lat": 25.468258,
+    "lon": 88.439382,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Biradingi More": {
+    "lat": 22.612949,
+    "lon": 88.30894,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Nilgunge Hat": {
+    "lat": 22.733915,
+    "lon": 88.408135,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Golabari More": {
+    "lat": 26.702255,
+    "lon": 88.663128,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Arambag Bus Stand": {
+    "lat": 22.8833,
+    "lon": 87.7833,
+    "confidence": "medium",
+    "score": 90,
+    "source": "variant-alias"
+  },
+  "Deshapriya Park": {
+    "lat": 22.518871,
+    "lon": 88.352426,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Keshapat": {
+    "lat": 22.437163,
+    "lon": 87.754316,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Hatgobindopur": {
+    "lat": 23.26037,
+    "lon": 87.982746,
+    "confidence": "high",
+    "score": 98,
+    "source": "arcgis"
+  },
+  "Uttar Panchannagram": {
+    "lat": 22.531904,
+    "lon": 88.396363,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Sovabazar": {
+    "lat": 22.594414,
+    "lon": 88.363044,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Ankurhati": {
+    "lat": 22.603918,
+    "lon": 88.243937,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Natunhat": {
+    "lat": 22.487356,
+    "lon": 88.26665,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Nutanhat": {
+    "lat": 23.54176,
+    "lon": 87.907852,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Chiria": {
+    "lat": 23.38725,
+    "lon": 86.247899,
+    "confidence": "medium",
+    "score": 94,
+    "source": "arcgis"
+  },
+  "Kalipur": {
+    "lat": 23.040902,
+    "lon": 88.462763,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Malamba": {
+    "lat": 23.364306,
+    "lon": 88.069713,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Nachinda": {
+    "lat": 21.877511,
+    "lon": 87.759708,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Midnapur": {
+    "lat": 21.68535,
+    "lon": 87.726962,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Old Digha": {
+    "lat": 23.010609,
+    "lon": 88.21255,
+    "confidence": "medium",
+    "score": 95,
+    "source": "arcgis"
+  },
+  "Beck Bagan": {
+    "lat": 22.540893,
+    "lon": 88.361866,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Pingboni": {
+    "lat": 22.71236,
+    "lon": 87.14,
+    "confidence": "medium",
+    "score": 96,
+    "source": "arcgis"
+  },
+  "Kasba PS": {
+    "lat": 25.475181,
+    "lon": 88.550905,
+    "confidence": "medium",
+    "score": 95,
+    "source": "arcgis"
+  },
+  "Joka Bridge": {
+    "lat": 22.450508,
+    "lon": 88.308738,
+    "confidence": "high",
+    "score": 97,
+    "source": "arcgis"
+  },
+  "Nibra": {
+    "lat": 22.699133,
+    "lon": 87.017758,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Chaulkhola": {
+    "lat": 22.113058,
+    "lon": 87.578993,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Jara": {
+    "lat": 22.762777,
+    "lon": 87.590738,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Para": {
+    "lat": 23.510992,
+    "lon": 86.508666,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Hajipur": {
+    "lat": 23.083814,
+    "lon": 87.452025,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Bishpuria": {
+    "lat": 23.142912,
+    "lon": 86.699953,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Bosepukur": {
+    "lat": 22.519975,
+    "lon": 88.383925,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Dhatrigram": {
+    "lat": 23.2777,
+    "lon": 88.311798,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Berhampur": {
+    "lat": 26.465477,
+    "lon": 88.912194,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Bhandardihi": {
+    "lat": 23.350284,
+    "lon": 88.027864,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "CIT Road": {
+    "lat": 22.587677,
+    "lon": 88.392662,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "4 No Bridge": {
+    "lat": 22.539449,
+    "lon": 88.371719,
+    "confidence": "high",
+    "score": 97,
+    "source": "arcgis"
+  },
+  "Shrinagar": {
+    "lat": 22.807183,
+    "lon": 87.577853,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Nimtauri": {
+    "lat": 22.269196,
+    "lon": 87.891794,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Baksara": {
+    "lat": 22.57282,
+    "lon": 88.288404,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Marut": {
+    "lat": 23.813134,
+    "lon": 87.958134,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Domjur": {
+    "lat": 22.635937,
+    "lon": 88.220971,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Bulchandpur": {
+    "lat": 23.919006,
+    "lon": 88.12286,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Doltala": {
+    "lat": 22.8063,
+    "lon": 88.388699,
+    "confidence": "high",
+    "score": 98,
+    "source": "arcgis"
+  },
+  "Saltlake PNB": {
+    "lat": 22.584273,
+    "lon": 88.400045,
+    "confidence": "medium",
+    "score": 94,
+    "source": "arcgis"
+  },
+  "Amlasuli": {
+    "lat": 22.855164,
+    "lon": 87.184628,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Bagdogra": {
+    "lat": 26.698299,
+    "lon": 88.324402,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Kuilapal": {
+    "lat": 22.831972,
+    "lon": 86.623391,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Bohar": {
+    "lat": 23.277041,
+    "lon": 88.189606,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Gopiballabpur": {
+    "lat": 22.206679,
+    "lon": 86.896087,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Pachundi": {
+    "lat": 23.717609,
+    "lon": 88.047537,
+    "confidence": "medium",
+    "score": 96,
+    "source": "arcgis"
+  },
+  "Paglarhat": {
+    "lat": 26.593259,
+    "lon": 89.825874,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Brace Bridge": {
+    "lat": 22.523729,
+    "lon": 88.305171,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Madhupur": {
+    "lat": 26.361963,
+    "lon": 89.379724,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Bahadurpur": {
+    "lat": 25.404209,
+    "lon": 88.304145,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Chepua": {
+    "lat": 23.062635,
+    "lon": 86.606193,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Chapuria": {
+    "lat": 22.762663,
+    "lon": 88.419993,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Sonarpur": {
+    "lat": 22.444533,
+    "lon": 88.430317,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Hatgobindapur": {
+    "lat": 23.26037,
+    "lon": 87.982746,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Labhpur": {
+    "lat": 23.818418,
+    "lon": 87.802636,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Dasnagar": {
+    "lat": 22.605093,
+    "lon": 88.310513,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Chakaltore": {
+    "lat": 23.17166,
+    "lon": 86.896352,
+    "confidence": "medium",
+    "score": 97,
+    "source": "arcgis"
+  },
+  "Dalkhola": {
+    "lat": 25.875799,
+    "lon": 87.838799,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Tarakeshwar": {
+    "lat": 22.881701,
+    "lon": 88.015297,
+    "confidence": "high",
+    "score": 97,
+    "source": "arcgis"
+  },
+  "PTS Race Course": {
+    "lat": 22.544392,
+    "lon": 88.336675,
+    "confidence": "medium",
+    "score": 96,
+    "source": "arcgis"
+  },
+  "Itaberia": {
+    "lat": 23.397216,
+    "lon": 88.567429,
+    "confidence": "medium",
+    "score": 96,
+    "source": "arcgis"
+  },
+  "Babubazar": {
+    "lat": 22.536987,
+    "lon": 88.319226,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Alisha": {
+    "lat": 23.21848,
+    "lon": 87.89488,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Harinavi": {
+    "lat": 22.410657,
+    "lon": 88.41938,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "45 Bus Stand": {
+    "lat": 23.067521,
+    "lon": 87.316858,
+    "confidence": "medium",
+    "score": 93,
+    "source": "arcgis"
+  },
+  "Durgapur Expressway": {
+    "lat": 22.766837,
+    "lon": 88.259193,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Michaelnagar": {
+    "lat": 22.672934,
+    "lon": 88.443686,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Padmapukur": {
+    "lat": 22.563697,
+    "lon": 88.300751,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "RB Avenue": {
+    "lat": 22.829371,
+    "lon": 88.343708,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Lodhashuli": {
+    "lat": 22.548445,
+    "lon": 86.951699,
+    "confidence": "medium",
+    "score": 97,
+    "source": "arcgis"
+  },
+  "Rajganj": {
+    "lat": 26.561598,
+    "lon": 88.516285,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Lakshanpur": {
+    "lat": 22.561877,
+    "lon": 87.047932,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Central Park": {
+    "lat": 22.587083,
+    "lon": 88.415951,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Satighat": {
+    "lat": 25.829518,
+    "lon": 88.033119,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "BK Paul": {
+    "lat": 22.595404,
+    "lon": 88.361013,
+    "confidence": "high",
+    "score": 98,
+    "source": "arcgis"
+  },
+  "Panshkura": {
+    "lat": 22.392592,
+    "lon": 87.742768,
+    "confidence": "medium",
+    "score": 97,
+    "source": "arcgis"
+  },
+  "Raigram": {
+    "lat": 22.691952,
+    "lon": 88.588386,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Nutangram": {
+    "lat": 23.396381,
+    "lon": 88.665512,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Raninagar": {
+    "lat": 23.073809,
+    "lon": 88.50327,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "M.G. Road": {
+    "lat": 27.020272,
+    "lon": 88.255389,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Tajpur": {
+    "lat": 22.819568,
+    "lon": 87.905182,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Chhatni": {
+    "lat": 23.101881,
+    "lon": 88.705541,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Sabrakon": {
+    "lat": 22.943935,
+    "lon": 87.253649,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Airport Gate 2": {
+    "lat": 26.684591,
+    "lon": 88.324597,
+    "confidence": "medium",
+    "score": 95,
+    "source": "arcgis"
+  },
+  "Shantipur": {
+    "lat": 22.86275,
+    "lon": 87.573651,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Nirol": {
+    "lat": 23.720404,
+    "lon": 88.029021,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Natun Rasta": {
+    "lat": 22.889088,
+    "lon": 88.397677,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Puratangram": {
+    "lat": 24.001583,
+    "lon": 87.622272,
+    "confidence": "medium",
+    "score": 94,
+    "source": "arcgis"
+  },
+  "Nazipur": {
+    "lat": 25.313438,
+    "lon": 88.799126,
+    "confidence": "medium",
+    "score": 97,
+    "source": "arcgis"
+  },
+  "Palashi": {
+    "lat": 25.486136,
+    "lon": 88.79397,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis"
+  },
+  "Jangipara": {
+    "lat": 22.769119,
+    "lon": 88.052296,
     "confidence": "high",
     "score": 100,
     "source": "arcgis"

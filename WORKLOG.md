@@ -3,7 +3,25 @@
 Permanent memory of all work done on this site. Read this before starting any new task.
 Newest entries first.
 
-## 2026-12-11 — Expansion Batch: 1,941 WB Stop Coordinates, Cross-Operator Enrichment, Rider Live Check-In, `/via/` Rich Overviews & CI Sync
+## 2026-12-11 — Docs Quality Merge (+303 Buses, 188 Return Upgrades, 2,088 WB Stops)
+- **What:**
+  - **Parsed & Audited 3 Shared Google Docs ([scripts/audit_and_extract_docs.py](scripts/audit_and_extract_docs.py), [scripts/merge_docs_quality.py](scripts/merge_docs_quality.py), `data-raw/docs_quality_extracted.json`):** Extracted and strictly deduplicated clean timetable records while filtering out stale `2013` / `2017–2019` blogs and scraper banner junk (`"Responsive Adv"`, `00:00`, `not listed` regs).
+  - **Dataset Expansion (`5,591 → 5,894` buses, `+303` added):**
+    - `147` Official Purba Bardhaman MV Section PDF routes (`2023–2026`, stop-level `UP` + `DOWN` timings, English-normalized).
+    - `98` Purulia village departures (`2022–2023` recent schedules).
+    - `50` Purba Medinipur official Haldia & Digha SBSTC depot trips (deduplicated ±10m against existing SBSTC).
+    - `4` Latest SBSTC news services (`Katakhali → Durgapur` Nov 2026, `Bankura → Karunamoyee Volvo 9400`, `Suri ↔ Umarpur` Nov 2025 ×2).
+    - `4` New registered directory buses (`Asansol → Digha` ×2, `Bankura → Chittaranjan`, `Kantakhali → Haldia`).
+    - Upgraded **`188` existing buses** with missing Return (`down_time`) timings, expanded **`36` buses** from doc tables + **`43` more** via [scripts/enrich_corridor_stops.py](scripts/enrich_corridor_stops.py).
+  - **Stop Coordinates & Site Rebuild ([scripts/geo/geocode_arcgis_stops.py](scripts/geo/geocode_arcgis_stops.py), [sw.js](sw.js)):** Mapped `+97` variants + `+93` ArcGIS rural stops (`total stop_coords = 2,092`, [stop-points.json](data/stop-points.json) expanded to **`2,088` active WB stops (`70,036` bytes)**). Rebuilt `app-index*.json`, `64` shards, `7,460` sitemap URLs, SEO route/operator/`via` pages (`12,078` HTML), and bumped [sw.js](sw.js) (`bj-shell-20261211e` / `bj-data-20261211e`).
+- **Verified:**
+  - `merge_docs_quality.py` second run: `0` across all metrics; `clean_stop_typos`: `0`; `clean_bus_ids`: `0`; deployable file walk: `12,282` (< 20k limit).
+  - `check_content.py`: `0 problem(s)`; `check_duplicate_titles.py`: `12,033` served pages (`0` dupes); `render_test.js`: `RENDER OK` (`9265 chars, 4 icon buttons`).
+  - `test_search_flow.js`: **`26 passed, 0 failed`** (`Loaded 5894 buses`, `SBSTC -> 654 results`, `Bankura -> 993`, `Kolaghat -> 793`).
+
+---
+
+## 2026-12-11 — Expansion Batch: 1,941 WB Stop Coordinates, Cross-Operator Enrichment, Rider Live Check-In, `/via/` Rich Overviews & CI Sync (`6fcd62ffe7`)
 - **What:**
   - **Rural/Highway Stop Geocoding (`1,145 → 1,941` WB stops) ([scripts/geo/geocode_arcgis_stops.py](scripts/geo/geocode_arcgis_stops.py), `data/stop_coords.json`, `data/stop-points.json`):** Mapped `286` stop-modifier variants offline and batch-geocoded top unmapped WB stops (`>= 4` buses) via ArcGIS (`+674` pins, `total stop_coords = 1,907`), filtered bad pins via [scripts/build_stop_points.py](scripts/build_stop_points.py), expanding `data/stop-points.json` to **`1,941` active WB stops (`64,863` bytes)** (covering `Mechogram`, `Fulkusma`, `Dewandighi`, `Nababhat`, `Kamalpur`, etc.).
   - **Unanimous Cross-Operator Enrichment & CI Workflow Sync ([scripts/enrich_corridor_stops.py](scripts/enrich_corridor_stops.py), [.github/workflows/auto-update.yml](.github/workflows/auto-update.yml), [.github/workflows/fill-missing-times.yml](.github/workflows/fill-missing-times.yml)):** Cross-filled `16` unanimous `<= 2`-stop cross-operator buses where `>= 6`-stop donors on `(origin, dest)` share `>= 60%` overlap (`0` on second run). Hooked `clean_stop_typos.py`, `clean_bus_ids.py`, `enrich_corridor_stops.py`, and `build_stop_points.py` into both scheduled workflows before page/index rebuilds.
