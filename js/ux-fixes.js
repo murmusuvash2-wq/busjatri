@@ -983,10 +983,14 @@
     compactShareRow();
     fixMapLink();
     compactBusPage();
+    var hasToolbar = !!document.querySelector('.bj-tt-tools');
     document.querySelectorAll('.section-title').forEach(function (t) {
       var x = t.textContent || '';
       if (x.indexOf('Bus Stand Departure Times') > -1 || x.indexOf('বাস স্ট্যান্ডের ছাড়ার সময়') > -1) t.remove();
     });
+    if (!hasToolbar) {
+      /* keep legacy fallback harmless when already rendered cleanly */
+    }
     document.querySelectorAll('.container .data-trust').forEach(function (dt) {
       var c = dt.closest('.container');
       if (c && c.lastElementChild !== dt) c.appendChild(dt);

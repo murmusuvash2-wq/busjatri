@@ -20,7 +20,7 @@ GROUPS = [
     ]),
     ("Company", [
         ("About Us",   "{p}about",          True),
-        ("Contact Us", "{p}contact",        True),
+        ("Contact & Feedback", "{p}contact", True),
         ("Credits",    "{p}about#credits",  True),
     ]),
     ("Legal", [
@@ -45,7 +45,7 @@ BN = {
     "Blog": "ব্লগ",
     "Bus Contribution": "বাস তথ্য যোগ করুন",
     "About Us": "আমাদের সম্পর্কে",
-    "Contact Us": "যোগাযোগ",
+    "Contact & Feedback": "যোগাযোগ ও মতামত",
     "Credits": "কৃতজ্ঞতা",
     "Privacy Policy": "গোপনীয়তা নীতি",
     "Disclaimer": "দাবিত্যাগ",

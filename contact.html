@@ -10,9 +10,9 @@
   <meta property="og:description" content="Contact BusJatri for bus timing corrections, new bus information, route suggestions, or general feedback.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://busjatri.in/contact">
-  <meta property="og:image" content="https://busjatri.in/og-image.png?v=87ab872c">
+  <meta property="og:image" content="https://busjatri.in/og-image.png?v=db311272">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://busjatri.in/og-image.png?v=87ab872c">
+  <meta name="twitter:image" content="https://busjatri.in/og-image.png?v=db311272">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=e0a6689c">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png?v=a091b1ab">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=8d4d9f07" />
@@ -21,8 +21,8 @@
   <link rel="canonical" href="https://busjatri.in/contact">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;0,900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Bengali:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;0,900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Bengali:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="css/style.css?v=9a76b24f">
-  <link rel="stylesheet" href="css/extras.css?v=fb9b36c8">
+  <link rel="stylesheet" href="css/style.css?v=67ae20fa">
+  <link rel="stylesheet" href="css/extras.css?v=811b0fac">
 <!-- Google tag (gtag.js) - GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L4E3D1YX9X"></script>
 <script>
@@ -73,35 +73,35 @@
   </div>
 </div>
 <main class="page-section">
-  <h1>Contact Us</h1>
-  <p class="page-sub">Questions, corrections or feedback? Send us a message.</p>
+  <h1><span class="label-en">Contact &amp; Feedback</span><span class="label-bn">যোগাযোগ ও মতামত</span></h1>
+  <p class="page-sub"><span class="label-en">Send bus updates, layout/speed suggestions, or general feedback directly — no email app needed.</span><span class="label-bn">বাসের সময় সংশোধন, ডিজাইন পরামর্শ বা যেকোনো মতামত সরাসরি পাঠান — ইমেইল অ্যাপ খোলার দরকার নেই।</span></p>
 
   <div id="contactSuccess" class="contact-form" style="display:none;background:var(--green-soft);border-color:var(--green);align-items:center;gap:8px">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:18px;height:18px;color:var(--green);flex-shrink:0"><path d="M20 6L9 17l-5-5"/></svg>
-    <p style="font-size:13px;color:var(--green);font-weight:600;margin:0">Thank you! Your email app will open with your message. Send it to busjatri@zohomail.in</p>
+    <p style="font-size:13.5px;color:var(--green);font-weight:600;margin:0"><span class="label-en">Thank you! Your feedback has been received by the BusJatri team.</span><span class="label-bn">ধন্যবাদ! আপনার মতামত BusJatri টিমের কাছে পৌঁছে গেছে।</span></p>
   </div>
 
-  <div class="contact-form">
+  <div class="contact-form" id="contactFormBox">
     <div class="form-row">
-      <div class="field"><label>Your Name</label><input type="text" id="cName" placeholder="Enter your name"></div>
-      <div class="field"><label>Your Email</label><input type="email" id="cEmail" placeholder="your@email.com"></div>
+      <div class="field"><label><span class="label-en">Your Name *</span><span class="label-bn">আপনার নাম *</span></label><input type="text" id="cName" placeholder="e.g. Suvash"></div>
+      <div class="field"><label><span class="label-en">Email or Phone (optional)</span><span class="label-bn">ইমেইল বা ফোন (ঐচ্ছিক)</span></label><input type="text" id="cEmail" placeholder="optional"></div>
     </div>
-    <div class="field"><label>Subject</label>
+    <div class="field"><label><span class="label-en">Topic</span><span class="label-bn">বিষয়</span></label>
       <select id="cSubject">
-        <option>Bus timing correction</option>
-        <option>New bus information</option>
-        <option>Route suggestion</option>
-        <option>Report missing data</option>
-        <option>General feedback</option>
-        <option>Partnership / Business</option>
+        <option value="Design / Layout feedback">Design / Layout feedback</option>
+        <option value="Bus timing correction">Bus timing correction</option>
+        <option value="New bus information">New bus information</option>
+        <option value="Route / Stop suggestion">Route / Stop suggestion</option>
+        <option value="Bug / Speed report">Bug / Speed report</option>
+        <option value="General feedback">General feedback</option>
       </select>
     </div>
-    <div class="field"><label>Message</label><textarea id="cMessage" placeholder="Write your message here..."></textarea></div>
-    <button class="submit-btn" onclick="sendContact()">Send Message</button>
+    <div class="field"><label><span class="label-en">Message *</span><span class="label-bn">বার্তা *</span></label><textarea id="cMessage" placeholder="Write your feedback, suggestion, or issue…"></textarea></div>
+    <button class="submit-btn" type="button" onclick="sendContact()"><span class="label-en">Send Feedback</span><span class="label-bn">মতামত পাঠান</span></button>
   </div>
 
   <div class="page-card">
-    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg>Direct Email</h3>
+    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg><span class="label-en">Direct Email</span><span class="label-bn">সরাসরি ইমেইল</span></h3>
     <div class="contact-info">
       <a href="mailto:busjatri@zohomail.in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg>busjatri@zohomail.in</a>
     </div>
@@ -115,7 +115,7 @@
         <span>Bus<strong>Jatri</strong></span>
       </div>
     </div>
-    <div class="footer-cols"><div class="fcol"><h4><span class="label-en">Explore</span><span class="label-bn">এক্সপ্লোর</span></h4><div class="fcol-links"><a href="bus-time-table/"><span class="label-en">All Bus Timetables</span><span class="label-bn">সব বাস টাইমটেবিল</span></a> <a href="via/"><span class="label-en">Bus Stops A–Z</span><span class="label-bn">সব বাস স্টপ</span></a> <a href="kolkata-city-routes"><span class="label-en">Kolkata City Routes</span><span class="label-bn">কলকাতা সিটি রুট</span></a> <a href="guides/"><span class="label-en">Travel Guides</span><span class="label-bn">ভ্রমণ গাইড</span></a> <a href="contribute"><span class="label-en">Bus Contribution</span><span class="label-bn">বাস তথ্য যোগ করুন</span></a></div></div><div class="fcol"><h4><span class="label-en">Company</span><span class="label-bn">কোম্পানি</span></h4><div class="fcol-links"><a href="about"><span class="label-en">About Us</span><span class="label-bn">আমাদের সম্পর্কে</span></a> <a href="contact"><span class="label-en">Contact Us</span><span class="label-bn">যোগাযোগ</span></a> <a href="about#credits"><span class="label-en">Credits</span><span class="label-bn">কৃতজ্ঞতা</span></a></div></div><div class="fcol"><h4><span class="label-en">Legal</span><span class="label-bn">আইনি তথ্য</span></h4><div class="fcol-links"><a href="privacy-policy"><span class="label-en">Privacy Policy</span><span class="label-bn">গোপনীয়তা নীতি</span></a> <a href="disclaimer"><span class="label-en">Disclaimer</span><span class="label-bn">দাবিত্যাগ</span></a> <a href="terms"><span class="label-en">Terms of Use</span><span class="label-bn">ব্যবহারের শর্তাবলী</span></a></div></div></div>
+    <div class="footer-cols"><div class="fcol"><h4><span class="label-en">Explore</span><span class="label-bn">এক্সপ্লোর</span></h4><div class="fcol-links"><a href="bus-time-table/"><span class="label-en">All Bus Timetables</span><span class="label-bn">সব বাস টাইমটেবিল</span></a> <a href="via/"><span class="label-en">Bus Stops A–Z</span><span class="label-bn">সব বাস স্টপ</span></a> <a href="kolkata-city-routes"><span class="label-en">Kolkata City Routes</span><span class="label-bn">কলকাতা সিটি রুট</span></a> <a href="guides/"><span class="label-en">Travel Guides</span><span class="label-bn">ভ্রমণ গাইড</span></a> <a href="contribute"><span class="label-en">Bus Contribution</span><span class="label-bn">বাস তথ্য যোগ করুন</span></a></div></div><div class="fcol"><h4><span class="label-en">Company</span><span class="label-bn">কোম্পানি</span></h4><div class="fcol-links"><a href="about"><span class="label-en">About Us</span><span class="label-bn">আমাদের সম্পর্কে</span></a> <a href="contact"><span class="label-en">Contact & Feedback</span><span class="label-bn">যোগাযোগ ও মতামত</span></a> <a href="about#credits"><span class="label-en">Credits</span><span class="label-bn">কৃতজ্ঞতা</span></a></div></div><div class="fcol"><h4><span class="label-en">Legal</span><span class="label-bn">আইনি তথ্য</span></h4><div class="fcol-links"><a href="privacy-policy"><span class="label-en">Privacy Policy</span><span class="label-bn">গোপনীয়তা নীতি</span></a> <a href="disclaimer"><span class="label-en">Disclaimer</span><span class="label-bn">দাবিত্যাগ</span></a> <a href="terms"><span class="label-en">Terms of Use</span><span class="label-bn">ব্যবহারের শর্তাবলী</span></a></div></div></div>
     <div class="footer-bottom">
       <p><strong>BusJatri</strong> — <span class="label-en">West Bengal Bus Timetable</span><span class="label-bn">পশ্চিমবঙ্গ বাস টাইমটেবিল</span><br>
       <span class="label-en">Not affiliated with any transport corporation</span><span class="label-bn">কোনও পরিবহন সংস্থার সঙ্গে অনুমোদিত সম্পর্ক নেই</span><br>
@@ -123,7 +123,7 @@
     </div>
   </div>
 </footer>
-<script src="js/extras.js?v=6ab58eaa"></script>
+<script src="js/extras.js?v=b6def1ae"></script>
 <script defer src="js/hdr.js?v=7d23deaf"></script>
 <script defer src="/js/cookie-consent.js?v=d1122f0b"></script>
 </body>

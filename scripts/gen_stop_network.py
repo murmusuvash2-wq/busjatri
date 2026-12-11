@@ -18,11 +18,19 @@ route links can be verified). Idempotent.
 import html
 import json
 import re
+import sys
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+try:
+    from scripts.content.route_content import bn_place, bn_num
+except Exception:
+    def bn_place(x): return str(x or "")
+    def bn_num(x): return str(x)
 MIN_BUSES = 2
 MAX_ROWS = 1000
 MAX_CHIPS = 80
@@ -340,10 +348,13 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
     )
     window_en = f"operating between {first[1]} and {last[1]}" if (first and last) else "running on local frequency or unscheduled slots"
     dest_en = f" Direct connections from {stop} reach {', '.join(top_dest_list)}." if top_dest_list else ""
+    bn_stop = bn_place(stop)
+    bn_routes_cnt = bn_num(len(routes))
+    bn_buses_cnt = bn_num(n_buses)
     overview_html = (
         f'<section class="seo-section">'
-        f'<div class="note"><span class="label-en"><strong>About {esc(stop)} bus stop:</strong> {esc(stop)} is served by {n_buses} listed bus services ({op_mix_en}) across {len(routes)} routes, {window_en}.{esc(dest_en)} Boarding times above show both outbound and return schedules where available.</span>'
-        f'<span class="label-bn"><strong>{esc(stop)} বাস স্টপ তথ্য:</strong> এই স্টপেজে {len(routes)}টি রুটে মোট {n_buses}টি বাস চলাচল করে। যাত্রার আগে বোর্ডের সময় ও রুটের দিক যাচাই করুন।</span></div>'
+        f'<div class="note"><span class="label-en"><strong>About {esc(stop)} bus stop:</strong> {esc(stop)} is served by {n_buses} listed bus services ({op_mix_en}) across {len(routes)} routes, {window_en}.{esc(dest_en)} Boarding times below show both outbound and return schedules where available.</span>'
+        f'<span class="label-bn"><strong>{esc(bn_stop)} বাস স্টপ তথ্য:</strong> এই স্টপেজে {bn_routes_cnt}টি রুটে মোট {bn_buses_cnt}টি বাস চলাচল করে। যাত্রার আগে বোর্ডের সময় ও রুটের দিক যাচাই করুন।</span></div>'
         f'</section>'
     )
 
@@ -354,8 +365,8 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
         {"@type": "ListItem", "position": 3, "name": stop}
     ]})
 
-    title = f"Buses via {stop} — Timings at {stop} | BusJatri"
-    desc = (f"All buses passing through {stop} — {n_buses} bus services with timings at {stop}, "
+    title = f"Buses via {stop} · Timings at {stop} | BusJatri"
+    desc = (f"All buses passing through {stop}: {n_buses} bus services with timings at {stop}, "
             f"routes and destinations across West Bengal. Bus timetable on BusJatri.")
     s = f"""<!DOCTYPE html>
 <html lang="en">
@@ -391,23 +402,23 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
 <div class="crumbs"><a href="../">Home</a> › <a href="./">Stops</a> › <span>Buses via {esc(stop)}</span></div>
 <div class="seo-hero">
   <h1>Buses via <span class="arr">→</span> {esc(stop)}</h1>
-  <p class="bn-sub"><span class="label-en">All buses passing through {esc(stop)}</span><span class="label-bn">{esc(stop)} স্টপেজ হয়ে যাওয়া সব বাসের সময়সূচী</span></p>
+  <p class="bn-sub"><span class="label-en">All buses passing through {esc(stop)}</span><span class="label-bn">{esc(bn_stop)} স্টপেজ হয়ে যাওয়া সব বাসের সময়সূচী</span></p>
   {TRUST}<div class="stat-chips">
     <span class="schip">🚘 {n_buses} buses</span>
     {first_last_chips}
     <span class="schip">📍 {len(dests)} destinations</span>
   </div>
 </div>
+{overview_html}
 <section class="seo-section">
-  <h3 class="section-title">Departures at {esc(stop)}</h3>
+  <h2 class="section-title">Departures at {esc(stop)}</h2>
   {board}
   {more_note}
 </section>
 <section class="seo-section">
-  <h3 class="section-title">Routes via {esc(stop)}</h3>
+  <h2 class="section-title">Routes via {esc(stop)}</h2>
   <div class="chip-row hscroll">{''.join(chips)}</div>
 </section>
-{overview_html}
 <section class="seo-section">
   <a class="rel-chip" href="./">📚 Browse all stops A–Z</a>
 </section>

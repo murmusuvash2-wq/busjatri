@@ -1,157 +1,177 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>BusJatri Admin — Management Panel</title>
+<meta name="color-scheme" content="dark light">
+<title>BusJatri Admin — Operations Console</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=e0a6689c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0a0e1a; --bg2:#0d1222; --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.07);
-  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
-  --text:#e8edf7; --muted:#8b94a8; --muted2:#5d6577;
-  --acc:#6366f1; --acc2:#22d3ee; --grad:linear-gradient(135deg,#6366f1,#22d3ee);
-  --ok:#34d399; --warn:#fbbf24; --bad:#f87171;
-  --r:14px; --shadow:0 8px 32px rgba(0,0,0,.45);
+  --bg:#0e121b; --bg2:#141a26; --panel:#171e2c; --panel2:#1f283a;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.17);
+  --text:#edf1f7; --muted:#9aa5ba; --muted2:#6d7890;
+  --acc:#d98c2b; --acc-btn:#b8741e; --acc-soft:rgba(217,140,43,.16); --acc-ink:#f6c87a;
+  --ok:#34d399; --warn:#fbbf24; --bad:#f87171; --info:#60a5fa;
+  --r:14px; --shadow:0 12px 34px -10px rgba(0,0,0,.55);
+  --font-body:'IBM Plex Sans',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+body[data-theme="light"]{
+  --bg:#f5f1e8; --bg2:#ebe4d6; --panel:#fffdf8; --panel2:#f3ede0;
+  --line:rgba(33,28,22,.11); --line2:rgba(33,28,22,.22);
+  --text:#1e1a14; --muted:#5e5648; --muted2:#857b6a;
+  --acc:#b8791f; --acc-btn:#965d0f; --acc-soft:rgba(184,121,31,.14); --acc-ink:#6b4610;
+  --ok:#15803d; --warn:#b45309; --bad:#b91c1c; --info:#1d4ed8;
+  --shadow:0 10px 28px -10px rgba(33,28,22,.16);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%}
-body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::before{content:'';position:fixed;inset:0;background:
- radial-gradient(900px 500px at 85% -10%,rgba(99,102,241,.16),transparent 60%),
- radial-gradient(700px 500px at -10% 110%,rgba(34,211,238,.10),transparent 60%);pointer-events:none;z-index:0}
-a{color:var(--acc2);text-decoration:none}
-.mono{font-family:'JetBrains Mono',monospace}
+html,body{min-height:100%}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip;line-height:1.5}
+a{color:var(--acc-ink);text-decoration:none}
+a:hover{text-decoration:underline}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
 /* ---------- LOGIN ---------- */
-#login{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:50;background:var(--bg)}
-.login-card{width:min(420px,92vw);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:40px 36px;backdrop-filter:blur(20px);box-shadow:var(--shadow);position:relative;z-index:1}
-.login-logo{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:6px}
-.logo-mark{width:44px;height:44px;border-radius:12px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#fff;box-shadow:0 6px 18px rgba(99,102,241,.45)}
+#login{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:60;background:var(--bg);padding:16px}
+.login-card{width:min(430px,100%);background:var(--panel);border:1px solid var(--line2);border-radius:18px;padding:34px 28px;box-shadow:var(--shadow)}
+.login-logo{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:8px}
+.logo-mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#b8791f,#8f2f24);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fffcf4;flex:none}
 .login-card h1{font-size:20px;font-weight:700;text-align:center}
-.login-card p.sub{color:var(--muted);font-size:13px;text-align:center;margin:6px 0 26px}
-.login-card label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:14px 0 7px;letter-spacing:.04em;text-transform:uppercase}
-input,textarea,select{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line2);border-radius:10px;color:var(--text);font-family:inherit;font-size:14px;padding:11px 13px;outline:none;transition:border .15s,box-shadow .15s}
-input:focus,textarea:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(99,102,241,.18)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:10px;padding:11px 18px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:transform .12s,opacity .15s,background .15s}
+.login-card p.sub{color:var(--muted);font-size:13px;text-align:center;margin:4px 0 22px}
+.login-card label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin:14px 0 6px;letter-spacing:.05em;text-transform:uppercase}
+
+input,textarea,select{width:100%;background:var(--bg2);border:1px solid var(--line2);border-radius:10px;color:var(--text);font-family:inherit;font-size:14px;padding:10px 12px;outline:none;transition:border-color .15s,box-shadow .15s;min-height:42px}
+input:focus,textarea:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:none;border-radius:10px;padding:10px 16px;min-height:40px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:opacity .15s,filter .15s,background-color .15s,transform .1s;white-space:nowrap}
 .btn:active{transform:scale(.98)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.btn-primary{background:var(--grad);color:#fff;box-shadow:0 6px 20px rgba(99,102,241,.35)}
-.btn-primary:hover{filter:brightness(1.08)}
+.btn-primary{background:var(--acc-btn);color:#fffcf4}
+.btn-primary:hover{filter:brightness(1.09)}
 .btn-ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line2)}
-.btn-ghost:hover{background:rgba(255,255,255,.12)}
-.btn-danger{background:rgba(248,113,113,.14);color:var(--bad);border:1px solid rgba(248,113,113,.35)}
-.btn-sm{padding:7px 12px;font-size:12.5px;border-radius:8px}
+.btn-ghost:hover{border-color:var(--acc);color:var(--acc-ink)}
+.btn-danger{background:rgba(248,113,113,.13);color:var(--bad);border:1px solid rgba(248,113,113,.35)}
+.btn-danger:hover{background:rgba(248,113,113,.22)}
+.btn-sm{padding:6px 11px;min-height:33px;font-size:12.5px;border-radius:8px}
 .w100{width:100%}
-.hint{font-size:12px;color:var(--muted2);margin-top:8px;line-height:1.5}
-.err-box{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.35);color:var(--bad);font-size:13px;border-radius:10px;padding:10px 13px;margin-top:14px;display:none}
+.hint{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.55}
+.err-box{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.35);color:var(--bad);font-size:13px;border-radius:10px;padding:10px 12px;margin-top:12px;display:none}
 
 /* ---------- SHELL ---------- */
-#app{display:none;min-height:100vh;position:relative;z-index:1}
-.shell{display:grid;grid-template-columns:242px 1fr;min-height:100vh}
-@media(max-width:860px){.shell{grid-template-columns:1fr}.sidebar{position:fixed;left:-280px;transition:left .25s;z-index:40}.sidebar.open{left:0}.main{margin-left:0}}
-.sidebar{background:rgba(10,14,26,.92);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:4px;backdrop-filter:blur(16px)}
-.brand{display:flex;align-items:center;gap:10px;padding:6px 10px 20px;font-weight:800;font-size:17px}
-.brand small{display:block;font-size:10px;font-weight:500;color:var(--muted2);letter-spacing:.12em}
-.nav-item{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:10px;color:var(--muted);font-size:13.5px;font-weight:600;cursor:pointer;transition:all .15s;border:1px solid transparent}
+#app{display:none;min-height:100vh}
+.shell{display:grid;grid-template-columns:246px minmax(0,1fr);min-height:100vh}
+.sidebar{background:var(--panel);border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:3px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 10px 16px;font-weight:800;font-size:16px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.brand small{display:block;font-size:10px;font-weight:600;color:var(--muted2);letter-spacing:.1em}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--muted);font-size:13.5px;font-weight:600;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s;border:1px solid transparent;background:none;text-align:left;width:100%;font-family:inherit}
 .nav-item svg{width:17px;height:17px;flex:none;opacity:.85}
-.nav-item:hover{color:var(--text);background:var(--panel)}
-.nav-item.active{color:#fff;background:linear-gradient(135deg,rgba(99,102,241,.22),rgba(34,211,238,.13));border-color:rgba(99,102,241,.35)}
-.nav-sep{margin:14px 8px 8px;font-size:10px;letter-spacing:.14em;color:var(--muted2);text-transform:uppercase}
+.nav-item:hover{color:var(--text);background:var(--panel2)}
+.nav-item.active{color:var(--acc-ink);background:var(--acc-soft);border-color:rgba(217,140,43,.35)}
+.nav-sep{margin:12px 10px 6px;font-size:10.5px;letter-spacing:.12em;color:var(--muted2);text-transform:uppercase;font-weight:700}
 .sidebar .spacer{flex:1}
-.side-user{display:flex;align-items:center;gap:10px;padding:10px;border-top:1px solid var(--line);margin-top:10px}
-.avatar{width:34px;height:34px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff}
+.side-user{display:flex;align-items:center;gap:10px;padding:10px;border-top:1px solid var(--line);margin-top:8px}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#b8791f,#8f2f24);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;flex:none}
 .side-user .nm{font-size:13px;font-weight:600;line-height:1.2}
-.side-user .rl{font-size:11px;color:var(--muted2)}
+.side-user .rl{font-size:11px;color:var(--muted2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:155px}
+.side-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:35}
+.side-backdrop.show{display:block}
+@media(max-width:860px){
+  .shell{grid-template-columns:1fr}
+  .sidebar{position:fixed;left:-270px;top:0;bottom:0;width:256px;transition:left .22s ease;z-index:45;box-shadow:var(--shadow)}
+  .sidebar.open{left:0}
+}
+
 .main{display:flex;flex-direction:column;min-width:0}
-.topbar{display:flex;align-items:center;gap:14px;padding:16px 28px;border-bottom:1px solid var(--line);background:rgba(10,14,26,.6);backdrop-filter:blur(14px);position:sticky;top:0;z-index:20}
-.topbar h2{font-size:17px;font-weight:700}
-.topbar .crumb{font-size:12px;color:var(--muted2)}
-.burger{display:none;background:none;border:1px solid var(--line2);border-radius:8px;color:var(--text);font-size:18px;padding:6px 11px;cursor:pointer}
-@media(max-width:860px){.burger{display:block}}
-.content{padding:28px;max-width:1100px;width:100%}
+.topbar{display:flex;align-items:center;gap:12px;padding:14px 24px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:20}
+.topbar h2{font-size:17px;font-weight:700;line-height:1.2}
+.topbar .crumb{font-size:11.5px;color:var(--muted2)}
+.burger{display:none;background:var(--panel2);border:1px solid var(--line2);border-radius:9px;color:var(--text);font-size:18px;width:38px;height:38px;align-items:center;justify-content:center;cursor:pointer}
+@media(max-width:860px){.burger{display:inline-flex}.topbar{padding:12px 16px}}
+.content{padding:24px;max-width:1160px;width:100%}
+@media(max-width:640px){.content{padding:16px 14px}}
 
 /* ---------- CARDS / STATS ---------- */
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;backdrop-filter:blur(10px)}
-.card h3{font-size:15px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:26px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;position:relative;overflow:hidden}
-.stat::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);opacity:.7}
-.stat .lbl{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.stat .val{font-size:30px;font-weight:800;margin-top:6px;font-family:'JetBrains Mono',monospace}
-.stat .sub{font-size:12px;color:var(--muted2);margin-top:3px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.card h3{font-size:15px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-bottom:20px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.stat .lbl{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.stat .val{font-size:26px;font-weight:800;margin-top:5px;font-family:var(--font-mono);color:var(--acc-ink)}
+.stat .sub{font-size:11.5px;color:var(--muted2);margin-top:2px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:900px){.grid2{grid-template-columns:1fr}}
 
-/* ---------- SEARCH / TABLES ---------- */
-.searchbar{display:flex;gap:10px;margin-bottom:16px}
-.searchbar input{flex:1}
+/* ---------- TABLES / PILLS ---------- */
+.searchbar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.searchbar input{flex:1;min-width:200px}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
-th{text-align:left;padding:10px 12px;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted2);border-bottom:1px solid var(--line2)}
-td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
-tr.rowlink{cursor:pointer;transition:background .12s}
+th{text-align:left;padding:10px 12px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted2);border-bottom:1px solid var(--line2);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.rowlink{cursor:pointer;transition:background-color .12s}
 tr.rowlink:hover{background:var(--panel2)}
-.tag{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:600;background:rgba(99,102,241,.16);color:#a5b4fc;border:1px solid rgba(99,102,241,.3)}
-.tag.g{background:rgba(52,211,153,.12);color:var(--ok);border-color:rgba(52,211,153,.3)}
-.dirty{background:rgba(251,191,36,.07)}
-.dirty input{border-color:rgba(251,191,36,.55)}
-input.tcell{font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:7px 9px;text-align:center}
-.bus-head{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-bottom:18px;padding:18px;border-radius:var(--r);background:linear-gradient(135deg,rgba(99,102,241,.13),rgba(34,211,238,.07));border:1px solid var(--line2)}
-.bus-head .bn{font-size:19px;font-weight:800}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:var(--acc-soft);color:var(--acc-ink);border:1px solid rgba(217,140,43,.3);white-space:nowrap}
+.tag.g{background:rgba(52,211,153,.13);color:var(--ok);border-color:rgba(52,211,153,.35)}
+.tag.o{background:rgba(251,191,36,.15);color:var(--warn);border-color:rgba(251,191,36,.4)}
+.tag.r{background:rgba(248,113,113,.14);color:var(--bad);border-color:rgba(248,113,113,.38)}
+.tag.b{background:rgba(96,165,250,.15);color:var(--info);border-color:rgba(96,165,250,.38)}
+.dirty{background:rgba(251,191,36,.08)}
+.dirty input{border-color:var(--warn)}
+input.tcell{font-family:var(--font-mono);font-size:12.5px;padding:6px 8px;min-height:34px;text-align:center}
+.bus-head{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:16px;padding:16px;border-radius:12px;background:var(--panel2);border:1px solid var(--line2)}
+.bus-head .bn{font-size:18px;font-weight:800}
 .bus-head .meta{font-size:12.5px;color:var(--muted)}
-.empty{padding:40px;text-align:center;color:var(--muted2);font-size:13.5px}
-.scrollbox{max-height:430px;overflow:auto;border-radius:12px;border:1px solid var(--line)}
+.empty{padding:36px 20px;text-align:center;color:var(--muted2);font-size:13.5px}
+.scrollbox{max-height:460px;overflow:auto;border-radius:12px;border:1px solid var(--line);overscroll-behavior:contain}
 .scrollbox table{margin:0}
-.scrollbox thead th{position:sticky;top:0;background:#101628;z-index:2}
+.scrollbox thead th{position:sticky;top:0;background:var(--panel2);z-index:2}
 
-/* ---------- EDITOR ---------- */
-.field{margin-bottom:14px}
-.field label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px;letter-spacing:.03em}
-textarea.code{font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.6;min-height:340px;resize:vertical}
-.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-
-/* ---------- BLOG ---------- */
+/* ---------- EDITOR / FORMS ---------- */
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:5px}
+textarea.code{font-family:var(--font-mono);font-size:12.5px;line-height:1.55;min-height:300px;resize:vertical}
+.actions{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.subtabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.chipbtn{border:1px solid var(--line2);background:var(--panel2);color:var(--muted);border-radius:999px;padding:6px 13px;font:600 12.5px var(--font-body);cursor:pointer;min-height:34px}
+.chipbtn.active{background:var(--acc-soft);color:var(--acc-ink);border-color:var(--acc)}
 .post-row td .pt{font-weight:600}
 .post-row td .pe{color:var(--muted2);font-size:12px;margin-top:2px}
+details.adv-panel{border:1px solid var(--line2);border-radius:12px;padding:14px 16px;margin-top:16px;background:var(--bg2)}
+details.adv-panel summary{cursor:pointer;font-weight:700;font-size:13.5px;color:var(--acc-ink);user-select:none}
 
 /* ---------- TOAST / MODAL ---------- */
-#toasts{position:fixed;bottom:22px;right:22px;z-index:100;display:flex;flex-direction:column;gap:10px}
-.toast{background:#111830;border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:12px;padding:13px 18px;font-size:13.5px;box-shadow:var(--shadow);min-width:260px;animation:tin .25s ease}
+#toasts{position:fixed;bottom:20px;right:20px;z-index:100;display:flex;flex-direction:column;gap:9px;max-width:min(360px,90vw)}
+.toast{background:var(--panel);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:12px;padding:12px 16px;font-size:13.5px;box-shadow:var(--shadow);animation:tin .2s ease}
 .toast.ok{border-left-color:var(--ok)} .toast.err{border-left-color:var(--bad)}
 @keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-#modal{position:fixed;inset:0;background:rgba(5,8,16,.72);backdrop-filter:blur(4px);z-index:90;display:none;align-items:center;justify-content:center}
+#modal{position:fixed;inset:0;background:rgba(5,8,16,.72);backdrop-filter:blur(4px);z-index:90;display:none;align-items:center;justify-content:center;padding:16px;overscroll-behavior:contain}
 #modal.show{display:flex}
-.modal-card{width:min(440px,92vw);background:#0f1526;border:1px solid var(--line2);border-radius:16px;padding:26px;box-shadow:var(--shadow)}
+.modal-card{width:min(450px,100%);background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:24px;box-shadow:var(--shadow)}
 .modal-card h3{font-size:16px;margin-bottom:8px}
-.modal-card p{color:var(--muted);font-size:13.5px;line-height:1.55;margin-bottom:20px}
-.spin{width:15px;height:15px;border:2px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;display:inline-block;vertical-align:-3px}
+.modal-card p{color:var(--muted);font-size:13.5px;line-height:1.55;margin-bottom:18px}
+.spin{width:14px;height:14px;border:2px solid rgba(255,255,255,.28);border-top-color:#fff;border-radius:50%;animation:sp .65s linear infinite;display:inline-block}
 @keyframes sp{to{transform:rotate(360deg)}}
-.kbd{font-family:'JetBrains Mono',monospace;font-size:11.5px;background:rgba(255,255,255,.08);border:1px solid var(--line2);border-radius:6px;padding:2px 7px}
-.iconbtn{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;color:var(--text);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;transition:background .15s}
-.iconbtn:hover{background:rgba(127,140,180,.25)}
-
-/* ---------- LIGHT THEME ---------- */
-body[data-theme="light"]{--bg:#eef1f8;--bg2:#e4e9f4;--panel:rgba(255,255,255,.8);--panel2:rgba(30,41,66,.06);
-  --line:rgba(30,41,66,.12);--line2:rgba(30,41,66,.22);--text:#1c2434;--muted:#5b6577;--muted2:#8a92a5;
-  --shadow:0 8px 32px rgba(40,55,100,.14)}
-body[data-theme="light"]::before{background:
- radial-gradient(900px 500px at 85% -10%,rgba(99,102,241,.09),transparent 60%),
- radial-gradient(700px 500px at -10% 110%,rgba(34,211,238,.07),transparent 60%)}
-body[data-theme="light"] input,body[data-theme="light"] textarea,body[data-theme="light"] select{background:rgba(255,255,255,.9)}
-body[data-theme="light"] .sidebar{background:rgba(255,255,255,.94);border-color:rgba(30,41,66,.12)}
-body[data-theme="light"] .topbar{background:rgba(255,255,255,.75)}
-body[data-theme="light"] .scrollbox thead th{background:#e6ebf7}
-body[data-theme="light"] .toast{background:#ffffff;color:#1c2434}
-body[data-theme="light"] .modal-card{background:#ffffff}
-body[data-theme="light"] .nav-item.active{color:#3730a3}
-body[data-theme="light"] .kbd{background:rgba(30,41,66,.07)}
+.kbd{font-family:var(--font-mono);font-size:11.5px;background:var(--panel2);border:1px solid var(--line2);border-radius:6px;padding:2px 6px}
+.iconbtn{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;color:var(--text);width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px}
+.iconbtn:hover{border-color:var(--acc)}
 </style>
-<script defer src="js/lang.js?v=aa56435f"></script>
-<script>(function(){try{var t=localStorage.getItem("bj-theme")||localStorage.getItem("seo-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
-<meta property="og:image" content="https://busjatri.in/og-image.png?v=87ab872c">
+<!-- Google tag (gtag.js) - GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L4E3D1YX9X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  try{
+    var _c=localStorage.getItem('bj-consent');
+    gtag('consent','default',{analytics_storage:_c==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    if(_c==='rejected')window['ga-disable-G-L4E3D1YX9X']=true;
+  }catch(e){}
+  gtag('js', new Date());
+  gtag('config', 'G-L4E3D1YX9X');
+</script>
 </head>
 <body>
 
@@ -160,43 +180,47 @@ body[data-theme="light"] .kbd{background:rgba(30,41,66,.07)}
   <div class="login-card">
     <div class="login-logo"><div class="logo-mark">B</div></div>
     <h1>BusJatri Admin</h1>
-    <p class="sub">Management panel — bus times & blog</p>
-    <label>GitHub Access Token</label>
-    <input id="tok" type="password" placeholder="github_pat_… (fine-grained, Contents: Read & Write)" autocomplete="off">
-    <label>Repository</label>
-    <input id="repo" value="murmusuvash2-wq/busjatri" spellcheck="false">
+    <p class="sub">Operations panel — timetables, queues, feedback &amp; guides</p>
+    <label for="tok">GitHub Access Token</label>
+    <input id="tok" type="password" placeholder="github_pat_… (Contents: Read & Write)" autocomplete="off" spellcheck="false">
+    <label for="repo">Repository</label>
+    <input id="repo" value="murmusuvash2-wq/busjatri" spellcheck="false" autocomplete="off">
     <div class="err-box" id="loginErr"></div>
-    <button class="btn btn-primary w100" id="loginBtn" style="margin-top:20px">Connect</button>
-    <div class="hint">Token sirf is browser mein save hota hai (localStorage), kahin upload nahi hota.<br>
-    Banane ke liye: GitHub → Settings → Developer settings → Fine-grained tokens → Repository access: <span class="kbd">busjatri</span>, permission: <b>Contents: Read & Write</b> (+ Actions: Write, agar rebuild button chahiye).</div>
+    <button class="btn btn-primary w100" id="loginBtn" style="margin-top:18px" type="button">Connect</button>
+    <div class="hint">Token sirf is browser ke <span class="kbd">localStorage</span> me save hota hai. Fine-grained token me <span class="kbd">Contents: Read &amp; Write</span> aur <span class="kbd">Actions: Read &amp; Write</span> (rebuild ke liye) permission rakhein.</div>
   </div>
 </div>
 
 <!-- ================= APP ================= -->
 <div id="app">
+ <div class="side-backdrop" id="sideBackdrop"></div>
  <div class="shell">
-  <aside class="sidebar" id="sidebar">
-    <div class="brand"><div class="logo-mark" style="width:34px;height:34px;font-size:15px">B</div><div>BusJatri<small>ADMIN PANEL</small></div></div>
-    <div class="nav-item active" data-view="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</div>
-    <div class="nav-sep">Manage</div>
-    <div class="nav-item" data-view="buses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="10" rx="2"/><path d="M16 9h3l2 3v4h-5z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg>Bus Times</div>
-    <div class="nav-item" data-view="blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h13l3 3v13H4z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg>Blog</div>
-    <div class="nav-item" data-view="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Time Updates <span class="tag g" id="repBadge" style="display:none;margin-left:auto">0</span></div>
-    <div class="nav-item" data-view="issues"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Issues <span class="tag o" id="issBadge" style="display:none;margin-left:auto">0</span></div>
-    <div class="nav-item" data-view="newbuses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9v6M14 9v6"/></svg>New Buses <span class="tag g" id="busBadge" style="display:none;margin-left:auto">0</span></div>
-    <div class="nav-sep">System</div>
-    <div class="nav-item" data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12a7 7 0 0 0 .1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6A7 7 0 0 0 19 12z"/></svg>Settings</div>
+  <aside class="sidebar" id="sidebar" aria-label="Admin Navigation">
+    <div class="brand"><div class="logo-mark" style="width:32px;height:32px;font-size:15px">B</div><div>BusJatri<small>ADMIN CONSOLE</small></div></div>
+    <button type="button" class="nav-item active" data-view="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</button>
+    <div class="nav-sep">Timetable Data</div>
+    <button type="button" class="nav-item" data-view="buses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="14" height="10" rx="2"/><path d="M17 9h2.5L21 12v4h-4"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg>Search &amp; Edit Bus</button>
+    <button type="button" class="nav-item" data-view="gaps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M9 15h6M9 11h6"/></svg>Missing Data Queue <span class="tag o" id="gapBadge" style="display:none;margin-left:auto">0</span></button>
+    <div class="nav-sep">Community Queues</div>
+    <button type="button" class="nav-item" data-view="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Time Updates <span class="tag g" id="repBadge" style="display:none;margin-left:auto">0</span></button>
+    <button type="button" class="nav-item" data-view="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>User Feedback <span class="tag b" id="fbBadge" style="display:none;margin-left:auto">0</span></button>
+    <button type="button" class="nav-item" data-view="issues"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Issues &amp; Stops <span class="tag o" id="issBadge" style="display:none;margin-left:auto">0</span></button>
+    <button type="button" class="nav-item" data-view="newbuses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 8v8M8 12h8"/></svg>New Buses <span class="tag g" id="busBadge" style="display:none;margin-left:auto">0</span></button>
+    <div class="nav-sep">Site &amp; System</div>
+    <button type="button" class="nav-item" data-view="guides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h13l3 3v13H4z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg>Guides Manager</button>
+    <button type="button" class="nav-item" data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12a7 7 0 0 0 .1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6A7 7 0 0 0 19 12z"/></svg>Settings</button>
     <div class="spacer"></div>
     <div class="side-user"><div class="avatar" id="avatar">?</div><div><div class="nm" id="uname">…</div><div class="rl" id="urepo">…</div></div></div>
-    <div class="nav-item" id="logout" style="color:var(--bad)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>Logout</div>
+    <button type="button" class="nav-item" id="logout" style="color:var(--bad)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>Logout</button>
   </aside>
 
   <div class="main">
     <div class="topbar">
-      <button class="burger" id="burger">☰</button>
-      <div><div class="crumb" id="crumb">BusJatri Admin</div><h2 id="viewTitle">Dashboard</h2></div>
+      <button type="button" class="burger" id="burger" aria-label="Toggle menu">☰</button>
+      <div><div class="crumb" id="crumb">BusJatri / overview</div><h2 id="viewTitle">Dashboard</h2></div>
       <div style="flex:1"></div>
-      <button class="iconbtn" id="themeBtn" title="Dark / Light toggle">☀️</button>
+      <a class="btn btn-ghost btn-sm" href="/" target="_blank" rel="noopener">Site ↗</a>
+      <button type="button" class="iconbtn" id="themeBtn" title="Toggle Dark / Light" aria-label="Toggle theme">☀️</button>
       <span class="tag g" id="connTag" style="display:none">● Live</span>
     </div>
 
@@ -205,24 +229,25 @@ body[data-theme="light"] .kbd{background:rgba(30,41,66,.07)}
       <section id="view-dash" class="view">
         <div class="stats">
           <div class="stat"><div class="lbl">Total Buses</div><div class="val" id="stBuses">—</div><div class="sub">data/app-index.json</div></div>
+          <div class="stat"><div class="lbl">Need Data</div><div class="val" id="stGaps">—</div><div class="sub">missing dep time</div></div>
           <div class="stat"><div class="lbl">Time Overrides</div><div class="val" id="stOvr">—</div><div class="sub">data/time-overrides.json</div></div>
-          <div class="stat"><div class="lbl">Blog Posts</div><div class="val" id="stBlog">—</div><div class="sub">data/blog-manifest.json</div></div>
-          <div class="stat"><div class="lbl">Time Updates</div><div class="val" id="stReports">—</div><div class="sub">pending user times</div></div>
-          <div class="stat"><div class="lbl">Issue Reports</div><div class="val" id="stIssues">—</div><div class="sub">bus-stopped / route</div></div>
-          <div class="stat"><div class="lbl">New Buses</div><div class="val" id="stBusesNew">—</div><div class="sub">contributions pending</div></div>
-          <div class="stat"><div class="lbl">Repo</div><div class="val" style="font-size:15px;line-height:1.7;margin-top:10px" id="stRepo">—</div><div class="sub">github.com</div></div>
+          <div class="stat"><div class="lbl">Guides</div><div class="val" id="stBlog">—</div><div class="sub">/guides/*.html</div></div>
+          <div class="stat"><div class="lbl">Time Updates</div><div class="val" id="stReports">—</div><div class="sub">pending approvals</div></div>
+          <div class="stat"><div class="lbl">User Feedback</div><div class="val" id="stFeedback">—</div><div class="sub">ratings &amp; notes</div></div>
+          <div class="stat"><div class="lbl">Issues &amp; Stops</div><div class="val" id="stIssues">—</div><div class="sub">reports &amp; check-ins</div></div>
+          <div class="stat"><div class="lbl">New Buses</div><div class="val" id="stBusesNew">—</div><div class="sub">pending submissions</div></div>
         </div>
         <div class="grid2">
           <div class="card"><h3>⏱ Recent Time Overrides</h3><div id="ovrList" class="empty">Loading…</div></div>
           <div class="card"><h3>⚡ Quick Actions</h3>
-            <div style="display:flex;flex-direction:column;gap:10px">
-              <button class="btn btn-primary" onclick="go('buses')">Fix a Bus Time</button>
-              <button class="btn btn-ghost" onclick="go('blog')">Write a Blog Post</button>
-              <button class="btn btn-ghost" onclick="go('reports')">Time Updates</button>
-              <button class="btn btn-ghost" onclick="go('issues')">Issue Reports</button>
-              <button class="btn btn-ghost" onclick="go('newbuses')">New Buses</button>
-              <button class="btn btn-ghost" id="rebuildBtn">↻ Rebuild & Publish Site</button>
-              <div class="hint">Rebuild workflow SEO pages + app data regenerate karta hai. Sirf zaroorat pe chalayein — normally runtime overrides turant live hote hain.</div>
+            <div style="display:flex;flex-direction:column;gap:9px">
+              <button type="button" class="btn btn-primary" onclick="go('buses')">Search &amp; Edit a Bus</button>
+              <button type="button" class="btn btn-ghost" onclick="go('gaps')">Fill Missing Times / Reg No</button>
+              <button type="button" class="btn btn-ghost" onclick="go('feedback')">Read User Feedback</button>
+              <button type="button" class="btn btn-ghost" onclick="go('reports')">Review Time Updates</button>
+              <button type="button" class="btn btn-ghost" onclick="go('guides')">Edit Travel Guides</button>
+              <button type="button" class="btn btn-ghost" id="rebuildBtn">↻ Rebuild &amp; Publish Site</button>
+              <div class="hint">Time Overrides site par turant apply hote hain. Nayi bus, dead-bus removal, ya stop edits ke liye <b>Rebuild &amp; Publish Site</b> workflow chalta hai (2–4 min).</div>
             </div>
           </div>
         </div>
@@ -231,29 +256,62 @@ body[data-theme="light"] .kbd{background:rgba(30,41,66,.07)}
       <!-- BUS TIMES -->
       <section id="view-buses" class="view" style="display:none">
         <div class="card" id="busSearchCard">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-            <h3 style="margin:0">🔍 Search Bus</h3>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+            <h3 style="margin:0">🔍 Search Bus (Name, Reg No, Route, or Any Stoppage)</h3>
             <button class="btn btn-primary btn-sm" id="btnShowAddBus" type="button">+ Add New Bus</button>
           </div>
           <div class="searchbar">
-            <input id="busQ" placeholder="Bus name, registration number, ya route likhein… (jaise: BHARAT LAXMI / WB67C2286 / Manihara)">
+            <input id="busQ" placeholder="Bus name, WB number, ya stoppage likhein… (e.g. WB67C / Chhatna / SBSTC / Bankura)" autocomplete="off">
           </div>
           <div class="scrollbox" style="display:none" id="busResultsBox">
             <table><thead><tr><th>Bus</th><th>Reg No</th><th>Route</th><th>Departs</th><th></th></tr></thead><tbody id="busResults"></tbody></table>
           </div>
-          <div class="empty" id="busSearchHint">4,900+ buses mein search karein — naam, number ya stoppage.</div>
+          <div class="empty" id="busSearchHint">Search across all buses by bus name, registration number, origin, destination, or intermediate stoppage.</div>
         </div>
-        <div class="card" id="busEditor" style="display:none;margin-top:18px">
+
+        <div class="card" id="busEditor" style="display:none;margin-top:16px">
           <div class="bus-head" id="busHead"></div>
-          <h3>🛑 Stoppages & Times <span class="tag" id="dirtyTag" style="display:none">changes pending</span></h3>
-          <div class="scrollbox"><table><thead><tr><th style="width:36px">#</th><th>Stop</th><th style="width:130px">Up (Outbound)</th><th style="width:130px">Down (Return)</th></tr></thead><tbody id="stopRows"></tbody></table></div>
+          <h3>🛑 Stoppages &amp; Times <span class="tag o" id="dirtyTag" style="display:none">unsaved changes</span></h3>
+          <div class="scrollbox"><table><thead><tr><th style="width:40px">#</th><th>Stop</th><th style="width:130px">Up (Outbound)</th><th style="width:130px">Down (Return)</th></tr></thead><tbody id="stopRows"></tbody></table></div>
           <div class="actions">
-            <button class="btn btn-primary" id="saveTimes">💾 Save Time Overrides</button>
-            <button class="btn btn-ghost" id="backToSearch">← Back to Search</button>
+            <button type="button" class="btn btn-primary" id="saveTimes">💾 Save Time Overrides</button>
+            <button type="button" class="btn btn-ghost" id="backToSearch">← Back to Search</button>
+            <span style="flex:1"></span>
+            <button type="button" class="btn btn-danger btn-sm" id="btnRemoveBus">Archive Dead Bus</button>
           </div>
-          <div class="hint">Save karne se sirf <span class="kbd">data/time-overrides.json</span> update hota hai — chhota safe commit. Site pe turant apply hota hai (runtime patch). Note: stop ka naam change karke row naya add ho jata hai; purana wala reh jata hai, isliye naam mat badlein.</div>
+          <div class="hint"><b>Save Time Overrides</b> sirf <span class="kbd">data/time-overrides.json</span> update karta hai (turant live). Accepts <span class="kbd">9:30 AM</span>, <span class="kbd">17:30</span>, ya <span class="kbd">5 PM</span>.</div>
+
+          <details class="adv-panel" id="advBusDetails">
+            <summary>Edit Bus Metadata or Add Missing Stoppage (queues rebuild via community_buses.json)</summary>
+            <div style="margin-top:14px">
+              <div class="grid2">
+                <div class="field"><label>Bus Name</label><input id="edBusName"></div>
+                <div class="field"><label>Registration No</label><input id="edBusReg" class="mono"></div>
+              </div>
+              <div class="grid2">
+                <div class="field"><label>Operator</label><input id="edBusOp"></div>
+                <div class="field"><label>Bus Type</label><input id="edBusType"></div>
+              </div>
+              <div class="grid2">
+                <div class="field"><label>Departure Time</label><input id="edBusDep" class="mono" placeholder="e.g. 7:30 AM"></div>
+                <div class="field"><label>Arrival Time</label><input id="edBusArr" class="mono" placeholder="e.g. 10:45 AM"></div>
+              </div>
+              <div class="grid2">
+                <div class="field"><label>Contact</label><input id="edBusContact"></div>
+                <div class="field"><label>Depot</label><input id="edBusDepot"></div>
+              </div>
+              <div class="field">
+                <label>Full Stoppages Override (optional — add/remove/reorder stops as "Stop @ Time; Next Stop @ Time")</label>
+                <textarea id="edBusStops" style="min-height:84px"></textarea>
+              </div>
+              <div class="actions">
+                <button type="button" class="btn btn-primary btn-sm" id="btnSaveBusMeta">Save Bus Metadata / Stops &amp; Rebuild</button>
+              </div>
+            </div>
+          </details>
         </div>
-        <div class="card" id="busCreator" style="display:none;margin-top:18px">
+
+        <div class="card" id="busCreator" style="display:none;margin-top:16px">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
             <h3 style="margin:0">🚌 Add Brand New Bus</h3>
             <button class="btn btn-ghost btn-sm" id="btnCancelAddBus" type="button">✕ Cancel</button>
@@ -279,7 +337,7 @@ body[data-theme="light"] .kbd{background:rgba(30,41,66,.07)}
                 <option value="Government - WBTC">Government - WBTC</option>
               </select>
             </div>
-            <div class="field"><label>Registration Number (WB...)</label><input id="newBusReg" placeholder="e.g. WB 39E 1234" class="mono"></div>
+            <div class="field"><label>Registration Number (WB…)</label><input id="newBusReg" placeholder="e.g. WB 39E 1234" class="mono"></div>
           </div>
           <div class="grid2">
             <div class="field"><label>Origin (From) *</label><input id="newBusFrom" placeholder="e.g. Bankura"></div>
@@ -294,40 +352,32 @@ body[data-theme="light"] .kbd{background:rgba(30,41,66,.07)}
             <div class="field"><label>Depot Name</label><input id="newBusDepot" placeholder="e.g. Bankura Depot"></div>
           </div>
           <div class="field" style="margin-top:10px">
-            <label>Stoppages & Intermediate Timings (Semicolon separated)</label>
+            <label>Stoppages &amp; Intermediate Timings (Semicolon separated)</label>
             <textarea id="newBusStops" style="min-height:90px" placeholder="Bankura @ 7:30 AM; Beliatore @ 8:00 AM; Barjora @ 8:30 AM; Durgapur @ 9:15 AM"></textarea>
-            <div class="hint">Format: <b>Stop Name @ Time; Next Stop @ Time</b>. Agar intermediate time na pata ho to sirf stop names likhein (jaise: <b>Bankura; Beliatore; Barjora; Durgapur</b>).</div>
+            <div class="hint">Format: <b>Stop Name @ Time; Next Stop @ Time</b> (duplicate check auto-runs before save).</div>
           </div>
-          <div class="actions" style="margin-top:16px">
-            <button class="btn btn-primary" id="btnSaveNewBus" type="button">💾 Save & Add Bus</button>
+          <div class="actions">
+            <button class="btn btn-primary" id="btnSaveNewBus" type="button">💾 Save &amp; Add Bus</button>
             <button class="btn btn-ghost" id="btnCancelAddBus2" type="button">Cancel</button>
           </div>
-          <div class="hint">Save karne pe ye bus <span class="kbd">data/community_buses.json</span> mein add hogi aur auto-rebuild trigger ho jayega (3-5 min mein live).</div>
         </div>
       </section>
 
-      <!-- BLOG -->
-      <section id="view-blog" class="view" style="display:none">
-        <div class="card" id="blogListCard">
-          <h3 style="justify-content:space-between">📰 Blog Posts <button class="btn btn-primary btn-sm" id="newPostBtn">+ New Post</button></h3>
-          <div class="scrollbox"><table><thead><tr><th>Title</th><th>Date</th><th style="width:150px">Actions</th></tr></thead><tbody id="blogRows"></tbody></table></div>
-        </div>
-        <div class="card" id="blogEditor" style="display:none;margin-top:18px">
-          <h3 id="blogEditorTitle">New Post</h3>
-          <div class="grid2">
-            <div class="field"><label>Title</label><input id="pTitle" placeholder="Durgapur to Karunamoyee Bus Time Table (30 Buses)"></div>
-            <div class="field"><label>Slug (URL)</label><input id="pSlug" placeholder="durgapur-to-karunamoyee" class="mono"></div>
+      <!-- MISSING DATA QUEUE -->
+      <section id="view-gaps" class="view" style="display:none">
+        <div class="card">
+          <h3>📋 Missing Data Queue</h3>
+          <div class="subtabs">
+            <button type="button" class="chipbtn active" data-gap="nodep">No Departure Time</button>
+            <button type="button" class="chipbtn" data-gap="noreg">No Reg Number</button>
+            <button type="button" class="chipbtn" data-gap="sparse">Sparse Stops (&le;2)</button>
           </div>
-          <div class="grid2">
-            <div class="field"><label>Date</label><input id="pDate" type="date"></div>
-            <div class="field"><label>Excerpt (search/OG)</label><input id="pExcerpt" placeholder="1-2 lines ka summary"></div>
+          <div class="searchbar">
+            <input id="gapQ" placeholder="Filter by route, bus name, or operator (e.g. Bankura / SBSTC / Purulia)…" autocomplete="off">
           </div>
-          <div class="field"><label>Content (HTML)</label><textarea id="pBody" class="code" placeholder="<h2>Heading</h2><p>Content…</p>"></textarea></div>
-          <div class="actions">
-            <button class="btn btn-primary" id="savePost">💾 Save Post</button>
-            <button class="btn btn-ghost" id="backToBlog">← Back</button>
+          <div class="scrollbox" style="max-height:560px">
+            <table><thead><tr><th>Bus</th><th>Operator</th><th>Route</th><th>Stops / Time</th><th></th></tr></thead><tbody id="gapRows"></tbody></table>
           </div>
-          <div class="hint">Save karne pe <span class="kbd">blog/[slug].html</span> + manifest update hota hai. Blog template automatically SEO meta + aapke site ka look use karta hai.</div>
         </div>
       </section>
 
@@ -335,17 +385,26 @@ body[data-theme="light"] .kbd{background:rgba(30,41,66,.07)}
       <section id="view-reports" class="view" style="display:none">
         <div class="card">
           <h3>⏱ User Time Updates</h3>
-          <div class="hint" style="margin:0 0 14px">Stoppage time ke corrections yahan aate hain. <b>Approve</b> = time site pe live. <b>Fix</b> = khud edit karke save. <b>Reject</b> = nikaal do.</div>
-          <div class="scrollbox" style="max-height:620px"><table><thead><tr><th>Bus</th><th>Route</th><th>Time (current → correct)</th><th>Note</th><th>When</th><th style="width:180px">Actions</th></tr></thead><tbody id="reportRows"></tbody></table></div>
+          <div class="hint" style="margin:0 0 14px">Stoppage time corrections submitted by passengers. <b>Approve</b> = live immediately. <b>Fix</b> = open in Bus Editor.</div>
+          <div class="scrollbox" style="max-height:600px"><table><thead><tr><th>Bus</th><th>Route</th><th>Time (current → correct)</th><th>Note</th><th>When</th><th style="width:185px">Actions</th></tr></thead><tbody id="reportRows"></tbody></table></div>
         </div>
       </section>
 
-      <!-- ISSUE REPORTS -->
+      <!-- USER FEEDBACK -->
+      <section id="view-feedback" class="view" style="display:none">
+        <div class="card">
+          <h3>💬 User Feedback &amp; Contact Messages</h3>
+          <div class="hint" style="margin:0 0 14px">Feedback submitted from Homepage feedback box and <span class="kbd">/contact</span> page.</div>
+          <div class="scrollbox" style="max-height:600px"><table><thead><tr><th>Topic / Rating</th><th>Route / Context</th><th>Feedback</th><th>By</th><th>When</th><th style="width:160px">Actions</th></tr></thead><tbody id="feedbackRows"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- ISSUE REPORTS & STOP SUGGESTIONS -->
       <section id="view-issues" class="view" style="display:none">
         <div class="card">
-          <h3>🛑 Issue Reports</h3>
-          <div class="hint" style="margin:0 0 14px">Bus band / route badal gayi — ye reports yahan. <b>Handled</b> = dekh liya. <b>Fix</b> = bus editor mein kholo. <b>Reject</b> = nikaal do.</div>
-          <div class="scrollbox" style="max-height:620px"><table><thead><tr><th>Bus</th><th>Route</th><th>Type</th><th>Note</th><th>When</th><th style="width:190px">Actions</th></tr></thead><tbody id="issueRows"></tbody></table></div>
+          <h3>🛑 Issues, Missing Stops &amp; Rider Check-ins</h3>
+          <div class="hint" style="margin:0 0 14px">Bus stopped running, route changed, missing stop suggestions, aur rider live check-ins.</div>
+          <div class="scrollbox" style="max-height:600px"><table><thead><tr><th>Bus</th><th>Route</th><th>Type</th><th>Note</th><th>When</th><th style="width:190px">Actions</th></tr></thead><tbody id="issueRows"></tbody></table></div>
         </div>
       </section>
 
@@ -353,8 +412,29 @@ body[data-theme="light"] .kbd{background:rgba(30,41,66,.07)}
       <section id="view-newbuses" class="view" style="display:none">
         <div class="card">
           <h3>🚌 New Bus Contributions</h3>
-          <div class="hint" style="margin:0 0 14px">Form se aayi nayi buses. <b>Approve</b> = site pe live (community_buses.json + rebuild, 3-5 min). Duplicate ho to warning dikhega. <b>Reject</b> = nikaal do. <i>invalid</i> wali rows galat data hain.</div>
-          <div class="scrollbox" style="max-height:620px"><table><thead><tr><th>Bus</th><th>Route</th><th>Times</th><th>Stops</th><th>Contributor</th><th>When</th><th style="width:170px">Actions</th></tr></thead><tbody id="busRows"></tbody></table></div>
+          <div class="hint" style="margin:0 0 14px">Form se aayi nayi buses. Duplicate ho to warning dikhega.</div>
+          <div class="scrollbox" style="max-height:600px"><table><thead><tr><th>Bus</th><th>Route</th><th>Times</th><th>Stops</th><th>Contributor</th><th>When</th><th style="width:170px">Actions</th></tr></thead><tbody id="busRows"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- GUIDES MANAGER -->
+      <section id="view-guides" class="view" style="display:none">
+        <div class="card" id="guideListCard">
+          <h3>📚 Travel Guides (<span class="kbd">/guides/</span>)</h3>
+          <div class="hint" style="margin:0 0 14px">Live guides listed in <span class="kbd">sitemap-extra.xml</span>. Edit existing guide prose safely without breaking header/footer or bilingual structure.</div>
+          <div class="scrollbox" style="max-height:520px"><table><thead><tr><th>Guide Slug</th><th style="width:160px">Actions</th></tr></thead><tbody id="guideRows"></tbody></table></div>
+        </div>
+        <div class="card" id="guideEditor" style="display:none;margin-top:16px">
+          <h3 id="guideEditorTitle">✏ Edit Guide Article</h3>
+          <div class="grid2">
+            <div class="field"><label>Page Title</label><input id="gTitle"></div>
+            <div class="field"><label>Meta Description</label><input id="gDesc"></div>
+          </div>
+          <div class="field"><label>Article Body (&lt;article&gt;…&lt;/article&gt;)</label><textarea id="gBody" class="code"></textarea></div>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="saveGuide">💾 Save Guide HTML</button>
+            <button type="button" class="btn btn-ghost" id="backToGuides">← Back</button>
+          </div>
         </div>
       </section>
 
@@ -362,19 +442,18 @@ body[data-theme="light"] .kbd{background:rgba(30,41,66,.07)}
       <section id="view-settings" class="view" style="display:none">
         <div class="card">
           <h3>⚙ Connection</h3>
-          <div class="field"><label>Repository (owner/name)</label><input id="setRepo" class="mono"></div>
-          <div class="field"><label>GitHub Token</label><input id="setTok" type="password" placeholder="naya token paste karke Update dabayein"></div>
-          <div class="field"><label>Report Receiver Token (Sheet se reports ke liye)</label><input id="setRtok" type="password" placeholder="bj-adm- wala token paste karo"></div>
-          <div class="actions"><button class="btn btn-primary" id="saveSettings">Update Connection</button></div>
+          <div class="field"><label>Repository (owner/name)</label><input id="setRepo" class="mono" spellcheck="false"></div>
+          <div class="field"><label>GitHub Token</label><input id="setTok" type="password" placeholder="Paste new PAT token to update" autocomplete="off"></div>
+          <div class="field"><label>Report Receiver Token (Google Sheet Queue)</label><input id="setRtok" type="password" placeholder="bj-adm- token" autocomplete="off"></div>
+          <div class="actions"><button type="button" class="btn btn-primary" id="saveSettings">Update Connection</button></div>
         </div>
         <div class="card" style="margin-top:16px">
-          <h3>ℹ How it works</h3>
+          <h3>ℹ How BusJatri Admin Works</h3>
           <div class="hint" style="font-size:13px;line-height:1.8">
-          • <b>Bus time fix:</b> aapki changes <span class="kbd">data/time-overrides.json</span> mein jaati hain — ek chhoti file. Site ka runtime patch (<span class="kbd">js/time-overrides.js?v=ee5674b3</span>) use har page load pe apply karta hai. Monday auto-rebuild inhe permanently data mein merge kar deta hai.<br>
-          • <b>Reports:</b> users ke time reports <span class="kbd">data/time-reports.json</span> mein aate hain (Google Form se, har 3 ghante).<br>
-          • <b>Blog:</b> posts <span class="kbd">blog/</span> folder mein directly save hoti hain, manifest ke saath.<br>
-          • <b>Safety:</b> har change ek GitHub commit hai — kuch galat ho to repo history se revert ek click.<br>
-          • Ye page <span class="kbd">busjatri.in/admin.html</span> pe hai lekin token ke bina koi isse kuch nahi kar sakta.</div>
+          • <b>Time Overrides:</b> <span class="kbd">data/time-overrides.json</span> update hota hai — runtime patch turant apply karta hai.<br>
+          • <b>New / Edited Buses &amp; Removals:</b> <span class="kbd">data/community_buses.json</span> ya <span class="kbd">data/bus_removals.json</span> commit hokar <span class="kbd">apply-overrides.yml</span> rebuild trigger hota hai.<br>
+          • <b>Feedback &amp; Reports:</b> Site ke instant forms bina email khole Google Sheet queue me jaate hain aur yahan alag tabs me dikhte hain.<br>
+          • <b>Fresh Reads:</b> Chhoti files GitHub Contents API se directly fetch hoti hain (bina CDN cache delay ke).</div>
         </div>
       </section>
     </div>
@@ -382,40 +461,98 @@ body[data-theme="light"] .kbd{background:rgba(30,41,66,.07)}
  </div>
 </div>
 
-<div id="toasts"></div>
-<div id="modal"><div class="modal-card"><h3 id="mTitle">Confirm</h3><p id="mBody">Are you sure?</p><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn btn-ghost" id="mNo">Cancel</button><button class="btn btn-danger" id="mYes">Confirm</button></div></div></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="modal"><div class="modal-card"><h3 id="mTitle">Confirm</h3><p id="mBody">Are you sure?</p><div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn btn-ghost" id="mNo">Cancel</button><button type="button" class="btn btn-danger" id="mYes">Confirm</button></div></div></div>
 
 <script>
-/* ================================================================
-   BusJatri Admin — GitHub-backed management panel (no server)
-   Auth: fine-grained PAT (localStorage only). Writes via Contents API.
-   ================================================================ */
 const API='https://api.github.com';
 const LS={tok:'bj_admin_token',repo:'bj_admin_repo'};
+const RPT_URL='https://script.google.com/macros/s/AKfycby3uePQMRoPwXg-7rWRgtF5TIyHe7e1brhGscIC_t_CtzVJiHke8DOf3-Ff5zMk1VZv/exec';
 let S={tok:'',repo:'',user:null};
-let IDX=null, OVR=null, BLOGM=null, CUR=null;
+let IDX=null, OVR=null, ALIASES=null, CUR_BUS=null;
+let REPORTS=null, ISSUES=null, FEEDBACK=null, BUSROWS=null;
+let GAP_MODE='nodep', HAS_DIRTY=false, CUR_GUIDE=null;
 
-/* ---------- helpers ---------- */
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(msg,cls=''){const t=document.createElement('div');t.className='toast '+cls;t.innerHTML=msg;$('#toasts').appendChild(t);setTimeout(()=>t.style.opacity='0',3200);setTimeout(()=>t.remove(),3600)}
-function b64e(s){return btoa(unescape(encodeURIComponent(s)))}
-function b64d(s){return decodeURIComponent(escape(atob(s.replace(/\n/g,''))))}
-async function gh(path,opts={}){const r=await fetch(API+path,{...opts,headers:{Authorization:'token '+S.tok,'Accept':'application/vnd.github+json',...(opts.headers||{})}});if(!r.ok){let e='';try{e=(await r.json()).message}catch(_){}throw new Error((r.status)+' '+(e||r.statusText))}return r}
-async function rawGet(path){const r=await fetch(`https://raw.githubusercontent.com/${S.repo}/main/${path}`);if(!r.ok)throw new Error(path+': '+r.status);return r.text()}
-async function ghPut(path,content,message,sha){const r=await gh(`/repos/${S.repo}/contents/${encodeURI(path)}`,{method:'PUT',body:JSON.stringify({message,content:b64e(content),sha:sha||undefined})});return r.json()}
-async function ghDel(path,message,sha){await gh(`/repos/${S.repo}/contents/${encodeURI(path)}`,{method:'DELETE',body:JSON.stringify({message,sha})})}
-function confirmBox(title,body){return new Promise(res=>{$('#mTitle').textContent=title;$('#mBody').innerHTML=body;$('#modal').classList.add('show');const done=v=>{$('#modal').classList.remove('show');$('#mYes').onclick=null;$('#mNo').onclick=null;res(v)};$('#mYes').onclick=()=>done(true);$('#mNo').onclick=()=>done(false)})}
+function b64e(s){const bytes=new TextEncoder().encode(s);let bin='';for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(bin)}
+function b64d(s){const bin=atob(s.replace(/\n/g,''));const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new TextDecoder('utf-8').decode(bytes)}
+function setBadge(id,n){const b=document.getElementById(id);if(b){b.style.display=n?'inline-flex':'none';b.textContent=n}}
 
-/* ---------- login ---------- */
+window.addEventListener('beforeunload',e=>{if(HAS_DIRTY){e.preventDefault();e.returnValue='';}});
+
+async function gh(path,opts={}){
+  const r=await fetch(API+path,{...opts,cache:'no-store',headers:{Authorization:'token '+S.tok,'Accept':'application/vnd.github+json',...(opts.headers||{})}});
+  if(!r.ok){let e='';try{e=(await r.json()).message}catch(_){}throw new Error(r.status+' '+(e||r.statusText))}
+  return r;
+}
+async function rawGet(path,preferApi=true){
+  if(preferApi&&S.tok){
+    try{
+      const r=await fetch(`${API}/repos/${S.repo}/contents/${encodeURI(path)}`,{cache:'no-store',headers:{Authorization:'token '+S.tok,'Accept':'application/vnd.github.raw'}});
+      if(r.ok)return r.text();
+    }catch(_){}
+  }
+  const r2=await fetch(`https://raw.githubusercontent.com/${S.repo}/main/${path}?t=${Date.now()}`,{cache:'no-store'});
+  if(!r2.ok)throw new Error(path+': '+r2.status);
+  return r2.text();
+}
+async function ghPut(path,content,message,sha){
+  const r=await gh(`/repos/${S.repo}/contents/${encodeURI(path)}`,{method:'PUT',body:JSON.stringify({message,content:b64e(content),sha:sha||undefined})});
+  return r.json();
+}
+function confirmBox(title,body){
+  return new Promise(res=>{
+    $('#mTitle').textContent=title;$('#mBody').innerHTML=body;$('#modal').classList.add('show');
+    const done=v=>{$('#modal').classList.remove('show');$('#mYes').onclick=null;$('#mNo').onclick=null;res(v)};
+    $('#mYes').onclick=()=>done(true);$('#mNo').onclick=()=>done(false);
+  });
+}
+function busDetailShard(id){
+  let h=0x811c9dc5;const bytes=new TextEncoder().encode(String(id||''));
+  for(let i=0;i<bytes.length;i++)h=Math.imul(h^bytes[i],0x01000193)>>>0;
+  return 's'+(h&63).toString(16).padStart(2,'0');
+}
+function normalizeTimeStr(raw){
+  let v=String(raw||'').trim().replace(/\./g,':').toUpperCase();
+  if(!v)return '';
+  const bare=v.match(/^(\d{1,2})(\d{2})\s*(AM|PM)?$/);
+  if(bare)v=bare[1]+':'+bare[2]+(bare[3]?' '+bare[3]:'');
+  const hr=v.match(/^(\d{1,2})\s*(AM|PM)$/);
+  if(hr)v=hr[1]+':00 '+hr[2];
+  const m24=v.match(/^(\d{1,2}):(\d{2})$/);
+  if(m24){
+    const h24=+m24[1],mi24=+m24[2];if(h24>23||mi24>59)return null;
+    return (h24%12||12)+':'+String(mi24).padStart(2,'0')+' '+(h24>=12?'PM':'AM');
+  }
+  const m=v.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/);
+  if(!m||+m[2]>59)return null;
+  let h=+m[1],ap=m[3];if(h===0)return null;
+  if(h>=13&&h<=23){ap='PM';h=h%12||12;}
+  if(h<1||h>12)return null;
+  return h+':'+m[2]+' '+ap;
+}
+function fmtTime(v){
+  if(v==null||v==='')return '—';
+  const s=String(v).trim();
+  let m=s.match(/^\d{4}-\d{2}-\d{2}T(\d{2}):(\d{2})/);
+  if(m){let h=+m[1]%24;const ap=h>=12?'PM':'AM';return (h%12||12)+':'+m[2]+' '+ap}
+  m=s.match(/^(\d{1,2}):(\d{2})(?::\d{2})?$/);
+  if(m){let h=((+m[1]%24)+24)%24;const ap=h>=12?'PM':'AM';return (h%12||12)+':'+m[2]+' '+ap}
+  return s;
+}
+
+/* ---------- LOGIN ---------- */
 async function doLogin(tok,repo){
   $('#loginErr').style.display='none';
   const b=$('#loginBtn');b.disabled=true;b.innerHTML='<span class="spin"></span> Connecting…';
   try{
     const u=await fetch(API+'/user',{headers:{Authorization:'token '+tok}});
-    if(!u.ok)throw new Error(u.status===401?'Token invalid hai — dobara check karein':'GitHub ne mana kar diya ('+u.status+')');
+    if(!u.ok)throw new Error(u.status===401?'Invalid token — please check again':'GitHub rejected ('+u.status+')');
     S.user=await u.json();
     const rr=await fetch(API+'/repos/'+repo,{headers:{Authorization:'token '+tok}});
-    if(!rr.ok)throw new Error('Repo access nahi mila: '+repo+' ('+rr.status+')');
+    if(!rr.ok)throw new Error('Repo access denied: '+repo+' ('+rr.status+')');
     S.tok=tok;S.repo=repo;
     localStorage.setItem(LS.tok,tok);localStorage.setItem(LS.repo,repo);
     showApp();
@@ -425,180 +562,250 @@ async function doLogin(tok,repo){
 function showApp(){
   $('#login').style.display='none';$('#app').style.display='block';
   $('#uname').textContent=S.user.login;$('#avatar').textContent=(S.user.login||'?')[0].toUpperCase();
-  $('#urepo').textContent=S.repo;$('#stRepo').textContent=S.repo;$('#setRepo').value=S.repo;
-  $('#connTag').style.display='inline-block';
+  $('#urepo').textContent=S.repo;$('#setRepo').value=S.repo;
+  $('#connTag').style.display='inline-flex';
   loadDash();
 }
 
-/* ---------- views ---------- */
+/* ---------- VIEWS ---------- */
+function closeDrawer(){$('#sidebar').classList.remove('open');$('#sideBackdrop').classList.remove('show')}
 function go(v){
   $$('.nav-item[data-view]').forEach(n=>n.classList.toggle('active',n.dataset.view===v));
   $$('.view').forEach(x=>x.style.display='none');
-  $('#view-'+v).style.display='block';
-  $('#viewTitle').textContent=({dash:'Dashboard',buses:'Bus Times',blog:'Blog Manager',reports:'Time Updates',issues:'Issue Reports',newbuses:'New Buses',settings:'Settings'})[v];
-  $('#crumb').textContent='BusJatri / '+({dash:'overview',buses:'manage times',blog:'content',reports:'time updates',issues:'issue reports',newbuses:'new buses',settings:'config'})[v];
-  $('#sidebar').classList.remove('open');
-  if(v==='dash')loadDash();if(v==='blog')loadBlog();if(v==='reports')loadReports('time');if(v==='issues')loadReports('issues');if(v==='newbuses')loadNewBuses();
+  const sec=$('#view-'+v);if(sec)sec.style.display='block';
+  const titles={dash:'Dashboard',buses:'Search & Edit Bus',gaps:'Missing Data Queue',reports:'Time Updates',feedback:'User Feedback',issues:'Issues & Stops',newbuses:'New Buses',guides:'Guides Manager',settings:'Settings'};
+  const crumbs={dash:'overview',buses:'bus timetable',gaps:'data gaps',reports:'time updates',feedback:'user feedback',issues:'issues & stops',newbuses:'new buses',guides:'guides',settings:'config'};
+  $('#viewTitle').textContent=titles[v]||v;
+  $('#crumb').textContent='BusJatri / '+(crumbs[v]||v);
+  closeDrawer();
+  if(v==='dash')loadDash();
+  if(v==='gaps')loadGaps();
+  if(v==='guides')loadGuides();
+  if(v==='reports')loadReports('time');
+  if(v==='feedback')loadReports('feedback');
+  if(v==='issues')loadReports('issues');
+  if(v==='newbuses')loadNewBuses();
 }
 $$('.nav-item[data-view]').forEach(n=>n.onclick=()=>go(n.dataset.view));
-$('#burger').onclick=()=>$('#sidebar').classList.toggle('open');
+$('#burger').onclick=()=>{$('#sidebar').classList.toggle('open');$('#sideBackdrop').classList.toggle('show')};
+$('#sideBackdrop').onclick=closeDrawer;
 $('#logout').onclick=()=>{localStorage.removeItem(LS.tok);location.reload()};
 
-/* ---------- dashboard ---------- */
+/* ---------- INDEX PREP (adds stop search index) ---------- */
+async function ensureIdx(force=false){
+  if(IDX&&!force)return IDX;
+  try{
+    const raw=await rawGet('data/app-index.json',false);
+    const j=JSON.parse(raw);
+    const sn=j.sn||[];
+    (j.buses||[]).forEach(b=>{
+      const stNames=Array.isArray(b.sx)?b.sx.map(i=>sn[i]||'').join(' '):'';
+      b._hay=((b.bus_name||'')+' '+(b.reg_no||'')+' '+(b.operator||'')+' '+(b.origin||'')+' '+(b.destination||'')+' '+stNames).toLowerCase();
+    });
+    IDX=j;
+    return IDX;
+  }catch(e){toast('Index load fail: '+e.message,'err');return null}
+}
+async function ensureAliases(){
+  if(ALIASES)return ALIASES;
+  try{ALIASES=JSON.parse(await rawGet('data/id-aliases.json',true))}catch(e){ALIASES={}}
+  return ALIASES;
+}
+
+/* ---------- DASHBOARD ---------- */
 async function loadDash(){
-  try{const j=JSON.parse(await rawGet('data/app-index.json'));IDX=j;$('#stBuses').textContent=(j.meta&&j.meta.total_buses)||j.buses.length}
-  catch(e){$('#stBuses').textContent='—'}
-  try{OVR=JSON.parse(await rawGet('data/time-overrides.json'))}
-  catch(e){OVR={}}
+  const idx=await ensureIdx();
+  if(idx){
+    $('#stBuses').textContent=(idx.meta&&idx.meta.total_buses)||idx.buses.length;
+    const noDep=idx.buses.filter(b=>!(b.departure_time||'').trim()).length;
+    $('#stGaps').textContent=noDep;setBadge('gapBadge',noDep);
+  }
+  try{OVR=JSON.parse(await rawGet('data/time-overrides.json',true))}catch(e){OVR={}}
   const keys=Object.keys(OVR);
   $('#stOvr').textContent=keys.length;
   const ol=$('#ovrList');
-  if(!keys.length){ol.className='empty';ol.textContent='Koi override nahi — sab original data.'}
-  else{ol.className='';ol.innerHTML=keys.slice(-8).reverse().map(k=>{
-    const bus=IDX&&IDX.buses.find(b=>b.id===k);const nm=bus?bus.bus_name+' '+(bus.reg_no||''):'k';
-    const stops=Object.keys(OVR[k]).map(s=>`<span class="tag" style="margin:2px 3px 2px 0">${s}: ${OVR[k][s].up||OVR[k][s].down||''}</span>`).join('');
-    return `<div style="padding:10px 4px;border-bottom:1px solid var(--line)"><div style="font-size:13px;font-weight:600">${nm}</div><div>${stops}</div></div>`}).join('')}
-  try{BLOGM=JSON.parse(await rawGet('data/blog-manifest.json'));$('#stBlog').textContent=BLOGM.length}catch(e){$('#stBlog').textContent='—'}
+  if(!keys.length){ol.className='empty';ol.textContent='No runtime overrides yet.';}
+  else{
+    ol.className='';
+    ol.innerHTML=keys.slice(-8).reverse().map(k=>{
+      const bus=IDX&&IDX.buses.find(b=>b.id===k);
+      const nm=bus?(bus.bus_name+' '+(bus.reg_no||'')):k;
+      const stops=Object.keys(OVR[k]).map(s=>`<span class="tag" style="margin:2px 3px 2px 0">${esc(s)}: ${esc(OVR[k][s].up||OVR[k][s].down||'')}</span>`).join('');
+      return `<div style="padding:10px 4px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <div><div style="font-size:13px;font-weight:600">${esc(nm)}</div><div>${stops}</div></div>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="go('buses');openBus('${esc(k)}')">Edit</button>
+      </div>`;
+    }).join('');
+  }
+  try{
+    const sm=await rawGet('sitemap-extra.xml',true);
+    const gc=(sm.match(/\/guides\//g)||[]).length;
+    $('#stBlog').textContent=gc?gc+'':'21';
+  }catch(e){$('#stBlog').textContent='21'}
   const tkd=rptTok();
   if(tkd){
-    try{const r=await fetch(RPT_URL+'?action=list&token='+encodeURIComponent(tkd));const j=await r.json();const fresh=(j.rows||[]).filter(x=>x.status==='new');
-      const tc=fresh.filter(x=>x.type==='add-time').length;const ic=fresh.length-tc;
-      $('#stReports').textContent=tc;$('#stIssues').textContent=ic;setBadge('repBadge',tc);setBadge('issBadge',ic);}catch(e){$('#stReports').textContent='—';$('#stIssues').textContent='—'}
-    try{const r=await fetch(RPT_URL+'?action=list-buses&token='+encodeURIComponent(tkd));const j=await r.json();const bc=(j.rows||[]).filter(x=>x.status==='new').length;
-      $('#stBusesNew').textContent=bc;setBadge('busBadge',bc);}catch(e){$('#stBusesNew').textContent='—'}
-  }else{$('#stReports').textContent='—';$('#stIssues').textContent='—';$('#stBusesNew').textContent='—'}
-}
-
-/* ---------- user reports (Google Sheet via Apps Script) ---------- */
-const RPT_URL='https://script.google.com/macros/s/AKfycby3uePQMRoPwXg-7rWRgtF5TIyHe7e1brhGscIC_t_CtzVJiHke8DOf3-Ff5zMk1VZv/exec';
-let REPORTS=null;
-function rptTok(){try{return localStorage.getItem('bj_rpt_token')||''}catch(e){return ''}}
-function canAutoRpt(r){return r&&r.type==='add-time'&&r.bus_id&&r.stop&&/^\d{1,2}:\d{2}\s*(AM|PM)$/i.test(r.time||'')}
-async function rptAct(action,key){
-  const body=new URLSearchParams({action:action,key:key,token:rptTok()});
-  try{
-    const r=await fetch(RPT_URL,{method:'POST',body:body});
-    try{const j=await r.json();return !!j.ok}catch(_){return true}
-  }catch(e){
-    try{fetch(RPT_URL,{method:'POST',mode:'no-cors',body:body})}catch(_){}
-    return true;
+    try{
+      const r=await fetch(RPT_URL+'?action=list&token='+encodeURIComponent(tkd));
+      const j=await r.json();
+      const fresh=(j.rows||[]).filter(x=>x.status==='new');
+      const tc=fresh.filter(x=>x.type==='add-time').length;
+      const fc=fresh.filter(x=>x.type==='feedback').length;
+      const ic=fresh.length-tc-fc;
+      $('#stReports').textContent=tc;setBadge('repBadge',tc);
+      $('#stFeedback').textContent=fc;setBadge('fbBadge',fc);
+      $('#stIssues').textContent=ic;setBadge('issBadge',ic);
+    }catch(e){$('#stReports').textContent='—';$('#stFeedback').textContent='—';$('#stIssues').textContent='—'}
+    try{
+      const r=await fetch(RPT_URL+'?action=list-buses&token='+encodeURIComponent(tkd));
+      const j=await r.json();
+      const bc=(j.rows||[]).filter(x=>x.status==='new').length;
+      $('#stBusesNew').textContent=bc;setBadge('busBadge',bc);
+    }catch(e){$('#stBusesNew').textContent='—'}
   }
 }
-async function loadReports(mode){
-  mode=mode||'time';
-  const timeMode=mode==='time';
-  const tb=$(timeMode?'#reportRows':'#issueRows');
+
+/* ---------- REPORTS / FEEDBACK / ISSUES (Google Sheet) ---------- */
+function rptTok(){try{return localStorage.getItem('bj_rpt_token')||''}catch(e){return ''}}
+function canAutoRpt(r){return r&&r.type==='add-time'&&r.bus_id&&r.stop&&normalizeTimeStr(r.time)!==null&&normalizeTimeStr(r.time)!==''}
+async function rptAct(action,key){
+  const body=new URLSearchParams({action,key,token:rptTok()});
+  try{const r=await fetch(RPT_URL,{method:'POST',body});try{const j=await r.json();return !!j.ok}catch(_){return true}}
+  catch(e){try{fetch(RPT_URL,{method:'POST',mode:'no-cors',body})}catch(_){}return true}
+}
+async function loadReports(mode='time'){
+  const tbId=mode==='time'?'#reportRows':(mode==='feedback'?'#feedbackRows':'#issueRows');
+  const tb=$(tbId);
   const tk=rptTok();
-  if(!tk){tb.innerHTML='<tr><td colspan="6" class="empty">Pehle Settings mein <b>Report Receiver Token</b> daalo (bj-adm- wala), phir yahan wapas aao.</td></tr>';return}
+  if(!tk){tb.innerHTML='<tr><td colspan="6" class="empty">Add <b>Report Receiver Token</b> in Settings first.</td></tr>';return}
   tb.innerHTML='<tr><td colspan="6" class="empty">Loading…</td></tr>';
   let rows=[];
-  try{
-    const r=await fetch(RPT_URL+'?action=list&token='+encodeURIComponent(tk));
-    const j=await r.json();
-    rows=j.rows||[];
-  }catch(e){tb.innerHTML='<tr><td colspan="6" class="empty">Load fail: '+esc(e.message)+' — thodi der baad phir kholo</td></tr>';return}
+  try{const r=await fetch(RPT_URL+'?action=list&token='+encodeURIComponent(tk));const j=await r.json();rows=j.rows||[]}
+  catch(e){tb.innerHTML='<tr><td colspan="6" class="empty">Load fail: '+esc(e.message)+'</td></tr>';return}
+
   const fresh=rows.filter(x=>x.status==='new');
   const timeRows=fresh.filter(x=>x.type==='add-time');
-  const issRows=fresh.filter(x=>x.type!=='add-time');
-  REPORTS=timeRows;ISSUES=issRows;
-  setBadge('repBadge',timeRows.length);
-  setBadge('issBadge',issRows.length);
-  const st=$('#stReports');if(st)st.textContent=timeRows.length;
-  const st2=$('#stIssues');if(st2)st2.textContent=issRows.length;
-  const done=rows.length-fresh.length;
-  if(timeMode){
+  const fbRows=fresh.filter(x=>x.type==='feedback');
+  const issRows=fresh.filter(x=>x.type!=='add-time'&&x.type!=='feedback');
+  REPORTS=timeRows;FEEDBACK=fbRows;ISSUES=issRows;
+  setBadge('repBadge',timeRows.length);$('#stReports').textContent=timeRows.length;
+  setBadge('fbBadge',fbRows.length);$('#stFeedback').textContent=fbRows.length;
+  setBadge('issBadge',issRows.length);$('#stIssues').textContent=issRows.length;
+
+  if(mode==='time'){
     tb.innerHTML=timeRows.length?timeRows.map((r,i)=>{
-      const meta=[r.type,r.stop?('stop: '+r.stop):'',r.dir?('dir: '+r.dir):'',r.name?('naam: '+r.name):''].filter(Boolean).join(' · ');
+      const meta=[r.stop?('stop: '+r.stop):'',r.dir?('dir: '+r.dir):'',r.name?('by: '+r.name):''].filter(Boolean).join(' · ');
       return `<tr>
-    <td><b>${esc(r.bus||'?')}</b><div class="pe" style="font-size:11px;color:var(--muted2)">${esc(r.reg||'')}${r.bus_id?' · <span class="mono">'+esc(r.bus_id)+'</span>':''}</div></td>
-    <td>${esc(r.route||'')}</td>
-    <td class="mono">${esc(fmtTime(r.current||'—'))} → <b style="color:var(--ok)">${esc(fmtTime(r.time||'—'))}</b></td>
-    <td style="max-width:220px;font-size:12px">${esc(r.note||'')}<div class="pe" style="font-size:11px;color:var(--muted2)">${esc(meta)}</div></td>
-    <td class="mono" style="white-space:nowrap;font-size:11.5px">${esc(String(r.key).split('|')[0])}</td>
-    <td>${canAutoRpt(r)?`<button class="btn btn-primary btn-sm" data-a="approve" data-i="${i}">Approve</button> `:''}<button class="btn btn-ghost btn-sm" data-a="fix" data-i="${i}">Fix</button> <button class="btn btn-danger btn-sm" data-a="reject" data-i="${i}">Reject</button></td></tr>`
-    }).join(''):'<tr><td colspan="6" class="empty">Koi naya time update nahi — sab clear!'+(done?' ('+done+' purane done/rejected)':'')+'</td></tr>';
-    tb.querySelectorAll('button[data-a]').forEach(btn=>btn.onclick=()=>rptAction(btn.dataset.a,+btn.dataset.i));
+        <td><b>${esc(r.bus||'?')}</b><div class="pe" style="font-size:11px;color:var(--muted2)">${esc(r.reg||'')}${r.bus_id?' · <span class="mono">'+esc(r.bus_id)+'</span>':''}</div></td>
+        <td>${esc(r.route||'')}</td>
+        <td class="mono">${esc(fmtTime(r.current||'—'))} → <b style="color:var(--ok)">${esc(fmtTime(r.time||'—'))}</b></td>
+        <td style="max-width:220px;font-size:12px">${esc(r.note||'')}<div class="pe" style="font-size:11px;color:var(--muted2)">${esc(meta)}</div></td>
+        <td class="mono" style="white-space:nowrap;font-size:11.5px">${esc(String(r.key).split('|')[0])}</td>
+        <td>${canAutoRpt(r)?`<button type="button" class="btn btn-primary btn-sm" data-a="approve" data-i="${i}">Approve</button> `:''}<button type="button" class="btn btn-ghost btn-sm" data-a="fix" data-i="${i}">Fix</button> <button type="button" class="btn btn-danger btn-sm" data-a="reject" data-i="${i}">Reject</button></td>
+      </tr>`;
+    }).join(''):'<tr><td colspan="6" class="empty">No pending time updates.</td></tr>';
+    tb.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>rptAction(b.dataset.a,+b.dataset.i));
+  }else if(mode==='feedback'){
+    tb.innerHTML=fbRows.length?fbRows.map((r,i)=>`<tr>
+      <td><b>${esc(r.bus||'Feedback')}</b> ${r.reg?`<span class="tag">${esc(r.reg)}</span>`:''}</td>
+      <td>${esc(r.route||'Site')}</td>
+      <td style="max-width:290px;font-size:13px">${esc(r.note||'—')}${r.page?`<div class="pe"><a href="${esc(r.page)}" target="_blank" rel="noopener">Open page ↗</a></div>`:''}</td>
+      <td style="font-size:12px">${esc(r.name||'Anonymous')}</td>
+      <td class="mono" style="white-space:nowrap;font-size:11.5px">${esc(String(r.key).split('|')[0])}</td>
+      <td><button type="button" class="btn btn-primary btn-sm" data-a="done" data-i="${i}">Read ✓</button> <button type="button" class="btn btn-danger btn-sm" data-a="reject" data-i="${i}">Dismiss</button></td>
+    </tr>`).join(''):'<tr><td colspan="6" class="empty">No new user feedback yet.</td></tr>';
+    tb.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>fbAction(b.dataset.a,+b.dataset.i));
   }else{
-    const tname=(r)=>r.type==='bus-stopped'?'Bus nahi chalti':(r.type==='route-change'?'Route badli':(r.type||'report'));
-    tb.innerHTML=issRows.length?issRows.map((r,i)=>`<tr>
-    <td><b>${esc(r.bus||'?')}</b><div class="pe" style="font-size:11px;color:var(--muted2)">${esc(r.reg||'')}${r.bus_id?' · <span class="mono">'+esc(r.bus_id)+'</span>':''}</div></td>
-    <td>${esc(r.route||'')}</td>
-    <td><span class="tag o">${esc(tname(r))}</span></td>
-    <td style="max-width:220px;font-size:12px">${esc(r.note||'')}<div class="pe" style="font-size:11px;color:var(--muted2)">${esc(r.name?('naam: '+r.name):'')}</div></td>
-    <td class="mono" style="white-space:nowrap;font-size:11.5px">${esc(String(r.key).split('|')[0])}</td>
-    <td>${r.bus_id?`<button class="btn btn-ghost btn-sm" data-a="fix" data-i="${i}">Fix</button> `:''}<button class="btn btn-primary btn-sm" data-a="done" data-i="${i}">Handled</button> <button class="btn btn-danger btn-sm" data-a="reject" data-i="${i}">Reject</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Koi issue report nahi — sab clear!</td></tr>';
-    tb.querySelectorAll('button[data-a]').forEach(btn=>btn.onclick=()=>issAction(btn.dataset.a,+btn.dataset.i));
+    const tLabel={ 'bus-stopped':['Bus stopped','r'], 'route-change':['Route changed','o'], 'add-bus-stop':['Missing stop','b'], 'live-checkin':['Rider check-in','g'] };
+    tb.innerHTML=issRows.length?issRows.map((r,i)=>{
+      const tl=tLabel[r.type]||[r.type||'Report','o'];
+      return `<tr>
+        <td><b>${esc(r.bus||'?')}</b><div class="pe">${esc(r.reg||'')}${r.bus_id?' · <span class="mono">'+esc(r.bus_id)+'</span>':''}</div></td>
+        <td>${esc(r.route||'')}</td>
+        <td><span class="tag ${tl[1]}">${esc(tl[0])}</span></td>
+        <td style="max-width:230px;font-size:12px">${esc(r.note||'')}${r.name?'<div class="pe">by: '+esc(r.name)+'</div>':''}</td>
+        <td class="mono" style="white-space:nowrap;font-size:11.5px">${esc(String(r.key).split('|')[0])}</td>
+        <td>${r.bus_id?`<button type="button" class="btn btn-ghost btn-sm" data-a="fix" data-i="${i}">Edit Bus</button> `:''}<button type="button" class="btn btn-primary btn-sm" data-a="done" data-i="${i}">Handled</button> <button type="button" class="btn btn-danger btn-sm" data-a="reject" data-i="${i}">Reject</button></td>
+      </tr>`;
+    }).join(''):'<tr><td colspan="6" class="empty">No open issue reports.</td></tr>';
+    tb.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>issAction(b.dataset.a,+b.dataset.i));
   }
-}
-async function rptAction(a,i){
-  const r=REPORTS[i];if(!r)return;
-  if(a==='fix'){
-    if(r.bus_id){go('buses');openBus(r.bus_id)}else toast('Is report mein bus ID nahi — Bus Times se search karo','err');
-    return;
-  }
-  if(a==='reject'){
-    if(!await confirmBox('Reject?','<b>'+esc(r.bus||'?')+'</b> report reject karein? (Sheet mein rejected mark hoga)'))return;
-    await rptAct('reject',r.key);
-    toast('✓ Rejected','ok');loadReports();return;
-  }
-  if(!canAutoRpt(r)){toast('Is report mein stop ya time poora nahi — Fix se manually karo','err');return}
-  if(!await confirmBox('Approve & live karein?','<b>'+esc(r.bus||'?')+'</b> — stop <b>'+esc(r.stop)+'</b> ka time <b>'+esc(r.time)+'</b> site pe live ho jayega (2-3 min).'))return;
-  const dir=(r.dir==='down')?'down':'up';
-  try{
-    let sha=null,ovr={};
-    try{const rr=await gh('/repos/'+S.repo+'/contents/data/time-overrides.json');sha=rr.sha;ovr=JSON.parse(b64d(rr.content))}catch(e){}
-    if(!ovr[r.bus_id])ovr[r.bus_id]={};
-    const cur=ovr[r.bus_id][r.stop]||{};
-    cur[dir]=r.time;
-    ovr[r.bus_id][r.stop]=cur;
-    const msg='Report approved: '+r.bus+' '+(r.reg||'')+' — '+r.stop+' '+dir+' '+r.time+(r.name?(' (by '+r.name+')'):'');
-    await ghPut('data/time-overrides.json',JSON.stringify(ovr,null,2)+'\n',msg,sha);
-    OVR=ovr;
-    if(r.name){
-      let csha=null,list=[];
-      try{const cr=await gh('/repos/'+S.repo+'/contents/data/contributors.json');csha=cr.sha;list=JSON.parse(b64d(cr.content))}catch(e){}
-      const f=list.find(c=>(c.name||'').toLowerCase()===String(r.name).toLowerCase());
-      if(f)f.count=(f.count||1)+1;else list.push({name:r.name,count:1});
-      list.sort((x,y)=>(y.count||0)-(x.count||0));
-      await ghPut('data/contributors.json',JSON.stringify(list.slice(0,20),null,2)+'\n','contributors — '+r.name,csha);
-    }
-    await rptAct('approve',r.key);
-    toast('✓ Approved — site pe 2-3 min mein live','ok');
-    loadReports();
-  }catch(e){toast('✗ Fail: '+e.message,'err')}
 }
 
-/* ---------- issue reports + new bus contributions ---------- */
-let ISSUES=null,BUSROWS=null;
-function setBadge(id,n){const b=document.getElementById(id);if(b){b.style.display=n?'inline-flex':'none';b.textContent=n}}
-function fmtTime(v){
-  if(v==null||v==='')return '—';
-  const s=String(v).trim();
-  let m=s.match(/^\d{4}-\d{2}-\d{2}T(\d{2}):(\d{2})/);
-  if(m){let h=+m[1];h=h%24;const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+m[2]+' '+ap}
-  m=s.match(/^(\d{1,2}):(\d{2})(?::\d{2})?$/);
-  if(m){let h=+m[1];h=((h%24)+24)%24;const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+m[2]+' '+ap}
-  return s;
+async function fbAction(a,i){
+  const r=FEEDBACK&&FEEDBACK[i];if(!r)return;
+  await rptAct(a==='reject'?'reject':'approve',r.key);
+  toast(a==='reject'?'✓ Dismissed':'✓ Marked read','ok');
+  loadReports('feedback');
 }
 async function issAction(a,i){
   const r=ISSUES&&ISSUES[i];if(!r)return;
   if(a==='fix'){go('buses');openBus(r.bus_id);return}
   if(a==='reject'){
-    if(!await confirmBox('Reject?','<b>'+esc(r.bus||'?')+'</b> issue reject karein?'))return;
+    if(!await confirmBox('Reject issue?','Reject report for <b>'+esc(r.bus||'?')+'</b>?'))return;
     await rptAct('reject',r.key);toast('✓ Rejected','ok');loadReports('issues');return;
   }
-  if(!await confirmBox('Handled mark karein?','<b>'+esc(r.bus||'?')+'</b> — ye issue dekh liya? Sheet mein approved mark ho jayega.'))return;
   await rptAct('approve',r.key);toast('✓ Marked handled','ok');loadReports('issues');
 }
+async function rptAction(a,i){
+  const r=REPORTS&&REPORTS[i];if(!r)return;
+  if(a==='fix'){if(r.bus_id){go('buses');openBus(r.bus_id)}else toast('No bus ID on report — search manually','err');return}
+  if(a==='reject'){
+    if(!await confirmBox('Reject time update?','Reject time update for <b>'+esc(r.bus||'?')+'</b>?'))return;
+    await rptAct('reject',r.key);toast('✓ Rejected','ok');loadReports('time');return;
+  }
+  const cleanT=normalizeTimeStr(r.time);
+  if(!cleanT||!r.bus_id||!r.stop){toast('Incomplete time/stop — open in Edit Bus','err');return}
+  if(!await confirmBox('Approve & make live?','<b>'+esc(r.bus||'?')+'</b> — <b>'+esc(r.stop)+'</b> → <b>'+esc(cleanT)+'</b>'))return;
+  const dir=(r.dir==='down')?'down':'up';
+  try{
+    await ensureAliases();
+    const targetId=(ALIASES&&ALIASES[r.bus_id])||r.bus_id;
+    let sha=null,ovr={};
+    try{const rr=await gh('/repos/'+S.repo+'/contents/data/time-overrides.json');sha=rr.sha;ovr=JSON.parse(b64d(rr.content))}catch(e){}
+    if(!ovr[targetId])ovr[targetId]={};
+    const cur=ovr[targetId][r.stop]||{};cur[dir]=cleanT;ovr[targetId][r.stop]=cur;
+    await ghPut('data/time-overrides.json',JSON.stringify(ovr,null,2)+'\n',`Report approved: ${r.bus} — ${r.stop} ${dir} ${cleanT}`,sha);
+    OVR=ovr;
+    await rptAct('approve',r.key);
+    toast('✓ Approved & live immediately','ok');loadReports('time');
+  }catch(e){toast('✗ Fail: '+e.message,'err')}
+}
+
+/* ---------- MISSING DATA QUEUE ---------- */
+function renderGaps(){
+  if(!IDX)return;
+  const q=($('#gapQ').value||'').trim().toLowerCase();
+  const rows=(IDX.buses||[]).filter(b=>{
+    if(GAP_MODE==='nodep'&&(b.departure_time||'').trim())return false;
+    if(GAP_MODE==='noreg'&&(b.reg_no||'').trim())return false;
+    if(GAP_MODE==='sparse'&&(b.total_stoppages||0)>2)return false;
+    if(q&&!(b._hay||'').includes(q))return false;
+    return true;
+  }).slice(0,80);
+  $('#gapRows').innerHTML=rows.length?rows.map(b=>`<tr class="rowlink" onclick="go('buses');openBus('${esc(b.id)}')">
+    <td><b>${esc(b.bus_name)}</b><div class="pe mono">${esc(b.reg_no||'no reg')}</div></td>
+    <td>${esc(b.operator||'Private')}</td>
+    <td>${esc(b.origin)} → ${esc(b.destination)}</td>
+    <td class="mono">${b.total_stoppages||0} stops · ${esc(b.departure_time||'no dep')}</td>
+    <td><span class="btn btn-ghost btn-sm">Fill ›</span></td>
+  </tr>`).join(''):'<tr><td colspan="5" class="empty">No matching buses in this queue.</td></tr>';
+}
+async function loadGaps(){await ensureIdx();renderGaps()}
+$$('[data-gap]').forEach(b=>b.onclick=()=>{
+  $$('[data-gap]').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');GAP_MODE=b.dataset.gap;renderGaps();
+});
+$('#gapQ').addEventListener('input',()=>renderGaps());
+
+/* ---------- NEW BUS CONTRIBUTIONS ---------- */
 async function findDup(r){
-  try{await ensureIdx()}catch(e){}
-  let cb={add:[]};
-  try{cb=JSON.parse(await rawGet('data/community_buses.json'))}catch(e){}
+  const idx=await ensureIdx();
+  let cb={add:[]};try{cb=JSON.parse(await rawGet('data/community_buses.json',true))}catch(e){}
   const nreg=String(r.reg||'').replace(/\s+/g,'').toUpperCase();
   const nb=String(r.bus||'').toLowerCase().replace(/[^a-z0-9]/g,'');
   const ofrom=String(r.from||'').toLowerCase().trim(),oto=String(r.to||'').toLowerCase().trim();
   const all=[];
-  if(IDX&&IDX.buses)for(const b of IDX.buses)all.push([b.bus_name||'',b.reg_no||'',b.origin||'',b.destination||'']);
+  if(idx&&idx.buses)for(const b of idx.buses)all.push([b.bus_name||'',b.reg_no||'',b.origin||'',b.destination||'']);
   if(cb.add)for(const b of cb.add)all.push([b.bus_name||'',b.reg_no||'',b.origin||'',b.destination||'']);
   for(const b of all){
     const breg=String(b[1]).replace(/\s+/g,'').toUpperCase();
@@ -608,462 +815,335 @@ async function findDup(r){
   }
   return null;
 }
-function parseStops(r){
+function parseStopsText(raw,fallbackFrom,fallbackTo,fallbackDep,fallbackArr){
   const out=[];
-  const parts=String(r.stops||'').split(';').map(x=>x.trim()).filter(Boolean);
+  const parts=String(raw||'').split(';').map(x=>x.trim()).filter(Boolean);
   for(const p of parts){
     const m=p.match(/^(.+?)\s*@\s*(.+)$/);
-    if(m)out.push({name:m[1].trim(),up:m[2].trim(),down:''});
+    if(m){const t=normalizeTimeStr(m[2]);out.push({name:m[1].trim(),up:t||m[2].trim(),down:''})}
     else out.push({name:p,up:'',down:''});
   }
-  if(!out.length){
-    out.push({name:r.from||'',up:fmtTime(r.dep)==='—'?'':fmtTime(r.dep),down:''});
-    out.push({name:r.to||'',up:'',down:''});
+  if(!out.length&&fallbackFrom&&fallbackTo){
+    out.push({name:fallbackFrom,up:fallbackDep||'',down:''});
+    out.push({name:fallbackTo,up:fallbackArr||'',down:''});
   }
   return out;
 }
 async function loadNewBuses(){
-  const tb=$('#busRows');
-  const tk=rptTok();
-  if(!tk){tb.innerHTML='<tr><td colspan="7" class="empty">Pehle Settings mein <b>Report Receiver Token</b> daalo.</td></tr>';return}
+  const tb=$('#busRows');const tk=rptTok();
+  if(!tk){tb.innerHTML='<tr><td colspan="7" class="empty">Add Report Receiver Token in Settings first.</td></tr>';return}
   tb.innerHTML='<tr><td colspan="7" class="empty">Loading…</td></tr>';
   let rows=[];
-  try{
-    const r=await fetch(RPT_URL+'?action=list-buses&token='+encodeURIComponent(tk));
-    const j=await r.json();
-    rows=(j.rows||[]).filter(x=>x.status==='new'||x.status==='invalid');
-  }catch(e){tb.innerHTML='<tr><td colspan="7" class="empty">Load fail: '+esc(e.message)+'</td></tr>';return}
-  BUSROWS=rows;
-  const fresh=rows.filter(x=>x.status==='new');
-  setBadge('busBadge',fresh.length);
-  const st=$('#stBusesNew');if(st)st.textContent=fresh.length;
-  if(!rows.length){tb.innerHTML='<tr><td colspan="7" class="empty">Koi nayi bus submission nahi — sab clear!</td></tr>';return}
+  try{const r=await fetch(RPT_URL+'?action=list-buses&token='+encodeURIComponent(tk));const j=await r.json();rows=(j.rows||[]).filter(x=>x.status==='new'||x.status==='invalid')}
+  catch(e){tb.innerHTML='<tr><td colspan="7" class="empty">Load fail: '+esc(e.message)+'</td></tr>';return}
+  BUSROWS=rows;const fresh=rows.filter(x=>x.status==='new');
+  setBadge('busBadge',fresh.length);$('#stBusesNew').textContent=fresh.length;
+  if(!rows.length){tb.innerHTML='<tr><td colspan="7" class="empty">No pending bus submissions.</td></tr>';return}
   tb.innerHTML=rows.map((r,i)=>{
     const inv=r.status==='invalid';
     const stopNames=String(r.stops||'').split(';').map(x=>x.trim().split('@')[0].trim()).filter(Boolean).join(', ');
     return `<tr style="${inv?'opacity:.55':''}">
-    <td><b>${esc(r.bus||'?')}</b>${inv?' <span class="tag o">invalid</span>':''}<div class="pe" style="font-size:11px;color:var(--muted2)">${esc(r.reg||'—')}</div><div id="dup${i}" style="font-size:11px;color:#b8791f;font-weight:600"></div></td>
-    <td>${esc(r.from||'?')} → ${esc(r.to||'?')}</td>
-    <td class="mono" style="white-space:nowrap">${esc(fmtTime(r.dep))}${r.arr?' – '+esc(fmtTime(r.arr)):''}</td>
-    <td style="max-width:180px;font-size:12px">${esc(stopNames||'—')}</td>
-    <td style="font-size:12px">${esc(r.name||'')}${r.email?'<div class="pe" style="font-size:11px;color:var(--muted2)">'+esc(r.email)+'</div>':''}${r.contact?'<div class="pe" style="font-size:11px;color:var(--muted2)">'+esc(r.contact)+'</div>':''}</td>
-    <td class="mono" style="white-space:nowrap;font-size:11.5px">${esc(String(r.key).split('|')[0])}</td>
-    <td>${inv?`<button class="btn btn-danger btn-sm" data-a="reject" data-i="${i}">Delete</button>`:`<button class="btn btn-primary btn-sm" data-a="approve" data-i="${i}">Approve</button> <button class="btn btn-danger btn-sm" data-a="reject" data-i="${i}">Reject</button>`}</td></tr>`;
+      <td><b>${esc(r.bus||'?')}</b>${inv?' <span class="tag o">invalid</span>':''}<div class="pe mono">${esc(r.reg||'—')}</div><div id="dup${i}" style="font-size:11px;color:var(--warn);font-weight:600"></div></td>
+      <td>${esc(r.from||'?')} → ${esc(r.to||'?')}</td>
+      <td class="mono" style="white-space:nowrap">${esc(fmtTime(r.dep))}${r.arr?' – '+esc(fmtTime(r.arr)):''}</td>
+      <td style="max-width:180px;font-size:12px">${esc(stopNames||'—')}</td>
+      <td style="font-size:12px">${esc(r.name||'')}</td>
+      <td class="mono" style="white-space:nowrap;font-size:11.5px">${esc(String(r.key).split('|')[0])}</td>
+      <td>${inv?`<button type="button" class="btn btn-danger btn-sm" data-a="reject" data-i="${i}">Delete</button>`:`<button type="button" class="btn btn-primary btn-sm" data-a="approve" data-i="${i}">Approve</button> <button type="button" class="btn btn-danger btn-sm" data-a="reject" data-i="${i}">Reject</button>`}</td>
+    </tr>`;
   }).join('');
-  tb.querySelectorAll('button[data-a]').forEach(btn=>btn.onclick=()=>busAction(btn.dataset.a,+btn.dataset.i));
-  rows.forEach(async (r,i)=>{
-    if(r.status!=='new')return;
-    try{
-      const d=await findDup(r);
-      if(d){const c=document.getElementById('dup'+i);if(c)c.innerHTML='⚠ Duplicate mila: '+esc(d.bus_name||'')+' '+(d.reg_no?'('+esc(d.reg_no)+') ':'')+(d.origin?esc(d.origin)+'→'+esc(d.destination):'')}
-    }catch(e){}
-  });
+  tb.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>busAction(b.dataset.a,+b.dataset.i));
+  rows.forEach(async(r,i)=>{if(r.status!=='new')return;try{const d=await findDup(r);if(d){const c=document.getElementById('dup'+i);if(c)c.textContent='⚠ Duplicate: '+d.bus_name}}catch(_){}});
 }
 async function busAction(a,i){
   const r=BUSROWS&&BUSROWS[i];if(!r)return;
-  if(a==='reject'){
-    if(!await confirmBox('Reject?','<b>'+esc(r.bus||'?')+'</b> submission reject karein?'))return;
-    await rptAct('reject-bus',r.key);toast('✓ Rejected','ok');loadNewBuses();return;
-  }
+  if(a==='reject'){if(!await confirmBox('Reject?','Reject <b>'+esc(r.bus||'?')+'</b>?'))return;await rptAct('reject-bus',r.key);toast('✓ Rejected','ok');loadNewBuses();return}
   const dup=await findDup(r).catch(()=>null);
-  if(dup&&!await confirmBox('Duplicate lag raha hai!','Ye bus shayad pehle se site pe hai ('+esc(dup.bus_name||'')+'). Phir bhi add karein?'))return;
-  if(!await confirmBox('Approve & site pe add?','<b>'+esc(r.bus||'?')+'</b> ('+esc(r.from||'?')+' → '+esc(r.to||'?')+') — community_buses.json update hoga + rebuild chalega (3-5 min live).'))return;
+  if(dup&&!await confirmBox('Possible Duplicate!','Similar bus exists: <b>'+esc(dup.bus_name)+'</b>. Still add?'))return;
+  if(!await confirmBox('Approve bus?','Add <b>'+esc(r.bus||'?')+'</b> ('+esc(r.from)+' → '+esc(r.to)+') & rebuild?'))return;
   try{
     let sha=null,cb={add:[],enrich:[]};
     try{const cr=await gh('/repos/'+S.repo+'/contents/data/community_buses.json');sha=cr.sha;cb=JSON.parse(b64d(cr.content))}catch(e){}
-    if(!cb.add)cb.add=[];
-    if(!cb.enrich)cb.enrich=[];
+    if(!cb.add)cb.add=[];if(!cb.enrich)cb.enrich=[];
     cb.add.push({
-      operator:r.bus||'Community',
-      bus_name:r.bus||'',
-      bus_type:'Private - Non AC',
-      reg_no:r.reg||'',
-      origin:r.from||'',
-      destination:r.to||'',
-      departure_time:fmtTime(r.dep)==='—'?'':fmtTime(r.dep),
-      arrival_time:fmtTime(r.arr)==='—'?'':fmtTime(r.arr),
-      route:(r.from||'')+' - '+(r.to||''),
-      source:'community contribution (form)',
-      detail_url:'',
-      contact_number:r.contact||'',
-      stops:parseStops(r)
+      operator:r.bus||'Community',bus_name:r.bus||'',bus_type:'Private - Non AC',reg_no:r.reg||'',
+      origin:r.from||'',destination:r.to||'',departure_time:fmtTime(r.dep)==='—'?'':fmtTime(r.dep),
+      arrival_time:fmtTime(r.arr)==='—'?'':fmtTime(r.arr),route:(r.from||'')+' - '+(r.to||''),
+      source:'community contribution (form)',detail_url:'',contact_number:r.contact||'',
+      stops:parseStopsText(r.stops,r.from,r.to,fmtTime(r.dep)==='—'?'':fmtTime(r.dep),'')
     });
-    await ghPut('data/community_buses.json',JSON.stringify(cb,null,2)+'\n','New bus approved: '+(r.bus||'')+' '+(r.from||'')+'-'+(r.to||'')+(r.name?(' (by '+r.name+')'):''),sha);
-    try{await gh('/repos/'+S.repo+'/actions/workflows/apply-overrides.yml/dispatches',{method:'POST',body:JSON.stringify({ref:'main'})})}catch(e){}
-    await rptAct('approve-bus',r.key);
-    if(r.name){
-      let csha=null,list=[];
-      try{const cr=await gh('/repos/'+S.repo+'/contents/data/contributors.json');csha=cr.sha;list=JSON.parse(b64d(cr.content))}catch(e){}
-      const f=list.find(c=>(c.name||'').toLowerCase()===String(r.name).toLowerCase());
-      if(f)f.count=(f.count||1)+1;else list.push({name:r.name,count:1});
-      list.sort((x,y)=>(y.count||0)-(x.count||0));
-      await ghPut('data/contributors.json',JSON.stringify(list.slice(0,20),null,2)+'\n','contributors — '+r.name,csha);
-    }
-    toast('✓ Approved — rebuild chal pada, 3-5 min mein live','ok');
-    loadNewBuses();
+    await ghPut('data/community_buses.json',JSON.stringify(cb,null,2)+'\n',`New bus approved: ${r.bus} ${r.from}-${r.to}`,sha);
+    try{await gh(`/repos/${S.repo}/actions/workflows/apply-overrides.yml/dispatches`,{method:'POST',body:JSON.stringify({ref:'main'})})}catch(e){}
+    await rptAct('approve-bus',r.key);toast('✓ Approved — rebuild started','ok');loadNewBuses();
   }catch(e){toast('✗ Fail: '+e.message,'err')}
 }
 
-$('#rebuildBtn')?.addEventListener('click',async()=>{
-  if(!await confirmBox('Rebuild & Publish?','SEO pages + app data regenerate honge (GitHub Actions). 2-3 minute lagte hain. Continue?'))return;
+$('#rebuildBtn').onclick=async()=>{
+  if(!await confirmBox('Rebuild & Publish?','Triggers GitHub Actions <span class="kbd">apply-overrides.yml</span> (2–4 min). Continue?'))return;
   const b=$('#rebuildBtn');b.disabled=true;b.innerHTML='<span class="spin"></span> Triggering…';
-  try{
-    await gh(`/repos/${S.repo}/actions/workflows/apply-overrides.yml/dispatches`,{method:'POST',body:JSON.stringify({ref:'main'})});
-    toast('✓ Rebuild workflow chal pada — 2-3 min mein complete.','ok');
-  }catch(e){toast('✗ Workflow trigger fail: '+e.message+' (Actions:Write permission chahiye token mein)','err')}
-  b.disabled=false;b.innerHTML='↻ Rebuild & Publish Site';
-});
+  try{await gh(`/repos/${S.repo}/actions/workflows/apply-overrides.yml/dispatches`,{method:'POST',body:JSON.stringify({ref:'main'})});toast('✓ Rebuild workflow dispatched','ok')}
+  catch(e){toast('✗ Trigger fail: '+e.message,'err')}
+  b.disabled=false;b.textContent='↻ Rebuild & Publish Site';
+};
 
-/* ---------- bus times ---------- */
+/* ---------- BUS SEARCH & FULL EDITOR ---------- */
 let searchTimer=null;
-$('#busQ').addEventListener('input',e=>{
-  clearTimeout(searchTimer);searchTimer=setTimeout(()=>busSearch(e.target.value),250);
-});
-async function ensureIdx(){if(!IDX){try{IDX=JSON.parse(await rawGet('data/app-index.json'))}catch(e){toast('App index load fail: '+e.message,'err');return}}}
+$('#busQ').addEventListener('input',e=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>busSearch(e.target.value),140)});
 async function busSearch(q){
-  q=(q||'').trim().toLowerCase();await ensureIdx();if(!IDX)return;
+  q=(q||'').trim().toLowerCase();const idx=await ensureIdx();if(!idx)return;
   const box=$('#busResultsBox'),tb=$('#busResults'),hint=$('#busSearchHint');
   if(q.length<2){box.style.display='none';hint.style.display='block';return}
   const terms=q.split(/\s+/);
-  const res=IDX.buses.filter(b=>{
-    const hay=((b.bus_name||'')+' '+(b.reg_no||'')+' '+(b.origin||'')+' '+(b.destination||'')).toLowerCase();
-    return terms.every(t=>hay.includes(t));
-  }).slice(0,40);
+  const res=idx.buses.filter(b=>terms.every(t=>(b._hay||'').includes(t))).slice(0,50);
   hint.style.display='none';box.style.display='block';
-  tb.innerHTML=res.length?res.map(b=>`<tr class="rowlink" data-id="${b.id}"><td><b>${esc(b.bus_name)}</b></td><td class="mono">${esc(b.reg_no||'—')}</td><td>${esc(b.origin)} → ${esc(b.destination)}</td><td class="mono">${esc(b.departure_time||'—')}</td><td>›</td></tr>`).join('')
-    :`<tr><td colspan="5" class="empty">Kuch nahi mila — spelling check karein</td></tr>`;
+  tb.innerHTML=res.length?res.map(b=>`<tr class="rowlink" data-id="${esc(b.id)}">
+    <td><b>${esc(b.bus_name)}</b><div class="pe">${esc(b.operator||'')}</div></td>
+    <td class="mono">${esc(b.reg_no||'—')}</td>
+    <td>${esc(b.origin)} → ${esc(b.destination)}</td>
+    <td class="mono">${esc(b.departure_time||'—')}</td>
+    <td>›</td>
+  </tr>`).join(''):'<tr><td colspan="5" class="empty">No matching buses found.</td></tr>';
   tb.querySelectorAll('tr.rowlink').forEach(tr=>tr.onclick=()=>openBus(tr.dataset.id));
 }
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'\u0026amp;','<':'\u0026lt;','>':'\u0026gt;','"':'\u0026quot;',"'":'\u0026#39;'}[c]})}
-let BUS=null;
+
 async function openBus(id){
+  $('#busCreator').style.display='none';
   const card=$('#busEditor');card.style.display='block';
-  $('#busHead').innerHTML='<span class="spin"></span> Loading…';
+  $('#busHead').innerHTML='<span class="spin"></span> Loading bus details…';
   card.scrollIntoView({behavior:'smooth'});
-  try{BUS=JSON.parse(await rawGet('data/bus-details/'+id+'.json'))}catch(e){$('#busHead').textContent='Load fail: '+e.message;return}
-  const ov=OVR&&OVR[id]||{};
-  $('#busHead').innerHTML=`<div><div class="bn">${esc(BUS.bus_name)} <span class="tag">${esc(BUS.reg_no||'')}</span></div>
-   <div class="meta">${esc(BUS.origin)} ⇄ ${esc(BUS.destination)} · ${BUS.stoppages.length} stops · dep ${esc(BUS.departure_time||'—')} · ${esc(BUS.source||'')}</div></div>
-   <div style="flex:1"></div><div class="meta mono">id: ${esc(id)}</div>`;
-  $('#stopRows').innerHTML=BUS.stoppages.map((s,i)=>{
+  await ensureAliases();
+  const realId=(ALIASES&&ALIASES[id])||id;
+  try{
+    const shardName=busDetailShard(realId);
+    const shard=JSON.parse(await rawGet('data/bus-details/'+shardName+'.json',true));
+    CUR_BUS=shard&&shard[realId];
+    if(!CUR_BUS)throw new Error('Bus ID missing in shard '+shardName);
+    if(!CUR_BUS.id)CUR_BUS.id=realId;
+  }catch(e){$('#busHead').innerHTML='<span style="color:var(--bad)">Load fail: '+esc(e.message)+'</span>';return}
+  if(!OVR){try{OVR=JSON.parse(await rawGet('data/time-overrides.json',true))}catch(e){OVR={}}}
+  const ov=(OVR&&OVR[realId])||{};
+  const stops=CUR_BUS.stoppages||[];
+  $('#busHead').innerHTML=`<div>
+    <div class="bn">${esc(CUR_BUS.bus_name)} ${CUR_BUS.reg_no?`<span class="tag">${esc(CUR_BUS.reg_no)}</span>`:''}</div>
+    <div class="meta">${esc(CUR_BUS.origin)} ⇄ ${esc(CUR_BUS.destination)} · ${stops.length} stops · dep ${esc(CUR_BUS.departure_time||'—')} · ${esc(CUR_BUS.operator||'')}</div>
+  </div>
+  <div style="flex:1"></div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <span class="meta mono">${esc(realId)}</span>
+    <a class="btn btn-ghost btn-sm" href="/#/bus/${encodeURIComponent(realId)}" target="_blank" rel="noopener">Live Page ↗</a>
+  </div>`;
+  $('#stopRows').innerHTML=stops.length?stops.map((s,i)=>{
     const o=ov[s.name]||{};
     return `<tr data-i="${i}" data-stop="${esc(s.name)}">
-     <td class="mono" style="color:var(--muted2)">${s.no}</td>
-     <td><b>${esc(s.name)}</b>${o.up||o.down?' <span class="tag g" style="font-size:10px">override</span>':''}</td>
-     <td><input class="tcell" data-col="up" value="${esc(s.up_time||'')}" placeholder="—"></td>
-     <td><input class="tcell" data-col="down" value="${esc(s.down_time||'')}" placeholder="—"></td></tr>`}).join('');
+      <td class="mono" style="color:var(--muted2)">${s.no||i+1}</td>
+      <td><b>${esc(s.name)}</b>${o.up||o.down?' <span class="tag g" style="font-size:10px">override</span>':''}</td>
+      <td><input class="tcell" data-col="up" value="${esc(o.up||s.up_time||'')}" placeholder="—"></td>
+      <td><input class="tcell" data-col="down" value="${esc(o.down||s.down_time||'')}" placeholder="—"></td>
+    </tr>`;
+  }).join(''):'<tr><td colspan="4" class="empty">No stops yet — add stoppages below.</td></tr>';
   $('#stopRows').querySelectorAll('input').forEach(inp=>{
-    inp.addEventListener('input',()=>{inp.closest('tr').classList.add('dirty');$('#dirtyTag').style.display='inline-block'});
+    inp.addEventListener('input',()=>{inp.closest('tr').classList.add('dirty');HAS_DIRTY=true;$('#dirtyTag').style.display='inline-flex'});
   });
-  $('#dirtyTag').style.display='none';
+  HAS_DIRTY=false;$('#dirtyTag').style.display='none';
+
+  // Populate advanced metadata editor
+  $('#edBusName').value=CUR_BUS.bus_name||'';
+  $('#edBusReg').value=CUR_BUS.reg_no||'';
+  $('#edBusOp').value=CUR_BUS.operator||'';
+  $('#edBusType').value=CUR_BUS.bus_type||'';
+  $('#edBusDep').value=CUR_BUS.departure_time||'';
+  $('#edBusArr').value=CUR_BUS.arrival_time||'';
+  $('#edBusContact').value=(CUR_BUS.contact_number&&CUR_BUS.contact_number!=='Not Available !')?CUR_BUS.contact_number:'';
+  $('#edBusDepot').value=CUR_BUS.depot_name||'';
+  $('#edBusStops').value=stops.map(s=>s.name+(s.up_time?' @ '+s.up_time:'')).join('; ');
 }
-$('#backToSearch').onclick=()=>{$('#busEditor').style.display='none'};
+$('#backToSearch').onclick=()=>{$('#busEditor').style.display='none';HAS_DIRTY=false};
+
 $('#saveTimes').onclick=async()=>{
   const dirtyRows=[...$('#stopRows').querySelectorAll('tr.dirty')];
-  if(!dirtyRows.length){toast('Koi change nahi hai','');return}
-  if(!BUS)return;
+  if(!dirtyRows.length){toast('No changed stop times','');return}
+  if(!CUR_BUS)return;
   const bad=[];
   dirtyRows.forEach(tr=>tr.querySelectorAll('input').forEach(inp=>{
-    const v=inp.value.trim();if(v&&!/^\d{1,2}:\d{2}\s*(AM|PM)$/i.test(v))bad.push(v);
+    const v=inp.value.trim();if(v&&normalizeTimeStr(v)===null)bad.push(v);
   }));
-  if(bad.length){toast('✗ Galat time format: '+bad.join(', ')+' — jaise "9:30 AM" likhein','err');return}
-  if(!await confirmBox('Save time overrides?',`<b>${esc(BUS.bus_name)}</b> (${dirtyRows.length} stop${dirtyRows.length>1?'s':''} changed) — data/time-overrides.json commit hoga.`))return;
+  if(bad.length){toast('✗ Invalid time: '+bad.join(', ')+' — use 9:30 AM or 17:30','err');return}
+  if(!await confirmBox('Save time overrides?',`<b>${esc(CUR_BUS.bus_name)}</b> (${dirtyRows.length} stop changes) → <span class="kbd">data/time-overrides.json</span>.`))return;
   const b=$('#saveTimes');b.disabled=true;b.innerHTML='<span class="spin"></span> Saving…';
   try{
     let sha=null,ovr={};
     try{const r=await gh(`/repos/${S.repo}/contents/data/time-overrides.json`);sha=r.sha;ovr=JSON.parse(b64d(r.content))}catch(e){}
-    if(!ovr[BUS.id])ovr[BUS.id]={};
+    if(!ovr[CUR_BUS.id])ovr[CUR_BUS.id]={};
     dirtyRows.forEach(tr=>{
-      const stop=tr.dataset.stop;const up=tr.querySelector('[data-col=up]').value.trim();
-      const down=tr.querySelector('[data-col=down]').value.trim();
-      const cur=ovr[BUS.id][stop]||{};
-      if(up)cur.up=up;if(down)cur.down=down;
-      if(!up)delete cur.up;if(!down)delete cur.down;
-      if(Object.keys(cur).length)ovr[BUS.id][stop]=cur;else delete ovr[BUS.id][stop];
+      const stop=tr.dataset.stop;
+      const upRaw=tr.querySelector('[data-col=up]').value.trim();
+      const dnRaw=tr.querySelector('[data-col=down]').value.trim();
+      const up=upRaw?normalizeTimeStr(upRaw):'';
+      const down=dnRaw?normalizeTimeStr(dnRaw):'';
+      const cur=ovr[CUR_BUS.id][stop]||{};
+      if(up)cur.up=up;else delete cur.up;
+      if(down)cur.down=down;else delete cur.down;
+      if(Object.keys(cur).length)ovr[CUR_BUS.id][stop]=cur;else delete ovr[CUR_BUS.id][stop];
     });
-    if(!Object.keys(ovr[BUS.id]).length)delete ovr[BUS.id];
-    const msg=`Admin: time override — ${BUS.bus_name} ${BUS.reg_no||''} (${dirtyRows.map(t=>t.dataset.stop).join(', ')})`;
-    await ghPut('data/time-overrides.json',JSON.stringify(ovr,null,2)+'\n',msg,sha);
-    OVR=ovr;
-    dirtyRows.forEach(tr=>tr.classList.remove('dirty'));
-    $('#dirtyTag').style.display='none';
-    toast('✓ Saved! Site pe turant live ho jayega.','ok');
+    if(!Object.keys(ovr[CUR_BUS.id]).length)delete ovr[CUR_BUS.id];
+    await ghPut('data/time-overrides.json',JSON.stringify(ovr,null,2)+'\n',`Admin: time override — ${CUR_BUS.bus_name} ${CUR_BUS.reg_no||''}`,sha);
+    OVR=ovr;dirtyRows.forEach(tr=>tr.classList.remove('dirty'));HAS_DIRTY=false;$('#dirtyTag').style.display='none';
+    toast('✓ Saved! Live immediately on site.','ok');
   }catch(e){toast('✗ Save fail: '+e.message,'err')}
-  b.disabled=false;b.innerHTML='💾 Save Time Overrides';
+  b.disabled=false;b.textContent='💾 Save Time Overrides';
 };
 
-/* ---------- add brand new bus ---------- */
-$('#btnShowAddBus').onclick=()=>{
-  $('#busEditor').style.display='none';
-  $('#busCreator').style.display='block';
-  $('#busCreator').scrollIntoView({behavior:'smooth'});
-};
-const hideAddBus=()=>{$('#busCreator').style.display='none'};
-$('#btnCancelAddBus').onclick=hideAddBus;
-$('#btnCancelAddBus2').onclick=hideAddBus;
-
-$('#btnSaveNewBus').onclick=async()=>{
-  const bname=$('#newBusName').value.trim();
-  const op=$('#newBusOp').value.trim();
-  const btype=$('#newBusType').value.trim();
-  const reg=$('#newBusReg').value.trim();
-  const from=$('#newBusFrom').value.trim();
-  const to=$('#newBusTo').value.trim();
-  const dep=$('#newBusDep').value.trim();
-  const arr=$('#newBusArr').value.trim();
-  const contact=$('#newBusContact').value.trim();
-  const depot=$('#newBusDepot').value.trim();
-  const rawStops=$('#newBusStops').value.trim();
-
-  if(!bname||!from||!to||!dep){
-    toast('✗ Please fill required fields: Bus Name, From, To, Departure Time','err');
-    return;
-  }
-  const timeRegex=/^\d{1,2}:\d{2}\s*(AM|PM)$/i;
-  if(!timeRegex.test(dep)){
-    toast('✗ Invalid departure time (e.g. "7:30 AM")','err');
-    return;
-  }
-  if(arr&&!timeRegex.test(arr)){
-    toast('✗ Invalid arrival time (e.g. "9:15 AM")','err');
-    return;
-  }
-
-  const stops=[];
-  if(rawStops){
-    const parts=rawStops.split(';').map(x=>x.trim()).filter(Boolean);
-    for(const p of parts){
-      const m=p.match(/^(.+?)\s*@\s*(.+)$/);
-      if(m)stops.push({name:m[1].trim(),up:m[2].trim(),down:''});
-      else stops.push({name:p,up:'',down:''});
-    }
-  }
-  if(!stops.length){
-    stops.push({name:from,up:dep,down:''});
-    if(arr)stops.push({name:to,up:arr,down:''});
-    else stops.push({name:to,up:'',down:''});
-  }
-
-  if(!await confirmBox('Add this bus to site?',`<b>${esc(bname)}</b> (${esc(from)} → ${esc(to)}) — community_buses.json mein add hoga aur rebuild trigger hoga.`))return;
-
-  const b=$('#btnSaveNewBus');
-  b.disabled=true;
-  b.innerHTML='<span class="spin"></span> Saving…';
+$('#btnSaveBusMeta').onclick=async()=>{
+  if(!CUR_BUS)return;
+  const depRaw=$('#edBusDep').value.trim(),arrRaw=$('#edBusArr').value.trim();
+  const dep=depRaw?normalizeTimeStr(depRaw):'';const arr=arrRaw?normalizeTimeStr(arrRaw):'';
+  if((depRaw&&!dep)||(arrRaw&&!arr)){toast('✗ Invalid departure/arrival time','err');return}
+  if(!await confirmBox('Save metadata / stops?','Queues updated record in <span class="kbd">data/community_buses.json</span> and triggers rebuild (3–5 min).'))return;
+  const b=$('#btnSaveBusMeta');b.disabled=true;b.innerHTML='<span class="spin"></span> Saving…';
   try{
     let sha=null,cb={add:[],enrich:[]};
-    try{
-      const cr=await gh('/repos/'+S.repo+'/contents/data/community_buses.json');
-      sha=cr.sha;
-      cb=JSON.parse(b64d(cr.content));
-    }catch(e){}
-    if(!cb.add)cb.add=[];
-    if(!cb.enrich)cb.enrich=[];
-
+    try{const cr=await gh('/repos/'+S.repo+'/contents/data/community_buses.json');sha=cr.sha;cb=JSON.parse(b64d(cr.content))}catch(e){}
+    if(!cb.add)cb.add=[];if(!cb.enrich)cb.enrich=[];
+    const stops=parseStopsText($('#edBusStops').value,CUR_BUS.origin,CUR_BUS.destination,dep,arr);
     cb.add.push({
-      operator:op||'Private',
-      bus_name:bname,
-      bus_type:btype||'Private - NON AC',
-      reg_no:reg||'',
-      origin:from,
-      destination:to,
-      departure_time:dep,
-      arrival_time:arr||'',
-      contact_number:contact||'',
-      depot_name:depot||'',
-      route:`${from} - ${to}`,
-      source:'Admin Direct Entry',
-      detail_url:'',
-      stops:stops
+      id:CUR_BUS.id,
+      operator:$('#edBusOp').value.trim()||CUR_BUS.operator||'Private',
+      bus_name:$('#edBusName').value.trim()||CUR_BUS.bus_name,
+      bus_type:$('#edBusType').value.trim()||CUR_BUS.bus_type||'Private - NON AC',
+      reg_no:$('#edBusReg').value.trim(),
+      origin:CUR_BUS.origin,destination:CUR_BUS.destination,
+      departure_time:dep,arrival_time:arr,
+      contact_number:$('#edBusContact').value.trim(),
+      depot_name:$('#edBusDepot').value.trim(),
+      route:`${CUR_BUS.origin} - ${CUR_BUS.destination}`,
+      source:'Admin Edit',detail_url:'',stops
     });
-
-    await ghPut('data/community_buses.json',JSON.stringify(cb,null,2)+'\n',`Admin: Add new bus ${bname} (${from} -> ${to})`,sha);
-    try{
-      await gh(`/repos/${S.repo}/actions/workflows/apply-overrides.yml/dispatches`,{method:'POST',body:JSON.stringify({ref:'main'})});
-    }catch(e){}
-
-    toast('✓ Bus added successfully! Auto-rebuild triggered (3-5 min live)','ok');
-    hideAddBus();
-    $('#newBusName').value='';
-    $('#newBusReg').value='';
-    $('#newBusFrom').value='';
-    $('#newBusTo').value='';
-    $('#newBusDep').value='';
-    $('#newBusArr').value='';
-    $('#newBusContact').value='';
-    $('#newBusDepot').value='';
-    $('#newBusStops').value='';
-  }catch(e){
-    toast('✗ Add bus failed: '+e.message,'err');
-  }
-  b.disabled=false;
-  b.innerHTML='💾 Save & Add Bus';
-};
-
-/* ---------- blog ---------- */
-const BLOG_TMPL=(t,slug,excerpt,body)=>`<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${t}</title>
-<meta name="description" content="${excerpt}">
-<link rel="canonical" href="https://busjatri.in/blog/${slug}">
-<meta property="og:title" content="${t}">
-<meta property="og:description" content="${excerpt}">
-<meta property="og:image" content="https://busjatri.in/og-image.png?v=87ab872c">
-<meta property="og:type" content="article">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;900&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#1c2333;--mut:#5b6472;--line:#e5e9f2;--acc:#4f46e5}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'IBM Plex Sans',system-ui,sans-serif;color:var(--ink);background:#fbfcfe;line-height:1.75}
-.wrap{max-width:760px;margin:0 auto;padding:36px 22px 70px}
-header{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:30px}
-.logo{font-weight:700;font-size:15px;color:var(--mut);letter-spacing:.02em}
-.logo b{color:var(--acc)}
-h1{font-family:'Fraunces',serif;font-size:clamp(26px,4.6vw,38px);line-height:1.2;margin:18px 0 10px}
-.meta{color:var(--mut);font-size:13.5px}
-.meta a{color:var(--acc)}
-article h2{font-family:'Fraunces',serif;font-size:24px;margin:34px 0 12px}
-article h3{font-size:18px;margin:26px 0 10px}
-article p{margin:0 0 16px}
-article ul,article ol{margin:0 0 16px 22px}
-article table{width:100%;border-collapse:collapse;font-size:14px;margin:18px 0}
-article th{background:#eef1fa;text-align:left;padding:9px 12px;border:1px solid var(--line)}
-article td{padding:9px 12px;border:1px solid var(--line)}
-article img{max-width:100%;border-radius:12px}
-article blockquote{border-left:3px solid var(--acc);padding:4px 18px;color:var(--mut);margin:16px 0}
-footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:13.5px}
-footer a{color:var(--acc)}
-</style>
-<!-- Google tag (gtag.js) - GA4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-L4E3D1YX9X"><\/script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-L4E3D1YX9X');
-<\/script>
-</head>
-<body>
-<div class="wrap">
-<header class="header">
-  <div class="container header-inner" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
-    <div class="logo"><a href="/">🚌 Bus<b>Jatri</b></a> — West Bengal Bus Timetable</div>
-    <style id="bjHdrCss">.label-bn{display:none!important}body.lang-bn .label-en{display:none!important}body.lang-bn .label-bn{display:inline!important}</style>
-<nav class="bj-nav" style="display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px;margin-left:auto;justify-content:flex-end">
-      
-      <span class="bj-lang" style="display:flex;gap:4px;margin-left:2px">
-        <button type="button" id="langEn" class="bj-langbtn" style="background:var(--amber-soft,#f6e7c6);border:1px solid var(--line,#d8cfc0);border-radius:999px;padding:6px 12px;min-height:38px;font-weight:700;font-size:12.5px;cursor:pointer;color:var(--ink,#2b2118);font-family:inherit;line-height:1.2;white-space:nowrap;flex:0 0 auto">EN</button>
-        <button type="button" id="langBn" class="bj-langbtn" style="background:transparent;border:1px solid var(--line,#d8cfc0);border-radius:999px;padding:6px 12px;min-height:38px;font-weight:700;font-size:12.5px;cursor:pointer;color:var(--ink,#2b2118);font-family:inherit;line-height:1.2;white-space:nowrap;flex:0 0 auto">বাংলা</button>
-      </span>
-      <button type="button" id="themeBtn" class="bj-themebtn" aria-label="Toggle dark mode" title="Toggle dark mode" style="width:38px;height:38px;border-radius:50%;border:1px solid var(--line,#d8cfc0);background:transparent;color:var(--ink,#2b2118);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:0 0 auto"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg></button>
-    </nav>
-  </div>
-</header>
-<article>
-${body}
-</article>
-<footer>
-Live bus timings ke liye <a href="/">BusJatri.in</a> kholo — 4,000+ buses, poora West Bengal.<br>
-<small>Times badal sakte hain; final update ke liye operator/conductor se confirm karein.</small>
-</footer>
-</div>
-<script src="js/hdr.js?v=7d23deaf"><\/script>
-<script defer src="/js/cookie-consent.js?v=d1122f0b"><\/script>
-</body>
-</html>
-`;
-let EDIT_MODE='new';
-async function loadBlog(){
-  try{BLOGM=JSON.parse(await rawGet('data/blog-manifest.json'))}catch(e){BLOGM=[]}
-  BLOGM.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-  $('#blogRows').innerHTML=BLOGM.length?BLOGM.map(p=>`<tr class="post-row" data-slug="${esc(p.slug)}">
-   <td><div class="pt">${esc(p.title)}</div><div class="pe">${esc(p.excerpt||'')}</div></td>
-   <td class="mono" style="white-space:nowrap">${esc(p.date||'')}</td>
-   <td><button class="btn btn-ghost btn-sm" data-act="edit" data-slug="${esc(p.slug)}">Edit</button>
-       <button class="btn btn-ghost btn-sm" style="margin-left:6px" data-act="view" data-slug="${esc(p.slug)}">↗</button></td></tr>`).join('')
-  :`<tr><td colspan="3" class="empty">Koi post nahi — "+ New Post" se shuru karein</td></tr>`;
-  $('#blogRows').querySelectorAll('button').forEach(b=>b.onclick=()=>{
-    if(b.dataset.act==='view'){window.open('/blog/'+b.dataset.slug+'.html','_blank')}
-    else editPost(b.dataset.slug);
-  });
-}
-function newPost(){EDIT_MODE='new';
-  $('#blogListCard').style.display='none';$('#blogEditor').style.display='block';
-  $('#blogEditorTitle').textContent='✍ New Post';
-  $('#pTitle').value='';$('#pSlug').value='';$('#pExcerpt').value='';
-  $('#pDate').value=new Date().toISOString().slice(0,10);
-  $('#pBody').value='<h2>Introduction</h2>\n<p>…</p>\n<h2>Bus Time Table</h2>\n<table>\n<tr><th>Bus</th><th>Departure</th><th>Arrival</th></tr>\n<tr><td></td><td></td><td></td></tr>\n</table>\n<h2>Tips</h2>\n<ul><li></li></ul>';
-}
-function editPost(slug){
-  const p=BLOGM.find(x=>x.slug===slug);if(!p)return;
-  $('#blogListCard').style.display='none';$('#blogEditor').style.display='block';
-  $('#blogEditorTitle').textContent='✏ Edit Post';
-  $('#pTitle').value=p.title;$('#pSlug').value=p.slug;$('#pExcerpt').value=p.excerpt||'';
-  $('#pDate').value=p.date||'';
-  $('#pBody').value='<span class="spin"></span> Loading content…';
-  rawGet('blog/'+slug+'.html').then(h=>{
-    const m=h.match(/<article>([\s\S]*?)<\/article>/);
-    $('#pBody').value=m?m[1].trim():h;
-  }).catch(e=>{$('#pBody').value='';toast('Content load fail: '+e.message,'err')});
-  EDIT_MODE=slug;
-}
-$('#newPostBtn').onclick=newPost;
-$('#backToBlog').onclick=()=>{$('#blogEditor').style.display='none';$('#blogListCard').style.display='block'};
-$('#pTitle').addEventListener('input',()=>{
-  if(EDIT_MODE==='new')$('#pSlug').value=$('#pTitle').value.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80);
-});
-$('#savePost').onclick=async()=>{
-  const title=$('#pTitle').value.trim(),slug=$('#pSlug').value.trim().toLowerCase().replace(/[^a-z0-9-]/g,'');
-  const excerpt=$('#pExcerpt').value.trim(),date=$('#pDate').value,body=$('#pBody').value.trim();
-  if(!title||!slug||!body){toast('Title, slug aur content zaroori hain','err');return}
-  if(!/^[a-z0-9][a-z0-9-]*$/.test(slug)){toast('Slug galat: sirf chhote letters, numbers, dash','err');return}
-  const b=$('#savePost');b.disabled=true;b.innerHTML='<span class="spin"></span> Saving…';
-  try{
-    let sha=null;try{const r=await gh(`/repos/${S.repo}/contents/blog/${slug}.html`);sha=r.sha}catch(e){}
-    const html=BLOG_TMPL(title.replace(/\"/g,'\u0026quot;'),slug,excerpt.replace(/\"/g,'\u0026quot;'),body);
-    await ghPut('blog/'+slug+'.html',html,`Admin: blog post — ${title}` + (sha?' (update)':''),sha);
-    let msha=null,m=BLOGM.slice();
-    try{const r=await gh(`/repos/${S.repo}/contents/data/blog-manifest.json`);msha=r.sha}catch(e){}
-    m=m.filter(x=>x.slug!==slug);
-    m.unshift({slug,title,date:date||new Date().toISOString().slice(0,10),excerpt:excerpt||title});
-    await ghPut('data/blog-manifest.json',JSON.stringify(m,null,2)+'\n',`Admin: blog manifest — ${title}`,msha);
-    BLOGM=m;
-    toast('✓ Post saved: /blog/'+slug+'.html','ok');
-    $('#blogEditor').style.display='none';$('#blogListCard').style.display='block';loadBlog();
+    await ghPut('data/community_buses.json',JSON.stringify(cb,null,2)+'\n',`Admin: Edit ${CUR_BUS.bus_name} (${CUR_BUS.id})`,sha);
+    try{await gh(`/repos/${S.repo}/actions/workflows/apply-overrides.yml/dispatches`,{method:'POST',body:JSON.stringify({ref:'main'})})}catch(e){}
+    toast('✓ Metadata saved & rebuild triggered!','ok');
   }catch(e){toast('✗ Save fail: '+e.message,'err')}
-  b.disabled=false;b.innerHTML='💾 Save Post';
+  b.disabled=false;b.textContent='Save Bus Metadata / Stops & Rebuild';
 };
 
-/* ---------- settings ---------- */
+$('#btnRemoveBus').onclick=async()=>{
+  if(!CUR_BUS)return;
+  const why=prompt('Reason for archiving/removing this bus? (e.g. Service permanently discontinued)','Service discontinued by operator');
+  if(!why)return;
+  if(!await confirmBox('Archive dead bus?',`Add <b>${esc(CUR_BUS.bus_name)}</b> (<span class="mono">${esc(CUR_BUS.id)}</span>) to <span class="kbd">data/bus_removals.json</span>?`))return;
+  try{
+    let sha=null,rem=[];
+    try{const r=await gh(`/repos/${S.repo}/contents/data/bus_removals.json`);sha=r.sha;rem=JSON.parse(b64d(r.content))}catch(e){}
+    if(!rem.some(x=>x.id===CUR_BUS.id))rem.push({id:CUR_BUS.id,reason:why});
+    await ghPut('data/bus_removals.json',JSON.stringify(rem,null,2)+'\n',`Admin: Archive ${CUR_BUS.id}`,sha);
+    toast('✓ Added to bus_removals.json (removed on next rebuild)','ok');
+  }catch(e){toast('✗ Fail: '+e.message,'err')}
+};
+
+/* ---------- ADD NEW BUS ---------- */
+$('#btnShowAddBus').onclick=()=>{$('#busEditor').style.display='none';$('#busCreator').style.display='block';$('#busCreator').scrollIntoView({behavior:'smooth'})};
+const hideAddBus=()=>{$('#busCreator').style.display='none'};
+$('#btnCancelAddBus').onclick=hideAddBus;$('#btnCancelAddBus2').onclick=hideAddBus;
+
+$('#btnSaveNewBus').onclick=async()=>{
+  const bname=$('#newBusName').value.trim(),op=$('#newBusOp').value.trim(),btype=$('#newBusType').value.trim();
+  const reg=$('#newBusReg').value.trim(),from=$('#newBusFrom').value.trim(),to=$('#newBusTo').value.trim();
+  const depRaw=$('#newBusDep').value.trim(),arrRaw=$('#newBusArr').value.trim();
+  const dep=normalizeTimeStr(depRaw),arr=arrRaw?normalizeTimeStr(arrRaw):'';
+  if(!bname||!from||!to||!depRaw){toast('✗ Fill required fields: Name, From, To, Departure','err');return}
+  if(!dep||(arrRaw&&!arr)){toast('✗ Invalid time — use 7:30 AM or 17:30','err');return}
+  const dup=await findDup({bus:bname,reg,from,to}).catch(()=>null);
+  if(dup&&!await confirmBox('Possible Duplicate Found!','Similar bus already exists: <b>'+esc(dup.bus_name)+'</b> ('+esc(dup.origin)+'→'+esc(dup.destination)+'). Still add?'))return;
+  if(!await confirmBox('Add new bus?',`<b>${esc(bname)}</b> (${esc(from)} → ${esc(to)})`))return;
+  const b=$('#btnSaveNewBus');b.disabled=true;b.innerHTML='<span class="spin"></span> Saving…';
+  try{
+    let sha=null,cb={add:[],enrich:[]};
+    try{const cr=await gh('/repos/'+S.repo+'/contents/data/community_buses.json');sha=cr.sha;cb=JSON.parse(b64d(cr.content))}catch(e){}
+    if(!cb.add)cb.add=[];if(!cb.enrich)cb.enrich=[];
+    cb.add.push({
+      operator:op||'Private',bus_name:bname,bus_type:btype||'Private - NON AC',reg_no:reg,
+      origin:from,destination:to,departure_time:dep,arrival_time:arr,
+      contact_number:$('#newBusContact').value.trim(),depot_name:$('#newBusDepot').value.trim(),
+      route:`${from} - ${to}`,source:'Admin Direct Entry',detail_url:'',
+      stops:parseStopsText($('#newBusStops').value,from,to,dep,arr)
+    });
+    await ghPut('data/community_buses.json',JSON.stringify(cb,null,2)+'\n',`Admin: Add bus ${bname} (${from} -> ${to})`,sha);
+    try{await gh(`/repos/${S.repo}/actions/workflows/apply-overrides.yml/dispatches`,{method:'POST',body:JSON.stringify({ref:'main'})})}catch(e){}
+    toast('✓ Bus added & rebuild started!','ok');hideAddBus();
+    ['#newBusName','#newBusReg','#newBusFrom','#newBusTo','#newBusDep','#newBusArr','#newBusContact','#newBusDepot','#newBusStops'].forEach(s=>$(s).value='');
+  }catch(e){toast('✗ Add bus failed: '+e.message,'err')}
+  b.disabled=false;b.textContent='💾 Save & Add Bus';
+};
+
+/* ---------- GUIDES MANAGER ---------- */
+async function loadGuides(){
+  const tb=$('#guideRows');tb.innerHTML='<tr><td colspan="2" class="empty">Loading guides…</td></tr>';
+  try{
+    const sm=await rawGet('sitemap-extra.xml',true);
+    const urls=[...sm.matchAll(/<loc>https:\/\/busjatri\.in\/guides\/([^<]+)<\/loc>/g)].map(m=>m[1]).filter(s=>s&&!s.endsWith('/'));
+    tb.innerHTML=urls.length?urls.map(slug=>`<tr class="post-row">
+      <td><div class="pt">${esc(slug.replace(/-/g,' '))}</div><div class="pe mono">/guides/${esc(slug)}.html</div></td>
+      <td><button type="button" class="btn btn-ghost btn-sm" data-edit="${esc(slug)}">Edit</button> <a class="btn btn-ghost btn-sm" href="/guides/${esc(slug)}" target="_blank" rel="noopener">↗</a></td>
+    </tr>`).join(''):'<tr><td colspan="2" class="empty">No guides found in sitemap-extra.xml</td></tr>';
+    tb.querySelectorAll('[data-edit]').forEach(btn=>btn.onclick=()=>editGuide(btn.dataset.edit));
+  }catch(e){tb.innerHTML='<tr><td colspan="2" class="empty">Load fail: '+esc(e.message)+'</td></tr>'}
+}
+async function editGuide(slug){
+  $('#guideListCard').style.display='none';$('#guideEditor').style.display='block';
+  $('#guideEditorTitle').textContent='✏ Edit /guides/'+slug+'.html';
+  $('#gBody').value='Loading HTML…';
+  try{
+    const html=await rawGet('guides/'+slug+'.html',true);
+    const tm=html.match(/<title>([\s\S]*?)<\/title>/i);
+    const dm=html.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
+    const am=html.match(/<article>([\s\S]*?)<\/article>/i);
+    CUR_GUIDE={slug,full:html};
+    $('#gTitle').value=tm?tm[1]:'';$('#gDesc').value=dm?dm[1]:'';
+    $('#gBody').value=am?am[1].trim():html;
+  }catch(e){$('#gBody').value='';toast('Load fail: '+e.message,'err')}
+}
+$('#backToGuides').onclick=()=>{$('#guideEditor').style.display='none';$('#guideListCard').style.display='block'};
+$('#saveGuide').onclick=async()=>{
+  if(!CUR_GUIDE)return;
+  const t=$('#gTitle').value.trim(),d=$('#gDesc').value.trim(),body=$('#gBody').value.trim();
+  if(!t||!body){toast('Title aur Article content zaroori hain','err');return}
+  const b=$('#saveGuide');b.disabled=true;b.innerHTML='<span class="spin"></span> Saving…';
+  try{
+    let html=CUR_GUIDE.full;
+    html=html.replace(/<title>[\s\S]*?<\/title>/i,'<title>'+esc(t)+'</title>');
+    html=html.replace(/(<meta\s+name="description"\s+content=")[^"]*(")/i,'$1'+esc(d)+'$2');
+    html=html.replace(/<article>[\s\S]*?<\/article>/i,'<article>\n'+body+'\n</article>');
+    let sha=null;try{const r=await gh(`/repos/${S.repo}/contents/guides/${CUR_GUIDE.slug}.html`);sha=r.sha}catch(e){}
+    await ghPut(`guides/${CUR_GUIDE.slug}.html`,html,`Admin: Update guide ${CUR_GUIDE.slug}`,sha);
+    toast('✓ Guide saved: /guides/'+CUR_GUIDE.slug,'ok');
+    $('#guideEditor').style.display='none';$('#guideListCard').style.display='block';
+  }catch(e){toast('✗ Save fail: '+e.message,'err')}
+  b.disabled=false;b.textContent='💾 Save Guide HTML';
+};
+
+/* ---------- SETTINGS & BOOT ---------- */
 $('#saveSettings').onclick=()=>{
-  const repo=$('#setRepo').value.trim(),tok=$('#setTok').value.trim();
-  if(tok){localStorage.setItem(LS.tok,tok)}
-  if(repo){localStorage.setItem(LS.repo,repo)}
-  const rt=$('#setRtok').value.trim();
-  if(rt){localStorage.setItem('bj_rpt_token',rt)}
-  toast('Saved — reload ho raha hai…','ok');setTimeout(()=>location.reload(),900);
+  const repo=$('#setRepo').value.trim(),tok=$('#setTok').value.trim(),rt=$('#setRtok').value.trim();
+  if(tok)localStorage.setItem(LS.tok,tok);
+  if(repo)localStorage.setItem(LS.repo,repo);
+  if(rt)localStorage.setItem('bj_rpt_token',rt);
+  toast('Saved — reloading…','ok');setTimeout(()=>location.reload(),800);
 };
-
-/* ---------- boot ---------- */
 $('#loginBtn').onclick=()=>doLogin($('#tok').value.trim(),$('#repo').value.trim());
 $('#tok').addEventListener('keydown',e=>{if(e.key==='Enter')$('#loginBtn').click()});
-const t=localStorage.getItem(LS.tok),r=localStorage.getItem(LS.repo)||'murmusuvash2-wq/busjatri';
-if(t){$('#tok').value=t;$('#repo').value=r;doLogin(t,r)}else{$('#repo').value=r}
+const savedTok=localStorage.getItem(LS.tok),savedRepo=localStorage.getItem(LS.repo)||'murmusuvash2-wq/busjatri';
+if(savedTok){$('#tok').value=savedTok;$('#repo').value=savedRepo;doLogin(savedTok,savedRepo)}else{$('#repo').value=savedRepo}
 
-/* ---------- theme toggle ---------- */
 (function(){
   const KEY='bj_admin_theme';
   function apply(th){
     document.body.dataset.theme=th;
-    const b=document.getElementById('themeBtn');
-    if(b)b.textContent=th==='light'?'🌙':'☀️';
+    const b=document.getElementById('themeBtn');if(b)b.textContent=th==='light'?'🌙':'☀️';
     try{localStorage.setItem(KEY,th)}catch(e){}
   }
   document.getElementById('themeBtn').onclick=()=>apply(document.body.dataset.theme==='light'?'dark':'light');
   apply((function(){try{return localStorage.getItem(KEY)||'dark'}catch(e){return 'dark'}})());
 })();
 </script>
+<script defer src="/js/cookie-consent.js?v=d1122f0b"></script>
 </body>
 </html>

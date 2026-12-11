@@ -510,7 +510,7 @@ GUIDES = [
             (
                 "Contai (Kanthi) Central Stand & Coastal Highway Links",
                 "কাঁথি সেন্ট্রাল স্ট্যান্ড ও উপকূলীয় সংযোগ",
-                "Situated along NH-116B, <strong>Contai (Kanthi) Central Bus Stand</strong> links coastal Purba Medinipur seamlessly. All Digha–Kolkata buses pass through Contai, alongside direct services connecting Egra, Nandigram, Khejuri, Ramnagar, Mandarmani crossing (Chawlkhola), and Haldia via Bajkul and Nandakumar.",
+                "Situated along NH-116B, <strong>Contai (Kanthi) Central Bus Stand</strong> connects coastal Purba Medinipur to the rest of South Bengal. All Digha–Kolkata buses pass through Contai, alongside direct services connecting Egra, Nandigram, Khejuri, Ramnagar, Mandarmani crossing (Chawlkhola), and Haldia via Bajkul and Nandakumar.",
                 "NH-116B-র ওপর অবস্থিত <strong>কাঁথি সেন্ট্রাল বাস স্ট্যান্ড</strong> সমগ্র পূর্ব মেদিনীপুর উপকূলের সংযোগকেন্দ্র। দীঘা–কলকাতার সব বাস ছাড়াও এখান থেকে এগরা, নন্দীগ্রাম, খেজুরি ও হলদিয়ার বাস মেলে।",
             ),
             (
@@ -589,7 +589,7 @@ GUIDES = [
             (
                 "Cooch Behar Central Terminus — NBSTC's Primary Depot",
                 "কোচবিহার সেন্ট্রাল টার্মিনাস (NBSTC সদর)",
-                "Cooch Behar serves as the operational headquarters of <strong>NBSTC (North Bengal State Transport Corporation)</strong>. Early-morning non-stop and limited-stop expresses toward <strong>Siliguri TNCBT</strong> roll out from 4:30 AM onward via Falakata, Dhupguri and Mainaguri (or Mathabhanga–Jalpaiguri), giving commuters over 30 daily departures plus direct links to Dinhata, Tufanganj, and Boxirhat.",
+                "Cooch Behar is the operational headquarters of <strong>NBSTC (North Bengal State Transport Corporation)</strong>. Early-morning non-stop and limited-stop expresses toward <strong>Siliguri TNCBT</strong> roll out from 4:30 AM onward via Falakata, Dhupguri and Mainaguri (or Mathabhanga–Jalpaiguri), giving commuters over 30 daily departures plus direct links to Dinhata, Tufanganj, and Boxirhat.",
                 "<strong>কোচবিহার সেন্ট্রাল বাস টার্মিনাস</strong> NBSTC-র মূল কেন্দ্র। ভোর সাড়ে ৪টা থেকেই ফালাকাটা–ধূপগুড়ি ও মাথাভাঙ্গা রুটে শিলিগুড়ির ত্রিশটির বেশি এক্সপ্রেস বাস ছাড়াও দিনহাটা ও তুফানগঞ্জের বাস চলে।",
             ),
             (
@@ -675,7 +675,7 @@ GUIDES = [
             (
                 "Mohona Central Terminus Bays — All Districts Under One Roof",
                 "বহরমপুর মোহনা সেন্ট্রাল টার্মিনাস",
-                "<strong>Berhampore Mohona Bus Terminus</strong> along NH-12 serves as the nerve center of Murshidabad. Originating SBSTC, NBSTC and private coaches line up in organized bays heading south via Bethuadahari–Krishnanagar–Barasat to Kolkata, southwest via Kandi–Katwa to Burdwan Nawabhat and Durgapur, and west via Kandi–Sainthia to Suri and Bolpur.",
+                "<strong>Berhampore Mohona Bus Terminus</strong> along NH-12 is the main transit hub of Murshidabad. Originating SBSTC, NBSTC and private coaches line up in organized bays heading south via Bethuadahari–Krishnanagar–Barasat to Kolkata, southwest via Kandi–Katwa to Burdwan Nawabhat and Durgapur, and west via Kandi–Sainthia to Suri and Bolpur.",
                 "NH-12 সংলগ্ন <strong>বহরমপুর মোহনা টার্মিনাস</strong> মুর্শিদাবাদের মূল কেন্দ্র। এখান থেকেই কৃষ্ণনগর–বারাসাত হয়ে কলকাতা, কান্দি–কাটোয়া হয়ে বর্ধমান/দুর্গাপুর এবং সাঁইথিয়া হয়ে সিউড়ি ও বোলপুরের বাস ছাড়ে।",
             ),
             (
@@ -767,7 +767,7 @@ GUIDES = [
             (
                 "Barasat Railway Junction & Airport Belt Links",
                 "বারাসাত স্টেশন ও এয়ারপোর্ট সংযোগ",
-                "<strong>Barasat Railway Station</strong> sits a 5-minute walk from Champadali More, allowing Sealdah–Bangaon/Hasnabad local train passengers to transfer seamlessly onto NH-12 buses or Airport–Madhyamgram–Dunlop shuttles via Jessore Road and Belghoria Expressway.",
+                "<strong>Barasat Railway Station</strong> sits a 5-minute walk from Champadali More, allowing Sealdah–Bangaon/Hasnabad local train passengers to step straight onto NH-12 buses or Airport–Madhyamgram–Dunlop shuttles via Jessore Road and Belghoria Expressway.",
                 "বারাসাত রেল স্টেশন থেকে চম্পাদালি মোড় মাত্র ৫ মিনিটের হাঁটা পথ, ফলে লোকাল ট্রেন থেকে নেমেই এয়ারপোর্ট, ডানলপ বা কৃষ্ণনগরের বাস ধরা যায়।",
             ),
             (
@@ -1049,25 +1049,59 @@ GUIDE_PLACE_IMG = {
 }
 
 
+def _svg_wrap_lines(lbl, max_chars=15):
+    """Split a corridor/stop label cleanly into 1 or 2 short lines without mid-word cuts."""
+    s = str(lbl or "").replace("All Buses from ", "").strip()
+    s = re.sub(r"\s*\([^)]*\)", "", s).strip() or s
+    if "→" in s or "->" in s:
+        parts = [p.strip() for p in re.split(r"→|->", s, maxsplit=1)]
+        if len(parts) == 2 and parts[0] and parts[1]:
+            return [parts[0][:max_chars].strip(), f"→ {parts[1][:max_chars - 2].strip()}"]
+    if len(s) <= max_chars:
+        return [s]
+    words = s.split()
+    l1, l2 = [], []
+    for w in words:
+        cand = (" ".join(l1 + [w])).strip()
+        if len(cand) <= max_chars and not l2:
+            l1.append(w)
+        else:
+            l2.append(w)
+    if not l1:
+        return [s[:max_chars]]
+    out = [" ".join(l1)]
+    if l2:
+        t2 = " ".join(l2)
+        if len(t2) > max_chars:
+            t2 = l2[0][:max_chars]
+        out.append(t2)
+    return out
+
+
 def render_guide_visual(g):
     """Render an authentic copyright-free visual (matching WebP illustration + corridor schematic SVG)."""
     nodes = [l_en for _, l_en, _ in g["routes"][:4]]
-    pts_x = [55, 195, 335, 475][:len(nodes)]
+    n_cnt = max(1, len(nodes))
+    pts_x = [280] if n_cnt == 1 else [82 + round(i * (396 / (n_cnt - 1))) for i in range(n_cnt)]
     node_svg = []
     if len(pts_x) >= 2:
         node_svg.append(
-            f'<line x1="{pts_x[0]}" y1="54" x2="{pts_x[-1]}" y2="54" '
+            f'<line x1="{pts_x[0]}" y1="48" x2="{pts_x[-1]}" y2="48" '
             'stroke="var(--amber,#b8791f)" stroke-width="3" stroke-dasharray="6 5" opacity="0.7"/>'
         )
     for x, lbl in zip(pts_x, nodes):
-        short = esc(lbl.replace("All Buses from ", "").replace("→", "->")[:20])
+        lines = _svg_wrap_lines(lbl, 15)
+        tspans = "".join(
+            f'<tspan x="{x}" dy="{"0" if i == 0 else "13"}">{esc(ln)}</tspan>'
+            for i, ln in enumerate(lines)
+        )
         node_svg.append(
-            f'<circle cx="{x}" cy="54" r="6" fill="var(--surface,#fffcf4)" stroke="var(--amber-ink,#6b4610)" stroke-width="2.5"/>'
-            f'<text x="{x}" y="82" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink,#211c16)">{short}</text>'
+            f'<circle cx="{x}" cy="48" r="6" fill="var(--surface,#fffcf4)" stroke="var(--amber-ink,#6b4610)" stroke-width="2.5"/>'
+            f'<text x="{x}" y="72" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink,#211c16)">{tspans}</text>'
         )
     corridor_svg = (
-        '<svg viewBox="0 0 530 105" role="img" aria-label="Corridor schematic">'
-        f'<text x="12" y="20" font-size="10.5" font-weight="700" letter-spacing="1" fill="var(--amber-ink,#6b4610)">CORRIDOR LINKS · {esc(g["tag_en"].upper())}</text>'
+        '<svg viewBox="0 0 560 112" role="img" aria-label="Corridor schematic">'
+        f'<text x="14" y="20" font-size="10.5" font-weight="700" letter-spacing="1" fill="var(--amber-ink,#6b4610)">CORRIDOR LINKS · {esc(g["tag_en"].upper())}</text>'
         + "".join(node_svg)
         + "</svg>"
     )

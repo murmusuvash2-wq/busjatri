@@ -31,7 +31,7 @@ import sys
 
 BLOCK_A = re.compile(
     r'<section class="seo-section">\s*'
-    r'<h3 class="section-title">\s*'
+    r'<h[23] class="section-title">\s*'
     r'<span class="label-en">Frequently Asked Questions</span>'
     r'.*?</section>\s*',
     re.S,

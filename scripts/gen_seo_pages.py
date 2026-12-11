@@ -1027,6 +1027,29 @@ def pick_place_poster(*places):
     return ""
 
 
+def _svg_stop_lines(lbl, max_chars=15):
+    """Wrap stop names cleanly on 1-2 lines for route corridor SVG without mid-word clipping."""
+    s = re.sub(r"\s*\([^)]*\)", "", str(lbl or "")).strip() or str(lbl or "").strip()
+    if len(s) <= max_chars:
+        return [s]
+    words = s.split()
+    l1, l2 = [], []
+    for w in words:
+        if len((" ".join(l1 + [w])).strip()) <= max_chars and not l2:
+            l1.append(w)
+        else:
+            l2.append(w)
+    if not l1:
+        return [s[:max_chars]]
+    out = [" ".join(l1)]
+    if l2:
+        t2 = " ".join(l2)
+        if len(t2) > max_chars:
+            t2 = l2[0][:max_chars]
+        out.append(t2)
+    return out
+
+
 def render_route_visual(d_origin, d_destination, major_stops=None):
     nodes = [d_origin]
     for s in (major_stops or [])[:2]:
@@ -1035,24 +1058,28 @@ def render_route_visual(d_origin, d_destination, major_stops=None):
     if d_destination and d_destination != d_origin:
         nodes.append(d_destination)
     n_len = len(nodes)
-    pts_x = [60] if n_len == 1 else [60 + round(i * (410 / (n_len - 1))) for i in range(n_len)]
+    pts_x = [280] if n_len == 1 else [82 + round(i * (396 / (n_len - 1))) for i in range(n_len)]
     svg_nodes = []
     if len(pts_x) >= 2:
         svg_nodes.append(
-            f'<line x1="{pts_x[0]}" y1="54" x2="{pts_x[-1]}" y2="54" '
+            f'<line x1="{pts_x[0]}" y1="48" x2="{pts_x[-1]}" y2="48" '
             'stroke="var(--amber,#b8791f)" stroke-width="3" stroke-dasharray="6 5" opacity="0.72"/>'
         )
     for idx, (x, lbl) in enumerate(zip(pts_x, nodes)):
         is_end = (idx == 0 or idx == len(pts_x) - 1)
         fill = "var(--amber,#b8791f)" if idx == 0 else ("var(--maroon,#a13b2e)" if idx == len(pts_x) - 1 else "var(--surface,#fffcf4)")
-        short = esc(str(lbl)[:16])
+        lines = _svg_stop_lines(lbl, 15)
+        tspans = "".join(
+            f'<tspan x="{x}" dy="{"0" if i == 0 else "13"}">{esc(ln)}</tspan>'
+            for i, ln in enumerate(lines)
+        )
         svg_nodes.append(
-            f'<circle cx="{x}" cy="54" r="{6 if is_end else 4.5}" fill="{fill}" stroke="var(--amber-ink,#6b4610)" stroke-width="2"/>'
-            f'<text x="{x}" y="82" text-anchor="middle" font-size="11" font-weight="{"700" if is_end else "600"}" fill="var(--ink,#211c16)">{short}</text>'
+            f'<circle cx="{x}" cy="48" r="{6 if is_end else 4.5}" fill="{fill}" stroke="var(--amber-ink,#6b4610)" stroke-width="2"/>'
+            f'<text x="{x}" y="72" text-anchor="middle" font-size="10.5" font-weight="{"700" if is_end else "600"}" fill="var(--ink,#211c16)">{tspans}</text>'
         )
     corridor_svg = (
-        '<svg viewBox="0 0 530 105" role="img" aria-label="Route corridor schematic">'
-        f'<text x="12" y="20" font-size="10.5" font-weight="700" letter-spacing="1" fill="var(--amber-ink,#6b4610)">ROUTE CORRIDOR · {esc(d_origin.upper())} → {esc(d_destination.upper())}</text>'
+        '<svg viewBox="0 0 560 112" role="img" aria-label="Route corridor schematic">'
+        f'<text x="14" y="20" font-size="10.5" font-weight="700" letter-spacing="1" fill="var(--amber-ink,#6b4610)">ROUTE CORRIDOR · {esc(d_origin.upper())} → {esc(d_destination.upper())}</text>'
         + "".join(svg_nodes)
         + "</svg>"
     )
@@ -1332,7 +1359,7 @@ def route_stops_html(buses, origin=None, destination=None):
         dots += f'<div class="rm-stop{end_cls}"><div class="rm-dot"></div><div class="rm-name">{esc(stop)}</div></div>'
     more = '<div class="rm-more">▸ full timetable below</div>' if len(sequence) > 10 else ""
     return f"""<section class="seo-section">
-  <h3 class="section-title">Route Map</h3>
+  <h2 class="section-title">Route Map</h2>
   <div class="routemap">
     <div class="rm-track"><div class="rm-line"></div><div class="rm-stops">{dots}</div></div>
     {more}
@@ -1583,7 +1610,7 @@ def generate_route_page(origin, destination, buses, robots=None):
         key=lambda b: (lambda t: (0, t) if t is not None else (1, 9999))(parse_time(b.get("departure_time"))),
     )
     timetable = f"""<section class="seo-section">
-  <h3 class="section-title"><span class="label-en">Today's Departures</span><span class="label-bn">আজকের বাস সময়সূচী</span></h3>
+  <h2 class="section-title"><span class="label-en">Today's Departures</span><span class="label-bn">আজকের বাস সময়সূচী</span></h2>
   {''.join(bus_card(b) for b in sorted_buses)}
 </section>"""
 
@@ -1651,7 +1678,7 @@ def generate_route_page(origin, destination, buses, robots=None):
         for i, (q_en, a_en, q_bn, a_bn) in enumerate(faqs)
     )
     faq_section = f"""<section class="seo-section">
-  <h3 class="section-title"><span class="label-en">Frequently Asked Questions</span><span class="label-bn">সাধারণ প্রশ্নোত্তর (FAQ)</span></h3>
+  <h2 class="section-title"><span class="label-en">Frequently Asked Questions</span><span class="label-bn">সাধারণ প্রশ্নোত্তর (FAQ)</span></h2>
   {faq_html}
 </section>"""
 
@@ -1664,7 +1691,7 @@ def generate_route_page(origin, destination, buses, robots=None):
             for o, t in related
         )
         related_section = f"""<section class="seo-section">
-  <h3 class="section-title"><span class="label-en">More Routes from {esc(d_origin)}</span><span class="label-bn">{esc(bn_orig)} থেকে অন্যান্য রুট</span></h3>
+  <h2 class="section-title"><span class="label-en">More Routes from {esc(d_origin)}</span><span class="label-bn">{esc(bn_orig)} থেকে অন্যান্য রুট</span></h2>
   <div class="chip-row">{links}</div>
 </section>"""
 

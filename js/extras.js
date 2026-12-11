@@ -82,14 +82,70 @@ function detectLocation(manual) {
   }, { timeout: 8000 });
 }
 
-/* ---------- Contact Form — opens user's email client ---------- */
+/* ---------- Contact & Direct Feedback Form ---------- */
+function bjPickFeedbackTag(btn) {
+  if (!btn) return;
+  var box = btn.closest('.bj-fb-tags');
+  if (box) box.querySelectorAll('.bj-fb-tag').forEach(function (b) { b.classList.remove('on'); });
+  btn.classList.add('on');
+  var hid = document.getElementById('bjFbTag');
+  if (hid) hid.value = btn.getAttribute('data-tag') || 'General feedback';
+}
+function bjPickFeedbackRate(btn) {
+  if (!btn) return;
+  var r = Number(btn.getAttribute('data-rate') || 0);
+  var box = btn.closest('.bj-fb-rates');
+  if (box) {
+    box.querySelectorAll('.bj-fb-rate').forEach(function (b) {
+      b.classList.toggle('on', Number(b.getAttribute('data-rate') || 0) <= r);
+    });
+  }
+  var hid = document.getElementById('bjFbRate');
+  if (hid) hid.value = String(r);
+}
+function sendHomeFeedback() {
+  var msgEl = document.getElementById('bjFbMsg');
+  var nameEl = document.getElementById('bjFbName');
+  var routeEl = document.getElementById('bjFbRoute');
+  var tagEl = document.getElementById('bjFbTag');
+  var rateEl = document.getElementById('bjFbRate');
+  var errEl = document.getElementById('bjFbErr');
+  var okEl = document.getElementById('bjFbDone');
+  var formWrap = document.getElementById('bjFbForm');
+  var msg = ((msgEl || {}).value || '').trim();
+  if (!msg && !(rateEl && Number(rateEl.value) > 0)) {
+    if (errEl) errEl.style.display = 'block';
+    if (msgEl) msgEl.focus();
+    return;
+  }
+  if (errEl) errEl.style.display = 'none';
+  var nm = ((nameEl || {}).value || '').trim();
+  var rt = ((routeEl || {}).value || '').trim();
+  var tg = ((tagEl || {}).value || 'General feedback').trim();
+  var star = (rateEl && Number(rateEl.value)) ? ('[' + rateEl.value + '/5] ') : '';
+  if (nm) { try { localStorage.setItem('bj-name', nm); } catch (e) {} }
+  sendReport({
+    type: 'feedback',
+    bus: 'Feedback (' + tg + ')',
+    reg: rateEl && rateEl.value ? (rateEl.value + '/5') : '',
+    route: rt || 'Website',
+    current: '',
+    time: '',
+    note: star + '[' + tg + '] ' + (msg || 'Quick rating'),
+    page: location.href,
+    name: nm
+  });
+  if (formWrap) formWrap.style.display = 'none';
+  if (okEl) okEl.style.display = 'flex';
+}
 function sendContact() {
   var name = ((document.getElementById("cName") || {}).value || "").trim();
   var email = ((document.getElementById("cEmail") || {}).value || "").trim();
-  var subject = (document.getElementById("cSubject") || {}).value || "Feedback";
+  var subject = (document.getElementById("cSubject") || {}).value || "General feedback";
   var message = ((document.getElementById("cMessage") || {}).value || "").trim();
   var ok = document.getElementById("contactSuccess");
   var err = document.getElementById("contactError");
+  var bn = document.body && document.body.classList.contains("lang-bn");
   if (!name || !message) {
     if (ok) ok.style.display = "none";
     if (!err) {
@@ -99,11 +155,29 @@ function sendContact() {
       var form = document.querySelector(".contact-form");
       if (form && form.parentNode) form.parentNode.insertBefore(err, form);
     }
-    err.textContent = "Please enter your name and message before sending.";
+    err.textContent = bn ? "দয়া করে আপনার নাম ও বার্তা লিখুন।" : "Please enter your name and message before sending.";
     err.style.display = "block";
     return;
   }
   if (err) err.style.display = "none";
+  try { localStorage.setItem("bj-name", name); } catch (e) {}
+  var sent = sendReport({
+    type: "feedback",
+    bus: "Contact: " + subject,
+    reg: email || "",
+    route: "Contact Page",
+    current: "",
+    time: "",
+    note: "[" + subject + "] " + message + (email ? " (" + email + ")" : ""),
+    page: location.href,
+    name: name
+  });
+  if (sent) {
+    if (ok) ok.style.display = "flex";
+    var formEl = document.getElementById("contactFormBox");
+    if (formEl) formEl.style.display = "none";
+    return;
+  }
   var body = "Name: " + name + (email ? "\nEmail: " + email : "") + "\n\n" + message;
   var url = "mailto:busjatri@zohomail.in?subject=" + encodeURIComponent("[BusJatri] " + subject) + "&body=" + encodeURIComponent(body);
   if (ok) ok.style.display = "flex";

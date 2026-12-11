@@ -23,6 +23,7 @@
   var hubCache = {}; /* slug(to) -> {deliverers, hubIndex}; 2026-09-30 perf */
   window.__BJ_SEARCH_CACHE = window.__BJ_SEARCH_CACHE || {};
   window.__BJ_SEARCH_CACHE_TS = window.__BJ_SEARCH_CACHE_TS || {};
+  window.__BJ_SEARCH_CARDS = window.__BJ_SEARCH_CARDS || {};
   window.__BJ_SEARCH_SCROLL = window.__BJ_SEARCH_SCROLL || {};
 
   renderSearch = async function (el) {
@@ -30,6 +31,11 @@
     var cachedTs = window.__BJ_SEARCH_CACHE_TS[curHash] || 0;
     if (window.__BJ_SEARCH_CACHE[curHash] && (Date.now() - cachedTs < 60000)) {
       el.innerHTML = window.__BJ_SEARCH_CACHE[curHash];
+      var cMeta = window.__BJ_SEARCH_CARDS[curHash];
+      if (cMeta) {
+        window.__bjCards = cMeta.cards || null;
+        window.__bjShown = cMeta.shown || 0;
+      }
       var savedY = window.__BJ_SEARCH_SCROLL[curHash] || 0;
       setTimeout(function () { window.scrollTo(0, savedY); }, 10);
       return;
@@ -43,6 +49,7 @@
     try { mount(el); } catch (e) { /* never break search */ }
     window.__BJ_SEARCH_CACHE[curHash] = el.innerHTML;
     window.__BJ_SEARCH_CACHE_TS[curHash] = Date.now();
+    window.__BJ_SEARCH_CARDS[curHash] = { cards: window.__bjCards || null, shown: window.__bjShown || 0 };
   };
 
   /* Save scroll position when clicking into a bus detail from search */

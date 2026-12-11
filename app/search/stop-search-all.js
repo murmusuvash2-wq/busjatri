@@ -36,39 +36,80 @@
     });
   }
 
+  var __BJ_CANON_SLUG_MAP = null;
+  var __BJ_CANON_MAP_CNT = -1;
+  var __BJ_CANON_CACHE = new Map();
+  var __BJ_NORM_ALIAS_CACHE = new Map();
+  function bjCanonSlugMap() {
+    var busArr = (typeof DATA !== 'undefined' && DATA && Array.isArray(DATA.buses)) ? DATA.buses : null;
+    var snArr = (typeof DATA !== 'undefined' && DATA && Array.isArray(DATA.sn)) ? DATA.sn : null;
+    var curCnt = (busArr ? busArr.length : 0) + (snArr ? snArr.length : 0);
+    if (__BJ_CANON_SLUG_MAP && __BJ_CANON_MAP_CNT === curCnt && curCnt > 0) return __BJ_CANON_SLUG_MAP;
+    var m = new Map();
+    if (typeof STOPS !== 'undefined' && STOPS) {
+      for (var k in STOPS) {
+        if (STOPS[k] && STOPS[k].name) {
+          var sk = slug(STOPS[k].name);
+          if (sk && !m.has(sk)) m.set(sk, STOPS[k].name);
+        }
+      }
+    }
+    var bList = busArr || Object.values(BUSES || {});
+    for (var bi = 0; bi < bList.length; bi++) {
+      var b = bList[bi];
+      if (!b) continue;
+      if (b.origin) {
+        var so = slug(b.origin);
+        if (so && !m.has(so)) m.set(so, b.origin);
+      }
+      if (b.destination) {
+        var sd = slug(b.destination);
+        if (sd && !m.has(sd)) m.set(sd, b.destination);
+      }
+    }
+    if (snArr) {
+      for (var si = 0; si < snArr.length; si++) {
+        var nm = snArr[si];
+        if (!nm) continue;
+        var snk = slug(nm);
+        if (snk && !m.has(snk)) m.set(snk, nm);
+      }
+    }
+    __BJ_CANON_SLUG_MAP = m;
+    __BJ_CANON_MAP_CNT = curCnt;
+    __BJ_CANON_CACHE.clear();
+    return m;
+  }
   function canonName(q) {
-    var qNorm = String(q || '').trim();
+    var rawKey = String(q || '');
+    if (!rawKey) return '';
+    if (__BJ_CANON_CACHE.has(rawKey)) return __BJ_CANON_CACHE.get(rawKey);
+    var map = bjCanonSlugMap();
+    if (__BJ_CANON_CACHE.has(rawKey)) return __BJ_CANON_CACHE.get(rawKey);
+    var qNorm = rawKey.trim();
     if (/[\u0980-\u09ff]/.test(qNorm) && typeof bnToEnVariants === 'function') {
       var bnList = bnToEnVariants(qNorm);
       if (bnList.length) qNorm = bnList[0];
     }
     var qSlug = slug(qNorm);
-    var best = null;
-    if (qSlug) {
-      Object.values(STOPS || {}).forEach(function (s) {
-        if (!best && slug(s.name) === qSlug) best = s.name;
-      });
-      if (!best) {
-        Object.values(BUSES).forEach(function (b) {
-          if (!best) {
-            if (slug(b.origin) === qSlug) best = b.origin;
-            else if (slug(b.destination) === qSlug) best = b.destination;
-          }
-        });
+    var best = (qSlug && map.get(qSlug)) || null;
+    if (!best && qNorm.length >= 2) {
+      var t = qNorm.toLowerCase();
+      var names = acNames();
+      for (var i = 0; i < names.length; i++) {
+        var n = names[i];
+        if (n.toLowerCase().indexOf(t) === 0) { best = n; break; }
+      }
+      if (!best && t.length >= 4) {
+        for (var j = 0; j < names.length; j++) {
+          if (placeMatches(names[j], t)) { best = names[j]; break; }
+        }
       }
     }
-    if (!best) {
-      /* fuzzy tiers: prefix, then placeMatches (typos + aliases), so a
-         misspelled query still gets the real place name in the title */
-      var t = qNorm.toLowerCase();
-      acNames().forEach(function (n) {
-        if (!best) {
-          if (n.toLowerCase().indexOf(t) === 0) best = n;
-          else if (t.length >= 4 && placeMatches(n, t)) best = n;
-        }
-      });
-    }
-    return best || q;
+    var out = best || qNorm || rawKey;
+    if (__BJ_CANON_CACHE.size > 4000) __BJ_CANON_CACHE.clear();
+    __BJ_CANON_CACHE.set(rawKey, out);
+    return out;
   }
   function bjPosIn(b, q) {
     if (placeMatches(b.origin, q)) return 0;
@@ -367,14 +408,24 @@
         'tncbt siliguri': 'siliguri', 'siliguri tncbt': 'siliguri'
       };
       function normPlaceAlias(name) {
-        var raw = String(canonName(name || '') || '').toLowerCase().trim();
-        if (!raw) return '';
-        var full = raw.replace(/[^a-z0-9]+/g, ' ').trim();
-        if (STAND_ALIAS[full]) return slug(STAND_ALIAS[full]);
-        var s = raw.replace(/\([^)]*\)/g, ' ')
-          .replace(/\b(bus\s*stand|bus\s*terminus|terminus|stand|more|station|crossing)\b/g, ' ')
-          .replace(/[^a-z0-9]+/g, ' ').trim();
-        return slug(STAND_ALIAS[s] || s);
+        var k = String(name || '');
+        if (!k) return '';
+        if (__BJ_NORM_ALIAS_CACHE.has(k)) return __BJ_NORM_ALIAS_CACHE.get(k);
+        var raw = String(canonName(k) || '').toLowerCase().trim();
+        var res = '';
+        if (raw) {
+          var full = raw.replace(/[^a-z0-9]+/g, ' ').trim();
+          if (STAND_ALIAS[full]) res = slug(STAND_ALIAS[full]);
+          else {
+            var s = raw.replace(/\([^)]*\)/g, ' ')
+              .replace(/\b(bus\s*stand|bus\s*terminus|terminus|stand|more|station|crossing)\b/g, ' ')
+              .replace(/[^a-z0-9]+/g, ' ').trim();
+            res = slug(STAND_ALIAS[s] || s);
+          }
+        }
+        if (__BJ_NORM_ALIAS_CACHE.size > 4000) __BJ_NORM_ALIAS_CACHE.clear();
+        __BJ_NORM_ALIAS_CACHE.set(k, res);
+        return res;
       }
       function normRegKey(b) {
         var r = String((b && b.reg_no) || '');
@@ -519,15 +570,27 @@
       } else {
         var q = from || to;
         var fromOnly = !!(from && !to);
-        var matched = all.filter(function (b) {
-          return placeMatches(b.origin, q) || placeMatches(b.destination, q) ||
-                 (b.bus_name || '').toLowerCase().includes(q) ||
-                 (b.route || '').toLowerCase().includes(q) ||
-                 (b.stoppages || []).some(function (s) { return placeMatches(s.name, q); });
-        });
+        var matched;
+        if (!q && opq) {
+          matched = all.filter(function (b) {
+            if (opRaw === 'volvo-ac' || opq === 'volvo ac' || opq === 'ac') {
+              var bt = (b.bus_type || '').toUpperCase();
+              return bt.indexOf('AC') > -1 && bt.indexOf('NON') === -1;
+            }
+            var hay = ((b.operator || '') + ' ' + (b.bus_name || '') + ' ' + (b.bus_type || '') + ' ' + (b.source || '') + ' ' + (b.id || '')).toLowerCase();
+            return hay.indexOf(opq) > -1 || (opRaw !== opq && hay.indexOf(opRaw) > -1);
+          });
+        } else {
+          var candSet = (q && typeof bjFindCandidateBuses === 'function') ? new Set(bjFindCandidateBuses(q)) : null;
+          matched = all.filter(function (b) {
+            if (candSet && candSet.has(b)) return true;
+            return (b.bus_name || '').toLowerCase().includes(q) ||
+                   (b.route || '').toLowerCase().includes(q);
+          });
+        }
         if (!matched.length && q.length >= 3) {
           var partial = q.slice(0, 5);
-          matched = Object.values(BUSES).filter(function (b) {
+          matched = all.filter(function (b) {
             return (b.origin || '').toLowerCase().startsWith(partial) ||
                     (b.destination || '').toLowerCase().startsWith(partial) ||
                     (b.stoppages || []).some(function (s) { return (s.name || '').toLowerCase().startsWith(partial); });

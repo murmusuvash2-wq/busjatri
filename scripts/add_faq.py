@@ -88,7 +88,7 @@ FAQ_SECTION_RE = re.compile(r'<section class="bj-faq".*?</section>\s*', re.S)
 DIV_FAQ_RE = re.compile(r'<div class="bj-faq">.*?</div>\s*', re.S)
 FAQ_STYLE_RE = re.compile(r'<style>\.bj-faq\{.*?</style>\s*', re.S)
 # the generator's own (smaller, plain) FAQ section — superseded by bj-faq
-OLD_FAQ_RE = re.compile(r'<section class="seo-section">\s*<h3 class="section-title">FAQ</h3>.*?</section>', re.S)
+OLD_FAQ_RE = re.compile(r'<section class="seo-section">\s*<h[23] class="section-title">FAQ</h[23]>.*?</section>', re.S)
 
 def first_dep(b):
     t = to_min(b.get('departure_time'))

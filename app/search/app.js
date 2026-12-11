@@ -1124,6 +1124,44 @@ function renderHome(el) {
         <div class="hg-sub"><span class="label-en">City Centre vs Station, Nawabhat vs Alisha NH-19 bays.</span><span class="label-bn">সিটি সেন্টার ও নবাহাট–আলিশা স্ট্যান্ড গাইড।</span></div>
       </a>
     </div>
+  </section>
+  <section class="home-feedback" id="bjFeedbackSec" aria-label="User Feedback">
+    <div class="bj-fb-card">
+      <div class="bj-fb-head">
+        <div>
+          <h2><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--amber)" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> <span class="label-en">Share Feedback</span><span class="label-bn">মতামত ও পরামর্শ দিন</span></h2>
+          <p><span class="label-en">Help improve timings, layout, or report a missing route directly.</span><span class="label-bn">সময়সূচি, ডিজাইন বা নতুন রুটের পরামর্শ সরাসরি পাঠান।</span></p>
+        </div>
+        <div class="bj-fb-rates" role="group" aria-label="Rate BusJatri">
+          <button type="button" class="bj-fb-rate" data-rate="1" onclick="bjPickFeedbackRate(this)" title="1 star" aria-label="1 star">★</button>
+          <button type="button" class="bj-fb-rate" data-rate="2" onclick="bjPickFeedbackRate(this)" title="2 stars" aria-label="2 stars">★</button>
+          <button type="button" class="bj-fb-rate" data-rate="3" onclick="bjPickFeedbackRate(this)" title="3 stars" aria-label="3 stars">★</button>
+          <button type="button" class="bj-fb-rate" data-rate="4" onclick="bjPickFeedbackRate(this)" title="4 stars" aria-label="4 stars">★</button>
+          <button type="button" class="bj-fb-rate" data-rate="5" onclick="bjPickFeedbackRate(this)" title="5 stars" aria-label="5 stars">★</button>
+        </div>
+      </div>
+      <div id="bjFbForm">
+        <input type="hidden" id="bjFbTag" value="General feedback">
+        <input type="hidden" id="bjFbRate" value="0">
+        <div class="bj-fb-tags">
+          <button type="button" class="bj-fb-tag on" data-tag="General feedback" onclick="bjPickFeedbackTag(this)"><span class="label-en">General</span><span class="label-bn">সাধারণ</span></button>
+          <button type="button" class="bj-fb-tag" data-tag="Design & Layout" onclick="bjPickFeedbackTag(this)"><span class="label-en">Design &amp; Layout</span><span class="label-bn">ডিজাইন</span></button>
+          <button type="button" class="bj-fb-tag" data-tag="Wrong Timing / Route" onclick="bjPickFeedbackTag(this)"><span class="label-en">Wrong Timing</span><span class="label-bn">ভুল সময়</span></button>
+          <button type="button" class="bj-fb-tag" data-tag="Missing Bus" onclick="bjPickFeedbackTag(this)"><span class="label-en">Missing Bus</span><span class="label-bn">নতুন বাস</span></button>
+        </div>
+        <div class="bj-fb-inputs">
+          <input type="text" id="bjFbRoute" placeholder="Route or page (optional, e.g. Bankura - Durgapur)" maxlength="80">
+          <input type="text" id="bjFbName" placeholder="Your name (optional)" maxlength="40">
+        </div>
+        <textarea id="bjFbMsg" placeholder="Write what felt confusing, slow, or what bus we should add next…" maxlength="500"></textarea>
+        <div id="bjFbErr" class="bj-fb-err"><span class="label-en">Please pick a rating or write a quick message first.</span><span class="label-bn">দয়া করে একটি রেটিং বা বার্তা দিন।</span></div>
+        <div class="bj-fb-foot">
+          <span style="font-size:12px;color:var(--ink-dim)"><span class="label-en">Sent straight to the BusJatri team (no login).</span><span class="label-bn">সরাসরি BusJatri টিমের কাছে পৌঁছাবে।</span></span>
+          <button type="button" class="bj-fb-send" onclick="sendHomeFeedback()"><span class="label-en">Send Feedback</span><span class="label-bn">মতামত পাঠান</span></button>
+        </div>
+      </div>
+      <div id="bjFbDone" class="bj-fb-done">✓ <span class="label-en">Thank you! Your feedback helps make BusJatri better.</span><span class="label-bn">ধন্যবাদ! আপনার মতামত BusJatri উন্নত করতে সাহায্য করবে।</span></div>
+    </div>
   </section>`;
   /* 2026-09-25: keep the already-painted static hero (from index.html)
      instead of re-rendering it - the identical re-paint after data
@@ -1150,6 +1188,8 @@ function renderHome(el) {
     if (keepOps && freshOps) freshOps.remove();
     var oldGuides = el.querySelector('#bjHomeGuides');
     if (oldGuides) oldGuides.remove();
+    var oldFb = el.querySelector('#bjFeedbackSec');
+    if (oldFb) oldFb.remove();
     var sib = keepHero.nextElementSibling;
     while (sib) { var nx2 = sib.nextElementSibling; if (sib.getAttribute && sib.getAttribute('data-keep') === '1') break; sib.remove(); sib = nx2; }
     while (tmp.firstChild) el.appendChild(tmp.firstChild);

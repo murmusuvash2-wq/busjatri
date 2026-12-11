@@ -1276,6 +1276,44 @@ var homeHTML = `
 <div class="hg-sub"><span class="label-en">City Centre vs Station, Nawabhat vs Alisha NH-19 bays.</span><span class="label-bn">সিটি সেন্টার ও নবাহাট–আলিশা স্ট্যান্ড গাইড।</span></div>
 </a>
 </div>
+</section>
+<section class="home-feedback" id="bjFeedbackSec" aria-label="User Feedback">
+<div class="bj-fb-card">
+<div class="bj-fb-head">
+<div>
+<h2><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--amber)" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> <span class="label-en">Share Feedback</span><span class="label-bn">মতামত ও পরামর্শ দিন</span></h2>
+<p><span class="label-en">Help improve timings, layout, or report a missing route directly.</span><span class="label-bn">সময়সূচি, ডিজাইন বা নতুন রুটের পরামর্শ সরাসরি পাঠান।</span></p>
+</div>
+<div class="bj-fb-rates" role="group" aria-label="Rate BusJatri">
+<button type="button" class="bj-fb-rate" data-rate="1" onclick="bjPickFeedbackRate(this)" title="1 star" aria-label="1 star">★</button>
+<button type="button" class="bj-fb-rate" data-rate="2" onclick="bjPickFeedbackRate(this)" title="2 stars" aria-label="2 stars">★</button>
+<button type="button" class="bj-fb-rate" data-rate="3" onclick="bjPickFeedbackRate(this)" title="3 stars" aria-label="3 stars">★</button>
+<button type="button" class="bj-fb-rate" data-rate="4" onclick="bjPickFeedbackRate(this)" title="4 stars" aria-label="4 stars">★</button>
+<button type="button" class="bj-fb-rate" data-rate="5" onclick="bjPickFeedbackRate(this)" title="5 stars" aria-label="5 stars">★</button>
+</div>
+</div>
+<div id="bjFbForm">
+<input type="hidden" id="bjFbTag" value="General feedback">
+<input type="hidden" id="bjFbRate" value="0">
+<div class="bj-fb-tags">
+<button type="button" class="bj-fb-tag on" data-tag="General feedback" onclick="bjPickFeedbackTag(this)"><span class="label-en">General</span><span class="label-bn">সাধারণ</span></button>
+<button type="button" class="bj-fb-tag" data-tag="Design & Layout" onclick="bjPickFeedbackTag(this)"><span class="label-en">Design &amp; Layout</span><span class="label-bn">ডিজাইন</span></button>
+<button type="button" class="bj-fb-tag" data-tag="Wrong Timing / Route" onclick="bjPickFeedbackTag(this)"><span class="label-en">Wrong Timing</span><span class="label-bn">ভুল সময়</span></button>
+<button type="button" class="bj-fb-tag" data-tag="Missing Bus" onclick="bjPickFeedbackTag(this)"><span class="label-en">Missing Bus</span><span class="label-bn">নতুন বাস</span></button>
+</div>
+<div class="bj-fb-inputs">
+<input type="text" id="bjFbRoute" placeholder="Route or page (optional, e.g. Bankura - Durgapur)" maxlength="80">
+<input type="text" id="bjFbName" placeholder="Your name (optional)" maxlength="40">
+</div>
+<textarea id="bjFbMsg" placeholder="Write what felt confusing, slow, or what bus we should add next…" maxlength="500"></textarea>
+<div id="bjFbErr" class="bj-fb-err"><span class="label-en">Please pick a rating or write a quick message first.</span><span class="label-bn">দয়া করে একটি রেটিং বা বার্তা দিন।</span></div>
+<div class="bj-fb-foot">
+<span style="font-size:12px;color:var(--ink-dim)"><span class="label-en">Sent straight to the BusJatri team (no login).</span><span class="label-bn">সরাসরি BusJatri টিমের কাছে পৌঁছাবে।</span></span>
+<button type="button" class="bj-fb-send" onclick="sendHomeFeedback()"><span class="label-en">Send Feedback</span><span class="label-bn">মতামত পাঠান</span></button>
+</div>
+</div>
+<div id="bjFbDone" class="bj-fb-done">✓ <span class="label-en">Thank you! Your feedback helps make BusJatri better.</span><span class="label-bn">ধন্যবাদ! আপনার মতামত BusJatri উন্নত করতে সাহায্য করবে।</span></div>
+</div>
 </section>`;
 var keepHero = document.querySelector('#app > .hero');
 if (keepHero) {
@@ -1293,6 +1331,8 @@ var freshOps = tmp.querySelector('[data-keep="1"]');
 if (keepOps && freshOps) freshOps.remove();
 var oldGuides = el.querySelector('#bjHomeGuides');
 if (oldGuides) oldGuides.remove();
+var oldFb = el.querySelector('#bjFeedbackSec');
+if (oldFb) oldFb.remove();
 var sib = keepHero.nextElementSibling;
 while (sib) { var nx2 = sib.nextElementSibling; if (sib.getAttribute && sib.getAttribute('data-keep') === '1') break; sib.remove(); sib = nx2; }
 while (tmp.firstChild) el.appendChild(tmp.firstChild);
@@ -1780,13 +1820,69 @@ nominatimAt(pos.coords.latitude, pos.coords.longitude);
 if (geoBtn) geoBtn.classList.remove("is-locating");
 }, { timeout: 8000 });
 }
+function bjPickFeedbackTag(btn) {
+if (!btn) return;
+var box = btn.closest('.bj-fb-tags');
+if (box) box.querySelectorAll('.bj-fb-tag').forEach(function (b) { b.classList.remove('on'); });
+btn.classList.add('on');
+var hid = document.getElementById('bjFbTag');
+if (hid) hid.value = btn.getAttribute('data-tag') || 'General feedback';
+}
+function bjPickFeedbackRate(btn) {
+if (!btn) return;
+var r = Number(btn.getAttribute('data-rate') || 0);
+var box = btn.closest('.bj-fb-rates');
+if (box) {
+box.querySelectorAll('.bj-fb-rate').forEach(function (b) {
+b.classList.toggle('on', Number(b.getAttribute('data-rate') || 0) <= r);
+});
+}
+var hid = document.getElementById('bjFbRate');
+if (hid) hid.value = String(r);
+}
+function sendHomeFeedback() {
+var msgEl = document.getElementById('bjFbMsg');
+var nameEl = document.getElementById('bjFbName');
+var routeEl = document.getElementById('bjFbRoute');
+var tagEl = document.getElementById('bjFbTag');
+var rateEl = document.getElementById('bjFbRate');
+var errEl = document.getElementById('bjFbErr');
+var okEl = document.getElementById('bjFbDone');
+var formWrap = document.getElementById('bjFbForm');
+var msg = ((msgEl || {}).value || '').trim();
+if (!msg && !(rateEl && Number(rateEl.value) > 0)) {
+if (errEl) errEl.style.display = 'block';
+if (msgEl) msgEl.focus();
+return;
+}
+if (errEl) errEl.style.display = 'none';
+var nm = ((nameEl || {}).value || '').trim();
+var rt = ((routeEl || {}).value || '').trim();
+var tg = ((tagEl || {}).value || 'General feedback').trim();
+var star = (rateEl && Number(rateEl.value)) ? ('[' + rateEl.value + '/5] ') : '';
+if (nm) { try { localStorage.setItem('bj-name', nm); } catch (e) {} }
+sendReport({
+type: 'feedback',
+bus: 'Feedback (' + tg + ')',
+reg: rateEl && rateEl.value ? (rateEl.value + '/5') : '',
+route: rt || 'Website',
+current: '',
+time: '',
+note: star + '[' + tg + '] ' + (msg || 'Quick rating'),
+page: location.href,
+name: nm
+});
+if (formWrap) formWrap.style.display = 'none';
+if (okEl) okEl.style.display = 'flex';
+}
 function sendContact() {
 var name = ((document.getElementById("cName") || {}).value || "").trim();
 var email = ((document.getElementById("cEmail") || {}).value || "").trim();
-var subject = (document.getElementById("cSubject") || {}).value || "Feedback";
+var subject = (document.getElementById("cSubject") || {}).value || "General feedback";
 var message = ((document.getElementById("cMessage") || {}).value || "").trim();
 var ok = document.getElementById("contactSuccess");
 var err = document.getElementById("contactError");
+var bn = document.body && document.body.classList.contains("lang-bn");
 if (!name || !message) {
 if (ok) ok.style.display = "none";
 if (!err) {
@@ -1796,11 +1892,29 @@ err.style.cssText = "margin:0 0 12px;padding:10px 14px;border-radius:10px;backgr
 var form = document.querySelector(".contact-form");
 if (form && form.parentNode) form.parentNode.insertBefore(err, form);
 }
-err.textContent = "Please enter your name and message before sending.";
+err.textContent = bn ? "দয়া করে আপনার নাম ও বার্তা লিখুন।" : "Please enter your name and message before sending.";
 err.style.display = "block";
 return;
 }
 if (err) err.style.display = "none";
+try { localStorage.setItem("bj-name", name); } catch (e) {}
+var sent = sendReport({
+type: "feedback",
+bus: "Contact: " + subject,
+reg: email || "",
+route: "Contact Page",
+current: "",
+time: "",
+note: "[" + subject + "] " + message + (email ? " (" + email + ")" : ""),
+page: location.href,
+name: name
+});
+if (sent) {
+if (ok) ok.style.display = "flex";
+var formEl = document.getElementById("contactFormBox");
+if (formEl) formEl.style.display = "none";
+return;
+}
 var body = "Name: " + name + (email ? "\nEmail: " + email : "") + "\n\n" + message;
 var url = "mailto:busjatri@zohomail.in?subject=" + encodeURIComponent("[BusJatri] " + subject) + "&body=" + encodeURIComponent(body);
 if (ok) ok.style.display = "flex";
@@ -2184,6 +2298,38 @@ activeCheckinHtml = '<div id="bjLiveCheckinBanner" class="bj-bus-near"><strong>\
 }
 } catch (eCk) {}
 var ckOpts = stops.map(function (s) { return '<option value="' + esc(s.name) + '">' + esc(pn(s.name)) + '</option>'; }).join('');
+var relBusesHtml = '';
+if (returnDeparture && typeof BUSES !== 'undefined' && BUSES) {
+var relArr = [];
+Object.values(BUSES).forEach(function (o) {
+if (!o || o.id === id || relArr.length >= 4) return;
+if ((o.origin === b.origin && o.destination === b.destination) ||
+(o.origin === b.destination && o.destination === b.origin)) {
+relArr.push({ o: o, t: typeof parseTime === 'function' ? parseTime(o.departure_time) : null });
+}
+});
+relArr.sort(function (x, y) { return (x.t == null ? 9999 : x.t) - (y.t == null ? 9999 : y.t); });
+if (relArr.length) {
+relBusesHtml = '<div class="bj-relbuses"><div class="bj-rel-title">' + icon('bus') + ' <span class="label-en">More buses on this route</span><span class="label-bn">\u098f\u0987 \u09b0\u09c1\u099f\u09c7\u09b0 \u0986\u09b0\u0993 \u09ac\u09be\u09b8</span></div>' +
+relArr.map(function (r) {
+var tt = r.t != null && typeof fmtTime === 'function' ? '<b>' + fmtTime(r.t) + '</b>' : '<span class="bj-rel-notime"><span class="label-en">Time not listed</span><span class="label-bn">\u09b8\u09ae\u09df \u099c\u09be\u09a8\u09be \u09a8\u09c7\u0987</span></span>';
+return '<a class="bj-rel-item" href="#/bus/' + encodeURIComponent(r.o.id) + '">' + tt + '<span class="bj-rel-name">' + esc(r.o.bus_name || '') + '</span><svg viewBox="0 0 24 24" class="bj-rel-arrow" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>';
+}).join('') + '</div>';
+}
+}
+var viaStops = [];
+for (var vi = 1; vi < stops.length - 1 && viaStops.length < 3; vi++) {
+var vnm = stops[vi] && stops[vi].name;
+if (vnm && viaStops.indexOf(vnm) === -1) viaStops.push(vnm);
+}
+var viaLineHtml = viaStops.length
+? '<div class="via-line"><span class="label-en">Via: </span><span class="label-bn">\u09b9\u09df\u09c7: </span>' + esc(viaStops.join(' \u00b7 ')) + (stops.length - 2 > viaStops.length ? ' \u2026' : '') + '</div>'
+: '';
+var returnJourneyHtml = returnDeparture
+? '<div class="return-journey"><strong><span class="label-en">Return journey</span><span class="label-bn">\u09ab\u09c7\u09b0\u09be\u09b0 \u09af\u09be\u09a4\u09cd\u09b0\u09be</span></strong><span>' + esc(pn(b.destination)) + ' \u2192 ' + esc(pn(b.origin)) + '</span><span><span class="label-en">Departs </span><span class="label-bn">\u099b\u09be\u09a1\u09bc\u09c7 </span>' + esc(returnDeparture) + (returnArrival ? ' \u00b7 <span class="label-en">arrives around </span><span class="label-bn">\u09aa\u09cc\u0981\u099b\u09be\u09df </span>' + esc(returnArrival) : '') + '</span></div>'
+: '';
+var ttNearIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11.3A7 7 0 0 0 5 9.7C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.3"/></svg>';
+var ttBusIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="12" rx="2.5"/><path d="M4 11h16M8 17v2M16 17v2"/></svg>';
 el.innerHTML =
 '<div class="container" style="padding-top:14px;padding-bottom:40px">' +
 crumbsHtml +
@@ -2193,18 +2339,15 @@ crumbsHtml +
 '<button onclick="copyBusDetails(this)" title="Copy bus details" aria-label="Copy bus details" style="flex:0 0 auto;width:42px;height:42px;border-radius:12px;border:1px solid #e5dcc9;background:linear-gradient(135deg,#fdf6e6,#f7ecd4);display:flex;align-items:center;justify-content:center;cursor:pointer;margin-top:2px;padding:0">' + BJ_COPY_ICON + '</button>' +
 '</div>' +
 '<div class="route-line">' + icon('bus') + ' ' + esc(pn(b.origin)) + ' \u21c4 ' + esc(pn(b.destination)) + '</div>' +
+viaLineHtml +
 '<div class="info-grid">' +
 (b.departure_time ? '<div class="info-item"><div class="lbl">Departure</div><div class="val">' + esc(b.departure_time) + '</div></div>' : '') +
 (b.arrival_time ? '<div class="info-item"><div class="lbl">Arrival</div><div class="val">' + esc(b.arrival_time) + '</div></div>' : '') +
 travelItem +
 (b.reg_no ? '<div class="info-item"><div class="lbl"><span class="label-en">Bus Number</span><span class="label-bn">\u09ac\u09be\u09b8 \u09a8\u09ae\u09cd\u09ac\u09b0</span></div><div class="val" style="font-family:var(--font-mono)">' + esc(fmtRegNo(b.reg_no)) + '</div></div>' : '') +
-'<div class="info-item"><div class="lbl">Stops</div><div class="val">' + (stops.length || b.total_stoppage_pages || 0) + '</div></div>' +
 (b.fare ? '<div class="info-item"><div class="lbl">Fare</div><div class="val">' + esc(b.fare) + '</div></div>' : '') +
-(b.operator ? '<div class="info-item"><div class="lbl">Operator</div><div class="val">' + esc(b.operator) + '</div></div>' : '') +
-(b.depot_name ? '<div class="info-item"><div class="lbl">Depot</div><div class="val">' + esc(b.depot_name) + '</div></div>' : '') +
 (b.contact_number && b.contact_number !== 'Not Available !' ? '<div class="info-item"><div class="lbl">Contact</div><div class="val"><a href="tel:' + esc(b.contact_number) + '">' + esc(b.contact_number) + '</a></div></div>' : '') +
 '</div>' +
-(returnDeparture ? '<div class="return-journey"><strong><span class="label-en">Return journey</span><span class="label-bn">\u09ab\u09c7\u09b0\u09be\u09b0 \u09af\u09be\u09a4\u09cd\u09b0\u09be</span></strong><span>' + esc(pn(b.destination)) + ' \u2192 ' + esc(pn(b.origin)) + '</span><span><span class="label-en">Departs </span><span class="label-bn">\u099b\u09be\u09a1\u09bc\u09c7 </span>' + esc(returnDeparture) + (returnArrival ? ' \u00b7 <span class="label-en">arrives around </span><span class="label-bn">\u09aa\u09cc\u0981\u099b\u09be\u09df </span>' + esc(returnArrival) : '') + '</span></div>' : '') +
 '</div>' +
 '<div class="wa-row">' +
 (mapUrl ? '<a class="map-btn" href="' + mapUrl + '" target="_blank" rel="noopener" title="Open route in Google Maps" aria-label="Open route in Google Maps">' + '<svg viewBox="0 0 24 24" style="width:18px;height:18px;flex:0 0 auto" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>' + '</a>' : '') +
@@ -2213,7 +2356,8 @@ travelItem +
 '<a class="report-btn" href="javascript:void(0)" onclick="toggleReport(this)" title="Report issue" aria-label="Report issue" data-id="' + esc(id) + '" data-bus="' + esc(b.bus_name) + '" data-reg="' + esc(b.reg_no || '') + '" data-org="' + esc(pn(b.origin)) + '" data-dest="' + esc(pn(b.destination)) + '" data-dep="' + esc(b.departure_time || '') + '">' + '<svg viewBox="0 0 24 24" style="width:18px;height:18px;flex:0 0 auto" aria-hidden="true" fill="currentColor"><path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"/></svg>' + '</a>' +
 '</div>' +
 (b.destination && b.destination !== '\u2014' ? '<div class="weather-card" id="weatherCard" data-dest="' + esc(b.destination) + '"><div class="lbl"><span class="label-en">Weather in ' + esc(b.destination) + ' (now)</span><span class="label-bn">' + esc(pn(b.destination)) + '-\u098f\u09b0 \u0986\u09ac\u09b9\u09be\u0993\u09df\u09be (\u098f\u0996\u09a8)</span></div><div class="val" id="weatherVal">Loading\u2026</div></div>' : '') +
-(stops.length ? '<h3 class="section-title" style="margin-top:22px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">' + icon('ticket') + ' <span class="label-en">Route Timetable</span><span class="label-bn">\u09b0\u09c1\u099f \u099f\u09be\u0987\u09ae\u099f\u09c7\u09ac\u09bf\u09b2</span><button type="button" class="bj-bus-addstop-btn" onclick="bjNearStopOnBus()">\ud83d\udccd <span class="label-en">Nearest stop</span><span class="label-bn">\u0995\u09be\u099b\u09c7\u09b0 \u09b8\u09cd\u099f\u09aa</span></button><button type="button" class="bj-bus-addstop-btn" onclick="bjToggleCheckin()">\ud83d\ude8c <span class="label-en">On this bus?</span><span class="label-bn">\u09ac\u09be\u09b8\u09c7 \u0986\u099b\u09c7\u09a8?</span></button><button type="button" class="bj-bus-addstop-btn" onclick="bjToggleAddBusStop(this)">+ <span class="label-en">Missing stop?</span><span class="label-bn">\u09b8\u09cd\u099f\u09aa \u09af\u09cb\u0997 \u0995\u09b0\u09c1\u09a8</span></button></h3>' + activeCheckinHtml + '<div id="bjBusNearBanner" class="bj-bus-near" style="display:none"></div><div id="bjCheckinBox" class="bj-suggest-form" style="display:none"><div class="bj-sf-grid"><select id="bjCkStop" aria-label="Current stop">' + ckOpts + '</select><select id="bjCkStatus" aria-label="Status"><option value="On time">On time</option><option value="+10 min late">+10 min late</option><option value="+20 min late">+20 min late</option><option value="+30 min+ late">+30 min+ late</option></select><button type="button" class="bj-bus-addstop-btn" onclick="bjCkAutoGps()" style="margin-left:0">\ud83d\udccd GPS</button><input id="bjCkNote" type="text" placeholder="Note (optional, e.g. Crossing Panagarh)" maxlength="70"><button type="button" class="bj-sf-send" onclick="bjSendCheckin(\'' + esc(id) + '\',\'' + esc(b.bus_name) + '\',\'' + esc(b.origin) + ' - ' + esc(b.destination) + '\')">Check in</button></div><div id="bjCkDone" class="bj-sf-done" style="display:none"></div></div><div id="bjAddBusStopBox" class="bj-suggest-form" style="display:none"><div class="bj-sf-grid"><input id="bjAbsName" type="text" placeholder="Stoppage name (e.g. Kanksa)" maxlength="60"><input id="bjAbsTime" type="text" placeholder="Approx time (e.g. 9:15 AM)" maxlength="24"><button type="button" class="bj-sf-send" onclick="bjSendAddBusStop(\'' + esc(id) + '\',\'' + esc(b.bus_name) + '\',\'' + esc(b.reg_no || '') + '\',\'' + esc(b.origin) + ' - ' + esc(b.destination) + '\')">Submit</button></div><div id="bjAbsDone" class="bj-sf-done" style="display:none"></div></div><div class="schedule-legend"><span><i class="legend-dot outbound"></i> From ' + esc(pn(b.origin)) + '</span><span><i class="legend-dot inbound"></i> Return to ' + esc(pn(b.origin)) + '</span><span class="community-note">Times marked \u201cUser updated\u201d are community-submitted.</span></div><div class="schedule-table"><div class="schedule-head"><span><span class="label-en">Stop</span><span class="label-bn">\u09b8\u09cd\u099f\u09aa</span></span><span><span class="label-en">Outbound</span><span class="label-bn">\u09af\u09be\u09a4\u09cd\u09b0\u09be</span></span><span><span class="label-en">Return</span><span class="label-bn">\u09ab\u09c7\u09b0\u09be</span></span></div><div class="stop-list">' + stopHTML + showMoreBtn + '</div></div>' : '<p style="color:var(--ink-dim);margin-top:12px"><span class="label-en">Stoppage details not available.</span><span class="label-bn">\u09b8\u09cd\u099f\u09aa\u09c7\u099c\u09c7\u09b0 \u09a4\u09a5\u09cd\u09af \u09a8\u09c7\u0987\u0964</span></p>') +
+(stops.length ? '<div class="bj-tt-bar"><h3 class="section-title">' + icon('ticket') + ' <span class="label-en">Route Timetable (' + stops.length + ' stops)</span><span class="label-bn">\u09b0\u09c1\u099f \u099f\u09be\u0987\u09ae\u099f\u09c7\u09ac\u09bf\u09b2 (' + stops.length + ' \u09b8\u09cd\u099f\u09aa)</span></h3><div class="bj-tt-tools"><button type="button" class="bj-bus-addstop-btn" onclick="bjNearStopOnBus()">' + ttNearIc + ' <span class="label-en">Nearest stop</span><span class="label-bn">\u0995\u09be\u099b\u09c7\u09b0 \u09b8\u09cd\u099f\u09aa</span></button><button type="button" class="bj-bus-addstop-btn" onclick="bjToggleCheckin()">' + ttBusIc + ' <span class="label-en">On this bus?</span><span class="label-bn">\u09ac\u09be\u09b8\u09c7 \u0986\u099b\u09c7\u09a8?</span></button><button type="button" class="bj-bus-addstop-btn" onclick="bjToggleAddBusStop(this)">+ <span class="label-en">Missing stop?</span><span class="label-bn">\u09b8\u09cd\u099f\u09aa \u09af\u09cb\u0997 \u0995\u09b0\u09c1\u09a8</span></button></div></div>' + activeCheckinHtml + '<div id="bjBusNearBanner" class="bj-bus-near" style="display:none"></div><div id="bjCheckinBox" class="bj-suggest-form" style="display:none"><div class="bj-sf-grid"><select id="bjCkStop" aria-label="Current stop">' + ckOpts + '</select><select id="bjCkStatus" aria-label="Status"><option value="On time">On time</option><option value="+10 min late">+10 min late</option><option value="+20 min late">+20 min late</option><option value="+30 min+ late">+30 min+ late</option></select><button type="button" class="bj-bus-addstop-btn" onclick="bjCkAutoGps()" style="margin-left:0">' + ttNearIc + ' GPS</button><input id="bjCkNote" type="text" placeholder="Note (optional, e.g. Crossing Panagarh)" maxlength="70"><button type="button" class="bj-sf-send" onclick="bjSendCheckin(\'' + esc(id) + '\',\'' + esc(b.bus_name) + '\',\'' + esc(b.origin) + ' - ' + esc(b.destination) + '\')">Check in</button></div><div id="bjCkDone" class="bj-sf-done" style="display:none"></div></div><div id="bjAddBusStopBox" class="bj-suggest-form" style="display:none"><div class="bj-sf-grid"><input id="bjAbsName" type="text" placeholder="Stoppage name (e.g. Kanksa)" maxlength="60"><input id="bjAbsTime" type="text" placeholder="Approx time (e.g. 9:15 AM)" maxlength="24"><button type="button" class="bj-sf-send" onclick="bjSendAddBusStop(\'' + esc(id) + '\',\'' + esc(b.bus_name) + '\',\'' + esc(b.reg_no || '') + '\',\'' + esc(b.origin) + ' - ' + esc(b.destination) + '\')">Submit</button></div><div id="bjAbsDone" class="bj-sf-done" style="display:none"></div></div><div class="schedule-table"><div class="schedule-head"><span><span class="label-en">Stop</span><span class="label-bn">\u09b8\u09cd\u099f\u09aa</span></span><span><span class="label-en">Outbound</span><span class="label-bn">\u09af\u09be\u09a4\u09cd\u09b0\u09be</span></span><span><span class="label-en">Return</span><span class="label-bn">\u09ab\u09c7\u09b0\u09be</span></span></div><div class="stop-list">' + stopHTML + showMoreBtn + '</div></div>' : '<p style="color:var(--ink-dim);margin-top:12px"><span class="label-en">Stoppage details not available.</span><span class="label-bn">\u09b8\u09cd\u099f\u09aa\u09c7\u099c\u09c7\u09b0 \u09a4\u09a5\u09cd\u09af \u09a8\u09c7\u0987\u0964</span></p>') +
+returnJourneyHtml + relBusesHtml +
 '<p style="font-size:12px;color:var(--ink-dim);margin:10px 0 0"><span class="label-en">Data updated: </span><span class="label-bn">\u09b6\u09c7\u09b7 \u09b9\u09be\u09b2\u09a8\u09be\u0997\u09be\u09a6: </span>' + esc((DATA.meta||{}).last_updated || '') + '</p>' +
 '</div>';
 loadWeather();
@@ -2424,6 +2568,19 @@ banner.innerHTML = '<strong>\ud83d\udccd Nearest stop to you:</strong> ' + esc(p
 ' <span class="bj-bn-km">' + best.km.toFixed(1) + ' km away</span>' +
 (tStr ? ' &middot; <b>' + esc(tStr) + '</b>' : '');
 var rows = document.querySelectorAll('.schedule-table .stop-row');
+if (!rows[best.idx] && ctx.stops.length > rows.length && typeof timeCell === 'function') {
+var listEl = document.querySelector('.schedule-table .stop-list');
+if (listEl) {
+listEl.innerHTML = ctx.stops.map(function (s, idx2) {
+var isEnd = idx2 === 0 || idx2 === ctx.stops.length - 1;
+var upT = timeCell(s, idx2, 'up', ctx.id);
+var dnT = timeCell(s, idx2, 'down', ctx.id);
+return '<div class="stop-row ' + (isEnd ? 'end' : '') + '"><span class="stop-dot"></span><span class="stop-name">' + esc(pn(s.name)) + '</span><span class="stop-times"><span class="time-out">' + upT + '</span><span class="time-in">' + dnT + '</span></span></div>';
+}).join('');
+bjApplyBusEstimates(ctx.b, ctx.stops, ctx.id);
+rows = document.querySelectorAll('.schedule-table .stop-row');
+}
+}
 rows.forEach(function (r) { r.classList.remove('bj-near-hit'); });
 if (rows[best.idx]) {
 rows[best.idx].classList.add('bj-near-hit');
@@ -3318,10 +3475,13 @@ rebuildCompactStops();
 compactShareRow();
 fixMapLink();
 compactBusPage();
+var hasToolbar = !!document.querySelector('.bj-tt-tools');
 document.querySelectorAll('.section-title').forEach(function (t) {
 var x = t.textContent || '';
 if (x.indexOf('Bus Stand Departure Times') > -1 || x.indexOf('বাস স্ট্যান্ডের ছাড়ার সময়') > -1) t.remove();
 });
+if (!hasToolbar) {
+}
 document.querySelectorAll('.container .data-trust').forEach(function (dt) {
 var c = dt.closest('.container');
 if (c && c.lastElementChild !== dt) c.appendChild(dt);
@@ -3354,37 +3514,80 @@ delete b.dx;
 }
 });
 }
+var __BJ_CANON_SLUG_MAP = null;
+var __BJ_CANON_MAP_CNT = -1;
+var __BJ_CANON_CACHE = new Map();
+var __BJ_NORM_ALIAS_CACHE = new Map();
+function bjCanonSlugMap() {
+var busArr = (typeof DATA !== 'undefined' && DATA && Array.isArray(DATA.buses)) ? DATA.buses : null;
+var snArr = (typeof DATA !== 'undefined' && DATA && Array.isArray(DATA.sn)) ? DATA.sn : null;
+var curCnt = (busArr ? busArr.length : 0) + (snArr ? snArr.length : 0);
+if (__BJ_CANON_SLUG_MAP && __BJ_CANON_MAP_CNT === curCnt && curCnt > 0) return __BJ_CANON_SLUG_MAP;
+var m = new Map();
+if (typeof STOPS !== 'undefined' && STOPS) {
+for (var k in STOPS) {
+if (STOPS[k] && STOPS[k].name) {
+var sk = slug(STOPS[k].name);
+if (sk && !m.has(sk)) m.set(sk, STOPS[k].name);
+}
+}
+}
+var bList = busArr || Object.values(BUSES || {});
+for (var bi = 0; bi < bList.length; bi++) {
+var b = bList[bi];
+if (!b) continue;
+if (b.origin) {
+var so = slug(b.origin);
+if (so && !m.has(so)) m.set(so, b.origin);
+}
+if (b.destination) {
+var sd = slug(b.destination);
+if (sd && !m.has(sd)) m.set(sd, b.destination);
+}
+}
+if (snArr) {
+for (var si = 0; si < snArr.length; si++) {
+var nm = snArr[si];
+if (!nm) continue;
+var snk = slug(nm);
+if (snk && !m.has(snk)) m.set(snk, nm);
+}
+}
+__BJ_CANON_SLUG_MAP = m;
+__BJ_CANON_MAP_CNT = curCnt;
+__BJ_CANON_CACHE.clear();
+return m;
+}
 function canonName(q) {
-var qNorm = String(q || '').trim();
+var rawKey = String(q || '');
+if (!rawKey) return '';
+if (__BJ_CANON_CACHE.has(rawKey)) return __BJ_CANON_CACHE.get(rawKey);
+var map = bjCanonSlugMap();
+if (__BJ_CANON_CACHE.has(rawKey)) return __BJ_CANON_CACHE.get(rawKey);
+var qNorm = rawKey.trim();
 if (/[\u0980-\u09ff]/.test(qNorm) && typeof bnToEnVariants === 'function') {
 var bnList = bnToEnVariants(qNorm);
 if (bnList.length) qNorm = bnList[0];
 }
 var qSlug = slug(qNorm);
-var best = null;
-if (qSlug) {
-Object.values(STOPS || {}).forEach(function (s) {
-if (!best && slug(s.name) === qSlug) best = s.name;
-});
-if (!best) {
-Object.values(BUSES).forEach(function (b) {
-if (!best) {
-if (slug(b.origin) === qSlug) best = b.origin;
-else if (slug(b.destination) === qSlug) best = b.destination;
-}
-});
-}
-}
-if (!best) {
+var best = (qSlug && map.get(qSlug)) || null;
+if (!best && qNorm.length >= 2) {
 var t = qNorm.toLowerCase();
-acNames().forEach(function (n) {
-if (!best) {
-if (n.toLowerCase().indexOf(t) === 0) best = n;
-else if (t.length >= 4 && placeMatches(n, t)) best = n;
+var names = acNames();
+for (var i = 0; i < names.length; i++) {
+var n = names[i];
+if (n.toLowerCase().indexOf(t) === 0) { best = n; break; }
 }
-});
+if (!best && t.length >= 4) {
+for (var j = 0; j < names.length; j++) {
+if (placeMatches(names[j], t)) { best = names[j]; break; }
 }
-return best || q;
+}
+}
+var out = best || qNorm || rawKey;
+if (__BJ_CANON_CACHE.size > 4000) __BJ_CANON_CACHE.clear();
+__BJ_CANON_CACHE.set(rawKey, out);
+return out;
 }
 function bjPosIn(b, q) {
 if (placeMatches(b.origin, q)) return 0;
@@ -3665,14 +3868,24 @@ banduan: 'bandwan', mougram: 'maugram', siuri: 'suri',
 'tncbt siliguri': 'siliguri', 'siliguri tncbt': 'siliguri'
 };
 function normPlaceAlias(name) {
-var raw = String(canonName(name || '') || '').toLowerCase().trim();
-if (!raw) return '';
+var k = String(name || '');
+if (!k) return '';
+if (__BJ_NORM_ALIAS_CACHE.has(k)) return __BJ_NORM_ALIAS_CACHE.get(k);
+var raw = String(canonName(k) || '').toLowerCase().trim();
+var res = '';
+if (raw) {
 var full = raw.replace(/[^a-z0-9]+/g, ' ').trim();
-if (STAND_ALIAS[full]) return slug(STAND_ALIAS[full]);
+if (STAND_ALIAS[full]) res = slug(STAND_ALIAS[full]);
+else {
 var s = raw.replace(/\([^)]*\)/g, ' ')
 .replace(/\b(bus\s*stand|bus\s*terminus|terminus|stand|more|station|crossing)\b/g, ' ')
 .replace(/[^a-z0-9]+/g, ' ').trim();
-return slug(STAND_ALIAS[s] || s);
+res = slug(STAND_ALIAS[s] || s);
+}
+}
+if (__BJ_NORM_ALIAS_CACHE.size > 4000) __BJ_NORM_ALIAS_CACHE.clear();
+__BJ_NORM_ALIAS_CACHE.set(k, res);
+return res;
 }
 function normRegKey(b) {
 var r = String((b && b.reg_no) || '');
@@ -3815,15 +4028,27 @@ window.__bjTimeQuery = q;
 } else {
 var q = from || to;
 var fromOnly = !!(from && !to);
-var matched = all.filter(function (b) {
-return placeMatches(b.origin, q) || placeMatches(b.destination, q) ||
-(b.bus_name || '').toLowerCase().includes(q) ||
-(b.route || '').toLowerCase().includes(q) ||
-(b.stoppages || []).some(function (s) { return placeMatches(s.name, q); });
+var matched;
+if (!q && opq) {
+matched = all.filter(function (b) {
+if (opRaw === 'volvo-ac' || opq === 'volvo ac' || opq === 'ac') {
+var bt = (b.bus_type || '').toUpperCase();
+return bt.indexOf('AC') > -1 && bt.indexOf('NON') === -1;
+}
+var hay = ((b.operator || '') + ' ' + (b.bus_name || '') + ' ' + (b.bus_type || '') + ' ' + (b.source || '') + ' ' + (b.id || '')).toLowerCase();
+return hay.indexOf(opq) > -1 || (opRaw !== opq && hay.indexOf(opRaw) > -1);
 });
+} else {
+var candSet = (q && typeof bjFindCandidateBuses === 'function') ? new Set(bjFindCandidateBuses(q)) : null;
+matched = all.filter(function (b) {
+if (candSet && candSet.has(b)) return true;
+return (b.bus_name || '').toLowerCase().includes(q) ||
+(b.route || '').toLowerCase().includes(q);
+});
+}
 if (!matched.length && q.length >= 3) {
 var partial = q.slice(0, 5);
-matched = Object.values(BUSES).filter(function (b) {
+matched = all.filter(function (b) {
 return (b.origin || '').toLowerCase().startsWith(partial) ||
 (b.destination || '').toLowerCase().startsWith(partial) ||
 (b.stoppages || []).some(function (s) { return (s.name || '').toLowerCase().startsWith(partial); });
@@ -4705,12 +4930,18 @@ var prevRender = renderSearch;
 var hubCache = {};
 window.__BJ_SEARCH_CACHE = window.__BJ_SEARCH_CACHE || {};
 window.__BJ_SEARCH_CACHE_TS = window.__BJ_SEARCH_CACHE_TS || {};
+window.__BJ_SEARCH_CARDS = window.__BJ_SEARCH_CARDS || {};
 window.__BJ_SEARCH_SCROLL = window.__BJ_SEARCH_SCROLL || {};
 renderSearch = async function (el) {
 var curHash = location.hash;
 var cachedTs = window.__BJ_SEARCH_CACHE_TS[curHash] || 0;
 if (window.__BJ_SEARCH_CACHE[curHash] && (Date.now() - cachedTs < 60000)) {
 el.innerHTML = window.__BJ_SEARCH_CACHE[curHash];
+var cMeta = window.__BJ_SEARCH_CARDS[curHash];
+if (cMeta) {
+window.__bjCards = cMeta.cards || null;
+window.__bjShown = cMeta.shown || 0;
+}
 var savedY = window.__BJ_SEARCH_SCROLL[curHash] || 0;
 setTimeout(function () { window.scrollTo(0, savedY); }, 10);
 return;
@@ -4723,6 +4954,7 @@ if (location.hash !== curHash) return;
 try { mount(el); } catch (e) {  }
 window.__BJ_SEARCH_CACHE[curHash] = el.innerHTML;
 window.__BJ_SEARCH_CACHE_TS[curHash] = Date.now();
+window.__BJ_SEARCH_CARDS[curHash] = { cards: window.__bjCards || null, shown: window.__bjShown || 0 };
 };
 document.addEventListener('click', function (e) {
 var card = e.target && e.target.closest && e.target.closest('.result-item, .bus-row, .rc, .bus-card');
