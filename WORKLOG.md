@@ -3,6 +3,19 @@
 Permanent memory of all work done on this site. Read this before starting any new task.
 Newest entries first.
 
+## 2026-12-11 — District-Wise Cross-Verification Batch 1: Bankura (`49` Corrupted/Missing Stops Fixed + NH/SH Audited)
+- **What:**
+  - **23-District Cross-Verification Engine ([scripts/geo/verify_district_stops.py](scripts/geo/verify_district_stops.py), [data-raw/geonames_wb.tsv](data-raw/geonames_wb.tsv)):** Built multi-source district verification pipeline combining offline GeoNames West Bengal (`5,795` places across all `23` WB districts), ArcGIS World GeocodeServer, Nominatim, OSRM road snapping (`/nearest/v1/driving`), corridor triangle-detour verification, global homonym protection (prevents overwriting valid hubs in other districts like `Pandua`, `Lalgola`, `Gobindapur`, `Bankura`, `Bishnupur`), and strict `SequenceMatcher` + diacritic-folded address matching.
+  - **District 1 — Bankura Applied (`49` verified pins -> `data/stop_coords.json`, `data/stop-points.json` `2,111` active stops):**
+    - Fixed major corrupted coordinates (`P More`: Bihar `625.6 km` detour → `22.8023, 86.9460` / `1.37 km`; `Bangla`: South 24 Pgs `307.5 km` → `23.1569, 86.9217` / `0.13 km`; `Kamarpukur` `204.3 km` → `22.9107, 87.6506`; `Bibarda` `277.4 km` → `23.0522, 87.0320`; `Belut` `158.7 km` → `23.1927, 86.7624`; `Durlavpur` `366.8 km` → `23.4741, 87.1276`; `Ambika Nagar` `313.7 km` → `22.9442, 86.7694`; `Lakshanpur`, `Bulchandpur`, `Supur`, `Joyrambati`, `Joyrampur`, `Pabra`, `Ramdiha`, etc.).
+    - Added verified missing stops (`Motgoda` `91` buses, `Borjora` `25`, `Chagulia` `12`, `Beliator` `10`, `Bankadah` `7`, `Chendapathar`, `Dholdanga`, `Fulkushma`, `Bhutshahar`, `Kushdwip`, `Humgarh`, `Koalpara`, `Lohagarh`, `Pirolgari More`, etc.). Preserved `Ramdiha` in [scripts/build_stop_points.py](scripts/build_stop_points.py) against legacy `BAD_PINS` purge and bumped [sw.js](sw.js) (`bj-shell-20261211h`).
+  - **Bankura Highway Corridors Verified via OSRM (`NH14`, `NH314`, `NH116A`, `SH2`, `SH4`, `SH8`, `SH9`):** Verified 7 major highway corridors (`Mejia–Bankura–Bishnupur`, `Durgapur–Beliatore–Bankura`, `Bankura–Jorehira–Saltora–Tiluri`, `Bankura–Taldangra–Khatra–Ranibandh–Raipur`, `Bankura–Bangla–Khatra–Motgoda`, `Bishnupur–Kotulpur–Kamarpukur–Arambagh`, `Sonamukhi–Patrasayer–Indas`).
+- **Verified:**
+  - Audit report saved at [data-raw/geo_audit_bankura.json](data-raw/geo_audit_bankura.json) (`49` verified, `2` generic fallbacks excluded manually, `84` weak/unverified safely rejected).
+  - `build_stop_points.py`: `2,111 WB active stops (70,768 bytes)`; `node scripts/render_test.js`: `RENDER OK`; `node scripts/test_search_flow.js`: **`26 passed, 0 failed`**.
+
+---
+
 ## 2026-12-11 — Paarashya (Jorehira–Bankura) Corridor Enrichment & Route-Wise Dynamic Search Fallback
 - **What:**
   - **Paarashya Stoppage Added to All Bankura–Jorehira Buses ([scripts/enrich_corridor_stops.py](scripts/enrich_corridor_stops.py), [scripts/build_stop_points.py](scripts/build_stop_points.py), [app/search/app.js](app/search/app.js), [scripts/content/route_content.py](scripts/content/route_content.py)):** Inserted `Paarashya` between `Jorehira` (`Jorhira`/`Jorhirah`) and `Hatjor` / `Jhantipahari` across `30` Bankura–Jorehira corridor buses (`is_est_up`/`is_est_down` interpolated from adjacent stops), added ArcGIS-verified pin (`23.419717, 86.896934`) to `data/stop_coords.json` & `data/stop-points.json` (`2,089` active WB stops), added `paarashya`/`parashya` & `jorehira`/`jorhira` aliases, and added Bengali names (`পারাশ্যা`, `জোড়হীরা`, `হাটজোড়`). Generated `/via/paarashya` (`30` buses) & rebuilt indexes/bundles + bumped [sw.js](sw.js) (`bj-shell-20261211g`).

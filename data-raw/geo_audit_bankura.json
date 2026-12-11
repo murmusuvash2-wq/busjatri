@@ -1,0 +1,1666 @@
+{
+  "district": "Bankura",
+  "buses": 1008,
+  "verified_count": 49,
+  "rejected_count": 84,
+  "homonyms": [
+    {
+      "stop": "Bankura",
+      "buses": 953,
+      "good_rate": 0.73,
+      "bad_rate": 0.24,
+      "kept": [
+        23.23241,
+        87.0716
+      ]
+    },
+    {
+      "stop": "Hatirampur",
+      "buses": 158,
+      "good_rate": 0.75,
+      "bad_rate": 0.23,
+      "kept": [
+        23.062,
+        86.8786
+      ]
+    },
+    {
+      "stop": "Bandwan",
+      "buses": 64,
+      "good_rate": 0.54,
+      "bad_rate": 0.31,
+      "kept": [
+        22.78333,
+        86.5
+      ]
+    },
+    {
+      "stop": "Kashipur",
+      "buses": 46,
+      "good_rate": 0.75,
+      "bad_rate": 0.25,
+      "kept": [
+        23.43444,
+        86.66723
+      ]
+    },
+    {
+      "stop": "Lalgarh",
+      "buses": 42,
+      "good_rate": 0.57,
+      "bad_rate": 0.43,
+      "kept": [
+        22.58732,
+        87.04968
+      ]
+    },
+    {
+      "stop": "Jorda",
+      "buses": 34,
+      "good_rate": 0.67,
+      "bad_rate": 0.33,
+      "kept": [
+        23.16869,
+        86.83402
+      ]
+    },
+    {
+      "stop": "Gangajalghati",
+      "buses": 27,
+      "good_rate": 0.67,
+      "bad_rate": 0.33,
+      "kept": [
+        23.4224,
+        87.11411
+      ]
+    },
+    {
+      "stop": "Raghunathpur",
+      "buses": 14,
+      "good_rate": 0.6,
+      "bad_rate": 0.4,
+      "kept": [
+        23.53878,
+        86.6735
+      ]
+    },
+    {
+      "stop": "Gobindapur",
+      "buses": 13,
+      "good_rate": 0.0,
+      "bad_rate": 0.85,
+      "kept": [
+        22.59306,
+        88.09139
+      ]
+    },
+    {
+      "stop": "Pandua",
+      "buses": 13,
+      "good_rate": 0.19,
+      "bad_rate": 0.81,
+      "kept": [
+        23.07492,
+        88.28637
+      ]
+    },
+    {
+      "stop": "Amtala",
+      "buses": 12,
+      "good_rate": 0.15,
+      "bad_rate": 0.77,
+      "kept": [
+        22.3789,
+        88.2711
+      ]
+    },
+    {
+      "stop": "Chhirudi",
+      "buses": 8,
+      "good_rate": 0.33,
+      "bad_rate": 0.5,
+      "kept": [
+        23.23003,
+        86.75621
+      ]
+    },
+    {
+      "stop": "Satmile",
+      "buses": 7,
+      "good_rate": 0.31,
+      "bad_rate": 0.69,
+      "kept": [
+        21.81475,
+        87.64236
+      ]
+    },
+    {
+      "stop": "Garia",
+      "buses": 4,
+      "good_rate": 1.0,
+      "bad_rate": 0.0,
+      "kept": [
+        22.46323,
+        88.39788
+      ]
+    },
+    {
+      "stop": "Debagram",
+      "buses": 3,
+      "good_rate": 0.24,
+      "bad_rate": 0.76,
+      "kept": [
+        23.68832,
+        88.30083
+      ]
+    },
+    {
+      "stop": "Shyampur",
+      "buses": 2,
+      "good_rate": 0.42,
+      "bad_rate": 0.58,
+      "kept": [
+        22.34363,
+        88.00087
+      ]
+    }
+  ],
+  "verified": [
+    {
+      "stop": "P More",
+      "buses": 164,
+      "kind": "corrupted_fixed",
+      "old": [
+        25.43034,
+        85.85676,
+        "medium"
+      ],
+      "new": {
+        "lat": 22.802277,
+        "lon": 86.946006,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Raipur",
+      "d_med_km": 5.73,
+      "med_detour_km": 1.37,
+      "road_snap_km": 0.04,
+      "addr": "Raipur, Bankura, West Bengal"
+    },
+    {
+      "stop": "Bangla",
+      "buses": 157,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.27313,
+        88.1724,
+        "high"
+      ],
+      "new": {
+        "lat": 23.156886,
+        "lon": 86.92171,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Hatirampur",
+      "d_med_km": 5.0,
+      "med_detour_km": 0.13,
+      "road_snap_km": 0.02,
+      "addr": "Bangla, Bankura, West Bengal"
+    },
+    {
+      "stop": "Kamarpukur",
+      "buses": 80,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.23121,
+        88.40108,
+        "high"
+      ],
+      "new": {
+        "lat": 22.91072,
+        "lon": 87.65064,
+        "confidence": "high",
+        "score": 92,
+        "source": "geonames-xverified"
+      },
+      "neighbor": "Goghat",
+      "d_med_km": 11.17,
+      "med_detour_km": 0.33,
+      "road_snap_km": 0.13,
+      "addr": "Kamarpukur"
+    },
+    {
+      "stop": "Rasulpur",
+      "buses": 63,
+      "kind": "corrupted_fixed",
+      "old": [
+        25.40056,
+        87.97454,
+        "high"
+      ],
+      "new": {
+        "lat": 23.102304,
+        "lon": 87.557444,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Khandaghosh",
+      "d_med_km": 15.23,
+      "med_detour_km": 14.63,
+      "road_snap_km": 1.15,
+      "addr": "Rasulpur, Indus, Bankura, West Bengal"
+    },
+    {
+      "stop": "Bulchandpur",
+      "buses": 45,
+      "kind": "corrupted_fixed",
+      "old": [
+        23.91901,
+        88.12286,
+        "high"
+      ],
+      "new": {
+        "lat": 22.972289,
+        "lon": 87.780905,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Uchalan",
+      "d_med_km": 1.42,
+      "med_detour_km": 0.01,
+      "road_snap_km": 0.3,
+      "addr": "Bulchandrapur, Raina-II, Purba Bardhaman, West Bengal"
+    },
+    {
+      "stop": "Bibarda",
+      "buses": 29,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.15296,
+        88.08753,
+        "high"
+      ],
+      "new": {
+        "lat": 23.052151,
+        "lon": 87.032045,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Taldangra",
+      "d_med_km": 1.45,
+      "med_detour_km": 0.47,
+      "road_snap_km": 0.0,
+      "addr": "Bibarda, Taldangra, Bankura, West Bengal"
+    },
+    {
+      "stop": "Belut",
+      "buses": 28,
+      "kind": "corrupted_fixed",
+      "old": [
+        23.21643,
+        87.58658,
+        "medium"
+      ],
+      "new": {
+        "lat": 23.19269,
+        "lon": 86.762383,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Saldiha",
+      "d_med_km": 4.52,
+      "med_detour_km": 1.09,
+      "road_snap_km": 0.08,
+      "addr": "Belut, Indpur, Bankura, West Bengal"
+    },
+    {
+      "stop": "Durlavpur",
+      "buses": 23,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.14227,
+        88.35914,
+        "medium"
+      ],
+      "new": {
+        "lat": 23.474064,
+        "lon": 87.127578,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Gangajalghati",
+      "d_med_km": 5.1,
+      "med_detour_km": 3.08,
+      "road_snap_km": 0.0,
+      "addr": "Durlabhpur, Gangajalghati, Bankura, West Bengal"
+    },
+    {
+      "stop": "Lakshanpur",
+      "buses": 22,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.56188,
+        87.04793,
+        "high"
+      ],
+      "new": {
+        "lat": 23.441944,
+        "lon": 87.008598,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Susunia Hill",
+      "d_med_km": 3.89,
+      "med_detour_km": 1.53,
+      "road_snap_km": 0.02,
+      "addr": "Lakshmanpur, Gangajalghati, Bankura, West Bengal"
+    },
+    {
+      "stop": "Ambika Nagar",
+      "buses": 22,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.51541,
+        88.36407,
+        "medium"
+      ],
+      "new": {
+        "lat": 22.9442,
+        "lon": 86.76938,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Mukutmanipur",
+      "d_med_km": 3.16,
+      "med_detour_km": 2.76,
+      "road_snap_km": 0.01,
+      "addr": "Ambikānagar, Bānkurā, Bengal"
+    },
+    {
+      "stop": "Bhagabanpur",
+      "buses": 17,
+      "kind": "corrupted_fixed",
+      "old": [
+        24.78772,
+        88.01242,
+        "high"
+      ],
+      "new": {
+        "lat": 23.209118,
+        "lon": 86.878418,
+        "confidence": "medium",
+        "score": 80,
+        "source": "nominatim-xverified"
+      },
+      "neighbor": "Kashibediya",
+      "d_med_km": 27.46,
+      "med_detour_km": 17.34,
+      "road_snap_km": 0.0,
+      "addr": "Bhagabanpur, Chhatna, Bankura, West Bengal, India"
+    },
+    {
+      "stop": "Payrachali",
+      "buses": 17,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.36206,
+        86.92105,
+        "high"
+      ],
+      "new": {
+        "lat": 23.083485,
+        "lon": 86.719896,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Manbazar",
+      "d_med_km": 5.78,
+      "med_detour_km": 0.77,
+      "road_snap_km": 0.09,
+      "addr": "Payrachali, Manbazar, Purulia, West Bengal"
+    },
+    {
+      "stop": "Baksi",
+      "buses": 16,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.52792,
+        88.34746,
+        "medium"
+      ],
+      "new": {
+        "lat": 22.671776,
+        "lon": 86.941005,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Fulkusma",
+      "d_med_km": 11.88,
+      "med_detour_km": 0.0,
+      "road_snap_km": 0.0,
+      "addr": "Baksi, Raipur, Bankura, West Bengal"
+    },
+    {
+      "stop": "Supur",
+      "buses": 16,
+      "kind": "corrupted_fixed",
+      "old": [
+        23.0413,
+        87.49642,
+        "high"
+      ],
+      "new": {
+        "lat": 23.01825,
+        "lon": 86.86257,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Khatra",
+      "d_med_km": 0.62,
+      "med_detour_km": 0.01,
+      "road_snap_km": 0.01,
+      "addr": "Supur, Bānkurā, Bengal"
+    },
+    {
+      "stop": "Joyrambati",
+      "buses": 13,
+      "kind": "corrupted_fixed",
+      "old": [
+        23.64883,
+        88.23879,
+        "high"
+      ],
+      "new": {
+        "lat": 22.922488,
+        "lon": 87.612584,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Arambagh",
+      "d_med_km": 8.82,
+      "med_detour_km": 0.43,
+      "road_snap_km": 0.04,
+      "addr": "Joyrambati"
+    },
+    {
+      "stop": "Joyrampur",
+      "buses": 12,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.85984,
+        87.82673,
+        "high"
+      ],
+      "new": {
+        "lat": 23.179426,
+        "lon": 87.339815,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Bishnupur",
+      "d_med_km": 2.96,
+      "med_detour_km": 0.35,
+      "road_snap_km": 0.03,
+      "addr": "Joyrampur, Bishnupur, Bankura, West Bengal"
+    },
+    {
+      "stop": "Pabra",
+      "buses": 11,
+      "kind": "corrupted_fixed",
+      "old": [
+        23.18181,
+        86.80681,
+        "high"
+      ],
+      "new": {
+        "lat": 23.534686,
+        "lon": 87.023387,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Saltora",
+      "d_med_km": 1.16,
+      "med_detour_km": 0.14,
+      "road_snap_km": 0.0,
+      "addr": "Pabra, Saltora, Bankura, West Bengal"
+    },
+    {
+      "stop": "Phulkusma",
+      "buses": 8,
+      "kind": "corrupted_fixed",
+      "old": [
+        23.14492,
+        86.8213,
+        "high"
+      ],
+      "new": {
+        "lat": 22.70987,
+        "lon": 86.86558,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Raipur",
+      "d_med_km": 13.23,
+      "med_detour_km": 13.23,
+      "road_snap_km": 0.0,
+      "addr": "Phulkusma, Bānkurā, Bengal"
+    },
+    {
+      "stop": "Ambikanagar",
+      "buses": 7,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.12541,
+        88.59831,
+        "high"
+      ],
+      "new": {
+        "lat": 22.9442,
+        "lon": 86.76938,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Ranibandh",
+      "d_med_km": 3.79,
+      "med_detour_km": 0.83,
+      "road_snap_km": 0.01,
+      "addr": "Ambikānagar, Bānkurā, Bengal"
+    },
+    {
+      "stop": "Bajitpur",
+      "buses": 6,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.88896,
+        88.13488,
+        "high"
+      ],
+      "new": {
+        "lat": 23.114113,
+        "lon": 87.54046,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Balsi",
+      "d_med_km": 4.77,
+      "med_detour_km": 4.77,
+      "road_snap_km": 0.01,
+      "addr": "Bajitpur, Indus, Bankura, West Bengal"
+    },
+    {
+      "stop": "Radha Nagar",
+      "buses": 5,
+      "kind": "corrupted_fixed",
+      "old": [
+        26.5015,
+        89.81739,
+        "high"
+      ],
+      "new": {
+        "lat": 23.160664,
+        "lon": 87.537707,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Joyrampur",
+      "d_med_km": 19.04,
+      "med_detour_km": 7.71,
+      "road_snap_km": 0.79,
+      "addr": "Radha Nagar, Patrasayer, Bankura, West Bengal"
+    },
+    {
+      "stop": "Sanka",
+      "buses": 5,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.75405,
+        88.24099,
+        "high"
+      ],
+      "new": {
+        "lat": 23.52693,
+        "lon": 86.61616,
+        "confidence": "high",
+        "score": 92,
+        "source": "geonames-xverified"
+      },
+      "neighbor": "Anara",
+      "d_med_km": 1.89,
+      "med_detour_km": 0.42,
+      "road_snap_km": 0.12,
+      "addr": "Sanka"
+    },
+    {
+      "stop": "Jaypur",
+      "buses": 4,
+      "kind": "corrupted_fixed",
+      "old": [
+        26.56188,
+        89.64442,
+        "high"
+      ],
+      "new": {
+        "lat": 23.050548,
+        "lon": 87.445112,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Bishnupur",
+      "d_med_km": 1.48,
+      "med_detour_km": 0.02,
+      "road_snap_km": 0.01,
+      "addr": "Jaypur, Joypur, Bankura, West Bengal"
+    },
+    {
+      "stop": "Patharmora",
+      "buses": 3,
+      "kind": "corrupted_fixed",
+      "old": [
+        25.43034,
+        85.85676,
+        "medium"
+      ],
+      "new": {
+        "lat": 23.236177,
+        "lon": 87.36338,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Sonamukhi",
+      "d_med_km": 16.36,
+      "med_detour_km": 8.28,
+      "road_snap_km": 0.81,
+      "addr": "Patharmara, Sonamukhi, Bankura, West Bengal"
+    },
+    {
+      "stop": "Tentulia",
+      "buses": 2,
+      "kind": "corrupted_fixed",
+      "old": [
+        24.02,
+        87.59609,
+        "high"
+      ],
+      "new": {
+        "lat": 23.099721,
+        "lon": 86.945458,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Harmasra",
+      "d_med_km": 9.37,
+      "med_detour_km": 9.37,
+      "road_snap_km": 0.32,
+      "addr": "Tentulia, Bankura, West Bengal"
+    },
+    {
+      "stop": "Sahapur",
+      "buses": 2,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.52444,
+        88.16694,
+        "medium"
+      ],
+      "new": {
+        "lat": 23.369158,
+        "lon": 87.417282,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Pakhanna",
+      "d_med_km": 2.62,
+      "med_detour_km": 1.04,
+      "road_snap_km": 0.01,
+      "addr": "Sahapur, Sonamukhi, Bankura, West Bengal"
+    },
+    {
+      "stop": "Gopinathpur",
+      "buses": 2,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.81172,
+        88.06486,
+        "medium"
+      ],
+      "new": {
+        "lat": 22.951068,
+        "lon": 87.555396,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+nominatim-xverified"
+      },
+      "neighbor": "Baital",
+      "d_med_km": 24.67,
+      "med_detour_km": 1.28,
+      "road_snap_km": 0.03,
+      "addr": "Gopinathpur Hospital, Kotulpur, Bankura, West Bengal, 722161, India"
+    },
+    {
+      "stop": "Motgoda",
+      "buses": 91,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.775273,
+        "lon": 86.905631,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Raipur",
+      "d_med_km": 11.38,
+      "med_detour_km": 7.48,
+      "road_snap_km": 0.01,
+      "addr": "Matgoda, Raipur, Bankura, West Bengal"
+    },
+    {
+      "stop": "Mogolmari",
+      "buses": 45,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.076261,
+        "lon": 87.795632,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Sagrai",
+      "d_med_km": 2.21,
+      "med_detour_km": 0.07,
+      "road_snap_km": 0.14,
+      "addr": "Mogalmari, Raina-I, Purba Bardhaman, West Bengal"
+    },
+    {
+      "stop": "Barddhaman Nawabhat Bus Stand",
+      "buses": 25,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.25572,
+        "lon": 87.85691,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Galsi",
+      "d_med_km": 9.97,
+      "med_detour_km": 1.26,
+      "road_snap_km": 0.02,
+      "addr": "Barddhamān, Bengal"
+    },
+    {
+      "stop": "Borjora",
+      "buses": 25,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.4263,
+        "lon": 87.2827,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Durgapur Station",
+      "d_med_km": 1.79,
+      "med_detour_km": 0.14,
+      "road_snap_km": 0.02,
+      "addr": "Barjora, Bankura, West Bengal"
+    },
+    {
+      "stop": "Chagulia",
+      "buses": 12,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.039751,
+        "lon": 87.166735,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Taldangra",
+      "d_med_km": 4.62,
+      "med_detour_km": 0.04,
+      "road_snap_km": 0.01,
+      "addr": "Chhaguliyā, Oṅḍā, Bankura, Paschim Banngaal"
+    },
+    {
+      "stop": "Beliator",
+      "buses": 10,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.32052,
+        "lon": 87.22081,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Barjora",
+      "d_med_km": 4.2,
+      "med_detour_km": 0.84,
+      "road_snap_km": 0.05,
+      "addr": "Beliātor, Bānkurā, Bengal"
+    },
+    {
+      "stop": "Bankadah",
+      "buses": 7,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.97927,
+        "lon": 87.35787,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Dhadika",
+      "d_med_km": 1.64,
+      "med_detour_km": 0.18,
+      "road_snap_km": 0.03,
+      "addr": "Bānkādāha, Bānkurā, Bengal"
+    },
+    {
+      "stop": "Ramdiha",
+      "buses": 7,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.943486,
+        "lon": 87.515077,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Jayrambati",
+      "d_med_km": 3.29,
+      "med_detour_km": 0.14,
+      "road_snap_km": 0.51,
+      "addr": "Ramdiha, Joypur, Bankura, West Bengal"
+    },
+    {
+      "stop": "Chendapathar",
+      "buses": 6,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.760339,
+        "lon": 86.748104,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Jhilimili",
+      "d_med_km": 9.23,
+      "med_detour_km": 9.98,
+      "road_snap_km": 0.21,
+      "addr": "Chhenda Pathar, Ranibundh, Bankura, West Bengal"
+    },
+    {
+      "stop": "Dholdanga",
+      "buses": 5,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.201465,
+        "lon": 87.059756,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Bankura Bypass",
+      "d_med_km": 8.1,
+      "med_detour_km": 2.87,
+      "road_snap_km": 0.15,
+      "addr": "Dhaldanga, Bankura-I, Bankura, West Bengal"
+    },
+    {
+      "stop": "Fulkushma",
+      "buses": 5,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.70987,
+        "lon": 86.86558,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Silda",
+      "d_med_km": 1.91,
+      "med_detour_km": 0.24,
+      "road_snap_km": 0.0,
+      "addr": "Phulkusma, Bānkurā, Bengal"
+    },
+    {
+      "stop": "Hetia",
+      "buses": 4,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.093555,
+        "lon": 87.493233,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Kotulpur",
+      "d_med_km": 13.72,
+      "med_detour_km": 13.72,
+      "road_snap_km": 0.23,
+      "addr": "Hetia, Joypur, Bankura, West Bengal"
+    },
+    {
+      "stop": "Ankhro",
+      "buses": 4,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.913128,
+        "lon": 86.556504,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Boro",
+      "d_med_km": 1.52,
+      "med_detour_km": 3.01,
+      "road_snap_km": 0.09,
+      "addr": "Ankro, Manbazar-II, Purulia, West Bengal"
+    },
+    {
+      "stop": "Shunukpahari",
+      "buses": 4,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.184986,
+        "lon": 86.96767,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Bankura Bypass",
+      "d_med_km": 8.89,
+      "med_detour_km": 11.84,
+      "road_snap_km": 0.29,
+      "addr": "Sunuk Pahari, Bankura-I, Bankura, West Bengal"
+    },
+    {
+      "stop": "Bhutshahar",
+      "buses": 4,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.902714,
+        "lon": 87.1931,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Simlapal",
+      "d_med_km": 12.48,
+      "med_detour_km": 12.48,
+      "road_snap_km": 0.08,
+      "addr": "Bhutsahar, Simlapal, Bankura, West Bengal"
+    },
+    {
+      "stop": "Ankro",
+      "buses": 4,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.913128,
+        "lon": 86.556504,
+        "confidence": "medium",
+        "score": 80,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Banduan",
+      "d_med_km": 17.61,
+      "med_detour_km": 19.84,
+      "road_snap_km": 0.09,
+      "addr": "Ankro, Manbazar-II, Purulia, West Bengal"
+    },
+    {
+      "stop": "Kushdwip",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.153786,
+        "lon": 87.433741,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Birsingha",
+      "d_med_km": 5.33,
+      "med_detour_km": 5.33,
+      "road_snap_km": 0.34,
+      "addr": "Kushadwip, Patrasayer, Bankura, West Bengal"
+    },
+    {
+      "stop": "Humgarh",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.82884,
+        "lon": 87.24865,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Amlasuli",
+      "d_med_km": 2.38,
+      "med_detour_km": 0.78,
+      "road_snap_km": 0.03,
+      "addr": "Humgarh, Paschim Medinipur, Bengal"
+    },
+    {
+      "stop": "Koalpara",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.981587,
+        "lon": 87.608761,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Kotulpur",
+      "d_med_km": 4.98,
+      "med_detour_km": 1.56,
+      "road_snap_km": 0.24,
+      "addr": "Koalpara, Kotulpur, Bankura, West Bengal"
+    },
+    {
+      "stop": "Lohagarh",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.317971,
+        "lon": 86.926561,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Chhatna",
+      "d_med_km": 4.73,
+      "med_detour_km": 2.2,
+      "road_snap_km": 0.0,
+      "addr": "Lohagar, Chhatna, Bankura, West Bengal"
+    },
+    {
+      "stop": "Khorbona",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.246688,
+        "lon": 86.86467,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Kamalpur",
+      "d_med_km": 7.75,
+      "med_detour_km": 6.23,
+      "road_snap_km": 0.28,
+      "addr": "Kharbona, Chhatna, Bankura, West Bengal"
+    },
+    {
+      "stop": "Pirolgari More",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.852356,
+        "lon": 87.012995,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Bikrampur",
+      "d_med_km": 10.16,
+      "med_detour_km": 12.72,
+      "road_snap_km": 0.48,
+      "addr": "Pirargari, Bankura, West Bengal"
+    }
+  ],
+  "rejected": [
+    {
+      "stop": "Radhanagar",
+      "buses": 59,
+      "kind": "corrupted",
+      "neighbor": "Khirpai"
+    },
+    {
+      "stop": "Lalpur",
+      "buses": 58,
+      "kind": "corrupted",
+      "neighbor": "Hura"
+    },
+    {
+      "stop": "Kalipur",
+      "buses": 49,
+      "kind": "corrupted",
+      "neighbor": "Arambagh"
+    },
+    {
+      "stop": "Satighat",
+      "buses": 27,
+      "kind": "corrupted",
+      "neighbor": "Bankura Bus Stand"
+    },
+    {
+      "stop": "Rampur",
+      "buses": 22,
+      "kind": "corrupted",
+      "reason": "weak verify dmed=16.0 mdet=21.5 road=0.1008931774"
+    },
+    {
+      "stop": "Boga",
+      "buses": 21,
+      "kind": "corrupted",
+      "neighbor": "Jorda"
+    },
+    {
+      "stop": "Kalikapur",
+      "buses": 20,
+      "kind": "corrupted",
+      "neighbor": "Khirpai"
+    },
+    {
+      "stop": "Phulberia",
+      "buses": 17,
+      "kind": "corrupted",
+      "neighbor": "Beliatore"
+    },
+    {
+      "stop": "Banduan",
+      "buses": 15,
+      "kind": "corrupted",
+      "neighbor": "Dhabani"
+    },
+    {
+      "stop": "Rangamati",
+      "buses": 14,
+      "kind": "corrupted",
+      "neighbor": "Talajuri"
+    },
+    {
+      "stop": "Bankura More",
+      "buses": 14,
+      "kind": "corrupted",
+      "neighbor": "Telipukur"
+    },
+    {
+      "stop": "Poradih",
+      "buses": 13,
+      "kind": "corrupted",
+      "neighbor": "Ranibandh"
+    },
+    {
+      "stop": "Baidyanathpur",
+      "buses": 12,
+      "kind": "corrupted",
+      "neighbor": "Arkama"
+    },
+    {
+      "stop": "Gopalnagar",
+      "buses": 10,
+      "kind": "corrupted",
+      "neighbor": "Manbazar"
+    },
+    {
+      "stop": "Kantapahari",
+      "buses": 9,
+      "kind": "corrupted",
+      "neighbor": "Lalgarh"
+    },
+    {
+      "stop": "Simulia",
+      "buses": 9,
+      "kind": "corrupted",
+      "neighbor": "Purulia"
+    },
+    {
+      "stop": "Leninnagar",
+      "buses": 9,
+      "kind": "corrupted",
+      "neighbor": "Noongola"
+    },
+    {
+      "stop": "Gangadharpur",
+      "buses": 8,
+      "kind": "corrupted",
+      "neighbor": "Kajoler"
+    },
+    {
+      "stop": "Sarbori More",
+      "buses": 7,
+      "kind": "corrupted",
+      "neighbor": "Madhukunda"
+    },
+    {
+      "stop": "Guniada",
+      "buses": 6,
+      "kind": "corrupted",
+      "neighbor": "Gobindapur"
+    },
+    {
+      "stop": "Napara",
+      "buses": 6,
+      "kind": "corrupted",
+      "neighbor": "Gopalpur"
+    },
+    {
+      "stop": "Dhadki",
+      "buses": 6,
+      "kind": "corrupted",
+      "neighbor": "Puncha"
+    },
+    {
+      "stop": "Chamkaitala",
+      "buses": 6,
+      "kind": "corrupted",
+      "neighbor": "Badanganj"
+    },
+    {
+      "stop": "Jhikira",
+      "buses": 6,
+      "kind": "corrupted",
+      "neighbor": "Joypur"
+    },
+    {
+      "stop": "Mukundapur",
+      "buses": 5,
+      "kind": "corrupted",
+      "neighbor": "Ukhradihi"
+    },
+    {
+      "stop": "Anandapur",
+      "buses": 5,
+      "kind": "corrupted",
+      "neighbor": "Chandrakona Road"
+    },
+    {
+      "stop": "Gatebazar",
+      "buses": 5,
+      "kind": "corrupted",
+      "neighbor": "Radhanagar"
+    },
+    {
+      "stop": "Shyamnagar",
+      "buses": 5,
+      "kind": "corrupted",
+      "neighbor": "Dhadika"
+    },
+    {
+      "stop": "Majuria",
+      "buses": 4,
+      "kind": "corrupted",
+      "neighbor": "Brahmandiha"
+    },
+    {
+      "stop": "Khejurdaha",
+      "buses": 4,
+      "kind": "corrupted",
+      "neighbor": "Joypur"
+    },
+    {
+      "stop": "Damda",
+      "buses": 3,
+      "kind": "corrupted",
+      "reason": "weak verify dmed=21.9 mdet=21.9 road=0.003390229365"
+    },
+    {
+      "stop": "Harinarayanpur",
+      "buses": 2,
+      "kind": "corrupted",
+      "reason": "weak verify dmed=21.9 mdet=21.9 road=0.01498621628"
+    },
+    {
+      "stop": "Madanmohanpur",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Kotulpur"
+    },
+    {
+      "stop": "Rajgram",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Puabagan"
+    },
+    {
+      "stop": "Darjeeling More",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Illambazar"
+    },
+    {
+      "stop": "Baripada",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Baharagora"
+    },
+    {
+      "stop": "Mahara",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Chepua"
+    },
+    {
+      "stop": "Lalgola",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Bankura"
+    },
+    {
+      "stop": "Natungram",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Ratanpur"
+    },
+    {
+      "stop": "Kalipahari More",
+      "buses": 2,
+      "kind": "corrupted",
+      "reason": "weak verify dmed=18.4 mdet=20.9 road=0.00904368868"
+    },
+    {
+      "stop": "P(Pirolgari) More",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Bikrampur"
+    },
+    {
+      "stop": "Seherabazar",
+      "buses": 45,
+      "kind": "missing",
+      "neighbor": "Sagrai"
+    },
+    {
+      "stop": "Kankardanga",
+      "buses": 34,
+      "kind": "missing",
+      "neighbor": "Patrasayer"
+    },
+    {
+      "stop": "Bakultala",
+      "buses": 32,
+      "kind": "missing",
+      "neighbor": "Daspur"
+    },
+    {
+      "stop": "Borda Choukan",
+      "buses": 30,
+      "kind": "missing",
+      "neighbor": "Radhanagar"
+    },
+    {
+      "stop": "Machantala",
+      "buses": 21,
+      "kind": "missing",
+      "neighbor": "Bankura Station"
+    },
+    {
+      "stop": "Desuria",
+      "buses": 21,
+      "kind": "missing",
+      "neighbor": "Gangajalghati"
+    },
+    {
+      "stop": "Kiaboni",
+      "buses": 20,
+      "kind": "missing",
+      "neighbor": "Chandrakona Road"
+    },
+    {
+      "stop": "Nakaijuri",
+      "buses": 17,
+      "kind": "missing",
+      "neighbor": "Taldangra"
+    },
+    {
+      "stop": "Hebir More",
+      "buses": 15,
+      "kind": "missing",
+      "neighbor": "Makurgram"
+    },
+    {
+      "stop": "Baroda Chowkan",
+      "buses": 15,
+      "kind": "missing",
+      "neighbor": "Ghatal"
+    },
+    {
+      "stop": "Poabagan",
+      "buses": 10,
+      "kind": "missing",
+      "neighbor": "Kumidya"
+    },
+    {
+      "stop": "Gadapathar",
+      "buses": 8,
+      "kind": "missing",
+      "reason": "weak verify dmed=17.9 mdet=21.5 road=0.14880114549999998"
+    },
+    {
+      "stop": "Dumurtore",
+      "buses": 8,
+      "kind": "missing",
+      "neighbor": "Dhanara"
+    },
+    {
+      "stop": "Keranibandh Bypass",
+      "buses": 8,
+      "kind": "missing",
+      "neighbor": "Beliatore"
+    },
+    {
+      "stop": "Rakhera",
+      "buses": 7,
+      "kind": "missing",
+      "neighbor": "Bishpuria"
+    },
+    {
+      "stop": "Akhuta More",
+      "buses": 7,
+      "kind": "missing",
+      "neighbor": "Ranibandh"
+    },
+    {
+      "stop": "Akkhuta More",
+      "buses": 6,
+      "kind": "missing",
+      "neighbor": "Haludkanali"
+    },
+    {
+      "stop": "Biharinath",
+      "buses": 6,
+      "kind": "missing",
+      "neighbor": "Tiluri"
+    },
+    {
+      "stop": "Paradih More",
+      "buses": 6,
+      "kind": "missing",
+      "neighbor": "Kuilapal"
+    },
+    {
+      "stop": "Khariduar",
+      "buses": 6,
+      "kind": "missing",
+      "neighbor": "Manbazar"
+    },
+    {
+      "stop": "Godapiashal",
+      "buses": 6,
+      "kind": "missing",
+      "neighbor": "Bhadutala"
+    },
+    {
+      "stop": "Dvc",
+      "buses": 5,
+      "kind": "missing",
+      "neighbor": "Muchipara"
+    },
+    {
+      "stop": "Kharkushma",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Garhbeta"
+    },
+    {
+      "stop": "DVC More",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Durgapur City Centre"
+    },
+    {
+      "stop": "Akhuta",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Khatra"
+    },
+    {
+      "stop": "Jhatipahari",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Paarashya"
+    },
+    {
+      "stop": "Borough",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Banduan"
+    },
+    {
+      "stop": "Tantkanali",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Bankati"
+    },
+    {
+      "stop": "Junbedia",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Bankati"
+    },
+    {
+      "stop": "Panjabi More",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Bhiringi More"
+    },
+    {
+      "stop": "Mayta",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Garhbeta"
+    },
+    {
+      "stop": "Gobindpur",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Pairachali"
+    },
+    {
+      "stop": "Patpur",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Kotulpur"
+    },
+    {
+      "stop": "11 Mile",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Illambazar"
+    },
+    {
+      "stop": "Amlashuli",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Hoomgarh"
+    },
+    {
+      "stop": "Bulanpur",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Sarenga"
+    },
+    {
+      "stop": "Nayabasat",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Kiamacha"
+    },
+    {
+      "stop": "Jabla",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Jhilimili"
+    },
+    {
+      "stop": "Shibdanga More",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Taldangra"
+    },
+    {
+      "stop": "Baharasole",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Chandrakona Town"
+    },
+    {
+      "stop": "Kiyaboni",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Chandrakona Road"
+    },
+    {
+      "stop": "Durgapur St.",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Barjora"
+    },
+    {
+      "stop": "Keranichoti",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Chandrakona Road"
+    }
+  ]
+}

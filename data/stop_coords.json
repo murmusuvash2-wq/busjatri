@@ -28,11 +28,11 @@
     "source": "nominatim"
   },
   "Ambika Nagar": {
-    "lat": 22.515408,
-    "lon": 88.36407,
-    "confidence": "medium",
-    "score": 44,
-    "source": "nominatim"
+    "lat": 22.9442,
+    "lon": 86.76938,
+    "confidence": "high",
+    "score": 92,
+    "source": "arcgis-xverified"
   },
   "Amdiha": {
     "lat": 25.09396,
@@ -189,11 +189,11 @@
     "source": "legacy"
   },
   "Bajitpur": {
-    "lat": 22.88896,
-    "lon": 88.13488,
+    "lat": 23.114113,
+    "lon": 87.54046,
     "confidence": "high",
-    "score": 130,
-    "source": "legacy"
+    "score": 92,
+    "source": "arcgis-xverified"
   },
   "Bajkul": {
     "lat": 22.024535,
@@ -203,11 +203,11 @@
     "source": "nominatim"
   },
   "Baksi": {
-    "lat": 22.527917,
-    "lon": 88.347462,
-    "confidence": "medium",
-    "score": 43,
-    "source": "nominatim"
+    "lat": 22.671776,
+    "lon": 86.941005,
+    "confidence": "high",
+    "score": 92,
+    "source": "arcgis-xverified"
   },
   "Balarampur": {
     "lat": 23.09714,
@@ -273,11 +273,11 @@
     "source": "legacy"
   },
   "Bangla": {
-    "lat": 22.273126,
-    "lon": 88.172396,
+    "lat": 23.156886,
+    "lon": 86.92171,
     "confidence": "high",
-    "score": 73,
-    "source": "nominatim"
+    "score": 92,
+    "source": "arcgis-xverified"
   },
   "Bankadaha": {
     "lat": 22.97927,
@@ -413,11 +413,11 @@
     "source": "legacy"
   },
   "Belut": {
-    "lat": 23.216426,
-    "lon": 87.586585,
-    "confidence": "medium",
-    "score": 43,
-    "source": "nominatim"
+    "lat": 23.19269,
+    "lon": 86.762383,
+    "confidence": "high",
+    "score": 92,
+    "source": "arcgis-xverified"
   },
   "Benachity": {
     "lat": 23.561689,
@@ -469,11 +469,11 @@
     "source": "nominatim+rail-snap"
   },
   "Bhagabanpur": {
-    "lat": 24.78772,
-    "lon": 88.01242,
-    "confidence": "high",
-    "score": 130,
-    "source": "legacy"
+    "lat": 23.209118,
+    "lon": 86.878418,
+    "confidence": "medium",
+    "score": 80,
+    "source": "nominatim-xverified"
   },
   "Bhairabdanga": {
     "lat": 23.328229,
@@ -504,11 +504,11 @@
     "source": "rail-soft"
   },
   "Bibarda": {
-    "lat": 22.152958,
-    "lon": 88.08753,
+    "lat": 23.052151,
+    "lon": 87.032045,
     "confidence": "high",
-    "score": 100,
-    "source": "rail-soft"
+    "score": 92,
+    "source": "arcgis-xverified"
   },
   "Bibhishanpur": {
     "lat": 22.084895,
@@ -1008,11 +1008,11 @@
     "source": "nominatim+rail-soft"
   },
   "Durlavpur": {
-    "lat": 22.14227,
-    "lon": 88.35914,
-    "confidence": "medium",
-    "score": 50,
-    "source": "legacy"
+    "lat": 23.474064,
+    "lon": 87.127578,
+    "confidence": "high",
+    "score": 92,
+    "source": "arcgis-xverified"
   },
   "Duttapulia": {
     "lat": 23.240131,
@@ -1197,11 +1197,11 @@
     "source": "legacy"
   },
   "Gopinathpur": {
-    "lat": 22.81172,
-    "lon": 88.06486,
-    "confidence": "medium",
-    "score": 50,
-    "source": "legacy"
+    "lat": 22.951068,
+    "lon": 87.555396,
+    "confidence": "high",
+    "score": 98,
+    "source": "arcgis+nominatim-xverified"
   },
   "Goura": {
     "lat": 24.991108,
@@ -1470,11 +1470,11 @@
     "source": "nominatim"
   },
   "Joyrampur": {
-    "lat": 22.85984,
-    "lon": 87.82673,
+    "lat": 23.179426,
+    "lon": 87.339815,
     "confidence": "high",
-    "score": 130,
-    "source": "legacy"
+    "score": 92,
+    "source": "arcgis-xverified"
   },
   "Kalaikunda": {
     "lat": 22.3393,
@@ -1533,11 +1533,11 @@
     "source": "arcgis"
   },
   "Kamarpukur": {
-    "lat": 22.23121,
-    "lon": 88.40108,
+    "lat": 22.91072,
+    "lon": 87.65064,
     "confidence": "high",
-    "score": 130,
-    "source": "legacy"
+    "score": 92,
+    "source": "geonames-xverified"
   },
   "Kanchanpur": {
     "lat": 23.31164,
@@ -2296,18 +2296,18 @@
     "source": "nominatim+rail-snap"
   },
   "P More": {
-    "lat": 25.430345,
-    "lon": 85.85676,
-    "confidence": "medium",
-    "score": 65,
-    "source": "rail-soft"
+    "lat": 22.802277,
+    "lon": 86.946006,
+    "confidence": "high",
+    "score": 92,
+    "source": "arcgis-xverified"
   },
   "Pabra": {
-    "lat": 23.181812,
-    "lon": 86.80681,
+    "lat": 23.534686,
+    "lon": 87.023387,
     "confidence": "high",
-    "score": 100,
-    "source": "arcgis"
+    "score": 92,
+    "source": "arcgis-xverified"
   },
   "Pairachali": {
     "lat": 23.082238,
@@ -2450,11 +2450,11 @@
     "source": "nominatim"
   },
   "Patharmora": {
-    "lat": 25.430345,
-    "lon": 85.85676,
-    "confidence": "medium",
-    "score": 65,
-    "source": "rail-soft"
+    "lat": 23.236177,
+    "lon": 87.36338,
+    "confidence": "high",
+    "score": 92,
+    "source": "arcgis-xverified"
   },
   "Patrasayer": {
     "lat": 23.217327,
@@ -2660,11 +2660,11 @@
     "source": "nominatim"
   },
   "Rasulpur": {
-    "lat": 25.40056,
-    "lon": 87.97454,
+    "lat": 23.102304,
+    "lon": 87.557444,
     "confidence": "high",
-    "score": 130,
-    "source": "legacy"
+    "score": 92,
+    "source": "arcgis-xverified"
   },
   "Ratanpur": {
     "lat": 23.10635,
@@ -2730,11 +2730,11 @@
     "source": "nominatim"
   },
   "Sahapur": {
-    "lat": 22.52444,
-    "lon": 88.16694,
-    "confidence": "medium",
-    "score": 55,
-    "source": "legacy"
+    "lat": 23.369158,
+    "lon": 87.417282,
+    "confidence": "high",
+    "score": 92,
+    "source": "arcgis-xverified"
   },
   "Sahaspur": {
     "lat": 23.132529,
@@ -2807,11 +2807,11 @@
     "source": "nominatim+rail-snap"
   },
   "Sanka": {
-    "lat": 22.754052,
-    "lon": 88.240987,
+    "lat": 23.52693,
+    "lon": 86.61616,
     "confidence": "high",
-    "score": 100,
-    "source": "arcgis"
+    "score": 92,
+    "source": "geonames-xverified"
   },
   "Santaldih": {
     "lat": 23.596661,
@@ -3115,11 +3115,11 @@
     "source": "nominatim"
   },
   "Tentulia": {
-    "lat": 24.02,
-    "lon": 87.59609,
+    "lat": 23.099721,
+    "lon": 86.945458,
     "confidence": "high",
-    "score": 130,
-    "source": "legacy"
+    "score": 92,
+    "source": "arcgis-xverified"
   },
   "Tilabani": {
     "lat": 23.656194,
@@ -8437,11 +8437,11 @@
     "source": "arcgis"
   },
   "Joyrambati": {
-    "lat": 23.648833,
-    "lon": 88.238794,
+    "lat": 22.922488,
+    "lon": 87.612584,
     "confidence": "high",
-    "score": 100,
-    "source": "arcgis"
+    "score": 92,
+    "source": "arcgis-xverified"
   },
   "Golaghata": {
     "lat": 22.531522,
@@ -8556,11 +8556,11 @@
     "source": "arcgis"
   },
   "Payrachali": {
-    "lat": 22.362058,
-    "lon": 86.921054,
+    "lat": 23.083485,
+    "lon": 86.719896,
     "confidence": "high",
-    "score": 100,
-    "source": "arcgis"
+    "score": 92,
+    "source": "arcgis-xverified"
   },
   "Bichali Ghat": {
     "lat": 22.551222,
@@ -8591,11 +8591,11 @@
     "source": "arcgis"
   },
   "Supur": {
-    "lat": 23.041296,
-    "lon": 87.496421,
+    "lat": 23.01825,
+    "lon": 86.86257,
     "confidence": "high",
-    "score": 100,
-    "source": "arcgis"
+    "score": 98,
+    "source": "arcgis+geonames-xverified"
   },
   "Kathalia": {
     "lat": 23.886533,
@@ -10383,11 +10383,11 @@
     "source": "arcgis"
   },
   "Phulkusma": {
-    "lat": 23.144922,
-    "lon": 86.821299,
+    "lat": 22.70987,
+    "lon": 86.86558,
     "confidence": "high",
-    "score": 100,
-    "source": "arcgis"
+    "score": 98,
+    "source": "arcgis+geonames-xverified"
   },
   "Siliguri MM": {
     "lat": 26.709631,
@@ -10614,11 +10614,11 @@
     "source": "arcgis"
   },
   "Ambikanagar": {
-    "lat": 22.125412,
-    "lon": 88.598307,
+    "lat": 22.9442,
+    "lon": 86.76938,
     "confidence": "high",
-    "score": 100,
-    "source": "arcgis"
+    "score": 98,
+    "source": "arcgis+geonames-xverified"
   },
   "Kalitala Housing": {
     "lat": 22.86742,
@@ -11412,18 +11412,18 @@
     "source": "arcgis"
   },
   "Radha Nagar": {
-    "lat": 26.501496,
-    "lon": 89.817389,
+    "lat": 23.160664,
+    "lon": 87.537707,
     "confidence": "high",
-    "score": 100,
-    "source": "arcgis"
+    "score": 92,
+    "source": "arcgis-xverified"
   },
   "Jaypur": {
-    "lat": 26.561876,
-    "lon": 89.64442,
+    "lat": 23.050548,
+    "lon": 87.445112,
     "confidence": "high",
-    "score": 100,
-    "source": "arcgis"
+    "score": 98,
+    "source": "arcgis+geonames-xverified"
   },
   "Gatebazar": {
     "lat": 26.685306,
@@ -13204,11 +13204,11 @@
     "source": "arcgis"
   },
   "Bulchandpur": {
-    "lat": 23.919006,
-    "lon": 88.12286,
+    "lat": 22.972289,
+    "lon": 87.780905,
     "confidence": "high",
-    "score": 100,
-    "source": "arcgis"
+    "score": 92,
+    "source": "arcgis-xverified"
   },
   "Doltala": {
     "lat": 22.8063,
@@ -13442,11 +13442,11 @@
     "source": "arcgis"
   },
   "Lakshanpur": {
-    "lat": 22.561877,
-    "lon": 87.047932,
+    "lat": 23.441944,
+    "lon": 87.008598,
     "confidence": "high",
-    "score": 100,
-    "source": "arcgis"
+    "score": 92,
+    "source": "arcgis-xverified"
   },
   "Central Park": {
     "lat": 22.587083,
@@ -13587,5 +13587,159 @@
     "confidence": "high",
     "score": 96,
     "source": "arcgis-verified"
+  },
+  "Motgoda": {
+    "lat": 22.775273,
+    "lon": 86.905631,
+    "confidence": "high",
+    "score": 92,
+    "source": "arcgis-xverified"
+  },
+  "Mogolmari": {
+    "lat": 23.076261,
+    "lon": 87.795632,
+    "confidence": "high",
+    "score": 92,
+    "source": "arcgis-xverified"
+  },
+  "Barddhaman Nawabhat Bus Stand": {
+    "lat": 23.25572,
+    "lon": 87.85691,
+    "confidence": "high",
+    "score": 92,
+    "source": "arcgis-xverified"
+  },
+  "Borjora": {
+    "lat": 23.4263,
+    "lon": 87.2827,
+    "confidence": "high",
+    "score": 92,
+    "source": "arcgis-xverified"
+  },
+  "Chagulia": {
+    "lat": 23.039751,
+    "lon": 87.166735,
+    "confidence": "high",
+    "score": 92,
+    "source": "arcgis-xverified"
+  },
+  "Beliator": {
+    "lat": 23.32052,
+    "lon": 87.22081,
+    "confidence": "high",
+    "score": 98,
+    "source": "arcgis+geonames-xverified"
+  },
+  "Bankadah": {
+    "lat": 22.97927,
+    "lon": 87.35787,
+    "confidence": "high",
+    "score": 92,
+    "source": "arcgis-xverified"
+  },
+  "Chendapathar": {
+    "lat": 22.760339,
+    "lon": 86.748104,
+    "confidence": "high",
+    "score": 92,
+    "source": "arcgis-xverified"
+  },
+  "Dholdanga": {
+    "lat": 23.201465,
+    "lon": 87.059756,
+    "confidence": "high",
+    "score": 92,
+    "source": "arcgis-xverified"
+  },
+  "Fulkushma": {
+    "lat": 22.70987,
+    "lon": 86.86558,
+    "confidence": "high",
+    "score": 92,
+    "source": "arcgis-xverified"
+  },
+  "Hetia": {
+    "lat": 23.093555,
+    "lon": 87.493233,
+    "confidence": "high",
+    "score": 92,
+    "source": "arcgis-xverified"
+  },
+  "Ankhro": {
+    "lat": 22.913128,
+    "lon": 86.556504,
+    "confidence": "high",
+    "score": 92,
+    "source": "arcgis-xverified"
+  },
+  "Shunukpahari": {
+    "lat": 23.184986,
+    "lon": 86.96767,
+    "confidence": "high",
+    "score": 92,
+    "source": "arcgis-xverified"
+  },
+  "Bhutshahar": {
+    "lat": 22.902714,
+    "lon": 87.1931,
+    "confidence": "high",
+    "score": 92,
+    "source": "arcgis-xverified"
+  },
+  "Ankro": {
+    "lat": 22.913128,
+    "lon": 86.556504,
+    "confidence": "medium",
+    "score": 80,
+    "source": "arcgis-xverified"
+  },
+  "Kushdwip": {
+    "lat": 23.153786,
+    "lon": 87.433741,
+    "confidence": "high",
+    "score": 92,
+    "source": "arcgis-xverified"
+  },
+  "Humgarh": {
+    "lat": 22.82884,
+    "lon": 87.24865,
+    "confidence": "high",
+    "score": 98,
+    "source": "arcgis+geonames-xverified"
+  },
+  "Koalpara": {
+    "lat": 22.981587,
+    "lon": 87.608761,
+    "confidence": "high",
+    "score": 92,
+    "source": "arcgis-xverified"
+  },
+  "Lohagarh": {
+    "lat": 23.317971,
+    "lon": 86.926561,
+    "confidence": "high",
+    "score": 92,
+    "source": "arcgis-xverified"
+  },
+  "Khorbona": {
+    "lat": 23.246688,
+    "lon": 86.86467,
+    "confidence": "high",
+    "score": 92,
+    "source": "arcgis-xverified"
+  },
+  "Pirolgari More": {
+    "lat": 22.852356,
+    "lon": 87.012995,
+    "confidence": "high",
+    "score": 92,
+    "source": "arcgis-xverified"
+  },
+  "Ramdiha": {
+    "lat": 22.943486,
+    "lon": 87.515077,
+    "confidence": "high",
+    "score": 92,
+    "source": "arcgis-xverified"
   }
 }
