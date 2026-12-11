@@ -1,0 +1,96 @@
+{
+  "district": "Alipurduar",
+  "buses": 99,
+  "verified_count": 2,
+  "rejected_count": 3,
+  "homonyms": [
+    {
+      "stop": "Kolkata",
+      "buses": 9,
+      "good_rate": 0.4,
+      "bad_rate": 0.6,
+      "kept": [
+        22.56263,
+        88.36304
+      ]
+    },
+    {
+      "stop": "Bagdogra",
+      "buses": 3,
+      "good_rate": 1.0,
+      "bad_rate": 0.0,
+      "kept": [
+        26.6983,
+        88.3244
+      ]
+    },
+    {
+      "stop": "Kaliyaganj",
+      "buses": 2,
+      "good_rate": 1.0,
+      "bad_rate": 0.0,
+      "kept": [
+        25.63,
+        88.32
+      ]
+    }
+  ],
+  "verified": [
+    {
+      "stop": "Tufanganj",
+      "buses": 6,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 26.31688,
+        "lon": 89.66549,
+        "confidence": "high",
+        "score": 92,
+        "source": "geonames-xverified"
+      },
+      "neighbor": "Alipurduar",
+      "d_med_km": 6.89,
+      "med_detour_km": 12.0,
+      "road_snap_km": 0.07,
+      "addr": "Tufānganj"
+    },
+    {
+      "stop": "Salbari",
+      "buses": 4,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 26.54606,
+        "lon": 89.10553,
+        "confidence": "high",
+        "score": 92,
+        "source": "geonames-xverified"
+      },
+      "neighbor": "Dhupguri",
+      "d_med_km": 1.27,
+      "med_detour_km": 0.14,
+      "road_snap_km": 0.0,
+      "addr": "Salbari"
+    }
+  ],
+  "rejected": [
+    {
+      "stop": "Dhubri",
+      "buses": 4,
+      "kind": "corrupted",
+      "neighbor": "Alipurduar"
+    },
+    {
+      "stop": "Barobisha",
+      "buses": 5,
+      "kind": "missing",
+      "neighbor": "Alipurduar"
+    },
+    {
+      "stop": "Mathurabagan",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Falakata"
+    }
+  ]
+}

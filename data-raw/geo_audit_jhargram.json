@@ -1,0 +1,370 @@
+{
+  "district": "Jhargram",
+  "buses": 430,
+  "verified_count": 8,
+  "rejected_count": 24,
+  "homonyms": [
+    {
+      "stop": "Lalgarh",
+      "buses": 78,
+      "good_rate": 0.69,
+      "bad_rate": 0.31,
+      "kept": [
+        22.58732,
+        87.04968
+      ]
+    },
+    {
+      "stop": "Debagram",
+      "buses": 11,
+      "good_rate": 0.24,
+      "bad_rate": 0.76,
+      "kept": [
+        23.68832,
+        88.30083
+      ]
+    },
+    {
+      "stop": "Chichra",
+      "buses": 5,
+      "good_rate": 0.67,
+      "bad_rate": 0.33,
+      "kept": [
+        22.31176,
+        86.88314
+      ]
+    },
+    {
+      "stop": "Dubrajpur",
+      "buses": 4,
+      "good_rate": 0.86,
+      "bad_rate": 0.14,
+      "kept": [
+        23.7902,
+        87.37648
+      ]
+    },
+    {
+      "stop": "Suri",
+      "buses": 3,
+      "good_rate": 0.97,
+      "bad_rate": 0.03,
+      "kept": [
+        23.90806,
+        87.52773
+      ]
+    }
+  ],
+  "verified": [
+    {
+      "stop": "Kantapahari",
+      "buses": 12,
+      "kind": "corrupted_fixed",
+      "old": [
+        24.343,
+        87.78763,
+        "high"
+      ],
+      "new": {
+        "lat": 22.644572,
+        "lon": 87.04138,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Lalgarh",
+      "d_med_km": 1.41,
+      "med_detour_km": 0.31,
+      "road_snap_km": 0.22,
+      "addr": "Kantapahari, Binpur-I, Jhargram, West Bengal"
+    },
+    {
+      "stop": "Kultikri",
+      "buses": 8,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.22968,
+        88.14193,
+        "high"
+      ],
+      "new": {
+        "lat": 22.165919,
+        "lon": 87.162518,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Rohini",
+      "d_med_km": 5.8,
+      "med_detour_km": 4.18,
+      "road_snap_km": 0.72,
+      "addr": "Kultikri, Sankrail, Jhargram, West Bengal"
+    },
+    {
+      "stop": "Kharikamathani",
+      "buses": 6,
+      "kind": "corrupted_fixed",
+      "old": [
+        25.38888,
+        87.01496,
+        "medium"
+      ],
+      "new": {
+        "lat": 22.003996,
+        "lon": 87.142755,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Gopiballabpur",
+      "d_med_km": 12.19,
+      "med_detour_km": 4.9,
+      "road_snap_km": 0.02,
+      "addr": "Kharika Mathani, Nayagram, Jhargram, West Bengal"
+    },
+    {
+      "stop": "Saluka",
+      "buses": 6,
+      "kind": "corrupted_fixed",
+      "old": [
+        23.15628,
+        87.37017,
+        "high"
+      ],
+      "new": {
+        "lat": 22.692101,
+        "lon": 87.111317,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Ramgarh",
+      "d_med_km": 5.4,
+      "med_detour_km": 5.4,
+      "road_snap_km": 0.05,
+      "addr": "Shaluka, Binpur-I, Jhargram, West Bengal"
+    },
+    {
+      "stop": "Salbani",
+      "buses": 3,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.96394,
+        86.85397,
+        "high"
+      ],
+      "new": {
+        "lat": 22.5807,
+        "lon": 87.22536,
+        "confidence": "high",
+        "score": 92,
+        "source": "geonames-xverified"
+      },
+      "neighbor": "Bhadutala",
+      "d_med_km": 6.18,
+      "med_detour_km": 1.26,
+      "road_snap_km": 0.0,
+      "addr": "Salbani"
+    },
+    {
+      "stop": "Andharia",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.530594,
+        "lon": 86.971412,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Binpur",
+      "d_med_km": 7.98,
+      "med_detour_km": 12.66,
+      "road_snap_km": 0.46,
+      "addr": "Andharia, Jhargram, West Bengal"
+    },
+    {
+      "stop": "Kanko",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.590835,
+        "lon": 86.916158,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Binpur",
+      "d_med_km": 4.96,
+      "med_detour_km": 0.38,
+      "road_snap_km": 0.42,
+      "addr": "Kanko, Binpur-I, Jhargram, West Bengal"
+    },
+    {
+      "stop": "Daichakuria",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.440569,
+        "lon": 86.791456,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Jhargram",
+      "d_med_km": 14.08,
+      "med_detour_km": 14.56,
+      "road_snap_km": 0.0,
+      "addr": "Daichakura, Jamboni, Jhargram, West Bengal"
+    }
+  ],
+  "rejected": [
+    {
+      "stop": "Bhimpur",
+      "buses": 29,
+      "kind": "corrupted",
+      "neighbor": "Lalgarh"
+    },
+    {
+      "stop": "Brahmandiha",
+      "buses": 14,
+      "kind": "corrupted",
+      "neighbor": "Ramgarh"
+    },
+    {
+      "stop": "Kherua",
+      "buses": 14,
+      "kind": "corrupted",
+      "neighbor": "Jhargram"
+    },
+    {
+      "stop": "Tilabani",
+      "buses": 5,
+      "kind": "corrupted",
+      "neighbor": "Lalgarh"
+    },
+    {
+      "stop": "Baripada",
+      "buses": 4,
+      "kind": "corrupted",
+      "neighbor": "Rasgovindpur"
+    },
+    {
+      "stop": "Hatibari",
+      "buses": 2,
+      "kind": "corrupted",
+      "reason": "weak verify dmed=21.7 mdet=21.7 road=0.3640427727"
+    },
+    {
+      "stop": "Kharika",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Gopiballabpur"
+    },
+    {
+      "stop": "Kantore",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Jhargram"
+    },
+    {
+      "stop": "P(Pirolgari) More",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Bikrampur"
+    },
+    {
+      "stop": "Moupal",
+      "buses": 47,
+      "kind": "missing",
+      "neighbor": "Pirakata"
+    },
+    {
+      "stop": "Patharkumkumi",
+      "buses": 44,
+      "kind": "missing",
+      "neighbor": "Pirakata"
+    },
+    {
+      "stop": "Guptamoni",
+      "buses": 34,
+      "kind": "missing",
+      "neighbor": "Lodhasuli"
+    },
+    {
+      "stop": "Kuturia",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Midnapore"
+    },
+    {
+      "stop": "Sevayatan",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Jhargram"
+    },
+    {
+      "stop": "Cuttack",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Gopiballabpur"
+    },
+    {
+      "stop": "Dumurtore",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Dhanara"
+    },
+    {
+      "stop": "Jhargram Panch Mathar More",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Lodhashuli"
+    },
+    {
+      "stop": "Gurguripal",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Chandra"
+    },
+    {
+      "stop": "Khemashuli",
+      "buses": 3,
+      "kind": "missing",
+      "reason": "weak verify dmed=22.7 mdet=21.7 road=1.025174993"
+    },
+    {
+      "stop": "Kolaboni",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Lodhashuli"
+    },
+    {
+      "stop": "Bulanpur",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Sarenga"
+    },
+    {
+      "stop": "Nayabasat",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Kiamacha"
+    },
+    {
+      "stop": "Godapiashal",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Salbani"
+    },
+    {
+      "stop": "Sebayatan",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Baita"
+    }
+  ]
+}

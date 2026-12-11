@@ -1,0 +1,814 @@
+{
+  "district": "Purba Medinipur",
+  "buses": 975,
+  "verified_count": 19,
+  "rejected_count": 46,
+  "homonyms": [
+    {
+      "stop": "Contai",
+      "buses": 281,
+      "good_rate": 0.42,
+      "bad_rate": 0.4,
+      "kept": [
+        21.77985,
+        87.74892
+      ]
+    },
+    {
+      "stop": "Ramnagar",
+      "buses": 276,
+      "good_rate": 0.13,
+      "bad_rate": 0.87,
+      "kept": [
+        22.77778,
+        88.24639
+      ]
+    },
+    {
+      "stop": "Egra",
+      "buses": 192,
+      "good_rate": 0.44,
+      "bad_rate": 0.55,
+      "kept": [
+        21.89947,
+        87.53794
+      ]
+    },
+    {
+      "stop": "Contai (Kanthi)",
+      "buses": 114,
+      "good_rate": 0.75,
+      "bad_rate": 0.25,
+      "kept": [
+        21.77985,
+        87.74892
+      ]
+    },
+    {
+      "stop": "Chaulkhola",
+      "buses": 59,
+      "good_rate": 0.5,
+      "bad_rate": 0.5,
+      "kept": [
+        22.11306,
+        87.57899
+      ]
+    },
+    {
+      "stop": "Kanthi",
+      "buses": 36,
+      "good_rate": 0.28,
+      "bad_rate": 0.39,
+      "kept": [
+        21.7781,
+        87.7517
+      ]
+    },
+    {
+      "stop": "Belgachia",
+      "buses": 34,
+      "good_rate": 1.0,
+      "bad_rate": 0.0,
+      "kept": [
+        22.601,
+        88.385
+      ]
+    },
+    {
+      "stop": "Paniparul",
+      "buses": 21,
+      "good_rate": 0.75,
+      "bad_rate": 0.25,
+      "kept": [
+        21.74949,
+        87.53621
+      ]
+    },
+    {
+      "stop": "Bhagabanpur",
+      "buses": 18,
+      "good_rate": 0.27,
+      "bad_rate": 0.67,
+      "kept": [
+        23.20912,
+        86.87842
+      ]
+    },
+    {
+      "stop": "Mirzapur",
+      "buses": 17,
+      "good_rate": 0.38,
+      "bad_rate": 0.62,
+      "kept": [
+        23.28658,
+        87.88287
+      ]
+    },
+    {
+      "stop": "Lalgarh",
+      "buses": 15,
+      "good_rate": 0.33,
+      "bad_rate": 0.67,
+      "kept": [
+        22.58732,
+        87.04968
+      ]
+    },
+    {
+      "stop": "Ghatua",
+      "buses": 9,
+      "good_rate": 0.78,
+      "bad_rate": 0.22,
+      "kept": [
+        21.90936,
+        87.55304
+      ]
+    },
+    {
+      "stop": "Rohini",
+      "buses": 8,
+      "good_rate": 0.5,
+      "bad_rate": 0.5,
+      "kept": [
+        22.16404,
+        87.09006
+      ]
+    },
+    {
+      "stop": "Chaulkhola Mandarmani",
+      "buses": 6,
+      "good_rate": 0.67,
+      "bad_rate": 0.33,
+      "kept": [
+        22.11306,
+        87.57899
+      ]
+    },
+    {
+      "stop": "Maniktala",
+      "buses": 5,
+      "good_rate": 0.4,
+      "bad_rate": 0.6,
+      "kept": [
+        22.58809,
+        88.38528
+      ]
+    },
+    {
+      "stop": "Digha Bypass",
+      "buses": 2,
+      "good_rate": 0.5,
+      "bad_rate": 0.5,
+      "kept": [
+        21.62776,
+        87.51965
+      ]
+    }
+  ],
+  "verified": [
+    {
+      "stop": "Chandipur",
+      "buses": 149,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.35108,
+        88.40054,
+        "high"
+      ],
+      "new": {
+        "lat": 22.090515,
+        "lon": 87.857727,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Nandakumar",
+      "d_med_km": 2.25,
+      "med_detour_km": 0.01,
+      "road_snap_km": 0.03,
+      "addr": "Chandipur, Purba Medinipur, West Bengal"
+    },
+    {
+      "stop": "Ranichak",
+      "buses": 17,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.61546,
+        87.81199,
+        "high"
+      ],
+      "new": {
+        "lat": 22.052004,
+        "lon": 88.086958,
+        "confidence": "high",
+        "score": 92,
+        "source": "nominatim-xverified"
+      },
+      "neighbor": "Haldia",
+      "d_med_km": 10.81,
+      "med_detour_km": 0.2,
+      "road_snap_km": 0.01,
+      "addr": "Ranichak, Ranichak Center, Haldia, Purba Medinipur, West Bengal, 721604, India"
+    },
+    {
+      "stop": "Bhagwanpur",
+      "buses": 10,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.3482,
+        87.2958,
+        "high"
+      ],
+      "new": {
+        "lat": 22.0332,
+        "lon": 87.799,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Bajkul",
+      "d_med_km": 7.46,
+      "med_detour_km": 0.01,
+      "road_snap_km": 0.07,
+      "addr": "Bhagwanpur-I B"
+    },
+    {
+      "stop": "Rautara",
+      "buses": 8,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.80578,
+        87.6855,
+        "high"
+      ],
+      "new": {
+        "lat": 21.800349,
+        "lon": 87.673994,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Satmile",
+      "d_med_km": 2.26,
+      "med_detour_km": 0.04,
+      "road_snap_km": 0.0,
+      "addr": "Rautara, Contai-I, Purba Medinipur, West Bengal"
+    },
+    {
+      "stop": "Gadiara",
+      "buses": 2,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.79816,
+        88.28047,
+        "high"
+      ],
+      "new": {
+        "lat": 22.221681,
+        "lon": 88.045431,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Shyampur",
+      "d_med_km": 14.31,
+      "med_detour_km": 14.31,
+      "road_snap_km": 0.08,
+      "addr": "Gadiara, Shyampur-I, Howrah, West Bengal"
+    },
+    {
+      "stop": "Palpara",
+      "buses": 2,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.82618,
+        88.30243,
+        "high"
+      ],
+      "new": {
+        "lat": 22.082724,
+        "lon": 87.664279,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+nominatim-xverified"
+      },
+      "neighbor": "Manglamaro",
+      "d_med_km": 25.08,
+      "med_detour_km": 4.69,
+      "road_snap_km": 0.0,
+      "addr": "Palpara, Egra Bhagabanpur Bajkul Road, Amarshi, Potashpur-I, Purba Medinipur, West Bengal, 721434, India"
+    },
+    {
+      "stop": "Uluberia Checkpost",
+      "buses": 62,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.476511,
+        "lon": 88.081501,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Bagnan",
+      "d_med_km": 4.38,
+      "med_detour_km": 1.25,
+      "road_snap_km": 0.0,
+      "addr": "Uluberia, Howrah, West Bengal"
+    },
+    {
+      "stop": "Kharagpur Chowringhee",
+      "buses": 29,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.33971,
+        "lon": 87.32501,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Debra",
+      "d_med_km": 12.66,
+      "med_detour_km": 0.0,
+      "road_snap_km": 0.03,
+      "addr": "Kharagpur, Medinipur West, Bengal"
+    },
+    {
+      "stop": "Pichaboni",
+      "buses": 28,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 21.703934,
+        "lon": 87.694259,
+        "confidence": "medium",
+        "score": 80,
+        "source": "nominatim-xverified"
+      },
+      "neighbor": "Chaulkhola",
+      "d_med_km": 27.15,
+      "med_detour_km": 16.19,
+      "road_snap_km": 0.09,
+      "addr": "Pichaboni River, Chawlkhola, Ramnagar-II, Purba Medinipur, West Bengal, India"
+    },
+    {
+      "stop": "Radhamani",
+      "buses": 16,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.299095,
+        "lon": 87.889027,
+        "confidence": "high",
+        "score": 92,
+        "source": "nominatim-xverified"
+      },
+      "neighbor": "Mecheda",
+      "d_med_km": 4.94,
+      "med_detour_km": 0.03,
+      "road_snap_km": 0.0,
+      "addr": "Tamluk-Radhamani Road, Tamluk, Purba Medinipur, West Bengal, 721636, India"
+    },
+    {
+      "stop": "Bazkul",
+      "buses": 11,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.299303,
+        "lon": 87.925163,
+        "confidence": "medium",
+        "score": 80,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Nachinda",
+      "d_med_km": 26.03,
+      "med_detour_km": 14.69,
+      "road_snap_km": 0.07,
+      "addr": "Bakul, College Road, Chandramerh, Purba Medinipur, West Bengal, 721637"
+    },
+    {
+      "stop": "Panshkura Bypass",
+      "buses": 4,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.40418,
+        "lon": 87.71746,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Ashari",
+      "d_med_km": 3.01,
+      "med_detour_km": 0.35,
+      "road_snap_km": 0.06,
+      "addr": "Pānskura, Purba Medinipur, Bengal"
+    },
+    {
+      "stop": "Thakur Chak",
+      "buses": 4,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.197825,
+        "lon": 87.882397,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Khakurda",
+      "d_med_km": 3.62,
+      "med_detour_km": 0.15,
+      "road_snap_km": 1.42,
+      "addr": "Thakur Chak, Nanda Kumar, Purba Medinipur, West Bengal"
+    },
+    {
+      "stop": "Bagnan Library More",
+      "buses": 4,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.467065,
+        "lon": 87.971123,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Kolaghat",
+      "d_med_km": 1.65,
+      "med_detour_km": 0.2,
+      "road_snap_km": 0.01,
+      "addr": "Bagnan, Bagnan-I, Howrah, West Bengal"
+    },
+    {
+      "stop": "Basantpur",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.387186,
+        "lon": 87.48761,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Debra",
+      "d_med_km": 1.22,
+      "med_detour_km": 0.0,
+      "road_snap_km": 0.05,
+      "addr": "Basaṅtpur, Paschim Medinipur, Paschim Banngaal"
+    },
+    {
+      "stop": "Sutahata",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.12422,
+        "lon": 88.10982,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Chaitanyapur",
+      "d_med_km": 2.04,
+      "med_detour_km": 0.41,
+      "road_snap_km": 0.3,
+      "addr": "Sutāhāta, Purba Medinipur, Bengal"
+    },
+    {
+      "stop": "Ratulia",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.414501,
+        "lon": 87.664595,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Ashari",
+      "d_med_km": 0.91,
+      "med_detour_km": 0.06,
+      "road_snap_km": 0.12,
+      "addr": "Ratulia, Purba Medinipur, West Bengal"
+    },
+    {
+      "stop": "Khar Bazar",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 21.930995,
+        "lon": 87.515895,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Egra",
+      "d_med_km": 4.5,
+      "med_detour_km": 1.11,
+      "road_snap_km": 1.0,
+      "addr": "Khar, Potashpur-II, Purba Medinipur, West Bengal"
+    },
+    {
+      "stop": "Kharagpur Chaurangee",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.33971,
+        "lon": 87.32501,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Medinipur",
+      "d_med_km": 8.88,
+      "med_detour_km": 8.83,
+      "road_snap_km": 0.03,
+      "addr": "Kharagpur, Medinipur West, Bengal"
+    }
+  ],
+  "rejected": [
+    {
+      "stop": "Goura",
+      "buses": 132,
+      "kind": "corrupted",
+      "neighbor": "Sultannagar"
+    },
+    {
+      "stop": "Khakurda",
+      "buses": 98,
+      "kind": "corrupted",
+      "neighbor": "Belda"
+    },
+    {
+      "stop": "Old Digha",
+      "buses": 69,
+      "kind": "corrupted",
+      "neighbor": "Digha"
+    },
+    {
+      "stop": "Itaberia",
+      "buses": 29,
+      "kind": "corrupted",
+      "neighbor": "Madha Khali"
+    },
+    {
+      "stop": "Basantapur",
+      "buses": 16,
+      "kind": "corrupted",
+      "neighbor": "Debra"
+    },
+    {
+      "stop": "Salt Lake",
+      "buses": 12,
+      "kind": "corrupted",
+      "neighbor": "Digha"
+    },
+    {
+      "stop": "Kantakhali",
+      "buses": 10,
+      "kind": "corrupted",
+      "neighbor": "Sabang"
+    },
+    {
+      "stop": "Tajpur",
+      "buses": 8,
+      "kind": "corrupted",
+      "neighbor": "Balighai"
+    },
+    {
+      "stop": "Balaipanda",
+      "buses": 7,
+      "kind": "corrupted",
+      "neighbor": "Moyna"
+    },
+    {
+      "stop": "Jamna",
+      "buses": 7,
+      "kind": "corrupted",
+      "neighbor": "Dasagram"
+    },
+    {
+      "stop": "Haldia More",
+      "buses": 6,
+      "kind": "corrupted",
+      "neighbor": "Kolaghat"
+    },
+    {
+      "stop": "Fatepur",
+      "buses": 5,
+      "kind": "corrupted",
+      "neighbor": "Ramnagar"
+    },
+    {
+      "stop": "Garchakraberia",
+      "buses": 4,
+      "kind": "corrupted",
+      "neighbor": "Henria"
+    },
+    {
+      "stop": "Kaktiya",
+      "buses": 4,
+      "kind": "corrupted",
+      "neighbor": "Tamluk"
+    },
+    {
+      "stop": "Rajbalhat",
+      "buses": 4,
+      "kind": "corrupted",
+      "neighbor": "Jagatballavpur"
+    },
+    {
+      "stop": "Baharampur",
+      "buses": 4,
+      "kind": "corrupted",
+      "neighbor": "Digha"
+    },
+    {
+      "stop": "Beta",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Contai"
+    },
+    {
+      "stop": "Digha More",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Egra"
+    },
+    {
+      "stop": "Jayantipur",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "KALIKAPUR"
+    },
+    {
+      "stop": "Santaldih",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Haldia"
+    },
+    {
+      "stop": "Mechogram",
+      "buses": 269,
+      "kind": "missing",
+      "neighbor": "Kolaghat"
+    },
+    {
+      "stop": "Radhamoni",
+      "buses": 65,
+      "kind": "missing",
+      "neighbor": "Mecheda"
+    },
+    {
+      "stop": "Norghat",
+      "buses": 64,
+      "kind": "missing",
+      "neighbor": "Nandakumar"
+    },
+    {
+      "stop": "Heria",
+      "buses": 51,
+      "kind": "missing",
+      "neighbor": "Nachinda"
+    },
+    {
+      "stop": "Balisai",
+      "buses": 49,
+      "kind": "missing",
+      "neighbor": "Chaulkhola"
+    },
+    {
+      "stop": "Deulia Bazar",
+      "buses": 28,
+      "kind": "missing",
+      "neighbor": "Siddha"
+    },
+    {
+      "stop": "EM Bypass",
+      "buses": 28,
+      "kind": "missing",
+      "neighbor": "Sonarpur"
+    },
+    {
+      "stop": "Haldia Township",
+      "buses": 20,
+      "kind": "missing",
+      "neighbor": "Haldia"
+    },
+    {
+      "stop": "Pichabani",
+      "buses": 18,
+      "kind": "missing",
+      "neighbor": "Chaulkhola"
+    },
+    {
+      "stop": "Temathani",
+      "buses": 15,
+      "kind": "missing",
+      "neighbor": "Sabang"
+    },
+    {
+      "stop": "Kapasaria",
+      "buses": 11,
+      "kind": "missing",
+      "neighbor": "Brajalalchak"
+    },
+    {
+      "stop": "Kharai More",
+      "buses": 9,
+      "kind": "missing",
+      "neighbor": "Egra"
+    },
+    {
+      "stop": "City Center 1",
+      "buses": 9,
+      "kind": "missing",
+      "neighbor": "Ranichak"
+    },
+    {
+      "stop": "Dobadhi",
+      "buses": 7,
+      "kind": "missing",
+      "neighbor": "Balighai"
+    },
+    {
+      "stop": "Ramtarak",
+      "buses": 7,
+      "kind": "missing",
+      "neighbor": "Mecheda"
+    },
+    {
+      "stop": "Kanthi Central Bus Stand",
+      "buses": 6,
+      "kind": "missing",
+      "neighbor": "Ghatua"
+    },
+    {
+      "stop": "Kakdwip",
+      "buses": 6,
+      "kind": "missing",
+      "neighbor": "Diamond Harbour"
+    },
+    {
+      "stop": "Balisai Tajpur",
+      "buses": 5,
+      "kind": "missing",
+      "neighbor": "Chaulkhola (Mandarmani)"
+    },
+    {
+      "stop": "Chhodomile (Shankarpur)",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Chaulkhola (Mandarmani)"
+    },
+    {
+      "stop": "Manjushree More",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Durgachak"
+    },
+    {
+      "stop": "Namkhana",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Diamond Harbour"
+    },
+    {
+      "stop": "Kashmuli",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Jahalda"
+    },
+    {
+      "stop": "Bhawanichak",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Satmile"
+    },
+    {
+      "stop": "Chouddodomile",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Chaulkhola"
+    },
+    {
+      "stop": "Kalingar",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Bajkul"
+    },
+    {
+      "stop": "Kalinagar",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Bajkul"
+    }
+  ]
+}

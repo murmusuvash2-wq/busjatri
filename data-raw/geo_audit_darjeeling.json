@@ -1,0 +1,200 @@
+{
+  "district": "Darjeeling",
+  "buses": 265,
+  "verified_count": 3,
+  "rejected_count": 15,
+  "homonyms": [
+    {
+      "stop": "Durgapur",
+      "buses": 3,
+      "good_rate": 0.73,
+      "bad_rate": 0.02,
+      "kept": [
+        23.5204,
+        87.3119
+      ]
+    },
+    {
+      "stop": "Raghunathganj",
+      "buses": 2,
+      "good_rate": 1.0,
+      "bad_rate": 0.0,
+      "kept": [
+        24.46708,
+        88.06549
+      ]
+    },
+    {
+      "stop": "Tarapith",
+      "buses": 2,
+      "good_rate": 1.0,
+      "bad_rate": 0.0,
+      "kept": [
+        24.11197,
+        87.7972
+      ]
+    },
+    {
+      "stop": "Chanchal",
+      "buses": 2,
+      "good_rate": 1.0,
+      "bad_rate": 0.0,
+      "kept": [
+        25.3891,
+        87.9942
+      ]
+    }
+  ],
+  "verified": [
+    {
+      "stop": "Bidhannagar",
+      "buses": 23,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.57387,
+        88.43284,
+        "high"
+      ],
+      "new": {
+        "lat": 26.496473,
+        "lon": 88.240137,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Chopra",
+      "d_med_km": 8.69,
+      "med_detour_km": 3.08,
+      "road_snap_km": null,
+      "addr": "Bidhan Nagar, Darjeeling, West Bengal"
+    },
+    {
+      "stop": "Siliguri-Courtmore",
+      "buses": 16,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 26.709631,
+        "lon": 88.428617,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Siliguri Court More",
+      "d_med_km": 0.82,
+      "med_detour_km": 0.82,
+      "road_snap_km": 0.01,
+      "addr": "Siliguri, Darjeeling, West Bengal"
+    },
+    {
+      "stop": "Phansidewa More",
+      "buses": 14,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 26.587792,
+        "lon": 88.370213,
+        "confidence": "medium",
+        "score": 80,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Siliguri (Tenzing Norgay)",
+      "d_med_km": 11.5,
+      "med_detour_km": 16.31,
+      "road_snap_km": 0.0,
+      "addr": "Phansidewa Road, Bandar Gachh, Phasidewa, Darjeeling, West Bengal, 734434"
+    }
+  ],
+  "rejected": [
+    {
+      "stop": "Raninagar",
+      "buses": 14,
+      "kind": "corrupted",
+      "neighbor": "Rajganj"
+    },
+    {
+      "stop": "Araria Bihar",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Siliguri"
+    },
+    {
+      "stop": "Hili",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Siliguri"
+    },
+    {
+      "stop": "Ranchi",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Siliguri"
+    },
+    {
+      "stop": "Rangbull",
+      "buses": 13,
+      "kind": "missing",
+      "neighbor": "Sukna"
+    },
+    {
+      "stop": "Gangtok",
+      "buses": 6,
+      "kind": "missing",
+      "neighbor": "Teesta Bazaar"
+    },
+    {
+      "stop": "Moynaguri",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Jalpaiguri Bypass"
+    },
+    {
+      "stop": "Lucknow",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Siliguri"
+    },
+    {
+      "stop": "Gorakhpur",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Siliguri"
+    },
+    {
+      "stop": "Gopalganj Bihar",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Siliguri"
+    },
+    {
+      "stop": "Jaigaon",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Siliguri"
+    },
+    {
+      "stop": "Ranipool",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Teesta Bazaar"
+    },
+    {
+      "stop": "Singtam",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Teesta Bazaar"
+    },
+    {
+      "stop": "Rangpo",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Teesta Bazaar"
+    },
+    {
+      "stop": "Melli",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Teesta Bazaar"
+    }
+  ]
+}

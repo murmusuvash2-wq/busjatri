@@ -1,0 +1,188 @@
+{
+  "district": "Cooch Behar",
+  "buses": 138,
+  "verified_count": 5,
+  "rejected_count": 6,
+  "homonyms": [
+    {
+      "stop": "Mathabhanga",
+      "buses": 63,
+      "good_rate": 0.8,
+      "bad_rate": 0.2,
+      "kept": [
+        26.34197,
+        89.21555
+      ]
+    },
+    {
+      "stop": "Kolkata",
+      "buses": 7,
+      "good_rate": 0.4,
+      "bad_rate": 0.6,
+      "kept": [
+        22.56263,
+        88.36304
+      ]
+    },
+    {
+      "stop": "Balurghat",
+      "buses": 6,
+      "good_rate": 1.0,
+      "bad_rate": 0.0,
+      "kept": [
+        25.2216,
+        88.7644
+      ]
+    },
+    {
+      "stop": "Chanchal",
+      "buses": 2,
+      "good_rate": 1.0,
+      "bad_rate": 0.0,
+      "kept": [
+        25.3891,
+        87.9942
+      ]
+    },
+    {
+      "stop": "Kaliyaganj",
+      "buses": 2,
+      "good_rate": 1.0,
+      "bad_rate": 0.0,
+      "kept": [
+        25.63,
+        88.32
+      ]
+    }
+  ],
+  "verified": [
+    {
+      "stop": "Dewanhat",
+      "buses": 50,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 26.2445,
+        "lon": 89.4773,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Dinhata",
+      "d_med_km": 2.68,
+      "med_detour_km": 0.46,
+      "road_snap_km": 0.65,
+      "addr": "Dewanhat"
+    },
+    {
+      "stop": "Mainaguri",
+      "buses": 42,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 26.56263,
+        "lon": 88.8204,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Falakata",
+      "d_med_km": 5.68,
+      "med_detour_km": 0.71,
+      "road_snap_km": 0.01,
+      "addr": "Maināguri, Jalpāiguri, Bengal"
+    },
+    {
+      "stop": "Tufanganj",
+      "buses": 12,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 26.31688,
+        "lon": 89.66549,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames+nominatim-xverified"
+      },
+      "neighbor": "Cooch Behar",
+      "d_med_km": 21.38,
+      "med_detour_km": 21.38,
+      "road_snap_km": 0.07,
+      "addr": "Tufānganj, Cooch Behār, Bengal"
+    },
+    {
+      "stop": "Salbari",
+      "buses": 4,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 26.54606,
+        "lon": 89.10553,
+        "confidence": "high",
+        "score": 92,
+        "source": "geonames-xverified"
+      },
+      "neighbor": "Dhupguri",
+      "d_med_km": 1.27,
+      "med_detour_km": 0.14,
+      "road_snap_km": 0.0,
+      "addr": "Salbari"
+    },
+    {
+      "stop": "Mainaguri Bypass",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 26.56263,
+        "lon": 88.8204,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Jalpaiguri Bypass",
+      "d_med_km": 4.69,
+      "med_detour_km": 0.0,
+      "road_snap_km": 0.01,
+      "addr": "Maināguri, Jalpāiguri, Bengal"
+    }
+  ],
+  "rejected": [
+    {
+      "stop": "Dhubri",
+      "buses": 4,
+      "kind": "corrupted",
+      "neighbor": "Alipurduar"
+    },
+    {
+      "stop": "Tapan",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Falakata"
+    },
+    {
+      "stop": "Jalpaiguri Court",
+      "buses": 42,
+      "kind": "missing",
+      "reason": "weak verify dmed=9.3 mdet=1.0 road=None"
+    },
+    {
+      "stop": "Down Cooch Behar",
+      "buses": 6,
+      "kind": "missing",
+      "neighbor": "Mathabhanga"
+    },
+    {
+      "stop": "Barobisha",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Alipurduar"
+    },
+    {
+      "stop": "Mathurabagan",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Falakata"
+    }
+  ]
+}

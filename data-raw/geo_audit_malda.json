@@ -1,0 +1,46 @@
+{
+  "district": "Malda",
+  "buses": 160,
+  "verified_count": 1,
+  "rejected_count": 1,
+  "homonyms": [
+    {
+      "stop": "Kalna",
+      "buses": 2,
+      "good_rate": 1.0,
+      "bad_rate": 0.0,
+      "kept": [
+        23.21944,
+        88.36295
+      ]
+    }
+  ],
+  "verified": [
+    {
+      "stop": "Harischandrapur",
+      "buses": 4,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 25.455617,
+        "lon": 87.948955,
+        "confidence": "high",
+        "score": 92,
+        "source": "nominatim-xverified"
+      },
+      "neighbor": "Raiganj",
+      "d_med_km": 12.17,
+      "med_detour_km": 5.39,
+      "road_snap_km": 0.32,
+      "addr": "Harischandrapur - I, Maldah, West Bengal, 732140, India"
+    }
+  ],
+  "rejected": [
+    {
+      "stop": "Badhapukur Bypass More",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Malda"
+    }
+  ]
+}

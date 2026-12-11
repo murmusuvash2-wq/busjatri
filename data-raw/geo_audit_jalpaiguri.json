@@ -1,0 +1,165 @@
+{
+  "district": "Jalpaiguri",
+  "buses": 154,
+  "verified_count": 7,
+  "rejected_count": 4,
+  "homonyms": [],
+  "verified": [
+    {
+      "stop": "Raninagar",
+      "buses": 28,
+      "kind": "corrupted_fixed",
+      "old": [
+        23.07381,
+        88.50327,
+        "high"
+      ],
+      "new": {
+        "lat": 26.54466,
+        "lon": 88.64829,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Jalpaiguri (Super Bus Stand)",
+      "d_med_km": 3.11,
+      "med_detour_km": 0.02,
+      "road_snap_km": 0.1,
+      "addr": "Raninagar Jalpaigiri"
+    },
+    {
+      "stop": "Mainaguri",
+      "buses": 42,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 26.56263,
+        "lon": 88.8204,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Falakata",
+      "d_med_km": 5.68,
+      "med_detour_km": 0.71,
+      "road_snap_km": 0.01,
+      "addr": "Maināguri, Jalpāiguri, Bengal"
+    },
+    {
+      "stop": "Jalpaiguri Court",
+      "buses": 42,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 26.527001,
+        "lon": 88.722201,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Falakata",
+      "d_med_km": 13.27,
+      "med_detour_km": 3.49,
+      "road_snap_km": 0.03,
+      "addr": "Jalpaiguri Court"
+    },
+    {
+      "stop": "Phansidewa More",
+      "buses": 28,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 26.58644,
+        "lon": 88.36804,
+        "confidence": "medium",
+        "score": 80,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Fulbari",
+      "d_med_km": 11.74,
+      "med_detour_km": 16.78,
+      "road_snap_km": 0.02,
+      "addr": "Phansidewa, Darjiling, Bengal"
+    },
+    {
+      "stop": "Chalauni",
+      "buses": 4,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 26.88413,
+        "lon": 88.79068,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Chalsa",
+      "d_med_km": 0.0,
+      "med_detour_km": 0.0,
+      "road_snap_km": 0.06,
+      "addr": "Chālsa, Jalpāiguri, Bengal"
+    },
+    {
+      "stop": "Salbari",
+      "buses": 4,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 26.54606,
+        "lon": 89.10553,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Dhupguri",
+      "d_med_km": 1.27,
+      "med_detour_km": 0.14,
+      "road_snap_km": 0.0,
+      "addr": "Salbari"
+    },
+    {
+      "stop": "Mainaguri Bypass",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 26.56263,
+        "lon": 88.8204,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Jalpaiguri Bypass",
+      "d_med_km": 4.69,
+      "med_detour_km": 0.0,
+      "road_snap_km": 0.01,
+      "addr": "Maināguri, Jalpāiguri, Bengal"
+    }
+  ],
+  "rejected": [
+    {
+      "stop": "Bindu",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Chalsa"
+    },
+    {
+      "stop": "Chaulhati",
+      "buses": 4,
+      "kind": "missing",
+      "reason": "weak verify dmed=16.4 mdet=16.4 road=None"
+    },
+    {
+      "stop": "Jorai",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Jalpaiguri"
+    },
+    {
+      "stop": "Mathurabagan",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Falakata"
+    }
+  ]
+}

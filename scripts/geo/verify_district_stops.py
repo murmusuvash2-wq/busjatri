@@ -14,11 +14,13 @@ Usage:
   python3 scripts/geo/verify_district_stops.py --district bankura --apply
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import difflib
 import json
 import math
 import re
 import ssl
+import threading
 import time
 import unicodedata
 import urllib.parse
@@ -371,6 +373,9 @@ def query_arcgis(stop_name, hint_name, dist_label):
     return cands
 
 
+_NOM_LOCK = threading.Lock()
+
+
 def query_nominatim(stop_name, dist_label):
     cands = []
     q = f"{clean_query_name(stop_name)}, {dist_label}, West Bengal, India"
@@ -378,19 +383,20 @@ def query_nominatim(stop_name, dist_label):
         "https://nominatim.openstreetmap.org/search?format=json&limit=3&countrycodes=in"
         "&viewbox=85.7,27.4,90.0,21.3&bounded=1&q=" + urllib.parse.quote(q)
     )
-    try:
-        res = http_json(u, timeout=6)
-        for c in res:
-            lat, lon = float(c["lat"]), float(c["lon"])
-            d_addr = c.get("display_name", "")
-            if in_wb(lat, lon) and name_matches_addr(stop_name, d_addr, "nominatim"):
-                cands.append({
-                    "lat": lat, "lon": lon, "score": 82,
-                    "source": "nominatim", "addr": d_addr,
-                })
-        time.sleep(0.6)
-    except Exception:
-        pass
+    with _NOM_LOCK:
+        try:
+            res = http_json(u, timeout=6)
+            for c in res:
+                lat, lon = float(c["lat"]), float(c["lon"])
+                d_addr = c.get("display_name", "")
+                if in_wb(lat, lon) and name_matches_addr(stop_name, d_addr, "nominatim"):
+                    cands.append({
+                        "lat": lat, "lon": lon, "score": 82,
+                        "source": "nominatim", "addr": d_addr,
+                    })
+            time.sleep(0.55)
+        except Exception:
+            pass
     return cands
 
 
@@ -561,6 +567,9 @@ def main():
 
         if k in coord_map:
             lat, lon, conf, sc_key = coord_map[k]
+            # Never touch verified interstate endpoint cities (e.g. Delhi, Ranchi, Bokaro, Sasaram, Tata) with no WB detour bracket
+            if not in_wb(lat, lon) and conf != "low" and not stats["detours"]:
+                continue
             dist_to_med = haversine(lat, lon, stats["med_lat"], stats["med_lon"])
             is_local_bad = (
                 not in_wb(lat, lon) or conf == "low"
@@ -592,7 +601,8 @@ def main():
     verified = []
     rejected = []
 
-    for kind_idx, (disp, k, cnt, sc_key, cur, st) in enumerate(queue):
+    def process_one(item):
+        disp, k, cnt, sc_key, cur, st = item
         is_corr = cur is not None
         cands = []
         # 1. GeoNames WB
@@ -610,8 +620,7 @@ def main():
                 if best is None or rank_val < best[0]:
                     best = (rank_val, c, dmed, mdet, brate)
 
-        need_nom = best is None
-        if need_nom:
+        if best is None:
             cands.extend(query_nominatim(disp, cfg["label"]))
 
         # Re-evaluate all candidates and check multi-source agreement
@@ -622,8 +631,7 @@ def main():
                 valid_cands.append((c, dmed, mdet, brate))
 
         if not valid_cands:
-            rejected.append({"stop": disp, "buses": cnt, "kind": "corrupted" if is_corr else "missing", "neighbor": st["top_neighbor"]})
-            continue
+            return ("rej", {"stop": disp, "buses": cnt, "kind": "corrupted" if is_corr else "missing", "neighbor": st["top_neighbor"]})
 
         # Sort by lowest bad_rate + lowest median detour
         valid_cands.sort(key=lambda x: (round(x[3], 2), x[2], -x[0]["score"]))
@@ -646,8 +654,7 @@ def main():
             conf = "medium"
             final_score = 80
         else:
-            rejected.append({"stop": disp, "buses": cnt, "kind": "corrupted" if is_corr else "missing", "reason": f"weak verify dmed={dmed:.1f} mdet={mdet:.1f} road={road_km}"})
-            continue
+            return ("rej", {"stop": disp, "buses": cnt, "kind": "corrupted" if is_corr else "missing", "reason": f"weak verify dmed={dmed:.1f} mdet={mdet:.1f} road={road_km}"})
 
         target_key = sc_key or disp
         entry = {
@@ -668,9 +675,16 @@ def main():
             "road_snap_km": round(road_km, 2) if road_km is not None else None,
             "addr": chosen["addr"],
         }
-        verified.append(entry)
-        tag = "FIX" if is_corr else "ADD"
-        print(f"  [{tag}] {target_key} ({cnt} buses) -> ({entry['new']['lat']}, {entry['new']['lon']}) src={entry['new']['source']} det={entry['med_detour_km']}km road={entry['road_snap_km']}km", flush=True)
+        return ("ok", entry)
+
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        for status, payload in pool.map(process_one, queue):
+            if status == "ok":
+                verified.append(payload)
+                tag = "FIX" if payload["kind"] == "corrupted_fixed" else "ADD"
+                print(f"  [{tag}] {payload['stop']} ({payload['buses']} buses) -> ({payload['new']['lat']}, {payload['new']['lon']}) src={payload['new']['source']} det={payload['med_detour_km']}km road={payload['road_snap_km']}km addr={payload['addr']}", flush=True)
+            else:
+                rejected.append(payload)
 
     audit_path = OUT_DIR / f"geo_audit_{args.district}.json"
     audit_payload = {

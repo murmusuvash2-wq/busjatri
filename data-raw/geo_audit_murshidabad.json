@@ -1,0 +1,234 @@
+{
+  "district": "Murshidabad",
+  "buses": 232,
+  "verified_count": 7,
+  "rejected_count": 9,
+  "homonyms": [
+    {
+      "stop": "Omarpur",
+      "buses": 37,
+      "good_rate": 0.78,
+      "bad_rate": 0.22,
+      "kept": [
+        24.41,
+        88.02
+      ]
+    },
+    {
+      "stop": "Parulia",
+      "buses": 6,
+      "good_rate": 0.6,
+      "bad_rate": 0.4,
+      "kept": [
+        23.44899,
+        88.31311
+      ]
+    },
+    {
+      "stop": "Gopalpur",
+      "buses": 5,
+      "good_rate": 0.38,
+      "bad_rate": 0.5,
+      "kept": [
+        22.61845,
+        88.75119
+      ]
+    }
+  ],
+  "verified": [
+    {
+      "stop": "Kuli",
+      "buses": 81,
+      "kind": "corrupted_fixed",
+      "old": [
+        24.72489,
+        87.93038,
+        "high"
+      ],
+      "new": {
+        "lat": 23.969061,
+        "lon": 87.954768,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Kandi",
+      "d_med_km": 10.25,
+      "med_detour_km": 7.46,
+      "road_snap_km": 0.4,
+      "addr": "Kuli, Murshidabad, West Bengal"
+    },
+    {
+      "stop": "Morgram",
+      "buses": 34,
+      "kind": "corrupted_fixed",
+      "old": [
+        23.7902,
+        87.96183,
+        "high"
+      ],
+      "new": {
+        "lat": 24.328847,
+        "lon": 88.011871,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Omarpur",
+      "d_med_km": 2.53,
+      "med_detour_km": 0.03,
+      "road_snap_km": 0.01,
+      "addr": "Morgram, Sagardighi, Murshidabad, West Bengal"
+    },
+    {
+      "stop": "Moregram",
+      "buses": 22,
+      "kind": "corrupted_fixed",
+      "old": [
+        23.7902,
+        87.96183,
+        "high"
+      ],
+      "new": {
+        "lat": 24.304025,
+        "lon": 88.03028,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Umarpur",
+      "d_med_km": 7.7,
+      "med_detour_km": 0.68,
+      "road_snap_km": 0.0,
+      "addr": "Morgram"
+    },
+    {
+      "stop": "Ahiran",
+      "buses": 9,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 24.5173,
+        "lon": 88.02727,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Farakka",
+      "d_med_km": 13.26,
+      "med_detour_km": 0.41,
+      "road_snap_km": 0.82,
+      "addr": "Ahiran, Murshidabad, Bengal"
+    },
+    {
+      "stop": "Sankarpur",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 24.094921,
+        "lon": 88.043725,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Nagar",
+      "d_med_km": 12.51,
+      "med_detour_km": 11.4,
+      "road_snap_km": 1.1,
+      "addr": "Sankarpur, Murshidabad, West Bengal"
+    },
+    {
+      "stop": "Mahalandi",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 24.07538,
+        "lon": 88.12534,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Nagar",
+      "d_med_km": 4.54,
+      "med_detour_km": 1.91,
+      "road_snap_km": 0.02,
+      "addr": "Mahālandi, Murshidabad, Bengal"
+    },
+    {
+      "stop": "Samsherganj",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 24.658621,
+        "lon": 87.951406,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Farakka",
+      "d_med_km": 3.29,
+      "med_detour_km": 0.01,
+      "road_snap_km": 0.02,
+      "addr": "Samsherganj Krishak Bazar Murshidabad"
+    }
+  ],
+  "rejected": [
+    {
+      "stop": "Panchgram",
+      "buses": 17,
+      "kind": "corrupted",
+      "neighbor": "Nagar"
+    },
+    {
+      "stop": "Bajitpur",
+      "buses": 5,
+      "kind": "corrupted",
+      "neighbor": "Karimpur"
+    },
+    {
+      "stop": "Chander",
+      "buses": 5,
+      "kind": "corrupted",
+      "neighbor": "Omarpur"
+    },
+    {
+      "stop": "Jibanti",
+      "buses": 39,
+      "kind": "missing",
+      "neighbor": "Gokarna"
+    },
+    {
+      "stop": "Sherpur",
+      "buses": 29,
+      "kind": "missing",
+      "reason": "weak verify dmed=10.3 mdet=21.5 road=0.050492335160000006"
+    },
+    {
+      "stop": "Pachudi",
+      "buses": 14,
+      "kind": "missing",
+      "neighbor": "Sonarundi"
+    },
+    {
+      "stop": "Budhigram",
+      "buses": 8,
+      "kind": "missing",
+      "neighbor": "Tarapith"
+    },
+    {
+      "stop": "Sheikhdighi",
+      "buses": 6,
+      "kind": "missing",
+      "neighbor": "Morgram"
+    },
+    {
+      "stop": "Sekhdighi",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Morgram"
+    }
+  ]
+}

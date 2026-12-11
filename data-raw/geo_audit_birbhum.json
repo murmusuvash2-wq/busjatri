@@ -1,0 +1,776 @@
+{
+  "district": "Birbhum",
+  "buses": 252,
+  "verified_count": 27,
+  "rejected_count": 34,
+  "homonyms": [
+    {
+      "stop": "Kandi",
+      "buses": 16,
+      "good_rate": 0.62,
+      "bad_rate": 0.38,
+      "kept": [
+        23.95946,
+        88.04018
+      ]
+    },
+    {
+      "stop": "Omarpur",
+      "buses": 5,
+      "good_rate": 0.67,
+      "bad_rate": 0.33,
+      "kept": [
+        24.41,
+        88.02
+      ]
+    },
+    {
+      "stop": "Raipur",
+      "buses": 2,
+      "good_rate": 0.94,
+      "bad_rate": 0.03,
+      "kept": [
+        22.79866,
+        86.95145
+      ]
+    },
+    {
+      "stop": "Gobindapur",
+      "buses": 2,
+      "good_rate": 0.0,
+      "bad_rate": 0.87,
+      "kept": [
+        22.59306,
+        88.09139
+      ]
+    },
+    {
+      "stop": "Asansol Bus Stand",
+      "buses": 2,
+      "good_rate": 1.0,
+      "bad_rate": 0.0,
+      "kept": [
+        23.68333,
+        86.98333
+      ]
+    }
+  ],
+  "verified": [
+    {
+      "stop": "Kandra",
+      "buses": 15,
+      "kind": "corrupted_fixed",
+      "old": [
+        24.10821,
+        87.98104,
+        "high"
+      ],
+      "new": {
+        "lat": 23.72879,
+        "lon": 87.97036,
+        "confidence": "high",
+        "score": 92,
+        "source": "geonames-xverified"
+      },
+      "neighbor": "Komarpur",
+      "d_med_km": 4.04,
+      "med_detour_km": 0.32,
+      "road_snap_km": 0.02,
+      "addr": "Kandra"
+    },
+    {
+      "stop": "Purandapur",
+      "buses": 8,
+      "kind": "corrupted_fixed",
+      "old": [
+        24.14911,
+        87.67337,
+        "high"
+      ],
+      "new": {
+        "lat": 23.856365,
+        "lon": 87.583652,
+        "confidence": "high",
+        "score": 92,
+        "source": "nominatim-xverified"
+      },
+      "neighbor": "Suri",
+      "d_med_km": 2.78,
+      "med_detour_km": 0.62,
+      "road_snap_km": 0.0,
+      "addr": "Purandapur, Suri - II, Birbhum, West Bengal, 731129, India"
+    },
+    {
+      "stop": "Debgram",
+      "buses": 3,
+      "kind": "corrupted_fixed",
+      "old": [
+        26.25299,
+        89.71153,
+        "high"
+      ],
+      "new": {
+        "lat": 23.752246,
+        "lon": 87.629355,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Bolpur (Jamboni)",
+      "d_med_km": 1.31,
+      "med_detour_km": 0.02,
+      "road_snap_km": 0.17,
+      "addr": "Debagram, Birbhum, West Bengal"
+    },
+    {
+      "stop": "Uttar Ramnagar",
+      "buses": 3,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.11859,
+        88.39375,
+        "high"
+      ],
+      "new": {
+        "lat": 23.648612,
+        "lon": 87.621831,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Ausgram",
+      "d_med_km": 10.25,
+      "med_detour_km": 9.12,
+      "road_snap_km": 0.62,
+      "addr": "Ramnagar, Birbhum, West Bengal"
+    },
+    {
+      "stop": "Shrikhanda",
+      "buses": 2,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.45894,
+        88.41629,
+        "high"
+      ],
+      "new": {
+        "lat": 23.604822,
+        "lon": 88.076451,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Kaichar",
+      "d_med_km": 1.59,
+      "med_detour_km": 0.04,
+      "road_snap_km": 0.01,
+      "addr": "Shrīkhaṅḍā, Kāṭoyā-I, Durgāchaumuhānī, Paschim Banngaal"
+    },
+    {
+      "stop": "Chandrapur Bus Stand",
+      "buses": 2,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.56602,
+        88.02925,
+        "medium"
+      ],
+      "new": {
+        "lat": 23.919726,
+        "lon": 87.398448,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Patharchapuri",
+      "d_med_km": 6.67,
+      "med_detour_km": 1.96,
+      "road_snap_km": 0.03,
+      "addr": "Chandrapur, Birbhum, West Bengal"
+    },
+    {
+      "stop": "Piyariganj",
+      "buses": 24,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.53896,
+        "lon": 87.469187,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Panagarh",
+      "d_med_km": 3.96,
+      "med_detour_km": 0.0,
+      "road_snap_km": 0.02,
+      "addr": "Piariganj, Kanksa, Paschim Bardhaman, West Bengal"
+    },
+    {
+      "stop": "Chouhatta",
+      "buses": 14,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.833688,
+        "lon": 87.747762,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Labhpur",
+      "d_med_km": 1.22,
+      "med_detour_km": 0.19,
+      "road_snap_km": 0.0,
+      "addr": "Chauhata, Labhpur, Birbhum, West Bengal"
+    },
+    {
+      "stop": "Tarulia",
+      "buses": 13,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.742162,
+        "lon": 87.422606,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Hetampur",
+      "d_med_km": 3.76,
+      "med_detour_km": 0.72,
+      "road_snap_km": 0.03,
+      "addr": "Tarulia, Birbhum, West Bengal"
+    },
+    {
+      "stop": "Barshal",
+      "buses": 13,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 24.151024,
+        "lon": 87.781119,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Rampurhat",
+      "d_med_km": 1.04,
+      "med_detour_km": 0.15,
+      "road_snap_km": 0.0,
+      "addr": "Barshal, Rampurhat-I, Birbhum, West Bengal"
+    },
+    {
+      "stop": "Banshapara",
+      "buses": 11,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.605811,
+        "lon": 87.891665,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Khujutipara",
+      "d_med_km": 3.49,
+      "med_detour_km": 0.25,
+      "road_snap_km": 0.0,
+      "addr": "Basapara Road, Nanoor, Birbhum, West Bengal, 731215"
+    },
+    {
+      "stop": "Ahmedpur",
+      "buses": 8,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.831699,
+        "lon": 87.692596,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Labhpur",
+      "d_med_km": 0.58,
+      "med_detour_km": 0.03,
+      "road_snap_km": 0.01,
+      "addr": "Ahmadpur, Birbhum, West Bengal"
+    },
+    {
+      "stop": "Trilokchandrapur",
+      "buses": 4,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.514726,
+        "lon": 87.447367,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Illambazar",
+      "d_med_km": 7.3,
+      "med_detour_km": 0.26,
+      "road_snap_km": 0.11,
+      "addr": "Tilakchandrapur, Kanksa, Paschim Bardhaman, West Bengal"
+    },
+    {
+      "stop": "Shimulia Ghat",
+      "buses": 4,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.898588,
+        "lon": 87.746824,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Labhpur",
+      "d_med_km": 1.78,
+      "med_detour_km": 0.24,
+      "road_snap_km": 0.12,
+      "addr": "Shimulia, Sainthia, Birbhum, West Bengal"
+    },
+    {
+      "stop": "Tilpara",
+      "buses": 4,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.93333,
+        "lon": 87.73333,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Labhpur",
+      "d_med_km": 5.62,
+      "med_detour_km": 1.17,
+      "road_snap_km": 0.22,
+      "addr": "Tilpāra, Bīrbhūm, Bengal"
+    },
+    {
+      "stop": "Chitra",
+      "buses": 4,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.668128,
+        "lon": 87.694883,
+        "confidence": "high",
+        "score": 92,
+        "source": "nominatim-xverified"
+      },
+      "neighbor": "Bolpur",
+      "d_med_km": 5.49,
+      "med_detour_km": 0.86,
+      "road_snap_km": 0.02,
+      "addr": "Chitra, NH114, Shantiniketan, Bolpur, Bolpur Sriniketan, Birbhum, West Bengal, 731235, India"
+    },
+    {
+      "stop": "Layekbazar",
+      "buses": 4,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.681971,
+        "lon": 87.722642,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Bolpur",
+      "d_med_km": 2.94,
+      "med_detour_km": 1.6,
+      "road_snap_km": 0.32,
+      "addr": "Layek Bazar, Santiniketan, Birbhum, West Bengal"
+    },
+    {
+      "stop": "Khayrasole",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.78802,
+        "lon": 87.26563,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Babuijore",
+      "d_med_km": 5.82,
+      "med_detour_km": 0.8,
+      "road_snap_km": 0.02,
+      "addr": "Khoyrasol, Bīrbhūm, Bengal"
+    },
+    {
+      "stop": "Bahari",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.657389,
+        "lon": 87.776086,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Sansat",
+      "d_med_km": 2.0,
+      "med_detour_km": 0.98,
+      "road_snap_km": 0.01,
+      "addr": "Bahiri, Birbhum, West Bengal"
+    },
+    {
+      "stop": "Sriniketan",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.671647,
+        "lon": 87.662153,
+        "confidence": "high",
+        "score": 92,
+        "source": "nominatim-xverified"
+      },
+      "neighbor": "Bolpur",
+      "d_med_km": 5.85,
+      "med_detour_km": 0.03,
+      "road_snap_km": 0.0,
+      "addr": "Sriniketan, Bolpur Sriniketan, Birbhum, West Bengal, 731236, India"
+    },
+    {
+      "stop": "Chauhata",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.833688,
+        "lon": 87.747762,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Ahmadpur",
+      "d_med_km": 1.15,
+      "med_detour_km": 0.22,
+      "road_snap_km": 0.0,
+      "addr": "Chauhata, Labhpur, Birbhum, West Bengal"
+    },
+    {
+      "stop": "Seherakuri",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.972736,
+        "lon": 87.544025,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Suri",
+      "d_med_km": 1.57,
+      "med_detour_km": 0.27,
+      "road_snap_km": 0.13,
+      "addr": "Saharakuri, Mohammadbazar, Birbhum, West Bengal"
+    },
+    {
+      "stop": "Kochujor",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.84268,
+        "lon": 87.46505,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Hetampur",
+      "d_med_km": 0.42,
+      "med_detour_km": 0.0,
+      "road_snap_km": 0.01,
+      "addr": "Kachujor"
+    },
+    {
+      "stop": "Siuri",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.8906,
+        "lon": 87.533997,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Mallarpur",
+      "d_med_km": 9.95,
+      "med_detour_km": 3.78,
+      "road_snap_km": 0.02,
+      "addr": "Suri, Birbhum, West Bengal"
+    },
+    {
+      "stop": "Illambazar Bus Stop",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.620483,
+        "lon": 87.53833,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Illambazar",
+      "d_med_km": 3.45,
+      "med_detour_km": 0.78,
+      "road_snap_km": 0.02,
+      "addr": "Illambazar, Birbhum, West Bengal"
+    },
+    {
+      "stop": "Panrijangal",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.571235,
+        "lon": 87.528165,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Basudha",
+      "d_med_km": 7.16,
+      "med_detour_km": 1.47,
+      "road_snap_km": 0.25,
+      "addr": "Phanrijangal, Ausgram-II, Purba Bardhaman, West Bengal"
+    },
+    {
+      "stop": "Rajatpur",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.63324,
+        "lon": 87.70509,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Bolpur",
+      "d_med_km": 0.9,
+      "med_detour_km": 0.03,
+      "road_snap_km": 0.07,
+      "addr": "Rajatpur, Bolpur Sriniketan, Birbhum, West Bengal"
+    }
+  ],
+  "rejected": [
+    {
+      "stop": "Darjeeling More",
+      "buses": 19,
+      "kind": "corrupted",
+      "neighbor": "Illambazar"
+    },
+    {
+      "stop": "Parulia",
+      "buses": 15,
+      "kind": "corrupted",
+      "neighbor": "Jamalpur"
+    },
+    {
+      "stop": "Laghata",
+      "buses": 12,
+      "kind": "corrupted",
+      "neighbor": "Kirnahar"
+    },
+    {
+      "stop": "Nutangram",
+      "buses": 9,
+      "kind": "corrupted",
+      "neighbor": "Palitpur"
+    },
+    {
+      "stop": "Moregram",
+      "buses": 9,
+      "kind": "corrupted",
+      "neighbor": "Nalhati"
+    },
+    {
+      "stop": "Natungram",
+      "buses": 6,
+      "kind": "corrupted",
+      "neighbor": "Nutanhat"
+    },
+    {
+      "stop": "Daroka",
+      "buses": 6,
+      "kind": "corrupted",
+      "neighbor": "Labhpur"
+    },
+    {
+      "stop": "Alutia",
+      "buses": 6,
+      "kind": "corrupted",
+      "neighbor": "Ausgram"
+    },
+    {
+      "stop": "Alinagar",
+      "buses": 6,
+      "kind": "corrupted",
+      "neighbor": "Badshahi Road"
+    },
+    {
+      "stop": "Joydeb More",
+      "buses": 6,
+      "kind": "corrupted",
+      "neighbor": "Illambazar"
+    },
+    {
+      "stop": "Harishpur",
+      "buses": 4,
+      "kind": "corrupted",
+      "neighbor": "Nalhati"
+    },
+    {
+      "stop": "Dumka",
+      "buses": 3,
+      "kind": "corrupted",
+      "reason": "weak verify dmed=21.0 mdet=21.0 road=None"
+    },
+    {
+      "stop": "Joydeb",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Durgapur (Muchipara)"
+    },
+    {
+      "stop": "Baidyanathpur",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Sundarpur"
+    },
+    {
+      "stop": "Bajitpur",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Bolpur"
+    },
+    {
+      "stop": "Haripur",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Raniganj"
+    },
+    {
+      "stop": "Hili",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Suri"
+    },
+    {
+      "stop": "Kalipahari More",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Asansol"
+    },
+    {
+      "stop": "Futisanko",
+      "buses": 37,
+      "kind": "missing",
+      "neighbor": "Kirnahar"
+    },
+    {
+      "stop": "Futishanko",
+      "buses": 36,
+      "kind": "missing",
+      "neighbor": "Kirnahar"
+    },
+    {
+      "stop": "11 Mile",
+      "buses": 29,
+      "kind": "missing",
+      "neighbor": "Illambazar"
+    },
+    {
+      "stop": "Sian Hospital",
+      "buses": 13,
+      "kind": "missing",
+      "neighbor": "Bolpur"
+    },
+    {
+      "stop": "Morebandh",
+      "buses": 10,
+      "kind": "missing",
+      "neighbor": "Ausgram"
+    },
+    {
+      "stop": "Dubrajpur Power House",
+      "buses": 10,
+      "kind": "missing",
+      "reason": "weak verify dmed=6.3 mdet=4.0 road=None"
+    },
+    {
+      "stop": "Budhigram",
+      "buses": 8,
+      "kind": "missing",
+      "neighbor": "Khargram"
+    },
+    {
+      "stop": "Egaro Mile",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Ausgram"
+    },
+    {
+      "stop": "Banagram",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Labhpur"
+    },
+    {
+      "stop": "Bononabagram",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Basudha"
+    },
+    {
+      "stop": "Aushgram",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Basudha"
+    },
+    {
+      "stop": "Hedogora",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Basudha"
+    },
+    {
+      "stop": "Akulia",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Basudha"
+    },
+    {
+      "stop": "Bannabagram",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Basudha"
+    },
+    {
+      "stop": "Purundur",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Suri"
+    },
+    {
+      "stop": "Komorpur",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Kandra"
+    }
+  ]
+}

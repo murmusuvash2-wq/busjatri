@@ -1,0 +1,53 @@
+{
+  "district": "Kalimpong",
+  "buses": 7,
+  "verified_count": 1,
+  "rejected_count": 4,
+  "homonyms": [],
+  "verified": [
+    {
+      "stop": "Rangpo",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 27.173046,
+        "lon": 88.530784,
+        "confidence": "medium",
+        "score": 80,
+        "source": "nominatim-xverified"
+      },
+      "neighbor": "Teesta Bazaar",
+      "d_med_km": 15.87,
+      "med_detour_km": 15.87,
+      "road_snap_km": 0.01,
+      "addr": "Rangpo immigration office, NH10, Kalimpong - II, Kalimpong, West Bengal, 737132, India"
+    }
+  ],
+  "rejected": [
+    {
+      "stop": "Gangtok",
+      "buses": 6,
+      "kind": "missing",
+      "neighbor": "Teesta Bazaar"
+    },
+    {
+      "stop": "Ranipool",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Teesta Bazaar"
+    },
+    {
+      "stop": "Singtam",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Teesta Bazaar"
+    },
+    {
+      "stop": "Melli",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Teesta Bazaar"
+    }
+  ]
+}

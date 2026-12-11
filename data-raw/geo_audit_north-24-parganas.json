@@ -1,0 +1,1958 @@
+{
+  "district": "North 24 Parganas",
+  "buses": 635,
+  "verified_count": 75,
+  "rejected_count": 59,
+  "homonyms": [
+    {
+      "stop": "Barasat Chapadali",
+      "buses": 193,
+      "good_rate": 0.4,
+      "bad_rate": 0.55,
+      "kept": [
+        22.93714,
+        88.62739
+      ]
+    },
+    {
+      "stop": "Barabazar",
+      "buses": 37,
+      "good_rate": 0.08,
+      "bad_rate": 0.9,
+      "kept": [
+        23.0279,
+        86.36069
+      ]
+    },
+    {
+      "stop": "Medinipur",
+      "buses": 31,
+      "good_rate": 0.99,
+      "bad_rate": 0.0,
+      "kept": [
+        22.42114,
+        87.32257
+      ]
+    },
+    {
+      "stop": "Kalikapur",
+      "buses": 25,
+      "good_rate": 0.66,
+      "bad_rate": 0.21,
+      "kept": [
+        22.82746,
+        87.5044
+      ]
+    },
+    {
+      "stop": "Bishnupur",
+      "buses": 20,
+      "good_rate": 0.74,
+      "bad_rate": 0.26,
+      "kept": [
+        23.0738,
+        87.31991
+      ]
+    },
+    {
+      "stop": "Raghunathpur",
+      "buses": 16,
+      "good_rate": 0.76,
+      "bad_rate": 0.22,
+      "kept": [
+        23.53878,
+        86.6735
+      ]
+    },
+    {
+      "stop": "Gopalpur",
+      "buses": 15,
+      "good_rate": 0.43,
+      "bad_rate": 0.43,
+      "kept": [
+        22.61845,
+        88.75119
+      ]
+    },
+    {
+      "stop": "Tehatta",
+      "buses": 14,
+      "good_rate": 0.4,
+      "bad_rate": 0.6,
+      "kept": [
+        23.73391,
+        88.53336
+      ]
+    },
+    {
+      "stop": "Ghatakpukur",
+      "buses": 13,
+      "good_rate": 0.5,
+      "bad_rate": 0.5,
+      "kept": [
+        22.5081,
+        88.5832
+      ]
+    },
+    {
+      "stop": "Shyamnagar",
+      "buses": 10,
+      "good_rate": 0.5,
+      "bad_rate": 0.5,
+      "kept": [
+        22.83333,
+        88.36667
+      ]
+    },
+    {
+      "stop": "Sarberia",
+      "buses": 7,
+      "good_rate": 0.13,
+      "bad_rate": 0.87,
+      "kept": [
+        22.27193,
+        88.44987
+      ]
+    },
+    {
+      "stop": "Amdanga",
+      "buses": 7,
+      "good_rate": 0.6,
+      "bad_rate": 0.4,
+      "kept": [
+        22.79967,
+        88.50419
+      ]
+    },
+    {
+      "stop": "Rudrapur",
+      "buses": 6,
+      "good_rate": 0.2,
+      "bad_rate": 0.8,
+      "kept": [
+        22.72925,
+        88.43854
+      ]
+    },
+    {
+      "stop": "Bagjola Bazar",
+      "buses": 5,
+      "good_rate": 0.2,
+      "bad_rate": 0.8,
+      "kept": [
+        22.78921,
+        88.74714
+      ]
+    },
+    {
+      "stop": "Ramgarh",
+      "buses": 4,
+      "good_rate": 0.7,
+      "bad_rate": 0.3,
+      "kept": [
+        22.69295,
+        87.05872
+      ]
+    },
+    {
+      "stop": "Rajapur",
+      "buses": 4,
+      "good_rate": 0.41,
+      "bad_rate": 0.47,
+      "kept": [
+        22.64537,
+        88.19778
+      ]
+    },
+    {
+      "stop": "Panpur",
+      "buses": 4,
+      "good_rate": 0.5,
+      "bad_rate": 0.5,
+      "kept": [
+        22.56961,
+        88.04935
+      ]
+    },
+    {
+      "stop": "Basudebpur",
+      "buses": 4,
+      "good_rate": 0.5,
+      "bad_rate": 0.5,
+      "kept": [
+        22.84952,
+        88.10994
+      ]
+    },
+    {
+      "stop": "City Centre",
+      "buses": 2,
+      "good_rate": 0.4,
+      "bad_rate": 0.6,
+      "kept": [
+        23.53204,
+        87.29649
+      ]
+    }
+  ],
+  "verified": [
+    {
+      "stop": "Gouripur",
+      "buses": 38,
+      "kind": "corrupted_fixed",
+      "old": [
+        25.43506,
+        88.7741,
+        "high"
+      ],
+      "new": {
+        "lat": 22.662466,
+        "lon": 88.442071,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Airport Gate 3",
+      "d_med_km": 9.93,
+      "med_detour_km": 2.33,
+      "road_snap_km": 0.0,
+      "addr": "Gouripur Road, Birati, North 24 Parganas, West Bengal, 700158"
+    },
+    {
+      "stop": "Chiria",
+      "buses": 26,
+      "kind": "corrupted_fixed",
+      "old": [
+        23.38725,
+        86.2479,
+        "medium"
+      ],
+      "new": {
+        "lat": 22.618724,
+        "lon": 88.3793,
+        "confidence": "high",
+        "score": 92,
+        "source": "nominatim-xverified"
+      },
+      "neighbor": "Sinthi",
+      "d_med_km": 0.73,
+      "med_detour_km": 0.15,
+      "road_snap_km": 0.0,
+      "addr": "Chiria more, Dum Dum Road, Paik Para, Cossipore, Kolkata, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700002, India"
+    },
+    {
+      "stop": "Mahish Bathan",
+      "buses": 20,
+      "kind": "corrupted_fixed",
+      "old": [
+        23.93735,
+        88.61873,
+        "high"
+      ],
+      "new": {
+        "lat": 22.578066,
+        "lon": 88.442575,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "New Town",
+      "d_med_km": 0.43,
+      "med_detour_km": 0.13,
+      "road_snap_km": 0.0,
+      "addr": "Manish Bathan Road, Salt Lake City, North 24 Parganas, West Bengal, 700156"
+    },
+    {
+      "stop": "Udayrajpur",
+      "buses": 10,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.7907,
+        87.7497,
+        "high"
+      ],
+      "new": {
+        "lat": 22.706066,
+        "lon": 88.473033,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Rathtala",
+      "d_med_km": 11.71,
+      "med_detour_km": 9.38,
+      "road_snap_km": 0.01,
+      "addr": "Udayrajpur, Barsat, North 24 Parganas, West Bengal"
+    },
+    {
+      "stop": "Baranagar Station",
+      "buses": 7,
+      "kind": "corrupted_fixed",
+      "old": [
+        24.90367,
+        88.07325,
+        "medium"
+      ],
+      "new": {
+        "lat": 22.64132,
+        "lon": 88.37727,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Prafulla Nagar",
+      "d_med_km": 17.28,
+      "med_detour_km": 2.03,
+      "road_snap_km": null,
+      "addr": "Baranagar, North 24 Parganas, Bengal"
+    },
+    {
+      "stop": "Kharibari",
+      "buses": 6,
+      "kind": "corrupted_fixed",
+      "old": [
+        26.57,
+        88.19,
+        "high"
+      ],
+      "new": {
+        "lat": 22.64611,
+        "lon": 88.54928,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Madhyamgram",
+      "d_med_km": 11.65,
+      "med_detour_km": 11.65,
+      "road_snap_km": 0.01,
+      "addr": "Kharibari, North 24 Parganas, Bengal"
+    },
+    {
+      "stop": "Mirhati",
+      "buses": 6,
+      "kind": "corrupted_fixed",
+      "old": [
+        24.16149,
+        87.9368,
+        "high"
+      ],
+      "new": {
+        "lat": 22.775276,
+        "lon": 88.497349,
+        "confidence": "high",
+        "score": 92,
+        "source": "nominatim-xverified"
+      },
+      "neighbor": "Hela Battala More",
+      "d_med_km": 4.38,
+      "med_detour_km": 0.49,
+      "road_snap_km": 0.11,
+      "addr": "Mirhati, Amdanga, North 24 Parganas, West Bengal, 700125, India"
+    },
+    {
+      "stop": "Narayanpur",
+      "buses": 5,
+      "kind": "corrupted_fixed",
+      "old": [
+        25.25734,
+        88.71309,
+        "high"
+      ],
+      "new": {
+        "lat": 22.644653,
+        "lon": 88.462957,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Bablatala",
+      "d_med_km": 17.31,
+      "med_detour_km": 0.79,
+      "road_snap_km": 0.01,
+      "addr": "Narayanpur, Gopalpur Gram, Banspul, North 24 Parganas, West Bengal"
+    },
+    {
+      "stop": "Deuli",
+      "buses": 5,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.28067,
+        87.9669,
+        "high"
+      ],
+      "new": {
+        "lat": 22.321603,
+        "lon": 88.968401,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Lebukhali",
+      "d_med_km": 6.76,
+      "med_detour_km": 6.76,
+      "road_snap_km": 0.06,
+      "addr": "Deuli, Hingalganj, North 24 Parganas, West Bengal"
+    },
+    {
+      "stop": "Tajpur",
+      "buses": 4,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.81957,
+        87.90518,
+        "high"
+      ],
+      "new": {
+        "lat": 22.821769,
+        "lon": 88.592546,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Barasat",
+      "d_med_km": 5.68,
+      "med_detour_km": 10.32,
+      "road_snap_km": 0.03,
+      "addr": "Tajpur, Habra-II, North 24 Parganas, West Bengal"
+    },
+    {
+      "stop": "Ghosh Pada",
+      "buses": 3,
+      "kind": "corrupted_fixed",
+      "old": [
+        26.58312,
+        89.01132,
+        "medium"
+      ],
+      "new": {
+        "lat": 22.600402,
+        "lon": 88.394453,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Rabindra Bharati University",
+      "d_med_km": 4.08,
+      "med_detour_km": 6.53,
+      "road_snap_km": 0.02,
+      "addr": "Ghoshpara, Patipukur, Belgachia, North 24 Parganas, West Bengal"
+    },
+    {
+      "stop": "Chandpara Bazar",
+      "buses": 3,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.74958,
+        86.96682,
+        "medium"
+      ],
+      "new": {
+        "lat": 22.970824,
+        "lon": 88.78253,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Habra",
+      "d_med_km": 5.52,
+      "med_detour_km": 0.33,
+      "road_snap_km": 0.01,
+      "addr": "Chandpara Bazar"
+    },
+    {
+      "stop": "Belgharia",
+      "buses": 2,
+      "kind": "corrupted_fixed",
+      "old": [
+        25.29384,
+        88.81984,
+        "high"
+      ],
+      "new": {
+        "lat": 22.65814,
+        "lon": 88.38519,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Dunlop",
+      "d_med_km": 1.94,
+      "med_detour_km": 0.21,
+      "road_snap_km": 0.02,
+      "addr": "Belgharia, North 24 Parganas, Bengal"
+    },
+    {
+      "stop": "Birati",
+      "buses": 128,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.661843,
+        "lon": 88.432428,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Airport Gate 3",
+      "d_med_km": 1.29,
+      "med_detour_km": 0.3,
+      "road_snap_km": 0.02,
+      "addr": "Birati, North 24 Parganas, West Bengal"
+    },
+    {
+      "stop": "Haldirams",
+      "buses": 120,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.627933,
+        "lon": 88.433053,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Kaikhali",
+      "d_med_km": 0.61,
+      "med_detour_km": 0.08,
+      "road_snap_km": 0.01,
+      "addr": "Haldirams"
+    },
+    {
+      "stop": "Teghoria",
+      "buses": 100,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.617291,
+        "lon": 88.432399,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Kaikhali",
+      "d_med_km": 0.6,
+      "med_detour_km": 0.0,
+      "road_snap_km": 0.02,
+      "addr": "Teghoria"
+    },
+    {
+      "stop": "Axis Mall",
+      "buses": 56,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.579251,
+        "lon": 88.460323,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Newtown",
+      "d_med_km": 0.77,
+      "med_detour_km": 0.76,
+      "road_snap_km": 0.02,
+      "addr": "Axis Mall"
+    },
+    {
+      "stop": "DLF 1",
+      "buses": 56,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.581384,
+        "lon": 88.450772,
+        "confidence": "high",
+        "score": 92,
+        "source": "nominatim-xverified"
+      },
+      "neighbor": "Newtown",
+      "d_med_km": 0.51,
+      "med_detour_km": 0.03,
+      "road_snap_km": 0.01,
+      "addr": "DLF 1, Street Number 64, Action Area I, New Town, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700163, India"
+    },
+    {
+      "stop": "City Center 2",
+      "buses": 52,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.622044,
+        "lon": 88.449883,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Chinar Park",
+      "d_med_km": 2.42,
+      "med_detour_km": 0.34,
+      "road_snap_km": 0.01,
+      "addr": "City Centre II"
+    },
+    {
+      "stop": "Akanksha",
+      "buses": 52,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.621264,
+        "lon": 88.46875,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Chinar Park",
+      "d_med_km": 2.58,
+      "med_detour_km": 1.7,
+      "road_snap_km": 0.07,
+      "addr": "Akanksha, 10/B, Rajarhat, North 24 Parganas, West Bengal, 700135"
+    },
+    {
+      "stop": "Nawabpur",
+      "buses": 50,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.61603,
+        "lon": 88.473854,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Chinar Park",
+      "d_med_km": 2.45,
+      "med_detour_km": 1.73,
+      "road_snap_km": 0.03,
+      "addr": "Nababpur, Rajarhat, North 24 Parganas, West Bengal"
+    },
+    {
+      "stop": "Mathkal",
+      "buses": 49,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.651989,
+        "lon": 88.402231,
+        "confidence": "high",
+        "score": 92,
+        "source": "nominatim-xverified"
+      },
+      "neighbor": "Durganagar",
+      "d_med_km": 5.16,
+      "med_detour_km": 4.57,
+      "road_snap_km": 0.0,
+      "addr": "Mathkal bus stop, Belghoria Expressway, Belgharia, Baranagar, Greater Kolkata, Barrackpur - II, North 24 Parganas, West Bengal, 700056, India"
+    },
+    {
+      "stop": "SDF",
+      "buses": 41,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.569102,
+        "lon": 88.430699,
+        "confidence": "high",
+        "score": 92,
+        "source": "nominatim-xverified"
+      },
+      "neighbor": "College More",
+      "d_med_km": 0.85,
+      "med_detour_km": 0.97,
+      "road_snap_km": 0.0,
+      "addr": "SDF, Ring Road, GP Block, Sector V, Bidhannagar, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700091, India"
+    },
+    {
+      "stop": "Bengal Chemical",
+      "buses": 39,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.57998,
+        "lon": 88.401385,
+        "confidence": "high",
+        "score": 92,
+        "source": "nominatim-xverified"
+      },
+      "neighbor": "Chingrighata",
+      "d_med_km": 0.76,
+      "med_detour_km": 0.48,
+      "road_snap_km": 0.0,
+      "addr": "Bengal Chemical, Eastern Metropolitan Bypass, Maniktala, Kolkata, Greater Kolkata, Rajarhat, Kolkata, West Bengal, 700048, India"
+    },
+    {
+      "stop": "Habra Station",
+      "buses": 38,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.84202,
+        "lon": 88.65606,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Ashoknagar Station",
+      "d_med_km": 1.4,
+      "med_detour_km": 0.46,
+      "road_snap_km": 0.01,
+      "addr": "Hābra, North 24 Parganas, Bengal"
+    },
+    {
+      "stop": "Birati More",
+      "buses": 37,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.653261,
+        "lon": 88.431086,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Airport Gate 3",
+      "d_med_km": 0.69,
+      "med_detour_km": 0.56,
+      "road_snap_km": 0.02,
+      "addr": "Birati, North 24 Parganas, West Bengal"
+    },
+    {
+      "stop": "Berachampa",
+      "buses": 33,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.693687,
+        "lon": 88.680627,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+nominatim-xverified"
+      },
+      "neighbor": "Gopalpur",
+      "d_med_km": 5.95,
+      "med_detour_km": 8.38,
+      "road_snap_km": 0.01,
+      "addr": "Berachampa Tvs"
+    },
+    {
+      "stop": "Barasat Colony",
+      "buses": 32,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.737526,
+        "lon": 88.470493,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Madhyamgram",
+      "d_med_km": 11.9,
+      "med_detour_km": 1.95,
+      "road_snap_km": 0.11,
+      "addr": "Barasat, Barasat-I, North 24 Parganas, West Bengal"
+    },
+    {
+      "stop": "Madhyamgram Chowrasta",
+      "buses": 29,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.68944,
+        "lon": 88.44594,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Doltala",
+      "d_med_km": 11.79,
+      "med_detour_km": 6.21,
+      "road_snap_km": 0.01,
+      "addr": "Madhyamgram, North 24 Parganas, Bengal"
+    },
+    {
+      "stop": "Aliah University",
+      "buses": 28,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.589179,
+        "lon": 88.484665,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Chinar Park",
+      "d_med_km": 3.2,
+      "med_detour_km": 1.76,
+      "road_snap_km": 0.0,
+      "addr": "Aliah University"
+    },
+    {
+      "stop": "Unitech Gate 2",
+      "buses": 27,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.576897,
+        "lon": 88.483372,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Chinar Park",
+      "d_med_km": 3.87,
+      "med_detour_km": 2.08,
+      "road_snap_km": 0.01,
+      "addr": "Unitech Gate 2"
+    },
+    {
+      "stop": "Bangur",
+      "buses": 25,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.609646,
+        "lon": 88.409605,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Dumdum Park",
+      "d_med_km": 0.61,
+      "med_detour_km": 0.32,
+      "road_snap_km": 0.01,
+      "addr": "Bangur"
+    },
+    {
+      "stop": "Ecospace",
+      "buses": 24,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.585861,
+        "lon": 88.489065,
+        "confidence": "high",
+        "score": 92,
+        "source": "nominatim-xverified"
+      },
+      "neighbor": "Chinar Park",
+      "d_med_km": 3.76,
+      "med_detour_km": 2.52,
+      "road_snap_km": 0.04,
+      "addr": "TCS Ecospace, Ecospace Seating Area Path2, New Town, Greater Kolkata, Rajarhat, North 24 Parganas, West Bengal, 700160, India"
+    },
+    {
+      "stop": "Khosdelpur",
+      "buses": 24,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.81426,
+        "lon": 88.61629,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Ashoknagar Station",
+      "d_med_km": 8.39,
+      "med_detour_km": 6.15,
+      "road_snap_km": 0.01,
+      "addr": "Khasdelpur, North 24 Parganas, Bengal"
+    },
+    {
+      "stop": "HUDCO",
+      "buses": 22,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.586524,
+        "lon": 88.423238,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Ultadanga VIP",
+      "d_med_km": 2.08,
+      "med_detour_km": 2.26,
+      "road_snap_km": 0.04,
+      "addr": "Hudco"
+    },
+    {
+      "stop": "New Barrackpore",
+      "buses": 22,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.68724,
+        "lon": 88.44476,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Doltala",
+      "d_med_km": 9.29,
+      "med_detour_km": 6.14,
+      "road_snap_km": 0.01,
+      "addr": "New Barrackpore"
+    },
+    {
+      "stop": "Apollo Hospital",
+      "buses": 22,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.582302,
+        "lon": 88.460639,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Ultadanga",
+      "d_med_km": 5.51,
+      "med_detour_km": 8.92,
+      "road_snap_km": 0.0,
+      "addr": "Apollo Hospitals"
+    },
+    {
+      "stop": "Barasat Champadali More",
+      "buses": 22,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.737526,
+        "lon": 88.470493,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Sethpukur",
+      "d_med_km": 9.12,
+      "med_detour_km": 7.01,
+      "road_snap_km": 0.11,
+      "addr": "Barasat, Barasat-I, North 24 Parganas, West Bengal"
+    },
+    {
+      "stop": "Kholapota",
+      "buses": 21,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.681698,
+        "lon": 88.810601,
+        "confidence": "high",
+        "score": 92,
+        "source": "nominatim-xverified"
+      },
+      "neighbor": "Basirhat",
+      "d_med_km": 4.99,
+      "med_detour_km": 2.34,
+      "road_snap_km": 0.04,
+      "addr": "Kholapota, Basirhat - II, North 24 Parganas, West Bengal, 743428, India"
+    },
+    {
+      "stop": "Beleghata Building",
+      "buses": 21,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.563269,
+        "lon": 88.407065,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Chingrighata",
+      "d_med_km": 2.36,
+      "med_detour_km": 2.83,
+      "road_snap_km": 0.03,
+      "addr": "Beleghata, Kolkata, West Bengal"
+    },
+    {
+      "stop": "Barrackpore Court",
+      "buses": 18,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.770951,
+        "lon": 88.346644,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Titagarh",
+      "d_med_km": 4.64,
+      "med_detour_km": 4.64,
+      "road_snap_km": 0.04,
+      "addr": "Barrackpore Court"
+    },
+    {
+      "stop": "Byepass Dhaba",
+      "buses": 18,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.552612,
+        "lon": 88.406083,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Chingrighata",
+      "d_med_km": 0.72,
+      "med_detour_km": 0.08,
+      "road_snap_km": 0.01,
+      "addr": "Byepass Dhaba"
+    },
+    {
+      "stop": "Mani Square",
+      "buses": 16,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.579854,
+        "lon": 88.461637,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Saltlake Stadium",
+      "d_med_km": 6.14,
+      "med_detour_km": 9.15,
+      "road_snap_km": 0.03,
+      "addr": "Square"
+    },
+    {
+      "stop": "Lake Town Footbridge",
+      "buses": 16,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.604267,
+        "lon": 88.407007,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Dumdum Park",
+      "d_med_km": 0.33,
+      "med_detour_km": 0.11,
+      "road_snap_km": 0.0,
+      "addr": "Lake Town, Sreebhumi, North 24 Parganas, West Bengal"
+    },
+    {
+      "stop": "Akankha More",
+      "buses": 16,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.6212,
+        "lon": 88.4663,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "ECO Park",
+      "d_med_km": 1.58,
+      "med_detour_km": 1.28,
+      "road_snap_km": 0.02,
+      "addr": "Akankha More"
+    },
+    {
+      "stop": "Malancha",
+      "buses": 15,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.500242,
+        "lon": 88.767235,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Basirhat",
+      "d_med_km": 14.77,
+      "med_detour_km": 8.43,
+      "road_snap_km": 0.06,
+      "addr": "Malancha, Minakhan, North 24 Parganas, West Bengal"
+    },
+    {
+      "stop": "City Center 2 New Town",
+      "buses": 15,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.59062,
+        "lon": 88.476222,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "ECO Park",
+      "d_med_km": 3.33,
+      "med_detour_km": 3.01,
+      "road_snap_km": 0.04,
+      "addr": "New Town, Rajarhat, North 24 Parganas, West Bengal"
+    },
+    {
+      "stop": "Rangapur",
+      "buses": 14,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.75601,
+        "lon": 88.43615,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Nilgunge",
+      "d_med_km": 5.44,
+      "med_detour_km": 1.08,
+      "road_snap_km": 0.05,
+      "addr": "Rangapur, North 24 Parganas, Bengal"
+    },
+    {
+      "stop": "Barbaria",
+      "buses": 14,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.749064,
+        "lon": 88.454247,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Nilgunge",
+      "d_med_km": 4.07,
+      "med_detour_km": 0.58,
+      "road_snap_km": 0.06,
+      "addr": "Barbaria, Barasat-I, North 24 Parganas, West Bengal"
+    },
+    {
+      "stop": "Ashoknagar",
+      "buses": 14,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.825,
+        "lon": 88.6269,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Habra",
+      "d_med_km": 0.44,
+      "med_detour_km": 0.08,
+      "road_snap_km": 0.02,
+      "addr": "Ashoknagar"
+    },
+    {
+      "stop": "Barrackpore Chiria",
+      "buses": 14,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.7522,
+        "lon": 88.3708,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Titagarh",
+      "d_med_km": 1.46,
+      "med_detour_km": 1.46,
+      "road_snap_km": 0.01,
+      "addr": "Barrackpore"
+    },
+    {
+      "stop": "Peerless Hospital",
+      "buses": 14,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.481238,
+        "lon": 88.393553,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Patuli",
+      "d_med_km": 0.17,
+      "med_detour_km": 0.03,
+      "road_snap_km": 0.04,
+      "addr": "Peerless Hospital"
+    },
+    {
+      "stop": "Big Bazaar Baguihati",
+      "buses": 14,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.616736,
+        "lon": 88.432265,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "KAIKHALI",
+      "d_med_km": 0.35,
+      "med_detour_km": 0.03,
+      "road_snap_km": 0.03,
+      "addr": "BIG BAZAAR"
+    },
+    {
+      "stop": "Jagannathpur",
+      "buses": 13,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.745105,
+        "lon": 88.447264,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Nilgunge",
+      "d_med_km": 10.65,
+      "med_detour_km": 0.74,
+      "road_snap_km": 0.07,
+      "addr": "Jagannathpur, Barasat-I, North 24 Parganas, West Bengal"
+    },
+    {
+      "stop": "Acropolis Mall",
+      "buses": 13,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.51502,
+        "lon": 88.393103,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Ruby",
+      "d_med_km": 0.18,
+      "med_detour_km": 0.03,
+      "road_snap_km": 0.02,
+      "addr": "Acropolis Mall"
+    },
+    {
+      "stop": "Techno India",
+      "buses": 12,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.576314,
+        "lon": 88.42879,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Wipro",
+      "d_med_km": 0.21,
+      "med_detour_km": 0.12,
+      "road_snap_km": 0.01,
+      "addr": "Techno India Company"
+    },
+    {
+      "stop": "Biman Bandar",
+      "buses": 12,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.63051,
+        "lon": 88.435748,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Airport Gate 3",
+      "d_med_km": 1.97,
+      "med_detour_km": 3.46,
+      "road_snap_km": 0.05,
+      "addr": "Biman Nagar, Kaikhali, North 24 Parganas, West Bengal"
+    },
+    {
+      "stop": "Mathpukur Dhapa Road",
+      "buses": 12,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.572673,
+        "lon": 88.438401,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Chingrighata",
+      "d_med_km": 3.75,
+      "med_detour_km": 3.53,
+      "road_snap_km": 0.0,
+      "addr": "Dhapa, Rajarhat, North 24 Parganas, West Bengal"
+    },
+    {
+      "stop": "Champadali More",
+      "buses": 11,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.716043,
+        "lon": 88.483086,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Madhyamgram",
+      "d_med_km": 2.29,
+      "med_detour_km": 0.31,
+      "road_snap_km": 0.02,
+      "addr": "Chapadali, Barsat, North 24 Parganas, West Bengal"
+    },
+    {
+      "stop": "R S Software",
+      "buses": 11,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.57677,
+        "lon": 88.434351,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Technopolis",
+      "d_med_km": 0.23,
+      "med_detour_km": 0.1,
+      "road_snap_km": 0.01,
+      "addr": "RS Software"
+    },
+    {
+      "stop": "Paribesh Bhawan",
+      "buses": 11,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.562069,
+        "lon": 88.409257,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Chingrighata",
+      "d_med_km": 1.33,
+      "med_detour_km": 1.49,
+      "road_snap_km": 0.03,
+      "addr": "Paribesh Bhawan"
+    },
+    {
+      "stop": "Bhabla Station",
+      "buses": 10,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.654514,
+        "lon": 88.855102,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Basirhat",
+      "d_med_km": 2.91,
+      "med_detour_km": 1.53,
+      "road_snap_km": 0.04,
+      "addr": "Bhyabla, Jirakpur, North 24 Parganas, West Bengal"
+    },
+    {
+      "stop": "Bhebia Chowrasta",
+      "buses": 10,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.55209,
+        "lon": 88.823,
+        "confidence": "medium",
+        "score": 80,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Pifa Bazar",
+      "d_med_km": 24.73,
+      "med_detour_km": 4.99,
+      "road_snap_km": 0.05,
+      "addr": "Bhebia, North 24 Parganas, Bengal"
+    },
+    {
+      "stop": "Trimohini",
+      "buses": 10,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.629986,
+        "lon": 88.743962,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Basirhat",
+      "d_med_km": 7.99,
+      "med_detour_km": 1.89,
+      "road_snap_km": 0.01,
+      "addr": "Trimohini, Basirhat-II, North 24 Parganas, West Bengal"
+    },
+    {
+      "stop": "Bikash Bhawan",
+      "buses": 10,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.590403,
+        "lon": 88.416927,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Karunamoyee",
+      "d_med_km": 1.33,
+      "med_detour_km": 0.64,
+      "road_snap_km": 0.01,
+      "addr": "Bikash Bhawan"
+    },
+    {
+      "stop": "Awalsiddhi",
+      "buses": 10,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.856208,
+        "lon": 88.529906,
+        "confidence": "high",
+        "score": 92,
+        "source": "nominatim-xverified"
+      },
+      "neighbor": "Jaguli",
+      "d_med_km": 2.67,
+      "med_detour_km": 0.02,
+      "road_snap_km": 0.06,
+      "addr": "Awalsiddhi, Amdanga, North 24 Parganas, West Bengal, 743221, India"
+    },
+    {
+      "stop": "Barasat Dakbunglow",
+      "buses": 10,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.72154,
+        "lon": 88.48198,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Barasat Chapadali",
+      "d_med_km": 14.12,
+      "med_detour_km": 0.0,
+      "road_snap_km": 0.02,
+      "addr": "Bārāsat, North 24 Parganas, Bengal"
+    },
+    {
+      "stop": "Eco Park Gate No 2",
+      "buses": 10,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.607251,
+        "lon": 88.468171,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "ECO Park",
+      "d_med_km": 0.67,
+      "med_detour_km": 0.62,
+      "road_snap_km": 0.0,
+      "addr": "Eco Park Gate 3"
+    },
+    {
+      "stop": "Chaital Ghat",
+      "buses": 9,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.51519,
+        "lon": 88.77576,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Nimchi Bazar",
+      "d_med_km": 15.65,
+      "med_detour_km": 3.84,
+      "road_snap_km": 0.04,
+      "addr": "Chaital, North 24 Parganas, Bengal"
+    },
+    {
+      "stop": "Chowbaga",
+      "buses": 9,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.517667,
+        "lon": 88.415187,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Bantala Bazar",
+      "d_med_km": 2.9,
+      "med_detour_km": 5.02,
+      "road_snap_km": 0.0,
+      "addr": "Chowbaga Road, Mundapara, Sonarpur, South 24 Parganas, West Bengal, 700100"
+    },
+    {
+      "stop": "Leather Complex",
+      "buses": 9,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.507952,
+        "lon": 88.523935,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Bantala Bazar",
+      "d_med_km": 7.76,
+      "med_detour_km": 4.44,
+      "road_snap_km": 0.01,
+      "addr": "Leather Complex"
+    },
+    {
+      "stop": "Philips",
+      "buses": 9,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.572448,
+        "lon": 88.432709,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Technopolis",
+      "d_med_km": 0.7,
+      "med_detour_km": 0.67,
+      "road_snap_km": 0.01,
+      "addr": "PHILIPS"
+    },
+    {
+      "stop": "Tollygunge Metro",
+      "buses": 9,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.506757,
+        "lon": 88.342615,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Rabindra Sarovar",
+      "d_med_km": 2.47,
+      "med_detour_km": 2.47,
+      "road_snap_km": 0.0,
+      "addr": "Tollygunge Road, Tollygunge, Rabindra Sarovar, Kolkata, West Bengal, 700033"
+    },
+    {
+      "stop": "Colony More",
+      "buses": 9,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.618913,
+        "lon": 88.417873,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Hela Battala More",
+      "d_med_km": 5.42,
+      "med_detour_km": 2.81,
+      "road_snap_km": 0.0,
+      "addr": "Colony Road, South Dum Dum, Dum Dum, North 24 Parganas, West Bengal, 700028"
+    },
+    {
+      "stop": "Hudco Police Quarter",
+      "buses": 9,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.60461,
+        "lon": 88.4051,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Saltlake Gate",
+      "d_med_km": 2.46,
+      "med_detour_km": 2.74,
+      "road_snap_km": 0.02,
+      "addr": "Police Quarter, Lake Town, Rajarhat, North 24 Parganas, West Bengal, 700055"
+    }
+  ],
+  "rejected": [
+    {
+      "stop": "45 Bus Stand",
+      "buses": 13,
+      "kind": "corrupted",
+      "neighbor": "Patuli"
+    },
+    {
+      "stop": "Kasba PS",
+      "buses": 13,
+      "kind": "corrupted",
+      "neighbor": "Bosepukur"
+    },
+    {
+      "stop": "M.G. Road",
+      "buses": 13,
+      "kind": "corrupted",
+      "neighbor": "Satyanarayan Park"
+    },
+    {
+      "stop": "Bakkhali",
+      "buses": 12,
+      "kind": "corrupted",
+      "neighbor": "Kakdwip Bus Stand"
+    },
+    {
+      "stop": "LalBazar",
+      "buses": 9,
+      "kind": "corrupted",
+      "neighbor": "Girish Park"
+    },
+    {
+      "stop": "Nahata",
+      "buses": 8,
+      "kind": "corrupted",
+      "neighbor": "Gopalnagar"
+    },
+    {
+      "stop": "Machhlandapur",
+      "buses": 6,
+      "kind": "corrupted",
+      "neighbor": "Magra Bazar"
+    },
+    {
+      "stop": "Chandpara",
+      "buses": 5,
+      "kind": "corrupted",
+      "neighbor": "Gaighata"
+    },
+    {
+      "stop": "Baman Danga",
+      "buses": 5,
+      "kind": "corrupted",
+      "neighbor": "Rajchandrapur"
+    },
+    {
+      "stop": "Metekhali",
+      "buses": 4,
+      "kind": "corrupted",
+      "neighbor": "Kharampur"
+    },
+    {
+      "stop": "Katlamari",
+      "buses": 4,
+      "kind": "corrupted",
+      "neighbor": "Bongaon"
+    },
+    {
+      "stop": "Paglarhat",
+      "buses": 4,
+      "kind": "corrupted",
+      "neighbor": "Kantatala"
+    },
+    {
+      "stop": "Naihati Station",
+      "buses": 4,
+      "kind": "corrupted",
+      "neighbor": "Banstala"
+    },
+    {
+      "stop": "Banstala",
+      "buses": 4,
+      "kind": "corrupted",
+      "neighbor": "Barasat"
+    },
+    {
+      "stop": "Raja Danga",
+      "buses": 4,
+      "kind": "corrupted",
+      "neighbor": "Rajdanga"
+    },
+    {
+      "stop": "Paglahat",
+      "buses": 3,
+      "kind": "corrupted",
+      "neighbor": "Karaidanga"
+    },
+    {
+      "stop": "P G Main Gate",
+      "buses": 3,
+      "kind": "corrupted",
+      "neighbor": "PTS Race Course"
+    },
+    {
+      "stop": "Raj Ballabh Park",
+      "buses": 3,
+      "kind": "corrupted",
+      "neighbor": "Shyam Bazar 5 Point"
+    },
+    {
+      "stop": "Rathtala More",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Kamarhati"
+    },
+    {
+      "stop": "Chandpur",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Lauhati"
+    },
+    {
+      "stop": "Dhanpota",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Shyamnagar"
+    },
+    {
+      "stop": "Shankarpur",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Barasat"
+    },
+    {
+      "stop": "Tetultala",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Mahamayatala"
+    },
+    {
+      "stop": "Harishpur",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Hazra"
+    },
+    {
+      "stop": "Ballyhalt",
+      "buses": 76,
+      "kind": "missing",
+      "neighbor": "Dakshineswar"
+    },
+    {
+      "stop": "Ecopark",
+      "buses": 62,
+      "kind": "missing",
+      "neighbor": "Chinar Park"
+    },
+    {
+      "stop": "VIP Bazar",
+      "buses": 41,
+      "kind": "missing",
+      "neighbor": "Uttar Panchannagram"
+    },
+    {
+      "stop": "Mathpukur",
+      "buses": 40,
+      "kind": "missing",
+      "neighbor": "Chingrighata"
+    },
+    {
+      "stop": "Haj House",
+      "buses": 40,
+      "kind": "missing",
+      "neighbor": "KAIKHALI"
+    },
+    {
+      "stop": "Bamangachi",
+      "buses": 36,
+      "kind": "missing",
+      "neighbor": "Barasat Chapadali"
+    },
+    {
+      "stop": "Rajballavpara",
+      "buses": 29,
+      "kind": "missing",
+      "neighbor": "Shyambazar"
+    },
+    {
+      "stop": "Barrackpore Station",
+      "buses": 26,
+      "kind": "missing",
+      "neighbor": "Titagarh"
+    },
+    {
+      "stop": "Deganga",
+      "buses": 26,
+      "kind": "missing",
+      "neighbor": "Gopalpur"
+    },
+    {
+      "stop": "PTS",
+      "buses": 25,
+      "kind": "missing",
+      "neighbor": "Rabindra Sadan"
+    },
+    {
+      "stop": "DLF 2",
+      "buses": 24,
+      "kind": "missing",
+      "neighbor": "Chinar Park"
+    },
+    {
+      "stop": "Guma Chowmatha",
+      "buses": 24,
+      "kind": "missing",
+      "neighbor": "Ashoknagar Station"
+    },
+    {
+      "stop": "Bira Chowmatha",
+      "buses": 24,
+      "kind": "missing",
+      "neighbor": "Ashoknagar Station"
+    },
+    {
+      "stop": "Debpukur",
+      "buses": 23,
+      "kind": "missing",
+      "neighbor": "Chapuria"
+    },
+    {
+      "stop": "Duak Bunglow More",
+      "buses": 23,
+      "kind": "missing",
+      "neighbor": "Rathtala"
+    },
+    {
+      "stop": "Kadambagachi",
+      "buses": 22,
+      "kind": "missing",
+      "reason": "weak verify dmed=23.9 mdet=21.2 road=0.011745649529999999"
+    },
+    {
+      "stop": "Topsia",
+      "buses": 21,
+      "kind": "missing",
+      "neighbor": "Science City"
+    },
+    {
+      "stop": "Mathrangi",
+      "buses": 20,
+      "kind": "missing",
+      "neighbor": "Chapuria"
+    },
+    {
+      "stop": "Jora Mandir Baguihati",
+      "buses": 17,
+      "kind": "missing",
+      "neighbor": "KAIKHALI"
+    },
+    {
+      "stop": "Chiria More",
+      "buses": 16,
+      "kind": "missing",
+      "neighbor": "Shyambazar"
+    },
+    {
+      "stop": "Babughat",
+      "buses": 16,
+      "kind": "missing",
+      "neighbor": "Esplanade"
+    },
+    {
+      "stop": "Hasnabad",
+      "buses": 16,
+      "kind": "missing",
+      "neighbor": "Basirhat"
+    },
+    {
+      "stop": "Ruby Hospital",
+      "buses": 16,
+      "kind": "missing",
+      "neighbor": "Tagore Park"
+    },
+    {
+      "stop": "Kokapur",
+      "buses": 15,
+      "kind": "missing",
+      "neighbor": "Nilgunge"
+    },
+    {
+      "stop": "Swarupnagar",
+      "buses": 15,
+      "kind": "missing",
+      "neighbor": "Gopalpur"
+    },
+    {
+      "stop": "Hiland Park",
+      "buses": 14,
+      "kind": "missing",
+      "neighbor": "Ajaynagar"
+    },
+    {
+      "stop": "Vivekanand Yuvabharati Stadium",
+      "buses": 13,
+      "kind": "missing",
+      "neighbor": "Chingrighata"
+    },
+    {
+      "stop": "B.T College",
+      "buses": 11,
+      "kind": "missing",
+      "neighbor": "Madhyamgram"
+    },
+    {
+      "stop": "Chowrangee",
+      "buses": 11,
+      "kind": "missing",
+      "neighbor": "Dunlop"
+    },
+    {
+      "stop": "Airport Gate 2.5",
+      "buses": 10,
+      "kind": "missing",
+      "neighbor": "Airport Gate 3"
+    },
+    {
+      "stop": "Bamanpukur",
+      "buses": 9,
+      "kind": "missing",
+      "neighbor": "Ghoshpur"
+    },
+    {
+      "stop": "Minto Park",
+      "buses": 9,
+      "kind": "missing",
+      "neighbor": "Beck Bagan"
+    },
+    {
+      "stop": "Shilpara",
+      "buses": 9,
+      "kind": "missing",
+      "neighbor": "Thakurpukur"
+    },
+    {
+      "stop": "Titumir",
+      "buses": 9,
+      "kind": "missing",
+      "neighbor": "ECO Park"
+    },
+    {
+      "stop": "Taki Chowrangee",
+      "buses": 8,
+      "kind": "missing",
+      "neighbor": "Basirhat"
+    }
+  ]
+}

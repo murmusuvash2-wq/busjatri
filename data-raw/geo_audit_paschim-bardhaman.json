@@ -1,0 +1,480 @@
+{
+  "district": "Paschim Bardhaman",
+  "buses": 830,
+  "verified_count": 8,
+  "rejected_count": 46,
+  "homonyms": [
+    {
+      "stop": "Howrah",
+      "buses": 2,
+      "good_rate": 1.0,
+      "bad_rate": 0.0,
+      "kept": [
+        22.57688,
+        88.31857
+      ]
+    },
+    {
+      "stop": "Balurghat",
+      "buses": 2,
+      "good_rate": 1.0,
+      "bad_rate": 0.0,
+      "kept": [
+        25.2216,
+        88.7644
+      ]
+    },
+    {
+      "stop": "Chanchal",
+      "buses": 2,
+      "good_rate": 1.0,
+      "bad_rate": 0.0,
+      "kept": [
+        25.3891,
+        87.9942
+      ]
+    },
+    {
+      "stop": "Kasba",
+      "buses": 2,
+      "good_rate": 1.0,
+      "bad_rate": 0.0,
+      "kept": [
+        22.516,
+        88.387
+      ]
+    }
+  ],
+  "verified": [
+    {
+      "stop": "Mukundapur",
+      "buses": 2,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.84166,
+        88.43797,
+        "high"
+      ],
+      "new": {
+        "lat": 23.642856,
+        "lon": 87.207292,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Ukhradihi",
+      "d_med_km": 18.3,
+      "med_detour_km": 0.6,
+      "road_snap_km": 0.16,
+      "addr": "Mukundapur, Andal, Paschim Bardhaman, West Bengal"
+    },
+    {
+      "stop": "Haripur",
+      "buses": 2,
+      "kind": "corrupted_fixed",
+      "old": [
+        26.36696,
+        89.36628,
+        "high"
+      ],
+      "new": {
+        "lat": 23.677401,
+        "lon": 87.195,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Raniganj",
+      "d_med_km": 3.47,
+      "med_detour_km": 0.11,
+      "road_snap_km": 0.01,
+      "addr": "Haripur, Paschim Bardhaman, West Bengal"
+    },
+    {
+      "stop": "Tarulia",
+      "buses": 10,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.742162,
+        "lon": 87.422606,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Hetampur",
+      "d_med_km": 3.76,
+      "med_detour_km": 0.72,
+      "road_snap_km": 0.03,
+      "addr": "Tarulia, Birbhum, West Bengal"
+    },
+    {
+      "stop": "City Centre",
+      "buses": 9,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.532041,
+        "lon": 87.29649,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Benachity",
+      "d_med_km": 1.87,
+      "med_detour_km": 0.16,
+      "road_snap_km": 0.01,
+      "addr": "City Centre, Faridpur-Durgapur, Paschim Bardhaman, West Bengal"
+    },
+    {
+      "stop": "Ukhra",
+      "buses": 4,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.65369,
+        "lon": 87.23254,
+        "confidence": "high",
+        "score": 92,
+        "source": "geonames-xverified"
+      },
+      "neighbor": "Andal",
+      "d_med_km": 9.6,
+      "med_detour_km": 9.6,
+      "road_snap_km": 0.13,
+      "addr": "Ukhra"
+    },
+    {
+      "stop": "Nituria",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.63333,
+        "lon": 86.81667,
+        "confidence": "high",
+        "score": 92,
+        "source": "geonames-xverified"
+      },
+      "neighbor": "Raghunathpur",
+      "d_med_km": 3.59,
+      "med_detour_km": 0.91,
+      "road_snap_km": 0.3,
+      "addr": "Nituria"
+    },
+    {
+      "stop": "Jorhira",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.428271,
+        "lon": 86.890077,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Manihara",
+      "d_med_km": 2.81,
+      "med_detour_km": 1.81,
+      "road_snap_km": 0.0,
+      "addr": "Jorhira, Chhatna, Bankura, West Bengal"
+    },
+    {
+      "stop": "Shaltora",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.504933,
+        "lon": 87.101634,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Dhaban",
+      "d_med_km": 9.7,
+      "med_detour_km": 2.12,
+      "road_snap_km": 0.05,
+      "addr": "Shaltora, Mejhia, Bankura, West Bengal"
+    }
+  ],
+  "rejected": [
+    {
+      "stop": "Kalipahari More",
+      "buses": 44,
+      "kind": "corrupted",
+      "neighbor": "Raniganj"
+    },
+    {
+      "stop": "Neamatpur",
+      "buses": 20,
+      "kind": "corrupted",
+      "neighbor": "Asansol"
+    },
+    {
+      "stop": "Sarbori More",
+      "buses": 14,
+      "kind": "corrupted",
+      "neighbor": "Dishergarh"
+    },
+    {
+      "stop": "Nandanpur",
+      "buses": 14,
+      "kind": "corrupted",
+      "neighbor": "Mejia"
+    },
+    {
+      "stop": "Darjeeling More",
+      "buses": 11,
+      "kind": "corrupted",
+      "neighbor": "Panagarh"
+    },
+    {
+      "stop": "Aurangabad Bihar",
+      "buses": 8,
+      "kind": "corrupted",
+      "neighbor": "Asansol"
+    },
+    {
+      "stop": "Sasaram",
+      "buses": 8,
+      "kind": "corrupted",
+      "neighbor": "Asansol"
+    },
+    {
+      "stop": "Dobhi",
+      "buses": 8,
+      "kind": "corrupted",
+      "neighbor": "Asansol"
+    },
+    {
+      "stop": "Delhi",
+      "buses": 8,
+      "kind": "corrupted",
+      "neighbor": "Asansol"
+    },
+    {
+      "stop": "Fatehpur",
+      "buses": 6,
+      "kind": "corrupted",
+      "neighbor": "Durgapur"
+    },
+    {
+      "stop": "Joydeb More",
+      "buses": 6,
+      "kind": "corrupted",
+      "neighbor": "Illambazar"
+    },
+    {
+      "stop": "Agra",
+      "buses": 4,
+      "kind": "corrupted",
+      "neighbor": "Durgapur"
+    },
+    {
+      "stop": "Mathura",
+      "buses": 4,
+      "kind": "corrupted",
+      "neighbor": "Durgapur"
+    },
+    {
+      "stop": "Joydeb",
+      "buses": 3,
+      "kind": "corrupted",
+      "neighbor": "Durgapur (Muchipara)"
+    },
+    {
+      "stop": "Rangamati",
+      "buses": 3,
+      "kind": "corrupted",
+      "neighbor": "Talajuri"
+    },
+    {
+      "stop": "Chandrapur Bus Stand",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Patharchapuri"
+    },
+    {
+      "stop": "Dvc",
+      "buses": 68,
+      "kind": "missing",
+      "neighbor": "Durgapur City Center"
+    },
+    {
+      "stop": "Raniganj Punjabi",
+      "buses": 39,
+      "kind": "missing",
+      "neighbor": "Andal"
+    },
+    {
+      "stop": "Piyariganj",
+      "buses": 24,
+      "kind": "missing",
+      "neighbor": "Panagarh"
+    },
+    {
+      "stop": "Desuria",
+      "buses": 20,
+      "kind": "missing",
+      "neighbor": "Gangajalghati"
+    },
+    {
+      "stop": "11 Mile",
+      "buses": 14,
+      "kind": "missing",
+      "neighbor": "Panagarh"
+    },
+    {
+      "stop": "Chandrachur Bypass",
+      "buses": 9,
+      "kind": "missing",
+      "neighbor": "Asansol"
+    },
+    {
+      "stop": "Nirsa",
+      "buses": 8,
+      "kind": "missing",
+      "neighbor": "Asansol"
+    },
+    {
+      "stop": "Varanasi",
+      "buses": 8,
+      "kind": "missing",
+      "neighbor": "Asansol"
+    },
+    {
+      "stop": "Prayagraj",
+      "buses": 8,
+      "kind": "missing",
+      "neighbor": "Asansol"
+    },
+    {
+      "stop": "Barhi",
+      "buses": 8,
+      "kind": "missing",
+      "neighbor": "Asansol"
+    },
+    {
+      "stop": "Dubrajpur Power House",
+      "buses": 7,
+      "kind": "missing",
+      "neighbor": "Hetampur"
+    },
+    {
+      "stop": "Panjabi More",
+      "buses": 6,
+      "kind": "missing",
+      "neighbor": "Bhiringi More"
+    },
+    {
+      "stop": "DVC More",
+      "buses": 6,
+      "kind": "missing",
+      "neighbor": "Muchipara"
+    },
+    {
+      "stop": "Babughat",
+      "buses": 6,
+      "kind": "missing",
+      "neighbor": "Durgapur"
+    },
+    {
+      "stop": "Biringi",
+      "buses": 5,
+      "kind": "missing",
+      "neighbor": "Andal"
+    },
+    {
+      "stop": "Jubilee",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Salanpur"
+    },
+    {
+      "stop": "Neyamatpur",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Kulti"
+    },
+    {
+      "stop": "G Ghati",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Dhaban"
+    },
+    {
+      "stop": "Etawah",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Durgapur"
+    },
+    {
+      "stop": "Sarbari More",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Raghunathpur"
+    },
+    {
+      "stop": "Khejurhati",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Galsi"
+    },
+    {
+      "stop": "Jamtara",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Fatehpur"
+    },
+    {
+      "stop": "Khayrasole",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Babuijore"
+    },
+    {
+      "stop": "Bonvila",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Illambazar"
+    },
+    {
+      "stop": "C.T. Centre",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Muchipara"
+    },
+    {
+      "stop": "Biringi More",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Durgapur (City Center)"
+    },
+    {
+      "stop": "Niyamatpur",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Kulti More"
+    },
+    {
+      "stop": "Parbelia",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Raghunathpur"
+    },
+    {
+      "stop": "Kusthal",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Dhaban"
+    },
+    {
+      "stop": "Niamatpur",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Raghunathpur"
+    }
+  ]
+}

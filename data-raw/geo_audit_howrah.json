@@ -1,0 +1,2200 @@
+{
+  "district": "Howrah",
+  "buses": 924,
+  "verified_count": 79,
+  "rejected_count": 69,
+  "homonyms": [
+    {
+      "stop": "Champadanga",
+      "buses": 46,
+      "good_rate": 0.35,
+      "bad_rate": 0.6,
+      "kept": [
+        22.83771,
+        87.97575
+      ]
+    },
+    {
+      "stop": "Sultannagar",
+      "buses": 35,
+      "good_rate": 0.33,
+      "bad_rate": 0.67,
+      "kept": [
+        22.55757,
+        87.72504
+      ]
+    },
+    {
+      "stop": "Barabazar",
+      "buses": 31,
+      "good_rate": 0.08,
+      "bad_rate": 0.9,
+      "kept": [
+        23.0279,
+        86.36069
+      ]
+    },
+    {
+      "stop": "THAKURPUKUR",
+      "buses": 22,
+      "good_rate": 0.4,
+      "bad_rate": 0.6,
+      "kept": [
+        22.467,
+        88.305
+      ]
+    },
+    {
+      "stop": "Shyampur",
+      "buses": 20,
+      "good_rate": 0.45,
+      "bad_rate": 0.55,
+      "kept": [
+        22.34363,
+        88.00087
+      ]
+    },
+    {
+      "stop": "Jangipara",
+      "buses": 16,
+      "good_rate": 0.67,
+      "bad_rate": 0.33,
+      "kept": [
+        22.76912,
+        88.0523
+      ]
+    },
+    {
+      "stop": "Mukundapur",
+      "buses": 15,
+      "good_rate": 0.05,
+      "bad_rate": 0.95,
+      "kept": [
+        23.64286,
+        87.20729
+      ]
+    },
+    {
+      "stop": "Jagatballavpur",
+      "buses": 14,
+      "good_rate": 0.29,
+      "bad_rate": 0.71,
+      "kept": [
+        22.45043,
+        88.13249
+      ]
+    },
+    {
+      "stop": "Central Avenue",
+      "buses": 12,
+      "good_rate": 0.2,
+      "bad_rate": 0.8,
+      "kept": [
+        22.97425,
+        88.43475
+      ]
+    },
+    {
+      "stop": "Sodepur",
+      "buses": 11,
+      "good_rate": 0.71,
+      "bad_rate": 0.29,
+      "kept": [
+        22.69718,
+        88.38056
+      ]
+    },
+    {
+      "stop": "Fairlie",
+      "buses": 8,
+      "good_rate": 0.8,
+      "bad_rate": 0.2,
+      "kept": [
+        22.57563,
+        88.34673
+      ]
+    },
+    {
+      "stop": "Padmapukur",
+      "buses": 7,
+      "good_rate": 0.67,
+      "bad_rate": 0.33,
+      "kept": [
+        22.5637,
+        88.30075
+      ]
+    },
+    {
+      "stop": "Shyamnagar",
+      "buses": 6,
+      "good_rate": 0.67,
+      "bad_rate": 0.33,
+      "kept": [
+        22.83333,
+        88.36667
+      ]
+    },
+    {
+      "stop": "Sitapur",
+      "buses": 6,
+      "good_rate": 0.33,
+      "bad_rate": 0.67,
+      "kept": [
+        22.39352,
+        88.02876
+      ]
+    },
+    {
+      "stop": "BT Road",
+      "buses": 4,
+      "good_rate": 0.67,
+      "bad_rate": 0.33,
+      "kept": [
+        22.70841,
+        88.37373
+      ]
+    },
+    {
+      "stop": "Hanskhali",
+      "buses": 4,
+      "good_rate": 0.25,
+      "bad_rate": 0.75,
+      "kept": [
+        23.35666,
+        88.60961
+      ]
+    },
+    {
+      "stop": "Kazipara More",
+      "buses": 4,
+      "good_rate": 0.5,
+      "bad_rate": 0.5,
+      "kept": [
+        22.72265,
+        88.50837
+      ]
+    },
+    {
+      "stop": "Gangarampur",
+      "buses": 3,
+      "good_rate": 0.92,
+      "bad_rate": 0.04,
+      "kept": [
+        25.4,
+        88.52
+      ]
+    },
+    {
+      "stop": "City Centre",
+      "buses": 3,
+      "good_rate": 0.4,
+      "bad_rate": 0.6,
+      "kept": [
+        23.53204,
+        87.29649
+      ]
+    },
+    {
+      "stop": "Jamtoria",
+      "buses": 2,
+      "good_rate": 1.0,
+      "bad_rate": 0.0,
+      "kept": [
+        22.90364,
+        86.63883
+      ]
+    }
+  ],
+  "verified": [
+    {
+      "stop": "Kona Express More",
+      "buses": 122,
+      "kind": "corrupted_fixed",
+      "old": [
+        25.43034,
+        85.85676,
+        "medium"
+      ],
+      "new": {
+        "lat": 22.589072,
+        "lon": 88.268547,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Dhulagarh",
+      "d_med_km": 3.42,
+      "med_detour_km": 0.14,
+      "road_snap_km": 0.0,
+      "addr": "Kona Expressway, Santra Gachi, Bally Jagachha, Howrah, West Bengal, 711403"
+    },
+    {
+      "stop": "Nibra",
+      "buses": 61,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.69913,
+        87.01776,
+        "high"
+      ],
+      "new": {
+        "lat": 22.606676,
+        "lon": 88.259186,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Ankurhati",
+      "d_med_km": 1.51,
+      "med_detour_km": 2.84,
+      "road_snap_km": 0.0,
+      "addr": "Nibra Flyover, Ankurhati, Domjur, Howrah, West Bengal, 711409"
+    },
+    {
+      "stop": "Nutangram",
+      "buses": 27,
+      "kind": "corrupted_fixed",
+      "old": [
+        23.39638,
+        88.66551,
+        "high"
+      ],
+      "new": {
+        "lat": 22.734086,
+        "lon": 88.336176,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Pirtala",
+      "d_med_km": 18.86,
+      "med_detour_km": 4.38,
+      "road_snap_km": 0.01,
+      "addr": "Nutan Gram, Rishra, Hooghly, West Bengal"
+    },
+    {
+      "stop": "Rathtala",
+      "buses": 21,
+      "kind": "corrupted_fixed",
+      "old": [
+        25.23182,
+        88.77385,
+        "high"
+      ],
+      "new": {
+        "lat": 22.602935,
+        "lon": 88.329055,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Dunlop",
+      "d_med_km": 8.21,
+      "med_detour_km": 14.3,
+      "road_snap_km": 0.01,
+      "addr": "Rath Tala, Das Nagar, Howrah, West Bengal"
+    },
+    {
+      "stop": "Gadiara",
+      "buses": 18,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.79816,
+        88.28047,
+        "high"
+      ],
+      "new": {
+        "lat": 22.221681,
+        "lon": 88.045431,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Shyampur",
+      "d_med_km": 14.31,
+      "med_detour_km": 14.31,
+      "road_snap_km": 0.08,
+      "addr": "Gadiara, Shyampur-I, Howrah, West Bengal"
+    },
+    {
+      "stop": "Khalisani",
+      "buses": 15,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.87438,
+        88.35283,
+        "high"
+      ],
+      "new": {
+        "lat": 22.505789,
+        "lon": 88.127585,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Nimdighi",
+      "d_med_km": 2.36,
+      "med_detour_km": 0.0,
+      "road_snap_km": 0.2,
+      "addr": "Khalisani, Howrah, West Bengal"
+    },
+    {
+      "stop": "Rajapur",
+      "buses": 13,
+      "kind": "corrupted_fixed",
+      "old": [
+        25.30193,
+        88.74891,
+        "high"
+      ],
+      "new": {
+        "lat": 22.645369,
+        "lon": 88.197784,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Domjur",
+      "d_med_km": 1.24,
+      "med_detour_km": 2.6,
+      "road_snap_km": 0.04,
+      "addr": "Rajapur, Howrah, West Bengal"
+    },
+    {
+      "stop": "RB Avenue",
+      "buses": 10,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.82937,
+        88.34371,
+        "high"
+      ],
+      "new": {
+        "lat": 22.516859,
+        "lon": 88.343606,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Kalighat",
+      "d_med_km": 0.29,
+      "med_detour_km": 0.04,
+      "road_snap_km": 0.0,
+      "addr": "R B Avenue, Kalighat, Kolkata, West Bengal, 700026"
+    },
+    {
+      "stop": "BEHALA",
+      "buses": 8,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.90633,
+        87.85661,
+        "medium"
+      ],
+      "new": {
+        "lat": 22.50147,
+        "lon": 88.27884,
+        "confidence": "high",
+        "score": 92,
+        "source": "geonames-xverified"
+      },
+      "neighbor": "Taratala Xing",
+      "d_med_km": 3.41,
+      "med_detour_km": 5.09,
+      "road_snap_km": 0.05,
+      "addr": "Behāla"
+    },
+    {
+      "stop": "Baranagar",
+      "buses": 8,
+      "kind": "corrupted_fixed",
+      "old": [
+        24.90367,
+        88.07325,
+        "high"
+      ],
+      "new": {
+        "lat": 22.64132,
+        "lon": 88.37727,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Dunlop",
+      "d_med_km": 3.82,
+      "med_detour_km": 1.4,
+      "road_snap_km": 0.0,
+      "addr": "Baranagar, North 24 Parganas, Bengal"
+    },
+    {
+      "stop": "Kharuberia",
+      "buses": 8,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.4042,
+        88.29158,
+        "medium"
+      ],
+      "new": {
+        "lat": 22.330264,
+        "lon": 88.015225,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Shyampur",
+      "d_med_km": 2.84,
+      "med_detour_km": 0.88,
+      "road_snap_km": 0.67,
+      "addr": "Kharubere, Shyampur-II, Howrah, West Bengal"
+    },
+    {
+      "stop": "Joka",
+      "buses": 7,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.4873,
+        87.96701,
+        "high"
+      ],
+      "new": {
+        "lat": 22.4531,
+        "lon": 88.30227,
+        "confidence": "high",
+        "score": 92,
+        "source": "geonames-xverified"
+      },
+      "neighbor": "Amtala",
+      "d_med_km": 2.12,
+      "med_detour_km": 0.11,
+      "road_snap_km": 0.01,
+      "addr": "Joka"
+    },
+    {
+      "stop": "Khidirpur",
+      "buses": 7,
+      "kind": "corrupted_fixed",
+      "old": [
+        25.2075,
+        88.75514,
+        "high"
+      ],
+      "new": {
+        "lat": 22.541893,
+        "lon": 88.319194,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Esplanade",
+      "d_med_km": 0.76,
+      "med_detour_km": 1.34,
+      "road_snap_km": 0.03,
+      "addr": "Khidirpur, Kolkata, West Bengal"
+    },
+    {
+      "stop": "Mahatma Gandhi Road",
+      "buses": 7,
+      "kind": "corrupted_fixed",
+      "old": [
+        27.02027,
+        88.25539,
+        "high"
+      ],
+      "new": {
+        "lat": 22.585757,
+        "lon": 88.339271,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "GIRISH PARK",
+      "d_med_km": 3.84,
+      "med_detour_km": 3.97,
+      "road_snap_km": 0.0,
+      "addr": "Mahatma Gandhi Road, Mali Panchghara, Bally Jagachha, Howrah, West Bengal, 711101"
+    },
+    {
+      "stop": "Bantul",
+      "buses": 6,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.5239,
+        88.43831,
+        "medium"
+      ],
+      "new": {
+        "lat": 22.4341,
+        "lon": 87.976881,
+        "confidence": "medium",
+        "score": 80,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Khalore",
+      "d_med_km": 27.58,
+      "med_detour_km": 0.01,
+      "road_snap_km": 0.1,
+      "addr": "Batul, Howrah, West Bengal"
+    },
+    {
+      "stop": "Deorah",
+      "buses": 6,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.93503,
+        88.01705,
+        "medium"
+      ],
+      "new": {
+        "lat": 22.371978,
+        "lon": 87.971107,
+        "confidence": "medium",
+        "score": 80,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Bantul",
+      "d_med_km": 24.53,
+      "med_detour_km": 1.18,
+      "road_snap_km": 0.32,
+      "addr": "Deora, Shyampur-II, Howrah, West Bengal"
+    },
+    {
+      "stop": "Belgharia Station",
+      "buses": 6,
+      "kind": "corrupted_fixed",
+      "old": [
+        25.29384,
+        88.81984,
+        "medium"
+      ],
+      "new": {
+        "lat": 22.651617,
+        "lon": 88.347776,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Dunlop",
+      "d_med_km": 3.03,
+      "med_detour_km": 3.03,
+      "road_snap_km": 0.0,
+      "addr": "Belgharia Expressway, Bally, Bally Jagachha, Howrah, West Bengal, 711201"
+    },
+    {
+      "stop": "Jangalpur",
+      "buses": 6,
+      "kind": "corrupted_fixed",
+      "old": [
+        25.25461,
+        88.80682,
+        "high"
+      ],
+      "new": {
+        "lat": 22.608196,
+        "lon": 88.215776,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Dhulagori",
+      "d_med_km": 1.97,
+      "med_detour_km": 0.87,
+      "road_snap_km": 0.2,
+      "addr": "Jangalpur, Domjur, Howrah, West Bengal"
+    },
+    {
+      "stop": "Baranagar Bazar",
+      "buses": 5,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.3815,
+        87.74365,
+        "high"
+      ],
+      "new": {
+        "lat": 22.64132,
+        "lon": 88.37727,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Bonhooghly",
+      "d_med_km": 2.02,
+      "med_detour_km": 0.7,
+      "road_snap_km": 0.0,
+      "addr": "Baranagar, North 24 Parganas, Bengal"
+    },
+    {
+      "stop": "Hatkhola More",
+      "buses": 5,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.8472,
+        88.36826,
+        "medium"
+      ],
+      "new": {
+        "lat": 22.598045,
+        "lon": 88.360256,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Dakshin Para",
+      "d_med_km": 6.78,
+      "med_detour_km": 7.54,
+      "road_snap_km": 0.01,
+      "addr": "Hatkhola, Kolkata, West Bengal"
+    },
+    {
+      "stop": "MOMINPUR",
+      "buses": 4,
+      "kind": "corrupted_fixed",
+      "old": [
+        25.39264,
+        88.78903,
+        "medium"
+      ],
+      "new": {
+        "lat": 22.52898,
+        "lon": 88.316407,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Taratala Xing",
+      "d_med_km": 1.14,
+      "med_detour_km": 0.39,
+      "road_snap_km": 0.0,
+      "addr": "Mominpur, Kolkata, West Bengal"
+    },
+    {
+      "stop": "R.B.AVE",
+      "buses": 4,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.82937,
+        88.34371,
+        "high"
+      ],
+      "new": {
+        "lat": 22.519088,
+        "lon": 88.362768,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "GARIAHAT",
+      "d_med_km": 0.47,
+      "med_detour_km": 0.01,
+      "road_snap_km": 0.0,
+      "addr": "R B Avenue, Gariahat, Kolkata, West Bengal, 700029"
+    },
+    {
+      "stop": "Kalyanpur",
+      "buses": 4,
+      "kind": "corrupted_fixed",
+      "old": [
+        23.00242,
+        88.23335,
+        "high"
+      ],
+      "new": {
+        "lat": 22.504267,
+        "lon": 87.91601,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Mankur",
+      "d_med_km": 19.51,
+      "med_detour_km": 2.05,
+      "road_snap_km": 0.31,
+      "addr": "Kalyanpur, Bagnan-I, Howrah, West Bengal"
+    },
+    {
+      "stop": "Rampur",
+      "buses": 4,
+      "kind": "corrupted_fixed",
+      "old": [
+        23.48441,
+        86.56714,
+        "high"
+      ],
+      "new": {
+        "lat": 22.764342,
+        "lon": 87.959014,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Udaynarayanpur",
+      "d_med_km": 5.02,
+      "med_detour_km": 5.02,
+      "road_snap_km": 0.78,
+      "addr": "Rampur, Udaynarayanpur, Howrah, West Bengal"
+    },
+    {
+      "stop": "Gajar",
+      "buses": 4,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.46793,
+        87.81579,
+        "medium"
+      ],
+      "new": {
+        "lat": 22.869836,
+        "lon": 88.149988,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Haripal Station",
+      "d_med_km": 10.53,
+      "med_detour_km": 12.07,
+      "road_snap_km": 0.01,
+      "addr": "Gaja, Haripal, Hooghly, West Bengal"
+    },
+    {
+      "stop": "Rajpur",
+      "buses": 4,
+      "kind": "corrupted_fixed",
+      "old": [
+        26.25042,
+        89.32066,
+        "high"
+      ],
+      "new": {
+        "lat": 22.4382,
+        "lon": 88.43205,
+        "confidence": "high",
+        "score": 92,
+        "source": "geonames-xverified"
+      },
+      "neighbor": "Harinavi",
+      "d_med_km": 2.76,
+      "med_detour_km": 2.89,
+      "road_snap_km": 0.0,
+      "addr": "Rajpur Sonarpur"
+    },
+    {
+      "stop": "DN Mitra Square",
+      "buses": 4,
+      "kind": "corrupted_fixed",
+      "old": [
+        23.24239,
+        87.85901,
+        "high"
+      ],
+      "new": {
+        "lat": 22.5355,
+        "lon": 88.3466,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Elgin Road",
+      "d_med_km": 0.14,
+      "med_detour_km": 0.07,
+      "road_snap_km": 0.02,
+      "addr": "D N Mitra Square"
+    },
+    {
+      "stop": "Natun Para",
+      "buses": 3,
+      "kind": "corrupted_fixed",
+      "old": [
+        23.0813,
+        88.52039,
+        "high"
+      ],
+      "new": {
+        "lat": 22.626102,
+        "lon": 88.336559,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Badamtala",
+      "d_med_km": 15.54,
+      "med_detour_km": 12.49,
+      "road_snap_km": 0.0,
+      "addr": "Natunpara Road, Liluah, Howrah, West Bengal, 711204"
+    },
+    {
+      "stop": "Rajpur Bazar",
+      "buses": 2,
+      "kind": "corrupted_fixed",
+      "old": [
+        26.25042,
+        89.32066,
+        "medium"
+      ],
+      "new": {
+        "lat": 22.422693,
+        "lon": 88.41099,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Harinavi",
+      "d_med_km": 0.67,
+      "med_detour_km": 0.13,
+      "road_snap_km": 0.05,
+      "addr": "Rajpur Bazaar"
+    },
+    {
+      "stop": "Vivekananda Rd",
+      "buses": 2,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.97899,
+        86.85427,
+        "high"
+      ],
+      "new": {
+        "lat": 22.577751,
+        "lon": 88.314276,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Shyambazar",
+      "d_med_km": 4.08,
+      "med_detour_km": 3.28,
+      "road_snap_km": 0.0,
+      "addr": "Swami Vivekananda Road, Shibpur, Chatterjihat, Howrah, West Bengal, 711104"
+    },
+    {
+      "stop": "Manikpur",
+      "buses": 2,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.9539,
+        88.1549,
+        "high"
+      ],
+      "new": {
+        "lat": 22.521307,
+        "lon": 88.20652,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Amta",
+      "d_med_km": 12.59,
+      "med_detour_km": 8.6,
+      "road_snap_km": 0.02,
+      "addr": "Manikpur, Howrah, West Bengal"
+    },
+    {
+      "stop": "Gopalpur Bazar",
+      "buses": 2,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.61845,
+        88.75119,
+        "medium"
+      ],
+      "new": {
+        "lat": 22.35572,
+        "lon": 88.076752,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Jagatballavpur",
+      "d_med_km": 10.82,
+      "med_detour_km": 7.7,
+      "road_snap_km": 0.13,
+      "addr": "Gopalpur, Shyampur-I, Howrah, West Bengal"
+    },
+    {
+      "stop": "Jangalpara",
+      "buses": 2,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.98411,
+        88.36489,
+        "high"
+      ],
+      "new": {
+        "lat": 22.214024,
+        "lon": 88.143445,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Mosat",
+      "d_med_km": 5.36,
+      "med_detour_km": 0.94,
+      "road_snap_km": 0.23,
+      "addr": "Jangalpara, Diamond Harbour-II, South 24 Parganas, West Bengal"
+    },
+    {
+      "stop": "Krishnarampur",
+      "buses": 2,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.20917,
+        88.14878,
+        "high"
+      ],
+      "new": {
+        "lat": 22.721381,
+        "lon": 88.213748,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Jangalpara",
+      "d_med_km": 13.17,
+      "med_detour_km": 5.7,
+      "road_snap_km": 0.04,
+      "addr": "Krishnarampur, Hooghly, West Bengal"
+    },
+    {
+      "stop": "Harindanga",
+      "buses": 2,
+      "kind": "corrupted_fixed",
+      "old": [
+        23.49205,
+        88.46316,
+        "high"
+      ],
+      "new": {
+        "lat": 22.302789,
+        "lon": 88.194239,
+        "confidence": "medium",
+        "score": 80,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Belsingha",
+      "d_med_km": 25.6,
+      "med_detour_km": 1.14,
+      "road_snap_km": 0.5,
+      "addr": "Harindanga, Falta, South 24 Parganas, West Bengal"
+    },
+    {
+      "stop": "Jayantipur",
+      "buses": 2,
+      "kind": "corrupted_fixed",
+      "old": [
+        23.04899,
+        88.87153,
+        "high"
+      ],
+      "new": {
+        "lat": 22.570453,
+        "lon": 87.993098,
+        "confidence": "medium",
+        "score": 80,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "KALIKAPUR",
+      "d_med_km": 20.95,
+      "med_detour_km": 6.49,
+      "road_snap_km": 0.04,
+      "addr": "Jayanti, Amta-II, Howrah, West Bengal"
+    },
+    {
+      "stop": "Beliaghata",
+      "buses": 2,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.62435,
+        87.72882,
+        "high"
+      ],
+      "new": {
+        "lat": 22.56667,
+        "lon": 88.38333,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Sealdah",
+      "d_med_km": 1.45,
+      "med_detour_km": 3.34,
+      "road_snap_km": 0.0,
+      "addr": "Beliaghata, Kolkata, Bengal"
+    },
+    {
+      "stop": "Sitala Mandir",
+      "buses": 2,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.34651,
+        87.26329,
+        "high"
+      ],
+      "new": {
+        "lat": 22.595134,
+        "lon": 88.343121,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Oriya Bagan",
+      "d_med_km": 6.5,
+      "med_detour_km": 9.54,
+      "road_snap_km": 0.03,
+      "addr": "Sitala Mandir"
+    },
+    {
+      "stop": "Panchla",
+      "buses": 123,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.53665,
+        "lon": 88.13785,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Ranihati",
+      "d_med_km": 1.62,
+      "med_detour_km": 0.06,
+      "road_snap_km": 0.03,
+      "addr": "Pānchla, Howrah, Bengal"
+    },
+    {
+      "stop": "Alampur",
+      "buses": 93,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.582123,
+        "lon": 88.207685,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Dhulagarh",
+      "d_med_km": 1.21,
+      "med_detour_km": 0.34,
+      "road_snap_km": 0.03,
+      "addr": "Alampur, Howrah, West Bengal"
+    },
+    {
+      "stop": "Uluberia Checkpost",
+      "buses": 62,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.476511,
+        "lon": 88.081501,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Bagnan",
+      "d_med_km": 4.38,
+      "med_detour_km": 1.25,
+      "road_snap_km": 0.0,
+      "addr": "Uluberia, Howrah, West Bengal"
+    },
+    {
+      "stop": "Belepole",
+      "buses": 56,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.582955,
+        "lon": 88.299814,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Baksara",
+      "d_med_km": 3.29,
+      "med_detour_km": 1.31,
+      "road_snap_km": 0.0,
+      "addr": "Belepole, Shibpur, Ichapur, Howrah, West Bengal"
+    },
+    {
+      "stop": "Kona",
+      "buses": 52,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.626341,
+        "lon": 88.299385,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Dakshineswar",
+      "d_med_km": 0.82,
+      "med_detour_km": 0.0,
+      "road_snap_km": 0.07,
+      "addr": "Kona, Howrah, West Bengal"
+    },
+    {
+      "stop": "Vidyasagar Setu",
+      "buses": 51,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.561156,
+        "lon": 88.321883,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Baksara",
+      "d_med_km": 0.53,
+      "med_detour_km": 0.07,
+      "road_snap_km": 0.0,
+      "addr": "Vidyasagar Setu, Shibpur, Bally Jagachha, Howrah, West Bengal, 711103"
+    },
+    {
+      "stop": "Carry Road",
+      "buses": 51,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.569514,
+        "lon": 88.304801,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Baksara",
+      "d_med_km": 1.81,
+      "med_detour_km": 0.09,
+      "road_snap_km": 0.0,
+      "addr": "Carry Road, Shibpur, Bally Jagachha, Howrah, West Bengal, 711104"
+    },
+    {
+      "stop": "Dunlop Bridge",
+      "buses": 46,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.649832,
+        "lon": 88.379559,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Airport Gate 3",
+      "d_med_km": 4.11,
+      "med_detour_km": 0.18,
+      "road_snap_km": 0.03,
+      "addr": "Dunlop, Bara Nagar, North 24 Parganas, West Bengal"
+    },
+    {
+      "stop": "Rajchandrapur",
+      "buses": 35,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.65274,
+        "lon": 88.32122,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Dakshineswar",
+      "d_med_km": 2.96,
+      "med_detour_km": 0.45,
+      "road_snap_km": 0.0,
+      "addr": "Rajchandrapur"
+    },
+    {
+      "stop": "Makardaha",
+      "buses": 31,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.617686,
+        "lon": 88.248028,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Domjur",
+      "d_med_km": 2.08,
+      "med_detour_km": 1.53,
+      "road_snap_km": 0.04,
+      "addr": "Makardaha, Domjur, Howrah, West Bengal"
+    },
+    {
+      "stop": "Vidyasagar Setu Toll Plaza",
+      "buses": 28,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.56507,
+        "lon": 88.316771,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Santragachi",
+      "d_med_km": 1.14,
+      "med_detour_km": 0.54,
+      "road_snap_km": 0.0,
+      "addr": "Vidyasagar Setu Toll Plaza"
+    },
+    {
+      "stop": "Panpur",
+      "buses": 26,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.569608,
+        "lon": 88.049348,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Amta",
+      "d_med_km": 5.18,
+      "med_detour_km": 0.22,
+      "road_snap_km": 0.19,
+      "addr": "Panpur, Amta-I, Howrah, West Bengal"
+    },
+    {
+      "stop": "Durganagar",
+      "buses": 25,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.626459,
+        "lon": 88.328972,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Airport Gate 3",
+      "d_med_km": 8.07,
+      "med_detour_km": 9.3,
+      "road_snap_km": 0.04,
+      "addr": "A Nagar, Liluah, Howrah, West Bengal"
+    },
+    {
+      "stop": "HOWRAH BRIDGE",
+      "buses": 21,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.585753,
+        "lon": 88.344632,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Howrah",
+      "d_med_km": 1.75,
+      "med_detour_km": 1.43,
+      "road_snap_km": 0.01,
+      "addr": "Howrah Bridge"
+    },
+    {
+      "stop": "Zaika Restaurant",
+      "buses": 18,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.575337,
+        "lon": 88.302298,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Santragachi",
+      "d_med_km": 0.18,
+      "med_detour_km": 0.01,
+      "road_snap_km": 0.02,
+      "addr": "Zaika Restaurant"
+    },
+    {
+      "stop": "Betore Baruipara",
+      "buses": 17,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.626939,
+        "lon": 88.226417,
+        "confidence": "medium",
+        "score": 80,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Carryroad",
+      "d_med_km": 9.61,
+      "med_detour_km": 17.7,
+      "road_snap_km": 0.13,
+      "addr": "Baruipara, Domjur, Howrah, West Bengal"
+    },
+    {
+      "stop": "Baltikuri",
+      "buses": 16,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.613786,
+        "lon": 88.282874,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Bankra Bazar",
+      "d_med_km": 0.99,
+      "med_detour_km": 0.25,
+      "road_snap_km": 0.03,
+      "addr": "Balitikuri, Howrah, West Bengal"
+    },
+    {
+      "stop": "Birla Planetorium",
+      "buses": 15,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.545561,
+        "lon": 88.347069,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Maidan Metro Station",
+      "d_med_km": 0.47,
+      "med_detour_km": 0.17,
+      "road_snap_km": 0.03,
+      "addr": "Birla Planetarium"
+    },
+    {
+      "stop": "2nd Hooghly Bridge",
+      "buses": 14,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.609446,
+        "lon": 88.322202,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Santragachi",
+      "d_med_km": 3.97,
+      "med_detour_km": 3.86,
+      "road_snap_km": 0.01,
+      "addr": "Second Hooghly Bridge"
+    },
+    {
+      "stop": "Jana Gate Baksara",
+      "buses": 14,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.57282,
+        "lon": 88.288404,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Carryroad",
+      "d_med_km": 1.54,
+      "med_detour_km": 1.9,
+      "road_snap_km": 0.02,
+      "addr": "Baksara, Bally Jagachha, Howrah, West Bengal"
+    },
+    {
+      "stop": "Titagarh",
+      "buses": 13,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.740701,
+        "lon": 88.377758,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Kamarhati",
+      "d_med_km": 7.64,
+      "med_detour_km": 7.64,
+      "road_snap_km": 0.01,
+      "addr": "Titagarh, North 24 Parganas, West Bengal"
+    },
+    {
+      "stop": "Sodepur Girja",
+      "buses": 13,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.700292,
+        "lon": 88.386822,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Kamarhati",
+      "d_med_km": 3.34,
+      "med_detour_km": 3.34,
+      "road_snap_km": 0.02,
+      "addr": "Sodepur, North 24 Parganas, West Bengal"
+    },
+    {
+      "stop": "Dankuni Housing",
+      "buses": 12,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.681454,
+        "lon": 88.295884,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Santragachi",
+      "d_med_km": 19.01,
+      "med_detour_km": 1.54,
+      "road_snap_km": 0.05,
+      "addr": "Dankuni, Hooghly, West Bengal"
+    },
+    {
+      "stop": "Khardaha",
+      "buses": 12,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.71861,
+        "lon": 88.37806,
+        "confidence": "high",
+        "score": 92,
+        "source": "geonames-xverified"
+      },
+      "neighbor": "Kamarhati",
+      "d_med_km": 5.19,
+      "med_detour_km": 5.19,
+      "road_snap_km": 0.04,
+      "addr": "Khardah"
+    },
+    {
+      "stop": "Raj Bhawan",
+      "buses": 11,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.567183,
+        "lon": 88.347289,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "BBD Bagh",
+      "d_med_km": 0.6,
+      "med_detour_km": 0.02,
+      "road_snap_km": 0.13,
+      "addr": "Raj Bhavan"
+    },
+    {
+      "stop": "Fort William Gate No 1",
+      "buses": 9,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.556777,
+        "lon": 88.338954,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "BBD Bagh",
+      "d_med_km": 0.71,
+      "med_detour_km": 0.23,
+      "road_snap_km": 0.04,
+      "addr": "Fort William, Hastings, Kolkata, West Bengal"
+    },
+    {
+      "stop": "Satyanarayan Park",
+      "buses": 9,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.60197,
+        "lon": 88.348998,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Howrah",
+      "d_med_km": 19.51,
+      "med_detour_km": 0.74,
+      "road_snap_km": 0.0,
+      "addr": "Satya Narayan Temple Road, Mali Panchghara, Ghusuri, Howrah, West Bengal, 711106"
+    },
+    {
+      "stop": "Raj Bhawan Esplanade",
+      "buses": 9,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.561554,
+        "lon": 88.350085,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "BBD Bagh",
+      "d_med_km": 0.09,
+      "med_detour_km": 0.0,
+      "road_snap_km": 0.05,
+      "addr": "Esplanade, Maidan, Kolkata, West Bengal"
+    },
+    {
+      "stop": "4no. Bridge",
+      "buses": 8,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.539339,
+        "lon": 88.372066,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Park Circus",
+      "d_med_km": 0.6,
+      "med_detour_km": 0.96,
+      "road_snap_km": 0.0,
+      "addr": "No 4 Bridge, Ballygunge, Kolkata, West Bengal, 700017"
+    },
+    {
+      "stop": "Tobin Road",
+      "buses": 8,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.638063,
+        "lon": 88.377326,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Bonhooghly",
+      "d_med_km": 1.2,
+      "med_detour_km": 0.94,
+      "road_snap_km": 0.0,
+      "addr": "Tobin Road, Bara Nagar, North 24 Parganas, West Bengal, 700036"
+    },
+    {
+      "stop": "Andul Bazar",
+      "buses": 8,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.596465,
+        "lon": 88.225608,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Mourigram",
+      "d_med_km": 1.23,
+      "med_detour_km": 0.04,
+      "road_snap_km": 0.05,
+      "addr": "Andul, Howrah, West Bengal"
+    },
+    {
+      "stop": "Sreebhumi",
+      "buses": 8,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.603343,
+        "lon": 88.403984,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Laketown",
+      "d_med_km": 0.91,
+      "med_detour_km": 0.76,
+      "road_snap_km": 0.01,
+      "addr": "Sreebhumi, North 24 Parganas, West Bengal"
+    },
+    {
+      "stop": "Shyam Bazar 5 Point",
+      "buses": 8,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.59545,
+        "lon": 88.373992,
+        "confidence": "medium",
+        "score": 80,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Raj Ballabh Park",
+      "d_med_km": 20.8,
+      "med_detour_km": 0.14,
+      "road_snap_km": 0.01,
+      "addr": "Shyam Bazar, Kolkata, West Bengal"
+    },
+    {
+      "stop": "Nuntia",
+      "buses": 7,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.632535,
+        "lon": 88.3883,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Bantul",
+      "d_med_km": 19.69,
+      "med_detour_km": 1.02,
+      "road_snap_km": 0.01,
+      "addr": "Nuniyā, Barāhā Nagar, Nŏrth 24 Paragānas, Paschim Banngaal"
+    },
+    {
+      "stop": "Birshibpur",
+      "buses": 7,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.479755,
+        "lon": 88.043624,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Uluberia",
+      "d_med_km": 5.71,
+      "med_detour_km": 5.71,
+      "road_snap_km": 0.17,
+      "addr": "Birshibpur, Uluberia-II, Howrah, West Bengal"
+    },
+    {
+      "stop": "Sukanta Nagar Birati",
+      "buses": 7,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.677507,
+        "lon": 88.44479,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Micheal Nagar",
+      "d_med_km": 7.5,
+      "med_detour_km": 0.09,
+      "road_snap_km": 0.02,
+      "addr": "Sukanta Nagar, New Barrackpur, North 24 Parganas, West Bengal"
+    },
+    {
+      "stop": "Ankurhati Check Post",
+      "buses": 7,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.603918,
+        "lon": 88.243937,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Santragachi",
+      "d_med_km": 2.32,
+      "med_detour_km": 0.83,
+      "road_snap_km": 0.14,
+      "addr": "Ankurhati, Mahiari, Howrah, West Bengal"
+    },
+    {
+      "stop": "Great Eastern",
+      "buses": 7,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.564017,
+        "lon": 88.320401,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "BBD Bagh",
+      "d_med_km": 3.01,
+      "med_detour_km": 4.24,
+      "road_snap_km": 0.01,
+      "addr": "Great Eastern"
+    },
+    {
+      "stop": "Behala Tram Depot",
+      "buses": 6,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.499057,
+        "lon": 88.316812,
+        "confidence": "medium",
+        "score": 80,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Behala",
+      "d_med_km": 27.6,
+      "med_detour_km": 1.53,
+      "road_snap_km": 0.02,
+      "addr": "Behala, Kolkata, West Bengal"
+    },
+    {
+      "stop": "Panihati",
+      "buses": 6,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.69836,
+        "lon": 88.374325,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Barrackpore",
+      "d_med_km": 2.02,
+      "med_detour_km": 0.0,
+      "road_snap_km": 0.0,
+      "addr": "Panihati, North 24 Parganas, West Bengal"
+    },
+    {
+      "stop": "Antila Bridge",
+      "buses": 6,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.440197,
+        "lon": 87.973627,
+        "confidence": "medium",
+        "score": 80,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Khalore",
+      "d_med_km": 24.29,
+      "med_detour_km": 1.26,
+      "road_snap_km": 0.01,
+      "addr": "Antila, Bagnan-II, Howrah, West Bengal"
+    }
+  ],
+  "rejected": [
+    {
+      "stop": "Digha",
+      "buses": 353,
+      "kind": "corrupted",
+      "neighbor": "Ramnagar"
+    },
+    {
+      "stop": "Exide More",
+      "buses": 28,
+      "kind": "corrupted",
+      "neighbor": "Beckbagan"
+    },
+    {
+      "stop": "Mosat",
+      "buses": 28,
+      "kind": "corrupted",
+      "neighbor": "Champadanga"
+    },
+    {
+      "stop": "Boga",
+      "buses": 23,
+      "kind": "corrupted",
+      "neighbor": "Khejuri"
+    },
+    {
+      "stop": "Shanpur",
+      "buses": 23,
+      "kind": "corrupted",
+      "neighbor": "Tikiapara Bypass"
+    },
+    {
+      "stop": "M.G. Road",
+      "buses": 16,
+      "kind": "corrupted",
+      "neighbor": "GIRISH PARK"
+    },
+    {
+      "stop": "Kadamtala",
+      "buses": 15,
+      "kind": "corrupted",
+      "neighbor": "Howrah Maidan"
+    },
+    {
+      "stop": "Chiria",
+      "buses": 9,
+      "kind": "corrupted",
+      "neighbor": "Sinthi"
+    },
+    {
+      "stop": "LALBAZAR",
+      "buses": 8,
+      "kind": "corrupted",
+      "neighbor": "Girish Park"
+    },
+    {
+      "stop": "Gouripur",
+      "buses": 8,
+      "kind": "corrupted",
+      "neighbor": "Airport Gate 3"
+    },
+    {
+      "stop": "Mohani",
+      "buses": 8,
+      "kind": "corrupted",
+      "neighbor": "Dhulasimla"
+    },
+    {
+      "stop": "Belpukur",
+      "buses": 7,
+      "kind": "corrupted",
+      "neighbor": "Shasati"
+    },
+    {
+      "stop": "Haldia More",
+      "buses": 6,
+      "kind": "corrupted",
+      "neighbor": "Kolaghat"
+    },
+    {
+      "stop": "Kanthalibar",
+      "buses": 5,
+      "kind": "corrupted",
+      "neighbor": "Hoglashi"
+    },
+    {
+      "stop": "Golaghata",
+      "buses": 5,
+      "kind": "corrupted",
+      "neighbor": "Dakshindari"
+    },
+    {
+      "stop": "Asut Tola",
+      "buses": 5,
+      "kind": "corrupted",
+      "neighbor": "Amta"
+    },
+    {
+      "stop": "Kasba PS",
+      "buses": 4,
+      "kind": "corrupted",
+      "neighbor": "Bosepukur"
+    },
+    {
+      "stop": "Hanskhali Pole",
+      "buses": 4,
+      "kind": "corrupted",
+      "neighbor": "Chunavati"
+    },
+    {
+      "stop": "Raj Ballabh Park",
+      "buses": 4,
+      "kind": "corrupted",
+      "neighbor": "Central Avenue"
+    },
+    {
+      "stop": "P G Main Gate",
+      "buses": 4,
+      "kind": "corrupted",
+      "neighbor": "Rabindra Sadan"
+    },
+    {
+      "stop": "Mominpur Junction",
+      "buses": 4,
+      "kind": "corrupted",
+      "neighbor": "Taratala"
+    },
+    {
+      "stop": "Gaura",
+      "buses": 3,
+      "kind": "corrupted",
+      "neighbor": "Daspur"
+    },
+    {
+      "stop": "Baman Danga",
+      "buses": 3,
+      "kind": "corrupted",
+      "neighbor": "Salap More"
+    },
+    {
+      "stop": "Ghosh Pada",
+      "buses": 3,
+      "kind": "corrupted",
+      "neighbor": "Rabindra Bharati University"
+    },
+    {
+      "stop": "Kalipur",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Chanditala"
+    },
+    {
+      "stop": "Gajar More",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Chanditala"
+    },
+    {
+      "stop": "Kalibari",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Santoshpur Lake"
+    },
+    {
+      "stop": "Shibrampur",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Shakuntala Park"
+    },
+    {
+      "stop": "Mechogram",
+      "buses": 135,
+      "kind": "missing",
+      "neighbor": "Kolaghat"
+    },
+    {
+      "stop": "Norghat",
+      "buses": 61,
+      "kind": "missing",
+      "neighbor": "Nandakumar"
+    },
+    {
+      "stop": "Radhamoni",
+      "buses": 59,
+      "kind": "missing",
+      "neighbor": "Mecheda"
+    },
+    {
+      "stop": "PTS",
+      "buses": 55,
+      "kind": "missing",
+      "neighbor": "Rabindra Sadan"
+    },
+    {
+      "stop": "Jalan Gate",
+      "buses": 55,
+      "kind": "missing",
+      "neighbor": "Ankurhati"
+    },
+    {
+      "stop": "Ballyhalt",
+      "buses": 49,
+      "kind": "missing",
+      "neighbor": "Dakshineswar"
+    },
+    {
+      "stop": "Minto Park",
+      "buses": 40,
+      "kind": "missing",
+      "neighbor": "Rabindra Sadan"
+    },
+    {
+      "stop": "Balisai",
+      "buses": 39,
+      "kind": "missing",
+      "neighbor": "Ramnagar"
+    },
+    {
+      "stop": "Topsia",
+      "buses": 36,
+      "kind": "missing",
+      "neighbor": "Science City"
+    },
+    {
+      "stop": "Khejurtala",
+      "buses": 36,
+      "kind": "missing",
+      "neighbor": "Santragachi"
+    },
+    {
+      "stop": "Garpa",
+      "buses": 28,
+      "kind": "missing",
+      "neighbor": "Salap"
+    },
+    {
+      "stop": "Siakhala",
+      "buses": 22,
+      "kind": "missing",
+      "neighbor": "Champadanga"
+    },
+    {
+      "stop": "Japani Gate",
+      "buses": 22,
+      "kind": "missing",
+      "neighbor": "Bankra Bazar"
+    },
+    {
+      "stop": "Mathpukur",
+      "buses": 22,
+      "kind": "missing",
+      "neighbor": "Science City"
+    },
+    {
+      "stop": "Chiria More",
+      "buses": 18,
+      "kind": "missing",
+      "neighbor": "Shyambazar"
+    },
+    {
+      "stop": "Toll Plaza",
+      "buses": 18,
+      "kind": "missing",
+      "neighbor": "Santragachi"
+    },
+    {
+      "stop": "Mathkal",
+      "buses": 18,
+      "kind": "missing",
+      "neighbor": "Airport Gate 3"
+    },
+    {
+      "stop": "EM Bypass",
+      "buses": 17,
+      "kind": "missing",
+      "neighbor": "Science City"
+    },
+    {
+      "stop": "PG",
+      "buses": 17,
+      "kind": "missing",
+      "neighbor": "PTS Race Course"
+    },
+    {
+      "stop": "Haldia Township",
+      "buses": 16,
+      "kind": "missing",
+      "neighbor": "Haldia"
+    },
+    {
+      "stop": "Panchanantala",
+      "buses": 15,
+      "kind": "missing",
+      "reason": "weak verify dmed=10.5 mdet=20.1 road=0.0001028406898"
+    },
+    {
+      "stop": "Garh Bhowanipore",
+      "buses": 14,
+      "kind": "missing",
+      "neighbor": "Sehagori"
+    },
+    {
+      "stop": "Bhowanipore",
+      "buses": 13,
+      "kind": "missing",
+      "neighbor": "Exide"
+    },
+    {
+      "stop": "58 Gate",
+      "buses": 13,
+      "kind": "missing",
+      "neighbor": "Garchumuk"
+    },
+    {
+      "stop": "Radhamani",
+      "buses": 11,
+      "kind": "missing",
+      "neighbor": "Mecheda"
+    },
+    {
+      "stop": "Sukanta Park",
+      "buses": 10,
+      "kind": "missing",
+      "neighbor": "Jagatballavpur"
+    },
+    {
+      "stop": "Gourhati",
+      "buses": 10,
+      "kind": "missing",
+      "neighbor": "Uluberia"
+    },
+    {
+      "stop": "ESPL",
+      "buses": 9,
+      "kind": "missing",
+      "neighbor": "PARK ST"
+    },
+    {
+      "stop": "City Center 1",
+      "buses": 9,
+      "kind": "missing",
+      "neighbor": "Ranichak"
+    },
+    {
+      "stop": "Dalhousie",
+      "buses": 8,
+      "kind": "missing",
+      "neighbor": "Esplanade"
+    },
+    {
+      "stop": "Dhulorbandh",
+      "buses": 8,
+      "kind": "missing",
+      "neighbor": "Manikpur"
+    },
+    {
+      "stop": "Toll Tax",
+      "buses": 8,
+      "kind": "missing",
+      "neighbor": "Santragachi"
+    },
+    {
+      "stop": "Sova Bazar Sutanuti Metro Station",
+      "buses": 8,
+      "kind": "missing",
+      "neighbor": "GIRISH PARK"
+    },
+    {
+      "stop": "Garpha Canal Ushani",
+      "buses": 8,
+      "kind": "missing",
+      "neighbor": "Kona Expressway"
+    },
+    {
+      "stop": "Dilakhash",
+      "buses": 7,
+      "kind": "missing",
+      "neighbor": "Jagatballavpur"
+    },
+    {
+      "stop": "Mugkalyan",
+      "buses": 7,
+      "kind": "missing",
+      "neighbor": "Bantul"
+    },
+    {
+      "stop": "Bangur",
+      "buses": 7,
+      "kind": "missing",
+      "neighbor": "LAKETOWN"
+    },
+    {
+      "stop": "Vandergacha",
+      "buses": 7,
+      "kind": "missing",
+      "neighbor": "Salap"
+    },
+    {
+      "stop": "Khapara",
+      "buses": 7,
+      "kind": "missing",
+      "neighbor": "Ranihati More"
+    },
+    {
+      "stop": "Nirmala More",
+      "buses": 7,
+      "kind": "missing",
+      "neighbor": "Dhulagori"
+    },
+    {
+      "stop": "Kakdwip",
+      "buses": 6,
+      "kind": "missing",
+      "neighbor": "Diamond Harbour"
+    }
+  ]
+}

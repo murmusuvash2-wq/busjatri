@@ -1,0 +1,63 @@
+{
+  "district": "Dakshin Dinajpur",
+  "buses": 100,
+  "verified_count": 0,
+  "rejected_count": 2,
+  "homonyms": [
+    {
+      "stop": "Islampur",
+      "buses": 11,
+      "good_rate": 1.0,
+      "bad_rate": 0.0,
+      "kept": [
+        26.26541,
+        88.18982
+      ]
+    },
+    {
+      "stop": "Ultadanga",
+      "buses": 4,
+      "good_rate": 1.0,
+      "bad_rate": 0.0,
+      "kept": [
+        22.591,
+        88.399
+      ]
+    },
+    {
+      "stop": "Malbazar",
+      "buses": 2,
+      "good_rate": 1.0,
+      "bad_rate": 0.0,
+      "kept": [
+        26.85,
+        88.75
+      ]
+    },
+    {
+      "stop": "Asansol",
+      "buses": 2,
+      "good_rate": 0.87,
+      "bad_rate": 0.03,
+      "kept": [
+        23.68333,
+        86.98333
+      ]
+    }
+  ],
+  "verified": [],
+  "rejected": [
+    {
+      "stop": "Dhubri",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Gangarampur"
+    },
+    {
+      "stop": "Berhampur",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Balurghat"
+    }
+  ]
+}

@@ -1,0 +1,464 @@
+{
+  "district": "Purulia",
+  "buses": 495,
+  "verified_count": 7,
+  "rejected_count": 32,
+  "homonyms": [
+    {
+      "stop": "Bandwan",
+      "buses": 120,
+      "good_rate": 0.56,
+      "bad_rate": 0.28,
+      "kept": [
+        22.78333,
+        86.5
+      ]
+    },
+    {
+      "stop": "Barabazar",
+      "buses": 103,
+      "good_rate": 0.39,
+      "bad_rate": 0.48,
+      "kept": [
+        23.0279,
+        86.36069
+      ]
+    },
+    {
+      "stop": "Howrah Station",
+      "buses": 46,
+      "good_rate": 1.0,
+      "bad_rate": 0.0,
+      "kept": [
+        22.5838,
+        88.3426
+      ]
+    },
+    {
+      "stop": "Jhalda",
+      "buses": 16,
+      "good_rate": 0.5,
+      "bad_rate": 0.5,
+      "kept": [
+        23.3657,
+        85.9759
+      ]
+    },
+    {
+      "stop": "Chhirudi",
+      "buses": 14,
+      "good_rate": 0.29,
+      "bad_rate": 0.64,
+      "kept": [
+        23.23003,
+        86.75621
+      ]
+    },
+    {
+      "stop": "Gobindapur",
+      "buses": 11,
+      "good_rate": 0.0,
+      "bad_rate": 0.87,
+      "kept": [
+        22.59306,
+        88.09139
+      ]
+    },
+    {
+      "stop": "Howrah",
+      "buses": 10,
+      "good_rate": 1.0,
+      "bad_rate": 0.0,
+      "kept": [
+        22.57688,
+        88.31857
+      ]
+    },
+    {
+      "stop": "Paharigora",
+      "buses": 4,
+      "good_rate": 0.5,
+      "bad_rate": 0.5,
+      "kept": [
+        23.61599,
+        86.73838
+      ]
+    },
+    {
+      "stop": "Tulin",
+      "buses": 4,
+      "good_rate": 0.75,
+      "bad_rate": 0.25,
+      "kept": [
+        23.38073,
+        85.89035
+      ]
+    },
+    {
+      "stop": "Jambani",
+      "buses": 2,
+      "good_rate": 0.29,
+      "bad_rate": 0.64,
+      "kept": [
+        22.51876,
+        86.84375
+      ]
+    },
+    {
+      "stop": "Fairlie",
+      "buses": 2,
+      "good_rate": 0.8,
+      "bad_rate": 0.2,
+      "kept": [
+        22.57563,
+        88.34673
+      ]
+    }
+  ],
+  "verified": [
+    {
+      "stop": "Sarbori More",
+      "buses": 16,
+      "kind": "corrupted_fixed",
+      "old": [
+        25.43034,
+        85.85676,
+        "medium"
+      ],
+      "new": {
+        "lat": 23.6545,
+        "lon": 86.811215,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Raghunathpur",
+      "d_med_km": 7.61,
+      "med_detour_km": 0.34,
+      "road_snap_km": null,
+      "addr": "Sarbari, Neturia, Purulia, West Bengal"
+    },
+    {
+      "stop": "Dhadki",
+      "buses": 8,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.46878,
+        87.27481,
+        "high"
+      ],
+      "new": {
+        "lat": 23.175813,
+        "lon": 86.682115,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Puncha",
+      "d_med_km": 2.38,
+      "med_detour_km": 0.26,
+      "road_snap_km": 0.1,
+      "addr": "Dhadki, Puncha, Purulia, West Bengal"
+    },
+    {
+      "stop": "Dhabani",
+      "buses": 5,
+      "kind": "corrupted_fixed",
+      "old": [
+        23.58736,
+        87.36972,
+        "high"
+      ],
+      "new": {
+        "lat": 22.953554,
+        "lon": 86.550967,
+        "confidence": "medium",
+        "score": 80,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Bandwan",
+      "d_med_km": 14.23,
+      "med_detour_km": 18.53,
+      "road_snap_km": 0.09,
+      "addr": "Dhabani, Purulia, West Bengal"
+    },
+    {
+      "stop": "Paradihi",
+      "buses": 5,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.41992,
+        86.85506,
+        "medium"
+      ],
+      "new": {
+        "lat": 22.72413,
+        "lon": 86.559263,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Bandwan",
+      "d_med_km": 7.58,
+      "med_detour_km": 1.06,
+      "road_snap_km": 0.01,
+      "addr": "Paradih, Bundwan, Purulia, West Bengal"
+    },
+    {
+      "stop": "Kalabani",
+      "buses": 4,
+      "kind": "corrupted_fixed",
+      "old": [
+        23.08107,
+        87.44305,
+        "high"
+      ],
+      "new": {
+        "lat": 23.404088,
+        "lon": 86.567118,
+        "confidence": "medium",
+        "score": 80,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Surulia",
+      "d_med_km": 19.22,
+      "med_detour_km": 19.22,
+      "road_snap_km": 0.58,
+      "addr": "Kalabani, Purulia, West Bengal"
+    },
+    {
+      "stop": "Mahara",
+      "buses": 2,
+      "kind": "corrupted_fixed",
+      "old": [
+        24.81667,
+        87.8,
+        "high"
+      ],
+      "new": {
+        "lat": 23.082506,
+        "lon": 86.5078,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Chepua",
+      "d_med_km": 10.31,
+      "med_detour_km": 10.31,
+      "road_snap_km": 0.36,
+      "addr": "Mahara, Manbazar, Purulia, West Bengal"
+    },
+    {
+      "stop": "Golkunda",
+      "buses": 15,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.405832,
+        "lon": 86.444194,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Purulia",
+      "d_med_km": 1.76,
+      "med_detour_km": 0.1,
+      "road_snap_km": 0.01,
+      "addr": "Golkunra, Purulia-II, Purulia, West Bengal"
+    }
+  ],
+  "rejected": [
+    {
+      "stop": "Lalpur",
+      "buses": 73,
+      "kind": "corrupted",
+      "neighbor": "Hura"
+    },
+    {
+      "stop": "Simulia",
+      "buses": 38,
+      "kind": "corrupted",
+      "neighbor": "Purulia"
+    },
+    {
+      "stop": "Chakaltore",
+      "buses": 34,
+      "kind": "corrupted",
+      "neighbor": "Purulia"
+    },
+    {
+      "stop": "Poradih",
+      "buses": 27,
+      "kind": "corrupted",
+      "neighbor": "Kuilapal"
+    },
+    {
+      "stop": "Gopalnagar",
+      "buses": 23,
+      "kind": "corrupted",
+      "neighbor": "Manbazar"
+    },
+    {
+      "stop": "Sindri",
+      "buses": 23,
+      "kind": "corrupted",
+      "reason": "weak verify dmed=1.4 mdet=0.0 road=None"
+    },
+    {
+      "stop": "Damda",
+      "buses": 16,
+      "kind": "corrupted",
+      "neighbor": "Purulia"
+    },
+    {
+      "stop": "Neamatpur",
+      "buses": 11,
+      "kind": "corrupted",
+      "neighbor": "Asansol"
+    },
+    {
+      "stop": "Kashibediya",
+      "buses": 7,
+      "kind": "corrupted",
+      "neighbor": "Bhagabanpur"
+    },
+    {
+      "stop": "Napara",
+      "buses": 7,
+      "kind": "corrupted",
+      "neighbor": "Bagda"
+    },
+    {
+      "stop": "Boga",
+      "buses": 6,
+      "kind": "corrupted",
+      "neighbor": "Bangla"
+    },
+    {
+      "stop": "Baidyanathpur",
+      "buses": 5,
+      "kind": "corrupted",
+      "neighbor": "Arkama"
+    },
+    {
+      "stop": "Rudra",
+      "buses": 3,
+      "kind": "corrupted",
+      "neighbor": "Jamtoria"
+    },
+    {
+      "stop": "Rajgram",
+      "buses": 3,
+      "kind": "corrupted",
+      "neighbor": "Puabagan"
+    },
+    {
+      "stop": "Joynagar",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Ladhurka"
+    },
+    {
+      "stop": "Katin",
+      "buses": 31,
+      "kind": "missing",
+      "neighbor": "Barabazar"
+    },
+    {
+      "stop": "Rakhera",
+      "buses": 11,
+      "kind": "missing",
+      "neighbor": "Bishpuria"
+    },
+    {
+      "stop": "Paradih More",
+      "buses": 6,
+      "kind": "missing",
+      "neighbor": "Kuilapal"
+    },
+    {
+      "stop": "Akhuta More",
+      "buses": 6,
+      "kind": "missing",
+      "neighbor": "Ranibandh"
+    },
+    {
+      "stop": "Gadapathar",
+      "buses": 6,
+      "kind": "missing",
+      "neighbor": "Pairachali"
+    },
+    {
+      "stop": "Khariduar",
+      "buses": 6,
+      "kind": "missing",
+      "neighbor": "Manbazar"
+    },
+    {
+      "stop": "Dimna",
+      "buses": 5,
+      "kind": "missing",
+      "neighbor": "Tatanagar"
+    },
+    {
+      "stop": "Sarbari More",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Raghunathpur"
+    },
+    {
+      "stop": "Tamna",
+      "buses": 3,
+      "kind": "missing",
+      "reason": "weak verify dmed=4.4 mdet=2.4 road=None"
+    },
+    {
+      "stop": "Chandankyari",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Purulia"
+    },
+    {
+      "stop": "Hutmura",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Purulia"
+    },
+    {
+      "stop": "Nituria",
+      "buses": 3,
+      "kind": "missing",
+      "reason": "weak verify dmed=3.6 mdet=0.9 road=None"
+    },
+    {
+      "stop": "Parbelia",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Raghunathpur"
+    },
+    {
+      "stop": "Muri",
+      "buses": 3,
+      "kind": "missing",
+      "reason": "weak verify dmed=26.3 mdet=5.8 road=None"
+    },
+    {
+      "stop": "Jhatipahari",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Kharbona"
+    },
+    {
+      "stop": "Niamatpur",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Raghunathpur"
+    },
+    {
+      "stop": "Borough",
+      "buses": 3,
+      "kind": "missing",
+      "neighbor": "Ankro"
+    }
+  ]
+}

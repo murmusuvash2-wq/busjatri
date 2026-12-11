@@ -1,0 +1,676 @@
+{
+  "district": "Nadia",
+  "buses": 317,
+  "verified_count": 24,
+  "rejected_count": 22,
+  "homonyms": [
+    {
+      "stop": "Amdanga",
+      "buses": 7,
+      "good_rate": 0.6,
+      "bad_rate": 0.4,
+      "kept": [
+        22.79967,
+        88.50419
+      ]
+    },
+    {
+      "stop": "Palasi",
+      "buses": 6,
+      "good_rate": 0.5,
+      "bad_rate": 0.5,
+      "kept": [
+        23.0082,
+        88.10646
+      ]
+    },
+    {
+      "stop": "Shyamnagar",
+      "buses": 5,
+      "good_rate": 0.4,
+      "bad_rate": 0.2,
+      "kept": [
+        22.83333,
+        88.36667
+      ]
+    },
+    {
+      "stop": "Gopalpur",
+      "buses": 5,
+      "good_rate": 0.38,
+      "bad_rate": 0.5,
+      "kept": [
+        22.61845,
+        88.75119
+      ]
+    },
+    {
+      "stop": "Kaikhali",
+      "buses": 5,
+      "good_rate": 0.97,
+      "bad_rate": 0.03,
+      "kept": [
+        22.632,
+        88.437
+      ]
+    },
+    {
+      "stop": "Shikharpur",
+      "buses": 4,
+      "good_rate": 1.0,
+      "bad_rate": 0.0,
+      "kept": [
+        22.60918,
+        88.52819
+      ]
+    },
+    {
+      "stop": "Joyrampur",
+      "buses": 4,
+      "good_rate": 0.9,
+      "bad_rate": 0.0,
+      "kept": [
+        23.17943,
+        87.33982
+      ]
+    },
+    {
+      "stop": "Bhimpur",
+      "buses": 2,
+      "good_rate": 0.88,
+      "bad_rate": 0.12,
+      "kept": [
+        22.60787,
+        87.11068
+      ]
+    }
+  ],
+  "verified": [
+    {
+      "stop": "Betai",
+      "buses": 37,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.57583,
+        87.98958,
+        "high"
+      ],
+      "new": {
+        "lat": 23.805881,
+        "lon": 88.563526,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Tehatta",
+      "d_med_km": 5.61,
+      "med_detour_km": 0.02,
+      "road_snap_km": 0.03,
+      "addr": "Betai, Tehatta-I, Nadia, West Bengal"
+    },
+    {
+      "stop": "Najirpur",
+      "buses": 19,
+      "kind": "corrupted_fixed",
+      "old": [
+        24.4885,
+        88.01463,
+        "high"
+      ],
+      "new": {
+        "lat": 23.875715,
+        "lon": 88.537312,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Tehatta",
+      "d_med_km": 4.59,
+      "med_detour_km": 1.39,
+      "road_snap_km": 0.05,
+      "addr": "Nazirpur, Tehatta-I, Nadia, West Bengal"
+    },
+    {
+      "stop": "Palashi",
+      "buses": 17,
+      "kind": "corrupted_fixed",
+      "old": [
+        25.48614,
+        88.79397,
+        "high"
+      ],
+      "new": {
+        "lat": 23.78006,
+        "lon": 88.24703,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Rejinagar",
+      "d_med_km": 3.57,
+      "med_detour_km": 1.12,
+      "road_snap_km": 0.02,
+      "addr": "Palāshi, Nadia, Bengal"
+    },
+    {
+      "stop": "Shantipur",
+      "buses": 15,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.86275,
+        87.57365,
+        "high"
+      ],
+      "new": {
+        "lat": 23.26266,
+        "lon": 88.43503,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Krishnanagar",
+      "d_med_km": 8.56,
+      "med_detour_km": 4.58,
+      "road_snap_km": 0.04,
+      "addr": "Shantipur"
+    },
+    {
+      "stop": "Bara Andulia",
+      "buses": 9,
+      "kind": "corrupted_fixed",
+      "old": [
+        22.57517,
+        88.23964,
+        "high"
+      ],
+      "new": {
+        "lat": 23.630508,
+        "lon": 88.511777,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Tehatta",
+      "d_med_km": 3.26,
+      "med_detour_km": 0.9,
+      "road_snap_km": 0.18,
+      "addr": "Bara Andulia, Nakashipara, Nadia, West Bengal"
+    },
+    {
+      "stop": "Krishnanagar High Road",
+      "buses": 49,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.40576,
+        "lon": 88.49073,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Krishnanagar",
+      "d_med_km": 5.45,
+      "med_detour_km": 0.0,
+      "road_snap_km": 0.0,
+      "addr": "Krishnanagar, Nadia, Bengal"
+    },
+    {
+      "stop": "Parulia Bazar",
+      "buses": 20,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.446527,
+        "lon": 88.310898,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Chhatni",
+      "d_med_km": 1.97,
+      "med_detour_km": 0.28,
+      "road_snap_km": 0.03,
+      "addr": "Parulia Bazar"
+    },
+    {
+      "stop": "Mahishbathan",
+      "buses": 17,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.929185,
+        "lon": 88.612105,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Karimpur",
+      "d_med_km": 0.3,
+      "med_detour_km": 0.01,
+      "road_snap_km": 0.24,
+      "addr": "Mahish Bathan, Karimpur-II, Nadia, West Bengal"
+    },
+    {
+      "stop": "Boro Andulia",
+      "buses": 17,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.630508,
+        "lon": 88.511777,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Tehatta",
+      "d_med_km": 3.26,
+      "med_detour_km": 0.9,
+      "road_snap_km": 0.18,
+      "addr": "Bārā Āṅduliyā, Nakāshīpārā, Nadia, Paschim Banngaal"
+    },
+    {
+      "stop": "Barasat Colony",
+      "buses": 14,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.937135,
+        "lon": 88.627388,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Madhyamgram",
+      "d_med_km": 13.91,
+      "med_detour_km": 3.46,
+      "road_snap_km": 0.05,
+      "addr": "Barasat, Haringhata, Nadia, West Bengal"
+    },
+    {
+      "stop": "Purbasthali",
+      "buses": 10,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.4533,
+        "lon": 88.3239,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Chhatni",
+      "d_med_km": 1.56,
+      "med_detour_km": 0.0,
+      "road_snap_km": 0.16,
+      "addr": "Purbasthali"
+    },
+    {
+      "stop": "Bongaon 1 No Railgate Petrol Pump",
+      "buses": 8,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.04553,
+        "lon": 88.83084,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Bongaon Bus Stand",
+      "d_med_km": 0.48,
+      "med_detour_km": 0.48,
+      "road_snap_km": 0.01,
+      "addr": "Bongaon, North 24 Parganas, Bengal"
+    },
+    {
+      "stop": "Bakultala",
+      "buses": 6,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.978959,
+        "lon": 88.431466,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Hanskhali",
+      "d_med_km": 4.19,
+      "med_detour_km": 0.37,
+      "road_snap_km": 0.02,
+      "addr": "Bakul, B-7/128, Kalyani, Block B, Nadia, West Bengal, 741235"
+    },
+    {
+      "stop": "Kalyani Aiims",
+      "buses": 6,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.9757,
+        "lon": 88.4337,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Kalyani",
+      "d_med_km": 0.0,
+      "med_detour_km": 0.0,
+      "road_snap_km": 0.01,
+      "addr": "Kalyani, Nadia, Bengal"
+    },
+    {
+      "stop": "Shantipur Bypass",
+      "buses": 5,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.247845,
+        "lon": 88.435,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Ranaghat",
+      "d_med_km": 7.89,
+      "med_detour_km": 6.58,
+      "road_snap_km": 0.01,
+      "addr": "Santipur, Nadia, West Bengal"
+    },
+    {
+      "stop": "Gayeshpur",
+      "buses": 4,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.953206,
+        "lon": 88.473657,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Kalyani",
+      "d_med_km": 4.79,
+      "med_detour_km": 4.79,
+      "road_snap_km": 0.0,
+      "addr": "Gayeshpur Road, Gayespur, Chakdaha, Nadia, West Bengal, 741250"
+    },
+    {
+      "stop": "Palashipara",
+      "buses": 4,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.790831,
+        "lon": 88.448509,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Tehatta",
+      "d_med_km": 10.71,
+      "med_detour_km": 10.71,
+      "road_snap_km": 0.02,
+      "addr": "Palashipara, Tehatta-II, Nadia, West Bengal"
+    },
+    {
+      "stop": "Aranghata",
+      "buses": 4,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.198996,
+        "lon": 88.5817,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Ranaghat",
+      "d_med_km": 2.96,
+      "med_detour_km": 2.96,
+      "road_snap_km": 0.18,
+      "addr": "Aranghata, Nadia, West Bengal"
+    },
+    {
+      "stop": "Matiganj",
+      "buses": 4,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.047011,
+        "lon": 88.833589,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Helencha",
+      "d_med_km": 7.81,
+      "med_detour_km": 0.3,
+      "road_snap_km": 0.01,
+      "addr": "Matiganj, Joypur, North 24 Parganas, West Bengal"
+    },
+    {
+      "stop": "Fulia",
+      "buses": 4,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.2299,
+        "lon": 88.49634,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Ranaghat",
+      "d_med_km": 19.05,
+      "med_detour_km": 0.53,
+      "road_snap_km": 0.01,
+      "addr": "Phulia"
+    },
+    {
+      "stop": "Mayapur Hulor Ghat Bus Stand",
+      "buses": 4,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.426259,
+        "lon": 88.391867,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Krishnanagar",
+      "d_med_km": 10.34,
+      "med_detour_km": 10.34,
+      "road_snap_km": 0.03,
+      "addr": "Mayapur, Nadia, West Bengal"
+    },
+    {
+      "stop": "Kazipara",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.056961,
+        "lon": 88.516583,
+        "confidence": "high",
+        "score": 92,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Hanskhali",
+      "d_med_km": 10.42,
+      "med_detour_km": 0.05,
+      "road_snap_km": 0.11,
+      "addr": "Kazipara, Nadia, West Bengal"
+    },
+    {
+      "stop": "Barajaguli",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 22.936074,
+        "lon": 88.483067,
+        "confidence": "high",
+        "score": 92,
+        "source": "nominatim-xverified"
+      },
+      "neighbor": "Amdanga",
+      "d_med_km": 3.52,
+      "med_detour_km": 0.76,
+      "road_snap_km": 0.0,
+      "addr": "Magra - Barajaguli Road Corridor, Gayespur Town, Greater Kolkata, Kalyani, Nadia, West Bengal, 743193, India"
+    },
+    {
+      "stop": "Chakdaha",
+      "buses": 3,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 23.07841,
+        "lon": 88.52967,
+        "confidence": "high",
+        "score": 98,
+        "source": "arcgis+geonames-xverified"
+      },
+      "neighbor": "Ranaghat",
+      "d_med_km": 3.03,
+      "med_detour_km": 0.46,
+      "road_snap_km": 0.04,
+      "addr": "Chakdaha"
+    }
+  ],
+  "rejected": [
+    {
+      "stop": "Bajitpur",
+      "buses": 10,
+      "kind": "corrupted",
+      "neighbor": "Karimpur"
+    },
+    {
+      "stop": "Hematpur More",
+      "buses": 9,
+      "kind": "corrupted",
+      "neighbor": "Nadanghat More"
+    },
+    {
+      "stop": "Bahadurpur",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Mayapur"
+    },
+    {
+      "stop": "Berhampur",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Nadia"
+    },
+    {
+      "stop": "Hematpur",
+      "buses": 123,
+      "kind": "missing",
+      "neighbor": "Nadanghat"
+    },
+    {
+      "stop": "Bulbulitala",
+      "buses": 26,
+      "kind": "missing",
+      "neighbor": "Bohar"
+    },
+    {
+      "stop": "Shrirampur",
+      "buses": 24,
+      "kind": "missing",
+      "neighbor": "Chhatni"
+    },
+    {
+      "stop": "Bolgona",
+      "buses": 12,
+      "kind": "missing",
+      "neighbor": "Muratipur"
+    },
+    {
+      "stop": "Awalsiddhi",
+      "buses": 9,
+      "kind": "missing",
+      "neighbor": "Jaguli"
+    },
+    {
+      "stop": "Danesh Shaikh Lane",
+      "buses": 5,
+      "kind": "missing",
+      "neighbor": "Hanskhali"
+    },
+    {
+      "stop": "Amtala Phari",
+      "buses": 5,
+      "kind": "missing",
+      "neighbor": "Hanskhali"
+    },
+    {
+      "stop": "Narayana Hospital",
+      "buses": 5,
+      "kind": "missing",
+      "neighbor": "Hanskhali"
+    },
+    {
+      "stop": "Bataitala Phari",
+      "buses": 5,
+      "kind": "missing",
+      "neighbor": "Hanskhali"
+    },
+    {
+      "stop": "Avani Mall",
+      "buses": 5,
+      "kind": "missing",
+      "neighbor": "Hanskhali"
+    },
+    {
+      "stop": "Shibpur Bazar",
+      "buses": 5,
+      "kind": "missing",
+      "neighbor": "Hanskhali"
+    },
+    {
+      "stop": "Mallick Fatak",
+      "buses": 5,
+      "kind": "missing",
+      "neighbor": "Hanskhali"
+    },
+    {
+      "stop": "Bamanpukur",
+      "buses": 5,
+      "kind": "missing",
+      "neighbor": "Krishnanagar"
+    },
+    {
+      "stop": "Muragacha",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Hanshkhali"
+    },
+    {
+      "stop": "Bholamari",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Kaikhali"
+    },
+    {
+      "stop": "Shilberia",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Kaikhali"
+    },
+    {
+      "stop": "Garapota",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Helencha"
+    },
+    {
+      "stop": "Batar",
+      "buses": 4,
+      "kind": "missing",
+      "neighbor": "Helencha"
+    }
+  ]
+}

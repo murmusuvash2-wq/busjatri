@@ -1,0 +1,71 @@
+{
+  "district": "Uttar Dinajpur",
+  "buses": 152,
+  "verified_count": 2,
+  "rejected_count": 4,
+  "homonyms": [],
+  "verified": [
+    {
+      "stop": "Kishanganj",
+      "buses": 30,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 26.076135,
+        "lon": 87.939904,
+        "confidence": "high",
+        "score": 92,
+        "source": "nominatim-xverified"
+      },
+      "neighbor": "Islampur",
+      "d_med_km": 7.46,
+      "med_detour_km": 1.36,
+      "road_snap_km": 0.36,
+      "addr": "Kishanganj Airport, NH27, Kishanganj, Bihar, 855107, India"
+    },
+    {
+      "stop": "Harischandrapur",
+      "buses": 4,
+      "kind": "missing_added",
+      "old": null,
+      "new": {
+        "lat": 25.419375,
+        "lon": 87.876646,
+        "confidence": "medium",
+        "score": 80,
+        "source": "arcgis-xverified"
+      },
+      "neighbor": "Raiganj",
+      "d_med_km": 20.46,
+      "med_detour_km": 17.06,
+      "road_snap_km": 0.01,
+      "addr": "Uttar Harishchandrapur, Harischandrapur-I, Malda, West Bengal"
+    }
+  ],
+  "rejected": [
+    {
+      "stop": "Bidhannagar",
+      "buses": 23,
+      "kind": "corrupted",
+      "neighbor": "Chopra"
+    },
+    {
+      "stop": "Darjeeling",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Islampur"
+    },
+    {
+      "stop": "Dhubri",
+      "buses": 2,
+      "kind": "corrupted",
+      "neighbor": "Gangarampur"
+    },
+    {
+      "stop": "Karandighi",
+      "buses": 3,
+      "kind": "missing",
+      "reason": "weak verify dmed=15.3 mdet=9.2 road=None"
+    }
+  ]
+}
