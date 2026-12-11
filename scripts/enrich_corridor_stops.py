@@ -71,11 +71,23 @@ def enrich():
         sparse = [b for b in grp if len(b.get("stoppages") or []) <= 2]
         if not donors or not sparse:
             continue
+        best_any = max(donors, key=lambda x: len(x.get("stoppages") or []))
+        bset = {norm_place(s.get("name")) for s in (best_any.get("stoppages") or []) if s.get("name")}
+        unanimous_route = bool(bset) and all(
+            len(bset & {norm_place(s.get("name")) for s in (dn.get("stoppages") or []) if s.get("name")})
+            / max(1, min(len(bset), len({norm_place(s.get("name")) for s in (dn.get("stoppages") or []) if s.get("name")})))
+            >= 0.6
+            for dn in donors
+        )
         for sb in sparse:
             sop = (sb.get("operator") or "").strip().lower()
             match_d = [db for db in donors if (db.get("operator") or "").strip().lower() == sop]
             if not match_d:
-                continue
+                via_hint = "via" in (sb.get("bus_name") or "").lower() or "via" in (sb.get("route") or "").lower()
+                if unanimous_route and not via_hint:
+                    match_d = [best_any]
+                else:
+                    continue
             donor = max(match_d, key=lambda x: len(x.get("stoppages") or []))
             dstops = [s.get("name", "").strip() for s in (donor.get("stoppages") or []) if s.get("name")]
             if len(dstops) < 6:

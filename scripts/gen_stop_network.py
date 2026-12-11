@@ -331,6 +331,22 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
     else:
         first_last_chips = '<span class="schip hot">⏰ Runs on frequency</span>'
 
+    govt_n = sum(1 for _, b in {id(r[3]): r[3] for r in rows}.items() if "Govt" in badge_for(b))
+    priv_n = max(0, n_buses - govt_n)
+    top_dest_list = [d for d, _ in dests.most_common(4)]
+    op_mix_en = (
+        f"{govt_n} government and {priv_n} private services" if (govt_n and priv_n)
+        else (f"{govt_n} government corporation services" if govt_n else f"{n_buses} private / regional bus services")
+    )
+    window_en = f"operating between {first[1]} and {last[1]}" if (first and last) else "running on local frequency or unscheduled slots"
+    dest_en = f" Direct connections from {stop} reach {', '.join(top_dest_list)}." if top_dest_list else ""
+    overview_html = (
+        f'<section class="seo-section">'
+        f'<div class="note"><span class="label-en"><strong>About {esc(stop)} bus stop:</strong> {esc(stop)} is served by {n_buses} listed bus services ({op_mix_en}) across {len(routes)} routes, {window_en}.{esc(dest_en)} Boarding times above show both outbound and return schedules where available.</span>'
+        f'<span class="label-bn"><strong>{esc(stop)} বাস স্টপ তথ্য:</strong> এই স্টপেজে {len(routes)}টি রুটে মোট {n_buses}টি বাস চলাচল করে। যাত্রার আগে বোর্ডের সময় ও রুটের দিক যাচাই করুন।</span></div>'
+        f'</section>'
+    )
+
 
     crumb_ld = json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
@@ -391,6 +407,7 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
   <h3 class="section-title">Routes via {esc(stop)}</h3>
   <div class="chip-row hscroll">{''.join(chips)}</div>
 </section>
+{overview_html}
 <section class="seo-section">
   <a class="rel-chip" href="./">📚 Browse all stops A–Z</a>
 </section>

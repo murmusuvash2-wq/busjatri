@@ -70,6 +70,7 @@ body.has-ac-open .stats-inline{opacity:0.18;filter:blur(3px);pointer-events:none
 .bus-crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:12.5px;color:var(--ink-dim);margin:0 0 10px;line-height:1.45}
 .bus-crumbs a{color:var(--amber-ink);font-weight:600;text-decoration:none}
 .bus-crumbs a:hover{text-decoration:underline}
+#bjCheckinBox select,#bjCheckinBox input{min-height:38px;padding:7px 9px;border:1px solid rgba(33,28,22,.24);border-radius:8px;background:var(--surface,#fffcf4);color:var(--ink,#211c16);font:inherit;font-size:13px}
 
 /* round 2: FB button, weather small w/ icon, rail badge compact, rel buses */
 .wa-row .share-x-btn{background:#1877F2}

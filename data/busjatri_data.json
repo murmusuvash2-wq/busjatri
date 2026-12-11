@@ -393874,16 +393874,132 @@
       "route": "Kolkata - Bangalore",
       "stoppages": [
         {
-          "no": 1,
-          "name": "Kolkata",
-          "up_time": "7:00 PM",
-          "down_time": ""
+          "name": "Kolkata (Karunamoyee)",
+          "up_time": "7:00 PM"
         },
         {
-          "no": 2,
-          "name": "Bangalore",
-          "up_time": "9:00 PM",
-          "down_time": ""
+          "name": "Dharmatala",
+          "up_time": ""
+        },
+        {
+          "name": "Santragachi",
+          "up_time": ""
+        },
+        {
+          "name": "Kharagpur Bypass",
+          "up_time": ""
+        },
+        {
+          "name": "Baleswar",
+          "up_time": ""
+        },
+        {
+          "name": "Bhadrak",
+          "up_time": ""
+        },
+        {
+          "name": "Cuttack",
+          "up_time": ""
+        },
+        {
+          "name": "Bhubaneswar",
+          "up_time": ""
+        },
+        {
+          "name": "Berhampur",
+          "up_time": ""
+        },
+        {
+          "name": "Sompeta",
+          "up_time": ""
+        },
+        {
+          "name": "Ichchapuram",
+          "up_time": ""
+        },
+        {
+          "name": "Srikakulam",
+          "up_time": ""
+        },
+        {
+          "name": "Vizianagaram",
+          "up_time": ""
+        },
+        {
+          "name": "Visakhapatnam",
+          "up_time": ""
+        },
+        {
+          "name": "Tallapalem",
+          "up_time": ""
+        },
+        {
+          "name": "Nakkapali",
+          "up_time": ""
+        },
+        {
+          "name": "Jaggampeta",
+          "up_time": ""
+        },
+        {
+          "name": "Rajanagar",
+          "up_time": ""
+        },
+        {
+          "name": "Rajahmundry",
+          "up_time": ""
+        },
+        {
+          "name": "Ananthapalli",
+          "up_time": ""
+        },
+        {
+          "name": "Eluru",
+          "up_time": ""
+        },
+        {
+          "name": "Vijayawada",
+          "up_time": ""
+        },
+        {
+          "name": "Guntur",
+          "up_time": ""
+        },
+        {
+          "name": "Ongole",
+          "up_time": ""
+        },
+        {
+          "name": "Nellore",
+          "up_time": ""
+        },
+        {
+          "name": "Renigunta",
+          "up_time": ""
+        },
+        {
+          "name": "Tirupati",
+          "up_time": ""
+        },
+        {
+          "name": "Chittoor",
+          "up_time": ""
+        },
+        {
+          "name": "Bangalore (Attibele)",
+          "up_time": ""
+        },
+        {
+          "name": "Chandpura",
+          "up_time": ""
+        },
+        {
+          "name": "Bommasandra",
+          "up_time": ""
+        },
+        {
+          "name": "Electronic City",
+          "up_time": "9:00 PM"
         }
       ],
       "source": "shyamolibus.com",
@@ -396002,16 +396118,36 @@
       "route": "Kolkata - Contai",
       "stoppages": [
         {
-          "no": 1,
-          "name": "Kolkata",
-          "up_time": "6:00 AM",
-          "down_time": ""
+          "name": "Chandpal",
+          "up_time": "6:00 AM"
         },
         {
-          "no": 2,
+          "name": "Rohini",
+          "up_time": ""
+        },
+        {
+          "name": "Kultikri",
+          "up_time": ""
+        },
+        {
+          "name": "Keshiari",
+          "up_time": ""
+        },
+        {
+          "name": "Belda",
+          "up_time": ""
+        },
+        {
+          "name": "Khakurda",
+          "up_time": ""
+        },
+        {
+          "name": "Egra",
+          "up_time": ""
+        },
+        {
           "name": "Contai",
-          "up_time": "9:20 AM",
-          "down_time": ""
+          "up_time": "9:20 AM"
         }
       ],
       "source": "santoshbusservice.com",
@@ -412868,16 +413004,32 @@
       "route": "Kirnahar - Suri",
       "stoppages": [
         {
-          "no": 1,
           "name": "Kirnahar",
-          "up_time": "6:00 AM",
-          "down_time": ""
+          "up_time": "6:00 AM"
         },
         {
-          "no": 2,
+          "name": "Laghata",
+          "up_time": ""
+        },
+        {
+          "name": "Labpur",
+          "up_time": ""
+        },
+        {
+          "name": "Chauhata",
+          "up_time": ""
+        },
+        {
+          "name": "Ahmadpur",
+          "up_time": ""
+        },
+        {
+          "name": "Purandarpur",
+          "up_time": ""
+        },
+        {
           "name": "Suri",
-          "up_time": "7:25 AM",
-          "down_time": ""
+          "up_time": "7:25 AM"
         }
       ],
       "source": "wbbus.in",
@@ -415194,16 +415346,56 @@
       "route": "Memari - Bolpur",
       "stoppages": [
         {
-          "no": 1,
           "name": "Memari",
-          "up_time": "5:50 AM",
-          "down_time": ""
+          "up_time": "5:50 AM"
         },
         {
-          "no": 2,
+          "name": "Satgachia",
+          "up_time": ""
+        },
+        {
+          "name": "Kusumgram",
+          "up_time": ""
+        },
+        {
+          "name": "Bhatar",
+          "up_time": ""
+        },
+        {
+          "name": "Balgona",
+          "up_time": ""
+        },
+        {
+          "name": "Muratipur",
+          "up_time": ""
+        },
+        {
+          "name": "Natunhat",
+          "up_time": ""
+        },
+        {
+          "name": "Banshapara",
+          "up_time": ""
+        },
+        {
+          "name": "Bangachattra",
+          "up_time": ""
+        },
+        {
+          "name": "Sansat",
+          "up_time": ""
+        },
+        {
+          "name": "Bahari",
+          "up_time": ""
+        },
+        {
+          "name": "Muluk",
+          "up_time": ""
+        },
+        {
           "name": "Bolpur",
-          "up_time": "11:00 AM",
-          "down_time": ""
+          "up_time": "11:00 AM"
         }
       ],
       "source": "wbbus.in",
@@ -415654,16 +415846,32 @@
       "route": "Garhbeta - Ghatal",
       "stoppages": [
         {
-          "no": 1,
           "name": "Garhbeta",
-          "up_time": "6:15 AM",
-          "down_time": ""
+          "up_time": "6:15 AM"
         },
         {
-          "no": 2,
+          "name": "Chandrakona Road",
+          "up_time": ""
+        },
+        {
+          "name": "Chandrakona Town",
+          "up_time": ""
+        },
+        {
+          "name": "Khirpai",
+          "up_time": ""
+        },
+        {
+          "name": "Radhanagar",
+          "up_time": ""
+        },
+        {
+          "name": "Baroda Chowkan",
+          "up_time": ""
+        },
+        {
           "name": "Ghatal",
-          "up_time": "7:55 AM",
-          "down_time": ""
+          "up_time": "7:55 AM"
         }
       ],
       "source": "wbbus.in",
@@ -415826,16 +416034,116 @@
       "route": "Boga - Barasat",
       "stoppages": [
         {
-          "no": 1,
           "name": "Boga",
-          "up_time": "7:40 AM",
-          "down_time": ""
+          "up_time": "7:40 AM"
         },
         {
-          "no": 2,
-          "name": "Barasat",
-          "up_time": "3:40 PM",
-          "down_time": ""
+          "name": "Khejuri",
+          "up_time": ""
+        },
+        {
+          "name": "Henria",
+          "up_time": ""
+        },
+        {
+          "name": "Bajkul",
+          "up_time": ""
+        },
+        {
+          "name": "Chandipur",
+          "up_time": ""
+        },
+        {
+          "name": "Narghat",
+          "up_time": ""
+        },
+        {
+          "name": "Nandakumar",
+          "up_time": ""
+        },
+        {
+          "name": "Nimtouri",
+          "up_time": ""
+        },
+        {
+          "name": "Radhamoni",
+          "up_time": ""
+        },
+        {
+          "name": "Mecheda",
+          "up_time": ""
+        },
+        {
+          "name": "Kolaghat",
+          "up_time": ""
+        },
+        {
+          "name": "Bagnan",
+          "up_time": ""
+        },
+        {
+          "name": "Nimdighi",
+          "up_time": ""
+        },
+        {
+          "name": "Khalisani",
+          "up_time": ""
+        },
+        {
+          "name": "Panchla",
+          "up_time": ""
+        },
+        {
+          "name": "Ranihati",
+          "up_time": ""
+        },
+        {
+          "name": "Dhulagarh",
+          "up_time": ""
+        },
+        {
+          "name": "Ankurhati",
+          "up_time": ""
+        },
+        {
+          "name": "Salap",
+          "up_time": ""
+        },
+        {
+          "name": "Kona",
+          "up_time": ""
+        },
+        {
+          "name": "Ballyhalt",
+          "up_time": ""
+        },
+        {
+          "name": "Dakshineswar",
+          "up_time": ""
+        },
+        {
+          "name": "Dunlop",
+          "up_time": ""
+        },
+        {
+          "name": "Airport Gate 3",
+          "up_time": ""
+        },
+        {
+          "name": "Birati",
+          "up_time": ""
+        },
+        {
+          "name": "BT College",
+          "up_time": ""
+        },
+        {
+          "name": "Madhyamgram",
+          "up_time": ""
+        },
+        {
+          "name": "Barasat Chapadali",
+          "up_time": "3:40 PM"
         }
       ],
       "source": "wbbus.in",
@@ -420886,16 +421194,72 @@
       "route": "Guskara - Illambazar",
       "stoppages": [
         {
-          "no": 1,
-          "name": "Guskara",
-          "up_time": "6:15 AM",
-          "down_time": ""
+          "name": "Guskara Bus Stand",
+          "up_time": "6:15 AM"
         },
         {
-          "no": 2,
-          "name": "Illambazar",
-          "up_time": "8:10 AM",
-          "down_time": ""
+          "name": "Alutia",
+          "up_time": ""
+        },
+        {
+          "name": "Somaipur",
+          "up_time": ""
+        },
+        {
+          "name": "Ausgram",
+          "up_time": ""
+        },
+        {
+          "name": "Bannabagram",
+          "up_time": ""
+        },
+        {
+          "name": "Morebandh",
+          "up_time": ""
+        },
+        {
+          "name": "Uttar Ramnagar",
+          "up_time": ""
+        },
+        {
+          "name": "Dinnathpur",
+          "up_time": ""
+        },
+        {
+          "name": "Panduk Danga",
+          "up_time": ""
+        },
+        {
+          "name": "Chhora Hattala",
+          "up_time": ""
+        },
+        {
+          "name": "Akulia",
+          "up_time": ""
+        },
+        {
+          "name": "Hedogora",
+          "up_time": ""
+        },
+        {
+          "name": "Panrijangal",
+          "up_time": ""
+        },
+        {
+          "name": "Egaro Mile",
+          "up_time": ""
+        },
+        {
+          "name": "Dangal",
+          "up_time": ""
+        },
+        {
+          "name": "Basudha",
+          "up_time": ""
+        },
+        {
+          "name": "Illambazar Bus Stop",
+          "up_time": "8:10 AM"
         }
       ],
       "source": "wbbus.in",
@@ -424905,16 +425269,64 @@
       "route": "Panskura - Arambagh",
       "stoppages": [
         {
-          "no": 1,
           "name": "Panskura",
-          "up_time": "3:50 AM",
-          "down_time": "8:00 AM"
+          "up_time": "3:50 AM"
         },
         {
-          "no": 2,
+          "name": "Mechogram",
+          "up_time": ""
+        },
+        {
+          "name": "Keshapat",
+          "up_time": ""
+        },
+        {
+          "name": "Khukur Daha",
+          "up_time": ""
+        },
+        {
+          "name": "Goura",
+          "up_time": ""
+        },
+        {
+          "name": "Sultannagar",
+          "up_time": ""
+        },
+        {
+          "name": "Ghatal",
+          "up_time": ""
+        },
+        {
+          "name": "Baroda Chowkan",
+          "up_time": ""
+        },
+        {
+          "name": "Radhanagar",
+          "up_time": ""
+        },
+        {
+          "name": "Khirpai",
+          "up_time": ""
+        },
+        {
+          "name": "Srinagar",
+          "up_time": ""
+        },
+        {
+          "name": "Ramjibanpur",
+          "up_time": ""
+        },
+        {
+          "name": "Kamarpukur",
+          "up_time": ""
+        },
+        {
+          "name": "Goghat",
+          "up_time": ""
+        },
+        {
           "name": "Arambagh",
-          "up_time": "5:45 AM",
-          "down_time": "3:50 AM"
+          "up_time": "5:45 AM"
         }
       ],
       "source": "wbbus.in",
@@ -455016,16 +455428,52 @@
       "route": "Siliguri - Kolkata",
       "stoppages": [
         {
-          "no": 1,
           "name": "Siliguri",
-          "up_time": "5:30 AM",
-          "down_time": ""
+          "up_time": "5:30 AM"
         },
         {
-          "no": 2,
-          "name": "Kolkata (Rocket)",
-          "up_time": "7:30 AM",
-          "down_time": ""
+          "name": "Islampur",
+          "up_time": ""
+        },
+        {
+          "name": "Kishanganj",
+          "up_time": ""
+        },
+        {
+          "name": "Raiganj",
+          "up_time": ""
+        },
+        {
+          "name": "Malda",
+          "up_time": ""
+        },
+        {
+          "name": "Berhampore",
+          "up_time": ""
+        },
+        {
+          "name": "Krishnanagar",
+          "up_time": ""
+        },
+        {
+          "name": "Barasat",
+          "up_time": ""
+        },
+        {
+          "name": "Airport",
+          "up_time": ""
+        },
+        {
+          "name": "Dunlop",
+          "up_time": ""
+        },
+        {
+          "name": "Karunamoyee",
+          "up_time": ""
+        },
+        {
+          "name": "Esplanade",
+          "up_time": "7:30 AM"
         }
       ],
       "total_stoppages": 2,
@@ -455049,16 +455497,52 @@
       "route": "Siliguri - Kolkata",
       "stoppages": [
         {
-          "no": 1,
           "name": "Siliguri",
-          "up_time": "6:30 PM",
-          "down_time": ""
+          "up_time": "6:30 PM"
         },
         {
-          "no": 2,
-          "name": "Kolkata (AC)",
-          "up_time": "8:30 PM",
-          "down_time": ""
+          "name": "Islampur",
+          "up_time": ""
+        },
+        {
+          "name": "Kishanganj",
+          "up_time": ""
+        },
+        {
+          "name": "Raiganj",
+          "up_time": ""
+        },
+        {
+          "name": "Malda",
+          "up_time": ""
+        },
+        {
+          "name": "Berhampore",
+          "up_time": ""
+        },
+        {
+          "name": "Krishnanagar",
+          "up_time": ""
+        },
+        {
+          "name": "Barasat",
+          "up_time": ""
+        },
+        {
+          "name": "Airport",
+          "up_time": ""
+        },
+        {
+          "name": "Dunlop",
+          "up_time": ""
+        },
+        {
+          "name": "Karunamoyee",
+          "up_time": ""
+        },
+        {
+          "name": "Esplanade",
+          "up_time": "8:30 PM"
         }
       ],
       "total_stoppages": 2,
@@ -502540,16 +503024,76 @@
       "route": "Benachity - Kalna",
       "stoppages": [
         {
-          "no": 1,
           "name": "Benachity",
-          "up_time": "5:20 AM",
-          "down_time": ""
+          "up_time": "5:20 AM"
         },
         {
-          "no": 2,
+          "name": "Durgapur City Center",
+          "up_time": ""
+        },
+        {
+          "name": "Muchipara",
+          "up_time": ""
+        },
+        {
+          "name": "Panagarh",
+          "up_time": ""
+        },
+        {
+          "name": "Budbud",
+          "up_time": ""
+        },
+        {
+          "name": "Galsi",
+          "up_time": ""
+        },
+        {
+          "name": "Barddhaman Nawabhat Bus Stand",
+          "up_time": ""
+        },
+        {
+          "name": "Golapbag",
+          "up_time": ""
+        },
+        {
+          "name": "Barddhaman Station",
+          "up_time": ""
+        },
+        {
+          "name": "Hatgobindopur",
+          "up_time": ""
+        },
+        {
+          "name": "Nabastha",
+          "up_time": ""
+        },
+        {
+          "name": "Paharhati",
+          "up_time": ""
+        },
+        {
+          "name": "Satgachia",
+          "up_time": ""
+        },
+        {
+          "name": "Bohar",
+          "up_time": ""
+        },
+        {
+          "name": "Bulbulitala",
+          "up_time": ""
+        },
+        {
+          "name": "Madhupur",
+          "up_time": ""
+        },
+        {
+          "name": "Dhatrigram",
+          "up_time": ""
+        },
+        {
           "name": "Kalna",
-          "up_time": "9:40 AM",
-          "down_time": ""
+          "up_time": "9:40 AM"
         }
       ],
       "source": "wbbus.in",
@@ -503000,16 +503544,32 @@
       "route": "Guskara - Benachity",
       "stoppages": [
         {
-          "no": 1,
           "name": "Guskara",
-          "up_time": "5:00 AM",
-          "down_time": ""
+          "up_time": "5:00 AM"
         },
         {
-          "no": 2,
+          "name": "Dignagar",
+          "up_time": ""
+        },
+        {
+          "name": "Budbud",
+          "up_time": ""
+        },
+        {
+          "name": "Panagarh",
+          "up_time": ""
+        },
+        {
+          "name": "Durgapur (Muchipara)",
+          "up_time": ""
+        },
+        {
+          "name": "Durgapur (City Center)",
+          "up_time": ""
+        },
+        {
           "name": "Benachity",
-          "up_time": "7:20 AM",
-          "down_time": ""
+          "up_time": "7:20 AM"
         }
       ],
       "source": "wbbus.in",
@@ -503832,16 +504392,32 @@
       "route": "Guskara - Benachity",
       "stoppages": [
         {
-          "no": 1,
           "name": "Guskara",
-          "up_time": "4:10 AM",
-          "down_time": ""
+          "up_time": "4:10 AM"
         },
         {
-          "no": 2,
+          "name": "Dignagar",
+          "up_time": ""
+        },
+        {
+          "name": "Budbud",
+          "up_time": ""
+        },
+        {
+          "name": "Panagarh",
+          "up_time": ""
+        },
+        {
+          "name": "Durgapur (Muchipara)",
+          "up_time": ""
+        },
+        {
+          "name": "Durgapur (City Center)",
+          "up_time": ""
+        },
+        {
           "name": "Benachity",
-          "up_time": "",
-          "down_time": ""
+          "up_time": ""
         }
       ],
       "source": "wbbus.in",
@@ -504463,16 +505039,68 @@
       "route": "Katwa - Suri",
       "stoppages": [
         {
-          "no": 1,
           "name": "Katwa",
-          "up_time": "6:50 AM",
-          "down_time": ""
+          "up_time": "6:50 AM"
         },
         {
-          "no": 2,
+          "name": "Ketugram",
+          "up_time": ""
+        },
+        {
+          "name": "Pachundi",
+          "up_time": ""
+        },
+        {
+          "name": "Nirol",
+          "up_time": ""
+        },
+        {
+          "name": "Komorpur",
+          "up_time": ""
+        },
+        {
+          "name": "Kandra",
+          "up_time": ""
+        },
+        {
+          "name": "Futishanko",
+          "up_time": ""
+        },
+        {
+          "name": "Daskalgram",
+          "up_time": ""
+        },
+        {
+          "name": "Kirnahar",
+          "up_time": ""
+        },
+        {
+          "name": "Akupurchati",
+          "up_time": ""
+        },
+        {
+          "name": "Laghata",
+          "up_time": ""
+        },
+        {
+          "name": "Labhpur",
+          "up_time": ""
+        },
+        {
+          "name": "Chouhatta",
+          "up_time": ""
+        },
+        {
+          "name": "Ahmedpur",
+          "up_time": ""
+        },
+        {
+          "name": "Purundur",
+          "up_time": ""
+        },
+        {
           "name": "Suri",
-          "up_time": "10:00 AM",
-          "down_time": ""
+          "up_time": "10:00 AM"
         }
       ],
       "source": "wbbus.in",
@@ -533455,7 +534083,72 @@
       "departure_time": "",
       "arrival_time": "",
       "route": "Alisha - Digha",
-      "stoppages": [],
+      "stoppages": [
+        {
+          "name": "Alisha Bus Stand(Bardhaman)",
+          "up_time": ""
+        },
+        {
+          "name": "Telipukur",
+          "up_time": ""
+        },
+        {
+          "name": "Seharabazar",
+          "up_time": ""
+        },
+        {
+          "name": "Arambag",
+          "up_time": ""
+        },
+        {
+          "name": "Kamarpukur",
+          "up_time": ""
+        },
+        {
+          "name": "Khirpai",
+          "up_time": ""
+        },
+        {
+          "name": "Ghatal Bus Stand",
+          "up_time": ""
+        },
+        {
+          "name": "Mechogram",
+          "up_time": ""
+        },
+        {
+          "name": "Mecheda Station",
+          "up_time": ""
+        },
+        {
+          "name": "Nandakumar",
+          "up_time": ""
+        },
+        {
+          "name": "Henria",
+          "up_time": ""
+        },
+        {
+          "name": "Contai",
+          "up_time": ""
+        },
+        {
+          "name": "Ramannagar",
+          "up_time": ""
+        },
+        {
+          "name": "Old Digha",
+          "up_time": ""
+        },
+        {
+          "name": "New Digha",
+          "up_time": ""
+        },
+        {
+          "name": "Digha Border Busstand",
+          "up_time": ""
+        }
+      ],
       "total_stoppages": 0,
       "detail_url": "https://whereismybus.in/bus/sbstc-alisha-to-digha/",
       "source": "whereismybus.in"
@@ -533909,7 +534602,80 @@
       "departure_time": "",
       "arrival_time": "",
       "route": "Arambag - Digha",
-      "stoppages": [],
+      "stoppages": [
+        {
+          "name": "Arambag",
+          "up_time": ""
+        },
+        {
+          "name": "Kamarpukur",
+          "up_time": ""
+        },
+        {
+          "name": "Ramjibanpur",
+          "up_time": ""
+        },
+        {
+          "name": "Khirpai",
+          "up_time": ""
+        },
+        {
+          "name": "Ghatal Bus Stand",
+          "up_time": ""
+        },
+        {
+          "name": "Goura",
+          "up_time": ""
+        },
+        {
+          "name": "Mechogram",
+          "up_time": ""
+        },
+        {
+          "name": "Mecheda Station",
+          "up_time": ""
+        },
+        {
+          "name": "Nimtouri",
+          "up_time": ""
+        },
+        {
+          "name": "Nandakumar",
+          "up_time": ""
+        },
+        {
+          "name": "Bajkul",
+          "up_time": ""
+        },
+        {
+          "name": "Henria",
+          "up_time": ""
+        },
+        {
+          "name": "Contai",
+          "up_time": ""
+        },
+        {
+          "name": "Chaulkhola",
+          "up_time": ""
+        },
+        {
+          "name": "Ramannagar",
+          "up_time": ""
+        },
+        {
+          "name": "Old Digha",
+          "up_time": ""
+        },
+        {
+          "name": "New Digha",
+          "up_time": ""
+        },
+        {
+          "name": "Digha Border Busstand",
+          "up_time": ""
+        }
+      ],
       "total_stoppages": 0,
       "detail_url": "https://whereismybus.in/bus/sbstc-arambag-to-digha/",
       "source": "whereismybus.in"
