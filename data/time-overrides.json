@@ -27,7 +27,7 @@
       "down": "9:00 PM"
     }
   },
-  "ktr-government-be-7-1": {
+  "be-7-balurghat-esplanade-1": {
     "Malda": {
       "up": "9:00 PM"
     }
@@ -59,7 +59,7 @@
       "down": "8:15 AM"
     }
   },
-  "ktr-government-be-12-1": {
+  "be-12-purulia-esplanade-1": {
     "Asansol": {
       "up": "8:15 AM"
     }
@@ -73,7 +73,7 @@
       "down": "3:00 PM"
     }
   },
-  "ktr-government-be-19-1": {
+  "be-19-mayapur-esplanade-1": {
     "_dep": "3:00 PM",
     "Mayapur": {
       "up": "3:00 PM"
@@ -91,7 +91,7 @@
       "down": "3:30 PM"
     }
   },
-  "ktr-government-e-38-1": {
+  "e-38-mayapur-esplanade-1": {
     "_dep": "3:30 PM",
     "Mayapur": {
       "up": "3:30 PM"
@@ -109,7 +109,7 @@
       "down": "3:00 PM"
     }
   },
-  "ktr-government-e-40-2": {
+  "e-40-digha-esplanade-2": {
     "_dep": "3:00 PM",
     "Digha": {
       "up": "3:00 PM"
@@ -127,7 +127,7 @@
       "down": "1:50 PM"
     }
   },
-  "ktr-government-e-40-1-1": {
+  "e-40-1-digha-esplanade-1": {
     "_dep": "1:50 PM",
     "Digha": {
       "up": "1:50 PM"
@@ -136,7 +136,7 @@
       "down": "2:40 PM"
     }
   },
-  "ktr-government-e-45": {
+  "e-45-joka-depot-digha-45": {
     "Esplanade": {
       "up": "5:45 PM"
     },
@@ -153,7 +153,7 @@
       "down": "5:45 PM"
     }
   },
-  "ktr-government-act-5": {
+  "act-5-barasat-digha-5": {
     "Esplanade": {
       "up": "11:45 PM"
     },
@@ -170,7 +170,7 @@
       "down": "11:45 PM"
     }
   },
-  "ktr-government-e-17": {
+  "e-17-barasat-digha-17": {
     "Esplanade": {
       "up": "11:55 PM"
     },
@@ -178,7 +178,7 @@
       "down": "10:20 PM"
     }
   },
-  "ktr-government-e-17-2": {
+  "e-17-digha-barasat-2": {
     "_dep": "10:20 PM",
     "Digha": {
       "up": "10:20 PM"

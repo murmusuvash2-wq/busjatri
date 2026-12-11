@@ -19,8 +19,11 @@ by_url = {b['detail_url']: b for b in data['buses']
 used_ids = set(b['id'] for b in data['buses'])
 counters = defaultdict(int)
 
-def make_id(name):
-    base = f'bussathi-{slug(name)}'
+def make_id(name, origin="", dest=""):
+    o = slug(re.sub(r"\([^)]*\)", "", str(origin or "")))
+    d = slug(re.sub(r"\([^)]*\)", "", str(dest or "")))
+    parts = [p for p in (slug(name) or "bus", o, d) if p]
+    base = "-".join(parts)
     n = counters[base]
     while f'{base}-{n}' in used_ids:
         n += 1
@@ -30,7 +33,7 @@ def make_id(name):
 kept = added = no_stops_kept = 0
 for s in scraped:
     old = by_url.get(s.get('detail_url'))
-    bid = old['id'] if old else make_id(s.get('bus_name') or 'bus')
+    bid = old['id'] if old else make_id(s.get('bus_name') or 'bus', s.get('origin') or '', s.get('destination') or '')
     used_ids.add(bid)
     if old:
         kept += 1

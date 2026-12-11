@@ -73,15 +73,25 @@ def _op(b):
 
 
 def is_sbstc(b):
-    return "sbstc" in src(b) or "sbstc" in btype(b).lower() or _op(b) == "sbstc"
+    op = _op(b)
+    bn = (b.get("bus_name") or "").lower()
+    return (
+        "sbstc" in src(b)
+        or "sbstc" in btype(b).lower()
+        or "sbstc" in op
+        or "south bengal state transport" in op
+        or "sbstc" in bn
+    )
 
 
 def is_nbstc(b):
-    return "nbstc" in src(b) or _op(b) == "nbstc"
+    op = _op(b)
+    return "nbstc" in src(b) or "nbstc" in op or "north bengal state transport" in op
 
 
 def is_wbtc(b):
-    return "wbtc" in src(b) or _op(b) == "wbtc"
+    op = _op(b)
+    return "wbtc" in src(b) or "wbtc" in op or "cstc" in op or "calcutta state transport" in op
 
 
 def is_shyamoli(b):

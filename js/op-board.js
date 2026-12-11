@@ -73,9 +73,26 @@
       dL: dLow,
       oT: tokStr(oLow),
       dT: tokStr(dLow),
+      ux: null,
+      dx: null,
       sT: stops.map(function (x) { return { l: x.toLowerCase(), t: tokStr(x) }; })
     };
   });
+
+  function stopTimeAt(b, pos, isRev) {
+    if (pos < 0) return isRev ? null : b.tm;
+    if (pos === 0) return isRev ? (b.dx && b.dx[0] ? b.dx[0] : null) : b.tm;
+    var si = pos - 1;
+    if (b.st && si < b.st.length) {
+      var arr = isRev ? b.dx : b.ux;
+      if (arr && arr[si]) return arr[si];
+      if (!isRev && pos === b.st.length + 1) return null;
+      return isRev ? null : b.tm;
+    }
+    if (!isRev && b.ux && b.ux.length) return b.ux[b.ux.length - 1] || null;
+    if (isRev && b.dx && b.dx.length) return b.dx[b.dx.length - 1] || null;
+    return null;
+  }
 
   var STOPS = window.bjStops || null;
   var BJ_LANG = window.BJLang || null;
@@ -288,13 +305,15 @@
       var tmStr = m.t !== null ? fmtTime(m.t) : (isFreq ? (isBn ? 'নিয়মিত বিরতি' : 'Freq. / Daily') : (isBn ? 'সময় নেই' : 'Time N/A'));
       var busHref = '/#/bus/' + encodeURIComponent(b.id);
       var retPill = m.rev ? '<span class="op-ret-pill">' + (isBn ? 'ফেরা' : 'Return') + '</span>' : '';
+      var dirFrom = m.rev ? b.d : b.o;
+      var dirTo = m.rev ? b.o : b.d;
       var routeLink = b.hasPage
         ? '<a class="op-res-link" href="./' + encodeURIComponent(slug(b.o) + '-to-' + slug(b.d)) + '" onclick="event.stopPropagation()">' + (isBn ? 'রুট &rsaquo;' : 'Route &rsaquo;') + '</a>'
         : '';
       return '<div class="op-res-row" onclick="location.href=' + Q + busHref + Q + '">' +
         '<span class="t">' + esc(tmStr) + '</span>' +
         '<span class="op-res-mid"><span class="nm">' + esc(bnName(b.nm)) + retPill + '</span>' +
-        '<span class="dst">' + esc(bnName(b.o)) + ' &rarr; ' + esc(bnName(b.d)) + '</span></span>' +
+        '<span class="dst">' + esc(bnName(dirFrom)) + ' &rarr; ' + esc(bnName(dirTo)) + '</span></span>' +
         routeLink + '</div>';
     }).join('');
     var moreBtn = __opLastMatches.length > __opShown
@@ -339,33 +358,30 @@
     var dedup = Object.create(null);
     for (var i = 0; i < OP_DATA.length; i++) {
       var b = OP_DATA[i];
-      if (hrNum !== null && (b.tm === null || Math.floor(b.tm / 60) !== hrNum)) continue;
-      var rev = false;
+      var rev = false, fi = -1, ti = -1;
       if (fTerms.length && tTerms.length) {
-        var fi = posInOp(b, fTerms), ti = posInOp(b, tTerms);
+        fi = posInOp(b, fTerms); ti = posInOp(b, tTerms);
         if (fi < 0 || ti < 0 || fi === ti) continue;
         rev = fi > ti;
       } else if (fTerms.length) {
-        if (posInOp(b, fTerms) < 0) continue;
+        fi = posInOp(b, fTerms);
+        if (fi < 0) continue;
       } else if (tTerms.length) {
-        if (posInOp(b, tTerms) < 0) continue;
+        ti = posInOp(b, tTerms);
+        if (ti < 0) continue;
       }
-      if (b.tm !== null) {
-        var dk = skelName(b.nm) + '|' + b.tm + '|' + slug(b.d) + '|' + (rev ? 1 : 0);
+      var boardTm = stopTimeAt(b, fi, rev);
+      if (hrNum !== null && (boardTm === null || Math.floor(boardTm / 60) !== hrNum)) continue;
+      if (boardTm !== null) {
+        var dk = skelName(b.nm) + '|' + boardTm + '|' + slug(rev ? b.o : b.d) + '|' + (rev ? 1 : 0);
         if (dedup[dk]) continue;
         dedup[dk] = 1;
       }
-      matches.push({ b: b, t: b.tm, rev: rev });
+      matches.push({ b: b, t: boardTm, rev: rev });
     }
 
-    // Prefer forward orientation if forward matches exist; keep return matches labeled cleanly otherwise
-    var fwdCount = 0;
-    for (var fi2 = 0; fi2 < matches.length; fi2++) if (!matches[fi2].rev) fwdCount++;
-    if (fwdCount > 0) {
-      matches = matches.filter(function (m) { return !m.rev; });
-    }
-
-    if (!matches.length && (fRaw || tRaw) && !window.__bjOpStopsHydrated && OP_DATA.some(function (x) { return !x.st.length; }) && typeof fetch === 'function') {
+    // Hydrate full stops & up/down stop times from app-index.json whenever missing (not only on 0 results)
+    if (!window.__bjOpStopsHydrated && OP_DATA.some(function (x) { return !x.st.length || !x.ux; }) && typeof fetch === 'function') {
       window.__bjOpStopsHydrated = true;
       fetch('../data/app-index.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (full) {
         if (!full || !Array.isArray(full.buses)) return;
@@ -374,14 +390,24 @@
           var fb = full.buses[i2];
           if (fb && fb.id) byId[fb.id] = fb;
         }
+        var changed = false;
         for (var j2 = 0; j2 < OP_DATA.length; j2++) {
           var row = OP_DATA[j2], m = byId[row.id];
-          if (!m || row.st.length) continue;
-          var sts = Array.isArray(m.sx) && sn.length ? m.sx.map(function (ix) { return sn[ix] || ''; }).filter(Boolean) : [];
-          row.st = sts;
-          row.sT = sts.map(function (x) { return { l: x.toLowerCase(), t: tokStr(x) }; });
+          if (!m) continue;
+          if (Array.isArray(m.sx) && sn.length) {
+            var sts = m.sx.map(function (ix) { return sn[ix] || ''; }).filter(Boolean);
+            if (sts.length) {
+              row.st = sts;
+              row.sT = sts.map(function (x) { return { l: x.toLowerCase(), t: tokStr(x) }; });
+              changed = true;
+            }
+          }
+          if (Array.isArray(m.ux) && !row.ux) { row.ux = m.ux; changed = true; }
+          if (Array.isArray(m.dx) && !row.dx) { row.dx = m.dx; changed = true; }
         }
-        renderSearchResults();
+        if (changed && (fromI && fromI.value.trim() || toI && toI.value.trim() || (hourS && hourS.value !== 'any'))) {
+          renderSearchResults();
+        }
       }).catch(function () {});
     }
 

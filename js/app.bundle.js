@@ -865,6 +865,35 @@ h = Math.imul(h ^ (bytes ? bytes[i] : (s.charCodeAt(i) & 0xff)), 0x01000193) >>>
 }
 return 's' + (h & 63).toString(16).padStart(2, '0');
 }
+async function resolveBusIdAlias(id) {
+try {
+if (!window.__bjIdAliases) {
+const res = await fetch('data/id-aliases.json');
+window.__bjIdAliases = res.ok ? await res.json() : {};
+}
+const next = window.__bjIdAliases && window.__bjIdAliases[id];
+if (next && next !== id) return next;
+} catch (e) {}
+return null;
+}
+function migrateBusCommunityTimes(oldId, newId) {
+try {
+const k = 'busjatri-community-times-v1';
+const raw = localStorage.getItem(k);
+if (!raw || raw.indexOf(oldId + '|') === -1) return;
+const obj = JSON.parse(raw);
+let moved = false;
+Object.keys(obj).forEach(entry => {
+if (entry.indexOf(oldId + '|') === 0) {
+const nk = newId + entry.slice(oldId.length);
+if (!(nk in obj)) obj[nk] = obj[entry];
+delete obj[entry];
+moved = true;
+}
+});
+if (moved) localStorage.setItem(k, JSON.stringify(obj));
+} catch (e) {}
+}
 async function loadFullBus(id) {
 if (FULL_BUSES && FULL_BUSES[id]) return FULL_BUSES[id];
 try {
@@ -878,6 +907,15 @@ if (FULL_BUSES[id]) return FULL_BUSES[id];
 }
 }
 } catch (e) {}
+const aliased = await resolveBusIdAlias(id);
+if (aliased) {
+migrateBusCommunityTimes(id, aliased);
+try {
+const suffix = location.hash.includes('full=1') ? '?full=1' : '';
+history.replaceState(null, '', '#/bus/' + encodeURIComponent(aliased) + suffix);
+} catch (e) {}
+return await loadFullBus(aliased);
+}
 await loadFullBusData();
 return FULL_BUSES[id];
 }
@@ -1911,10 +1949,33 @@ try { return JSON.parse(localStorage.getItem(COMMUNITY_TIME_KEY) || '{}'); } cat
 }
 function communityTimeKey(busId, stopIndex, direction) { return busId + '|' + stopIndex + '|' + direction; }
 function normalizeCommunityTime(value) {
-var v = String(value || '').trim().replace('.', ':').toUpperCase();
+var v = String(value || '').trim().replace(/\./g, ':').toUpperCase();
+var bare = v.match(/^(\d{1,2})(\d{2})\s*(AM|PM)?$/);
+if (bare) {
+v = bare[1] + ':' + bare[2] + (bare[3] ? ' ' + bare[3] : '');
+}
+var hrOnly = v.match(/^(\d{1,2})\s*(AM|PM)$/);
+if (hrOnly) {
+v = hrOnly[1] + ':00 ' + hrOnly[2];
+}
+var m24 = v.match(/^(\d{1,2}):(\d{2})$/);
+if (m24) {
+var h24 = Number(m24[1]), mi24 = Number(m24[2]);
+if (h24 > 23 || mi24 > 59) return '';
+var ap24 = h24 >= 12 ? 'PM' : 'AM';
+var h12 = h24 % 12 || 12;
+return h12 + ':' + String(mi24).padStart(2, '0') + ' ' + ap24;
+}
 var m = v.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/);
-if (!m || Number(m[1]) < 1 || Number(m[1]) > 12 || Number(m[2]) > 59) return '';
-return Number(m[1]) + ':' + m[2] + ' ' + m[3];
+if (!m || Number(m[2]) > 59) return '';
+var h = Number(m[1]), mi = Number(m[2]), ap = m[3];
+if (h === 0) return '';
+if (h >= 13 && h <= 23) {
+ap = 'PM';
+h = h % 12 || 12;
+}
+if (h < 1 || h > 12) return '';
+return h + ':' + String(mi).padStart(2, '0') + ' ' + ap;
 }
 function addCommunityTime(busId, stopIndex, direction, stopName) {
 var value = normalizeCommunityTime(window.prompt('Enter time, for example 11:30 AM'));
@@ -2016,15 +2077,20 @@ if (!b) {
 el.innerHTML = '<div class="container" style="padding:40px"><div class="empty-state">' + icon('alert') + '<p>Bus not found.</p></div><div class="back-btn" onclick="location.hash=\'#/\'">' + icon('chevronLeft') + ' <span class=\"label-en\">Back</span><span class=\"label-bn\">পিছনে</span></div></div>';
 return;
 }
+if (b.id) id = b.id;
 const stops = b.stoppage_pages || b.stoppages || [];
 const INITIAL = 8;
 const showAll = location.hash.includes('full=1');
 const visible = showAll ? stops : stops.slice(0, INITIAL);
+const savedTimes = communityTimes();
+function downTimeAt(idx) {
+return (stops[idx] && stops[idx].down_time) || savedTimes[communityTimeKey(id, idx, 'down')] || '';
+}
 let retDepIdx = -1, retArrIdx = -1;
-for (let i = stops.length - 1; i >= 0; i--) { if (stops[i].down_time) { retDepIdx = i; break; } }
-for (let i = 0; i < stops.length; i++) { if (stops[i].down_time) { retArrIdx = i; break; } }
-const returnDeparture = retDepIdx >= 0 ? stops[retDepIdx].down_time : '';
-const returnArrival = (retArrIdx >= 0 && retArrIdx < retDepIdx) ? stops[retArrIdx].down_time : '';
+for (let i = stops.length - 1; i >= 0; i--) { if (downTimeAt(i)) { retDepIdx = i; break; } }
+for (let i = 0; i < stops.length; i++) { if (downTimeAt(i)) { retArrIdx = i; break; } }
+const returnDeparture = retDepIdx >= 0 ? downTimeAt(retDepIdx) : '';
+const returnArrival = (retArrIdx >= 0 && retArrIdx < retDepIdx) ? downTimeAt(retArrIdx) : '';
 const stopNames = stops.map(s => s.name).filter(Boolean);
 let mapUrl = '';
 if (stopNames.length >= 2) {
@@ -2082,9 +2148,34 @@ var h = Math.floor(dur / 60), m2 = dur % 60;
 var txt = (h ? h + 'h ' : '') + (h ? String(m2).padStart(2, '0') : m2) + 'm';
 return '<div class="info-item"><div class="lbl">Travel time</div><div class="val">\u2248 ' + txt + '</div></div>';
 })();
+const opLow = String(b.operator || '').toLowerCase();
+const bnLow = String(b.bus_name || '').toLowerCase();
+const btLow = String(b.bus_type || '').toUpperCase();
+let opCrumb = '';
+if (opLow.includes('sbstc') || opLow.includes('south bengal') || bnLow.includes('sbstc')) {
+opCrumb = '<a href="/bus-time-table/sbstc-buses">SBSTC</a><span aria-hidden="true">›</span>';
+} else if (opLow.includes('nbstc') || opLow.includes('north bengal') || bnLow.includes('nbstc')) {
+opCrumb = '<a href="/bus-time-table/nbstc-buses">NBSTC</a><span aria-hidden="true">›</span>';
+} else if (opLow.includes('wbtc') || opLow.includes('cstc') || opLow.includes('calcutta state')) {
+opCrumb = '<a href="/bus-time-table/wbtc-buses">WBTC</a><span aria-hidden="true">›</span>';
+} else if (opLow.includes('shyamoli') || bnLow.includes('shyamoli')) {
+opCrumb = '<a href="/bus-time-table/shyamoli-paribahan-buses">Shyamoli</a><span aria-hidden="true">›</span>';
+} else if (btLow.includes('AC') && !btLow.includes('NON')) {
+opCrumb = '<a href="/bus-time-table/volvo-ac-buses">Volvo AC</a><span aria-hidden="true">›</span>';
+}
+const routeCrumb = (b.origin && b.destination)
+? '<a href="#/search?from=' + encodeURIComponent(b.origin) + '&to=' + encodeURIComponent(b.destination) + '">' + esc(pn(b.origin)) + ' → ' + esc(pn(b.destination)) + '</a><span aria-hidden="true">›</span>'
+: '';
+const crumbsHtml =
+'<nav class="crumbs bus-crumbs" aria-label="Breadcrumb">' +
+'<a href="#/"><span class="label-en">Home</span><span class="label-bn">হোম</span></a><span aria-hidden="true">›</span>' +
+'<a href="/bus-time-table/"><span class="label-en">Bus Timetable</span><span class="label-bn">বাস সময়সূচী</span></a><span aria-hidden="true">›</span>' +
+opCrumb + routeCrumb +
+'<span>' + esc(b.bus_name || 'Bus') + '</span>' +
+'</nav>';
 el.innerHTML =
-'<div class="container" style="padding-top:22px;padding-bottom:40px">' +
-'<div class="back-btn" onclick="history.length>1?history.back():location.hash=\'#/\'">' + icon('chevronLeft') + ' <span class="label-en">Back</span><span class="label-bn">পিছনে</span></div>' +
+'<div class="container" style="padding-top:14px;padding-bottom:40px">' +
+crumbsHtml +
 '<div class="bus-head">' +
 '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">' +
 '<h2 style="flex:1 1 auto;min-width:0">' + esc(b.bus_name) + ' ' + busTypeBadge(b.bus_type) + '</h2>' +
@@ -2111,10 +2202,11 @@ travelItem +
 '<a class="report-btn" href="javascript:void(0)" onclick="toggleReport(this)" title="Report issue" aria-label="Report issue" data-id="' + esc(id) + '" data-bus="' + esc(b.bus_name) + '" data-reg="' + esc(b.reg_no || '') + '" data-org="' + esc(pn(b.origin)) + '" data-dest="' + esc(pn(b.destination)) + '" data-dep="' + esc(b.departure_time || '') + '">' + '<svg viewBox="0 0 24 24" style="width:18px;height:18px;flex:0 0 auto" aria-hidden="true" fill="currentColor"><path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"/></svg>' + '</a>' +
 '</div>' +
 (b.destination && b.destination !== '\u2014' ? '<div class="weather-card" id="weatherCard" data-dest="' + esc(b.destination) + '"><div class="lbl"><span class="label-en">Weather in ' + esc(b.destination) + ' (now)</span><span class="label-bn">' + esc(pn(b.destination)) + '-\u098f\u09b0 \u0986\u09ac\u09b9\u09be\u0993\u09df\u09be (\u098f\u0996\u09a8)</span></div><div class="val" id="weatherVal">Loading\u2026</div></div>' : '') +
-(stops.length ? '<h3 class="section-title" style="margin-top:22px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">' + icon('ticket') + ' <span class="label-en">Route Timetable</span><span class="label-bn">\u09b0\u09c1\u099f \u099f\u09be\u0987\u09ae\u099f\u09c7\u09ac\u09bf\u09b2</span><button type="button" class="bj-bus-addstop-btn" onclick="bjToggleAddBusStop(this)">+ <span class="label-en">Missing stop?</span><span class="label-bn">\u09b8\u09cd\u099f\u09aa \u09af\u09cb\u0997 \u0995\u09b0\u09c1\u09a8</span></button></h3><div id="bjAddBusStopBox" class="bj-suggest-form" style="display:none"><div class="bj-sf-grid"><input id="bjAbsName" type="text" placeholder="Stoppage name (e.g. Kanksa)" maxlength="60"><input id="bjAbsTime" type="text" placeholder="Approx time (e.g. 9:15 AM)" maxlength="24"><button type="button" class="bj-sf-send" onclick="bjSendAddBusStop(\'' + esc(id) + '\',\'' + esc(b.bus_name) + '\',\'' + esc(b.reg_no || '') + '\',\'' + esc(b.origin) + ' - ' + esc(b.destination) + '\')">Submit</button></div><div id="bjAbsDone" class="bj-sf-done" style="display:none"></div></div><div class="schedule-legend"><span><i class="legend-dot outbound"></i> From ' + esc(pn(b.origin)) + '</span><span><i class="legend-dot inbound"></i> Return to ' + esc(pn(b.origin)) + '</span><span class="community-note">Times marked \u201cUser updated\u201d are community-submitted.</span></div><div class="schedule-table"><div class="schedule-head"><span><span class="label-en">Stop</span><span class="label-bn">\u09b8\u09cd\u099f\u09aa</span></span><span><span class="label-en">Outbound</span><span class="label-bn">\u09af\u09be\u09a4\u09cd\u09b0\u09be</span></span><span><span class="label-en">Return</span><span class="label-bn">\u09ab\u09c7\u09b0\u09be</span></span></div><div class="stop-list">' + stopHTML + showMoreBtn + '</div></div>' : '<p style="color:var(--ink-dim);margin-top:12px"><span class="label-en">Stoppage details not available.</span><span class="label-bn">\u09b8\u09cd\u099f\u09aa\u09c7\u099c\u09c7\u09b0 \u09a4\u09a5\u09cd\u09af \u09a8\u09c7\u0987\u0964</span></p>') +
+(stops.length ? '<h3 class="section-title" style="margin-top:22px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">' + icon('ticket') + ' <span class="label-en">Route Timetable</span><span class="label-bn">\u09b0\u09c1\u099f \u099f\u09be\u0987\u09ae\u099f\u09c7\u09ac\u09bf\u09b2</span><button type="button" class="bj-bus-addstop-btn" onclick="bjNearStopOnBus()">\ud83d\udccd <span class="label-en">Nearest stop</span><span class="label-bn">\u0995\u09be\u099b\u09c7\u09b0 \u09b8\u09cd\u099f\u09aa</span></button><button type="button" class="bj-bus-addstop-btn" onclick="bjToggleAddBusStop(this)">+ <span class="label-en">Missing stop?</span><span class="label-bn">\u09b8\u09cd\u099f\u09aa \u09af\u09cb\u0997 \u0995\u09b0\u09c1\u09a8</span></button></h3><div id="bjBusNearBanner" class="bj-bus-near" style="display:none"></div><div id="bjAddBusStopBox" class="bj-suggest-form" style="display:none"><div class="bj-sf-grid"><input id="bjAbsName" type="text" placeholder="Stoppage name (e.g. Kanksa)" maxlength="60"><input id="bjAbsTime" type="text" placeholder="Approx time (e.g. 9:15 AM)" maxlength="24"><button type="button" class="bj-sf-send" onclick="bjSendAddBusStop(\'' + esc(id) + '\',\'' + esc(b.bus_name) + '\',\'' + esc(b.reg_no || '') + '\',\'' + esc(b.origin) + ' - ' + esc(b.destination) + '\')">Submit</button></div><div id="bjAbsDone" class="bj-sf-done" style="display:none"></div></div><div class="schedule-legend"><span><i class="legend-dot outbound"></i> From ' + esc(pn(b.origin)) + '</span><span><i class="legend-dot inbound"></i> Return to ' + esc(pn(b.origin)) + '</span><span class="community-note">Times marked \u201cUser updated\u201d are community-submitted.</span></div><div class="schedule-table"><div class="schedule-head"><span><span class="label-en">Stop</span><span class="label-bn">\u09b8\u09cd\u099f\u09aa</span></span><span><span class="label-en">Outbound</span><span class="label-bn">\u09af\u09be\u09a4\u09cd\u09b0\u09be</span></span><span><span class="label-en">Return</span><span class="label-bn">\u09ab\u09c7\u09b0\u09be</span></span></div><div class="stop-list">' + stopHTML + showMoreBtn + '</div></div>' : '<p style="color:var(--ink-dim);margin-top:12px"><span class="label-en">Stoppage details not available.</span><span class="label-bn">\u09b8\u09cd\u099f\u09aa\u09c7\u099c\u09c7\u09b0 \u09a4\u09a5\u09cd\u09af \u09a8\u09c7\u0987\u0964</span></p>') +
 '<p style="font-size:12px;color:var(--ink-dim);margin:10px 0 0"><span class="label-en">Data updated: </span><span class="label-bn">\u09b6\u09c7\u09b7 \u09b9\u09be\u09b2\u09a8\u09be\u0997\u09be\u09a6: </span>' + esc((DATA.meta||{}).last_updated || '') + '</p>' +
 '</div>';
 loadWeather();
+if (typeof bjApplyBusEstimates === 'function') bjApplyBusEstimates(b, stops, id);
 }
 window.bjToggleAddBusStop = function () {
 var box = document.getElementById('bjAddBusStopBox');
@@ -2122,6 +2214,147 @@ if (!box) return;
 var show = box.style.display === 'none';
 box.style.display = show ? 'block' : 'none';
 if (show) { var inp = document.getElementById('bjAbsName'); if (inp) inp.focus(); }
+};
+function bjCoordForStop(pts, name) {
+if (!pts || !name) return null;
+var clean = String(name).trim();
+if (pts[clean]) return pts[clean];
+var base = clean.replace(/\s*\([^)]*\)\s*/g, '').trim();
+if (base && pts[base]) return pts[base];
+var low = (base || clean).toLowerCase();
+var keys = Object.keys(pts);
+for (var i = 0; i < keys.length; i++) {
+if (keys[i].toLowerCase() === low) return pts[keys[i]];
+}
+return null;
+}
+function bjGeoKm(a, b) {
+var R = 6371, dLat = (b[0] - a[0]) * Math.PI / 180, dLon = (b[1] - a[1]) * Math.PI / 180;
+var s1 = Math.sin(dLat / 2), s2 = Math.sin(dLon / 2);
+var q = s1 * s1 + Math.cos(a[0] * Math.PI / 180) * Math.cos(b[0] * Math.PI / 180) * s2 * s2;
+return R * 2 * Math.atan2(Math.sqrt(q), Math.sqrt(1 - q));
+}
+function bjParseClockMin(t) {
+if (!t) return null;
+var m = /^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i.exec(String(t).trim());
+if (!m) return null;
+var h = +m[1], mi = +m[2], ap = (m[3] || '').toUpperCase();
+if (mi > 59) return null;
+if (ap === 'PM' && h < 12) h += 12;
+if (ap === 'AM' && h === 12) h = 0;
+if (h > 23) return null;
+return h * 60 + mi;
+}
+function bjFmtClockMin(m) {
+m = ((Math.round(m) % 1440) + 1440) % 1440;
+var h = Math.floor(m / 60), mi = m % 60, ap = h >= 12 ? 'PM' : 'AM';
+h = h % 12 || 12;
+return h + ':' + String(mi).padStart(2, '0') + ' ' + ap;
+}
+function bjBuildEstArray(stops, pts, key, anchorDep) {
+var n = stops.length;
+var known = [];
+for (var i = 0; i < n; i++) {
+var tm = bjParseClockMin(stops[i][key]);
+if (tm == null && i === 0 && key === 'up_time' && anchorDep) tm = bjParseClockMin(anchorDep);
+if (tm != null) known.push({ i: i, tm: tm });
+}
+if (!known.length) return [];
+var cumKm = [0];
+var lastCoord = bjCoordForStop(pts, stops[0] && stops[0].name);
+for (var j = 1; j < n; j++) {
+var c = bjCoordForStop(pts, stops[j] && stops[j].name);
+var d = (lastCoord && c) ? Math.max(2.5, bjGeoKm(lastCoord, c) * 1.25) : 12;
+if (c) lastCoord = c;
+cumKm[j] = cumKm[j - 1] + d;
+}
+var out = new Array(n);
+for (var k = 0; k < known.length; k++) out[known[k].i] = null;
+for (var idx = 0; idx < n; idx++) {
+if (stops[idx][key] || (idx === 0 && key === 'up_time' && anchorDep)) continue;
+var prev = null, next = null;
+for (var p = known.length - 1; p >= 0; p--) { if (known[p].i < idx) { prev = known[p]; break; } }
+for (var q = 0; q < known.length; q++) { if (known[q].i > idx) { next = known[q]; break; } }
+if (prev && next) {
+var dur = next.tm - prev.tm;
+if (dur < 0) dur += 1440;
+var spanKm = cumKm[next.i] - cumKm[prev.i];
+var frac = spanKm > 0 ? (cumKm[idx] - cumKm[prev.i]) / spanKm : ((idx - prev.i) / (next.i - prev.i));
+out[idx] = bjFmtClockMin(prev.tm + dur * frac);
+} else if (prev) {
+var dk = Math.max(4, cumKm[idx] - cumKm[prev.i]);
+out[idx] = bjFmtClockMin(prev.tm + Math.round((dk / 32) * 60));
+} else if (next) {
+var dk2 = Math.max(4, cumKm[next.i] - cumKm[idx]);
+out[idx] = bjFmtClockMin(next.tm - Math.round((dk2 / 32) * 60));
+}
+}
+return out;
+}
+window.bjApplyBusEstimates = function (b, stops, busId) {
+window.__bjCurBusCtx = { b: b, stops: stops, id: busId };
+if (!stops || !stops.length || typeof window.bjNearStop !== 'object' || typeof document === 'undefined') return;
+window.bjNearStop.loadStopPoints().then(function (pts) {
+if (!pts) return;
+window.__bjStopPoints = pts;
+var upEst = bjBuildEstArray(stops, pts, 'up_time', b.departure_time);
+var dnEst = bjBuildEstArray(stops, pts, 'down_time', null);
+var rows = document.querySelectorAll('.schedule-table .stop-row');
+rows.forEach(function (row, idx) {
+if (idx >= stops.length) return;
+var outCell = row.querySelector('.time-out');
+var inCell = row.querySelector('.time-in');
+if (outCell && upEst[idx] && outCell.querySelector('.add-time-btn') && !outCell.querySelector('.est-time')) {
+var sp = document.createElement('span');
+sp.className = 'est-time';
+sp.title = 'Estimated from route distance & schedule';
+sp.innerHTML = '~' + esc(upEst[idx]) + '<small>Est.</small>';
+outCell.insertBefore(sp, outCell.firstChild);
+}
+if (inCell && dnEst[idx] && inCell.querySelector('.add-time-btn') && !inCell.querySelector('.est-time')) {
+var sp2 = document.createElement('span');
+sp2.className = 'est-time';
+sp2.title = 'Estimated from route distance & return schedule';
+sp2.innerHTML = '~' + esc(dnEst[idx]) + '<small>Est.</small>';
+inCell.insertBefore(sp2, inCell.firstChild);
+}
+});
+}).catch(function () {});
+};
+window.bjNearStopOnBus = function () {
+var banner = document.getElementById('bjBusNearBanner');
+var ctx = window.__bjCurBusCtx;
+if (!banner || !ctx || typeof window.bjNearStop !== 'object') return;
+banner.style.display = 'block';
+banner.textContent = 'Checking your GPS location…';
+Promise.all([
+window.bjNearStop.detectGps(),
+window.bjNearStop.loadStopPoints()
+]).then(function (res) {
+var pos = res[0], pts = res[1];
+if (!pos) { banner.textContent = 'Please allow location access to find the nearest stop on this bus.'; return; }
+var best = null;
+(ctx.stops || []).forEach(function (s, idx) {
+var c = bjCoordForStop(pts, s.name);
+if (!c) return;
+var km = bjGeoKm([pos.lat, pos.lon], c);
+if (!best || km < best.km) best = { stop: s, idx: idx, km: km };
+});
+if (!best) { banner.textContent = 'Could not match stop coordinates on this route.'; return; }
+var upEst = bjBuildEstArray(ctx.stops, pts, 'up_time', ctx.b.departure_time);
+var tStr = best.stop.up_time || (upEst[best.idx] ? '~' + upEst[best.idx] + ' (Est.)' : '');
+banner.innerHTML = '<strong>\ud83d\udccd Nearest stop to you:</strong> ' + esc(pn(best.stop.name)) +
+' <span class="bj-bn-km">' + best.km.toFixed(1) + ' km away</span>' +
+(tStr ? ' &middot; <b>' + esc(tStr) + '</b>' : '');
+var rows = document.querySelectorAll('.schedule-table .stop-row');
+rows.forEach(function (r) { r.classList.remove('bj-near-hit'); });
+if (rows[best.idx]) {
+rows[best.idx].classList.add('bj-near-hit');
+try { rows[best.idx].scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+}
+}).catch(function () {
+banner.textContent = 'Location permission denied or unavailable.';
+});
 };
 window.bjSendAddBusStop = function (busId, busName, reg, route) {
 var nm = ((document.getElementById('bjAbsName') || {}).value || '').trim();
@@ -2774,29 +3007,69 @@ setTimeout(function () { d.style.opacity = '0'; setTimeout(function () { d.remov
 };
 function openBjTimeBox(busId, stopIndex, direction, existing) {
 document.querySelectorAll('.bj-timebox').forEach(function (x) { x.remove(); });
+document.querySelectorAll('.stop-row.bj-editing').forEach(function (r) { r.classList.remove('bj-editing'); });
+var allRows = document.querySelectorAll('.schedule-table .stop-row');
+var anchorRow = (stopIndex >= 0 && stopIndex < allRows.length) ? allRows[stopIndex] : null;
+if (anchorRow) anchorRow.classList.add('bj-editing');
+var bb = (typeof FULL_BUSES !== 'undefined' && FULL_BUSES && FULL_BUSES[busId]) || (typeof BUSES !== 'undefined' && BUSES && BUSES[busId]) || null;
+var stopArr = (bb && (bb.stoppage_pages || bb.stoppages)) || [];
+var stopObj = stopArr[stopIndex] || null;
+var stopLabel = (stopObj && stopObj.name) || (anchorRow && anchorRow.querySelector('.stop-name') ? anchorRow.querySelector('.stop-name').textContent.trim() : '');
 var other = communityTimes()[communityTimeKey(busId, stopIndex, direction === 'up' ? 'down' : 'up')];
 var otherMer = other ? (other.indexOf('PM') > -1 ? 'PM' : 'AM') : null;
 var existingMer = existing ? (existing.indexOf('PM') > -1 ? 'PM' : 'AM') : null;
-var mer = existingMer || (otherMer === 'AM' ? 'PM' : 'AM');
+var mer = existingMer || (otherMer === 'AM' ? 'PM' : (direction === 'down' ? 'PM' : 'AM'));
 var box = document.createElement('div');
-box.className = 'bj-timebox';
-box.innerHTML = '<input type="tel" placeholder="11:30" maxlength="5" aria-label="time" value="' + escHtml(existing ? existing.split(' ')[0] : '') + '">' +
+box.className = 'bj-timebox' + (anchorRow ? ' bj-timebox-inline' : '');
+var dirLbl = direction === 'down'
+? (typeof LANG !== 'undefined' && LANG === 'bn' ? 'ফেরার সময়' : 'Return time')
+: (typeof LANG !== 'undefined' && LANG === 'bn' ? 'যাত্রার সময়' : 'Outbound time');
+box.innerHTML =
+'<div class="bj-tb-head"><span><b>' + escHtml(dirLbl) + '</b>' + (stopLabel ? ' · ' + escHtml(stopLabel) : '') + '</span>' +
+'<button type="button" class="bj-no" title="Close">✕</button></div>' +
+'<div class="bj-tb-row">' +
+'<input type="text" inputmode="numeric" class="bj-time-in" placeholder="5:30" maxlength="8" aria-label="time" value="' + escHtml(existing ? existing.split(' ')[0] : '') + '">' +
 '<button type="button" class="bj-mer" title="AM/PM"></button>' +
 '<input type="text" class="bj-name" placeholder="' + (typeof LANG !== 'undefined' && LANG === 'bn' ? '\u09a8\u09be\u09ae (\u0990\u099a\u09cd\u099b\u09bf\u0995)' : 'Name (optional)') + '" maxlength="30" aria-label="name">' +
-'<button type="button" class="bj-ok" title="Save">✓</button>' +
+'<button type="button" class="bj-ok" title="Save">Save ✓</button>' +
 (existing ? '<button type="button" class="bj-del" title="Delete">' + TRASH_SVG + '</button>' : '') +
-'<button type="button" class="bj-no" title="Close">✕</button>';
-var input = box.querySelector('input');
+'</div>' +
+'<div class="bj-tb-err" style="display:none"></div>';
+var input = box.querySelector('.bj-time-in');
+var errEl = box.querySelector('.bj-tb-err');
 var merBtn = box.querySelector('.bj-mer');
+try {
+var nmEl = box.querySelector('.bj-name');
+var savedNm = localStorage.getItem('bj-name') || '';
+if (nmEl && savedNm) nmEl.value = savedNm;
+} catch (eNm) {}
 function paint() {
 merBtn.textContent = mer;
 merBtn.className = 'bj-mer' + (mer === 'PM' ? ' pm' : '') + (otherMer && mer === otherMer ? ' warn' : '');
 }
 paint();
 merBtn.addEventListener('click', function () { mer = mer === 'AM' ? 'PM' : 'AM'; paint(); input.focus(); });
+function closeBox() {
+if (anchorRow) anchorRow.classList.remove('bj-editing');
+box.remove();
+}
 function save() {
-var v = normalizeCommunityTime(input.value + ' ' + mer);
-if (!v) { input.value = ''; input.placeholder = '11:30?'; input.focus(); return; }
+var raw = String(input.value || '').trim();
+var hasMer = /\b(am|pm)\b/i.test(raw);
+var is24 = /^(\d{1,2})[:.](\d{2})$/.test(raw) && Number(raw.split(/[:.]/)[0]) >= 13;
+var combined = (hasMer || is24) ? raw : (raw + ' ' + mer);
+var v = normalizeCommunityTime(combined);
+if (!v) {
+if (errEl) {
+errEl.textContent = (typeof LANG !== 'undefined' && LANG === 'bn')
+? 'সঠিক সময় লিখুন, যেমন 5:30 বা 17:30'
+: 'Enter valid time like 5:30, 530, or 17:30';
+errEl.style.display = 'block';
+}
+input.focus();
+return;
+}
+if (errEl) errEl.style.display = 'none';
 var times = communityTimes();
 times[communityTimeKey(busId, stopIndex, direction)] = v;
 try { localStorage.setItem(COMMUNITY_TIME_KEY, JSON.stringify(times)); } catch (e) {}
@@ -2804,31 +3077,42 @@ try {
 var nmI = box.querySelector('.bj-name');
 var nm = nmI ? nmI.value.trim() : '';
 if (nm) { try { localStorage.setItem('bj-name', nm); } catch (e2) {} }
-var bb = (typeof BUSES !== 'undefined' && BUSES[busId]) || null;
-var stn = (bb && bb.stoppages && bb.stoppages[stopIndex]) ? bb.stoppages[stopIndex].name : '';
+var curBus = (typeof FULL_BUSES !== 'undefined' && FULL_BUSES && FULL_BUSES[busId]) || (typeof BUSES !== 'undefined' && BUSES && BUSES[busId]) || null;
+var stArr = (curBus && (curBus.stoppage_pages || curBus.stoppages)) || [];
+var stn = stArr[stopIndex] ? stArr[stopIndex].name : stopLabel;
 if (typeof sendReport === 'function') {
-sendReport({ type: 'add-time', bus: bb ? bb.bus_name : '', bus_id: busId,
+sendReport({ type: 'add-time', bus: curBus ? curBus.bus_name : '', bus_id: busId,
 stop: stn || '', dir: direction, time: v, note: '',
-page: location.href, name: nm, reg: bb ? (bb.reg_no || '') : '',
-route: bb ? ((bb.origin || '') + ' \u21c4 ' + (bb.destination || '')) : '', current: '' });
+page: location.href, name: nm, reg: curBus ? (curBus.reg_no || '') : '',
+route: curBus ? ((curBus.origin || '') + ' \u21c4 ' + (curBus.destination || '')) : '', current: '' });
 }
 } catch (e3) {  }
-box.remove();
-render();
-try { bjToast((typeof LANG !== 'undefined' && LANG === 'bn') ? '\u0985\u09ac\u09a6\u09be\u09a8\u09c7\u09b0 \u099c\u09a8\u09cd\u09af \u09a7\u09a8\u09cd\u09af\u09ac\u09be\u09a6!' : 'Thank you for contributing!'); } catch (e4) {}
+var keepY = window.scrollY || window.pageYOffset || 0;
+closeBox();
+var p = render();
+Promise.resolve(p).then(function () {
+setTimeout(function () { window.scrollTo(0, keepY); }, 30);
+});
+try { bjToast((typeof LANG !== 'undefined' && LANG === 'bn') ? '\u0985\u09ac\u09a6\u09be\u09a8\u09c7\u09b0 \u099c\u09a8\u09cd\u09af \u09a7\u09a8\u09cd\u09af\u09ac\u09be\u09a6!' : 'Time saved! Thank you for contributing.'); } catch (e4) {}
 }
 box.querySelector('.bj-ok').addEventListener('click', save);
-box.querySelector('.bj-no').addEventListener('click', function () { box.remove(); });
+box.querySelector('.bj-no').addEventListener('click', closeBox);
 var delBtn = box.querySelector('.bj-del');
 if (delBtn) delBtn.addEventListener('click', function () {
 var times = communityTimes();
 delete times[communityTimeKey(busId, stopIndex, direction)];
 try { localStorage.setItem(COMMUNITY_TIME_KEY, JSON.stringify(times)); } catch (e) {}
-box.remove();
-render();
+var keepY = window.scrollY || window.pageYOffset || 0;
+closeBox();
+Promise.resolve(render()).then(function () { setTimeout(function () { window.scrollTo(0, keepY); }, 30); });
 });
 input.addEventListener('keydown', function (e) { if (e.key === 'Enter') save(); });
+if (anchorRow && anchorRow.parentNode) {
+anchorRow.parentNode.insertBefore(box, anchorRow.nextSibling);
+try { box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (eSc) {}
+} else {
 document.body.appendChild(box);
+}
 setTimeout(function () { input.focus(); input.select(); }, 60);
 }
 if (typeof addCommunityTime === 'function' && !window.__bjAddTimeV3) {

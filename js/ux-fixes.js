@@ -730,29 +730,76 @@
 
   function openBjTimeBox(busId, stopIndex, direction, existing) {
     document.querySelectorAll('.bj-timebox').forEach(function (x) { x.remove(); });
+    document.querySelectorAll('.stop-row.bj-editing').forEach(function (r) { r.classList.remove('bj-editing'); });
+    var allRows = document.querySelectorAll('.schedule-table .stop-row');
+    var anchorRow = (stopIndex >= 0 && stopIndex < allRows.length) ? allRows[stopIndex] : null;
+    if (anchorRow) anchorRow.classList.add('bj-editing');
+
+    var bb = (typeof FULL_BUSES !== 'undefined' && FULL_BUSES && FULL_BUSES[busId]) || (typeof BUSES !== 'undefined' && BUSES && BUSES[busId]) || null;
+    var stopArr = (bb && (bb.stoppage_pages || bb.stoppages)) || [];
+    var stopObj = stopArr[stopIndex] || null;
+    var stopLabel = (stopObj && stopObj.name) || (anchorRow && anchorRow.querySelector('.stop-name') ? anchorRow.querySelector('.stop-name').textContent.trim() : '');
+
     var other = communityTimes()[communityTimeKey(busId, stopIndex, direction === 'up' ? 'down' : 'up')];
     var otherMer = other ? (other.indexOf('PM') > -1 ? 'PM' : 'AM') : null;
     var existingMer = existing ? (existing.indexOf('PM') > -1 ? 'PM' : 'AM') : null;
-    var mer = existingMer || (otherMer === 'AM' ? 'PM' : 'AM');
+    var mer = existingMer || (otherMer === 'AM' ? 'PM' : (direction === 'down' ? 'PM' : 'AM'));
+
     var box = document.createElement('div');
-    box.className = 'bj-timebox';
-    box.innerHTML = '<input type="tel" placeholder="11:30" maxlength="5" aria-label="time" value="' + escHtml(existing ? existing.split(' ')[0] : '') + '">' +
-      '<button type="button" class="bj-mer" title="AM/PM"></button>' +
-      '<input type="text" class="bj-name" placeholder="' + (typeof LANG !== 'undefined' && LANG === 'bn' ? '\u09a8\u09be\u09ae (\u0990\u099a\u09cd\u099b\u09bf\u0995)' : 'Name (optional)') + '" maxlength="30" aria-label="name">' +
-      '<button type="button" class="bj-ok" title="Save">✓</button>' +
-      (existing ? '<button type="button" class="bj-del" title="Delete">' + TRASH_SVG + '</button>' : '') +
-      '<button type="button" class="bj-no" title="Close">✕</button>';
-    var input = box.querySelector('input');
+    box.className = 'bj-timebox' + (anchorRow ? ' bj-timebox-inline' : '');
+    var dirLbl = direction === 'down'
+      ? (typeof LANG !== 'undefined' && LANG === 'bn' ? 'ফেরার সময়' : 'Return time')
+      : (typeof LANG !== 'undefined' && LANG === 'bn' ? 'যাত্রার সময়' : 'Outbound time');
+    box.innerHTML =
+      '<div class="bj-tb-head"><span><b>' + escHtml(dirLbl) + '</b>' + (stopLabel ? ' · ' + escHtml(stopLabel) : '') + '</span>' +
+        '<button type="button" class="bj-no" title="Close">✕</button></div>' +
+      '<div class="bj-tb-row">' +
+        '<input type="text" inputmode="numeric" class="bj-time-in" placeholder="5:30" maxlength="8" aria-label="time" value="' + escHtml(existing ? existing.split(' ')[0] : '') + '">' +
+        '<button type="button" class="bj-mer" title="AM/PM"></button>' +
+        '<input type="text" class="bj-name" placeholder="' + (typeof LANG !== 'undefined' && LANG === 'bn' ? '\u09a8\u09be\u09ae (\u0990\u099a\u09cd\u099b\u09bf\u0995)' : 'Name (optional)') + '" maxlength="30" aria-label="name">' +
+        '<button type="button" class="bj-ok" title="Save">Save ✓</button>' +
+        (existing ? '<button type="button" class="bj-del" title="Delete">' + TRASH_SVG + '</button>' : '') +
+      '</div>' +
+      '<div class="bj-tb-err" style="display:none"></div>';
+
+    var input = box.querySelector('.bj-time-in');
+    var errEl = box.querySelector('.bj-tb-err');
     var merBtn = box.querySelector('.bj-mer');
+    try {
+      var nmEl = box.querySelector('.bj-name');
+      var savedNm = localStorage.getItem('bj-name') || '';
+      if (nmEl && savedNm) nmEl.value = savedNm;
+    } catch (eNm) {}
+
     function paint() {
       merBtn.textContent = mer;
       merBtn.className = 'bj-mer' + (mer === 'PM' ? ' pm' : '') + (otherMer && mer === otherMer ? ' warn' : '');
     }
     paint();
     merBtn.addEventListener('click', function () { mer = mer === 'AM' ? 'PM' : 'AM'; paint(); input.focus(); });
+
+    function closeBox() {
+      if (anchorRow) anchorRow.classList.remove('bj-editing');
+      box.remove();
+    }
+
     function save() {
-      var v = normalizeCommunityTime(input.value + ' ' + mer);
-      if (!v) { input.value = ''; input.placeholder = '11:30?'; input.focus(); return; }
+      var raw = String(input.value || '').trim();
+      var hasMer = /\b(am|pm)\b/i.test(raw);
+      var is24 = /^(\d{1,2})[:.](\d{2})$/.test(raw) && Number(raw.split(/[:.]/)[0]) >= 13;
+      var combined = (hasMer || is24) ? raw : (raw + ' ' + mer);
+      var v = normalizeCommunityTime(combined);
+      if (!v) {
+        if (errEl) {
+          errEl.textContent = (typeof LANG !== 'undefined' && LANG === 'bn')
+            ? 'সঠিক সময় লিখুন, যেমন 5:30 বা 17:30'
+            : 'Enter valid time like 5:30, 530, or 17:30';
+          errEl.style.display = 'block';
+        }
+        input.focus();
+        return;
+      }
+      if (errEl) errEl.style.display = 'none';
       var times = communityTimes();
       times[communityTimeKey(busId, stopIndex, direction)] = v;
       try { localStorage.setItem(COMMUNITY_TIME_KEY, JSON.stringify(times)); } catch (e) {}
@@ -761,31 +808,44 @@
         var nmI = box.querySelector('.bj-name');
         var nm = nmI ? nmI.value.trim() : '';
         if (nm) { try { localStorage.setItem('bj-name', nm); } catch (e2) {} }
-        var bb = (typeof BUSES !== 'undefined' && BUSES[busId]) || null;
-        var stn = (bb && bb.stoppages && bb.stoppages[stopIndex]) ? bb.stoppages[stopIndex].name : '';
+        var curBus = (typeof FULL_BUSES !== 'undefined' && FULL_BUSES && FULL_BUSES[busId]) || (typeof BUSES !== 'undefined' && BUSES && BUSES[busId]) || null;
+        var stArr = (curBus && (curBus.stoppage_pages || curBus.stoppages)) || [];
+        var stn = stArr[stopIndex] ? stArr[stopIndex].name : stopLabel;
         if (typeof sendReport === 'function') {
-          sendReport({ type: 'add-time', bus: bb ? bb.bus_name : '', bus_id: busId,
+          sendReport({ type: 'add-time', bus: curBus ? curBus.bus_name : '', bus_id: busId,
             stop: stn || '', dir: direction, time: v, note: '',
-            page: location.href, name: nm, reg: bb ? (bb.reg_no || '') : '',
-            route: bb ? ((bb.origin || '') + ' \u21c4 ' + (bb.destination || '')) : '', current: '' });
+            page: location.href, name: nm, reg: curBus ? (curBus.reg_no || '') : '',
+            route: curBus ? ((curBus.origin || '') + ' \u21c4 ' + (curBus.destination || '')) : '', current: '' });
         }
       } catch (e3) { /* never block saving */ }
-      box.remove();
-      render();
-      try { bjToast((typeof LANG !== 'undefined' && LANG === 'bn') ? '\u0985\u09ac\u09a6\u09be\u09a8\u09c7\u09b0 \u099c\u09a8\u09cd\u09af \u09a7\u09a8\u09cd\u09af\u09ac\u09be\u09a6!' : 'Thank you for contributing!'); } catch (e4) {}
+      var keepY = window.scrollY || window.pageYOffset || 0;
+      closeBox();
+      var p = render();
+      Promise.resolve(p).then(function () {
+        setTimeout(function () { window.scrollTo(0, keepY); }, 30);
+      });
+      try { bjToast((typeof LANG !== 'undefined' && LANG === 'bn') ? '\u0985\u09ac\u09a6\u09be\u09a8\u09c7\u09b0 \u099c\u09a8\u09cd\u09af \u09a7\u09a8\u09cd\u09af\u09ac\u09be\u09a6!' : 'Time saved! Thank you for contributing.'); } catch (e4) {}
     }
+
     box.querySelector('.bj-ok').addEventListener('click', save);
-    box.querySelector('.bj-no').addEventListener('click', function () { box.remove(); });
+    box.querySelector('.bj-no').addEventListener('click', closeBox);
     var delBtn = box.querySelector('.bj-del');
     if (delBtn) delBtn.addEventListener('click', function () {
       var times = communityTimes();
       delete times[communityTimeKey(busId, stopIndex, direction)];
       try { localStorage.setItem(COMMUNITY_TIME_KEY, JSON.stringify(times)); } catch (e) {}
-      box.remove();
-      render();
+      var keepY = window.scrollY || window.pageYOffset || 0;
+      closeBox();
+      Promise.resolve(render()).then(function () { setTimeout(function () { window.scrollTo(0, keepY); }, 30); });
     });
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter') save(); });
-    document.body.appendChild(box);
+
+    if (anchorRow && anchorRow.parentNode) {
+      anchorRow.parentNode.insertBefore(box, anchorRow.nextSibling);
+      try { box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (eSc) {}
+    } else {
+      document.body.appendChild(box);
+    }
     setTimeout(function () { input.focus(); input.select(); }, 60);
   }
   if (typeof addCommunityTime === 'function' && !window.__bjAddTimeV3) {

@@ -688,6 +688,35 @@ function busDetailShard(id) {
   return 's' + (h & 63).toString(16).padStart(2, '0');
 }
 
+async function resolveBusIdAlias(id) {
+  try {
+    if (!window.__bjIdAliases) {
+      const res = await fetch('data/id-aliases.json');
+      window.__bjIdAliases = res.ok ? await res.json() : {};
+    }
+    const next = window.__bjIdAliases && window.__bjIdAliases[id];
+    if (next && next !== id) return next;
+  } catch (e) {}
+  return null;
+}
+function migrateBusCommunityTimes(oldId, newId) {
+  try {
+    const k = 'busjatri-community-times-v1';
+    const raw = localStorage.getItem(k);
+    if (!raw || raw.indexOf(oldId + '|') === -1) return;
+    const obj = JSON.parse(raw);
+    let moved = false;
+    Object.keys(obj).forEach(entry => {
+      if (entry.indexOf(oldId + '|') === 0) {
+        const nk = newId + entry.slice(oldId.length);
+        if (!(nk in obj)) obj[nk] = obj[entry];
+        delete obj[entry];
+        moved = true;
+      }
+    });
+    if (moved) localStorage.setItem(k, JSON.stringify(obj));
+  } catch (e) {}
+}
 async function loadFullBus(id) {
   if (FULL_BUSES && FULL_BUSES[id]) return FULL_BUSES[id];
   try {
@@ -701,6 +730,15 @@ async function loadFullBus(id) {
       }
     }
   } catch (e) {}
+  const aliased = await resolveBusIdAlias(id);
+  if (aliased) {
+    migrateBusCommunityTimes(id, aliased);
+    try {
+      const suffix = location.hash.includes('full=1') ? '?full=1' : '';
+      history.replaceState(null, '', '#/bus/' + encodeURIComponent(aliased) + suffix);
+    } catch (e) {}
+    return await loadFullBus(aliased);
+  }
   await loadFullBusData();
   return FULL_BUSES[id];
 }

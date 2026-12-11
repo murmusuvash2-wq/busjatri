@@ -1526,11 +1526,11 @@
     "source": "nominatim"
   },
   "Kamalpur": {
-    "lat": 25.92484,
-    "lon": 87.85641,
+    "lat": 23.2999401,
+    "lon": 86.8475514,
     "confidence": "high",
-    "score": 130,
-    "source": "legacy"
+    "score": 100,
+    "source": "arcgis"
   },
   "Kamarpukur": {
     "lat": 22.23121,
