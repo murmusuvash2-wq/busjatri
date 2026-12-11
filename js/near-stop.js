@@ -1,13 +1,15 @@
-/* BusJatri — Nearest Highway Stop (GPS + Unknown Stoppage Fallback + Corridor Pass-Through)
-   Lazy-loads data/stop-points.json (~38 KB) strictly on demand:
-   1. When user taps "Near me" GPS button on homepage
-   2. When a search yields 0 direct buses AND at least one queried place is unlisted in BUSES
-   Always labels approximate/nearby results honestly so commuters verify AC/Express halts. */
+/* BusJatri — Nearest Highway Stop (GPS + Unknown Stoppage Fallback + <=25km Corridor Pass-Through + User Stop Suggestions)
+   Lazy-loads data/stop-points.json (~38 KB) strictly on demand. */
 (function () {
   'use strict';
   if (window.bjNearStop) return;
 
   var WB_MIN_LAT = 21.3, WB_MAX_LAT = 27.4, WB_MIN_LON = 85.7, WB_MAX_LON = 90.0;
+  var PRIMARY_KM = 4.0;
+  var FALLBACK_KM = 10.0;
+  var SEG_MAX_KM = 25.0;
+  var PERP_MAX_KM = 2.5;
+  var CORRIDOR_SLICE = 15;
   var POINTS_PROMISE = null;
   var POINTS_DATA = null;
   var GEO_PREFIX = 'bj-geo-v2:';
@@ -42,13 +44,40 @@
     var dx = bx - ax, dy = by - ay;
     var len2 = dx * dx + dy * dy;
     var segKm = Math.sqrt(len2);
-    if (len2 < 0.01) {
-      return { km: Math.sqrt(ax * ax + ay * ay), t: 0, segKm: segKm };
-    }
+    if (len2 < 0.01) return { km: Math.sqrt(ax * ax + ay * ay), t: 0, segKm: segKm };
     var t = -(ax * dx + ay * dy) / len2;
     var tc = Math.max(0, Math.min(1, t));
     var px = ax + tc * dx, py = ay + tc * dy;
     return { km: Math.sqrt(px * px + py * py), t: t, segKm: segKm };
+  }
+
+  function skelKey(s) {
+    return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '')
+      .replace(/ee/g, 'i').replace(/oo/g, 'u').replace(/aa/g, 'a')
+      .replace(/bh/g, 'b').replace(/chh/g, 'ch').replace(/dh/g, 'd')
+      .replace(/gh/g, 'g').replace(/jh/g, 'j').replace(/kh/g, 'k')
+      .replace(/ph/g, 'f').replace(/th/g, 't').replace(/sh/g, 's')
+      .replace(/w/g, 'v').replace(/(.)\1+/g, '$1');
+  }
+
+  function editDist(a, b, maxD) {
+    var la = a.length, lb = b.length, i, j, dp = [];
+    if (Math.abs(la - lb) > maxD) return 99;
+    for (j = 0; j <= lb; j++) dp[j] = j;
+    for (i = 1; i <= la; i++) {
+      var prev = dp[0], minR = (dp[0] = i);
+      for (j = 1; j <= lb; j++) {
+        var tmp = dp[j];
+        dp[j] = Math.min(dp[j] + 1, dp[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+          dp[j] = Math.min(dp[j], dp[j - 2] + 1);
+        }
+        prev = tmp;
+        if (dp[j] < minR) minR = dp[j];
+      }
+      if (minR > maxD) return 99;
+    }
+    return dp[lb];
   }
 
   function loadStopPoints() {
@@ -75,19 +104,14 @@
     return POINTS_PROMISE;
   }
 
-  /* Prefer nearby highway/town hubs (higher bus count) while keeping ultra-close stops on top,
-     and collapse duplicate stand spellings within 1.2 km so suggestions stay distinct. */
-  function findNearestStops(lat, lon, store, limit, maxKm) {
-    limit = limit || 3;
-    maxKm = maxKm || 35;
-    if (!store || !store.list || !store.list.length) return [];
+  function pickTopStops(lat, lon, store, limit, maxKm) {
     var cands = [];
     for (var i = 0; i < store.list.length; i++) {
       var p = store.list[i];
-      if (Math.abs(p.lat - lat) > 0.4 || Math.abs(p.lon - lon) > 0.4) continue;
+      if (Math.abs(p.lat - lat) > 0.25 || Math.abs(p.lon - lon) > 0.25) continue;
       var km = haversineKm(lat, lon, p.lat, p.lon);
       if (km > maxKm) continue;
-      var penalty = p.count < 3 ? 2.5 : (p.count < 8 ? 1.0 : 0);
+      var penalty = p.count < 3 ? 1.4 : (p.count < 8 ? 0.5 : 0);
       cands.push({ name: p.name, lat: p.lat, lon: p.lon, count: p.count, km: km, eff: km + penalty });
     }
     cands.sort(function (a, b) {
@@ -96,21 +120,34 @@
     });
     var picked = [];
     for (var j = 0; j < cands.length && picked.length < limit; j++) {
-      var c = cands[j];
-      var dup = false;
+      var c = cands[j], dup = false;
       for (var k = 0; k < picked.length; k++) {
-        if (haversineKm(c.lat, c.lon, picked[k].lat, picked[k].lon) < 1.2) { dup = true; break; }
+        if (haversineKm(c.lat, c.lon, picked[k].lat, picked[k].lon) < 1.0) { dup = true; break; }
       }
       if (!dup) picked.push(c);
     }
     return picked;
   }
 
+  /* Strict <= 4 km primary search; only falls back to <= 10 km when 0 stops lie inside 4 km. */
+  function findNearestStops(lat, lon, store, limit, maxKm) {
+    limit = limit || 4;
+    if (!store || !store.list || !store.list.length) return { stops: [], within4: true };
+    if (typeof maxKm === 'number' && maxKm > PRIMARY_KM) {
+      var custom = pickTopStops(lat, lon, store, limit, maxKm);
+      return { stops: custom, within4: custom.some(function (s) { return s.km <= PRIMARY_KM; }) };
+    }
+    var near4 = pickTopStops(lat, lon, store, limit, PRIMARY_KM);
+    if (near4.length) return { stops: near4, within4: true };
+    var fb = pickTopStops(lat, lon, store, Math.min(limit, 3), FALLBACK_KM);
+    return { stops: fb, within4: false };
+  }
+
   function getSeqForBus(b) {
     var sn = (typeof DATA !== 'undefined' && DATA && DATA.sn) ? DATA.sn : [];
     var seq = [];
     var pDep = (typeof parseTime === 'function') ? parseTime(b.departure_time) : null;
-    var pArr = (typeof parseTime === 'undefined') ? null : parseTime(b.arrival_time);
+    var pArr = (typeof parseTime === 'function') ? parseTime(b.arrival_time) : null;
     seq.push({ name: b.origin || '', up: pDep, down: null });
     if (Array.isArray(b.stoppages) && b.stoppages.length) {
       for (var i = 0; i < b.stoppages.length; i++) {
@@ -131,9 +168,8 @@
     return seq;
   }
 
-  /* Detect buses whose consecutive mapped stop segment passes within <= 3.0 km of (plat, plon).
-     mode: 'single' (only point), 'from' (point is unmapped origin -> optOther is destination),
-           'to' (optOther is origin -> point is unmapped destination). */
+  /* Street/highway corridor check: bridges up to 3 un-geocoded stops if bridged segment <= 25 km
+     and perpendicular road offset <= 2.5 km. Returns ALL deduplicated corridor buses. */
   function findCorridorBuses(plat, plon, store, mode, optOther) {
     if (!store || !store.byKey || typeof BUSES === 'undefined') return [];
     var all = Object.values(BUSES);
@@ -150,14 +186,20 @@
       var bestHit = null;
 
       for (var i = 0; i < seq.length - 1; i++) {
-        var s1 = seq[i], s2 = seq[i + 1];
+        var s1 = seq[i];
         var c1 = byKey[String(s1.name || '').toLowerCase()];
-        var c2 = byKey[String(s2.name || '').toLowerCase()];
-        if (!c1 || !c2) continue;
-        if (Math.abs(c1.lat - plat) > 0.45 && Math.abs(c2.lat - plat) > 0.45) continue;
-        if (Math.abs(c1.lon - plon) > 0.45 && Math.abs(c2.lon - plon) > 0.45) continue;
+        if (!c1) continue;
+        if (Math.abs(c1.lat - plat) > 0.28 || Math.abs(c1.lon - plon) > 0.28) continue;
+
+        var s2 = null, c2 = null, jEnd = -1;
+        for (var k = i + 1; k <= Math.min(seq.length - 1, i + 4); k++) {
+          var cand2 = byKey[String(seq[k].name || '').toLowerCase()];
+          if (cand2) { s2 = seq[k]; c2 = cand2; jEnd = k; break; }
+        }
+        if (!c2) continue;
+
         var d = distToSegKm(plat, plon, c1.lat, c1.lon, c2.lat, c2.lon);
-        if (d.segKm > 45 || d.segKm < 0.3 || d.km > 3.0 || d.t < -0.05 || d.t > 1.05) continue;
+        if (d.segKm > SEG_MAX_KM || d.segKm < 0.3 || d.km > PERP_MAX_KM || d.t < -0.05 || d.t > 1.05) continue;
 
         var rev = false, otherOk = true, depMin = s1.up;
         if (mode !== 'single' && optOther && hasMatcher) {
@@ -165,12 +207,12 @@
           var wantAfter = (mode === 'from');
           for (var j = 0; j < seq.length; j++) {
             if (!placeMatches(seq[j].name, optOther)) continue;
-            if (wantAfter && j >= i + 1) { otherOk = true; rev = false; break; }
+            if (wantAfter && j >= jEnd) { otherOk = true; rev = false; break; }
             if (!wantAfter && j <= i) { otherOk = true; rev = false; break; }
             if (wantAfter && j <= i && (s2.down != null || s1.down != null)) {
               otherOk = true; rev = true; depMin = s2.down != null ? s2.down : s1.down; break;
             }
-            if (!wantAfter && j >= i + 1 && (s2.down != null || s1.down != null)) {
+            if (!wantAfter && j >= jEnd && (s2.down != null || s1.down != null)) {
               otherOk = true; rev = true; depMin = seq[j].down != null ? seq[j].down : s2.down; break;
             }
           }
@@ -216,7 +258,37 @@
       deduped.push(r);
       if (tok && r.depMin != null) nameSeen[dk] = deduped.length;
     }
-    return deduped.slice(0, 25);
+    return deduped;
+  }
+
+  /* Strict typo auto-suggest: requires 1-char typo OR phonetic skeleton agreement so e.g. "Kanksa"
+     never suggests an unrelated town like "Bankra". */
+  function didYouMeanStops(query, store) {
+    var q = String(query || '').trim().toLowerCase().replace(/[^a-z0-9\s]/g, '');
+    if (q.length < 4) return [];
+    var qSkel = skelKey(q);
+    var pool = [];
+    if (store && store.list) pool = store.list;
+    else if (typeof DATA !== 'undefined' && DATA && Array.isArray(DATA.sn)) {
+      pool = DATA.sn.map(function (n) { return { name: n, count: 1 }; });
+    }
+    var hits = [], seen = Object.create(null);
+    for (var i = 0; i < pool.length; i++) {
+      var nm = String(pool[i].name || '');
+      var ln = nm.toLowerCase().replace(/\([^)]*\)/g, '').trim();
+      if (!ln || ln === q || Math.abs(ln.length - q.length) > 2) continue;
+      var sameSkel = qSkel.length >= 4 && skelKey(ln) === qSkel;
+      var ed = editDist(q, ln, 2);
+      if (sameSkel || ed === 1 || (ed === 2 && q[0] === ln[0])) {
+        var k = ln;
+        if (!seen[k]) {
+          seen[k] = 1;
+          hits.push({ name: nm, ed: sameSkel ? 0.5 : ed, count: pool[i].count || 1 });
+        }
+      }
+    }
+    hits.sort(function (a, b) { return a.ed - b.ed || b.count - a.count; });
+    return hits.slice(0, 3).map(function (h) { return h.name; });
   }
 
   function dedupePlaces(list) {
@@ -336,9 +408,9 @@
         return;
       }
       loadStopPoints().then(function (store) {
-        var near = findNearestStops(lat, lon, store, 3, 35);
-        if (near.length) {
-          applyGeoPick(near[0].name, near, document.querySelector('.geo-hint'));
+        var res = findNearestStops(lat, lon, store, 3);
+        if (res.stops.length) {
+          applyGeoPick(res.stops[0].name, res.stops, document.querySelector('.geo-hint'));
           if (geoBtn) geoBtn.classList.remove('is-locating');
         } else if (nominatimFallback) {
           nominatimFallback(lat, lon);
@@ -360,65 +432,170 @@
     return '#/search?stop=' + encodeURIComponent(stopName);
   }
 
-  function renderFallbackBox(slot, targetQ, hitIdx, hits, store, mode, otherQ) {
-    var pt = hits[hitIdx];
-    var near = findNearestStops(pt.lat, pt.lon, store, 4, 35);
-    var corr = findCorridorBuses(pt.lat, pt.lon, store, mode, otherQ);
-    if (!near.length && !corr.length) { slot.innerHTML = ''; return; }
+  function suggestFormHtml(targetQ) {
+    return '<button type="button" class="bj-suggest-btn" id="bjOpenSuggestStop">+ <span class="label-en">Suggest missing stoppage</span><span class="label-bn">মিসিং স্টপেজ যোগ করুন</span></button>' +
+      '<div id="bjSuggestStopBox" class="bj-suggest-form" style="display:none">' +
+        '<div class="bj-sf-grid">' +
+          '<input id="bjSsName" type="text" value="' + escHtml(targetQ) + '" placeholder="Stoppage name" maxlength="60">' +
+          '<input id="bjSsRoad" type="text" placeholder="Nearest highway / town (e.g. NH-19 near Panagarh)" maxlength="80">' +
+          '<input id="bjSsBus" type="text" placeholder="Bus name / time (optional)" maxlength="70">' +
+          '<button type="button" class="bj-sf-send" id="bjSendSuggestStop">Submit</button>' +
+        '</div>' +
+        '<div id="bjSsDone" class="bj-sf-done" style="display:none"></div>' +
+      '</div>';
+  }
 
-    var emptyEl = slot.parentElement && slot.parentElement.querySelector('.empty-state');
-    if (emptyEl) emptyEl.style.display = 'none';
+  function wireSuggestForm(scopeEl) {
+    var openBtn = scopeEl.querySelector('#bjOpenSuggestStop');
+    var formBox = scopeEl.querySelector('#bjSuggestStopBox');
+    var sendBtn = scopeEl.querySelector('#bjSendSuggestStop');
+    if (openBtn && formBox) {
+      openBtn.onclick = function () {
+        var show = formBox.style.display === 'none';
+        formBox.style.display = show ? 'block' : 'none';
+        if (show) {
+          var r = formBox.querySelector('#bjSsRoad');
+          if (r) r.focus();
+        }
+      };
+    }
+    if (sendBtn && formBox) {
+      sendBtn.onclick = function () {
+        var nm = (formBox.querySelector('#bjSsName') || {}).value || '';
+        var rd = (formBox.querySelector('#bjSsRoad') || {}).value || '';
+        var bs = (formBox.querySelector('#bjSsBus') || {}).value || '';
+        var done = formBox.querySelector('#bjSsDone');
+        if (!nm.trim() || !rd.trim()) {
+          if (done) {
+            done.style.display = 'block';
+            done.style.color = 'var(--maroon,#a13b2e)';
+            done.textContent = 'Please enter stoppage name and nearest highway/town.';
+          }
+          return;
+        }
+        if (typeof sendReport === 'function') {
+          sendReport({
+            type: 'add-stop',
+            bus: bs.trim(),
+            route: rd.trim(),
+            note: 'Missing stop: ' + nm.trim() + ' | Near: ' + rd.trim() + (bs.trim() ? ' | Bus: ' + bs.trim() : ''),
+            page: location.href
+          });
+        }
+        if (done) {
+          done.style.display = 'block';
+          done.style.color = 'var(--green,#3f6b42)';
+          done.textContent = '\u2713 Submitted for team review! Thank you.';
+        }
+      };
+    }
+  }
 
+  function sortHitsByOther(hits, store, otherQ) {
+    if (!otherQ || !store || !store.byKey || hits.length <= 1) return hits;
+    var ok = store.byKey[String(otherQ).toLowerCase()];
+    if (!ok) return hits;
+    return hits.slice().sort(function (a, b) {
+      return haversineKm(a.lat, a.lon, ok.lat, ok.lon) - haversineKm(b.lat, b.lon, ok.lat, ok.lon);
+    });
+  }
+
+  function renderCorridorCards(list, pName, fTime, bType, clk) {
+    return list.map(function (r, idx) {
+      var b = r.b;
+      var tPill = r.depMin != null
+        ? '<span class="time-pill">' + clk + ' ~' + escHtml(fTime(r.depMin)) + '</span>'
+        : '<span class="time-pill" style="opacity:.7;font-weight:500">' + clk + ' <span class="label-en">Time N/A</span><span class="label-bn">সময় নেই</span></span>';
+      var viaSeg = escHtml(pName(r.s1)) + ' → ' + escHtml(pName(r.s2));
+      return '<div class="result-item rc" style="--i:' + (idx % 10) + '" onclick="location.hash=\'#/bus/' + encodeURIComponent(b.id) + '\'">' +
+        '<div class="ri-main">' +
+          '<div class="name">' + escHtml(b.bus_name) + ' ' + bType(b.bus_type) + '</div>' +
+          '<div class="route">' + escHtml(pName(b.origin)) + ' <span class="rarr">→</span> ' + escHtml(pName(b.destination)) + '</div>' +
+          '<div class="meta"><span class="bj-corr-tag"><span class="label-en">Passes between ' + viaSeg + ' (~' + escHtml(fmtDist(r.km)) + ' off road)</span><span class="label-bn">' + viaSeg + '-এর মাঝে রাস্তা দিয়ে যায়</span></span></div>' +
+        '</div><div class="rc-right">' + tPill + '</div></div>';
+    }).join('');
+  }
+
+  function renderFallbackBox(slot, targetQ, hitIdx, hits, store, mode, otherQ, dym) {
+    var pt = hits && hits[hitIdx] ? hits[hitIdx] : null;
+    var nearRes = pt ? findNearestStops(pt.lat, pt.lon, store, 4) : { stops: [], within4: true };
+    var near = nearRes.stops;
+    var corr = pt ? findCorridorBuses(pt.lat, pt.lon, store, mode, otherQ) : [];
     var pName = (typeof pn === 'function') ? pn : function (x) { return x; };
     var fTime = (typeof fmtTime === 'function') ? fmtTime : function (m) { return String(m); };
     var bType = (typeof busTypeBadge === 'function') ? busTypeBadge : function () { return ''; };
     var clk = (typeof icon === 'function') ? icon('clock') : '';
 
-    var distBar = hits.length > 1
+    var dymHtml = (dym && dym.length)
+      ? '<div class="bj-didyou"><div class="bj-didyou-lbl"><span class="label-en">Did you mean:</span><span class="label-bn">আপনি কি খুঁজছিলেন:</span></div>' +
+        '<div class="bj-near-stops">' + dym.map(function (name) {
+          return '<a class="bj-near-chip" href="' + busUrlForStop(name, mode, otherQ) + '"><b>' + escHtml(pName(name)) + '</b></a>';
+        }).join('') + '</div></div>'
+      : '';
+
+    if (!near.length && !corr.length) {
+      if (dymHtml && emptyEl) emptyEl.style.display = 'none';
+      slot.innerHTML = '<div class="bj-near-box">' + dymHtml + suggestFormHtml(targetQ) + '</div>';
+      wireSuggestForm(slot);
+      return;
+    }
+
+    var emptyEl = slot.parentElement && slot.parentElement.querySelector('.empty-state');
+    if (emptyEl) emptyEl.style.display = 'none';
+
+    var distBar = (hits && hits.length > 1)
       ? '<div class="bj-near-dists">' + hits.map(function (h, i) {
           return '<button type="button" class="bj-near-dchip' + (i === hitIdx ? ' on' : '') + '" data-hi="' + i + '">' + escHtml(h.label) + '</button>';
         }).join('') + '</div>'
       : '';
 
+    var farNote = !nearRes.within4
+      ? '<p class="bj-near-note"><span class="label-en">No mapped bus stand within 4 km — showing closest within 10 km:</span><span class="label-bn">৪ কিমির মধ্যে কোনো ম্যাপড স্ট্যান্ড নেই — ১০ কিমির মধ্যে কাছের স্ট্যান্ড:</span></p>'
+      : '';
+
     var stopsHtml = near.length
-      ? '<div class="bj-near-sec"><div class="bj-near-sub"><span class="label-en">Nearest highway &amp; main stops to <strong>' + escHtml(targetQ) + '</strong> (' + escHtml(pt.label) + '):</span><span class="label-bn"><strong>' + escHtml(targetQ) + '</strong>-এর কাছের হাইওয়ে বাস স্ট্যান্ড:</span></div>' +
+      ? '<div class="bj-near-sec"><div class="bj-near-sub"><span class="label-en">Nearest bus stands (&le; ' + (nearRes.within4 ? '4' : '10') + ' km) to <strong>' + escHtml(targetQ) + '</strong> (' + escHtml(pt.label) + '):</span><span class="label-bn"><strong>' + escHtml(targetQ) + '</strong>-এর কাছের বাস স্ট্যান্ড:</span></div>' +
+        farNote +
         '<div class="bj-near-stops">' + near.map(function (st) {
           return '<a class="bj-near-chip" href="' + busUrlForStop(st.name, mode, otherQ) + '">' +
             '<b>' + escHtml(pName(st.name)) + '</b> <span class="bj-near-meta">' + escHtml(fmtDist(st.km)) + ' · ' + st.count + ' <span class="label-en">buses</span><span class="label-bn">বাস</span></span></a>';
         }).join('') + '</div></div>'
       : '';
 
+    var shownCorr = corr.slice(0, CORRIDOR_SLICE);
+    var moreCorrBtn = corr.length > CORRIDOR_SLICE
+      ? '<div style="text-align:center;margin:8px 0 4px"><button type="button" class="see-more-btn" id="bjNearMoreBtn"><span class="label-en">Show all ' + corr.length + ' highway buses</span><span class="label-bn">সব ' + corr.length + 'টি হাইওয়ে বাস দেখুন</span></button></div>'
+      : '';
     var corrHtml = corr.length
-      ? '<div class="bj-near-sec"><div class="bj-near-sub"><span class="label-en">Buses whose route corridor passes near <strong>' + escHtml(targetQ) + '</strong> (' + corr.length + '):</span><span class="label-bn"><strong>' + escHtml(targetQ) + '</strong>-এর পাশের রাস্তা দিয়ে যাওয়া সম্ভাব্য বাস (' + corr.length + '):</span></div>' +
-        corr.map(function (r, idx) {
-          var b = r.b;
-          var tPill = r.depMin != null
-            ? '<span class="time-pill">' + clk + ' ~' + escHtml(fTime(r.depMin)) + '</span>'
-            : '<span class="time-pill" style="opacity:.7;font-weight:500">' + clk + ' <span class="label-en">Time N/A</span><span class="label-bn">সময় নেই</span></span>';
-          var viaSeg = escHtml(pName(r.s1)) + ' → ' + escHtml(pName(r.s2));
-          return '<div class="result-item rc" style="--i:' + (idx % 10) + '" onclick="location.hash=\'#/bus/' + encodeURIComponent(b.id) + '\'">' +
-            '<div class="ri-main">' +
-              '<div class="name">' + escHtml(b.bus_name) + ' ' + bType(b.bus_type) + '</div>' +
-              '<div class="route">' + escHtml(pName(b.origin)) + ' <span class="rarr">→</span> ' + escHtml(pName(b.destination)) + '</div>' +
-              '<div class="meta"><span class="bj-corr-tag"><span class="label-en">Passes between ' + viaSeg + ' (~' + escHtml(fmtDist(r.km)) + ' off road)</span><span class="label-bn">' + viaSeg + '-এর মাঝে রাস্তা দিয়ে যায়</span></span></div>' +
-            '</div><div class="rc-right">' + tPill + '</div></div>';
-        }).join('') + '</div>'
+      ? '<div class="bj-near-sec"><div class="bj-near-sub"><span class="label-en">Buses whose highway corridor passes within 2.5 km of <strong>' + escHtml(targetQ) + '</strong> (' + corr.length + '):</span><span class="label-bn"><strong>' + escHtml(targetQ) + '</strong>-এর ২.৫ কিমির মধ্যে রাস্তা দিয়ে যাওয়া বাস (' + corr.length + '):</span></div>' +
+        '<div id="bjNearCorrList">' + renderCorridorCards(shownCorr, pName, fTime, bType, clk) + '</div>' + moreCorrBtn + '</div>'
       : '';
 
     slot.innerHTML =
       '<div class="bj-near-box">' +
+        dymHtml +
         '<div class="bj-near-banner">' +
           '<strong><span class="label-en">No exact stop listed for “' + escHtml(targetQ) + '”</span><span class="label-bn">“' + escHtml(targetQ) + '” নামে সরাসরি স্টপেজ তথ্য নেই</span></strong>' +
-          '<p><span class="label-en">Showing nearest main bus stands and highway corridor buses nearby. Confirm small halts with the conductor (AC/Express may skip small stops).</span>' +
-          '<span class="label-bn">কাছের প্রধান বাস স্ট্যান্ড ও ওই হাইওয়ে দিয়ে যাওয়া বাস দেখানো হচ্ছে। ছোট স্টপে থামবে কিনা কন্ডাক্টরের সাথে যাচাই করুন।</span></p>' +
+          '<p><span class="label-en">Showing nearby bus stands (&le; 4 km) and highway corridor buses. Confirm small halts with the conductor (AC/Express may skip small stops).</span>' +
+          '<span class="label-bn">কাছের বাস স্ট্যান্ড ও ওই হাইওয়ে দিয়ে যাওয়া বাস দেখানো হচ্ছে। ছোট স্টপে থামবে কিনা কন্ডাক্টরের সাথে যাচাই করুন।</span></p>' +
           distBar +
+          suggestFormHtml(targetQ) +
         '</div>' +
         stopsHtml + corrHtml +
       '</div>';
 
+    wireSuggestForm(slot);
+    var moreBtn = slot.querySelector('#bjNearMoreBtn');
+    if (moreBtn) {
+      moreBtn.onclick = function () {
+        var wrap = slot.querySelector('#bjNearCorrList');
+        if (wrap) wrap.innerHTML = renderCorridorCards(corr, pName, fTime, bType, clk);
+        moreBtn.parentNode.removeChild(moreBtn);
+      };
+    }
     slot.querySelectorAll('.bj-near-dchip').forEach(function (btn) {
       btn.onclick = function () {
-        renderFallbackBox(slot, targetQ, Number(btn.getAttribute('data-hi') || 0), hits, store, mode, otherQ);
+        renderFallbackBox(slot, targetQ, Number(btn.getAttribute('data-hi') || 0), hits, store, mode, otherQ, dym);
       };
     });
     var altEl = document.getElementById('bj-alt-route');
@@ -445,22 +622,27 @@
       if (fC === 0 && tC > 0) { targetQ = f; mode = 'from'; otherQ = t; }
       else if (tC === 0 && fC > 0) { targetQ = t; mode = 'to'; otherQ = f; }
       else if (fC === 0 && tC === 0) { targetQ = f; mode = 'single'; otherQ = ''; }
-      else return; /* both mapped cleanly; let alt-route handle 1-change */
+      else return;
     } else {
       targetQ = s || f || t;
       mode = 'single';
     }
     if (!targetQ || targetQ.length < 2) return;
 
-    slot.innerHTML = '<div class="bj-near-loading"><span class="label-en">Checking nearest highway bus stands for “' + escHtml(targetQ) + '”…</span><span class="label-bn">“' + escHtml(targetQ) + '”-এর কাছের বাস স্ট্যান্ড খোঁজা হচ্ছে…</span></div>';
+    slot.innerHTML = '<div class="bj-near-loading"><span class="label-en">Checking nearest bus stands (&le; 4 km) for “' + escHtml(targetQ) + '”…</span><span class="label-bn">“' + escHtml(targetQ) + '”-এর কাছের বাস স্ট্যান্ড খোঁজা হচ্ছে…</span></div>';
 
-    Promise.all([loadStopPoints(), geocodeWB(targetQ)]).then(function (res) {
-      var store = res[0], hits = res[1];
-      if (!hits || !hits.length || !document.body.contains(slot)) {
-        if (slot) slot.innerHTML = '';
+    loadStopPoints().then(function (store) {
+      var dym = didYouMeanStops(targetQ, store);
+      if (dym.length) {
+        if (!document.body.contains(slot)) return;
+        renderFallbackBox(slot, targetQ, 0, [], store, mode, otherQ, dym);
         return;
       }
-      renderFallbackBox(slot, targetQ, 0, hits, store, mode, otherQ);
+      return geocodeWB(targetQ).then(function (hits) {
+        if (!document.body.contains(slot)) return;
+        var sortedHits = sortHitsByOther(hits || [], store, otherQ);
+        renderFallbackBox(slot, targetQ, 0, sortedHits, store, mode, otherQ, []);
+      });
     }).catch(function () {
       if (slot) slot.innerHTML = '';
     });
@@ -470,6 +652,7 @@
     loadStopPoints: loadStopPoints,
     findNearestStops: findNearestStops,
     findCorridorBuses: findCorridorBuses,
+    didYouMeanStops: didYouMeanStops,
     geocodeWB: geocodeWB,
     detectGps: detectGps,
     resolveEmpty: resolveEmpty

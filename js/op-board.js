@@ -436,26 +436,55 @@
   /* ---- autocomplete suggestions on From / To ---- */
   (function () {
     function normKey(s) {
-      return String(s).toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]+/g, '').replace(/centre|center/g, 'centre');
+      return String(s).toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]+/g, '')
+        .replace(/centre|center/g, 'center')
+        .replace(/bardh?haman|barddhaman|bardhaman|bardhman|burdwan/g, 'bardhaman')
+        .replace(/midnapore|midnapur|medinipore|medinipur/g, 'medinipur')
+        .replace(/tarakeswar|tarkeswar|tarkeshwar/g, 'tarkeshwar')
+        .replace(/nawabhat|nababahat/g, 'nababhat')
+        .replace(/barrabazar/g, 'barabazar')
+        .replace(/choukan/g, 'chowkan')
+        .replace(/cossipur/g, 'cossipore');
     }
     function nameScore(n) {
       var s = 0;
       if (n.indexOf('(') === -1 && n.indexOf('[') === -1) s += 4;
-      if (/centre/i.test(n)) s += 2;
-      if (/^[A-Z]/.test(n)) s += 1;
+      if (/center/i.test(n) && !/CIty/.test(n)) s += 2;
+      if (/bardhaman|medinipur|nababhat|barabazar|tarkeshwar/i.test(n)) s += 2;
+      if (/^[A-Z]/.test(n) && !/[A-Z]{2}[a-z]/.test(n)) s += 1;
       return s - n.length * 0.001;
     }
     var LIST = (function () {
       var src = window.bjOpStops || PLACES || [], best = {}, order = [];
       src.forEach(function (n) {
-        var k = normKey(n);
-        if (!(k in best)) { best[k] = n; order.push(k); }
-        else if (nameScore(n) > nameScore(best[k])) best[k] = n;
+        var t = String(n || '').trim();
+        if (!t || t.length < 2 || /:\s*$|^(p|t|jn|nr|nh|ne|sr|\d+)$/i.test(t)) return;
+        var k = normKey(t);
+        if (!(k in best)) { best[k] = t; order.push(k); }
+        else if (nameScore(t) > nameScore(best[k])) best[k] = t;
       });
       return order.map(function (k) { return best[k]; });
     })();
     if (!LIST.length || !fromI) return;
     var LOW = LIST.map(function (n) { return String(n).toLowerCase(); });
+
+    function edDist(a, b, maxD) {
+      var la = a.length, lb = b.length, i, j, dp = [];
+      if (Math.abs(la - lb) > maxD) return 99;
+      for (j = 0; j <= lb; j++) dp[j] = j;
+      for (i = 1; i <= la; i++) {
+        var prev = dp[0], minR = (dp[0] = i);
+        for (j = 1; j <= lb; j++) {
+          var tmp = dp[j];
+          dp[j] = Math.min(dp[j] + 1, dp[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+          if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) dp[j] = Math.min(dp[j], dp[j - 2] + 1);
+          prev = tmp;
+          if (dp[j] < minR) minR = dp[j];
+        }
+        if (minR > maxD) return 99;
+      }
+      return dp[lb];
+    }
 
     function acFind(q) {
       q = String(q || '').trim().toLowerCase();
@@ -463,7 +492,7 @@
       var hasBn = /[\u0980-\u09ff]/.test(q);
       var qComp = q.replace(/\s+/g, '');
       var bnMap = (BJ_LANG && BJ_LANG.places) || STOPS || {};
-      var t1 = [], t2 = [];
+      var t1 = [], t2 = [], t3 = [];
       for (var i = 0; i < LIST.length; i++) {
         var n = LIST[i], ln = LOW[i];
         if (hasBn) {
@@ -474,9 +503,18 @@
         } else {
           if (ln.indexOf(q) === 0) t1.push(n);
           else if (ln.indexOf(q) > -1) t2.push(n);
+          else if (q.length >= 4 && Math.abs(ln.length - q.length) <= 2) {
+            var ed = edDist(q, ln, q.length >= 6 ? 2 : 1);
+            if (ed <= 2) t3.push({ n: n, ed: ed });
+          }
         }
       }
-      return t1.concat(t2).slice(0, 8);
+      var res = t1.concat(t2);
+      if (res.length < 8 && t3.length) {
+        t3.sort(function (a, b) { return a.ed - b.ed || a.n.length - b.n.length; });
+        for (var j = 0; j < t3.length && res.length < 8; j++) res.push(t3[j].n);
+      }
+      return res.slice(0, 8);
     }
 
     function acHide() { var d = document.querySelector('.bj-ac'); if (d) d.remove(); }

@@ -215,8 +215,34 @@ async function renderBus(el, id) {
         '<a class="report-btn" href="javascript:void(0)" onclick="toggleReport(this)" title="Report issue" aria-label="Report issue" data-id="' + esc(id) + '" data-bus="' + esc(b.bus_name) + '" data-reg="' + esc(b.reg_no || '') + '" data-org="' + esc(pn(b.origin)) + '" data-dest="' + esc(pn(b.destination)) + '" data-dep="' + esc(b.departure_time || '') + '">' + '<svg viewBox="0 0 24 24" style="width:18px;height:18px;flex:0 0 auto" aria-hidden="true" fill="currentColor"><path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"/></svg>' + '</a>' +
       '</div>' +
       (b.destination && b.destination !== '\u2014' ? '<div class="weather-card" id="weatherCard" data-dest="' + esc(b.destination) + '"><div class="lbl"><span class="label-en">Weather in ' + esc(b.destination) + ' (now)</span><span class="label-bn">' + esc(pn(b.destination)) + '-\u098f\u09b0 \u0986\u09ac\u09b9\u09be\u0993\u09df\u09be (\u098f\u0996\u09a8)</span></div><div class="val" id="weatherVal">Loading\u2026</div></div>' : '') +
-      (stops.length ? '<h3 class="section-title" style="margin-top:22px">' + icon('ticket') + ' <span class="label-en">Route Timetable</span><span class="label-bn">\u09b0\u09c1\u099f \u099f\u09be\u0987\u09ae\u099f\u09c7\u09ac\u09bf\u09b2</span></h3><div class="schedule-legend"><span><i class="legend-dot outbound"></i> From ' + esc(pn(b.origin)) + '</span><span><i class="legend-dot inbound"></i> Return to ' + esc(pn(b.origin)) + '</span><span class="community-note">Times marked \u201cUser updated\u201d are community-submitted.</span></div><div class="schedule-table"><div class="schedule-head"><span><span class="label-en">Stop</span><span class="label-bn">\u09b8\u09cd\u099f\u09aa</span></span><span><span class="label-en">Outbound</span><span class="label-bn">\u09af\u09be\u09a4\u09cd\u09b0\u09be</span></span><span><span class="label-en">Return</span><span class="label-bn">\u09ab\u09c7\u09b0\u09be</span></span></div><div class="stop-list">' + stopHTML + showMoreBtn + '</div></div>' : '<p style="color:var(--ink-dim);margin-top:12px"><span class="label-en">Stoppage details not available.</span><span class="label-bn">\u09b8\u09cd\u099f\u09aa\u09c7\u099c\u09c7\u09b0 \u09a4\u09a5\u09cd\u09af \u09a8\u09c7\u0987\u0964</span></p>') +
+      (stops.length ? '<h3 class="section-title" style="margin-top:22px">' + icon('ticket') + ' <span class="label-en">Route Timetable</span><span class="label-bn">\u09b0\u09c1\u099f \u099f\u09be\u0987\u09ae\u099f\u09c7\u09ac\u09bf\u09b2</span></h3><div class="schedule-legend"><span><i class="legend-dot outbound"></i> From ' + esc(pn(b.origin)) + '</span><span><i class="legend-dot inbound"></i> Return to ' + esc(pn(b.origin)) + '</span><span class="community-note">Times marked \u201cUser updated\u201d are community-submitted.</span><button type="button" class="bj-bus-addstop-btn" onclick="bjToggleAddBusStop(this)">+ <span class="label-en">Missing stop?</span><span class="label-bn">\u09b8\u09cd\u099f\u09aa \u09af\u09cb\u0997 \u0995\u09b0\u09c1\u09a8</span></button></div><div id="bjAddBusStopBox" class="bj-suggest-form" style="display:none"><div class="bj-sf-grid"><input id="bjAbsName" type="text" placeholder="Stoppage name (e.g. Kanksa)" maxlength="60"><input id="bjAbsTime" type="text" placeholder="Approx time (e.g. 9:15 AM)" maxlength="24"><button type="button" class="bj-sf-send" onclick="bjSendAddBusStop(\'' + esc(id) + '\',\'' + esc(b.bus_name) + '\',\'' + esc(b.reg_no || '') + '\',\'' + esc(b.origin) + ' - ' + esc(b.destination) + '\')">Submit</button></div><div id="bjAbsDone" class="bj-sf-done" style="display:none"></div></div><div class="schedule-table"><div class="schedule-head"><span><span class="label-en">Stop</span><span class="label-bn">\u09b8\u09cd\u099f\u09aa</span></span><span><span class="label-en">Outbound</span><span class="label-bn">\u09af\u09be\u09a4\u09cd\u09b0\u09be</span></span><span><span class="label-en">Return</span><span class="label-bn">\u09ab\u09c7\u09b0\u09be</span></span></div><div class="stop-list">' + stopHTML + showMoreBtn + '</div></div>' : '<p style="color:var(--ink-dim);margin-top:12px"><span class="label-en">Stoppage details not available.</span><span class="label-bn">\u09b8\u09cd\u099f\u09aa\u09c7\u099c\u09c7\u09b0 \u09a4\u09a5\u09cd\u09af \u09a8\u09c7\u0987\u0964</span></p>') +
       '<p style="font-size:12px;color:var(--ink-dim);margin:10px 0 0"><span class="label-en">Data updated: </span><span class="label-bn">\u09b6\u09c7\u09b7 \u09b9\u09be\u09b2\u09a8\u09be\u0997\u09be\u09a6: </span>' + esc((DATA.meta||{}).last_updated || '') + '</p>' +
     '</div>';
   loadWeather();
 }
+window.bjToggleAddBusStop = function () {
+  var box = document.getElementById('bjAddBusStopBox');
+  if (!box) return;
+  var show = box.style.display === 'none';
+  box.style.display = show ? 'block' : 'none';
+  if (show) { var inp = document.getElementById('bjAbsName'); if (inp) inp.focus(); }
+};
+window.bjSendAddBusStop = function (busId, busName, reg, route) {
+  var nm = ((document.getElementById('bjAbsName') || {}).value || '').trim();
+  var tm = ((document.getElementById('bjAbsTime') || {}).value || '').trim();
+  var doneEl = document.getElementById('bjAbsDone');
+  if (!nm) {
+    if (doneEl) { doneEl.style.display = 'block'; doneEl.style.color = 'var(--maroon,#a13b2e)'; doneEl.textContent = 'Please enter stoppage name.'; }
+    return;
+  }
+  if (typeof sendReport === 'function') {
+    sendReport({ type: 'add-bus-stop', bus_id: busId, bus: busName, reg: reg, route: route, time: tm, note: 'Missing stop: ' + nm + (tm ? ' @ ' + tm : ''), page: location.href });
+  }
+  if (doneEl) {
+    doneEl.style.display = 'block';
+    doneEl.style.color = 'var(--green,#3f6b42)';
+    doneEl.textContent = '\u2713 Submitted for review! Thank you.';
+  }
+  var nEl = document.getElementById('bjAbsName'); if (nEl) nEl.value = '';
+  var tEl = document.getElementById('bjAbsTime'); if (tEl) tEl.value = '';
+};

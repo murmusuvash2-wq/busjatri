@@ -112,27 +112,67 @@
   var AC_LIMIT = 8;
   var AC_NAMES = null;
   var __AC_CNT = -1;
-  /* Collapse near-duplicate place names (brackets, Center/Centre) to one entry,
-     keeping the cleanest spelling. */
+  /* Collapse duplicate place spellings & bracket/station variants cleanly in dropdown
+     while searching any variant continues to match all buses via placeMatches. */
   function placeKey(s) {
-    return String(s).toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]+/g, '').replace(/centre|center/g, 'centre');
+    var k = String(s).toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]+/g, '')
+      .replace(/centre|center/g, 'center')
+      .replace(/bardh?haman|barddhaman|bardhaman|bardhman|burdwan/g, 'bardhaman')
+      .replace(/midnapore|midnapur|medinipore|medinipur/g, 'medinipur')
+      .replace(/tarakeswar|tarkeswar|tarkeshwar/g, 'tarkeshwar')
+      .replace(/nawabhat|nababahat/g, 'nababhat')
+      .replace(/barrabazar/g, 'barabazar')
+      .replace(/choukan/g, 'chowkan')
+      .replace(/cossipur/g, 'cossipore')
+      .replace(/mor$/g, 'more')
+      .replace(/arambag$/g, 'arambagh');
+    return k;
   }
   function placeScore(n) {
     var s = 0;
     if (n.indexOf('(') === -1 && n.indexOf('[') === -1) s += 4;
-    if (/centre/i.test(n)) s += 2;
-    if (/^[A-Z]/.test(n)) s += 1;
+    if (/center/i.test(n) && !/CIty/.test(n)) s += 2;
+    if (/bardhaman|medinipur|nababhat|barabazar|tarkeshwar/i.test(n)) s += 2;
+    if (/^[A-Z]/.test(n) && !/[A-Z]{2}[a-z]/.test(n)) s += 1;
     return s - n.length * 0.001;
+  }
+  function isCleanStopName(n) {
+    var t = String(n || '').trim();
+    if (!t || t.length < 2) return false;
+    if (/:\s*$/.test(t) || /^(p|t|jn|nr|nh|ne|sr|\d+)$/i.test(t)) return false;
+    if (/^(contact\s*no|registration\s*no|main\s*route|bus\s*type|bus\s*agency)/i.test(t)) return false;
+    return true;
   }
   function dedupePlaces(arr) {
     var best = {}, order = [];
     arr.forEach(function (n) {
-      if (!n) return;
+      if (!isCleanStopName(n)) return;
       var k = placeKey(n);
       if (!(k in best)) { best[k] = n; order.push(k); }
       else if (placeScore(n) > placeScore(best[k])) best[k] = n;
     });
     return order.map(function (k) { return best[k]; });
+  }
+  function editDistMax(a, b, maxD) {
+    var la = a.length, lb = b.length;
+    if (Math.abs(la - lb) > maxD) return 99;
+    var dp = [], i, j;
+    for (j = 0; j <= lb; j++) dp[j] = j;
+    for (i = 1; i <= la; i++) {
+      var prev = dp[0], minRow = (dp[0] = i);
+      for (j = 1; j <= lb; j++) {
+        var tmp = dp[j];
+        var cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        dp[j] = Math.min(dp[j] + 1, dp[j - 1] + 1, prev + cost);
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+          dp[j] = Math.min(dp[j], dp[j - 2] + 1);
+        }
+        prev = tmp;
+        if (dp[j] < minRow) minRow = dp[j];
+      }
+      if (minRow > maxD) return 99;
+    }
+    return dp[lb];
   }
   function acNames() {
     var curCnt = (typeof SN !== 'undefined' && SN ? SN.length : 0) + Object.keys(BUSES || {}).length;
@@ -154,7 +194,7 @@
     var tComp = t.replace(/\s+/g, '');
     var bnMap = (typeof window !== 'undefined' && window.BJLang && window.BJLang.places) ||
       (typeof BN_PLACES !== 'undefined' ? BN_PLACES : {});
-    var t1 = [], t2 = [], t3 = [];
+    var t1 = [], t2 = [], t3 = [], t4 = [];
     var names = acNames();
     for (var i = 0; i < names.length; i++) {
       var n = names[i], ln = n.toLowerCase();
@@ -167,7 +207,11 @@
       } else {
         if (ln.indexOf(t) === 0) t1.push(n);
         else if (ln.indexOf(t) !== -1) t2.push(n);
-        else if (t.length >= 4 && placeMatches(n, t)) t3.push(n);
+        else if (t.length >= 3 && placeMatches(n, t)) t3.push(n);
+        else if (t.length >= 4 && Math.abs(ln.length - t.length) <= 2) {
+          var ed = editDistMax(t, ln, t.length >= 6 ? 2 : 1);
+          if (ed <= 2) t4.push({ n: n, ed: ed });
+        }
       }
     }
     var rank = function (a, b) {
@@ -179,6 +223,10 @@
     };
     var res = t1.sort(rank).concat(t2.sort(rank));
     if (res.length < AC_LIMIT) res = res.concat(t3);
+    if (res.length < AC_LIMIT && t4.length) {
+      t4.sort(function (a, b) { return a.ed - b.ed || a.n.length - b.n.length; });
+      for (var ti = 0; ti < t4.length && res.length < AC_LIMIT; ti++) res.push(t4[ti].n);
+    }
     return res.slice(0, AC_LIMIT);
   }
   window.acFind = acFind;
