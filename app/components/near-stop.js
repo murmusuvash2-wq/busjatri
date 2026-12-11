@@ -533,6 +533,7 @@
         }).join('') + '</div></div>'
       : '';
 
+    var emptyEl = slot.parentElement && slot.parentElement.querySelector('.empty-state');
     if (!near.length && !corr.length) {
       if (dymHtml && emptyEl) emptyEl.style.display = 'none';
       slot.innerHTML = '<div class="bj-near-box">' + dymHtml + suggestFormHtml(targetQ) + '</div>';
@@ -540,7 +541,6 @@
       return;
     }
 
-    var emptyEl = slot.parentElement && slot.parentElement.querySelector('.empty-state');
     if (emptyEl) emptyEl.style.display = 'none';
 
     var distBar = (hits && hits.length > 1)
@@ -599,7 +599,7 @@
       };
     });
     var altEl = document.getElementById('bj-alt-route');
-    if (altEl && /No 1-change route found/.test(altEl.textContent || '')) altEl.remove();
+    if (altEl && (altEl.getAttribute('data-empty-fallback') === '1' || /No 1-change route found|No listed route/.test(altEl.textContent || ''))) altEl.remove();
     if (window.__BJ_SEARCH_CACHE && location.hash.indexOf('#/search') === 0) {
       var pg = slot.closest && slot.closest('#app, main, body');
       if (pg) window.__BJ_SEARCH_CACHE[location.hash] = pg.innerHTML;

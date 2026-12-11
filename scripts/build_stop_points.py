@@ -35,6 +35,7 @@ VERIFIED_HIGHWAY_PINS = {
     "Panskura": {"lat": 22.39259, "lon": 87.74277, "confidence": "high", "score": 100, "source": "arcgis-verified"},
     "Andal More": {"lat": 23.5907, "lon": 87.2062, "confidence": "high", "score": 100, "source": "arcgis-verified"},
     "Kanksa": {"lat": 23.4582, "lon": 87.4572, "confidence": "high", "score": 100, "source": "arcgis-verified"},
+    "Paarashya": {"lat": 23.419717, "lon": 86.896934, "confidence": "high", "score": 96, "source": "arcgis-verified"},
 }
 
 

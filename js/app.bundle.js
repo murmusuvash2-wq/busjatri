@@ -689,7 +689,9 @@ const PLACE_ALIAS_GROUPS = [
 ['tarakeswar', 'tarakeshwar'],
 ['malda', 'english bazar', 'malda town'],
 ['cooch behar', 'koch bihar'],
-['krishnanagar', 'krishnagar']
+['krishnanagar', 'krishnagar'],
+['paarashya', 'parashya', 'paarashia', 'parashia'],
+['jorehira', 'jorhira', 'jorhirah']
 ];
 const PLACE_ALIAS = {};
 PLACE_ALIAS_GROUPS.forEach(function (g) { g.forEach(function (n) { PLACE_ALIAS[n] = g; }); });
@@ -4809,13 +4811,13 @@ var dymHtml = (dym && dym.length)
 return '<a class="bj-near-chip" href="' + busUrlForStop(name, mode, otherQ) + '"><b>' + escHtml(pName(name)) + '</b></a>';
 }).join('') + '</div></div>'
 : '';
+var emptyEl = slot.parentElement && slot.parentElement.querySelector('.empty-state');
 if (!near.length && !corr.length) {
 if (dymHtml && emptyEl) emptyEl.style.display = 'none';
 slot.innerHTML = '<div class="bj-near-box">' + dymHtml + suggestFormHtml(targetQ) + '</div>';
 wireSuggestForm(slot);
 return;
 }
-var emptyEl = slot.parentElement && slot.parentElement.querySelector('.empty-state');
 if (emptyEl) emptyEl.style.display = 'none';
 var distBar = (hits && hits.length > 1)
 ? '<div class="bj-near-dists">' + hits.map(function (h, i) {
@@ -4868,7 +4870,7 @@ renderFallbackBox(slot, targetQ, Number(btn.getAttribute('data-hi') || 0), hits,
 };
 });
 var altEl = document.getElementById('bj-alt-route');
-if (altEl && /No 1-change route found/.test(altEl.textContent || '')) altEl.remove();
+if (altEl && (altEl.getAttribute('data-empty-fallback') === '1' || /No 1-change route found|No listed route/.test(altEl.textContent || ''))) altEl.remove();
 if (window.__BJ_SEARCH_CACHE && location.hash.indexOf('#/search') === 0) {
 var pg = slot.closest && slot.closest('#app, main, body');
 if (pg) window.__BJ_SEARCH_CACHE[location.hash] = pg.innerHTML;
@@ -5179,9 +5181,77 @@ html = '<div id="bj-alt-route" style="margin:26px 0 4px;border-top:1.5px dashed 
 '<h3 style="font-size:15px;font-weight:800;margin:0 0 4px;color:var(--ink)"><span class="label-en">No quicker 1-change route</span><span class="label-bn">এত ভালো বদলে-যাওয়া পথ নেই</span></h3>' +
 '<p style="font-size:12.5px;color:var(--ink-dim,#665);margin:0;line-height:1.6"><span class="label-en">Every option with a change needs a long wait or a big detour. Next direct bus: <b>' + esc(nextB.bus_name) + '</b> at <b>' + fmtTime(nextDep % 1440) + '</b> — best to wait.</span><span class="label-bn">বাস বদলে গেলে দীর্ঘ অপেক্ষা বা বড় পথ লাগবে। পরের সরাসরি বাস: <b>' + esc(pn(nextB.bus_name)) + '</b>, <b>' + bnTime(nextDep) + '</b>-এ — অপেক্ষা করাই ভালো।</span></p>' + caution + '</div>';
 } else if (mode === 'A') {
-html = '<div id="bj-alt-route" style="margin:26px 0 4px;border-top:1.5px dashed var(--line,rgba(33,28,22,.13));padding-top:18px">' +
-'<h3 style="font-size:15px;font-weight:800;margin:0 0 4px;color:var(--ink)"><span class="label-en">No 1-change route found</span><span class="label-bn">বদলে-যাওয়া পথ পাওয়া যায়নি</span></h3>' +
-'<p style="font-size:12.5px;color:var(--ink-dim,#665);margin:0;line-height:1.6"><span class="label-en">We could not build a timetable-based one-change plan for this search. Try a nearby major bus stand as your start or end point — for example Esplanade, Howrah, Barasat, Bardhaman or Digha — and search again.</span><span class="label-bn">এই খোঁজার জন্য সময়সূচি-ভিত্তিক এক-বার-বদল পথ পাওয়া যায়নি। শুরু বা শেষ বিন্দু হিসেবে কাছের বড় বাস স্ট্যান্ড নিয়ে আবার খুঁজুন — যেমন এসপ্ল্যানেড, হাওড়া, বারাসত, বর্ধমান বা দীঘা।</span></p></div>';
+var candFn = (typeof bjFindCandidateBuses === 'function') ? bjFindCandidateBuses : null;
+var fromSeed = candFn ? candFn(from) : [];
+var toSeed = candFn ? candFn(to) : [];
+var topHubs = function (list, ex1, ex2, lim) {
+var counts = Object.create(null);
+var rawByKey = Object.create(null);
+for (var k = 0; k < list.length; k++) {
+var bs = list[k], seenK = Object.create(null);
+var addH = function (nm, w) {
+if (!nm || nm.length < 2) return;
+if ((typeof placeMatches === 'function') && (placeMatches(nm, ex1) || placeMatches(nm, ex2))) return;
+var key = slug(nm);
+if (!key || seenK[key]) return;
+seenK[key] = 1;
+counts[key] = (counts[key] || 0) + w;
+if (!rawByKey[key]) rawByKey[key] = nm;
+};
+addH(bs.origin, 3);
+addH(bs.destination, 3);
+if (bs.sx && window.DATA && DATA.sn) {
+for (var x = 0; x < bs.sx.length; x++) addH(DATA.sn[bs.sx[x]], 1);
+} else if (bs.stoppages) {
+for (var x2 = 0; x2 < bs.stoppages.length; x2++) addH(bs.stoppages[x2].name, 1);
+}
+}
+return Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })
+.slice(0, lim || 5).map(function (k) { return rawByKey[k]; });
+};
+var hasF = fromSeed.length > 0, hasT = toSeed.length > 0;
+var chips = [], ttlEn, ttlBn, msgEn, msgBn;
+var chipStyle = 'display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;border:1px solid var(--line,rgba(33,28,22,.16));background:var(--surface,#fffcf4);color:var(--ink,#211c16);font-size:12px;font-weight:700;text-decoration:none';
+if (hasF && !hasT) {
+ttlEn = 'No listed route to “' + esc(toLbl) + '” yet';
+ttlBn = '“' + esc(pn(toLbl)) + '” পর্যন্ত তালিকাভুক্ত বাস নেই';
+msgEn = 'We found buses from <b>' + esc(fromLbl) + '</b>, but “' + esc(toLbl) + '” is not in our stop list yet. Check routes to a nearby hub on this side:';
+msgBn = '<b>' + esc(pn(fromLbl)) + '</b> থেকে বাস পাওয়া গেছে, তবে “' + esc(pn(toLbl)) + '” স্টপ তালিকায় নেই। কাছের প্রধান স্ট্যান্ডগুলো দেখুন:';
+topHubs(fromSeed, from, to, 5).forEach(function (h) {
+chips.push('<a style="' + chipStyle + '" href="#/search?from=' + encodeURIComponent(fromLbl) + '&amp;to=' + encodeURIComponent(h) + '">' + esc(pn(fromLbl)) + ' → ' + esc(pn(h)) + '</a>');
+});
+chips.push('<a style="' + chipStyle + ';border-color:var(--amber,#b8791f);color:var(--amber-ink,#6b4610)" href="#/search?from=' + encodeURIComponent(fromLbl) + '"><span class="label-en">All ' + esc(fromLbl) + ' buses (' + fromSeed.length + ')</span><span class="label-bn">' + esc(pn(fromLbl)) + '-এর সব বাস (' + bnNum(fromSeed.length) + ')</span></a>');
+} else if (hasT && !hasF) {
+ttlEn = 'No listed route from “' + esc(fromLbl) + '” yet';
+ttlBn = '“' + esc(pn(fromLbl)) + '” থেকে তালিকাভুক্ত বাস নেই';
+msgEn = 'We found buses serving <b>' + esc(toLbl) + '</b>, but “' + esc(fromLbl) + '” is not in our stop list yet. Check routes from a nearby hub on this side:';
+msgBn = '<b>' + esc(pn(toLbl)) + '</b> রুটের বাস পাওয়া গেছে, তবে “' + esc(pn(fromLbl)) + '” স্টপ তালিকায় নেই। কাছের প্রধান স্ট্যান্ড থেকে খুঁজুন:';
+topHubs(toSeed, from, to, 5).forEach(function (h) {
+chips.push('<a style="' + chipStyle + '" href="#/search?from=' + encodeURIComponent(h) + '&amp;to=' + encodeURIComponent(toLbl) + '">' + esc(pn(h)) + ' → ' + esc(pn(toLbl)) + '</a>');
+});
+chips.push('<a style="' + chipStyle + ';border-color:var(--amber,#b8791f);color:var(--amber-ink,#6b4610)" href="#/search?stop=' + encodeURIComponent(toLbl) + '"><span class="label-en">All ' + esc(toLbl) + ' buses (' + toSeed.length + ')</span><span class="label-bn">' + esc(pn(toLbl)) + '-এর সব বাস (' + bnNum(toSeed.length) + ')</span></a>');
+} else {
+var fHubs = hasF ? topHubs(fromSeed, from, to, 3) : [];
+var tHubs = hasT ? topHubs(toSeed, from, to, 3) : [];
+ttlEn = 'No 1-change timetable connection found';
+ttlBn = '১-বার বদলের সময়সূচি-ভিত্তিক পথ পাওয়া যায়নি';
+msgEn = (fHubs.length || tHubs.length)
+? 'No direct or timed 1-change bus pair was found between <b>' + esc(fromLbl) + '</b> and <b>' + esc(toLbl) + '</b>. Try a connected stand along your route:'
+: 'No direct or 1-change route matched <b>' + esc(fromLbl) + ' → ' + esc(toLbl) + '</b>. Try searching a single stop or nearby district headquarters.';
+msgBn = (fHubs.length || tHubs.length)
+? '<b>' + esc(pn(fromLbl)) + '</b> ও <b>' + esc(pn(toLbl)) + '</b>-এর মধ্যে সরাসরি বা ১-বার বদলের সময়সূচি মেলেনি। এই রুটের কাছের বড় স্ট্যান্ড দেখুন:'
+: '<b>' + esc(pn(fromLbl)) + ' → ' + esc(pn(toLbl)) + '</b>-এর কোনো সরাসরি বা ১-বার বদল বাস মেলেনি। কাছের বড় স্ট্যান্ডের নাম লিখে আবার খুঁজুন।';
+fHubs.forEach(function (h) {
+chips.push('<a style="' + chipStyle + '" href="#/search?from=' + encodeURIComponent(fromLbl) + '&amp;to=' + encodeURIComponent(h) + '">' + esc(pn(fromLbl)) + ' → ' + esc(pn(h)) + '</a>');
+});
+tHubs.forEach(function (h) {
+chips.push('<a style="' + chipStyle + '" href="#/search?from=' + encodeURIComponent(h) + '&amp;to=' + encodeURIComponent(toLbl) + '">' + esc(pn(h)) + ' → ' + esc(pn(toLbl)) + '</a>');
+});
+}
+var chipRow = chips.length ? '<div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:10px">' + chips.join('') + '</div>' : '';
+html = '<div id="bj-alt-route" data-empty-fallback="1" style="margin:26px 0 4px;border-top:1.5px dashed var(--line,rgba(33,28,22,.13));padding-top:18px">' +
+'<h3 style="font-size:15px;font-weight:800;margin:0 0 4px;color:var(--ink)"><span class="label-en">' + ttlEn + '</span><span class="label-bn">' + ttlBn + '</span></h3>' +
+'<p style="font-size:12.5px;color:var(--ink-dim,#665);margin:0;line-height:1.6"><span class="label-en">' + msgEn + '</span><span class="label-bn">' + msgBn + '</span></p>' + chipRow + '</div>';
 }
 if (!html) return;
 var footer = container.querySelector('p[style*="border-top"]') || container.lastElementChild;

@@ -3,6 +3,18 @@
 Permanent memory of all work done on this site. Read this before starting any new task.
 Newest entries first.
 
+## 2026-12-11 — Paarashya (Jorehira–Bankura) Corridor Enrichment & Route-Wise Dynamic Search Fallback
+- **What:**
+  - **Paarashya Stoppage Added to All Bankura–Jorehira Buses ([scripts/enrich_corridor_stops.py](scripts/enrich_corridor_stops.py), [scripts/build_stop_points.py](scripts/build_stop_points.py), [app/search/app.js](app/search/app.js), [scripts/content/route_content.py](scripts/content/route_content.py)):** Inserted `Paarashya` between `Jorehira` (`Jorhira`/`Jorhirah`) and `Hatjor` / `Jhantipahari` across `30` Bankura–Jorehira corridor buses (`is_est_up`/`is_est_down` interpolated from adjacent stops), added ArcGIS-verified pin (`23.419717, 86.896934`) to `data/stop_coords.json` & `data/stop-points.json` (`2,089` active WB stops), added `paarashya`/`parashya` & `jorehira`/`jorhira` aliases, and added Bengali names (`পারাশ্যা`, `জোড়হীরা`, `হাটজোড়`). Generated `/via/paarashya` (`30` buses) & rebuilt indexes/bundles + bumped [sw.js](sw.js) (`bj-shell-20261211g`).
+  - **Route-Wise Dynamic 1-Change Fallback & Bug Fix ([app/search/alt-route.js](app/search/alt-route.js), [app/components/near-stop.js](app/components/near-stop.js)):** Removed hardcoded *"Esplanade, Howrah, Barasat, Bardhaman or Digha"* copy; dynamically computes connected regional hub chips from `from`/`to` buses (e.g. `Bankura → Durgapur (Station)`, `Bishnupur` for Bankura; `Siliguri → Cooch Behar`, `Jalpaiguri` for Siliguri) + hoisted `emptyEl` in `near-stop.js`.
+- **Verified:**
+  - VM search checks: `#/search?from=Bankura&to=Paarashya` → **`29`** buses, `#/search?from=Bankura&to=Parashya` → **`29`** buses, `#/search?from=Paarashya&to=Bankura` → **`28`** buses, `#/search?from=Bankura&to=UnknownVillageXYZ` → dynamic hubs (`Durgapur (Station)`, `Bishnupur`, `All Bankura buses (710)`), zero `Esplanade` mentions.
+  - `node scripts/render_test.js`: `RENDER OK: action row + timetable render correctly (10268 chars, 4 icon buttons)`.
+  - `node scripts/test_search_flow.js`: **`26 passed, 0 failed`** (`Loaded 5894 buses`).
+  - `python3 scripts/check_content.py`: `0 problem(s)`; `python3 scripts/check_duplicate_titles.py`: `12034 served pages, 0 dupes`.
+
+---
+
 ## 2026-12-11 — Step-by-Step UX, Speed, Timetable Layout, Feedback, Admin Panel & SEO Polish
 - **What:**
   - **Search Speed & Smoothness ([app/search/stop-search-all.js](app/search/stop-search-all.js), [app/search/alt-route.js](app/search/alt-route.js), [css/style.css](css/style.css)):** Added O(1) `__BJ_CANON_SLUG_MAP` + `__BJ_CANON_CACHE` and `__BJ_NORM_ALIAS_CACHE`, pre-filtered operator-only searches before `dedupRows()`, used `bjFindCandidateBuses()` in `fromOnly` searches, cached/restored `window.__bjCards` / `__bjShown` per hash on 60s search cache hit, removed GPU-heavy fixed `body::before` `mix-blend-mode` + capped `.result-item` stagger delay to `min(var(--i,0),5) * 20ms`, and added `scroll-behavior: smooth` (`prefers-reduced-motion: reduce`).

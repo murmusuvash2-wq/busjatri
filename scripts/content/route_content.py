@@ -142,6 +142,7 @@ BN_PLACES = {
     "mayapur": "মায়াপুর", "moyna": "ময়না", "mukundapur": "মুকুন্দপুর",
     "narayangarh": "নারায়ণগড়", "nayagram": "নয়াগ্রাম", "pandua": "পাণ্ডুয়া",
     "park-circus": "পার্ক সার্কাস", "parnasree": "পর্ণশ্রী",
+    "paarashya": "পারাশ্যা", "parashya": "পারাশ্যা", "jorehira": "জোড়হীরা", "hatjor": "হাটজোড়",
     "patharchapuri": "পাথরচাপুরি", "patharpratima": "পাথরপ্রতিমা", "patrasayer": "পাত্রসায়ের",
     "pingla": "পিংলা", "raghunathpur": "রঘুনাথপুর", "rajchandrapur": "রাজচন্দ্রপুর",
     "ramgarh": "রামগড়", "ramnagar": "রামনগর", "ranchi": "রাঁচি", "ranibandh": "রানীবাঁধ",

@@ -502,7 +502,9 @@ const PLACE_ALIAS_GROUPS = [
   ['tarakeswar', 'tarakeshwar'],
   ['malda', 'english bazar', 'malda town'],
   ['cooch behar', 'koch bihar'],
-  ['krishnanagar', 'krishnagar']
+  ['krishnanagar', 'krishnagar'],
+  ['paarashya', 'parashya', 'paarashia', 'parashia'],
+  ['jorehira', 'jorhira', 'jorhirah']
 ];
 const PLACE_ALIAS = {};
 PLACE_ALIAS_GROUPS.forEach(function (g) { g.forEach(function (n) { PLACE_ALIAS[n] = g; }); });

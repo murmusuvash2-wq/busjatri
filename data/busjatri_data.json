@@ -20201,6 +20201,11 @@
           "down_time": ""
         },
         {
+          "name": "Paarashya",
+          "up_time": "8:26 AM",
+          "is_est_up": true
+        },
+        {
           "no": 11,
           "name": "Hatjor",
           "up_time": "8:30 AM",
@@ -24359,6 +24364,11 @@
           "name": "Jorehira",
           "up_time": "6:25 AM",
           "down_time": ""
+        },
+        {
+          "name": "Paarashya",
+          "up_time": "6:28 AM",
+          "is_est_up": true
         },
         {
           "no": 8,
@@ -28703,6 +28713,13 @@
           "name": "Jorehira",
           "up_time": "9:30 AM",
           "down_time": "7:00 PM"
+        },
+        {
+          "name": "Paarashya",
+          "up_time": "9:35 AM",
+          "is_est_up": true,
+          "down_time": "6:57 PM",
+          "is_est_down": true
         },
         {
           "no": 3,
@@ -41124,6 +41141,13 @@
           "up_time": "6:30 AM",
           "down_time": "3:15 PM",
           "is_est_up": true,
+          "is_est_down": true
+        },
+        {
+          "name": "Paarashya",
+          "up_time": "6:37 AM",
+          "is_est_up": true,
+          "down_time": "10:30 PM",
           "is_est_down": true
         },
         {
@@ -55028,6 +55052,13 @@
           "is_est_down": true
         },
         {
+          "name": "Paarashya",
+          "up_time": "6:18 AM",
+          "is_est_up": true,
+          "down_time": "12:26 AM",
+          "is_est_down": true
+        },
+        {
           "no": 9,
           "name": "Jorehira",
           "up_time": "6:20 AM",
@@ -55170,6 +55201,13 @@
           "up_time": "11:00 AM",
           "down_time": "12:55 PM",
           "is_est_up": true,
+          "is_est_down": true
+        },
+        {
+          "name": "Paarashya",
+          "up_time": "11:07 AM",
+          "is_est_up": true,
+          "down_time": "8:10 PM",
           "is_est_down": true
         },
         {
@@ -56744,6 +56782,13 @@
           "up_time": "10:50 AM",
           "down_time": "11:25 AM",
           "is_est_up": true,
+          "is_est_down": true
+        },
+        {
+          "name": "Paarashya",
+          "up_time": "10:57 AM",
+          "is_est_up": true,
+          "down_time": "6:40 PM",
           "is_est_down": true
         },
         {
@@ -58525,6 +58570,13 @@
           "name": "Jorehira",
           "up_time": "1:50 PM",
           "down_time": "5:20 PM"
+        },
+        {
+          "name": "Paarashya",
+          "up_time": "1:53 PM",
+          "is_est_up": true,
+          "down_time": "5:12 PM",
+          "is_est_down": true
         },
         {
           "no": 3,
@@ -65205,6 +65257,13 @@
           "name": "Jorehira",
           "up_time": "10:20 AM",
           "down_time": "2:20 PM"
+        },
+        {
+          "name": "Paarashya",
+          "up_time": "10:23 AM",
+          "is_est_up": true,
+          "down_time": "2:12 PM",
+          "is_est_down": true
         },
         {
           "no": 11,
@@ -76165,6 +76224,13 @@
           "down_time": "11:00 AM"
         },
         {
+          "name": "Paarashya",
+          "up_time": "7:53 AM",
+          "is_est_up": true,
+          "down_time": "10:52 AM",
+          "is_est_down": true
+        },
+        {
           "no": 9,
           "name": "Hatjor",
           "up_time": "8:00 AM",
@@ -78341,6 +78407,13 @@
           "up_time": "10:10 AM",
           "down_time": "11:40 AM",
           "is_est_up": true,
+          "is_est_down": true
+        },
+        {
+          "name": "Paarashya",
+          "up_time": "10:17 AM",
+          "is_est_up": true,
+          "down_time": "6:56 PM",
           "is_est_down": true
         },
         {
@@ -89797,6 +89870,13 @@
           "is_est_down": true
         },
         {
+          "name": "Paarashya",
+          "up_time": "8:38 AM",
+          "is_est_up": true,
+          "down_time": "11:30 PM",
+          "is_est_down": true
+        },
+        {
           "no": 6,
           "name": "Jorehira",
           "up_time": "8:40 AM",
@@ -94174,6 +94254,13 @@
           "is_est_down": true
         },
         {
+          "name": "Paarashya",
+          "up_time": "7:47 AM",
+          "is_est_up": true,
+          "down_time": "1:00 AM",
+          "is_est_down": true
+        },
+        {
           "no": 6,
           "name": "Jorehira",
           "up_time": "7:50 AM",
@@ -98496,6 +98583,13 @@
           "is_est_down": true
         },
         {
+          "name": "Paarashya",
+          "up_time": "5:57 AM",
+          "is_est_up": true,
+          "down_time": "11:50 PM",
+          "is_est_down": true
+        },
+        {
           "no": 8,
           "name": "Jorehira",
           "up_time": "6:00 AM",
@@ -98622,6 +98716,13 @@
           "is_est_down": true
         },
         {
+          "name": "Paarashya",
+          "up_time": "9:37 AM",
+          "is_est_up": true,
+          "down_time": "9:36 PM",
+          "is_est_down": true
+        },
+        {
           "no": 6,
           "name": "Jorehira",
           "up_time": "9:40 AM",
@@ -98726,6 +98827,13 @@
           "up_time": "11:20 AM",
           "down_time": "2:45 PM",
           "is_est_up": true,
+          "is_est_down": true
+        },
+        {
+          "name": "Paarashya",
+          "up_time": "11:24 AM",
+          "is_est_up": true,
+          "down_time": "10:00 PM",
           "is_est_down": true
         },
         {
@@ -98852,6 +98960,13 @@
           "down_time": "3:30 PM"
         },
         {
+          "name": "Paarashya",
+          "up_time": "8:43 AM",
+          "is_est_up": true,
+          "down_time": "3:10 PM",
+          "is_est_down": true
+        },
+        {
           "no": 8,
           "name": "Hatjor",
           "up_time": "8:50 AM",
@@ -98976,6 +99091,13 @@
           "name": "Jorehira",
           "up_time": "9:30 AM",
           "down_time": "1:00 PM"
+        },
+        {
+          "name": "Paarashya",
+          "up_time": "9:33 AM",
+          "is_est_up": true,
+          "down_time": "12:52 PM",
+          "is_est_down": true
         },
         {
           "no": 11,
@@ -109838,6 +109960,11 @@
         {
           "name": "Jhantipahari",
           "up_time": "7:35 AM",
+          "is_est_up": true
+        },
+        {
+          "name": "Paarashya",
+          "up_time": "8:00 AM",
           "is_est_up": true
         },
         {
@@ -414076,6 +414203,11 @@
           "is_est_up": true
         },
         {
+          "name": "Paarashya",
+          "up_time": "9:07 AM",
+          "is_est_up": true
+        },
+        {
           "name": "Jorehira",
           "up_time": "9:10 AM",
           "is_est_up": true
@@ -435541,6 +435673,13 @@
           "down_time": "4:00 PM"
         },
         {
+          "name": "Paarashya",
+          "up_time": "9:31 AM",
+          "is_est_up": true,
+          "down_time": "3:43 PM",
+          "is_est_down": true
+        },
+        {
           "no": 5,
           "name": "Jorhirah",
           "up_time": "9:35 AM",
@@ -444396,6 +444535,13 @@
           "name": "Jhatipahari",
           "up_time": "9:40 AM",
           "down_time": "3:10 PM"
+        },
+        {
+          "name": "Paarashya",
+          "up_time": "9:48 AM",
+          "is_est_up": true,
+          "down_time": "7:26 PM",
+          "is_est_down": true
         },
         {
           "no": 10,
@@ -492216,6 +492362,11 @@
           "is_est_down": true
         },
         {
+          "name": "Paarashya",
+          "up_time": "12:52 PM",
+          "is_est_up": true
+        },
+        {
           "no": 6,
           "name": "Jorehira",
           "up_time": "12:55 PM",
@@ -499189,6 +499340,11 @@
           "down_time": "",
           "is_est_up": true,
           "is_est_down": true
+        },
+        {
+          "name": "Paarashya",
+          "up_time": "4:40 PM",
+          "is_est_up": true
         },
         {
           "no": 12,
@@ -509013,6 +509169,13 @@
           "name": "Jhantipahari",
           "up_time": "8:00 AM",
           "down_time": "1:50 PM"
+        },
+        {
+          "name": "Paarashya",
+          "up_time": "8:08 AM",
+          "is_est_up": true,
+          "down_time": "1:42 PM",
+          "is_est_down": true
         },
         {
           "no": 8,
@@ -539721,6 +539884,13 @@
           "down_time": "5:35 PM"
         },
         {
+          "name": "Paarashya",
+          "up_time": "6:11 AM",
+          "is_est_up": true,
+          "down_time": "5:18 PM",
+          "is_est_down": true
+        },
+        {
           "no": 5,
           "name": "Jorehira",
           "up_time": "6:15 AM",
@@ -539855,6 +540025,10 @@
           "name": "Jorehira",
           "up_time": "8:00 AM",
           "down_time": "4:00 PM"
+        },
+        {
+          "name": "Paarashya",
+          "up_time": ""
         },
         {
           "no": 3,
@@ -540109,6 +540283,10 @@
           "name": "Jorehira",
           "up_time": "7:00 AM",
           "down_time": "12:20 PM"
+        },
+        {
+          "name": "Paarashya",
+          "up_time": ""
         },
         {
           "no": 3,
@@ -542449,6 +542627,10 @@
           "down_time": "6:00 PM"
         },
         {
+          "name": "Paarashya",
+          "up_time": ""
+        },
+        {
           "no": 8,
           "name": "Hatjor",
           "up_time": "",
@@ -542500,6 +542682,10 @@
           "name": "Jorehira",
           "up_time": "6:00 AM",
           "down_time": "6:40 PM"
+        },
+        {
+          "name": "Paarashya",
+          "up_time": ""
         },
         {
           "no": 2,

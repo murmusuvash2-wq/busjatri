@@ -13580,5 +13580,12 @@
     "confidence": "high",
     "score": 100,
     "source": "arcgis"
+  },
+  "Paarashya": {
+    "lat": 23.419717,
+    "lon": 86.896934,
+    "confidence": "high",
+    "score": 96,
+    "source": "arcgis-verified"
   }
 }
