@@ -1,0 +1,254 @@
+{
+  "tiles": 44,
+  "osm_nodes": 7604,
+  "track2a_added": {},
+  "rural_tiers": {
+    "gold-osm+gn": 110,
+    "osm-bus-stop": 425,
+    "osm-road-village": 652,
+    "gn-road-village": 1854
+  },
+  "rural_final_count": 2047,
+  "rural_sample": [
+    [
+      "Basanti",
+      22.1983,
+      88.7139,
+      "Near Basanti Chowmatha"
+    ],
+    [
+      "Sikar",
+      25.9641,
+      87.8446,
+      "Near Islampur"
+    ],
+    [
+      "Chandrakona",
+      22.7295,
+      87.5142,
+      "PIN 721201"
+    ],
+    [
+      "Lahil",
+      26.0394,
+      87.8885,
+      "Near Islampur"
+    ],
+    [
+      "Dhantola",
+      26.1935,
+      88.1024,
+      "Near Islampur"
+    ],
+    [
+      "Hingalganj",
+      22.4728,
+      88.9871,
+      "PIN 743435"
+    ],
+    [
+      "Watganj",
+      22.5423,
+      88.3219,
+      "Near Khidirpur"
+    ],
+    [
+      "Darodih",
+      23.2242,
+      86.451,
+      "PIN 723102"
+    ],
+    [
+      "Karandighi",
+      25.8157,
+      87.9208,
+      "PIN 733215"
+    ],
+    [
+      "Baishnabnagar",
+      24.8407,
+      87.9838,
+      "Near Kaliachak"
+    ],
+    [
+      "Daulatpur",
+      25.8987,
+      87.8352,
+      "PIN 733201"
+    ],
+    [
+      "Simalia",
+      26.0082,
+      87.8726,
+      "Near Islampur"
+    ],
+    [
+      "Kasiari",
+      22.1232,
+      87.2358,
+      "PIN 721133"
+    ],
+    [
+      "Pataspur",
+      22.0206,
+      87.541,
+      "Near Patashpur"
+    ],
+    [
+      "Shalimar",
+      22.5608,
+      88.3113,
+      "Near Kazipara More"
+    ],
+    [
+      "Ballygunge",
+      22.528,
+      88.3659,
+      "PIN 700019"
+    ],
+    [
+      "Kuntighat",
+      23.0181,
+      88.4104,
+      "Near Magra"
+    ],
+    [
+      "Bastadangi",
+      25.929,
+      87.8374,
+      "Near Raiganj"
+    ],
+    [
+      "Haroa",
+      22.6065,
+      88.6783,
+      "Near Haroa Bazar"
+    ],
+    [
+      "Deotala",
+      25.2822,
+      88.292,
+      "Near Gazole"
+    ],
+    [
+      "Mahanagar",
+      25.2501,
+      88.2514,
+      "Near Gazole"
+    ],
+    [
+      "Agaibani",
+      22.3102,
+      86.9432,
+      "Near Lodhasuli"
+    ],
+    [
+      "Badkulla",
+      23.3017,
+      88.5285,
+      "PIN 741121"
+    ],
+    [
+      "Kanki",
+      26.0,
+      87.856,
+      "Near Islampur"
+    ],
+    [
+      "Balbalia",
+      22.2914,
+      88.4574,
+      "Near Puratan Bazar"
+    ],
+    [
+      "Daulatpur",
+      25.3306,
+      88.327,
+      "Near Buniadpur"
+    ],
+    [
+      "Nayanagar",
+      26.0041,
+      87.8571,
+      "Near Islampur"
+    ],
+    [
+      "Khalasipara",
+      24.2968,
+      87.8442,
+      "PIN 731220"
+    ],
+    [
+      "Amarshi",
+      22.0582,
+      87.6008,
+      "PIN 721454"
+    ],
+    [
+      "Alipore",
+      22.5265,
+      88.3324,
+      "PIN 700027"
+    ],
+    [
+      "Harirampur",
+      25.377,
+      88.266,
+      "PIN 733125"
+    ],
+    [
+      "Dalkola",
+      25.8771,
+      87.8415,
+      "PIN 733200"
+    ],
+    [
+      "Shantiniketan",
+      23.6827,
+      87.688,
+      "PIN 731235"
+    ],
+    [
+      "Basatpur",
+      26.0021,
+      87.8716,
+      "Near Islampur"
+    ],
+    [
+      "Nazarpur",
+      26.0195,
+      87.8763,
+      "Near Islampur"
+    ],
+    [
+      "Patrasaer",
+      23.1998,
+      87.5324,
+      "PIN 722206"
+    ],
+    [
+      "Bansihari",
+      25.3904,
+      88.394,
+      "Near Buniadpur"
+    ],
+    [
+      "Bhandartikuri",
+      23.4329,
+      88.3314,
+      "PIN 713513"
+    ],
+    [
+      "Birnagar",
+      23.2367,
+      88.5552,
+      "PIN 741127"
+    ],
+    [
+      "Gocharan",
+      22.2792,
+      88.4541,
+      "PIN 743372"
+    ]
+  ]
+}

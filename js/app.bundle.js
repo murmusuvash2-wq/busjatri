@@ -4331,6 +4331,8 @@ var PERP_MAX_KM = 2.5;
 var CORRIDOR_SLICE = 15;
 var POINTS_PROMISE = null;
 var POINTS_DATA = null;
+var RURAL_PROMISE = null;
+var RURAL_DATA = null;
 var GEO_PREFIX = 'bj-geo-v2:';
 function escHtml(s) {
 return String(s == null ? '' : s)
@@ -4414,6 +4416,44 @@ return POINTS_DATA;
 })
 .catch(function () { return { list: [], byKey: Object.create(null) }; });
 return POINTS_PROMISE;
+}
+function loadRuralPoints() {
+if (RURAL_DATA) return Promise.resolve(RURAL_DATA);
+if (RURAL_PROMISE) return RURAL_PROMISE;
+var url = (typeof location !== 'undefined' && /\/(bus-time-table|guides|via|operators)\//.test(location.pathname))
+? '../data/rural-points.json' : 'data/rural-points.json';
+RURAL_PROMISE = fetch(url)
+.then(function (r) { return r.ok ? r.json() : null; })
+.then(function (raw) {
+var rows = (raw && Array.isArray(raw.r)) ? raw.r : [];
+var list = [];
+for (var i = 0; i < rows.length; i++) {
+var row = rows[i];
+var nm = String(row[0] || '');
+var key = nm.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+list.push({ name: nm, lat: row[1], lon: row[2], label: row[3] || 'WB Highway', key: key, ns: key.replace(/\s+/g, '') });
+}
+RURAL_DATA = list;
+return RURAL_DATA;
+})
+.catch(function () { return []; });
+return RURAL_PROMISE;
+}
+function lookupRuralPoints(query, list) {
+if (!list || !list.length) return [];
+var qk = String(query || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+var qns = qk.replace(/\s+/g, '');
+if (!qns || qns.length < 3) return [];
+var exact = [], fuzzy = [];
+for (var i = 0; i < list.length; i++) {
+var p = list[i];
+if (p.ns === qns || p.key === qk) {
+exact.push({ lat: p.lat, lon: p.lon, label: p.label, address: p.name, score: 98 });
+} else if (!exact.length && qns.length >= 5 && Math.abs(p.ns.length - qns.length) <= 1 && editDist(qns, p.ns, 1) <= 1) {
+fuzzy.push({ lat: p.lat, lon: p.lon, label: p.label, address: p.name, score: 94 });
+}
+}
+return dedupePlaces(exact.length ? exact : fuzzy);
 }
 function pickTopStops(lat, lon, store, limit, maxKm) {
 var cands = [];
@@ -4628,6 +4668,7 @@ try { localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), hits: om }
 return om;
 }).catch(function () { return []; });
 };
+var fetchRemote = function () {
 var arcUrl = 'https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?SingleLine=' +
 encodeURIComponent(q + ', West Bengal, India') +
 '&f=json&countryCode=IND&maxLocations=5&outFields=Match_addr,Region,Subregion,City';
@@ -4660,6 +4701,12 @@ return tryOpenMeteo();
 if (tm) clearTimeout(tm);
 return tryOpenMeteo();
 });
+};
+return loadRuralPoints().then(function (rList) {
+var localHits = lookupRuralPoints(q, rList);
+if (localHits.length) return localHits;
+return fetchRemote();
+}).catch(fetchRemote);
 }
 function fmtDist(km) {
 return km < 1 ? (Math.round(km * 100) * 10) + 'm' : km.toFixed(1) + ' km';

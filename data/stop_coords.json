@@ -4711,10 +4711,13 @@
     "score": 92,
     "source": "arcgis-xverified"
   },
-  "Amtala Phari": [
-    22.56413,
-    88.29915
-  ],
+  "Amtala Phari": {
+    "lat": 22.56413,
+    "lon": 88.29915,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile"
+  },
   "Avani Mall": [
     22.5632,
     88.3236
@@ -5007,10 +5010,13 @@
     "score": 92,
     "source": "arcgis-xverified"
   },
-  "Uttar Chandipur": [
-    22.14996,
-    88.25464
-  ],
+  "Uttar Chandipur": {
+    "lat": 22.14996,
+    "lon": 88.25464,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile"
+  },
   "Amrabati": [
     21.57425,
     88.26046
@@ -5323,10 +5329,13 @@
     "source": "poly-arcgis",
     "pin": "743502"
   },
-  "Haldiram": [
-    22.62775,
-    88.43351
-  ],
+  "Haldiram": {
+    "lat": 22.62775,
+    "lon": 88.43351,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile"
+  },
   "Kushangra": {
     "lat": 22.514577,
     "lon": 88.719254,
@@ -5380,10 +5389,13 @@
     "source": "poly-arcgis",
     "pin": "743502"
   },
-  "Tegharia": [
-    22.6214,
-    88.43277
-  ],
+  "Tegharia": {
+    "lat": 22.6214,
+    "lon": 88.43277,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile"
+  },
   "Ultodanga": {
     "lat": 22.595678,
     "lon": 88.385483,
@@ -5404,10 +5416,13 @@
     22.6764,
     88.442
   ],
-  "NRS Hospital": [
-    22.5649,
-    88.36844
-  ],
+  "NRS Hospital": {
+    "lat": 22.56489,
+    "lon": 88.36851,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile"
+  },
   "Sales Tax": [
     22.56606,
     88.38
@@ -5619,10 +5634,13 @@
     22.71139,
     88.47549
   ],
-  "DLF": [
-    22.58145,
-    88.44965
-  ],
+  "DLF": {
+    "lat": 22.58145,
+    "lon": 88.44965,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile"
+  },
   "Eco Park": [
     22.60298,
     88.4692
@@ -5847,10 +5865,14 @@
     "source": "poly-arcgis",
     "pin": "700052"
   },
-  "Bally bridge": [
-    22.65495,
-    88.3476
-  ],
+  "Bally bridge": {
+    "lat": 22.64696,
+    "lon": 88.34361,
+    "confidence": "high",
+    "score": 94,
+    "source": "poly-osm+gn",
+    "pin": "711201"
+  },
   "Bally halt station": [
     22.65145,
     88.34082
@@ -5866,10 +5888,13 @@
     "score": 92,
     "source": "arcgis-xverified"
   },
-  "Dunlop (Baranagar road Station)": [
-    22.6525,
-    88.3773
-  ],
+  "Dunlop (Baranagar road Station)": {
+    "lat": 22.6525,
+    "lon": 88.3773,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile"
+  },
   "Durganagar": {
     "lat": 22.654795,
     "lon": 88.415458,
@@ -8747,9 +8772,10 @@
   "Kantakhali": {
     "lat": 22.492234,
     "lon": 88.897789,
-    "confidence": "high",
+    "confidence": "low",
     "score": 100,
-    "source": "arcgis"
+    "source": "arcgis",
+    "quarantined_reason": "corridor-jump-sabang-vs-sandeshkhali"
   },
   "Shrikhanda": {
     "lat": 23.604822,
@@ -21693,5 +21719,285 @@
     "score": 88,
     "source": "poly-arcgis",
     "pin": "711323"
+  },
+  "Futisanko": {
+    "lat": 23.74505,
+    "lon": 87.9471,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile"
+  },
+  "Swasthya Bhawan": {
+    "lat": 22.57064,
+    "lon": 88.42641,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile"
+  },
+  "Tinkonia": {
+    "lat": 23.24632,
+    "lon": 87.86943,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile"
+  },
+  "Nonapukur": {
+    "lat": 22.55043,
+    "lon": 88.36286,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile"
+  },
+  "Behala PS": {
+    "lat": 22.50157,
+    "lon": 88.32094,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile",
+    "pin": "700034"
+  },
+  "Shibdanga More": {
+    "lat": 23.04462,
+    "lon": 87.09399,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile",
+    "pin": "722152"
+  },
+  "Dangarampur": {
+    "lat": 23.10835,
+    "lon": 86.90742,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile",
+    "pin": "722121"
+  },
+  "Barda Choukan": {
+    "lat": 22.67178,
+    "lon": 87.6929,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile"
+  },
+  "Pallishree": {
+    "lat": 22.88936,
+    "lon": 87.78001,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile"
+  },
+  "B.B.D. Bag": {
+    "lat": 22.5716,
+    "lon": 88.35026,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile"
+  },
+  "Ruby Xing": {
+    "lat": 22.51398,
+    "lon": 88.40158,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile"
+  },
+  "Paikpara Xing": {
+    "lat": 22.61605,
+    "lon": 88.3791,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile"
+  },
+  "Shyam Bazar": {
+    "lat": 22.59799,
+    "lon": 88.36949,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile",
+    "pin": "700004"
+  },
+  "Hudco": {
+    "lat": 22.59002,
+    "lon": 88.3933,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile"
+  },
+  "Gandhi More": {
+    "lat": 23.53961,
+    "lon": 87.28825,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile"
+  },
+  "Palta": {
+    "lat": 22.78148,
+    "lon": 88.36831,
+    "confidence": "high",
+    "score": 94,
+    "source": "poly-osm+gn"
+  },
+  "Amladahi Bazar": {
+    "lat": 23.84416,
+    "lon": 86.90556,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile"
+  },
+  "Netra": {
+    "lat": 22.21193,
+    "lon": 88.2591,
+    "confidence": "high",
+    "score": 94,
+    "source": "poly-osm+gn",
+    "pin": "743368"
+  },
+  "Bikna": {
+    "lat": 23.25428,
+    "lon": 87.09068,
+    "confidence": "high",
+    "score": 94,
+    "source": "poly-osm+gn"
+  },
+  "Sadarghat": {
+    "lat": 23.21336,
+    "lon": 87.84909,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile"
+  },
+  "Shibdanga": {
+    "lat": 23.04462,
+    "lon": 87.09399,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile",
+    "pin": "722152"
+  },
+  "Jagatpur": {
+    "lat": 23.07252,
+    "lon": 86.84078,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile"
+  },
+  "Alisha Bypass": {
+    "lat": 23.21945,
+    "lon": 87.88739,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile"
+  },
+  "Bheduasole": {
+    "lat": 23.11306,
+    "lon": 86.90789,
+    "confidence": "high",
+    "score": 94,
+    "source": "poly-osm+gn",
+    "pin": "722121"
+  },
+  "Ultadanga /HUDCO": {
+    "lat": 22.59002,
+    "lon": 88.3933,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile"
+  },
+  "Medica": {
+    "lat": 22.49442,
+    "lon": 88.39794,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile"
+  },
+  "Andul": {
+    "lat": 22.58548,
+    "lon": 88.23588,
+    "confidence": "high",
+    "score": 94,
+    "source": "poly-osm+gn"
+  },
+  "Narghat Bridge": {
+    "lat": 22.13342,
+    "lon": 87.88925,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile"
+  },
+  "College Square": {
+    "lat": 22.57558,
+    "lon": 88.36572,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile"
+  },
+  "Baidyabati Chowmatha": {
+    "lat": 22.78781,
+    "lon": 88.32318,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile"
+  },
+  "Domjur Bazar": {
+    "lat": 22.63627,
+    "lon": 88.21983,
+    "confidence": "high",
+    "score": 94,
+    "source": "poly-osm+gn",
+    "pin": "711405"
+  },
+  "Labony": {
+    "lat": 22.58297,
+    "lon": 88.40562,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile"
+  },
+  "Baroda Chowkan": {
+    "lat": 22.67178,
+    "lon": 87.6929,
+    "confidence": "high",
+    "score": 94,
+    "source": "poly-osm-tile",
+    "pin": "721212"
+  },
+  "Norghat": {
+    "lat": 22.13342,
+    "lon": 87.88925,
+    "confidence": "high",
+    "score": 94,
+    "source": "poly-osm-tile",
+    "pin": "721633"
+  },
+  "Radhamoni": {
+    "lat": 22.312345,
+    "lon": 87.873076,
+    "confidence": "high",
+    "score": 92,
+    "source": "poly-osm",
+    "pin": "721636"
+  },
+  "Ecopark": {
+    "lat": 22.60224,
+    "lon": 88.46474,
+    "confidence": "high",
+    "score": 92,
+    "source": "poly-osm",
+    "pin": "700156"
+  },
+  "Boralighat": {
+    "lat": 22.509598,
+    "lon": 88.605744,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-arcgis",
+    "pin": "743502"
+  },
+  "Borali Ghat": {
+    "lat": 22.509598,
+    "lon": 88.605744,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-arcgis",
+    "pin": "743502"
   }
 }
