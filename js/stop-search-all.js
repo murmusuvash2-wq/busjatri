@@ -893,15 +893,26 @@
         var out = [];
         if (routeMode) {
           var oRows = [], pRows = [];
-          subset.forEach(function (r) { ((r.fi != null ? r.fi : bjPosIn(r.b, from)) === 0 ? oRows : pRows).push(r); });
-          if (oRows.length) {
+          subset.forEach(function (r) {
+            var fi = r.fi != null ? r.fi : bjPosIn(r.b, from);
+            var stsLen = (r.b && r.b.stoppages) ? r.b.stoppages.length : 0;
+            var isStart = r.fwd ? (fi === 0) : (fi >= stsLen && stsLen > 0 || (r.b && placeMatches(r.b.destination, from)));
+            (isStart ? oRows : pRows).push(r);
+          });
+          var oHasToday = oRows.some(function (r) { return r.depMin != null && r.depMin >= now; });
+          var pHasToday = pRows.some(function (r) { return r.depMin != null && r.depMin >= now; });
+          var pushO = function () {
+            if (!oRows.length) return;
             out.push('<div class="rc-glabel"><span class="label-en">Starting from ' + esc(fromCity) + '</span><span class="label-bn">' + esc(pn(fromCity)) + ' থেকে ছাড়ে</span></div>');
             oRows.forEach(function (r, i) { out.push(rowCard(r, i)); });
-          }
-          if (pRows.length) {
+          };
+          var pushP = function () {
+            if (!pRows.length) return;
             out.push('<div class="rc-glabel"><span class="label-en">Passing through ' + esc(fromCity) + '</span><span class="label-bn">' + esc(pn(fromCity)) + ' হয়ে যায়</span></div>');
             pRows.forEach(function (r, i) { out.push(rowCard(r, i)); });
-          }
+          };
+          if (!oHasToday && pHasToday) { pushP(); pushO(); }
+          else { pushO(); pushP(); }
         } else {
           subset.forEach(function (r, i) { out.push(rowCard(r, i)); });
         }

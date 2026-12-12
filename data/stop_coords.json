@@ -23446,5 +23446,19 @@
     "confidence": "high",
     "score": 88,
     "source": "poly-osm-tile"
+  },
+  "Katjuridanga": {
+    "lat": 23.24549,
+    "lon": 87.03928,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis-verified"
+  },
+  "Saluni": {
+    "lat": 23.37438,
+    "lon": 86.90251,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis-verified"
   }
 }

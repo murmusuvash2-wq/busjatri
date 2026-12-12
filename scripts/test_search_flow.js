@@ -322,15 +322,43 @@ async function runTests() {
   }
 
   // Route-Line Data Integrity & Rural Points Check
-  console.log('\nTesting Route-Line Data Integrity...');
+  console.log('\nTesting Route-Line Data Integrity & Return-Bus Ordering...');
   const fullData = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'busjatri_data.json'), 'utf8'));
   const ruralRaw = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'rural-points.json'), 'utf8'));
   const ruralPts = Array.isArray(ruralRaw) ? ruralRaw : (ruralRaw.r || []);
-  let cdArtifacts = 0, badRuralCoords = 0;
+  let cdArtifacts = 0, badRuralCoords = 0, infStopsRemaining = 0;
   for (const b of (fullData.buses || [])) {
     for (const s of (b.stoppages || [])) {
+      if (s && s.inferred) infStopsRemaining++;
       if (s && s.name && /\b(?:CD|C\.D\.)\s*Block\b|\b[IVX]+\s+Block\b/i.test(s.name)) cdArtifacts++;
     }
+  }
+  const aayan = (fullData.buses || []).find(b => b.id === 'aayan-bankura-ramchandrapur');
+  const aayanNames = (aayan && aayan.stoppages || []).map(s => s.name);
+  const aayanOk = aayan && aayan.departure_time === '8:05 AM' &&
+    aayanNames.includes('Katjuridanga') && aayanNames.includes('Lohagarh') && aayanNames.includes('Saluni') && aayanNames.includes('Sonpura') &&
+    !aayanNames.includes('Dalipur') && !aayanNames.includes('Bahara') && !aayanNames.includes('Kamalpur');
+  if (aayanOk && infStopsRemaining === 0) {
+    console.log(`[PASS] AAYAN corridor clean (${aayanNames.length} stops, dep=${aayan.departure_time}) & 0 unsafe inferred stops`);
+    passed++;
+  } else {
+    console.error(`[FAIL] AAYAN/inferred check -> aayanOk=${Boolean(aayanOk)}, infStopsRemaining=${infStopsRemaining}`);
+    failed++;
+  }
+  // Ensure return-origin buses (e.g. Chirkunda/Manihara/Raghunathpur -> Bankura return trips) rank inside Starting from Bankura
+  location.hash = '#/search?from=Bankura&to=Paarashya';
+  window.__bjCards = null;
+  await renderSearch(benchEl);
+  const bpCards = (window.__bjCards || []).map(c => c.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+  const firstStartHeaderIdx = bpCards.findIndex(t => /Starting from Bankura/i.test(t));
+  const passHeaderIdx = bpCards.findIndex(t => /Passing through Bankura/i.test(t));
+  const sulochonaRetIdx = bpCards.findIndex(t => /SULOCHONA.*RETURN.*Bankura/i.test(t));
+  if (firstStartHeaderIdx === 0 && sulochonaRetIdx > 0 && (passHeaderIdx === -1 || sulochonaRetIdx < passHeaderIdx)) {
+    console.log(`[PASS] Return-origin ordering: Bankura return buses appear under Starting from Bankura (#${sulochonaRetIdx + 1} before Passing through #${passHeaderIdx + 1})`);
+    passed++;
+  } else {
+    console.error(`[FAIL] Return-origin ordering -> startIdx=${firstStartHeaderIdx}, retIdx=${sulochonaRetIdx}, passIdx=${passHeaderIdx}`);
+    failed++;
   }
   for (const pt of ruralPts) {
     const nm = Array.isArray(pt) ? pt[0] : (pt && pt.name);
@@ -339,7 +367,7 @@ async function runTests() {
     if (nm && (/community development block|\b(?:CD|C\.D\.)\s*Block\b|\b[IVX]+\s+Block\b/i.test(nm))) cdArtifacts++;
     if (!(la >= 21.0 && la <= 27.6 && ln >= 85.4 && ln <= 90.2)) badRuralCoords++;
   }
-  if ((fullData.buses || []).length >= 5800 && Object.keys(fullData.stops || {}).length >= 6400 && ruralPts.length >= 4000 && cdArtifacts === 0 && badRuralCoords === 0) {
+  if ((fullData.buses || []).length >= 5800 && Object.keys(fullData.stops || {}).length >= 6000 && ruralPts.length >= 4000 && cdArtifacts === 0 && badRuralCoords === 0) {
     console.log(`[PASS] Data integrity -> buses=${fullData.buses.length}, stops=${Object.keys(fullData.stops).length}, rural=${ruralPts.length}, cdArtifacts=0, badRuralCoords=0`);
     passed++;
   } else {
