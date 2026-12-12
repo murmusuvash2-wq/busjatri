@@ -363,15 +363,23 @@ async function runTests() {
   const kamakhya = busById.get('maa-kamakhya-0');
   const barnali = busById.get('barnali-neradeul-garhbeta-1266');
   const gobindaK = busById.get('gobinda-midnapore-central-bus-stand-kanthi-central-bus-stand');
-  const kamakhyaDn = estCtx.bjBuildEstArray(kamakhya.stoppages, spStore, 'down_time', null);
-  const barnaliDn = estCtx.bjBuildEstArray(barnali.stoppages, spStore, 'down_time', null);
-  const gobindaUp = estCtx.bjBuildEstArray(gobindaK.stoppages, spStore, 'up_time', gobindaK.departure_time);
-  if (upEst[1] === '8:13 AM' && dnEst[1] === '4:53 PM' && dnEst[12] === '3:35 PM' &&
-      kamakhyaDn[4] === '4:32 PM' && barnaliDn[0] === '7:28 PM' && gobindaUp[3] === '11:51 AM') {
-    console.log(`[PASS] Est. outbound & return interpolation accurate: Katjuridanga up=${upEst[1]}/ret=${dnEst[1]}; Kamakhya=${kamakhyaDn[4]}; Barnali=${barnaliDn[0]}; Gobinda Egra=${gobindaUp[3]}`);
+  const kamakhyaDn = estCtx.bjBuildEstArray(kamakhya.stoppages, spStore, 'down_time', null, null);
+  const barnaliDn = estCtx.bjBuildEstArray(barnali.stoppages, spStore, 'down_time', null, null);
+  const gobindaUp = estCtx.bjBuildEstArray(gobindaK.stoppages, spStore, 'up_time', gobindaK.departure_time, gobindaK.arrival_time);
+  const ac39 = busById.get('wbtc-gov-wbtc-ac-39-1044');
+  const ac5 = busById.get('ac-5-garia-bus-stand-howrah-station-5');
+  const ac39Up = estCtx.bjBuildEstArray(ac39.stoppages, spStore, 'up_time', ac39.departure_time, ac39.arrival_time);
+  const ac5Up = estCtx.bjBuildEstArray(ac5.stoppages, spStore, 'up_time', ac5.departure_time, ac5.arrival_time);
+  const shyamoli150 = busById.get('shyamoli-kolkata-siliguri-150');
+  const joyGanesh = busById.get('joy-ganesh-bankura-hijli-sorif-4147');
+  if (upEst[1] === '8:13 AM' && dnEst[1] === '4:53 PM' && dnEst[12] === '3:31 PM' &&
+      kamakhyaDn[4] === '4:31 PM' && barnaliDn[0] === '7:27 PM' && gobindaUp[3] === '11:51 AM' &&
+      ac39Up[14] === '8:27 AM' && ac39Up[8] === '7:53 AM' &&
+      ac5Up[24] === '6:50 AM' && !shyamoli150.arrival_time && !joyGanesh.arrival_time) {
+    console.log(`[PASS] Est. outbound/return/city & arrival guards accurate: Katjuridanga=${upEst[1]}/${dnEst[1]}; Kamakhya=${kamakhyaDn[4]}; Barnali=${barnaliDn[0]}; AC39[Manicktala=${ac39Up[8]}, end=${ac39Up[14]}]; AC5[end=${ac5Up[24]}]`);
     passed++;
   } else {
-    console.error(`[FAIL] Est. interpolation mismatch -> up1=${upEst[1]}, dn1=${dnEst[1]}, dn12=${dnEst[12]}, kam4=${kamakhyaDn[4]}, bar0=${barnaliDn[0]}, gob3=${gobindaUp[3]}`);
+    console.error(`[FAIL] Est. interpolation mismatch -> up1=${upEst[1]}, dn1=${dnEst[1]}, dn12=${dnEst[12]}, kam4=${kamakhyaDn[4]}, bar0=${barnaliDn[0]}, gob3=${gobindaUp[3]}, ac39=${ac39Up[8]}/${ac39Up[14]}, ac5=${ac5Up[24]}`);
     failed++;
   }
   // Ensure return-origin buses (e.g. Chirkunda/Manihara/Raghunathpur -> Bankura return trips) rank inside Starting from Bankura

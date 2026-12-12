@@ -13489,11 +13489,12 @@
     "source": "variant-alias"
   },
   "MANICKTALA": {
-    "lat": 22.745736,
-    "lon": 88.353435,
-    "confidence": "medium",
-    "score": 90,
-    "source": "variant-alias"
+    "lat": 22.585566,
+    "lon": 88.37091,
+    "confidence": "high",
+    "score": 95,
+    "source": "manicktala-poly-arcgis",
+    "pin": "700006"
   },
   "GOLF GREEN": {
     "lat": 22.491954,

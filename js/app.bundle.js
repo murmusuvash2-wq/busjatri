@@ -2351,6 +2351,14 @@ var d1 = t2m(b.departure_time), d2 = t2m(b.arrival_time);
 if (d1 == null || d2 == null) return '';
 var dur = d2 < d1 ? d2 + 1440 - d1 : d2 - d1;
 if (dur < 10 || dur > 900) return '';
+var pm = d1, cumM = 0;
+for (var ti = 0; ti < stops.length - 1; ti++) {
+var sm = t2m(stops[ti] && stops[ti].up_time);
+if (sm == null) continue;
+var df = (sm - pm + 1440) % 1440;
+if (df <= 300) { cumM += df; pm = sm; }
+}
+if (cumM > dur + 15) return '';
 var h = Math.floor(dur / 60), m2 = dur % 60;
 var txt = (h ? h + 'h ' : '') + (h ? String(m2).padStart(2, '0') : m2) + 'm';
 return '<div class="info-item"><div class="lbl">Travel time</div><div class="val">\u2248 ' + txt + '</div></div>';
@@ -2545,13 +2553,33 @@ function bjCycDiffMin(a, b) {
 var d = Math.abs(a - b);
 return Math.min(d, 1440 - d);
 }
-function bjBuildEstArray(stops, pts, key, anchorDep) {
+function bjBuildEstArray(stops, pts, key, anchorDep, anchorArr) {
 var n = stops.length;
 var rawKnown = [];
 for (var i = 0; i < n; i++) {
 var tm = bjParseClockMin(stops[i][key]);
 if (tm == null && i === 0 && key === 'up_time' && anchorDep) tm = bjParseClockMin(anchorDep);
 if (tm != null) rawKnown.push({ i: i, tm: tm });
+}
+var arrAnchorUsed = false;
+if (key === 'up_time' && anchorArr && n >= 2 && !stops[n - 1][key]) {
+var arrTm = bjParseClockMin(anchorArr);
+if (arrTm != null) {
+if (!rawKnown.length) {
+rawKnown.push({ i: n - 1, tm: arrTm });
+arrAnchorUsed = true;
+} else {
+var lastK = rawKnown[rawKnown.length - 1];
+var dArr = (arrTm - lastK.tm + 1440) % 1440;
+if (lastK.i < n - 1 && dArr > 0 && dArr <= 720) {
+var dDep = rawKnown[0].i === 0 ? ((arrTm - rawKnown[0].tm + 1440) % 1440) : dArr;
+if (dDep >= dArr && (rawKnown[0].i > 0 || dDep <= 900)) {
+rawKnown.push({ i: n - 1, tm: arrTm });
+arrAnchorUsed = true;
+}
+}
+}
+}
 }
 if (!rawKnown.length) return [];
 var known = [];
@@ -2600,7 +2628,7 @@ if (!validC[lastGood] || !validC[iCur] || !validC[iNext]) continue;
 var d12 = bjGeoKm(validC[lastGood], validC[iCur]);
 var d23 = bjGeoKm(validC[iCur], validC[iNext]);
 var d13 = bjGeoKm(validC[lastGood], validC[iNext]);
-if ((d12 + d23) > Math.max(45, d13 * 2.1)) {
+if ((d12 + d23) > Math.max(18, d13 * 2.4)) {
 validC[iCur] = null;
 } else {
 lastGood = iCur;
@@ -2639,7 +2667,7 @@ var baseKm = anchors[0] * 10;
 cumKm[anchors[0]] = baseKm;
 for (var a = 0; a < anchors.length - 1; a++) {
 var sIdx = anchors[a], eIdx = anchors[a + 1];
-var segDist = Math.max(4 * (eIdx - sIdx), bjGeoKm(validC[sIdx], validC[eIdx]) * 1.25);
+var segDist = Math.max(0.5 * (eIdx - sIdx), bjGeoKm(validC[sIdx], validC[eIdx]) * 1.25);
 var steps = eIdx - sIdx;
 for (var m = 1; m <= steps; m++) {
 cumKm[sIdx + m] = cumKm[sIdx] + (segDist * m) / steps;
@@ -2648,10 +2676,29 @@ cumKm[sIdx + m] = cumKm[sIdx] + (segDist * m) / steps;
 var lastA = anchors[anchors.length - 1];
 for (var r = lastA + 1; r < n; r++) cumKm[r] = cumKm[r - 1] + 10;
 }
+if (arrAnchorUsed && known.length >= 2) {
+var kPrev = known[known.length - 2], kArr = known[known.length - 1];
+var arrDur = (kArr.tm - kPrev.tm + 1440) % 1440;
+if (validC[kPrev.i] && validC[kArr.i] && arrDur > 0) {
+var arrGeoKm = bjGeoKm(validC[kPrev.i], validC[kArr.i]) * 1.25;
+if (arrGeoKm >= 15) {
+var arrSpd = arrGeoKm / (arrDur / 60);
+if ((arrDur > 45 && arrSpd < 10) || arrSpd > 95) {
+known.pop();
+rawKnown.pop();
+arrAnchorUsed = false;
+}
+}
+}
+}
 var out = new Array(n);
 for (var k = 0; k < rawKnown.length; k++) out[rawKnown[k].i] = null;
+if (arrAnchorUsed && !stops[n - 1][key]) {
+out[n - 1] = bjFmtClockMin(rawKnown[rawKnown.length - 1].tm);
+}
 for (var idx = 0; idx < n; idx++) {
 if (stops[idx][key] || (idx === 0 && key === 'up_time' && anchorDep)) continue;
+if (idx === n - 1 && arrAnchorUsed) continue;
 var prev = null, next = null;
 for (var p2 = known.length - 1; p2 >= 0; p2--) { if (known[p2].i < idx) { prev = known[p2]; break; } }
 for (var q = 0; q < known.length; q++) { if (known[q].i > idx) { next = known[q]; break; } }
@@ -2679,14 +2726,15 @@ out[idx] = delta2 <= 150 ? bjFmtClockMin(revChrono ? (next.tm + delta2) : (next.
 }
 return out;
 }
+window.bjBuildEstArray = bjBuildEstArray;
 window.bjApplyBusEstimates = function (b, stops, busId) {
 window.__bjCurBusCtx = { b: b, stops: stops, id: busId };
 if (!stops || !stops.length || typeof window.bjNearStop !== 'object' || typeof document === 'undefined') return;
 window.bjNearStop.loadStopPoints().then(function (pts) {
 if (!pts) return;
 window.__bjStopPoints = pts;
-var upEst = bjBuildEstArray(stops, pts, 'up_time', b.departure_time);
-var dnEst = bjBuildEstArray(stops, pts, 'down_time', null);
+var upEst = bjBuildEstArray(stops, pts, 'up_time', b.departure_time, b.arrival_time);
+var dnEst = bjBuildEstArray(stops, pts, 'down_time', null, null);
 var rows = document.querySelectorAll('.schedule-table .stop-row');
 rows.forEach(function (row, idx) {
 if (idx >= stops.length) return;
@@ -2729,7 +2777,7 @@ var km = bjGeoKm([pos.lat, pos.lon], c);
 if (!best || km < best.km) best = { stop: s, idx: idx, km: km };
 });
 if (!best) { banner.textContent = 'Could not match stop coordinates on this route.'; return; }
-var upEst = bjBuildEstArray(ctx.stops, pts, 'up_time', ctx.b.departure_time);
+var upEst = bjBuildEstArray(ctx.stops, pts, 'up_time', ctx.b.departure_time, ctx.b.arrival_time);
 var tStr = best.stop.up_time || (upEst[best.idx] ? '~' + upEst[best.idx] + ' (Est.)' : '');
 banner.innerHTML = '<strong>\ud83d\udccd Nearest stop to you:</strong> ' + esc(pn(best.stop.name)) +
 ' <span class="bj-bn-km">' + best.km.toFixed(1) + ' km away</span>' +
@@ -2893,17 +2941,40 @@ return parseTime(s.up_time);
 if (s.dm != null) return s.dm || null;
 return parseTime(s.down_time);
 }
+var __bjEstStopCache = {};
+var __bjEstCacheHasPts = false;
 function bjEstimatedStop(b, stopIndex, dir) {
-if (!b || !Array.isArray(b.stoppages) || stopIndex < 0) return null;
+if (!b || !Array.isArray(b.stoppages) || stopIndex < 0 || stopIndex >= b.stoppages.length) return null;
 if (dir !== 'up') return null;
-var dep = parseTime(b.departure_time), arr = parseTime(b.arrival_time);
-if (dep == null || arr == null) return null;
-var count = b.stoppages.length;
-if (!count || stopIndex >= count) return null;
-var total = arr - dep;
-if (total < 0) total += 1440;
-if (total <= 0) return null;
-return Math.round(dep + total * (stopIndex / Math.max(1, count - 1))) % 1440;
+var hasPts = !!(typeof window !== 'undefined' && window.__bjStopPoints);
+if (hasPts && !__bjEstCacheHasPts) { __bjEstStopCache = {}; __bjEstCacheHasPts = true; }
+if (typeof window !== 'undefined' && typeof window.bjBuildEstArray === 'function') {
+var ck = (b.id || b.bus_name || '') + '|' + dir;
+if (!__bjEstStopCache[ck]) {
+__bjEstStopCache[ck] = window.bjBuildEstArray(
+b.stoppages,
+hasPts ? window.__bjStopPoints : null,
+'up_time',
+b.departure_time,
+b.arrival_time
+);
+}
+var estStr = __bjEstStopCache[ck][stopIndex];
+return estStr ? parseTime(estStr) : null;
+}
+var sts = b.stoppages, prev = null, next = null;
+for (var i = stopIndex - 1; i >= 0; i--) {
+var tp = bjFromStop(sts[i], 'up') || (i === 0 ? parseTime(b.departure_time) : null);
+if (tp != null) { prev = { i: i, t: tp }; break; }
+}
+for (var j = stopIndex + 1; j < sts.length; j++) {
+var tn = bjFromStop(sts[j], 'up') || (j === sts.length - 1 ? parseTime(b.arrival_time) : null);
+if (tn != null) { next = { i: j, t: tn }; break; }
+}
+if (!prev || !next) return null;
+var span = (next.t - prev.t + 1440) % 1440;
+if (span <= 0 || span > 480) return null;
+return Math.round(prev.t + span * ((stopIndex - prev.i) / (next.i - prev.i))) % 1440;
 }
 function bjStopTime(b, stopIndex, dir) {
 var s = b && b.stoppages ? b.stoppages[stopIndex] : null;
@@ -3166,6 +3237,15 @@ return '<div class="result-item" style="--i:' + i + '" onclick="location.hash=' 
 })() +
 '</div>';
 startNextBusTicker();
+if (typeof window !== 'undefined' && !window.__bjStopPoints && typeof window.bjNearStop === 'object') {
+var stopHash = location.hash;
+window.bjNearStop.loadStopPoints().then(function (pts) {
+if (pts && !window.__bjStopPoints) {
+window.__bjStopPoints = pts;
+if (location.hash === stopHash && typeof render === 'function') render();
+}
+}).catch(function () {});
+}
 };
 }
 var BJ_ROW_LABELS = {

@@ -183,21 +183,43 @@
     return parseTime(s.down_time);
   }
 
-  /* Restore the old stop-page fallback: when a route has official
-     first/last times but a middle stop has no stored time, estimate its
-     position by evenly distributing the trip duration across the listed
-     stops. These are deliberately marked approximate in the UI. */
+  /* Route-aware stop-time estimator (delegates to bjBuildEstArray so Stop pages
+     & Home Live Board match the Bus Detail page instead of dumb linear stop-index division). */
+  var __bjEstStopCache = {};
+  var __bjEstCacheHasPts = false;
   function bjEstimatedStop(b, stopIndex, dir) {
-    if (!b || !Array.isArray(b.stoppages) || stopIndex < 0) return null;
+    if (!b || !Array.isArray(b.stoppages) || stopIndex < 0 || stopIndex >= b.stoppages.length) return null;
     if (dir !== 'up') return null;
-    var dep = parseTime(b.departure_time), arr = parseTime(b.arrival_time);
-    if (dep == null || arr == null) return null;
-    var count = b.stoppages.length;
-    if (!count || stopIndex >= count) return null;
-    var total = arr - dep;
-    if (total < 0) total += 1440;
-    if (total <= 0) return null;
-    return Math.round(dep + total * (stopIndex / Math.max(1, count - 1))) % 1440;
+    var hasPts = !!(typeof window !== 'undefined' && window.__bjStopPoints);
+    if (hasPts && !__bjEstCacheHasPts) { __bjEstStopCache = {}; __bjEstCacheHasPts = true; }
+    if (typeof window !== 'undefined' && typeof window.bjBuildEstArray === 'function') {
+      var ck = (b.id || b.bus_name || '') + '|' + dir;
+      if (!__bjEstStopCache[ck]) {
+        __bjEstStopCache[ck] = window.bjBuildEstArray(
+          b.stoppages,
+          hasPts ? window.__bjStopPoints : null,
+          'up_time',
+          b.departure_time,
+          b.arrival_time
+        );
+      }
+      var estStr = __bjEstStopCache[ck][stopIndex];
+      return estStr ? parseTime(estStr) : null;
+    }
+    // Fallback before bus-page.js: neighbor-anchored interpolation
+    var sts = b.stoppages, prev = null, next = null;
+    for (var i = stopIndex - 1; i >= 0; i--) {
+      var tp = bjFromStop(sts[i], 'up') || (i === 0 ? parseTime(b.departure_time) : null);
+      if (tp != null) { prev = { i: i, t: tp }; break; }
+    }
+    for (var j = stopIndex + 1; j < sts.length; j++) {
+      var tn = bjFromStop(sts[j], 'up') || (j === sts.length - 1 ? parseTime(b.arrival_time) : null);
+      if (tn != null) { next = { i: j, t: tn }; break; }
+    }
+    if (!prev || !next) return null;
+    var span = (next.t - prev.t + 1440) % 1440;
+    if (span <= 0 || span > 480) return null;
+    return Math.round(prev.t + span * ((stopIndex - prev.i) / (next.i - prev.i))) % 1440;
   }
 
   function bjStopTime(b, stopIndex, dir) {
@@ -470,6 +492,15 @@
         })() +
         '</div>';
       startNextBusTicker();
+      if (typeof window !== 'undefined' && !window.__bjStopPoints && typeof window.bjNearStop === 'object') {
+        var stopHash = location.hash;
+        window.bjNearStop.loadStopPoints().then(function (pts) {
+          if (pts && !window.__bjStopPoints) {
+            window.__bjStopPoints = pts;
+            if (location.hash === stopHash && typeof render === 'function') render();
+          }
+        }).catch(function () {});
+      }
     };
   }
 
