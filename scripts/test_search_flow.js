@@ -345,19 +345,33 @@ async function runTests() {
     console.error(`[FAIL] AAYAN/inferred check -> aayanOk=${Boolean(aayanOk)}, infStopsRemaining=${infStopsRemaining}`);
     failed++;
   }
-  // Check Est. return-direction interpolation (down_time must decrease smoothly, never +23h AM)
+  // Check Est. interpolation using real { byKey } stop-points store (outbound, return revChrono, single-known down_time, speed/outlier guard)
   const vm = require('vm');
   const spJson = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'stop-points.json'), 'utf8'));
+  const spByKey = {};
+  (spJson.s || []).forEach(r => {
+    const pt = { name: r[0], lat: r[1], lon: r[2], count: r[3] || 1, key: String(r[0] || '').toLowerCase() };
+    if (!spByKey[pt.key]) spByKey[pt.key] = pt;
+  });
+  const spStore = { list: spJson.s || [], byKey: spByKey };
   const estCtx = { window: {}, document: undefined, console, DATA: fullData, BUSES: {}, STOPS: {}, esc: s => s, pn: s => s, icon: () => '', busTypeBadge: () => '', fmtRegNo: s => s, Map, Set, Array, Object, Math, String, Number, JSON, RegExp };
   estCtx.window = estCtx;
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'js', 'bus-page.js'), 'utf8'), estCtx);
-  const dnEst = estCtx.bjBuildEstArray(aayan.stoppages, spJson, 'down_time', null);
-  const upEst = estCtx.bjBuildEstArray(aayan.stoppages, spJson, 'up_time', aayan.departure_time);
-  if (upEst[1] === '8:15 AM' && dnEst[1] === '4:52 PM' && dnEst[7] === '3:54 PM' && dnEst[12] === '3:28 PM') {
-    console.log(`[PASS] Est. outbound & return interpolation accurate: Katjuridanga up=${upEst[1]}, ret=${dnEst[1]}; Dhaban ret=${dnEst[12]}`);
+  const dnEst = estCtx.bjBuildEstArray(aayan.stoppages, spStore, 'down_time', null);
+  const upEst = estCtx.bjBuildEstArray(aayan.stoppages, spStore, 'up_time', aayan.departure_time);
+  const busById = new Map((fullData.buses || []).map(b => [b.id, b]));
+  const kamakhya = busById.get('maa-kamakhya-0');
+  const barnali = busById.get('barnali-neradeul-garhbeta-1266');
+  const gobindaK = busById.get('gobinda-midnapore-central-bus-stand-kanthi-central-bus-stand');
+  const kamakhyaDn = estCtx.bjBuildEstArray(kamakhya.stoppages, spStore, 'down_time', null);
+  const barnaliDn = estCtx.bjBuildEstArray(barnali.stoppages, spStore, 'down_time', null);
+  const gobindaUp = estCtx.bjBuildEstArray(gobindaK.stoppages, spStore, 'up_time', gobindaK.departure_time);
+  if (upEst[1] === '8:13 AM' && dnEst[1] === '4:53 PM' && dnEst[12] === '3:35 PM' &&
+      kamakhyaDn[4] === '4:32 PM' && barnaliDn[0] === '7:28 PM' && gobindaUp[3] === '11:51 AM') {
+    console.log(`[PASS] Est. outbound & return interpolation accurate: Katjuridanga up=${upEst[1]}/ret=${dnEst[1]}; Kamakhya=${kamakhyaDn[4]}; Barnali=${barnaliDn[0]}; Gobinda Egra=${gobindaUp[3]}`);
     passed++;
   } else {
-    console.error(`[FAIL] Est. interpolation mismatch -> up1=${upEst[1]}, dn1=${dnEst[1]}, dn7=${dnEst[7]}, dn12=${dnEst[12]}`);
+    console.error(`[FAIL] Est. interpolation mismatch -> up1=${upEst[1]}, dn1=${dnEst[1]}, dn12=${dnEst[12]}, kam4=${kamakhyaDn[4]}, bar0=${barnaliDn[0]}, gob3=${gobindaUp[3]}`);
     failed++;
   }
   // Ensure return-origin buses (e.g. Chirkunda/Manihara/Raghunathpur -> Bankura return trips) rank inside Starting from Bankura

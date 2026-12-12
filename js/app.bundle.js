@@ -2506,9 +2506,16 @@ if (!pts || !name) return null;
 var byKey = pts.byKey || pts;
 var clean = String(name).trim();
 var base = clean.replace(/\s*\([^)]*\)\s*/g, '').trim();
-var p = byKey[clean.toLowerCase()] || (base && byKey[base.toLowerCase()]) || byKey[clean] || (base && byKey[base]);
+var noStand = base.replace(/\s+(?:Central\s+)?Bus\s+Stand$/i, '').trim();
+var alias = noStand.replace(/\bMidnapore\b/i, 'Medinipur').replace(/\bSuri\b/i, 'Siuri').replace(/\bBurdwan\b/i, 'Bardhaman');
+var cands = [clean, base, noStand, alias];
+for (var i = 0; i < cands.length; i++) {
+var k = cands[i];
+if (!k) continue;
+var p = byKey[k.toLowerCase()] || byKey[k];
 if (p && p.lat != null && p.lon != null) return [p.lat, p.lon];
 if (Array.isArray(p) && p.length >= 2) return p;
+}
 return null;
 }
 function bjGeoKm(a, b) {
@@ -2534,15 +2541,53 @@ var h = Math.floor(m / 60), mi = m % 60, ap = h >= 12 ? 'PM' : 'AM';
 h = h % 12 || 12;
 return h + ':' + String(mi).padStart(2, '0') + ' ' + ap;
 }
+function bjCycDiffMin(a, b) {
+var d = Math.abs(a - b);
+return Math.min(d, 1440 - d);
+}
 function bjBuildEstArray(stops, pts, key, anchorDep) {
 var n = stops.length;
-var known = [];
+var rawKnown = [];
 for (var i = 0; i < n; i++) {
 var tm = bjParseClockMin(stops[i][key]);
 if (tm == null && i === 0 && key === 'up_time' && anchorDep) tm = bjParseClockMin(anchorDep);
-if (tm != null) known.push({ i: i, tm: tm });
+if (tm != null) rawKnown.push({ i: i, tm: tm });
 }
-if (!known.length) return [];
+if (!rawKnown.length) return [];
+var known = [];
+for (var rk = 0; rk < rawKnown.length; rk++) {
+if (rk > 0 && rk < rawKnown.length - 1) {
+var kp = rawKnown[rk - 1], kc = rawKnown[rk], kn = rawKnown[rk + 1];
+if (bjCycDiffMin(kp.tm, kn.tm) <= 100 && bjCycDiffMin(kp.tm, kc.tm) > 120 && bjCycDiffMin(kc.tm, kn.tm) > 120) {
+continue;
+}
+}
+known.push(rawKnown[rk]);
+}
+if (!known.length) known = rawKnown.slice();
+var revChrono = false;
+if (key === 'down_time') {
+if (known.length === 1) {
+revChrono = true;
+} else {
+var decCount = 0, incCount = 0, decBig = 0, incBig = 0;
+for (var ki = 0; ki < known.length - 1; ki++) {
+var diff = known[ki + 1].tm - known[ki].tm;
+if (diff > 0 && diff <= 780) {
+incCount++;
+if (diff >= 15) incBig++;
+} else if (diff < 0 && -diff <= 780) {
+decCount++;
+if (-diff >= 15) decBig++;
+}
+}
+var netFwd = (known[known.length - 1].tm - known[0].tm + 1440) % 1440;
+var netRev = (known[0].tm - known[known.length - 1].tm + 1440) % 1440;
+revChrono = !(incBig > decBig && incCount > decCount && netFwd < 780);
+if (!revChrono && decBig > incBig) revChrono = true;
+if (incBig === 0 && decBig === 0 && netRev <= netFwd) revChrono = true;
+}
+}
 var rawC = stops.map(function (s) { return bjCoordForStop(pts, s && s.name); });
 var validC = rawC.slice();
 for (var pass = 0; pass < 2; pass++) {
@@ -2559,6 +2604,27 @@ if ((d12 + d23) > Math.max(45, d13 * 2.1)) {
 validC[iCur] = null;
 } else {
 lastGood = iCur;
+}
+}
+}
+var epMapped = [];
+for (var em = 0; em < n; em++) if (validC[em]) epMapped.push(em);
+if (epMapped.length >= 3) {
+var totalKnownDur = 0;
+if (known.length >= 2) {
+totalKnownDur = revChrono ? (known[0].tm - known[known.length - 1].tm) : (known[known.length - 1].tm - known[0].tm);
+if (totalKnownDur < 0) totalKnownDur += 1440;
+}
+var i0 = epMapped[0], i1 = epMapped[1], i2 = epMapped[2];
+var d01 = bjGeoKm(validC[i0], validC[i1]), d12 = bjGeoKm(validC[i1], validC[i2]);
+if (d01 > 75 && d12 < 35 && d01 > d12 * 3.5 && (i1 - i0) <= 2 && (totalKnownDur <= 0 || (d01 * 1.15) / (totalKnownDur / 60) > 95)) {
+validC[i0] = null;
+}
+var j2 = epMapped[epMapped.length - 3], j1 = epMapped[epMapped.length - 2], j0 = epMapped[epMapped.length - 1];
+if (validC[j2] && validC[j1] && validC[j0]) {
+var dj10 = bjGeoKm(validC[j1], validC[j0]), dj21 = bjGeoKm(validC[j2], validC[j1]);
+if (dj10 > 75 && dj21 < 35 && dj10 > dj21 * 3.5 && (j0 - j1) <= 2 && (totalKnownDur <= 0 || (dj10 * 1.15) / (totalKnownDur / 60) > 95)) {
+validC[j0] = null;
 }
 }
 }
@@ -2582,39 +2648,33 @@ cumKm[sIdx + m] = cumKm[sIdx] + (segDist * m) / steps;
 var lastA = anchors[anchors.length - 1];
 for (var r = lastA + 1; r < n; r++) cumKm[r] = cumKm[r - 1] + 10;
 }
-var revChrono = false;
-if (key === 'down_time' && known.length >= 2) {
-var decCount = 0, incCount = 0;
-for (var ki = 0; ki < known.length - 1; ki++) {
-var diff = known[ki + 1].tm - known[ki].tm;
-if (diff > 0 && diff <= 780) incCount++;
-else if (diff < 0 && -diff <= 780) decCount++;
-}
-if (decCount > incCount) revChrono = true;
-}
 var out = new Array(n);
-for (var k = 0; k < known.length; k++) out[known[k].i] = null;
+for (var k = 0; k < rawKnown.length; k++) out[rawKnown[k].i] = null;
 for (var idx = 0; idx < n; idx++) {
 if (stops[idx][key] || (idx === 0 && key === 'up_time' && anchorDep)) continue;
 var prev = null, next = null;
-for (var p = known.length - 1; p >= 0; p--) { if (known[p].i < idx) { prev = known[p]; break; } }
+for (var p2 = known.length - 1; p2 >= 0; p2--) { if (known[p2].i < idx) { prev = known[p2]; break; } }
 for (var q = 0; q < known.length; q++) { if (known[q].i > idx) { next = known[q]; break; } }
 if (prev && next) {
 var dur = revChrono ? (prev.tm - next.tm) : (next.tm - prev.tm);
 if (dur < 0) dur += 1440;
-if (dur > 720) { out[idx] = null; continue; }
 var spanKm = cumKm[next.i] - cumKm[prev.i];
+var geoMapped = !!(validC[prev.i] && validC[next.i]);
+var maxDur = (geoMapped && spanKm >= 160) ? 720 : 480;
+if (dur > maxDur) { out[idx] = null; continue; }
+if (!geoMapped && (next.i - prev.i) <= 2 && dur > 210) { out[idx] = null; continue; }
+if (geoMapped && spanKm >= 10 && dur > 45 && (spanKm / (dur / 60)) < 10) { out[idx] = null; continue; }
 var frac = spanKm > 0 ? (cumKm[idx] - cumKm[prev.i]) / spanKm : ((idx - prev.i) / (next.i - prev.i));
 var estMin = revChrono ? (prev.tm - dur * frac) : (prev.tm + dur * frac);
 out[idx] = bjFmtClockMin(estMin);
 } else if (prev) {
 var dk = Math.max(4, cumKm[idx] - cumKm[prev.i]);
 var delta1 = Math.round((dk / 32) * 60);
-out[idx] = delta1 <= 240 ? bjFmtClockMin(revChrono ? (prev.tm - delta1) : (prev.tm + delta1)) : null;
+out[idx] = delta1 <= 150 ? bjFmtClockMin(revChrono ? (prev.tm - delta1) : (prev.tm + delta1)) : null;
 } else if (next) {
 var dk2 = Math.max(4, cumKm[next.i] - cumKm[idx]);
 var delta2 = Math.round((dk2 / 32) * 60);
-out[idx] = delta2 <= 240 ? bjFmtClockMin(revChrono ? (next.tm + delta2) : (next.tm - delta2)) : null;
+out[idx] = delta2 <= 150 ? bjFmtClockMin(revChrono ? (next.tm + delta2) : (next.tm - delta2)) : null;
 }
 }
 return out;
