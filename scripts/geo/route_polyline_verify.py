@@ -96,6 +96,20 @@ CURATED_VERIFIED = {
     "Darjeeling More": {"lat": 23.453300, "lon": 87.445600, "pin": "713148", "source": "poly-osrm+wikimapia-verified", "addr": "Darjeeling More, Panagarh"},
     "Paglarhat": {"lat": 22.515000, "lon": 88.605000, "pin": "700135", "source": "poly-osrm+pincode-verified", "addr": "Paglarhat / Polerhat, Bhangar-II"},
     "Phansidewa More": {"lat": 26.690600, "lon": 88.411100, "pin": "734005", "source": "poly-osrm+osm-verified", "addr": "Phansidewa More / Noukaghat, Siliguri"},
+    "Natunhat": {"lat": 23.540200, "lon": 87.902400, "pin": "713147", "source": "poly-osrm+wiki-verified", "addr": "Natunhat / Nutanhat, Mangalkote, Purba Bardhaman"},
+    "Guptamoni": {"lat": 22.349000, "lon": 87.125000, "pin": "721513", "source": "poly-osrm+wiki-verified", "addr": "Guptamoni / Guptamani, NH-49, Jhargram"},
+    "Jibanti": {"lat": 24.086400, "lon": 88.167500, "pin": "742136", "source": "poly-osrm+govt-verified", "addr": "Jibanti, Kandi-Berhampore Rd, Murshidabad"},
+    "Dhalai Bridge": {"lat": 22.466100, "lon": 88.392500, "pin": "700084", "source": "poly-osrm+wikimapia-verified", "addr": "Dhalai Bridge, Garia, EM Bypass, Kolkata"},
+    "DLF 2": {"lat": 22.578500, "lon": 88.486500, "pin": "700156", "source": "poly-osrm+verified", "addr": "DLF IT Park 2, Action Area II, New Town, Kolkata"},
+    "Uem Campus": {"lat": 22.560264, "lon": 88.490170, "pin": "700160", "source": "poly-osrm+wiki-verified", "addr": "UEM Campus, Action Area III, New Town, Kolkata"},
+    "Haj House": {"lat": 22.628100, "lon": 88.433400, "pin": "700052", "source": "poly-osrm+govt-verified", "addr": "Haj House Annexe, Kaikhali, VIP Road, Kolkata"},
+    "Machantala": {"lat": 23.234400, "lon": 87.064400, "pin": "722101", "source": "poly-osrm+govt-verified", "addr": "Machantala, Bankura"},
+    "Jalan Gate": {"lat": 22.600800, "lon": 88.221700, "pin": "711302", "source": "poly-osrm+wikimapia-verified", "addr": "Jalan Industrial Complex Gate, Domjur, NH-16, Howrah"},
+    "Patharkumkumi": {"lat": 22.501500, "lon": 87.278000, "pin": "721129", "source": "poly-osrm+govt-verified", "addr": "Patharkumkumi, Salboni, Paschim Medinipur"},
+    "Bakkhali": {"lat": 21.560800, "lon": 88.267300, "pin": "743339", "source": "poly-osrm+nominatim-verified", "addr": "Bakkhali, Namkhana, South 24 Parganas"},
+    "BT College": {"lat": 22.671400, "lon": 88.431000, "pin": "700131", "source": "poly-osrm+verified", "addr": "BT College Stop, Jessore Road, New Barrackpore"},
+    "Hematpur": {"lat": 23.413300, "lon": 88.257800, "pin": "713519", "source": "poly-osrm+govt-verified", "addr": "Hematpur, Purbasthali-I, Nadanghat, Purba Bardhaman"},
+    "Neradeul": {"lat": 22.627400, "lon": 87.444400, "pin": "721260", "source": "poly-osrm+census-verified", "addr": "Neradeul / Naradeul, Garbeta-III, Paschim Medinipur"},
 }
 
 _SSL = ssl.create_default_context()
@@ -264,6 +278,10 @@ def clean_stop_variants(name):
         (r"\bChawlkhola\b", "Chaulkhola"), (r"\bNafargange\b", "Nafarganj"),
         (r"\bBisunupur\b", "Bishnupur"), (r"\bShunukpahari\b", "Sunukpahari"),
         (r"\bShilpara\b", "Silpara"), (r"\bNatun Para\b", "Natunpara"),
+        (r"\bNatunhat\b", "Nutanhat"), (r"\bBolgona\b", "Balgona"),
+        (r"\bNorja\b", "Narja"), (r"\bBorda\b", "Barda"),
+        (r"\bChoukan\b", "Chaukan"), (r"\bKalagachia\b", "Kalagachhia"),
+        (r"\bGuptamoni\b", "Guptamani"), (r"\bNaisharai\b", "Naisarai"),
     ]:
         alt2 = re.sub(pat, rep, alt, flags=re.I)
         if alt2 != alt and alt2 not in variants:
@@ -679,7 +697,8 @@ def verify_cluster(stop_name, cluster, anchors, gn_rows, osrm_cache):
     # Double Verification Gate: road snap + Nominatim pincode check if single source
     rd = osrm_nearest_km(best_pick["lat"], best_pick["lon"])
     best_pick["road_snap_km"] = round(rd, 2) if rd is not None else None
-    if rd is not None and rd > 0.65:
+    max_road_snap = 1.05 if best_pick["med_dpoly"] <= 2.4 else 0.70
+    if rd is not None and rd > max_road_snap:
         return None, f"off_road:{rd:.2f}km"
 
     if len(best_pick["sources"]) >= 2 and best_pick["med_dpoly"] <= 3.5:
@@ -709,6 +728,7 @@ def main():
     ap.add_argument("--min-buses", type=int, default=3, help="Minimum cluster bus count to process (default 3)")
     ap.add_argument("--limit", type=int, default=0, help="Max stops to verify (0 = all matching)")
     ap.add_argument("--skip-poly", action="store_true", help="Skip stops already verified with poly-* source")
+    ap.add_argument("--only-unmapped", action="store_true", help="Only process stops missing or low-confidence in stop_coords.json")
     ap.add_argument("--quarantine-broken", action="store_true", help="Downgrade >45km corridor-jump legacy/old pins to confidence=low when unverified")
     ap.add_argument("--apply", action="store_true", help="Write verified updates to data/stop_coords.json and stop_homonyms.json")
     args = ap.parse_args()
@@ -829,11 +849,16 @@ def main():
         v = sc.get(nm)
         return isinstance(v, dict) and str(v.get("source", "")).startswith("poly-")
 
+    def is_mapped_ok(nm):
+        v = sc.get(nm)
+        return isinstance(v, dict) and "lat" in v and v.get("confidence") != "low"
+
     targets = sorted(
         [
             s for s, occs in stop_gaps.items()
             if s not in CURATED_VERIFIED
             and not (args.skip_poly and is_poly_done(s))
+            and not (args.only_unmapped and is_mapped_ok(s))
             and (s in FORCE_QUARANTINE or len(occs) >= args.min_buses)
         ],
         key=lambda s: (0 if s in FORCE_QUARANTINE else 1, -len(stop_gaps[s])),
@@ -910,7 +935,7 @@ def main():
         SC_FILE.write_text(json.dumps(sc, ensure_ascii=False, indent=2), encoding="utf-8")
 
         hom_out = {}
-        if args.skip_poly and HOMONYMS_FILE.exists():
+        if (args.skip_poly or args.only_unmapped) and HOMONYMS_FILE.exists():
             try:
                 old_hom = json.loads(HOMONYMS_FILE.read_text(encoding="utf-8"))
                 # Preserve existing homonyms whose primary stop wasn't re-processed in this pass

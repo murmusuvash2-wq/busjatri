@@ -48,7 +48,8 @@ def main():
     sc = json.loads(SC_FILE.read_text(encoding="utf-8"))
     removed = []
     for k in BAD_PINS:
-        if k in sc and not str((sc[k] or {}).get("source", "")).endswith("-xverified"):
+        src = str((sc[k] or {}).get("source", "")) if isinstance(sc.get(k), dict) else ""
+        if k in sc and not (src.endswith("-xverified") or src.startswith("poly-")):
             sc.pop(k)
             removed.append(k)
 

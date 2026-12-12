@@ -18,6 +18,7 @@ Usage:
   python3 -u scripts/geo/discover_osm_polyline_stops.py --apply
 """
 import argparse
+import difflib
 import json
 import math
 import re
@@ -45,6 +46,26 @@ PHASE2_AUDIT_FILE = ROOT / "data-raw" / "osm_phase2_audit.json"
 MIRRORS = [
     "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
 ]
+
+# Additional WB border / rural feeder 0.5x0.5 corridor tiles (Digha border, Purulia West, Malda/Farakka, Alipurduar Dooars)
+EXTRA_WB_TILES = [
+    (21.5, 86.5),
+    (23.5, 86.0),
+    (25.0, 87.5),
+    (25.5, 87.5),
+    (26.5, 89.5),
+]
+
+
+def _phon_key(s):
+    x = re.sub(r"\([^)]*\)", " ", str(s or "").lower())
+    x = re.sub(r"\b(bus stand|bus stop|terminus|terminal|depot|station|stn|more|bazar|bazaar|hat|gate|colony)\b", " ", x)
+    x = re.sub(r"[^a-z0-9]", "", x)
+    return (
+        x.replace("ph", "f").replace("bh", "b").replace("dh", "d").replace("kh", "k")
+        .replace("th", "t").replace("sh", "s").replace("ee", "i").replace("oo", "u")
+        .replace("aa", "a").replace("ou", "u").replace("o", "a").replace("w", "b").replace("z", "j")
+    )
 
 
 def _query_overpass_box(s, w, n, e):
@@ -153,16 +174,23 @@ def main():
 
     osrm_cache = json.loads(OSRM_CACHE_FILE.read_text(encoding="utf-8"))
     sc = json.loads(SC_FILE.read_text(encoding="utf-8"))
+    for s, cv in rpv.CURATED_VERIFIED.items():
+        sc[s] = {
+            "lat": cv["lat"], "lon": cv["lon"], "confidence": "high",
+            "score": 96, "source": cv["source"], "pin": cv["pin"],
+        }
     buses = json.loads(DATA_FILE.read_text(encoding="utf-8")).get("buses", [])
     gn_rows = rpv.load_geonames()
 
-    # 1. Compute 0.5x0.5 tiles covering all cached OSRM polylines
-    tiles = sorted({
+    # 1. Compute 0.5x0.5 tiles covering all cached OSRM polylines + WB rural border feeder tiles
+    tile_set = {
         (round(math.floor(lat / 0.5) * 0.5, 1), round(math.floor(lon / 0.5) * 0.5, 1))
         for poly in osrm_cache.values()
         for lat, lon in poly
         if rpv.in_wb(lat, lon)
-    })
+    }
+    tile_set.update(EXTRA_WB_TILES)
+    tiles = sorted(tile_set)
 
     tiles_cache = json.loads(TILES_CACHE_FILE.read_text(encoding="utf-8")) if TILES_CACHE_FILE.exists() else {}
     todo_tiles = [(s, w) for (s, w) in tiles if f"{s:.1f},{w:.1f}" not in tiles_cache]
@@ -201,6 +229,7 @@ def main():
                 osm_nodes.append(el)
 
     osm_by_slug = defaultdict(list)
+    osm_by_phon2 = defaultdict(list)
     for el in osm_nodes:
         sk = rpv.slug(el["name"])
         if sk:
@@ -208,11 +237,75 @@ def main():
         csk = rpv.slug(clean_place_label(el["name"]))
         if csk and csk != sk:
             osm_by_slug[csk].append(el)
+        pk = _phon_key(el["name"])
+        if len(pk) >= 5:
+            osm_by_phon2[pk[:2]].append((pk, el))
+
+    gn_by_phon2 = defaultdict(list)
+    for sk, arr in gn_rows.items():
+        for lat, lon, label in arr:
+            pk = _phon_key(label)
+            if len(pk) >= 5:
+                gn_by_phon2[pk[:2]].append((pk, lat, lon, label))
 
     print(f"Unique OSM nodes harvested: {len(osm_nodes)} | Indexed seg cells: {len(seg_grid)}", flush=True)
 
     # 3. Track 2A: Offline local matching of ALL remaining unmapped stops in busjatri_data.json
     anchors = rpv.build_trusted_anchors(sc, {}, buses)
+    def _safe_alias_keys(name):
+        base = re.sub(r"\s+", " ", str(name or "").strip().lower())
+        out = {re.sub(r"[^a-z0-9]+", "", base)}
+        for pat, rep in [
+            (r"\bburdwan\b", "bardhaman"),
+            (r"\bbarddhaman\b", "bardhaman"),
+            (r"\bmidnapore\b", "medinipur"),
+            (r"\bmidnapur\b", "medinipur"),
+            (r"\bnabadwip\b", "nabadvip"),
+            (r"\bborda\b", "barda"),
+            (r"\bchoukan\b", "chaukan"),
+            (r"\braniganj punjabi\b", "raniganj punjabi more"),
+            (r"\balisa\b", "alisha"),
+            (r"\bnababhat\b", "nawabhat"),
+            (r"\bbustand\b", "bus stand"),
+        ]:
+            b2 = re.sub(pat, rep, base)
+            k2 = re.sub(r"[^a-z0-9]+", "", b2)
+            if k2:
+                out.add(k2)
+        return out
+
+    anchors_by_ns = {}
+    for ak, axy in anchors.items():
+        for nv in _safe_alias_keys(ak):
+            if nv and nv not in anchors_by_ns:
+                anchors_by_ns[nv] = (ak, axy)
+
+    # Exact & WB spelling alias fast-path for unmapped/low stops matching a trusted anchor
+    all_stop_names = {
+        s.get("name").strip()
+        for b in buses
+        for s in (b.get("stoppages") or [])
+        if s.get("name") and s.get("name").strip()
+    }
+    alias_added = 0
+    for s in sorted(all_stop_names):
+        if s in sc and isinstance(sc[s], dict) and sc[s].get("confidence") != "low":
+            continue
+        for nv in _safe_alias_keys(s):
+            if nv in anchors_by_ns:
+                orig_k, (alat, alon) = anchors_by_ns[nv]
+                orig_pin = sc.get(orig_k, {}).get("pin", "") if isinstance(sc.get(orig_k), dict) else ""
+                sc[s] = {
+                    "lat": round(alat, 6), "lon": round(alon, 6),
+                    "confidence": "high", "score": 92, "source": "poly-alias-verified",
+                    **({"pin": orig_pin} if orig_pin else {}),
+                }
+                anchors[s] = (alat, alon)
+                alias_added += 1
+                break
+    if alias_added:
+        print(f"Track 2A-Alias (verified spelling/variant inheritance): +{alias_added}", flush=True)
+
     unmapped_gaps = defaultdict(list)
     for b in buses:
         sts = rpv.dedup_seq([s.get("name") for s in (b.get("stoppages") or []) if s.get("name")])
@@ -245,12 +338,34 @@ def main():
         cls = rpv.cluster_corridors(occs)
         cl = cls[0]
         cands = []
+        seen_c = set()
         for v in rpv.clean_stop_variants(s):
             sv = rpv.slug(v)
             for el in osm_by_slug.get(sv, []):
-                cands.append({"lat": el["lat"], "lon": el["lon"], "addr": el["name"], "pin": el["pin"], "src": "osm"})
+                ck = ("osm", el["lat"], el["lon"])
+                if ck not in seen_c:
+                    seen_c.add(ck)
+                    cands.append({"lat": el["lat"], "lon": el["lon"], "addr": el["name"], "pin": el["pin"], "src": "osm"})
             for lat, lon, label in gn_rows.get(sv, []):
-                cands.append({"lat": lat, "lon": lon, "addr": label, "pin": "", "src": "geonames"})
+                ck = ("gn", lat, lon)
+                if ck not in seen_c:
+                    seen_c.add(ck)
+                    cands.append({"lat": lat, "lon": lon, "addr": label, "pin": "", "src": "geonames"})
+        # Strict phonetic match (>=0.92 on >=5-char phonetic key) inside local tiles/GeoNames
+        spk = _phon_key(s)
+        if not cands and len(spk) >= 5:
+            for pk, el in osm_by_phon2.get(spk[:2], []):
+                if abs(len(pk) - len(spk)) <= 1 and difflib.SequenceMatcher(None, spk, pk).ratio() >= 0.92:
+                    ck = ("osm", el["lat"], el["lon"])
+                    if ck not in seen_c:
+                        seen_c.add(ck)
+                        cands.append({"lat": el["lat"], "lon": el["lon"], "addr": el["name"], "pin": el["pin"], "src": "osm"})
+            for pk, lat, lon, label in gn_by_phon2.get(spk[:2], []):
+                if abs(len(pk) - len(spk)) <= 1 and difflib.SequenceMatcher(None, spk, pk).ratio() >= 0.92:
+                    ck = ("gn", lat, lon)
+                    if ck not in seen_c:
+                        seen_c.add(ck)
+                        cands.append({"lat": lat, "lon": lon, "addr": label, "pin": "", "src": "geonames"})
         if not cands:
             continue
         best = None
@@ -306,7 +421,7 @@ def main():
                 continue
             seen_gn.add(k)
             d_net = min_dist_to_bus_network(lat, lon, seg_grid)
-            if d_net <= 1.2:
+            if d_net <= 2.2:
                 gn_list.append({"lat": lat, "lon": lon, "name": label, "slug": sk, "d_net": d_net})
 
     gn_by_slug = defaultdict(list)
@@ -314,11 +429,9 @@ def main():
         gn_by_slug[g["slug"]].append(g)
 
     rural_cands = []
-    # 4a. OSM nodes <= 0.85 km of OSRM bus network
+    # 4a. OSM nodes <= 2.2 km of OSRM bus network
     for el in osm_nodes:
         raw_nm = el["name"]
-        # Skip noisy long descriptive strings / numbers / pure Bengali-only if English alias missing?
-        # Keep clean English or Bengali bus stop names (length 3..42)
         if len(raw_nm) < 3 or len(raw_nm) > 42 or re.search(r"^\d+$|ward\s*no|block\s*[a-z0-9]", raw_nm, re.I):
             continue
         clean_nm = clean_place_label(raw_nm)
@@ -326,33 +439,35 @@ def main():
         if not sk or sk in existing_slugs:
             continue
         d_net = min_dist_to_bus_network(el["lat"], el["lon"], seg_grid)
-        if d_net > 0.85:
+        if d_net > 2.2:
             continue
         # Double verification rule:
-        # Either GeoNames confirms within 2.0km OR explicit highway=bus_stop / bus_station <=0.45km OR place<=0.50km on road
+        # Either GeoNames confirms within 2.0km OR explicit bus_stop/bus_station <=2.0km OR highway village <=1.2km
         gn_hit = any(rpv.haversine(el["lat"], el["lon"], g["lat"], g["lon"]) <= 2.0 for g in gn_by_slug.get(sk, []))
-        is_explicit_stop = el["kind"] in ("bus_stop", "bus_station") and d_net <= 0.55
-        is_highway_village = el["kind"] in ("town", "village", "hamlet", "suburb") and d_net <= 0.50
+        is_explicit_stop = el["kind"] in ("bus_stop", "bus_station") and d_net <= 2.0
+        is_highway_village = el["kind"] in ("town", "village", "hamlet", "suburb") and (d_net <= 1.2 or (gn_hit and d_net <= 2.2))
         if gn_hit or is_explicit_stop or is_highway_village:
             tier = "gold-osm+gn" if gn_hit else ("osm-bus-stop" if is_explicit_stop else "osm-road-village")
+            bn_raw = (el.get("bn") or "").strip()
+            bn = bn_raw if (bn_raw and bn_raw != clean_nm and re.search(r"[\u0980-\u09FF]", bn_raw) and len(bn_raw) <= 45) else ""
             rural_cands.append({
                 "name": clean_nm, "lat": round(el["lat"], 4), "lon": round(el["lon"], 4),
-                "pin": el["pin"], "d_net": round(d_net, 2), "tier": tier,
+                "pin": el["pin"], "d_net": round(d_net, 2), "tier": tier, "bn": bn,
             })
 
-    # 4b. GeoNames villages <= 0.65 km from OSRM bus network not already covered
+    # 4b. GeoNames villages <= 2.0 km from OSRM bus network not already covered
     added_rural_slugs = {(rpv.slug(x["name"]), round(x["lat"], 1), round(x["lon"], 1)) for x in rural_cands}
     for g in gn_list:
         if g["slug"] in existing_slugs or len(g["name"]) < 3 or len(g["name"]) > 40:
             continue
-        if g["d_net"] > 0.65:
+        if g["d_net"] > 2.0:
             continue
         bk = (g["slug"], round(g["lat"], 1), round(g["lon"], 1))
         if bk in added_rural_slugs:
             continue
         rural_cands.append({
             "name": g["name"], "lat": round(g["lat"], 4), "lon": round(g["lon"], 4),
-            "pin": "", "d_net": round(g["d_net"], 2), "tier": "gn-road-village",
+            "pin": "", "d_net": round(g["d_net"], 2), "tier": "gn-road-village", "bn": "",
         })
 
     # Deduplicate keeping best (closest/gold) per (nospace_slug, ~12km bucket) with helpful human label
@@ -383,14 +498,17 @@ def main():
         ns = re.sub(r"[^a-z0-9]+", "", rc["name"].lower())
         if not ns or ns in generic_skip or ns in existing_nospace:
             continue
-        if any(rpv.haversine(rc["lat"], rc["lon"], ox, oy) < 12.0 for ox, oy in by_slug[sk]):
+        if any(rpv.haversine(rc["lat"], rc["lon"], ox, oy) < 7.0 for ox, oy in by_slug[sk]):
             continue
         by_slug[sk].append((rc["lat"], rc["lon"]))
         lbl = f"PIN {rc['pin']}" if rc["pin"] else nearest_anchor_label(rc["lat"], rc["lon"])
-        rural_final.append([rc["name"], rc["lat"], rc["lon"], lbl])
+        row = [rc["name"], rc["lat"], rc["lon"], lbl]
+        if rc.get("bn"):
+            row.append(rc["bn"])
+        rural_final.append(row)
 
     tier_counts = Counter(rc["tier"] for rc in rural_cands)
-    print(f"Track 2B (OSM+GeoNames roadside rural stops <=0.85km from bus roads): {len(rural_final)} unique stops (tiers={dict(tier_counts)})", flush=True)
+    print(f"Track 2B (OSM+GeoNames roadside rural stops <=2.2km from bus roads): {len(rural_final)} unique stops (tiers={dict(tier_counts)})", flush=True)
 
     PHASE2_AUDIT_FILE.write_text(json.dumps({
         "tiles": len(tiles_cache),

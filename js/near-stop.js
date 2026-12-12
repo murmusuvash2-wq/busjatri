@@ -120,7 +120,8 @@
           var row = rows[i];
           var nm = String(row[0] || '');
           var key = nm.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-          list.push({ name: nm, lat: row[1], lon: row[2], label: row[3] || 'WB Highway', key: key, ns: key.replace(/\s+/g, '') });
+          var bn = row[4] ? String(row[4]).replace(/\s+/g, '').trim() : '';
+          list.push({ name: nm, lat: row[1], lon: row[2], label: row[3] || 'WB Highway', key: key, ns: key.replace(/\s+/g, ''), bn: bn });
         }
         RURAL_DATA = list;
         return RURAL_DATA;
@@ -131,15 +132,17 @@
 
   function lookupRuralPoints(query, list) {
     if (!list || !list.length) return [];
-    var qk = String(query || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    var rawQ = String(query || '').trim();
+    var qBn = /[\u0980-\u09FF]/.test(rawQ) ? rawQ.replace(/[\s\u09F7।,.-]+/g, '') : '';
+    var qk = rawQ.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     var qns = qk.replace(/\s+/g, '');
-    if (!qns || qns.length < 3) return [];
+    if ((!qns || qns.length < 3) && (!qBn || qBn.length < 2)) return [];
     var exact = [], fuzzy = [];
     for (var i = 0; i < list.length; i++) {
       var p = list[i];
-      if (p.ns === qns || p.key === qk) {
+      if ((qBn && p.bn && (p.bn === qBn || (qBn.length >= 3 && p.bn.indexOf(qBn) !== -1))) || (qns && (p.ns === qns || p.key === qk))) {
         exact.push({ lat: p.lat, lon: p.lon, label: p.label, address: p.name, score: 98 });
-      } else if (!exact.length && qns.length >= 5 && Math.abs(p.ns.length - qns.length) <= 1 && editDist(qns, p.ns, 1) <= 1) {
+      } else if (!exact.length && qns.length >= 5 && p.ns && Math.abs(p.ns.length - qns.length) <= 1 && editDist(qns, p.ns, 1) <= 1) {
         fuzzy.push({ lat: p.lat, lon: p.lon, label: p.label, address: p.name, score: 94 });
       }
     }
