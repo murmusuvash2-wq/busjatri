@@ -247,6 +247,106 @@ async function runTests() {
     failed++;
   }
 
+  // Autocomplete deduplication & dirty-string regression checks
+  console.log('\nTesting Autocomplete Dedup & Canonical Names...');
+  const dedupChecks = [
+    { q: 'Parash', mustInclude: ['Paarashya'], mustExclude: ['Palasi', 'Paraz'] },
+    { q: 'Jorh', mustInclude: ['Jorehira'], mustExclude: ['Jorhira', 'Jorhirah'] },
+    { q: 'Krish', mustInclude: ['Krishnanagar'], mustExclude: ['Krishnagar'] },
+    { q: 'Natun', mustInclude: ['Natunhat'], mustExclude: ['Natunhut'] },
+    { q: 'Fulk', mustInclude: ['Fulkusma'], mustExclude: ['Phulkusma', 'Fulkushma', 'Phulkushma'] }
+  ];
+  for (const dc of dedupChecks) {
+    const res = window.acFind ? window.acFind(dc.q) : [];
+    const miss = dc.mustInclude.filter(x => !res.includes(x));
+    const bad = dc.mustExclude.filter(x => res.includes(x));
+    if (!miss.length && !bad.length) {
+      console.log(`[PASS] acFind("${dc.q}") canonical only: ${res.slice(0, 4).join(', ')}`);
+      passed++;
+    } else {
+      console.error(`[FAIL] acFind("${dc.q}") miss=${JSON.stringify(miss)} dupes=${JSON.stringify(bad)} got=${JSON.stringify(res)}`);
+      failed++;
+    }
+  }
+  const acAll = window.__bjAcNames || [];
+  const dirtyAc = acAll.filter(n => /[\[\]]/.test(n) || (/[A-Za-z]/.test(n) && /[\u0980-\u09ff]/.test(n)) || /\b(community development block|shared jeep|covers all \w+ gates)\b/i.test(n) || /\d{6,}/.test(n));
+  if (acAll.length > 5000 && dirtyAc.length === 0) {
+    console.log(`[PASS] AC_NAMES (${acAll.length}) has 0 dirty bracket/mixed/junk entries`);
+    passed++;
+  } else {
+    console.error(`[FAIL] AC_NAMES (${acAll.length}) dirty entries (${dirtyAc.length}): ${JSON.stringify(dirtyAc.slice(0, 10))}`);
+    failed++;
+  }
+
+  // Search Latency Budget Test across 40 deterministic routes/stops
+  console.log('\nTesting Search Latency Budget (40 queries)...');
+  let rngState = 1337;
+  const nextRand = () => { rngState = (rngState * 1664525 + 1013904223) >>> 0; return rngState / 4294967296; };
+  const benchHashes = [
+    '#/search?from=Bankura&to=Paarashya',
+    '#/search?from=Purulia&to=Chandankiyari',
+    '#/search?from=Asansol&to=Raniganj',
+    '#/search?from=Kolkata&to=Digha',
+    '#/search?stop=Jorehira',
+    '#/search?stop=Suri'
+  ];
+  while (benchHashes.length < 40) {
+    const a = acAll[Math.floor(nextRand() * acAll.length)];
+    const b = acAll[Math.floor(nextRand() * acAll.length)];
+    benchHashes.push(benchHashes.length % 2 === 0
+      ? `#/search?from=${encodeURIComponent(a)}&to=${encodeURIComponent(b)}`
+      : `#/search?stop=${encodeURIComponent(a)}`);
+  }
+  const benchEl = { _h: '', get innerHTML() { return this._h; }, set innerHTML(v) { this._h = v; }, querySelector: () => null, querySelectorAll: () => [] };
+  // Warm index once before timing per-search latency budget
+  location.hash = '#/search?stop=Bankura';
+  await renderSearch(benchEl);
+  const latencies = [];
+  for (const h of benchHashes) {
+    location.hash = h;
+    const t0 = Date.now();
+    await renderSearch(benchEl);
+    latencies.push({ h, ms: Date.now() - t0 });
+  }
+  const sortedMs = latencies.map(x => x.ms).sort((a, b) => a - b);
+  const medMs = sortedMs[Math.floor(sortedMs.length * 0.5)];
+  const p95Ms = sortedMs[Math.floor(sortedMs.length * 0.95)];
+  const maxMs = sortedMs[sortedMs.length - 1];
+  if (medMs <= 120 && p95Ms <= 200 && maxMs <= 350) {
+    console.log(`[PASS] Search latency budget -> median=${medMs}ms, p95=${p95Ms}ms, max=${maxMs}ms`);
+    passed++;
+  } else {
+    const topSlow = latencies.sort((a, b) => b.ms - a.ms).slice(0, 3).map(x => `${x.ms}ms(${x.h})`).join(', ');
+    console.error(`[FAIL] Search latency exceeded budget -> median=${medMs}ms, p95=${p95Ms}ms, max=${maxMs}ms | slowest: ${topSlow}`);
+    failed++;
+  }
+
+  // Route-Line Data Integrity & Rural Points Check
+  console.log('\nTesting Route-Line Data Integrity...');
+  const fullData = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'busjatri_data.json'), 'utf8'));
+  const ruralRaw = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'rural-points.json'), 'utf8'));
+  const ruralPts = Array.isArray(ruralRaw) ? ruralRaw : (ruralRaw.r || []);
+  let cdArtifacts = 0, badRuralCoords = 0;
+  for (const b of (fullData.buses || [])) {
+    for (const s of (b.stoppages || [])) {
+      if (s && s.name && /\b(?:CD|C\.D\.)\s*Block\b|\b[IVX]+\s+Block\b/i.test(s.name)) cdArtifacts++;
+    }
+  }
+  for (const pt of ruralPts) {
+    const nm = Array.isArray(pt) ? pt[0] : (pt && pt.name);
+    const la = Array.isArray(pt) ? pt[1] : (pt && pt.lat);
+    const ln = Array.isArray(pt) ? pt[2] : (pt && pt.lng);
+    if (nm && (/community development block|\b(?:CD|C\.D\.)\s*Block\b|\b[IVX]+\s+Block\b/i.test(nm))) cdArtifacts++;
+    if (!(la >= 21.0 && la <= 27.6 && ln >= 85.4 && ln <= 90.2)) badRuralCoords++;
+  }
+  if ((fullData.buses || []).length >= 5800 && Object.keys(fullData.stops || {}).length >= 6400 && ruralPts.length >= 4000 && cdArtifacts === 0 && badRuralCoords === 0) {
+    console.log(`[PASS] Data integrity -> buses=${fullData.buses.length}, stops=${Object.keys(fullData.stops).length}, rural=${ruralPts.length}, cdArtifacts=0, badRuralCoords=0`);
+    passed++;
+  } else {
+    console.error(`[FAIL] Data integrity -> buses=${(fullData.buses||[]).length}, rural=${ruralPts.length}, cdArtifacts=${cdArtifacts}, badRuralCoords=${badRuralCoords}`);
+    failed++;
+  }
+
   console.log(`\nResults: ${passed} passed, ${failed} failed.`);
   if (failed > 0) process.exit(1);
 }

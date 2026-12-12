@@ -407,7 +407,24 @@ const DISTINCT_PLACE_PAIRS = [
   ['paarashya', 'purash'], ['parashya', 'purash'],
   ['kolaghat', 'kalighat'],
   ['baruipur', 'birpara'],
-  ['sealdah', 'saldiha']
+  ['sealdah', 'saldiha'],
+  ['kona', 'khanna'],
+  ['batanagar', 'bhattanagar'],
+  ['shikarpur', 'shikharpur'],
+  ['sikarpur', 'shikharpur'],
+  ['kandra', 'khandra'],
+  ['noapara', 'napara'],
+  ['salboni', 'salbani'],
+  ['dhantala', 'dhantola'],
+  ['boalia', 'balia'],
+  ['bhatar', 'batar'],
+  ['gajar', 'gojar'],
+  ['atghora', 'atghara'],
+  ['gobindapur', 'gabindapur'],
+  ['phulberia', 'fulberia'],
+  ['shyampur', 'syampur'],
+  ['panchanantala', 'ponchanantala'],
+  ['simulia', 'shimulia']
 ];
 function distinctPlaceBlocked(v, q) {
   for (let i = 0; i < DISTINCT_PLACE_PAIRS.length; i++) {
@@ -418,25 +435,37 @@ function distinctPlaceBlocked(v, q) {
   }
   return false;
 }
-function wordMatches(v, q) {
-  if (/[\u0980-\u09ff]/.test(q)) {
-    const vtBn = v.split(/[\s,()\[\]\-–—/.]+/).filter(Boolean);
-    const qtBn = q.split(/[\s,()\[\]\-–—/.]+/).filter(Boolean);
-    if (!vtBn.length || !qtBn.length) return false;
-    for (let i = 0; i <= vtBn.length - qtBn.length; i++) {
+const __STR_META = new Map();
+function getStrMeta(s) {
+  const raw = String(s || '');
+  let m = __STR_META.get(raw);
+  if (m) return m;
+  const l = raw.toLowerCase().trim();
+  const tk = l.replace(/[^a-z0-9\u0980-\u09ff]/g, '');
+  const c = tk.replace(/ac$/, '');
+  const isBn = /[\u0980-\u09ff]/.test(l);
+  const w = isBn ? l.split(/[\s,()\[\]\-–—/.]+/).filter(Boolean) : l.split(/[^a-z0-9]+/).filter(Boolean);
+  m = { l: l, tk: tk, c: c, isBn: isBn, w: w };
+  if (__STR_META.size < 16000) __STR_META.set(raw, m);
+  return m;
+}
+function wordMatchesMeta(vm, qm) {
+  const vt = vm.w, qt = qm.w;
+  if (!vt.length || !qt.length) return false;
+  if (qm.isBn) {
+    if (vt.length < qt.length) return false;
+    for (let i = 0; i <= vt.length - qt.length; i++) {
       let ok = true;
-      for (let k = 0; k < qtBn.length; k++) {
-        if (vtBn[i + k] !== qtBn[k]) { ok = false; break; }
+      for (let k = 0; k < qt.length; k++) {
+        if (vt[i + k] !== qt[k]) { ok = false; break; }
       }
       if (ok) return true;
     }
     return false;
   }
-  const vt = v.split(/[^a-z0-9]+/).filter(Boolean);
-  const qt = q.split(/[^a-z0-9]+/).filter(Boolean);
-  if (!vt.length || !qt.length) return false;
   if (qt.length === 1) {
     const w = qt[0];
+    if (vm.l.indexOf(w) === -1) return false;
     for (let i = 0; i < vt.length; i++) {
       if (vt[i] === w) return true;
       if (w.length >= 4 && vt[i].startsWith(w)) {
@@ -446,6 +475,7 @@ function wordMatches(v, q) {
     }
     return false;
   }
+  if (vt.length < qt.length || vm.l.indexOf(qt[0]) === -1) return false;
   for (let i = 0; i <= vt.length - qt.length; i++) {
     let ok = true;
     for (let k = 0; k < qt.length; k++) {
@@ -455,50 +485,60 @@ function wordMatches(v, q) {
   }
   return false;
 }
-function placeMatchesCore(value, query) {
-  const v = String(value || '').toLowerCase().trim();
-  const q = String(query || '').toLowerCase().trim();
-  if (!v || !q) return false;
-  const compact = s => s.replace(/[^a-z0-9\u0980-\u09ff]/g, '');
-  const _vcRaw = compact(v);
-  const _qcRaw = compact(q);
-  if (!_vcRaw || !_qcRaw) return false;
-  if (PLACE_TRAPS[_vcRaw] && PLACE_TRAPS[_vcRaw].indexOf(_qcRaw) > -1) return false;
-  if (v === q || wordMatches(v, q)) return true;
-  const vc = _vcRaw.replace(/ac$/, '');
-  const qc = _qcRaw.replace(/ac$/, '');
-  if (!vc || !qc) return false;
-  if (vc === qc) return true;
-  if (distinctPlaceBlocked(v, q)) return false;
-  /* Vowel-aware phonetic normalizer for WB Bengali->English transliteration
-     variants (Mallarpur/Mollarpur, Tarapith/Tarapeeth, Paarashya/Parashya,
-     Borjora/Barjora, Bolgona/Balgona). Keeps vowel height/frontness (i/u/e vs a/o)
-     and leading letter intact so unrelated towns like Kolaghat/Kalighat,
-     Sealdah/Saldiha, Baruipur/Birpara, or Paarashya/Purusha never collide. */
-  const phonNorm = s => {
-    let x = String(s || '').toLowerCase().trim().replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9]/g, '');
-    if (!x) return '';
+function wordMatches(v, q) {
+  return wordMatchesMeta(getStrMeta(v), getStrMeta(q));
+}
+/* Vowel-aware phonetic normalizer for WB Bengali->English transliteration
+   variants (Mallarpur/Mollarpur, Tarapith/Tarapeeth, Paarashya/Parashya,
+   Borjora/Barjora, Bolgona/Balgona). Memoized at module scope so 6,453-stop
+   scans run at O(1) lookup cost (< 20 ms total per search). Keeps first-
+   syllable vowels and Roman numerals (i/ii/iii) / digits intact so
+   unrelated stops like Tetulia/Tullya or City Centre I/II never collide. */
+const __PHON_CACHE = new Map();
+function phonNorm(s) {
+  const raw = String(s || '');
+  const hit = __PHON_CACHE.get(raw);
+  if (hit !== undefined) return hit;
+  let x = raw.toLowerCase().trim().replace(/\([^)]*\)/g, ' ').replace(/\[[^\]]*\]/g, ' ').replace(/[^a-z0-9]/g, '');
+  if (x) {
     x = x
       .replace(/aa/g, 'a').replace(/ee/g, 'i').replace(/oo/g, 'u').replace(/ou/g, 'u')
       .replace(/ae/g, 'e').replace(/ie/g, 'i').replace(/ey/g, 'i').replace(/au/g, 'ou')
       .replace(/bh/g, 'b').replace(/ph/g, 'f').replace(/dh/g, 'd').replace(/kh/g, 'k')
       .replace(/th/g, 't').replace(/gh/g, 'g').replace(/jh/g, 'j').replace(/chh/g, 'ch')
       .replace(/sh/g, 's').replace(/z/g, 'j').replace(/v/g, 'w')
-      .replace(/([bcdfghjklmnpqrstvwxyz])e(?=[bcdfghjklmnpqrstvwxyz]|$)/g, '$1')
+      .replace(/([bcdfghjklmnpqrstvwxyz])e(?=[bcdfghjklmnpqrstvwxyz]|$)/g, function (m, c, off) {
+        return off >= 2 ? c : m;
+      })
       .replace(/o/g, 'a')
       .replace(/(ia|ya)$/g, 'ia')
-      .replace(/(.)\1+/g, '$1');
-    return x;
-  };
-  if (vc.length >= 4 && qc.length >= 4 && phonNorm(v) === phonNorm(q)) return true;
+      .replace(/([a-hj-z])\1+/g, '$1');
+  }
+  if (__PHON_CACHE.size < 16000) __PHON_CACHE.set(raw, x);
+  return x;
+}
+if (typeof window !== 'undefined') window.bjPhonNorm = phonNorm;
+function placeMatchesCore(value, query) {
+  const vm = getStrMeta(value), qm = getStrMeta(query);
+  if (!vm.l || !qm.l || !vm.tk || !qm.tk) return false;
+  if (PLACE_TRAPS[vm.tk] && PLACE_TRAPS[vm.tk].indexOf(qm.tk) > -1) return false;
+  if (vm.l === qm.l) return true;
+  if (!vm.c || !qm.c) return false;
+  if (wordMatchesMeta(vm, qm)) return !distinctPlaceBlocked(vm.l, qm.l);
+  if (vm.c === qm.c) return true;
+  if (vm.c.length >= 4 && qm.c.length >= 4 && phonNorm(vm.l) === phonNorm(qm.l)) {
+    return !distinctPlaceBlocked(vm.l, qm.l);
+  }
   /* 2026-09-29: qualifier tier — query adds a generic suffix to a shorter
      value, e.g. value "Howrah" should match query "howrah station" or
      "howrah bus stand". Reverse of the v.includes(q) tier above. Only
      whitelisted suffix words, value >= 4 chars, so unrelated strings
      can't creep in; PLACE_TRAPS above still apply. */
-  if (vc.length >= 4 && qc.startsWith(vc)) {
-    const rem = qc.slice(vc.length);
-    if (/^(station|stn|busstand|bustand|junction|jn|terminal|depot|court|airport|road|rd|stand|college|university|stadium)$/.test(rem)) return true;
+  if (vm.c.length >= 4 && qm.c.startsWith(vm.c)) {
+    const rem = qm.c.slice(vm.c.length);
+    if (/^(station|stn|busstand|bustand|junction|jn|terminal|depot|court|airport|road|rd|stand|college|university|stadium)$/.test(rem)) {
+      return !distinctPlaceBlocked(vm.l, qm.l);
+    }
   }
   return false;
 }
@@ -524,12 +564,20 @@ const PLACE_ALIAS_GROUPS = [
   ['medinipur', 'midnapore', 'midnapur'],
   ['umarpur', 'omarpur'],
   ['bandwan', 'banduan', 'bandowan'],
-  ['borda choukan', 'barda chaukan', 'barda choukan', 'barada chaukan'],
+  ['baroda chowkan', 'borda choukan', 'barda chaukan', 'barda choukan', 'barada chaukan', 'borda choukon'],
   ['natunhat', 'nutanhat'],
   ['natungram', 'nutangram'],
   ['seharabazar', 'seherabazar', 'sehara bazar'],
   ['sinthi', 'sinthee'],
-  ['sainthia', 'sainthiya']
+  ['sainthia', 'sainthiya'],
+  ['palashi', 'palasi'],
+  ['paraj', 'paraz'],
+  ['singhee', 'singi', 'singee'],
+  ['siddha', 'sidha', 'sidda'],
+  ['bolgona', 'balgona', 'balgana'],
+  ['norja', 'narja'],
+  ['bhowanipore', 'bhowanipor'],
+  ['garhbhowanipur', 'garh bhowanipore', 'garh bhowanipur']
 ];
 const PLACE_ALIAS = {};
 PLACE_ALIAS_GROUPS.forEach(function (g) { g.forEach(function (n) { PLACE_ALIAS[n] = g; }); });
@@ -606,17 +654,27 @@ function bnToEnVariants(q) {
   return out;
 }
 if (typeof window !== 'undefined') window.bnToEnVariants = bnToEnVariants;
+const __ALIAS_CACHE = new Map();
 function aliasVariants(name) {
   const k = String(name || '').toLowerCase().trim();
-  const out = [k];
-  const bnEn = bnToEnVariants(k);
-  const seeds = bnEn.length ? out.concat(bnEn) : out;
-  const expanded = seeds.slice();
-  seeds.forEach(function (s) {
-    const g = PLACE_ALIAS[s];
-    if (g) g.forEach(function (a) { if (expanded.indexOf(a) === -1) expanded.push(a); });
-  });
-  return expanded;
+  const hit = __ALIAS_CACHE.get(k);
+  if (hit !== undefined) return hit;
+  let res;
+  if (!/[\u0980-\u09ff]/.test(k) && !PLACE_ALIAS[k]) {
+    res = [k];
+  } else {
+    const out = [k];
+    const bnEn = bnToEnVariants(k);
+    const seeds = bnEn.length ? out.concat(bnEn) : out;
+    const expanded = seeds.slice();
+    seeds.forEach(function (s) {
+      const g = PLACE_ALIAS[s];
+      if (g) g.forEach(function (a) { if (expanded.indexOf(a) === -1) expanded.push(a); });
+    });
+    res = expanded;
+  }
+  if (__ALIAS_CACHE.size < 16000) __ALIAS_CACHE.set(k, res);
+  return res;
 }
 const __PM_Q = new Map();
 function placeMatches(value, query) {
@@ -624,7 +682,7 @@ function placeMatches(value, query) {
   if (!vStr || !qStr) return false;
   let qMap = __PM_Q.get(qStr);
   if (!qMap) {
-    if (__PM_Q.size >= 40) __PM_Q.clear();
+    if (__PM_Q.size >= 80) __PM_Q.clear();
     qMap = new Map();
     __PM_Q.set(qStr, qMap);
   }
@@ -633,13 +691,13 @@ function placeMatches(value, query) {
   let ok = placeMatchesCore(vStr, qStr);
   if (!ok) {
     const aq = aliasVariants(qStr);
-    for (let i = 0; i < aq.length; i++) {
+    for (let i = 1; i < aq.length; i++) {
       if (placeMatchesCore(vStr, aq[i])) { ok = true; break; }
     }
   }
   if (!ok) {
     const av = aliasVariants(vStr);
-    for (let i = 0; i < av.length; i++) {
+    for (let i = 1; i < av.length; i++) {
       if (placeMatchesCore(av[i], qStr)) { ok = true; break; }
     }
   }

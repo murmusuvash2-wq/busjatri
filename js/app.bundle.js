@@ -616,7 +616,24 @@ const DISTINCT_PLACE_PAIRS = [
 ['paarashya', 'purash'], ['parashya', 'purash'],
 ['kolaghat', 'kalighat'],
 ['baruipur', 'birpara'],
-['sealdah', 'saldiha']
+['sealdah', 'saldiha'],
+['kona', 'khanna'],
+['batanagar', 'bhattanagar'],
+['shikarpur', 'shikharpur'],
+['sikarpur', 'shikharpur'],
+['kandra', 'khandra'],
+['noapara', 'napara'],
+['salboni', 'salbani'],
+['dhantala', 'dhantola'],
+['boalia', 'balia'],
+['bhatar', 'batar'],
+['gajar', 'gojar'],
+['atghora', 'atghara'],
+['gobindapur', 'gabindapur'],
+['phulberia', 'fulberia'],
+['shyampur', 'syampur'],
+['panchanantala', 'ponchanantala'],
+['simulia', 'shimulia']
 ];
 function distinctPlaceBlocked(v, q) {
 for (let i = 0; i < DISTINCT_PLACE_PAIRS.length; i++) {
@@ -627,34 +644,25 @@ if (hasB && !hasA && q.includes(a) && !q.includes(b)) return true;
 }
 return false;
 }
-function wordMatches(v, q) {
-if (/[\u0980-\u09ff]/.test(q)) {
-const vtBn = v.split(/[\s,()\[\]\-–—/.]+/).filter(Boolean);
-const qtBn = q.split(/[\s,()\[\]\-–—/.]+/).filter(Boolean);
-if (!vtBn.length || !qtBn.length) return false;
-for (let i = 0; i <= vtBn.length - qtBn.length; i++) {
-let ok = true;
-for (let k = 0; k < qtBn.length; k++) {
-if (vtBn[i + k] !== qtBn[k]) { ok = false; break; }
+const __STR_META = new Map();
+function getStrMeta(s) {
+const raw = String(s || '');
+let m = __STR_META.get(raw);
+if (m) return m;
+const l = raw.toLowerCase().trim();
+const tk = l.replace(/[^a-z0-9\u0980-\u09ff]/g, '');
+const c = tk.replace(/ac$/, '');
+const isBn = /[\u0980-\u09ff]/.test(l);
+const w = isBn ? l.split(/[\s,()\[\]\-–—/.]+/).filter(Boolean) : l.split(/[^a-z0-9]+/).filter(Boolean);
+m = { l: l, tk: tk, c: c, isBn: isBn, w: w };
+if (__STR_META.size < 16000) __STR_META.set(raw, m);
+return m;
 }
-if (ok) return true;
-}
-return false;
-}
-const vt = v.split(/[^a-z0-9]+/).filter(Boolean);
-const qt = q.split(/[^a-z0-9]+/).filter(Boolean);
+function wordMatchesMeta(vm, qm) {
+const vt = vm.w, qt = qm.w;
 if (!vt.length || !qt.length) return false;
-if (qt.length === 1) {
-const w = qt[0];
-for (let i = 0; i < vt.length; i++) {
-if (vt[i] === w) return true;
-if (w.length >= 4 && vt[i].startsWith(w)) {
-const rem = vt[i].slice(w.length);
-if (/^(more|stand|busstand|bazar|bazaar|bypass|station|stn|bridge|gate|town|crossing|depot|terminal)$/.test(rem)) return true;
-}
-}
-return false;
-}
+if (qm.isBn) {
+if (vt.length < qt.length) return false;
 for (let i = 0; i <= vt.length - qt.length; i++) {
 let ok = true;
 for (let k = 0; k < qt.length; k++) {
@@ -664,40 +672,71 @@ if (ok) return true;
 }
 return false;
 }
-function placeMatchesCore(value, query) {
-const v = String(value || '').toLowerCase().trim();
-const q = String(query || '').toLowerCase().trim();
-if (!v || !q) return false;
-const compact = s => s.replace(/[^a-z0-9\u0980-\u09ff]/g, '');
-const _vcRaw = compact(v);
-const _qcRaw = compact(q);
-if (!_vcRaw || !_qcRaw) return false;
-if (PLACE_TRAPS[_vcRaw] && PLACE_TRAPS[_vcRaw].indexOf(_qcRaw) > -1) return false;
-if (v === q || wordMatches(v, q)) return true;
-const vc = _vcRaw.replace(/ac$/, '');
-const qc = _qcRaw.replace(/ac$/, '');
-if (!vc || !qc) return false;
-if (vc === qc) return true;
-if (distinctPlaceBlocked(v, q)) return false;
-const phonNorm = s => {
-let x = String(s || '').toLowerCase().trim().replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9]/g, '');
-if (!x) return '';
+if (qt.length === 1) {
+const w = qt[0];
+if (vm.l.indexOf(w) === -1) return false;
+for (let i = 0; i < vt.length; i++) {
+if (vt[i] === w) return true;
+if (w.length >= 4 && vt[i].startsWith(w)) {
+const rem = vt[i].slice(w.length);
+if (/^(more|stand|busstand|bazar|bazaar|bypass|station|stn|bridge|gate|town|crossing|depot|terminal)$/.test(rem)) return true;
+}
+}
+return false;
+}
+if (vt.length < qt.length || vm.l.indexOf(qt[0]) === -1) return false;
+for (let i = 0; i <= vt.length - qt.length; i++) {
+let ok = true;
+for (let k = 0; k < qt.length; k++) {
+if (vt[i + k] !== qt[k]) { ok = false; break; }
+}
+if (ok) return true;
+}
+return false;
+}
+function wordMatches(v, q) {
+return wordMatchesMeta(getStrMeta(v), getStrMeta(q));
+}
+const __PHON_CACHE = new Map();
+function phonNorm(s) {
+const raw = String(s || '');
+const hit = __PHON_CACHE.get(raw);
+if (hit !== undefined) return hit;
+let x = raw.toLowerCase().trim().replace(/\([^)]*\)/g, ' ').replace(/\[[^\]]*\]/g, ' ').replace(/[^a-z0-9]/g, '');
+if (x) {
 x = x
 .replace(/aa/g, 'a').replace(/ee/g, 'i').replace(/oo/g, 'u').replace(/ou/g, 'u')
 .replace(/ae/g, 'e').replace(/ie/g, 'i').replace(/ey/g, 'i').replace(/au/g, 'ou')
 .replace(/bh/g, 'b').replace(/ph/g, 'f').replace(/dh/g, 'd').replace(/kh/g, 'k')
 .replace(/th/g, 't').replace(/gh/g, 'g').replace(/jh/g, 'j').replace(/chh/g, 'ch')
 .replace(/sh/g, 's').replace(/z/g, 'j').replace(/v/g, 'w')
-.replace(/([bcdfghjklmnpqrstvwxyz])e(?=[bcdfghjklmnpqrstvwxyz]|$)/g, '$1')
+.replace(/([bcdfghjklmnpqrstvwxyz])e(?=[bcdfghjklmnpqrstvwxyz]|$)/g, function (m, c, off) {
+return off >= 2 ? c : m;
+})
 .replace(/o/g, 'a')
 .replace(/(ia|ya)$/g, 'ia')
-.replace(/(.)\1+/g, '$1');
+.replace(/([a-hj-z])\1+/g, '$1');
+}
+if (__PHON_CACHE.size < 16000) __PHON_CACHE.set(raw, x);
 return x;
-};
-if (vc.length >= 4 && qc.length >= 4 && phonNorm(v) === phonNorm(q)) return true;
-if (vc.length >= 4 && qc.startsWith(vc)) {
-const rem = qc.slice(vc.length);
-if (/^(station|stn|busstand|bustand|junction|jn|terminal|depot|court|airport|road|rd|stand|college|university|stadium)$/.test(rem)) return true;
+}
+if (typeof window !== 'undefined') window.bjPhonNorm = phonNorm;
+function placeMatchesCore(value, query) {
+const vm = getStrMeta(value), qm = getStrMeta(query);
+if (!vm.l || !qm.l || !vm.tk || !qm.tk) return false;
+if (PLACE_TRAPS[vm.tk] && PLACE_TRAPS[vm.tk].indexOf(qm.tk) > -1) return false;
+if (vm.l === qm.l) return true;
+if (!vm.c || !qm.c) return false;
+if (wordMatchesMeta(vm, qm)) return !distinctPlaceBlocked(vm.l, qm.l);
+if (vm.c === qm.c) return true;
+if (vm.c.length >= 4 && qm.c.length >= 4 && phonNorm(vm.l) === phonNorm(qm.l)) {
+return !distinctPlaceBlocked(vm.l, qm.l);
+}
+if (vm.c.length >= 4 && qm.c.startsWith(vm.c)) {
+const rem = qm.c.slice(vm.c.length);
+if (/^(station|stn|busstand|bustand|junction|jn|terminal|depot|court|airport|road|rd|stand|college|university|stadium)$/.test(rem)) {
+return !distinctPlaceBlocked(vm.l, qm.l);
+}
 }
 return false;
 }
@@ -716,12 +755,20 @@ const PLACE_ALIAS_GROUPS = [
 ['medinipur', 'midnapore', 'midnapur'],
 ['umarpur', 'omarpur'],
 ['bandwan', 'banduan', 'bandowan'],
-['borda choukan', 'barda chaukan', 'barda choukan', 'barada chaukan'],
+['baroda chowkan', 'borda choukan', 'barda chaukan', 'barda choukan', 'barada chaukan', 'borda choukon'],
 ['natunhat', 'nutanhat'],
 ['natungram', 'nutangram'],
 ['seharabazar', 'seherabazar', 'sehara bazar'],
 ['sinthi', 'sinthee'],
-['sainthia', 'sainthiya']
+['sainthia', 'sainthiya'],
+['palashi', 'palasi'],
+['paraj', 'paraz'],
+['singhee', 'singi', 'singee'],
+['siddha', 'sidha', 'sidda'],
+['bolgona', 'balgona', 'balgana'],
+['norja', 'narja'],
+['bhowanipore', 'bhowanipor'],
+['garhbhowanipur', 'garh bhowanipore', 'garh bhowanipur']
 ];
 const PLACE_ALIAS = {};
 PLACE_ALIAS_GROUPS.forEach(function (g) { g.forEach(function (n) { PLACE_ALIAS[n] = g; }); });
@@ -793,8 +840,15 @@ if (bnKey.indexOf(compactBn) === 0 || (compactBn.length >= 3 && bnKey.indexOf(co
 return out;
 }
 if (typeof window !== 'undefined') window.bnToEnVariants = bnToEnVariants;
+const __ALIAS_CACHE = new Map();
 function aliasVariants(name) {
 const k = String(name || '').toLowerCase().trim();
+const hit = __ALIAS_CACHE.get(k);
+if (hit !== undefined) return hit;
+let res;
+if (!/[\u0980-\u09ff]/.test(k) && !PLACE_ALIAS[k]) {
+res = [k];
+} else {
 const out = [k];
 const bnEn = bnToEnVariants(k);
 const seeds = bnEn.length ? out.concat(bnEn) : out;
@@ -803,7 +857,10 @@ seeds.forEach(function (s) {
 const g = PLACE_ALIAS[s];
 if (g) g.forEach(function (a) { if (expanded.indexOf(a) === -1) expanded.push(a); });
 });
-return expanded;
+res = expanded;
+}
+if (__ALIAS_CACHE.size < 16000) __ALIAS_CACHE.set(k, res);
+return res;
 }
 const __PM_Q = new Map();
 function placeMatches(value, query) {
@@ -811,7 +868,7 @@ const vStr = String(value || ''), qStr = String(query || '');
 if (!vStr || !qStr) return false;
 let qMap = __PM_Q.get(qStr);
 if (!qMap) {
-if (__PM_Q.size >= 40) __PM_Q.clear();
+if (__PM_Q.size >= 80) __PM_Q.clear();
 qMap = new Map();
 __PM_Q.set(qStr, qMap);
 }
@@ -820,13 +877,13 @@ if (hit !== undefined) return hit;
 let ok = placeMatchesCore(vStr, qStr);
 if (!ok) {
 const aq = aliasVariants(qStr);
-for (let i = 0; i < aq.length; i++) {
+for (let i = 1; i < aq.length; i++) {
 if (placeMatchesCore(vStr, aq[i])) { ok = true; break; }
 }
 }
 if (!ok) {
 const av = aliasVariants(vStr);
-for (let i = 0; i < av.length; i++) {
+for (let i = 1; i < av.length; i++) {
 if (placeMatchesCore(av[i], qStr)) { ok = true; break; }
 }
 }
@@ -3675,43 +3732,107 @@ var AC_LIMIT = 8;
 var AC_NAMES = null;
 var __AC_CNT = -1;
 function placeKey(s) {
-var k = String(s).toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]+/g, '')
+var k = String(s).toLowerCase()
+.replace(/['’.\-]+/g, '')
+.replace(/\bbustand\b/g, 'busstand')
+.replace(/\bbus\s+stand\b/g, 'busstand')
+.replace(/\bmor\b/g, 'more')
+.replace(/\bcolleg\b/g, 'college')
+.replace(/[^a-z0-9\u0980-\u09ff]+/g, '')
 .replace(/centre|center/g, 'center')
+.replace(/bustand|busstand/g, 'busstand')
+.replace(/bazaar/g, 'bazar')
+.replace(/choukan|chaukan|choukon|chowkan/g, 'choukan')
+.replace(/chauk|chawk|chowk/g, 'chowk')
+.replace(/bhawan|bhavan|bhaban/g, 'bhawan')
 .replace(/bardh?haman|barddhaman|bardhaman|bardhman|burdwan/g, 'bardhaman')
 .replace(/midnapore|midnapur|medinipore|medinipur/g, 'medinipur')
-.replace(/tarakeswar|tarkeswar|tarkeshwar/g, 'tarkeshwar')
+.replace(/krishnagar|krishnanagar/g, 'krishnanagar')
+.replace(/tarakeswar|tarkeswar|tarkeshwar|tarakeshwar/g, 'tarakeswar')
+.replace(/paarashya|parashya|paarashia|parashia|parasia/g, 'paarashya')
+.replace(/jorehira|jorhirah|jorhira/g, 'jorehira')
+.replace(/barodachoukan|baradachoukan|bordachoukan|bardachoukan/g, 'barodachoukan')
+.replace(/natunhat|nutanhat|natunhut|nutanhut/g, 'natunhat')
+.replace(/natungram|nutangram/g, 'natungram')
+.replace(/seharabazar|seherabazar/g, 'seharabazar')
 .replace(/nawabhat|nababahat/g, 'nababhat')
 .replace(/barrabazar/g, 'barabazar')
-.replace(/choukan/g, 'chowkan')
 .replace(/cossipur/g, 'cossipore')
-.replace(/mor$/g, 'more')
-.replace(/arambag$/g, 'arambagh');
+.replace(/bolgona|balgona|balgana/g, 'bolgona')
+.replace(/palashi|palasi/g, 'palashi')
+.replace(/paraj|paraz/g, 'paraj')
+.replace(/garhbhowanipore|garhbhowanipur/g, 'garhbhowanipur')
+.replace(/bhowanipore|bhowanipor/g, 'bhowanipore')
+.replace(/alisha|alisa/g, 'alisha')
+.replace(/sainthiya|sainthia/g, 'sainthia')
+.replace(/singhee|singee|singi/g, 'singhee')
+.replace(/siddha|sidda|sidha/g, 'siddha')
+.replace(/norja|narja/g, 'norja')
+.replace(/shantiniketan|santiniketan/g, 'shantiniketan')
+.replace(/usthi|usti/g, 'usthi')
+.replace(/pheko|feko/g, 'feko')
+.replace(/arambagh|arambag$/g, 'arambagh');
 return k;
 }
-function placeScore(n) {
+function placeScore(n, freqMap) {
 var s = 0;
 if (n.indexOf('(') === -1 && n.indexOf('[') === -1) s += 4;
-if (/center/i.test(n) && !/CIty/.test(n)) s += 2;
-if (/bardhaman|medinipur|nababhat|barabazar|tarkeshwar/i.test(n)) s += 2;
-if (/^[A-Z]/.test(n) && !/[A-Z]{2}[a-z]/.test(n)) s += 1;
+if (n !== n.toUpperCase() && /^[A-Z]/.test(n) && !/[A-Z]{2}[a-z]/.test(n)) s += 2;
+if (!/\bbustand\b|\bcolleg\b/i.test(n) && !/CIty/.test(n)) s += 2;
+if (/center/i.test(n) && !/CIty/.test(n)) s += 1;
+if (/bardhaman|medinipur|krishnanagar|nababhat|barabazar|tarakeswar|paarashya|jorehira|natunhat|palashi|bolgona/i.test(n)) s += 2;
+if (freqMap && freqMap[n]) s += Math.min(freqMap[n], 250) * 0.02;
 return s - n.length * 0.001;
 }
 function isCleanStopName(n) {
 var t = String(n || '').trim();
 if (!t || t.length < 2) return false;
-if (/:\s*$/.test(t) || /^(p|t|jn|nr|nh|ne|sr|\d+)$/i.test(t)) return false;
+if (/[\[\]]/.test(t)) return false;
+if (/[A-Za-z]/.test(t) && /[\u0980-\u09ff]/.test(t)) return false;
+if (/:\s*$/.test(t) || /^(p|t|jn|nr|nh|ne|sr|\d+)$/i.test(t) || /\d{6,}/.test(t)) return false;
 if (/^(contact\s*no|registration\s*no|main\s*route|bus\s*type|bus\s*agency)/i.test(t)) return false;
+if (/\b(community development block|shared jeep|rupees|covers all \w+ gates)\b/i.test(t)) return false;
 return true;
 }
-function dedupePlaces(arr) {
+function dedupePlaces(arr, freqMap) {
 var best = {}, order = [];
 arr.forEach(function (n) {
 if (!isCleanStopName(n)) return;
 var k = placeKey(n);
+if (!k) return;
 if (!(k in best)) { best[k] = n; order.push(k); }
-else if (placeScore(n) > placeScore(best[k])) best[k] = n;
+else if (placeScore(n, freqMap) > placeScore(best[k], freqMap)) best[k] = n;
 });
-return order.map(function (k) { return best[k]; });
+var stage1 = order.map(function (k) { return best[k]; });
+var phonFn = typeof window !== 'undefined' && typeof window.bjPhonNorm === 'function' ? window.bjPhonNorm : null;
+if (!phonFn) return stage1;
+var blkFn = typeof window !== 'undefined' && typeof window.bjDistinctBlocked === 'function' ? window.bjDistinctBlocked : null;
+var byPhon = {}, out = [];
+for (var i = 0; i < stage1.length; i++) {
+var nm = stage1[i];
+if (/[\(\)]/.test(nm)) { out.push(nm); continue; }
+var pk = phonFn(nm);
+if (!pk || pk.length < 5) { out.push(nm); continue; }
+var bucket = byPhon[pk];
+if (!bucket) {
+byPhon[pk] = [out.length];
+out.push(nm);
+} else {
+var merged = false;
+for (var bi = 0; bi < bucket.length; bi++) {
+var idx = bucket[bi], prev = out[idx];
+if (blkFn && blkFn(prev, nm)) continue;
+if (placeScore(nm, freqMap) > placeScore(prev, freqMap)) out[idx] = nm;
+merged = true;
+break;
+}
+if (!merged) {
+bucket.push(out.length);
+out.push(nm);
+}
+}
+}
+return out;
 }
 function editDistMax(a, b, maxD) {
 var la = a.length, lb = b.length;
@@ -3735,16 +3856,38 @@ if (minRow > maxD) return 99;
 return dp[lb];
 }
 function acNames() {
-var curCnt = (typeof SN !== 'undefined' && SN ? SN.length : 0) + Object.keys(BUSES || {}).length;
+var busVals = Object.values(BUSES || {});
+var snArr = (typeof DATA !== 'undefined' && DATA && DATA.sn) ? DATA.sn : ((typeof SN !== 'undefined' && SN) ? SN : null);
+var hasIdxStops = busVals.length && busVals[0] && ((busVals[0].stoppages && busVals[0].stoppages.length) || (busVals[0].sx && busVals[0].sx.length)) ? 1 : 0;
+var curCnt = (snArr ? snArr.length : 0) + busVals.length * (hasIdxStops ? 2 : 1);
 if (AC_NAMES && __AC_CNT === curCnt) return AC_NAMES;
-var out = [];
-function add(n) { if (n) out.push(String(n)); }
-Object.values(STOPS || {}).forEach(function (s) { if (s && s.name) add(s.name); });
-if (typeof DATA !== 'undefined' && DATA && DATA.sn) DATA.sn.forEach(add);
-else if (typeof SN !== 'undefined' && SN) SN.forEach(add);
-Object.values(BUSES).forEach(function (b) { add(b.origin); add(b.destination); });
-AC_NAMES = dedupePlaces(out);
+var out = [], freqMap = Object.create(null);
+function add(n, w) {
+if (!n) return;
+var s = String(n);
+out.push(s);
+if (w) freqMap[s] = (freqMap[s] || 0) + w;
+}
+Object.values(STOPS || {}).forEach(function (s) { if (s && s.name) add(s.name, 2); });
+if (snArr) snArr.forEach(function (n) { add(n, 1); });
+busVals.forEach(function (b) {
+add(b.origin, 3);
+add(b.destination, 3);
+if (b.stoppages && b.stoppages.length) {
+for (var si = 0; si < b.stoppages.length; si++) {
+var st = b.stoppages[si];
+if (st && st.name) freqMap[st.name] = (freqMap[st.name] || 0) + 1;
+}
+} else if (b.sx && snArr) {
+for (var xi = 0; xi < b.sx.length; xi++) {
+var nm = snArr[b.sx[xi]];
+if (nm) freqMap[nm] = (freqMap[nm] || 0) + 1;
+}
+}
+});
+AC_NAMES = dedupePlaces(out, freqMap);
 __AC_CNT = curCnt;
+if (typeof window !== 'undefined') window.__bjAcNames = AC_NAMES;
 return AC_NAMES;
 }
 function acFind(q) {
@@ -3754,7 +3897,12 @@ var hasBn = /[\u0980-\u09ff]/.test(t);
 var tComp = t.replace(/\s+/g, '');
 var bnMap = (typeof window !== 'undefined' && window.BJLang && window.BJLang.places) ||
 (typeof BN_PLACES !== 'undefined' ? BN_PLACES : {});
-var t1 = [], t2 = [], t3 = [], t4 = [];
+var phonFn = (!hasBn && t.length >= 4 && typeof window !== 'undefined' && typeof window.bjPhonNorm === 'function')
+? window.bjPhonNorm : null;
+var pt = phonFn ? phonFn(t) : '';
+if (pt.length < 4) pt = '';
+var blkFn = typeof window !== 'undefined' && typeof window.bjDistinctBlocked === 'function' ? window.bjDistinctBlocked : null;
+var t1 = [], t2 = [], t2p = [], t3 = [], t4 = [];
 var names = acNames();
 for (var i = 0; i < names.length; i++) {
 var n = names[i], ln = n.toLowerCase();
@@ -3769,6 +3917,7 @@ var alGroup = (typeof window !== 'undefined' && window.BJ_PLACE_ALIAS && window.
 if (ln.indexOf(t) === 0) t1.push(n);
 else if (alGroup && alGroup.indexOf(ln) !== -1) t1.push(n);
 else if (ln.indexOf(t) !== -1) t2.push(n);
+else if (pt && phonFn(n).indexOf(pt) === 0 && !(blkFn && blkFn(n, t))) t2p.push(n);
 else if (t.length >= 3 && placeMatches(n, t)) t3.push(n);
 else if (t.length >= 4 && Math.abs(ln.length - t.length) <= 2) {
 var ed = editDistMax(t, ln, t.length >= 6 ? 2 : 1);
@@ -3783,7 +3932,7 @@ if (lb === t && la !== t) return 1;
 if (a.length !== b.length) return a.length - b.length;
 return la < lb ? -1 : (la > lb ? 1 : 0);
 };
-var res = t1.sort(rank).concat(t2.sort(rank));
+var res = t1.sort(rank).concat(t2.sort(rank)).concat(t2p.sort(rank));
 if (res.length < AC_LIMIT && t3.length) {
 t3.sort(function (a, b) {
 var ea = editDistMax(t, a.toLowerCase(), 3);
