@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://www.googletagmanager.com" />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Bengali:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Bengali:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="css/app.bundle.css?v=1f8fa788" />
+  <link rel="stylesheet" href="css/app.bundle.css?v=574808dd" />
 <!-- Google tag (gtag.js) - GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L4E3D1YX9X"></script>
 <script>
@@ -156,14 +156,14 @@ body.lang-bn .home-ops-head h2{text-transform:none;letter-spacing:0}
         <h1>Bus<span class="accent">Jatri</span></h1>
         <p class="tagline en">West Bengal's largest bus timetable</p>
         <p class="tagline bn">পশ্চিমবঙ্গের সবচেয়ে বড় বাস টাইম টেবিল</p>
-        <div class="search-box">
+        <form class="search-box" onsubmit="event.preventDefault();if(window.doSearch){doSearch();}else{window.__bjPendingSearch=true;}" novalidate>
           <div class="search-row">
             <div class="search-field">
               <label><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.3A7 7 0 0 0 5 9.7C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.3"/></svg> <span class="label-en">From</span><span class="label-bn">কোথা থেকে</span>
                 <button type="button" class="field-geo" onclick="if(window.detectLocation)detectLocation(true)" title="Use my current location" aria-label="Detect current location"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg> <span class="label-en">Near me</span><span class="label-bn">কাছাকাছি</span></button>
               </label>
               <div class="input-wrap">
-                <input id="fromInput" placeholder="e.g. Bankura" onkeydown="if(event.key==='Enter'&&window.doSearch)doSearch()">
+                <input id="fromInput" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="e.g. Bankura">
                 <button type="button" class="field-clear" onclick="if(window.bjClearField)bjClearField('fromInput')" aria-label="Clear From">✕</button>
               </div>
 <div class="geo-hint"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.3A7 7 0 0 0 5 9.7C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.3"/></svg> <span class="label-en">Detected:</span><span class="label-bn">শনাক্ত:</span> <span class="geo-city"></span></div>
@@ -172,23 +172,23 @@ body.lang-bn .home-ops-head h2{text-transform:none;letter-spacing:0}
             <div class="search-field">
               <label><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m14.5 9.5-1.8 5.2-5.2 1.8 1.8-5.2z"/></svg> <span class="label-en">To</span><span class="label-bn">কোথায়</span></label>
               <div class="input-wrap">
-                <input id="toInput" placeholder="e.g. Digha" onkeydown="if(event.key==='Enter'&&window.doSearch)doSearch()">
+                <input id="toInput" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="e.g. Digha">
                 <button type="button" class="field-clear" onclick="if(window.bjClearField)bjClearField('toInput')" aria-label="Clear To">✕</button>
               </div>
             </div>
             <div class="search-field">
               <label><svg class="icon" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><path d="M6 8v8"/><path d="M6 12h9a3 3 0 0 0 3-3V7"/></svg> <span class="label-en">Stoppage</span><span class="label-bn">স্টপেজ</span> <span class="via-hint"><span class="label-en">(optional)</span><span class="label-bn">(ঐচ্ছিক)</span></span></label>
               <div class="input-wrap">
-                <input id="stopInput" placeholder="e.g. Kolaghat" onkeydown="if(event.key==='Enter'&&window.doSearch)doSearch()">
+                <input id="stopInput" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="e.g. Kolaghat">
                 <button type="button" class="field-clear" onclick="if(window.bjClearField)bjClearField('stopInput')" aria-label="Clear Stoppage">✕</button>
               </div>
             </div>
           </div>
           <div class="search-actions">
-            <button type="button" class="search-btn" onclick="if(window.doSearch){doSearch();}else{this.classList.add('is-busy');this.setAttribute('aria-busy','true');window.__bjPendingSearch=true;}"><svg class="icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.3-4.3"/></svg><span class="bj-btn-lbl"> <span class="label-en">Search buses</span><span class="label-bn">খুঁজুন</span></span><span class="bj-btn-busy"><span class="label-en">Searching…</span><span class="label-bn">খোঁজা হচ্ছে…</span></span></button>
+            <button type="submit" class="search-btn" onclick="if(!window.doSearch){this.classList.add('is-busy');this.setAttribute('aria-busy','true');window.__bjPendingSearch=true;}"><svg class="icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.3-4.3"/></svg><span class="bj-btn-lbl"> <span class="label-en">Search buses</span><span class="label-bn">খুঁজুন</span></span><span class="bj-btn-busy"><span class="label-en">Searching…</span><span class="label-bn">খোঁজা হচ্ছে…</span></span></button>
             <a class="browse-btn" href="bus-time-table/"><span class="label-en">All timetables</span><span class="label-bn">সব টাইমটেবিল</span> &rarr;</a>
           </div>
-        </div>
+        </form>
         <div id="bjRecentWrap" class="bj-recent-wrap" style="display:none"></div>
         <div class="empty-search"><p><svg class="icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.3-4.3"/></svg> <span class="label-en">Fill <strong>From</strong> + <strong>To</strong> for routes, or just a <strong>Stoppage</strong> to see every bus that halts there.</span><span class="label-bn"><strong>কোথা থেকে</strong> ও <strong>কোথায়</strong> লিখুন, অথবা শুধু একটি <strong>স্টপেজ</strong> লিখলে সেখানে থামা সব বাস দেখা যাবে।</span></p></div>
         <div class="stats-inline stats-strip" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.12));border-radius:12px;padding:9px 4px;margin:14px auto 0;max-width:460px;box-shadow:0 1px 4px rgba(0,0,0,.03);text-align:center;align-items:center">
@@ -359,7 +359,7 @@ body.lang-bn .home-ops-head h2{text-transform:none;letter-spacing:0}
     </div>
   </div>
 </footer>
-  <script defer src="js/app.bundle.js?v=3fbeac46"></script>
+  <script defer src="js/app.bundle.js?v=e768c3d5"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {

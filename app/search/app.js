@@ -175,7 +175,7 @@ function ensureFullData() {
       if (typeof window !== 'undefined' && typeof requestAnimationFrame === 'function') {
         setTimeout(function () { try { bjBuildStopIdx(); } catch (e) {} }, 50);
       }
-    });
+    }).catch(function (err) { FULL_PROMISE = null; throw err; });
   }
   return FULL_PROMISE;
 }
@@ -400,7 +400,15 @@ const PLACE_TRAPS = {
    reduce to the skeleton "bnkr", so the fuzzy tier below made e.g. WBTC
    AC-2 - which stops at "Bankra More" - show up on the Bankura place page.
    These pairs are genuinely different places and must never cross-match. */
-const DISTINCT_PLACE_PAIRS = [['bankra', 'bankura']];
+const DISTINCT_PLACE_PAIRS = [
+  ['bankra', 'bankura'],
+  ['chapra', 'chopra'],
+  ['paarashya', 'purusha'], ['parashya', 'purusha'],
+  ['paarashya', 'purash'], ['parashya', 'purash'],
+  ['kolaghat', 'kalighat'],
+  ['baruipur', 'birpara'],
+  ['sealdah', 'saldiha']
+];
 function distinctPlaceBlocked(v, q) {
   for (let i = 0; i < DISTINCT_PLACE_PAIRS.length; i++) {
     const a = DISTINCT_PLACE_PAIRS[i][0], b = DISTINCT_PLACE_PAIRS[i][1];
@@ -462,19 +470,27 @@ function placeMatchesCore(value, query) {
   if (!vc || !qc) return false;
   if (vc === qc) return true;
   if (distinctPlaceBlocked(v, q)) return false;
-  /* Fuzzy tier for Bengali transliteration variants: compare consonant
-     skeletons (Mallarpur/Mollarpur, Medinipur/Midnapore, Tarapith/...
-     Tarapeeth). Only for queries with at least 4 consonants so short
-     words like 'pur' cannot match every place. */
-  const skel = s => s.replace(/[^bcdfghjklmnpqrstvwxyz]/g, '');
-  const vs = skel(v), qs = skel(q);
-  /* 2026-10-10: EXACT skeleton only. The old containment branch
-     (vs.includes(qs) && diff <= 2) let a longer value match a shorter
-     query on consonants alone - "Bankra More" (bnkrmr) matched the query
-     "bankura" (bnkr) and put WBTC AC-2 on the Bankura page. Spelling
-     variants that matter here (Medinipur/Midnapore, Mallarpur/Mollarpur)
-     all have IDENTICAL skeletons, so equality is enough. */
-  if (qs.length >= 4 && vs === qs) return true;
+  /* Vowel-aware phonetic normalizer for WB Bengali->English transliteration
+     variants (Mallarpur/Mollarpur, Tarapith/Tarapeeth, Paarashya/Parashya,
+     Borjora/Barjora, Bolgona/Balgona). Keeps vowel height/frontness (i/u/e vs a/o)
+     and leading letter intact so unrelated towns like Kolaghat/Kalighat,
+     Sealdah/Saldiha, Baruipur/Birpara, or Paarashya/Purusha never collide. */
+  const phonNorm = s => {
+    let x = String(s || '').toLowerCase().trim().replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9]/g, '');
+    if (!x) return '';
+    x = x
+      .replace(/aa/g, 'a').replace(/ee/g, 'i').replace(/oo/g, 'u').replace(/ou/g, 'u')
+      .replace(/ae/g, 'e').replace(/ie/g, 'i').replace(/ey/g, 'i').replace(/au/g, 'ou')
+      .replace(/bh/g, 'b').replace(/ph/g, 'f').replace(/dh/g, 'd').replace(/kh/g, 'k')
+      .replace(/th/g, 't').replace(/gh/g, 'g').replace(/jh/g, 'j').replace(/chh/g, 'ch')
+      .replace(/sh/g, 's').replace(/z/g, 'j').replace(/v/g, 'w')
+      .replace(/([bcdfghjklmnpqrstvwxyz])e(?=[bcdfghjklmnpqrstvwxyz]|$)/g, '$1')
+      .replace(/o/g, 'a')
+      .replace(/(ia|ya)$/g, 'ia')
+      .replace(/(.)\1+/g, '$1');
+    return x;
+  };
+  if (vc.length >= 4 && qc.length >= 4 && phonNorm(v) === phonNorm(q)) return true;
   /* 2026-09-29: qualifier tier — query adds a generic suffix to a shorter
      value, e.g. value "Howrah" should match query "howrah station" or
      "howrah bus stand". Reverse of the v.includes(q) tier above. Only
@@ -504,10 +520,23 @@ const PLACE_ALIAS_GROUPS = [
   ['cooch behar', 'koch bihar'],
   ['krishnanagar', 'krishnagar'],
   ['paarashya', 'parashya', 'paarashia', 'parashia'],
-  ['jorehira', 'jorhira', 'jorhirah']
+  ['jorehira', 'jorhira', 'jorhirah'],
+  ['medinipur', 'midnapore', 'midnapur'],
+  ['umarpur', 'omarpur'],
+  ['bandwan', 'banduan', 'bandowan'],
+  ['borda choukan', 'barda chaukan', 'barda choukan', 'barada chaukan'],
+  ['natunhat', 'nutanhat'],
+  ['natungram', 'nutangram'],
+  ['seharabazar', 'seherabazar', 'sehara bazar'],
+  ['sinthi', 'sinthee'],
+  ['sainthia', 'sainthiya']
 ];
 const PLACE_ALIAS = {};
 PLACE_ALIAS_GROUPS.forEach(function (g) { g.forEach(function (n) { PLACE_ALIAS[n] = g; }); });
+if (typeof window !== 'undefined') {
+  window.BJ_PLACE_ALIAS = PLACE_ALIAS;
+  window.bjDistinctBlocked = distinctPlaceBlocked;
+}
 /* 2026-09-28: display-only canonical names — multi-stand towns read as one
    family: 'Durgapur Station' -> 'Durgapur (Station)', 'Bankura Bypass' ->
    'Bankura (Bypass)', intercity termini get their city: 'Karunamoyee' ->
@@ -973,14 +1002,14 @@ function renderHome(el) {
       <h1>Bus<span class="accent">Jatri</span></h1>
       <p class="tagline en">West Bengal's largest bus timetable</p>
       <p class="tagline bn">পশ্চিমবঙ্গের সবচেয়ে বড় বাস টাইম টেবিল</p>
-      <div class="search-box">
+      <form class="search-box" onsubmit="event.preventDefault();doSearch()" novalidate>
         <div class="search-row">
           <div class="search-field">
             <label>${icon('pin')} <span class="label-en">From</span><span class="label-bn">কোথা থেকে</span>
               <button type="button" class="field-geo" onclick="if(window.detectLocation)detectLocation(true)" title="Use my current location" aria-label="Detect current location"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg> <span class="label-en">Near me</span><span class="label-bn">কাছাকাছি</span></button>
             </label>
             <div class="input-wrap">
-              <input id="fromInput" placeholder="e.g. Bankura" onkeydown="if(event.key==='Enter')doSearch()">
+              <input id="fromInput" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="e.g. Bankura">
               <button type="button" class="field-clear" onclick="bjClearField('fromInput')" aria-label="Clear From">✕</button>
             </div>
             <div class="geo-hint">${icon('pin')} <span class="label-en">Detected:</span><span class="label-bn">শনাক্ত:</span> <span class="geo-city"></span></div>
@@ -989,23 +1018,23 @@ function renderHome(el) {
           <div class="search-field">
             <label>${icon('compass')} <span class="label-en">To</span><span class="label-bn">কোথায়</span></label>
             <div class="input-wrap">
-              <input id="toInput" placeholder="e.g. Digha" onkeydown="if(event.key==='Enter')doSearch()">
+              <input id="toInput" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="e.g. Digha">
               <button type="button" class="field-clear" onclick="bjClearField('toInput')" aria-label="Clear To">✕</button>
             </div>
           </div>
           <div class="search-field">
             <label>${icon('stops')} <span class="label-en">Stoppage</span><span class="label-bn">স্টপেজ</span> <span class="via-hint"><span class="label-en">(optional)</span><span class="label-bn">(ঐচ্ছিক)</span></span></label>
             <div class="input-wrap">
-              <input id="stopInput" placeholder="e.g. Kolaghat" onkeydown="if(event.key==='Enter')doSearch()">
+              <input id="stopInput" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="e.g. Kolaghat">
               <button type="button" class="field-clear" onclick="bjClearField('stopInput')" aria-label="Clear Stoppage">✕</button>
             </div>
           </div>
         </div>
         <div class="search-actions">
-          <button type="button" class="search-btn" onclick="doSearch()">${icon('search')}<span class="bj-btn-lbl"> <span class="label-en">Search buses</span><span class="label-bn">খুঁজুন</span></span><span class="bj-btn-busy"><span class="label-en">Searching…</span><span class="label-bn">খোঁজা হচ্ছে…</span></span></button>
+          <button type="submit" class="search-btn">${icon('search')}<span class="bj-btn-lbl"> <span class="label-en">Search buses</span><span class="label-bn">খুঁজুন</span></span><span class="bj-btn-busy"><span class="label-en">Searching…</span><span class="label-bn">খোঁজা হচ্ছে…</span></span></button>
           <a class="browse-btn" href="bus-time-table/"><span class="label-en">All timetables</span><span class="label-bn">সব টাইমটেবিল</span> →</a>
         </div>
-      </div>
+      </form>
       <div id="bjRecentWrap" class="bj-recent-wrap" style="display:none"></div>
       <div class="empty-search"><p>${icon('search')} <span class="label-en">Fill <strong>From</strong> + <strong>To</strong> for routes, or just a <strong>Stoppage</strong> to see every bus that halts there.</span><span class="label-bn"><strong>কোথা থেকে</strong> ও <strong>কোথায়</strong> লিখুন, অথবা শুধু একটি <strong>স্টপেজ</strong> লিখলে সেখানে থামা সব বাস দেখা যাবে।</span></p></div>
       <div class="stats-inline stats-strip" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.12));border-radius:12px;padding:9px 4px;margin:14px auto 0;max-width:460px;box-shadow:0 1px 4px rgba(0,0,0,.03);text-align:center;align-items:center">

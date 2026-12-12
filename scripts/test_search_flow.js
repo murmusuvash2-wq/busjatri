@@ -96,7 +96,11 @@ async function runTests() {
     { name: 'Bengali stop: Kolaghat (not 7628 buses)', hash: '#/search?stop=' + encodeURIComponent('কোলাঘাট'), minResults: 50, maxResults: 2000 },
     { name: 'Word boundary: Suri stop excludes Desuria (Bankura -> Asansol)', hash: '#/search?stop=Suri', minResults: 100, forbidText: 'Bankura → Asansol' },
     { name: 'Empty / No route', hash: '#/search?from=Nowhere1234&to=Somewhere9999', minResults: 0, maxResults: 0 },
-    { name: 'Alt route query: Khatra to Durgapur (1-change)', hash: '#/search?from=Khatra&to=Durgapur', checkAlt: true }
+    { name: 'Alt route query: Khatra to Durgapur (1-change)', hash: '#/search?from=Khatra&to=Durgapur', checkAlt: true },
+    { name: 'Phonetic variant route: Bankura to Parashya excludes Purusha', hash: '#/search?from=Bankura&to=Parashya', minResults: 20, maxResults: 40, requireHeading: 'Bankura → Paarashya', forbidText: 'Purusha' },
+    { name: 'Phonetic stop search: Parashya excludes Purusha & Purash', hash: '#/search?stop=Parashya', minResults: 40, maxResults: 60, requireHeading: 'Paarashya', forbidText: 'Purash' },
+    { name: 'No cross-skeleton bleed: Kolaghat excludes Kalighat', hash: '#/search?stop=Kolaghat', minResults: 500, maxResults: 900, forbidText: 'Kalighat' },
+    { name: 'No-autocomplete typo search: Bankura to Bishnpur', hash: '#/search?from=Bankura&to=Bishnpur', minResults: 20 }
   ];
 
   let passed = 0;
@@ -154,9 +158,12 @@ async function runTests() {
       } else if (tc.maxResults !== undefined && count > tc.maxResults) {
         ok = false;
         reason = `Expected <= ${tc.maxResults} results, got ${count}`;
+      } else if (tc.requireHeading && !html.includes(tc.requireHeading)) {
+        ok = false;
+        reason = `Missing expected heading "${tc.requireHeading}"`;
       } else if (tc.forbidText) {
         const allCardsHtml = (global.__bjCards || [html]).join('');
-        if (allCardsHtml.includes(tc.forbidText)) {
+        if (allCardsHtml.includes(tc.forbidText) || html.includes(tc.forbidText)) {
           ok = false;
           reason = `Unexpected substring match found: ${tc.forbidText}`;
         }
@@ -229,6 +236,14 @@ async function runTests() {
     passed++;
   } else {
     console.error(`[FAIL] acFind("দীঘা") returned wrong suggestions: ${JSON.stringify(bnAc)}`);
+    failed++;
+  }
+  const pAc = window.acFind ? window.acFind('Parashya') : [];
+  if (pAc && pAc[0] === 'Paarashya' && !pAc.includes('Purusha') && !pAc.includes('Purash')) {
+    console.log(`[PASS] acFind("Parashya") puts Paarashya first without Purusha/Purash: ${pAc.join(', ')}`);
+    passed++;
+  } else {
+    console.error(`[FAIL] acFind("Parashya") returned: ${JSON.stringify(pAc)}`);
     failed++;
   }
 

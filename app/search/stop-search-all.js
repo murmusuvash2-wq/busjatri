@@ -93,16 +93,34 @@
     }
     var qSlug = slug(qNorm);
     var best = (qSlug && map.get(qSlug)) || null;
+    if (!best && typeof window !== 'undefined' && window.BJ_PLACE_ALIAS) {
+      var alList = window.BJ_PLACE_ALIAS[qNorm.toLowerCase()];
+      if (alList) {
+        for (var ai = 0; ai < alList.length; ai++) {
+          var hit = map.get(slug(alList[ai]));
+          if (hit) { best = hit; break; }
+        }
+      }
+    }
     if (!best && qNorm.length >= 2) {
       var t = qNorm.toLowerCase();
       var names = acNames();
       for (var i = 0; i < names.length; i++) {
         var n = names[i];
-        if (n.toLowerCase().indexOf(t) === 0) { best = n; break; }
+        if (n.toLowerCase().indexOf(t) === 0) {
+          if (!best || n.length < best.length) best = n;
+        }
       }
       if (!best && t.length >= 4) {
+        var bestEd = 99;
         for (var j = 0; j < names.length; j++) {
-          if (placeMatches(names[j], t)) { best = names[j]; break; }
+          if (placeMatches(names[j], t)) {
+            var ed = editDistMax(t, names[j].toLowerCase(), 3);
+            if (!best || ed < bestEd || (ed === bestEd && names[j].length < best.length)) {
+              best = names[j];
+              bestEd = ed;
+            }
+          }
         }
       }
     }
@@ -246,7 +264,9 @@
         else if (ln.indexOf(t) !== -1 || (bLbl && (bLbl.indexOf(t) !== -1 || bComp.indexOf(tComp) !== -1))) t2.push(n);
         else if (tComp.length >= 2 && placeMatches(n, t)) t3.push(n);
       } else {
+        var alGroup = (typeof window !== 'undefined' && window.BJ_PLACE_ALIAS && window.BJ_PLACE_ALIAS[t]) || null;
         if (ln.indexOf(t) === 0) t1.push(n);
+        else if (alGroup && alGroup.indexOf(ln) !== -1) t1.push(n);
         else if (ln.indexOf(t) !== -1) t2.push(n);
         else if (t.length >= 3 && placeMatches(n, t)) t3.push(n);
         else if (t.length >= 4 && Math.abs(ln.length - t.length) <= 2) {
@@ -263,7 +283,14 @@
       return la < lb ? -1 : (la > lb ? 1 : 0);
     };
     var res = t1.sort(rank).concat(t2.sort(rank));
-    if (res.length < AC_LIMIT) res = res.concat(t3);
+    if (res.length < AC_LIMIT && t3.length) {
+      t3.sort(function (a, b) {
+        var ea = editDistMax(t, a.toLowerCase(), 3);
+        var eb = editDistMax(t, b.toLowerCase(), 3);
+        return ea - eb || rank(a, b);
+      });
+      res = res.concat(t3);
+    }
     if (res.length < AC_LIMIT && t4.length) {
       t4.sort(function (a, b) { return a.ed - b.ed || a.n.length - b.n.length; });
       for (var ti = 0; ti < t4.length && res.length < AC_LIMIT; ti++) res.push(t4[ti].n);
@@ -386,6 +413,36 @@
       var stop = rawStop.toLowerCase();
       var opRaw = (params.get('op') || '').toLowerCase().trim();
       var opq = opRaw ? opRaw.replace(/-/g, ' ') : '';
+      var fromRaw = from, toRaw = to, stopRaw = stop;
+      function bjResolveNoAc(qLow) {
+        if (!qLow || qLow.length < 4 || /[\u0980-\u09ff]/.test(qLow) || looksLikeTime(qLow)) return '';
+        if (typeof bjFindCandidateBuses === 'function' && bjFindCandidateBuses(qLow).length) return '';
+        var cands = acFind(qLow);
+        for (var ci = 0; ci < cands.length; ci++) {
+          var cn = cands[ci], lc = cn.toLowerCase();
+          if (typeof window.bjDistinctBlocked === 'function' && window.bjDistinctBlocked(lc, qLow)) continue;
+          var cleanLc = lc.replace(/\([^)]*\)/g, '').trim();
+          var okPrefix = lc.indexOf(qLow) === 0 && qLow.length >= 4;
+          var okTypo = qLow.length >= 5 && editDistMax(qLow, cleanLc, 1) <= 1;
+          if (okPrefix || okTypo || placeMatches(cn, qLow)) {
+            if (typeof bjFindCandidateBuses === 'function' && bjFindCandidateBuses(cn).length) return cn;
+          }
+        }
+        return '';
+      }
+      var autoFixed = [];
+      if (from && !looksLikeTime(from)) {
+        var rFrom = bjResolveNoAc(from);
+        if (rFrom) { autoFixed.push(rawFrom + ' → ' + rFrom); rawFrom = rFrom; from = rFrom.toLowerCase(); }
+      }
+      if (to && !looksLikeTime(to)) {
+        var rTo = bjResolveNoAc(to);
+        if (rTo) { autoFixed.push(rawTo + ' → ' + rTo); rawTo = rTo; to = rTo.toLowerCase(); }
+      }
+      if (stop) {
+        var rStop = bjResolveNoAc(stop);
+        if (rStop) { autoFixed.push(rawStop + ' → ' + rStop); rawStop = rStop; stop = rStop.toLowerCase(); }
+      }
       var routeMode = !!(from && to);
 
       var all = (FULL_BUSES && Object.keys(FULL_BUSES).length >= Object.keys(BUSES).length) ? Object.values(FULL_BUSES) : ((typeof DATA !== 'undefined' && DATA && Array.isArray(DATA.buses)) ? DATA.buses : Object.values(BUSES));
@@ -839,20 +896,22 @@
       var revRouteBtn = routeMode ? '<button type="button" class="bj-rev-btn" onclick="bjSearchReverse()" title="Reverse direction"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg> <span class="label-en">Reverse</span><span class="label-bn">উল্টো রুট</span></button>' : '';
       var editBtn = '<button type="button" class="bj-rev-btn" onclick="bjToggleModBox()" title="Modify search"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.3-4.3"/></svg> <span class="label-en">Edit</span><span class="label-bn">বদলান</span></button>';
       var modBoxHtml = '<div id="bjModBox" class="bj-mod-box">' +
-        '<div class="search-box bj-mod-card">' +
+        '<form class="search-box bj-mod-card" onsubmit="event.preventDefault();doSearch()" novalidate>' +
         '<div class="search-row">' +
-        '<div class="search-field"><label><span class="label-en">From</span><span class="label-bn">কোথা থেকে</span></label><div class="input-wrap"><input id="fromInput" value="' + esc(rawFrom) + '" placeholder="e.g. Bankura" onkeydown="if(event.key===\'Enter\')doSearch()"><button type="button" class="field-clear" onclick="if(window.bjClearField)bjClearField(\'fromInput\')" aria-label="Clear From">✕</button></div></div>' +
+        '<div class="search-field"><label><span class="label-en">From</span><span class="label-bn">কোথা থেকে</span></label><div class="input-wrap"><input id="fromInput" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="' + esc(rawFrom) + '" placeholder="e.g. Bankura"><button type="button" class="field-clear" onclick="if(window.bjClearField)bjClearField(\'fromInput\')" aria-label="Clear From">✕</button></div></div>' +
         '<button type="button" class="swap-btn" onclick="if(window.swapFromTo)swapFromTo()" title="Swap" aria-label="Swap"><svg class="icon" viewBox="0 0 24 24"><path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg></button>' +
-        '<div class="search-field"><label><span class="label-en">To</span><span class="label-bn">কোথায়</span></label><div class="input-wrap"><input id="toInput" value="' + esc(rawTo) + '" placeholder="e.g. Digha" onkeydown="if(event.key===\'Enter\')doSearch()"><button type="button" class="field-clear" onclick="if(window.bjClearField)bjClearField(\'toInput\')" aria-label="Clear To">✕</button></div></div>' +
-        '<div class="search-field"><label><span class="label-en">Stoppage</span><span class="label-bn">স্টপেজ</span></label><div class="input-wrap"><input id="stopInput" value="' + esc(rawStop) + '" placeholder="optional" onkeydown="if(event.key===\'Enter\')doSearch()"><button type="button" class="field-clear" onclick="if(window.bjClearField)bjClearField(\'stopInput\')" aria-label="Clear Stoppage">✕</button></div></div>' +
+        '<div class="search-field"><label><span class="label-en">To</span><span class="label-bn">কোথায়</span></label><div class="input-wrap"><input id="toInput" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="' + esc(rawTo) + '" placeholder="e.g. Digha"><button type="button" class="field-clear" onclick="if(window.bjClearField)bjClearField(\'toInput\')" aria-label="Clear To">✕</button></div></div>' +
+        '<div class="search-field"><label><span class="label-en">Stoppage</span><span class="label-bn">স্টপেজ</span></label><div class="input-wrap"><input id="stopInput" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="' + esc(rawStop) + '" placeholder="optional"><button type="button" class="field-clear" onclick="if(window.bjClearField)bjClearField(\'stopInput\')" aria-label="Clear Stoppage">✕</button></div></div>' +
         '</div>' +
-        '<div class="search-actions"><button type="button" class="search-btn" onclick="doSearch()">' + icon('search') + '<span class="bj-btn-lbl"> <span class="label-en">Search buses</span><span class="label-bn">খুঁজুন</span></span><span class="bj-btn-busy"><span class="label-en">Searching…</span><span class="label-bn">খোঁজা হচ্ছে…</span></span></button></div>' +
-        '</div></div>';
+        '<div class="search-actions"><button type="submit" class="search-btn">' + icon('search') + '<span class="bj-btn-lbl"> <span class="label-en">Search buses</span><span class="label-bn">খুঁজুন</span></span><span class="bj-btn-busy"><span class="label-en">Searching…</span><span class="label-bn">খোঁজা হচ্ছে…</span></span></button></div>' +
+        '</form></div>';
+      var autoNoteHtml = autoFixed.length ? '<p style="text-align:center;font-size:12px;color:var(--ink-dim);margin:2px 0 8px"><span class="label-en">Showing results for </span><span class="label-bn">দেখানো হচ্ছে: </span><strong>' + esc(autoFixed.join(' · ')) + '</strong></p>' : '';
       el.innerHTML =
         '<div class="container" style="padding-top:18px;padding-bottom:40px">' +
         '<div class="bj-search-top"><div class="back-btn" style="margin-bottom:0" onclick="location.hash=' + String.fromCharCode(39) + '#/' + String.fromCharCode(39) + '">' + icon('chevronLeft') + ' <span class="label-en">Back</span><span class="label-bn">পিছনে</span></div><div class="bj-top-actions">' + editBtn + revRouteBtn + '</div></div>' +
         modBoxHtml +
         '<h2 class="page-title" style="text-align:center;margin:10px 0 2px">' + esc(titleTxt) + ' <span style="color:var(--ink-dim);font-family:var(--font-mono);font-size:1rem">(' + rows.length + ')</span></h2>' +
+        autoNoteHtml +
         viaHtml + timeHtml + opHtml + redbHtml + filterHtml +
         (stop && !from && !to && window.__bjStopCount ? '<p style="text-align:center;font-size:12px;color:var(--ink-dim);margin:2px 0 0">' + window.__bjStopCount + ' <span class="label-en">buses · </span><span class="label-bn">বাস · </span>' + window.__bjDepCount + ' <span class="label-en">with timings</span><span class="label-bn">সময় সহ</span></p>' : '') +
         (stop && !from && !to && window.__bjStopCount ? '<p style="text-align:center;font-size:11px;color:var(--ink-dim);margin:2px 0 10px"><span class="label-en">timed departures first · rest listed below</span><span class="label-bn">সময় সহ বাস আগে · বাকি নিচে</span></p>' : '') +
