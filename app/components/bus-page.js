@@ -450,6 +450,18 @@ function bjBuildEstArray(stops, pts, key, anchorDep) {
     var lastA = anchors[anchors.length - 1];
     for (var r = lastA + 1; r < n; r++) cumKm[r] = cumKm[r - 1] + 10;
   }
+  // Detect reverse-chronological schedule (typical for return `down_time` column:
+  // stop[0] = final return arrival e.g. 5:00 PM, stop[n-1] = return departure e.g. 2:00 PM).
+  var revChrono = false;
+  if (key === 'down_time' && known.length >= 2) {
+    var decCount = 0, incCount = 0;
+    for (var ki = 0; ki < known.length - 1; ki++) {
+      var diff = known[ki + 1].tm - known[ki].tm;
+      if (diff > 0 && diff <= 780) incCount++;
+      else if (diff < 0 && -diff <= 780) decCount++;
+    }
+    if (decCount > incCount) revChrono = true;
+  }
   var out = new Array(n);
   for (var k = 0; k < known.length; k++) out[known[k].i] = null; // already official
   for (var idx = 0; idx < n; idx++) {
@@ -458,17 +470,22 @@ function bjBuildEstArray(stops, pts, key, anchorDep) {
     for (var p = known.length - 1; p >= 0; p--) { if (known[p].i < idx) { prev = known[p]; break; } }
     for (var q = 0; q < known.length; q++) { if (known[q].i > idx) { next = known[q]; break; } }
     if (prev && next) {
-      var dur = next.tm - prev.tm;
+      var dur = revChrono ? (prev.tm - next.tm) : (next.tm - prev.tm);
       if (dur < 0) dur += 1440;
+      // Guard against corrupt AM/PM or broken timestamps (>12h single sub-span)
+      if (dur > 720) { out[idx] = null; continue; }
       var spanKm = cumKm[next.i] - cumKm[prev.i];
       var frac = spanKm > 0 ? (cumKm[idx] - cumKm[prev.i]) / spanKm : ((idx - prev.i) / (next.i - prev.i));
-      out[idx] = bjFmtClockMin(prev.tm + dur * frac);
+      var estMin = revChrono ? (prev.tm - dur * frac) : (prev.tm + dur * frac);
+      out[idx] = bjFmtClockMin(estMin);
     } else if (prev) {
       var dk = Math.max(4, cumKm[idx] - cumKm[prev.i]);
-      out[idx] = bjFmtClockMin(prev.tm + Math.round((dk / 32) * 60));
+      var delta1 = Math.round((dk / 32) * 60);
+      out[idx] = delta1 <= 240 ? bjFmtClockMin(revChrono ? (prev.tm - delta1) : (prev.tm + delta1)) : null;
     } else if (next) {
       var dk2 = Math.max(4, cumKm[next.i] - cumKm[idx]);
-      out[idx] = bjFmtClockMin(next.tm - Math.round((dk2 / 32) * 60));
+      var delta2 = Math.round((dk2 / 32) * 60);
+      out[idx] = delta2 <= 240 ? bjFmtClockMin(revChrono ? (next.tm + delta2) : (next.tm - delta2)) : null;
     }
   }
   return out;

@@ -345,6 +345,21 @@ async function runTests() {
     console.error(`[FAIL] AAYAN/inferred check -> aayanOk=${Boolean(aayanOk)}, infStopsRemaining=${infStopsRemaining}`);
     failed++;
   }
+  // Check Est. return-direction interpolation (down_time must decrease smoothly, never +23h AM)
+  const vm = require('vm');
+  const spJson = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'stop-points.json'), 'utf8'));
+  const estCtx = { window: {}, document: undefined, console, DATA: fullData, BUSES: {}, STOPS: {}, esc: s => s, pn: s => s, icon: () => '', busTypeBadge: () => '', fmtRegNo: s => s, Map, Set, Array, Object, Math, String, Number, JSON, RegExp };
+  estCtx.window = estCtx;
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'js', 'bus-page.js'), 'utf8'), estCtx);
+  const dnEst = estCtx.bjBuildEstArray(aayan.stoppages, spJson, 'down_time', null);
+  const upEst = estCtx.bjBuildEstArray(aayan.stoppages, spJson, 'up_time', aayan.departure_time);
+  if (upEst[1] === '8:15 AM' && dnEst[1] === '4:52 PM' && dnEst[7] === '3:54 PM' && dnEst[12] === '3:28 PM') {
+    console.log(`[PASS] Est. outbound & return interpolation accurate: Katjuridanga up=${upEst[1]}, ret=${dnEst[1]}; Dhaban ret=${dnEst[12]}`);
+    passed++;
+  } else {
+    console.error(`[FAIL] Est. interpolation mismatch -> up1=${upEst[1]}, dn1=${dnEst[1]}, dn7=${dnEst[7]}, dn12=${dnEst[12]}`);
+    failed++;
+  }
   // Ensure return-origin buses (e.g. Chirkunda/Manihara/Raghunathpur -> Bankura return trips) rank inside Starting from Bankura
   location.hash = '#/search?from=Bankura&to=Paarashya';
   window.__bjCards = null;
