@@ -3211,11 +3211,12 @@
     "source": "legacy"
   },
   "Urma": {
-    "lat": 23.43022,
-    "lon": 85.98897,
+    "lat": 23.15778,
+    "lon": 86.25378,
     "confidence": "high",
-    "score": 130,
-    "source": "legacy"
+    "score": 96,
+    "source": "poly-osrm+geonames+nom-verified",
+    "pin": "723143"
   },
   "Alipurduar": {
     "lat": 26.4919,
@@ -23417,5 +23418,33 @@
     "confidence": "high",
     "score": 88,
     "source": "poly-arcgis"
+  },
+  "College More / SDF": {
+    "lat": 22.57493,
+    "lon": 88.4339,
+    "confidence": "high",
+    "score": 92,
+    "source": "poly-alias-verified"
+  },
+  "HUDCO/Ultadanga": {
+    "lat": 22.59002,
+    "lon": 88.3933,
+    "confidence": "high",
+    "score": 92,
+    "source": "poly-alias-verified"
+  },
+  "Saihati": {
+    "lat": 22.47344,
+    "lon": 88.60471,
+    "confidence": "high",
+    "score": 94,
+    "source": "poly-osm+gn"
+  },
+  "Jadavpur Thana": {
+    "lat": 22.50296,
+    "lon": 88.36773,
+    "confidence": "high",
+    "score": 88,
+    "source": "poly-osm-tile"
   }
 }

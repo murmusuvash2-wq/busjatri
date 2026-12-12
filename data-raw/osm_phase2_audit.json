@@ -1,438 +1,33 @@
 {
-  "tiles": 48,
-  "osm_nodes": 8664,
+  "tiles": 49,
+  "osm_nodes": 8747,
   "track2a_added": {
-    "Baisakhi": {
-      "lat": 22.59708,
-      "lon": 88.42152,
+    "Saihati": {
+      "lat": 22.47344,
+      "lon": 88.60471,
       "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.63,
-      "det": 0.64,
-      "buses": 12
-    },
-    "Bosepukur Sitala Mandir": {
-      "lat": 22.51925,
-      "lon": 88.38521,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.01,
-      "det": 0.01,
-      "buses": 8
-    },
-    "CIT More": {
-      "lat": 22.56285,
-      "lon": 88.39626,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.0,
-      "det": 1.14,
-      "buses": 7
-    },
-    "Hatthuba": {
-      "lat": 22.85191,
-      "lon": 88.65787,
-      "pin": "743263",
-      "source": "poly-osm-tile",
-      "dpoly": 0.69,
-      "det": 0.89,
-      "buses": 4
-    },
-    "Jora Girja": {
-      "lat": 22.55495,
-      "lon": 88.36478,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.41,
-      "det": 0.42,
-      "buses": 4
-    },
-    "Jora Bridge": {
-      "lat": 22.49385,
-      "lon": 88.38998,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.26,
-      "det": 0.18,
-      "buses": 3
-    },
-    "Technopolish": {
-      "lat": 22.58043,
-      "lon": 88.43806,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.0,
-      "det": 0.0,
+      "source": "poly-osm+gn",
+      "dpoly": 1.04,
+      "det": 0.34,
       "buses": 2
     },
-    "Bheduashol": {
-      "lat": 23.11306,
-      "lon": 86.90789,
-      "pin": "722121",
-      "source": "poly-osm+gn",
-      "dpoly": 0.0,
-      "det": 2.06,
-      "buses": 2
-    },
-    "Palta Bazar": {
-      "lat": 22.78148,
-      "lon": 88.36831,
-      "pin": "",
-      "source": "poly-osm+gn",
-      "dpoly": 0.01,
-      "det": 0.0,
-      "buses": 2
-    },
-    "Gocharan": {
-      "lat": 22.2792,
-      "lon": 88.45406,
-      "pin": "743372",
-      "source": "poly-osm+gn",
-      "dpoly": 0.08,
-      "det": 0.06,
-      "buses": 2
-    },
-    "Bhanjerpukur": {
-      "lat": 22.07468,
-      "lon": 87.60747,
+    "Jadavpur Thana": {
+      "lat": 22.50296,
+      "lon": 88.36773,
       "pin": "",
       "source": "poly-osm-tile",
       "dpoly": 0.0,
-      "det": 0.46,
-      "buses": 2
-    },
-    "Totanala": {
-      "lat": 22.08378,
-      "lon": 87.67546,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.01,
-      "det": 0.08,
-      "buses": 2
-    },
-    "Belghoria Bata": {
-      "lat": 22.66055,
-      "lon": 88.38532,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.19,
-      "det": 0.26,
-      "buses": 2
-    },
-    "Manton Xing": {
-      "lat": 22.49486,
-      "lon": 88.31661,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.26,
-      "det": 0.1,
-      "buses": 1
-    },
-    "Khiderpore": {
-      "lat": 22.53538,
-      "lon": 88.32061,
-      "pin": "",
-      "source": "poly-osm+gn",
-      "dpoly": 0.49,
-      "det": 0.4,
-      "buses": 1
-    },
-    "Jora Mandir": {
-      "lat": 22.56159,
-      "lon": 88.4027,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.0,
-      "det": 0.3,
-      "buses": 1
-    },
-    "Kaikhali/Haldiram": {
-      "lat": 22.62775,
-      "lon": 88.43351,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.01,
-      "det": 0.01,
-      "buses": 1
-    },
-    "Bangur/Dum Dum Park": {
-      "lat": 22.60743,
-      "lon": 88.41035,
-      "pin": "700055",
-      "source": "poly-osm-tile",
-      "dpoly": 0.52,
-      "det": 0.07,
-      "buses": 1
-    },
-    "HUDCO /Ultadanga": {
-      "lat": 22.59002,
-      "lon": 88.3933,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.0,
-      "det": 0.21,
-      "buses": 1
-    },
-    "Girish Park/C.R. Avn. Xing": {
-      "lat": 22.58699,
-      "lon": 88.36401,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.11,
-      "det": 0.05,
-      "buses": 1
-    },
-    "New Town Bus Terminus": {
-      "lat": 22.58266,
-      "lon": 88.45392,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.1,
-      "det": 0.09,
-      "buses": 1
-    },
-    "College More/SDF": {
-      "lat": 22.57493,
-      "lon": 88.4339,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.01,
-      "det": 0.01,
-      "buses": 1
-    },
-    "Philips /Technopolis": {
-      "lat": 22.58043,
-      "lon": 88.43806,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.0,
-      "det": 0.09,
-      "buses": 1
-    },
-    "New Town/DLF": {
-      "lat": 22.58161,
-      "lon": 88.45273,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.02,
-      "det": 0.01,
-      "buses": 1
-    },
-    "Beliaghata Xing /Paribesh Bhavan": {
-      "lat": 22.56147,
-      "lon": 88.4088,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.0,
-      "det": 0.15,
-      "buses": 1
-    },
-    "Patuli P.S": {
-      "lat": 22.47193,
-      "lon": 88.38975,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.0,
-      "det": 0.21,
-      "buses": 1
-    },
-    "Jalilpur": {
-      "lat": 22.36178,
-      "lon": 88.32784,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.3,
-      "det": 0.01,
-      "buses": 1
-    },
-    "Julpia": {
-      "lat": 22.35841,
-      "lon": 88.35628,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.82,
-      "det": 0.01,
-      "buses": 1
-    },
-    "Dhopagachi": {
-      "lat": 22.3663,
-      "lon": 88.40513,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.11,
-      "det": 0.01,
-      "buses": 1
-    },
-    "Baharu": {
-      "lat": 22.20403,
-      "lon": 88.42827,
-      "pin": "743372",
-      "source": "poly-osm+gn",
-      "dpoly": 1.18,
-      "det": 0.25,
-      "buses": 1
-    },
-    "Padmerhat": {
-      "lat": 22.2459,
-      "lon": 88.44436,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.3,
-      "det": 0.0,
-      "buses": 1
-    },
-    "Newtown Bus Terminus": {
-      "lat": 22.58266,
-      "lon": 88.45392,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.1,
-      "det": 0.9,
-      "buses": 1
-    },
-    "Sirakole": {
-      "lat": 22.34237,
-      "lon": 88.26072,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.79,
-      "det": 0.26,
-      "buses": 1
-    },
-    "Alipore": {
-      "lat": 22.52649,
-      "lon": 88.33237,
-      "pin": "700027",
-      "source": "poly-osm+gn",
-      "dpoly": 0.12,
-      "det": 0.19,
-      "buses": 1
-    },
-    "Phutisanko": {
-      "lat": 23.74505,
-      "lon": 87.9471,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.04,
-      "det": 0.09,
-      "buses": 1
-    },
-    "Ladhuirka": {
-      "lat": 23.35755,
-      "lon": 86.52367,
-      "pin": "723148",
-      "source": "poly-osm+gn",
-      "dpoly": 0.71,
-      "det": 0.28,
-      "buses": 1
-    },
-    "Purbasthali More": {
-      "lat": 23.45473,
-      "lon": 88.32607,
-      "pin": "713513",
-      "source": "poly-osm+gn",
-      "dpoly": 1.44,
-      "det": 0.89,
-      "buses": 1
-    },
-    "Sukanta Setu": {
-      "lat": 22.49379,
-      "lon": 88.37555,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.1,
-      "det": 0.14,
-      "buses": 1
-    },
-    "Khodar Bazar": {
-      "lat": 22.36045,
-      "lon": 88.42707,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.47,
-      "det": 0.32,
-      "buses": 1
-    },
-    "Sushrut": {
-      "lat": 22.57576,
-      "lon": 88.41792,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.87,
-      "det": 0.86,
-      "buses": 1
-    },
-    "Balia": {
-      "lat": 22.45917,
-      "lon": 88.3913,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.5,
-      "det": 0.48,
-      "buses": 1
-    },
-    "Jagaddal Bazar": {
-      "lat": 22.85482,
-      "lon": 88.38972,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.78,
-      "det": 0.63,
-      "buses": 1
-    },
-    "Palta Station": {
-      "lat": 22.78247,
-      "lon": 88.3724,
-      "pin": "",
-      "source": "poly-osm+gn",
-      "dpoly": 1.79,
-      "det": 0.48,
-      "buses": 1
-    },
-    "Sahidnagar": {
-      "lat": 22.50358,
-      "lon": 88.37614,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.27,
-      "det": 0.0,
-      "buses": 1
-    },
-    "Manoharpukur": {
-      "lat": 22.51983,
-      "lon": 88.3501,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.18,
-      "det": 0.06,
-      "buses": 1
-    },
-    "Prince Anwar Shah Road": {
-      "lat": 22.50135,
-      "lon": 88.34493,
-      "pin": "",
-      "source": "poly-osm-tile",
-      "dpoly": 0.02,
-      "det": 0.47,
-      "buses": 1
-    },
-    "Gaighata P.S": {
-      "lat": 22.94568,
-      "lon": 88.75504,
-      "pin": "743263",
-      "source": "poly-osm+gn",
-      "dpoly": 0.53,
-      "det": 0.47,
+      "det": 0.02,
       "buses": 1
     }
   },
   "rural_tiers": {
-    "gold-osm+gn": 178,
-    "osm-bus-stop": 449,
-    "osm-road-village": 1164,
-    "gn-road-village": 3237
+    "gold-osm+gn": 230,
+    "osm-bus-stop": 459,
+    "osm-road-village": 1359,
+    "gn-road-village": 3900
   },
-  "rural_final_count": 3447,
+  "rural_final_count": 4041,
   "rural_sample": [
     [
       "Maheshtala",
@@ -446,6 +41,13 @@
       26.5823,
       88.7684,
       "PIN 735302"
+    ],
+    [
+      "Jaynagar Majilpur",
+      22.1752,
+      88.4201,
+      "PIN 743337",
+      "জয়নগর মজিলপুর"
     ],
     [
       "Bansberia",
@@ -464,7 +66,7 @@
       "Balbalia",
       22.2914,
       88.4574,
-      "Near Puratan Bazar"
+      "Near Gocharan"
     ],
     [
       "Chandrakona",
@@ -491,6 +93,12 @@
       26.1935,
       88.1024,
       "Near Islampur"
+    ],
+    [
+      "Chandankiyari",
+      23.5743,
+      86.3571,
+      "Near Golkunda"
     ],
     [
       "Hingalganj",
@@ -521,10 +129,31 @@
       "করণদিঘি"
     ],
     [
+      "Pankhabari",
+      26.8336,
+      88.2648,
+      "PIN 734217",
+      "পাংখাবাড়ি"
+    ],
+    [
+      "Badu",
+      22.6945,
+      88.5117,
+      "PIN 700128",
+      "বাদু"
+    ],
+    [
       "Baishnabnagar",
       24.8407,
       87.9838,
       "Near Kaliachak"
+    ],
+    [
+      "Jafarpur",
+      22.78,
+      88.3852,
+      "Near Palta",
+      "জাফরপুর"
     ],
     [
       "Daulatpur",
@@ -586,6 +215,26 @@
       "বস্তাডাঙ্গী"
     ],
     [
+      "Gosanimari",
+      26.1391,
+      89.3594,
+      "PIN 736145",
+      "গোসাঁইমারী"
+    ],
+    [
+      "Nishiganj",
+      26.3146,
+      89.3028,
+      "PIN 736157"
+    ],
+    [
+      "Ghoom",
+      27.0084,
+      88.2586,
+      "PIN 734102",
+      "ঘুম"
+    ],
+    [
       "Baduria",
       22.7367,
       88.7874,
@@ -598,6 +247,13 @@
       88.6783,
       "Near Haroa Bazar",
       "হাড়োয়া"
+    ],
+    [
+      "Daulatpur",
+      25.3306,
+      88.327,
+      "Near Buniadpur",
+      "দৌলতপুর"
     ],
     [
       "Deotala",
@@ -614,10 +270,24 @@
       "মহানগর"
     ],
     [
+      "Gopiballabhpur",
+      22.2092,
+      86.8974,
+      "PIN 721506",
+      "গোপীবল্লভপুর"
+    ],
+    [
       "Agaibani",
       22.3102,
       86.9432,
       "Near Lodhasuli"
+    ],
+    [
+      "Jaipur",
+      23.4171,
+      86.1444,
+      "Near Aharara",
+      "জয়পুর"
     ],
     [
       "Singarkon",
@@ -625,81 +295,6 @@
       88.2736,
       "PIN 713122",
       "সিঙ্গারকোন"
-    ],
-    [
-      "Badkulla",
-      23.3017,
-      88.5285,
-      "PIN 741121",
-      "বাদকুল্লা"
-    ],
-    [
-      "Kanki",
-      26.0,
-      87.856,
-      "Near Islampur",
-      "কানকি"
-    ],
-    [
-      "Suklara",
-      23.1905,
-      86.3494,
-      "PIN 723153",
-      "শুকলারা"
-    ],
-    [
-      "Naora",
-      22.4653,
-      88.6195,
-      "Near Bodra"
-    ],
-    [
-      "Daulatpur",
-      25.3306,
-      88.327,
-      "Near Buniadpur",
-      "দৌলতপুর"
-    ],
-    [
-      "Nayanagar",
-      26.0041,
-      87.8571,
-      "Near Islampur",
-      "নয়ণগড়"
-    ],
-    [
-      "Khalasipara",
-      24.2968,
-      87.8442,
-      "PIN 731220"
-    ],
-    [
-      "Amarshi",
-      22.0582,
-      87.6008,
-      "PIN 721454",
-      "অমশ্রী"
-    ],
-    [
-      "Birnagar",
-      23.2367,
-      88.5552,
-      "PIN 741127",
-      "বীরনগর"
-    ],
-    [
-      "Harirampur",
-      25.377,
-      88.266,
-      "PIN 733125",
-      "হরিরামপুর"
-    ],
-    [
-      "Bhandartikuri",
-      23.4329,
-      88.3314,
-      "PIN 713513",
-      "ভান্ডারতিকুড়ি"
     ]
   ]
 }

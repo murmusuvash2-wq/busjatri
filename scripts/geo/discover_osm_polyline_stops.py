@@ -434,6 +434,8 @@ def main():
         raw_nm = el["name"]
         if len(raw_nm) < 3 or len(raw_nm) > 42 or re.search(r"^\d+$|ward\s*no|block\s*[a-z0-9]", raw_nm, re.I):
             continue
+        if re.search(r"\s+(?:I|II|III|IV|V)$", raw_nm) and not re.match(r"^(?:Action Area|Sector|Phase|Block|Unit|Gate|Stage)\b", raw_nm, re.I):
+            continue
         clean_nm = clean_place_label(raw_nm)
         sk = rpv.slug(clean_nm)
         if not sk or sk in existing_slugs:
@@ -459,6 +461,8 @@ def main():
     added_rural_slugs = {(rpv.slug(x["name"]), round(x["lat"], 1), round(x["lon"], 1)) for x in rural_cands}
     for g in gn_list:
         if g["slug"] in existing_slugs or len(g["name"]) < 3 or len(g["name"]) > 40:
+            continue
+        if re.search(r"\s+(?:I|II|III|IV|V)$", g["name"]) and not re.match(r"^(?:Action Area|Sector|Phase|Block|Unit|Gate|Stage)\b", g["name"], re.I):
             continue
         if g["d_net"] > 2.0:
             continue

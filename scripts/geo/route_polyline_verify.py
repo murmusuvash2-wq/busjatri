@@ -110,6 +110,7 @@ CURATED_VERIFIED = {
     "BT College": {"lat": 22.671400, "lon": 88.431000, "pin": "700131", "source": "poly-osrm+verified", "addr": "BT College Stop, Jessore Road, New Barrackpore"},
     "Hematpur": {"lat": 23.413300, "lon": 88.257800, "pin": "713519", "source": "poly-osrm+govt-verified", "addr": "Hematpur, Purbasthali-I, Nadanghat, Purba Bardhaman"},
     "Neradeul": {"lat": 22.627400, "lon": 87.444400, "pin": "721260", "source": "poly-osrm+census-verified", "addr": "Neradeul / Naradeul, Garbeta-III, Paschim Medinipur"},
+    "Urma": {"lat": 23.157780, "lon": 86.253780, "pin": "723143", "source": "poly-osrm+geonames+nom-verified", "addr": "Urma, NH-18, Balarampur, Purulia"},
 }
 
 _SSL = ssl.create_default_context()
