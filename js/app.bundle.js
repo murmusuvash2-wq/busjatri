@@ -6015,7 +6015,7 @@ css.textContent =
 '.bj-consent button{min-height:40px;padding:0 18px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;border:1px solid var(--line,#e0d6c4)}' +
 '.bj-consent .ok{background:var(--accent,#b8791f);color:#fff;border-color:transparent}' +
 '.bj-consent .no{background:transparent;color:var(--ink,#211c16)}' +
-'@media(max-width:560px){.bj-consent{padding:8px 12px;font-size:12px;gap:6px}.bj-consent p{flex:1 1 100%;line-height:1.35}.bj-consent button{min-height:34px;padding:0 14px;font-size:12px}}';
+'@media(max-width:560px){.bj-consent{padding:8px 12px;font-size:12px;gap:6px}.bj-consent p{flex:1 1 100%;line-height:1.35}.bj-consent button{min-height:40px;padding:0 16px;font-size:12.5px}}';
 document.head.appendChild(css);
 function decide(v) {
 localStorage.setItem(KEY, v);

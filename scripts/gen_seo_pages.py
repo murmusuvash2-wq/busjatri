@@ -1824,11 +1824,53 @@ def generate_route_page(origin, destination, buses, robots=None):
   </div>
 </section>"""
 
+    _has_sbstc = any(
+        "sbstc" in ((b.get("source") or "") + " " + (b.get("bus_type") or "") + " " + (b.get("operator") or "") + " " + (b.get("bus_name") or "")).lower()
+        for b in buses
+    )
+    _has_nbstc = any(
+        "nbstc" in ((b.get("source") or "") + " " + (b.get("operator") or "") + " " + (b.get("bus_name") or "")).lower()
+        for b in buses
+    )
+    _has_wbtc = any(
+        k in ((b.get("source") or "") + " " + (b.get("operator") or "")).lower()
+        for b in buses for k in ("wbtc", "cstc")
+    )
+    _book_links = []
+    if _has_sbstc:
+        _book_links.append(
+            '<a class="bj-book-btn is-gov" href="https://sbstconline.co.in/reservation-home" target="_blank" rel="noopener nofollow">'
+            '<span class="label-en">Book SBSTC Ticket (Official) &nearr;</span>'
+            '<span class="label-bn">SBSTC অফিসিয়াল টিকিট বুকিং &nearr;</span></a>'
+            '<a class="bj-book-btn" href="sbstc-buses">'
+            '<span class="label-en">All SBSTC Routes &rsaquo;</span>'
+            '<span class="label-bn">সব SBSTC রুট &rsaquo;</span></a>'
+        )
+    if _has_nbstc:
+        _book_links.append(
+            '<a class="bj-book-btn is-gov" href="https://nbstc.in/online-booking.php" target="_blank" rel="noopener nofollow">'
+            '<span class="label-en">Book NBSTC Ticket (Official) &nearr;</span>'
+            '<span class="label-bn">NBSTC অফিসিয়াল টিকিট বুকিং &nearr;</span></a>'
+            '<a class="bj-book-btn" href="nbstc-buses">'
+            '<span class="label-en">All NBSTC Routes &rsaquo;</span>'
+            '<span class="label-bn">সব NBSTC রুট &rsaquo;</span></a>'
+        )
+    if _has_wbtc and not (_has_sbstc or _has_nbstc):
+        _book_links.append(
+            '<a class="bj-book-btn" href="wbtc-buses">'
+            '<span class="label-en">All WBTC &amp; AC Bus Routes &rsaquo;</span>'
+            '<span class="label-bn">সব WBTC ও এসি রুট &rsaquo;</span></a>'
+        )
+    book_bar = (
+        f'<div class="bj-book-bar" aria-label="Official ticket booking and operator timetable">{"".join(_book_links)}</div>'
+        if _book_links else ""
+    )
+
     route_visual = render_route_visual(d_origin, d_destination, major_stops)
     route_poster = pick_place_poster(d_destination, d_origin)
     route_og_img = f"{BASE}/img/places/{route_poster}" if route_poster else None
 
-    body = hero + summary_card + reverse_section + timetable + route_visual + route_section + major_section + related_section + faq_section + about_route_section
+    body = hero + summary_card + book_bar + reverse_section + timetable + route_visual + route_section + major_section + related_section + faq_section + about_route_section
 
     schema = (
         faq_schema([(q_en, a_en) for q_en, a_en, _, _ in faqs]) + "\n" +
