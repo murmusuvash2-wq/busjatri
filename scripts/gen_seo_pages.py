@@ -1585,8 +1585,9 @@ def generate_route_page(origin, destination, buses, robots=None):
                 155,
             )
     else:
+        _svc_w = "listed service" if count == 1 else "listed services"
         description = _trim_desc(
-            f"{d_origin} to {d_destination} bus time table: {count} listed services with stops, "
+            f"{d_origin} to {d_destination} bus time table: {count} {_svc_w} with stops, "
             f"operators & ticket fare on {SITE_NAME}.",
             155,
         )

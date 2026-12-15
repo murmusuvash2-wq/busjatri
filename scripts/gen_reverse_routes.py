@@ -316,6 +316,8 @@ def main():
 """
         if "--write" in sys.argv:
             out = ROOT / "bus-time-table" / f"{slug(dd)}-to-{slug(o)}.html"
+            if out.exists() and "Route Quick Summary" in out.read_text(encoding="utf-8", errors="ignore"):
+                continue
             out.write_text(page, encoding="utf-8")
             written.add(out.name)
             if n_stops_total >= 2:
@@ -341,27 +343,59 @@ def main():
         if removed:
             print(f"reverse cleanup: removed {removed} stale pages")
 
-    if "--write" in sys.argv and added_urls:
-        sm = ROOT / "sitemap.xml"
-        s = sm.read_text(encoding="utf-8")
-        s = re.sub(r"<url><loc>" + re.escape(BASE) + r"/bus-time-table/-to-</loc>.*?</url>\n?", "", s)
-        _seen_rev = set()
+    if "--write" in sys.argv:
         _redir = set()
         if (ROOT / "_redirects").exists():
             for _ln in (ROOT / "_redirects").read_text(encoding="utf-8").splitlines():
                 _ps = _ln.strip().split()
                 if _ps and not _ps[0].startswith("#"):
                     _redir.add(BASE + _ps[0].rstrip("/").removesuffix(".html"))
+
+        sm = ROOT / "sitemap.xml"
+        s = sm.read_text(encoding="utf-8")
+        s = re.sub(r"<url><loc>" + re.escape(BASE) + r"/bus-time-table/-to-</loc>.*?</url>\n?", "", s)
+        _seen_rev = set()
         add_list = []
         for u in added_urls:
             if u in _seen_rev or u in _redir or f"<loc>{u}</loc>" in s:
                 continue
             _seen_rev.add(u)
             add_list.append(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod><priority>0.6</priority></url>\n")
-        add = "".join(add_list)
-        s = s.replace("</urlset>", add + "</urlset>")
-        sm.write_text(s, encoding="utf-8")
-        print(f"sitemap: +{len(add_list)} reverse urls")
+        if add_list:
+            s = s.replace("</urlset>", "".join(add_list) + "</urlset>")
+            sm.write_text(s, encoding="utf-8")
+            print(f"sitemap: +{len(add_list)} reverse urls")
+
+        def _is_noindex_or_redir(loc_url):
+            if loc_url.rstrip("/") in _redir:
+                return True
+            if not loc_url.startswith(BASE + "/"):
+                return False
+            rel = loc_url[len(BASE) + 1:]
+            fp = ROOT / (rel + "index.html" if rel.endswith("/") or not rel else rel + ".html")
+            if not fp.exists():
+                return True
+            if 'content="noindex' in fp.read_text(encoding="utf-8", errors="ignore")[:2500].lower():
+                return True
+            return False
+
+        _url_block_re = re.compile(r"\s*<url>\s*<loc>([^<]+)</loc>.*?</url>", re.S)
+        for sm_name in ("sitemap.xml", "sitemap-city.xml", "sitemap-popular.xml"):
+            smp = ROOT / sm_name
+            if not smp.exists():
+                continue
+            sm_txt = smp.read_text(encoding="utf-8")
+            pruned = [0]
+            def _keep_url(m):
+                if _is_noindex_or_redir(m.group(1)):
+                    pruned[0] += 1
+                    return ""
+                return m.group(0)
+            sm_new = _url_block_re.sub(_keep_url, sm_txt)
+            sm_new = sm_new.replace("><url>", ">\n<url>").replace("</url><", "</url>\n<")
+            if pruned[0]:
+                smp.write_text(sm_new, encoding="utf-8")
+                print(f"{sm_name}: pruned {pruned[0]} noindex/missing/redirected urls")
 
 
 if __name__ == "__main__":
