@@ -1537,28 +1537,59 @@ def generate_route_page(origin, destination, buses, robots=None):
         txt = " ".join(str(txt or "").split())
         if len(txt) <= limit:
             return txt
-        cut = txt[:limit].rsplit(" ", 1)[0].rstrip(" ,;:-")
+        cut = txt[:limit].rsplit(" ", 1)[0].rstrip(" ,;:-&")
+        words = cut.split()
+        while words and words[-1].lower().strip(".,;:-") in {
+            "&", "and", "or", "by", "from", "to", "on", "in", "at", "with", "of", "the", "a",
+        }:
+            words.pop()
+        cut = " ".join(words).rstrip(" ,;:-&")
         return (cut + ".") if cut and not cut.endswith((".", "!", "?")) else (cut or txt[:limit])
 
-    _t_base = f"{d_origin} to {d_destination} Bus Timetable"
-    if op_tag and len(f"{_t_base} — {op_tag} | {SITE_NAME}") <= 66:
-        title = f"{_t_base} — {op_tag} | {SITE_NAME}"
-    elif len(f"{_t_base} — Timings, Fare & Stops | {SITE_NAME}") <= 68:
-        title = f"{_t_base} — Timings, Fare & Stops | {SITE_NAME}"
+    _op_brand = ""
+    if "sbstc" in op_lower:
+        _op_brand = "SBSTC & Pvt"
+    elif "nbstc" in op_lower:
+        _op_brand = "NBSTC & Express"
+    elif "wbtc" in op_lower or "cstc" in op_lower:
+        _op_brand = "WBTC & Pvt"
+
+    _t_base = f"{d_origin} to {d_destination} Bus Time Table"
+    _t_first = f", {first}" if stats["first"] is not None else ""
+    _t_cnt = f"{count} Buses{_t_first}" if count > 1 else "Timings & Fare"
+    if _op_brand and count > 1 and len(f"{_t_base} ({count} {_op_brand}) | {SITE_NAME}") <= 66:
+        title = f"{_t_base} ({count} {_op_brand}) | {SITE_NAME}"
+    elif _op_brand and len(f"{_t_base} — {_op_brand} | {SITE_NAME}") <= 66:
+        title = f"{_t_base} — {_op_brand} | {SITE_NAME}"
+    elif len(f"{_t_base} ({_t_cnt}) | {SITE_NAME}") <= 66:
+        title = f"{_t_base} ({_t_cnt}) | {SITE_NAME}"
+    elif count > 1 and len(f"{_t_base} ({count} Buses) | {SITE_NAME}") <= 66:
+        title = f"{_t_base} ({count} Buses) | {SITE_NAME}"
+    elif len(f"{_t_base} — Timings & Fare | {SITE_NAME}") <= 66:
+        title = f"{_t_base} — Timings & Fare | {SITE_NAME}"
     else:
         title = f"{_t_base} | {SITE_NAME}"
 
-    op_str = f" run by {', '.join(ops[:2])}" if ops else ""
+    op_str = f" ({', '.join(ops[:2])})" if ops else ""
     if stats["first"] is not None and stats["last"] is not None:
         if count == 1:
-            description = _trim_desc(f"Check {d_origin} to {d_destination} bus timetable. 1 daily service departing {first}{op_str}. "
-                                     f"View ticket fare, stops & return buses on {SITE_NAME}.", 155)
+            description = _trim_desc(
+                f"{d_origin} to {d_destination} bus time table{op_str}: 1 daily bus at {first}. "
+                f"Check stoppages, fare & return timings on {SITE_NAME}.",
+                155,
+            )
         else:
-            description = _trim_desc(f"Check {d_origin} to {d_destination} bus timetable. {count} daily buses{op_str} "
-                                     f"(first {first}, last {last}). View ticket fare, stops & return buses on {SITE_NAME}.", 155)
+            description = _trim_desc(
+                f"{d_origin} to {d_destination} bus time table{op_str}: {count} daily buses, "
+                f"first {first}, last {last}. Check stops, fare & return timings.",
+                155,
+            )
     else:
-        description = _trim_desc(f"Check {d_origin} to {d_destination} bus timetable. Complete list of daily bus timings, "
-                                 f"stoppages, operators & ticket fare on {SITE_NAME}.", 155)
+        description = _trim_desc(
+            f"{d_origin} to {d_destination} bus time table: {count} listed services with stops, "
+            f"operators & ticket fare on {SITE_NAME}.",
+            155,
+        )
     canonical = f"{BASE}/bus-time-table/{_clean_url(filename)}"
     major_stops = stoppage_summary(buses)
 
@@ -1735,7 +1766,7 @@ def generate_route_page(origin, destination, buses, robots=None):
     related_section = ""
     if related:
         links = "".join(
-            f'<a class="rel-chip" href="{slug(o)}-to-{slug(t)}.html"><span class="label-en">{esc(o)} → {esc(t)}</span><span class="label-bn">{esc(bn_place(o))} → {esc(bn_place(t))}</span></a>'
+            f'<a class="rel-chip" href="{slug(o)}-to-{slug(t)}"><span class="label-en">{esc(o)} → {esc(t)}</span><span class="label-bn">{esc(bn_place(o))} → {esc(bn_place(t))}</span></a>'
             for o, t in related
         )
         related_section = f"""<section class="seo-section">
@@ -1747,7 +1778,7 @@ def generate_route_page(origin, destination, buses, robots=None):
     if (destination, origin) in route_meta:
         rev_count = len(route_meta[(destination, origin)])
         rev_bus_word = "bus" if rev_count == 1 else "buses"
-        rev_file = f"{slug(destination)}-to-{slug(origin)}.html"
+        rev_file = f"{slug(destination)}-to-{slug(origin)}"
         reverse_section = f"""<section class="seo-section rev-hero-card">
   <div class="rev-card-inner">
     <div class="rev-card-text">
@@ -1800,7 +1831,7 @@ def generate_route_page(origin, destination, buses, robots=None):
 
     schema = (
         faq_schema([(q_en, a_en) for q_en, a_en, _, _ in faqs]) + "\n" +
-        breadcrumb_schema([("Home", "/"), ("Bus Timetable", "/bus-time-table/"), (f"{d_origin} to {d_destination}", f"/bus-time-table/{filename}")]) + "\n" +
+        breadcrumb_schema([("Home", "/"), ("Bus Timetable", "/bus-time-table/"), (f"{d_origin} to {d_destination}", f"/bus-time-table/{_clean_url(filename)}")]) + "\n" +
         webpage_schema(title, description, canonical, is_route=True)
     )
     return filename, shell(title, description, canonical, body, schema, robots=robots, og_img=route_og_img)
@@ -1842,7 +1873,7 @@ def generate_place_page(place, buses):
             continue
 
         href = (
-            f"{slug(place)}-to-{slug(destination)}.html"
+            f"{slug(place)}-to-{slug(destination)}"
         )
 
         route_links.append(
@@ -1879,7 +1910,7 @@ def generate_place_page(place, buses):
         r_key = (place, destination)
         lbl = f'<span class="label-en">{esc(destination)} ({number})</span><span class="label-bn">{esc(bn_place(destination))} ({bn_num(number)})</span>'
         if r_key in route_meta:
-            rf = f"{slug(place)}-to-{slug(destination)}.html"
+            rf = f"{slug(place)}-to-{slug(destination)}"
             rel_attr = ' rel="nofollow"' if number <= 1 else ''
             dest_spans.append(f'<a href="{rf}"{rel_attr} style="color:var(--amber-ink,#6b4610);text-decoration:underline;text-underline-offset:2px">{lbl}</a>')
         else:
@@ -1960,7 +1991,7 @@ def generate_place_page(place, buses):
         ("Bus Timetable", "/bus-time-table/"),
         (
             f"Buses from {place}",
-            f"/bus-time-table/{filename}",
+            f"/bus-time-table/{_clean_url(filename)}",
         ),
     ])
 
@@ -2135,14 +2166,14 @@ def generate_via_page(origin, destination, via_stop, buses):
     for q, a in faqs:
         faq_html += '<details style="border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin-bottom:10px"><summary style="cursor:pointer;font-weight:600">' + esc(q) + '</summary><p style="margin:8px 0 0;color:var(--ink-dim);font-size:14px">' + esc(a) + '</p></details>'
     faq_html += faq_html_inner
-    related_links = '<a href="' + slug(origin) + '-to-' + slug(destination) + '.html" style="display:block;padding:12px 14px;border-bottom:1px solid var(--border);text-decoration:none"><span class="label-en">Direct ' + esc(origin) + ' to ' + esc(destination) + ' route</span><span class="label-bn">' + esc(bn_orig) + ' থেকে ' + esc(bn_dest) + ' সরাসরি রুট</span> <span style="float:right;color:var(--ink-dim);font-size:13px"><span class="label-en">' + str(ntot) + ' buses</span><span class="label-bn">' + bn_num(ntot) + 'টি বাস</span></span></a>'
+    related_links = '<a href="' + slug(origin) + '-to-' + slug(destination) + '" style="display:block;padding:12px 14px;border-bottom:1px solid var(--border);text-decoration:none"><span class="label-en">Direct ' + esc(origin) + ' to ' + esc(destination) + ' route</span><span class="label-bn">' + esc(bn_orig) + ' থেকে ' + esc(bn_dest) + ' সরাসরি রুট</span> <span style="float:right;color:var(--ink-dim);font-size:13px"><span class="label-en">' + str(ntot) + ' buses</span><span class="label-bn">' + bn_num(ntot) + 'টি বাস</span></span></a>'
     if (origin, via_stop) in route_meta:
-        related_links += '<a href="' + slug(origin) + '-to-' + slug(via_stop) + '.html" style="display:block;padding:12px 14px;border-bottom:1px solid var(--border);text-decoration:none"><span class="label-en">' + esc(origin) + ' to ' + esc(via_stop) + '</span><span class="label-bn">' + esc(bn_orig) + ' থেকে ' + esc(via_bn) + '</span> <span style="float:right;color:var(--ink-dim);font-size:13px"><span class="label-en">' + str(len(route_meta[(origin, via_stop)])) + ' buses</span><span class="label-bn">' + bn_num(len(route_meta[(origin, via_stop)])) + 'টি বাস</span></span></a>'
+        related_links += '<a href="' + slug(origin) + '-to-' + slug(via_stop) + '" style="display:block;padding:12px 14px;border-bottom:1px solid var(--border);text-decoration:none"><span class="label-en">' + esc(origin) + ' to ' + esc(via_stop) + '</span><span class="label-bn">' + esc(bn_orig) + ' থেকে ' + esc(via_bn) + '</span> <span style="float:right;color:var(--ink-dim);font-size:13px"><span class="label-en">' + str(len(route_meta[(origin, via_stop)])) + ' buses</span><span class="label-bn">' + bn_num(len(route_meta[(origin, via_stop)])) + 'টি বাস</span></span></a>'
     if (via_stop, destination) in route_meta:
-        related_links += '<a href="' + slug(via_stop) + '-to-' + slug(destination) + '.html" style="display:block;padding:12px 14px;border-bottom:1px solid var(--border);text-decoration:none"><span class="label-en">' + esc(via_stop) + ' to ' + esc(destination) + '</span><span class="label-bn">' + esc(via_bn) + ' থেকে ' + esc(bn_dest) + '</span> <span style="float:right;color:var(--ink-dim);font-size:13px"><span class="label-en">' + str(len(route_meta[(via_stop, destination)])) + ' buses</span><span class="label-bn">' + bn_num(len(route_meta[(via_stop, destination)])) + 'টি বাস</span></span></a>'
+        related_links += '<a href="' + slug(via_stop) + '-to-' + slug(destination) + '" style="display:block;padding:12px 14px;border-bottom:1px solid var(--border);text-decoration:none"><span class="label-en">' + esc(via_stop) + ' to ' + esc(destination) + '</span><span class="label-bn">' + esc(via_bn) + ' থেকে ' + esc(bn_dest) + '</span> <span style="float:right;color:var(--ink-dim);font-size:13px"><span class="label-en">' + str(len(route_meta[(via_stop, destination)])) + ' buses</span><span class="label-bn">' + bn_num(len(route_meta[(via_stop, destination)])) + 'টি বাস</span></span></a>'
     for c2 in VIA.get((origin, destination), []):
         if c2 != via_stop and (origin, destination, c2) in VALID_VIA:
-            related_links += '<a href="' + slug(origin) + '-to-' + slug(destination) + '-via-' + slug(c2) + '.html" style="display:block;padding:12px 14px;border-bottom:1px solid var(--border);text-decoration:none"><span class="label-en">via ' + esc(c2) + '</span><span class="label-bn">' + esc(bn_place(c2)) + ' হয়ে</span></a>'
+            related_links += '<a href="' + slug(origin) + '-to-' + slug(destination) + '-via-' + slug(c2) + '" style="display:block;padding:12px 14px;border-bottom:1px solid var(--border);text-decoration:none"><span class="label-en">via ' + esc(c2) + '</span><span class="label-bn">' + esc(bn_place(c2)) + ' হয়ে</span></a>'
     body = '<section style="max-width:760px;margin:0 auto;padding:28px 16px 40px">'
     body += '<div style="font-size:13px;color:var(--ink-dim);margin-bottom:8px"><a href="../" style="color:var(--amber);text-decoration:none"><span class="label-en">Home</span><span class="label-bn">হোম</span></a> / <a href="./" style="color:var(--amber);text-decoration:none"><span class="label-en">Bus Timetable</span><span class="label-bn">বাস সময়সূচী</span></a> / <span class="label-en">' + esc(origin) + ' to ' + esc(destination) + ' via ' + esc(via_stop) + '</span><span class="label-bn">' + esc(bn_orig) + ' থেকে ' + esc(bn_dest) + ' (' + esc(via_bn) + ' হয়ে)</span></div>'
     body += '<h1 style="font-size:1.8rem;margin:0 0 6px"><span class="label-en">' + esc(origin) + ' to ' + esc(destination) + ' via ' + esc(via_stop) + ' Bus Time Table</span><span class="label-bn">' + esc(bn_orig) + ' থেকে ' + esc(bn_dest) + ' (' + esc(via_bn) + ' হয়ে) বাসের সময়সূচী</span></h1>'
@@ -2165,7 +2196,7 @@ def generate_via_page(origin, destination, via_stop, buses):
     body += '<h2 style="font-size:1.35rem;margin:36px 0 12px"><span class="label-en">FAQ</span><span class="label-bn">সাধারণ প্রশ্ন (FAQ)</span></h2>' + faq_html
     body += '<h2 style="font-size:1.35rem;margin:36px 0 12px"><span class="label-en">Related Routes</span><span class="label-bn">সম্পর্কিত রুট</span></h2><div style="background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden">' + related_links + '</div>'
     body += '</section>'
-    schema = faq_schema(faqs) + chr(10) + breadcrumb_schema([('Home', '/'), ('Bus Timetable', '/bus-time-table/'), (origin + ' to ' + destination + ' via ' + via_stop, '/bus-time-table/' + filename)])
+    schema = faq_schema(faqs) + chr(10) + breadcrumb_schema([('Home', '/'), ('Bus Timetable', '/bus-time-table/'), (origin + ' to ' + destination + ' via ' + via_stop, '/bus-time-table/' + _clean_url(filename))])
     return filename, shell(title, description, canonical, body, schema, robots="noindex, follow" if n <= 2 else None)
     return None
 
@@ -2300,7 +2331,7 @@ _popular = sorted(
 )[:16]
 
 _popular_html = "\n".join(
-    f'<a class="place-card" style="--i:{i}" href="buses-from-{slug(p)}.html">'
+    f'<a class="place-card" style="--i:{i}" href="buses-from-{slug(p)}">'
     f'<div class="pc-top"><span class="pc-count">{len(rs)}</span></div>'
     f'<div class="pc-name">{esc(p)}</div>'
     f'<div class="pc-meta">{sum(len(route_meta[(o, t)]) for o, t in rs)} buses daily '
@@ -2337,7 +2368,7 @@ for letter in _az_letters:
         # Link the place only when it will actually have a page - a hub link to a
         # 404 is worse than the plain accordion row it replaces.
         _name_html = (
-            f'<a class="pr-name" href="buses-from-{slug(p)}.html" onclick="event.stopPropagation()">{esc(p)}</a>'
+            f'<a class="pr-name" href="buses-from-{slug(p)}" onclick="event.stopPropagation()">{esc(p)}</a>'
             if len(place_buses.get(p, [])) >= PLACE_PAGE_MIN_BUSES
             else f'<span class="pr-name">{esc(p)}</span>'
         )
@@ -2768,12 +2799,10 @@ with open(
 ) as f:
     f.write(
         shell(
-            "West Bengal Bus Time Table \u2013 All Routes | BusJatri",
+            f"West Bengal Bus Time Table \u2014 SBSTC, NBSTC & WBTC | {SITE_NAME}",
             (
-                "Complete West Bengal bus time table: "
-                f"{_total_routes} routes from {_total_places} places. "
-                "Find SBSTC, WBTC, NBSTC and private bus timings with departure "
-                "times, operators and stoppages."
+                f"West Bengal bus time table: {_total_buses:,}+ daily buses across {_total_routes:,} routes "
+                "(SBSTC, NBSTC, WBTC & Private). Check first-last timings, stops & near-me buses."
             ),
             f"{BASE}/bus-time-table/",
             _index_body,

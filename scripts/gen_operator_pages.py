@@ -56,7 +56,13 @@ def _trim_desc(txt, limit=155):
     txt = " ".join(str(txt or "").split())
     if len(txt) <= limit:
         return txt
-    cut = txt[:limit].rsplit(" ", 1)[0].rstrip(" ,;:-")
+    cut = txt[:limit].rsplit(" ", 1)[0].rstrip(" ,;:-&")
+    words = cut.split()
+    while words and words[-1].lower().strip(".,;:-") in {
+        "&", "and", "or", "by", "from", "to", "on", "in", "at", "with", "of", "the", "a",
+    }:
+        words.pop()
+    cut = " ".join(words).rstrip(" ,;:-&")
     return (cut + ".") if cut and not cut.endswith((".", "!", "?")) else (cut or txt[:limit])
 
 
@@ -115,10 +121,10 @@ OPERATORS = [
         label_bn="বাস সময়সূচি ও ডিপো রুট",
         name="SBSTC",
         bn_short="এসবিএসটিসি",
-        title="SBSTC Bus Time Table, Depot List & Volvo AC Schedules",
+        title="SBSTC Bus Time Table, Online Booking & Depot Schedules",
         h1_sub_en="South Bengal govt Express & Volvo AC — Kolkata, Digha, Durgapur & Bankura",
         h1_sub_bn="দক্ষিণবঙ্গ সরকারি ও ভলভো এসি বাস — কলকাতা, দীঘা, দুর্গাপুর ও বাঁকুড়া",
-        desc="SBSTC bus time table across West Bengal: 597+ South Bengal govt & Volvo AC buses from Esplanade, Karunamoyee, Durgapur, Burdwan, Asansol, Bankura & Digha.",
+        desc="SBSTC (South Bengal State Transport Corporation) bus time table: 650+ govt & Volvo AC routes, first-last timings, depots & official sbstconline booking.",
         ex_from="Kolkata",
         ex_to="Digha",
         pred=is_sbstc,
@@ -160,10 +166,10 @@ OPERATORS = [
         label_bn="বাস সময়সূচি ও রকেট রুট",
         name="NBSTC",
         bn_short="এনবিএসটিসি",
-        title="NBSTC Bus Time Table, Rocket Coaches & Siliguri Routes",
+        title="NBSTC Bus Time Table, Rocket Bus & Online Booking",
         h1_sub_en="North Bengal govt & Rocket coaches — Siliguri, Cooch Behar & Malda",
         h1_sub_bn="উত্তরবঙ্গ সরকারি ও রকেট বাস — শিলিগুড়ি, কোচবিহার ও মালদা",
-        desc="NBSTC bus time table across North Bengal: 493+ schedules across Siliguri, Cooch Behar, Malda, Alipurduar, Balurghat & Kolkata Rocket services on BusJatri.",
+        desc="NBSTC bus time table & Rocket coach schedules: 490+ North Bengal govt buses across Siliguri, Cooch Behar, Alipurduar, Malda & Kolkata + nbstc.in booking.",
         ex_from="Cooch Behar",
         ex_to="Siliguri",
         pred=is_nbstc,

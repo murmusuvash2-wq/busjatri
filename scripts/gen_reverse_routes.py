@@ -172,7 +172,7 @@ def main():
                     seen.add(n)
                     k = slug(n)
                     if (via_dir / (k + ".html")).exists():
-                        chips.append(f'<a class="via-chip" href="../via/{k}.html">{esc(n)}</a>')
+                        chips.append(f'<a class="via-chip" href="../via/{k}">{esc(n)}</a>')
                     else:
                         chips.append(f'<span class="via-chip">{esc(n)}</span>')
         chip_html = "".join(chips[:12])
@@ -183,7 +183,7 @@ def main():
 
         board = ""
         for m, dep, arr, b in rows:
-            href = f"./{slug(o)}-to-{slug(dd)}.html"
+            href = f"./{slug(o)}-to-{slug(dd)}"
             op = esc(b.get("bus_name") or "Bus")
             if b.get("operator") and (b.get("operator") or "").strip() not in {"", "—"} and (b.get("bus_name") or "").lower() != (b.get("operator") or "").lower():
                 op += " · " + esc(b.get("operator"))
@@ -199,19 +199,48 @@ def main():
                 "</a>"
             )
 
-        title = f"{dd} to {o} Bus Time Table | BusJatri"
-        desc = (f"{dd} to {o} bus time table — {n_stops_total} return services, first {first_t}, last {last_t}. "
-                f"Timings and stoppages on BusJatri.")
+        _rev_cand = f"{dd} to {o} Bus Time Table ({n_stops_total} Return Buses) | BusJatri"
+        _rev_short = f"{dd} to {o} Bus Time Table ({n_stops_total} Buses) | BusJatri"
+        if n_stops_total > 1 and len(_rev_cand) <= 66:
+            title = _rev_cand
+        elif n_stops_total > 1 and len(_rev_short) <= 66:
+            title = _rev_short
+        elif len(f"{dd} to {o} Return Bus Time Table | BusJatri") <= 66:
+            title = f"{dd} to {o} Return Bus Time Table | BusJatri"
+        else:
+            title = f"{dd} to {o} Return Bus Timings | BusJatri"
+        _bus_word = "return bus" if n_stops_total == 1 else "return buses"
+        _raw_desc = (
+            f"{dd} to {o} bus time table: {n_stops_total} {_bus_word}, "
+            f"first {first_t}, last {last_t}. View stoppages, timings & main service on BusJatri."
+        )
+        if len(_raw_desc) <= 155:
+            desc = _raw_desc
+        else:
+            desc = _raw_desc[:155].rsplit(" ", 1)[0].rstrip(" ,;:-&") + "."
         faq = [
             (f"What is the first bus from {dd} to {o}?", f"The first listed service departs {dd} at {first_t}."),
             (f"What is the last bus from {dd} to {o}?", f"The last listed service departs {dd} at {last_t}."),
             (f"How many buses run from {dd} to {o}?", f"{n_stops_total} return services are listed on this route."),
             (f"Which places does the {dd} to {o} bus pass through?", "The main stoppages are listed above."),
         ]
-        ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage",
-                         "mainEntity": [{"@type": "Question", "name": q,
-                                         "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
-                        ensure_ascii=False)
+        rev_canonical = f"{BASE}/bus-time-table/{slug(dd)}-to-{slug(o)}"
+        ld = json.dumps([
+            {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq],
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{BASE}/"},
+                    {"@type": "ListItem", "position": 2, "name": "Bus Timetable", "item": f"{BASE}/bus-time-table/"},
+                    {"@type": "ListItem", "position": 3, "name": f"{dd} to {o}", "item": rev_canonical},
+                ],
+            },
+        ], ensure_ascii=False)
         items = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq)
         faq_visible = f'<div class="bj-faq"><h2>FAQs — {esc(dd)} to {esc(o)}</h2>{items}</div>'
 
@@ -275,7 +304,7 @@ def main():
   <div class="chip-row">{chip_html}</div>
 </section>
 <section class="seo-section">
-  <a class="rel-chip" href="{slug(o)}-to-{slug(dd)}.html">↩ {esc(o)} → {esc(dd)} (main service)</a>
+  <a class="rel-chip" href="{slug(o)}-to-{slug(dd)}">↩ {esc(o)} → {esc(dd)} (main service)</a>
 </section>
 {about_rev}
 {faq_visible}
