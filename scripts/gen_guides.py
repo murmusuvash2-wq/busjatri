@@ -755,7 +755,7 @@ GUIDES = [
             ("../bus-time-table/barasat-to-digha", "Barasat → Digha", "বারাসাত → দীঘা"),
             ("../bus-time-table/barasat-to-berhampore", "Barasat → Berhampore", "বারাসাত → বহরমপুর"),
             ("../bus-time-table/barasat-to-midnapore", "Barasat → Midnapore", "বারাসাত → মেদিনীপুর"),
-            ("../bus-time-table/amta-to-barasat", "Amta → Barasat", "আমতা → বারাসাত"),
+            ("../bus-time-table/barasat-to-amta", "Barasat → Amta", "বারাসাত → আমতা"),
         ],
         "sections": [
             (
@@ -884,7 +884,7 @@ GUIDES = [
             ("../bus-time-table/buses-from-new-town", "All Buses from New Town", "নিউটাউন থেকে সব বাস"),
             ("../bus-time-table/new-town-to-howrah", "New Town → Howrah", "নিউটাউন → হাওড়া"),
             ("../bus-time-table/airport-gate-1-to-bbd-bag", "Airport Gate 1 → BBD Bag", "এয়ারপোর্ট ১ নং গেট → বিবাদী বাগ"),
-            ("../bus-time-table/airport-domestic-terminus-to-garia-bus-stand", "Airport → Garia", "এয়ারপোর্ট → গড়িয়া"),
+            ("../bus-time-table/airport-gate-1-to-garia-bus-stand", "Airport Gate 1 → Garia", "এয়ারপোর্ট ১ নং গেট → গড়িয়া"),
         ],
         "sections": [
             (

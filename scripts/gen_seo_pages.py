@@ -2325,14 +2325,28 @@ _total_routes = len(route_meta)
 _total_buses = len(BUSES)
 
 
-# Popular: top 16 by total buses
-_popular = sorted(
-    by_origin.items(),
-    key=lambda kv: -sum(len(route_meta[(o, t)]) for o, t in kv[1]),
-)[:16]
+# Popular: top 16 by total buses (only linking places that actually have a hub or via/ page)
+def _popular_href(p):
+    sp = slug(p)
+    if len(place_buses.get(p, [])) >= PLACE_PAGE_MIN_BUSES:
+        return f"buses-from-{sp}"
+    if os.path.exists(os.path.join(OUT, f"buses-from-{sp}.html")):
+        return f"buses-from-{sp}"
+    if os.path.exists(os.path.join("via", f"{sp}.html")):
+        return f"../via/{sp}"
+    return None
+
+
+_popular = [
+    kv for kv in sorted(
+        by_origin.items(),
+        key=lambda kv: -sum(len(route_meta[(o, t)]) for o, t in kv[1]),
+    )
+    if _popular_href(kv[0])
+][:16]
 
 _popular_html = "\n".join(
-    f'<a class="place-card" style="--i:{i}" href="buses-from-{slug(p)}">'
+    f'<a class="place-card" style="--i:{i}" href="{_popular_href(p)}">'
     f'<div class="pc-top"><span class="pc-count">{len(rs)}</span></div>'
     f'<div class="pc-name">{esc(p)}</div>'
     f'<div class="pc-meta">{sum(len(route_meta[(o, t)]) for o, t in rs)} buses daily '
