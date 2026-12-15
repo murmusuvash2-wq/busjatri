@@ -937,8 +937,7 @@ def render_shell(title, desc, canonical, body_html, schema_json, og_img=None):
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="stylesheet" href="../css/seo.css">
-<link rel="stylesheet" href="../css/extras.css">
+<link rel="stylesheet" href="../css/seo.bundle.css">
 {HEAD_DARK}{GA4}<style>
 .g-wrap{{max-width:820px;margin:0 auto;padding:18px 18px 52px}}
 .g-crumb{{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:13px;font-weight:500;line-height:1.4;color:var(--ink-dim,#5e5645);margin:0 0 14px}}
@@ -994,9 +993,7 @@ def render_shell(title, desc, canonical, body_html, schema_json, og_img=None):
 {body_html}
 </main>
 {ftr}
-<script defer src="../js/lang.js"></script>
-<script defer src="../js/hdr.js"></script>
-<script defer src="/js/cookie-consent.js"></script>
+<script defer src="../js/seo.bundle.js"></script>
 </body>
 </html>
 """

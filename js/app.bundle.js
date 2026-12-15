@@ -402,7 +402,10 @@ return res.json();
 }).then(function (full) {
 DATA = full;
 BUSES = {};
-DATA.buses.forEach(b => BUSES[b.id] = b);
+DATA.buses.forEach(function (b) {
+if (!b.total_stoppages && b.sx) b.total_stoppages = b.sx.length;
+BUSES[b.id] = b;
+});
 ROUTES = DATA.routes || {};
 STOPS = DATA.stops || {};
 if (DATA.sn && DATA.sn.length) SN = DATA.sn;

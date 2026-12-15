@@ -19,6 +19,11 @@ CSS_FILES = [
     "ux-fixes.css",
 ]
 
+SEO_CSS_FILES = [
+    "seo.css",
+    "extras.css",
+]
+
 JS_FILES = [
     "lang.js",
     "time-overrides.js",
@@ -32,6 +37,13 @@ JS_FILES = [
     "alt-route.js",
     "pwa-install.js",
     "hdr.js",
+    "cookie-consent.js",
+]
+
+SEO_JS_FILES = [
+    "lang.js",
+    "hdr.js",
+    "route-slider.js",
     "cookie-consent.js",
 ]
 
@@ -245,28 +257,42 @@ def _write_if_changed(path, text):
     return True
 
 
-def main():
+def _build_pair(css_files, css_out_name, js_files, js_out_name):
     css_parts = []
-    for name in CSS_FILES:
+    for name in css_files:
         p = os.path.join(ROOT, "css", name)
         with open(p, encoding="utf-8") as fh:
             css_parts.append(minify_css(fh.read()))
-    css_bundle_path = os.path.join(ROOT, "css", "app.bundle.css")
+    css_bundle_path = os.path.join(ROOT, "css", css_out_name)
     css_changed = _write_if_changed(css_bundle_path, "\n".join(css_parts) + "\n")
 
     js_parts = []
-    for name in JS_FILES:
+    for name in js_files:
         p = os.path.join(ROOT, "js", name)
         with open(p, encoding="utf-8") as fh:
             js_parts.append(minify_js(fh.read()))
-    js_bundle_path = os.path.join(ROOT, "js", "app.bundle.js")
+    js_bundle_path = os.path.join(ROOT, "js", js_out_name)
     js_changed = _write_if_changed(js_bundle_path, ";\n".join(js_parts) + "\n")
+    return css_bundle_path, css_changed, js_bundle_path, js_changed
+
+
+def main():
+    css_bundle_path, css_changed, js_bundle_path, js_changed = _build_pair(
+        CSS_FILES, "app.bundle.css", JS_FILES, "app.bundle.js"
+    )
+    seo_css_path, seo_css_changed, seo_js_path, seo_js_changed = _build_pair(
+        SEO_CSS_FILES, "seo.bundle.css", SEO_JS_FILES, "seo.bundle.js"
+    )
 
     print(
         f"build_bundles: css={'updated' if css_changed else 'ok'} "
         f"({os.path.getsize(css_bundle_path)/1024:.1f} KB), "
         f"js={'updated' if js_changed else 'ok'} "
-        f"({os.path.getsize(js_bundle_path)/1024:.1f} KB)"
+        f"({os.path.getsize(js_bundle_path)/1024:.1f} KB), "
+        f"seo_css={'updated' if seo_css_changed else 'ok'} "
+        f"({os.path.getsize(seo_css_path)/1024:.1f} KB), "
+        f"seo_js={'updated' if seo_js_changed else 'ok'} "
+        f"({os.path.getsize(seo_js_path)/1024:.1f} KB)"
     )
 
 

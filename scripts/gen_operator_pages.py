@@ -792,8 +792,7 @@ def build_page(op, stems):
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="stylesheet" href="../css/seo.css">
-<link rel="stylesheet" href="../css/extras.css">
+<link rel="stylesheet" href="../css/seo.bundle.css">
 {SHARED_CSS}
 {schema_ld}
 </head>
@@ -821,9 +820,7 @@ def build_page(op, stems):
 {faq_section}
 </main>
 {ftr}
-<script defer src="../js/lang.js"></script>
-<script defer src="../js/hdr.js"></script>
-<script defer src="/js/cookie-consent.js"></script>
+<script defer src="../js/seo.bundle.js"></script>
 </body>
 </html>
 """

@@ -45,7 +45,7 @@ def t2m(t):
         h = 0
     return (h % 24) * 60 + mi
 
-search_fields = ("id", "bus_name", "reg_no", "operator", "bus_type", "origin", "destination", "departure_time", "arrival_time", "is_estimated_arrival", "fare", "total_stoppages")
+search_fields = ("id", "bus_name", "reg_no", "operator", "bus_type", "origin", "destination", "departure_time", "arrival_time", "is_estimated_arrival", "fare")
 search_buses = []
 for bus in source["buses"]:
     b = {}
@@ -66,12 +66,18 @@ for bus in source["buses"]:
             b["ux"] = ux
         if any(dx):
             b["dx"] = dx
+    elif bus.get("total_stoppages"):
+        b["total_stoppages"] = bus["total_stoppages"]
     search_buses.append(b)
 
 stops = {}
 for key, s in (source.get("stops") or {}).items():
     ck = tidy(key)
-    stops[ck] = {"name": ck, "nearest_station": s.get("nearest_station")}
+    st = {"name": ck}
+    nst = s.get("nearest_station")
+    if nst:
+        st["nearest_station"] = nst
+    stops[ck] = st
 
 _B = source["buses"]
 _ROUTES = {((x.get("origin") or "").strip(), (x.get("destination") or "").strip())

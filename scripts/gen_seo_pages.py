@@ -1104,10 +1104,60 @@ def render_route_visual(d_origin, d_destination, major_stops=None):
     )
 
 
+_SVG_BLOCK_RE = re.compile(r"<svg\b([^>]*)>(.*?)</svg>", re.S)
+_SVG_VB_RE = re.compile(r'\bviewBox="([^"]+)"')
+
+
+def dedupe_repeated_svgs(html, min_count=3):
+    """Collapse repeated identical inline SVG icons into one hidden <symbol> sprite."""
+    if not html or 'id="bj-svg-sprite"' in html:
+        return html
+    matches = []
+    counts = {}
+    for m in _SVG_BLOCK_RE.finditer(html):
+        attrs, inner = m.group(1), m.group(2).strip()
+        vb_m = _SVG_VB_RE.search(attrs)
+        if not vb_m or not inner or len(inner) < 20 or " id=" in attrs:
+            continue
+        if any(t in inner for t in ("<use", "<defs", "<linearGradient", "<radialGradient", "<clipPath", "<style", "<animate", " id=")):
+            continue
+        key = (vb_m.group(1), inner)
+        counts[key] = counts.get(key, 0) + 1
+        matches.append((m.start(), m.end(), attrs, key))
+    hot = {}
+    for k, c in counts.items():
+        if c >= min_count and (c - 1) * (len(k[1]) - 22) > 40:
+            hot[k] = len(hot) + 1
+    if not hot:
+        return html
+    out = []
+    last = 0
+    for start, end, attrs, key in matches:
+        idx = hot.get(key)
+        if not idx:
+            continue
+        out.append(html[last:start])
+        out.append(f'<svg{attrs}><use href="#bj-ic{idx}"/></svg>')
+        last = end
+    out.append(html[last:])
+    symbols = "".join(
+        f'<symbol id="bj-ic{idx}" viewBox="{vb}">{inner}</symbol>'
+        for (vb, inner), idx in hot.items()
+    )
+    sprite = f'<svg id="bj-svg-sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>{symbols}</defs></svg>'
+    res = "".join(out)
+    m_body = re.search(r"<body\b[^>]*>", res)
+    if m_body:
+        pos = m_body.end()
+        return res[:pos] + "\n" + sprite + res[pos:]
+    idx = res.find("</body>")
+    return (res[:idx] + sprite + "\n" + res[idx:]) if idx != -1 else (res + sprite)
+
+
 def shell(title, description, canonical, body, schema="", robots=None, og_img=None):
     robots_tag = f'\n<meta name="robots" content="{esc(robots)}">' if robots else ""
     og_image_url = og_img or f"{BASE}/og-image.png"
-    return f"""<!DOCTYPE html>
+    html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -1128,8 +1178,7 @@ def shell(title, description, canonical, body, schema="", robots=None, og_img=No
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="stylesheet" href="../css/seo.css?v=rt20260920">
-<link rel="stylesheet" href="../css/extras.css">
+<link rel="stylesheet" href="../css/seo.bundle.css">
 {schema}
 </head>
 <body>
@@ -1138,11 +1187,10 @@ def shell(title, description, canonical, body, schema="", robots=None, og_img=No
 {body}
 </main>
 {footer_html("../")}
-<script defer src="../js/lang.js?v=lang20261005c"></script>
-<script defer src="../js/hdr.js?v=hdrunify20261002"></script>
-<script defer src="../js/route-slider.js"></script>
+<script defer src="../js/seo.bundle.js"></script>
 </body>
 </html>"""
+    return dedupe_repeated_svgs(html)
 
 
 def jsonld(payload):
