@@ -1,2049 +1,3373 @@
 {
-  "100% of the actual fare": {},
-  "2 No Rail Gate": {},
-  "58 Gate": {},
-  "Aantpur": {},
-  "Achipur": {},
-  "Agardanga": {},
-  "Agarpara Station": {},
-  "Ahiritola": {},
-  "Airport": {
-    "lat": 22.6547,
-    "lon": 88.4467
-  },
-  "Airport Domestic Terminus": {},
-  "Airport Gate 1": {
-    "lat": 22.647,
-    "lon": 88.441
-  },
-  "Airport Gate 3": {},
-  "Airport Gate No. 1": {},
-  "Airport Terminal": {},
-  "Ajodhya Hills": {
-    "lat": 23.19,
-    "lon": 86.13
-  },
-  "Akra Bazar": {},
-  "Akra Fatak": {},
-  "Akra Rabindra Nagar": {},
-  "Alampur": {},
-  "Aliah University": {},
-  "Alipore Zoo": {
-    "lat": 22.536,
-    "lon": 88.332
-  },
-  "Alipurduar": {
-    "lat": 26.4919,
-    "lon": 89.5271
-  },
-  "Alisha": {},
-  "Ambika Nagar": {
-    "lat": 22.515408,
-    "lon": 88.36407
-  },
-  "Amity University": {},
-  "Amlai": {},
-  "Amlashuli": {},
-  "Amlasuli": {},
-  "Amta": {
-    "district": "Howrah",
-    "lat": 22.58344,
-    "lon": 88.01039
-  },
-  "Amtala": {},
-  "Anandapur": {
-    "district": "Alipurduar",
-    "lat": 26.36892,
-    "lon": 89.85923
-  },
-  "Andul Station": {},
-  "Antpur": {},
-  "Aquatica": {},
-  "Arambag": {
-    "lat": 22.8833,
-    "lon": 87.7833
-  },
-  "Arambagh": {
-    "district": "Purba Bardhaman",
-    "lat": 22.88333,
-    "lon": 87.78333
-  },
-  "Aranghata": {},
-  "Araria Bihar": {},
-  "Argoal": {
-    "district": "Purba Medinipur",
-    "lat": 21.96939,
-    "lon": 87.63398
-  },
-  "Ariadaha": {},
-  "Arsha": {
-    "district": "Purulia",
-    "lat": 23.32663,
-    "lon": 86.17329
-  },
-  "Asansol": {
-    "district": "Paschim Bardhaman",
-    "lat": 23.68333,
-    "lon": 86.98333
-  },
-  "Asansol A.C.": {},
-  "Aurangabad Bihar": {},
-  "Aushbali": {},
-  "Avishikta Mandirpara": {},
-  "B Garden": {},
-  "BBD Bag": {
-    "lat": 22.5697,
-    "lon": 88.3486
-  },
-  "BBD Bagh": {},
-  "BNR Hospital": {},
-  "BT College": {},
-  "Babughat": {},
-  "Babuijore": {
-    "district": "Birbhum",
-    "lat": 23.79055,
-    "lon": 87.26908
-  },
-  "Baburhat": {},
-  "Badanganj": {
-    "district": "Purba Bardhaman",
-    "lat": 22.9023,
-    "lon": 87.54214
-  },
-  "Badartala": {},
-  "Baduria": {},
-  "Bagbazar": {
-    "lat": 22.601,
-    "lon": 88.365
-  },
-  "Bagdogra": {},
-  "Baghajatin": {
-    "lat": 22.479,
-    "lon": 88.387
-  },
-  "Baghmundi": {
-    "district": "Purulia",
-    "lat": 23.18982,
-    "lon": 86.05547
-  },
-  "Bagnan": {
-    "district": "Howrah",
-    "lat": 22.46256,
-    "lon": 87.97012
-  },
-  "Bagpota": {},
-  "Baguiati": {
-    "lat": 22.613,
-    "lon": 88.431
-  },
-  "Baharagora": {
-    "lat": 22.27507,
-    "lon": 86.71826
-  },
-  "Baharampur": {
-    "district": "Murshidabad",
-    "lat": 24.10473,
-    "lon": 88.25155
-  },
-  "Baidyanathpur": {
-    "district": "Purba Medinipur",
-    "lat": 22.42526,
-    "lon": 87.97528
-  },
-  "Bainchi": {
-    "district": "Hooghly",
-    "lat": 22.8622,
-    "lon": 88.2686
-  },
-  "Baisnabghata": {},
-  "Bajitpur": {
-    "district": "Hooghly",
-    "lat": 22.88896,
-    "lon": 88.13488
-  },
-  "Bajkul": {
-    "lat": 22.024535,
-    "lon": 87.821415
-  },
-  "Bakkhali": {},
-  "Bakshi": {},
-  "Baksi": {
-    "lat": 22.527917,
-    "lon": 88.347462
-  },
-  "Bakultala": {},
-  "Balaipanda": {},
-  "Balaka Housing (EcoPark)": {},
-  "Balarampur": {
-    "district": "Purulia",
-    "lat": 23.09714,
-    "lon": 86.22292
-  },
-  "Balgona": {
-    "lat": 23.45805,
-    "lon": 87.950456
-  },
-  "Balichak": {
-    "lat": 22.358186,
-    "lon": 87.553354
-  },
-  "Ballygunge": {},
-  "Ballygunge Station": {
-    "lat": 22.529,
-    "lon": 88.365
-  },
-  "Ballyhalt": {},
-  "Ballykhal": {},
-  "Baluhati": {},
-  "Balurghat": {
-    "lat": 25.2216,
-    "lon": 88.7644
-  },
-  "Bandar": {},
-  "Bandha Ghat": {},
-  "Bandowan": {},
-  "Banduan": {},
-  "Bandwan": {
-    "district": "Purulia",
-    "lat": 22.78333,
-    "lon": 86.5
-  },
-  "Bangalore": {},
-  "Bangaon": {
-    "district": "Hooghly",
-    "lat": 23.04553,
-    "lon": 88.83084
-  },
-  "Bangla": {
-    "lat": 22.273126,
-    "lon": 88.172396
-  },
-  "Bangur Avenue": {
-    "lat": 22.616,
-    "lon": 88.406
-  },
-  "Bankra Bazar": {},
-  "Bankura": {
-    "district": "Bankura",
-    "lat": 23.23241,
-    "lon": 87.0716
-  },
-  "Bankura Bus Stand": {},
-  "Bansdroni": {
-    "lat": 22.48,
-    "lon": 88.365
-  },
-  "Banspahari": {
-    "lat": 24.42478,
-    "lon": 87.53114
-  },
-  "Bantala It Park": {},
-  "Barabazar": {
-    "district": "Purulia",
-    "lat": 23.0279,
-    "lon": 86.36069
-  },
-  "Barakar": {
-    "lat": 23.741683,
-    "lon": 86.818859
-  },
-  "Barasat": {
-    "district": "North 24 Parganas",
-    "lat": 22.72154,
-    "lon": 88.48198
-  },
-  "Barasat A.C": {},
-  "Barasat Champadali More": {},
-  "Barasat Chapadali": {},
-  "Barasat Colony": {},
-  "Barasat Kazipara Depot": {},
-  "Barasat/ Ecospace": {},
-  "Barddhaman": {},
-  "Barddhaman Alisha Bus Stand": {},
-  "Barddhaman Birhata": {},
-  "Barddhaman Nawabhat Bus Stand": {},
-  "Barddhaman Tinkonia": {},
-  "Bardhaman": {
-    "district": "Purba Bardhaman",
-    "lat": 23.25572,
-    "lon": 87.85691
-  },
-  "Bardhaman Alisha": {},
-  "Bardhaman Station": {},
-  "Bargachia": {},
-  "Bargaria": {},
-  "Barisha": {},
-  "Barrackpore": {
-    "lat": 22.761065,
-    "lon": 88.371428
-  },
-  "Barrackpore Chiria": {},
-  "Barrackpore Court": {},
-  "Barrackpore Station": {},
-  "Barrackpur": {},
-  "Barrackpur Court": {},
-  "Barshal": {},
-  "Baruipur": {
-    "district": "South 24 Parganas",
-    "lat": 22.36544,
-    "lon": 88.4325
-  },
-  "Baruipur A.C": {},
-  "Baruipur Hospital": {},
-  "Baruipur New Terminus": {},
-  "Basanti": {},
-  "Basirhat": {
-    "lat": 22.6574,
-    "lon": 88.8914
-  },
-  "Basubati Darbar Sharif": {},
-  "Batanagar": {},
-  "Begunkodor": {},
-  "Behala": {},
-  "Behala 14 No": {
-    "lat": 22.506,
-    "lon": 88.317
-  },
-  "Behala Airport": {},
-  "Behala Chowrasta": {
-    "lat": 22.498,
-    "lon": 88.311
-  },
-  "Behala Chowrastha": {},
-  "Bejra": {},
-  "Belda": {
-    "district": "Paschim Medinipur",
-    "lat": 22.08427,
-    "lon": 87.35204
-  },
-  "Beldanga": {
-    "district": "Murshidabad",
-    "lat": 23.93428,
-    "lon": 88.26018
-  },
-  "Beleghata Building": {},
-  "Belgachia": {
-    "lat": 22.601,
-    "lon": 88.385
-  },
-  "Belgachia Tram Deport": {},
-  "Belgharia": {},
-  "Belgharia Rathtala": {},
-  "Belgharia Station": {},
-  "Belghoria": {},
-  "Belpahari": {
-    "district": "Jhargram",
-    "lat": 22.63207,
-    "lon": 86.76426
-  },
-  "Belurmath": {},
-  "Belut": {
-    "lat": 23.216426,
-    "lon": 87.586585
-  },
-  "Benachity": {
-    "lat": 23.561689,
-    "lon": 87.274961
-  },
-  "Beraberi": {},
-  "Berachampa": {},
-  "Berada": {},
-  "Berhampore": {
-    "lat": 24.0988,
-    "lon": 88.268
-  },
-  "Berhampur": {},
-  "Beri Gopalpur": {},
-  "Bhagabanpur": {
-    "district": "Malda",
-    "lat": 24.78772,
-    "lon": 88.01242
-  },
-  "Bhalukbasa": {},
-  "Bhangar": {},
-  "Bhangore": {},
-  "Bhattanagar": {},
-  "Bhebia Chowrasta": {},
-  "Bhubaneswar": {
-    "lat": 26.388205,
-    "lon": 89.494466
-  },
-  "Bhutsahar": {},
-  "Bhutshahar": {},
-  "Bibarda": {
-    "lat": 22.152958,
-    "lon": 88.08753
-  },
-  "Bibirhat": {},
-  "Bichali Ghat": {},
-  "Bichalighat": {},
-  "Bidyanagar": {},
-  "Biharinath": {},
-  "Bijaygunge Bazar": {},
-  "Bikash Bhawan": {},
-  "Binpur": {
-    "district": "Jhargram",
-    "lat": 22.58132,
-    "lon": 86.92072
-  },
-  "Birati": {},
-  "Birati More": {},
-  "Birati Station": {},
-  "Birati Tantkal": {},
-  "Birlapur": {},
-  "Birshibpur": {},
-  "Birsingha": {
-    "lat": 23.19913,
-    "lon": 87.450527
-  },
-  "Bishnupur": {
-    "district": "Bankura",
-    "lat": 23.0738,
-    "lon": 87.31991
-  },
-  "Bisunupur": {},
-  "Boalghata": {},
-  "Boalia": {},
-  "Boga": {
-    "lat": 25.07756,
-    "lon": 87.68794
-  },
-  "Bokaro": {},
-  "Bolpur": {
-    "district": "Birbhum",
-    "lat": 23.66278,
-    "lon": 87.69695
-  },
-  "Bongaon": {
-    "lat": 23.0437,
-    "lon": 88.8266
-  },
-  "Bongaon 1 No Railgate Petrol Pump": {},
-  "Bonhooghly": {
-    "lat": 22.636,
-    "lon": 88.382
-  },
-  "Botanical Garden": {},
-  "Boyra": {},
-  "Brahmandiha": {},
-  "Budbud": {
-    "district": "Purba Bardhaman",
-    "lat": 23.40131,
-    "lon": 87.53895
-  },
-  "Buglidih": {},
-  "Buniadpur": {
-    "lat": 25.385,
-    "lon": 88.384
-  },
-  "Burdwan": {
-    "lat": 23.2324,
-    "lon": 87.8615
-  },
-  "Burdwan Alisha": {},
-  "Burdwan Raj College": {},
-  "Burul": {},
-  "Canal West": {},
-  "Canning": {
-    "lat": 22.3094,
-    "lon": 88.6575
-  },
-  "Chaital Ghat": {},
-  "Chaitanyapur": {
-    "lat": 22.136048,
-    "lon": 88.08323
-  },
-  "Chakla": {},
-  "Chakta": {},
-  "Chalauni": {},
-  "Champadali More": {},
-  "Chanchal": {},
-  "Chandankyari": {},
-  "Chandannagar": {
-    "lat": 22.86225,
-    "lon": 88.36796
-  },
-  "Chandipur": {
-    "district": "South 24 Parganas",
-    "lat": 22.35108,
-    "lon": 88.40054
-  },
-  "Chanditala": {
-    "district": "Howrah",
-    "lat": 22.69316,
-    "lon": 88.25786
-  },
-  "Chandrakona Road": {
-    "district": "Paschim Medinipur",
-    "lat": 22.73523,
-    "lon": 87.33643
-  },
-  "Chandrakona Road Central Bus Stand": {},
-  "Chandrakona Town": {
-    "lat": 22.729481,
-    "lon": 87.51424
-  },
-  "Chapadanga": {},
-  "Chapra": {
-    "district": "Nadia",
-    "lat": 23.52791,
-    "lon": 88.55429
-  },
-  "Chelyama": {
-    "district": "Purulia",
-    "lat": 23.61576,
-    "lon": 86.55245
-  },
-  "Chendapathar": {},
-  "Chetla": {},
-  "Chetla Park": {},
-  "Chhirudi": {},
-  "Chichra": {
-    "lat": 22.311758,
-    "lon": 86.883144
-  },
-  "China Mandir": {},
-  "Chingrighata": {
-    "lat": 22.578,
-    "lon": 88.415
-  },
-  "Chinsurah": {
-    "lat": 22.9031,
-    "lon": 88.3968
-  },
-  "Chinsurah Court": {},
-  "Chiria More": {},
-  "Chirkunda": {
-    "lat": 23.74771,
-    "lon": 86.78804
-  },
-  "Chittaranjan": {
-    "district": "Paschim Bardhaman",
-    "lat": 23.85681,
-    "lon": 86.90324
-  },
-  "Choto Finga": {},
-  "Chowrangee": {},
-  "Chuchura": {
-    "lat": 22.890191,
-    "lon": 88.3695
-  },
-  "Chunakhali": {},
-  "Chunavati": {},
-  "College More": {
-    "lat": 22.577,
-    "lon": 88.429
-  },
-  "Contai": {
-    "district": "Purba Medinipur",
-    "lat": 21.77985,
-    "lon": 87.74892
-  },
-  "Contai Central": {},
-  "Cooch Behar": {
-    "lat": 26.3239,
-    "lon": 89.4511
-  },
-  "Coochbehar": {
-    "lat": 26.3239,
-    "lon": 89.4511
-  },
-  "Coochbehar Bus Stand": {},
-  "Cossipore": {
-    "lat": 22.615,
-    "lon": 88.368
-  },
-  "Dahighat": {},
-  "Daichakuria": {},
-  "Daihata": {},
-  "Dainhat": {
-    "district": "Nadia",
-    "lat": 23.60518,
-    "lon": 88.17172
-  },
-  "Dakghar": {},
-  "Dakshinapan Shopping Complex Dhakuria": {},
-  "Dakshineswar": {
-    "district": "Howrah",
-    "lat": 22.65567,
-    "lon": 88.3672
-  },
-  "Damda": {
-    "district": "South 24 Parganas",
-    "lat": 22.34389,
-    "lon": 88.36528
-  },
-  "Danesh Shaikh Lane": {},
-  "Dankuni": {
-    "lat": 22.677422,
-    "lon": 88.291491
-  },
-  "Dankuni Housing": {},
-  "Danrikadoba": {},
-  "Danrka": {},
-  "Dantan": {
-    "district": "Paschim Medinipur",
-    "lat": 21.94658,
-    "lon": 87.27678
-  },
-  "Dantol": {},
-  "Darbhanga Bihar": {},
-  "Darjeeling": {
-    "lat": 27.041,
-    "lon": 88.2663
-  },
-  "Daroka": {},
-  "Dasghara": {},
-  "Dasnagar": {},
-  "Daspara": {},
-  "Debra": {
-    "district": "Paschim Medinipur",
-    "lat": 22.3952,
-    "lon": 87.56015
-  },
-  "Delhi": {},
-  "Derozio College": {},
-  "Deulihat": {},
-  "Dhabani": {},
-  "Dhadka": {
-    "district": "Purulia",
-    "lat": 22.78333,
-    "lon": 86.5
-  },
-  "Dhakuria": {
-    "lat": 22.504,
-    "lon": 88.368
-  },
-  "Dhaldanga": {
-    "lat": 23.204846,
-    "lon": 87.069666
-  },
-  "Dhamakhali": {},
-  "Dhanara": {},
-  "Dhanbad": {
-    "lat": 23.790966,
-    "lon": 86.428956
-  },
-  "Dhanmath": {},
-  "Dharmatala": {},
-  "Dharsa": {},
-  "Dheko": {
-    "district": "Murshidabad",
-    "lat": 24.47638,
-    "lon": 87.81591
-  },
-  "Dhulagarh": {},
-  "Dhulagori": {},
-  "Dhuliyan": {},
-  "Dhumsai": {},
-  "Dhupguri": {
-    "lat": 26.5981,
-    "lon": 89.0142
-  },
-  "Diamond": {},
-  "Diamond Harbour": {
-    "lat": 22.1912,
-    "lon": 88.1903
-  },
-  "Diamond Park": {},
-  "Digha": {
-    "district": "Purba Medinipur",
-    "lat": 21.62776,
-    "lon": 87.51965
-  },
-  "Digha Border": {},
-  "Digha Border &amp; Bus Stand": {},
-  "Dihibhursut": {},
-  "Dinanathpur": {},
-  "Dinhata": {
-    "district": "Cooch Behar",
-    "lat": 26.13526,
-    "lon": 89.46129
-  },
-  "Dobhi": {},
-  "Domjur": {},
-  "Domkal": {
-    "district": "Murshidabad",
-    "lat": 24.12065,
-    "lon": 88.54393
-  },
-  "Dostipur": {},
-  "Dum Dum": {},
-  "Dum Dum 11A Stand": {},
-  "Dumdum": {
-    "lat": 22.642,
-    "lon": 88.431
-  },
-  "Dumdum Canton": {},
-  "Dumdum Cantonment": {},
-  "Dumdum Station": {},
-  "Dumka": {},
-  "Dumurjola": {},
-  "Dumurtore": {},
-  "Dunlop": {
-    "lat": 22.652496,
-    "lon": 88.3773
-  },
-  "Durgachak": {
-    "district": "Purba Medinipur",
-    "lat": 22.07576,
-    "lon": 88.13747
-  },
-  "Durgapur": {
-    "lat": 23.5204,
-    "lon": 87.3119
-  },
-  "Durgapur (City Center)": {
-    "lat": 23.495046,
-    "lon": 87.297902
-  },
-  "Durgapur City Center": {},
-  "Durgapur St.": {},
-  "Durgapur Station": {},
-  "Duttaphulia": {},
-  "Ecospace": {},
-  "Eden City": {},
-  "Egra": {
-    "district": "Purba Medinipur",
-    "lat": 21.89947,
-    "lon": 87.53794
-  },
-  "Esplanade": {
-    "lat": 22.5645,
-    "lon": 88.351
-  },
-  "Esplanade Metro": {},
-  "Falakata": {
-    "lat": 26.5167,
-    "lon": 89.2
-  },
-  "Falta": {},
-  "Falta Sector 1": {},
-  "Farakka": {
-    "district": "Malda",
-    "lat": 24.81667,
-    "lon": 87.9
-  },
-  "Fatehpur": {
-    "district": "Birbhum",
-    "lat": 24.08095,
-    "lon": 87.73092
-  },
-  "Fatikgachi": {},
-  "Fishery Gate": {},
-  "Forbesganj Bihar": {},
-  "Fulberia": {},
-  "Fulkusma": {},
-  "Furfura Sharif": {},
-  "Futishanko": {},
-  "Gadiara": {
-    "lat": 22.798157,
-    "lon": 88.280471
-  },
-  "Gadkhali": {},
-  "Ganga Nagar": {},
-  "Gangadharpur": {},
-  "Ganganagar": {},
-  "Gangarampur": {
-    "lat": 25.4,
-    "lon": 88.52
-  },
-  "Gangasagar": {},
-  "Gangtok": {},
-  "Garamba": {},
-  "Garchakraberia": {
-    "lat": 22.514668,
-    "lon": 88.249021
-  },
-  "Garerghat": {},
-  "Garh Bhowanipore": {},
-  "Garhbeta": {
-    "district": "Paschim Medinipur",
-    "lat": 22.844562,
-    "lon": 87.320972
-  },
-  "Garhbhowanipur": {},
-  "Garia": {
-    "district": "South 24 Parganas",
-    "lat": 22.46323,
-    "lon": 88.39788
-  },
-  "Garia A.C": {},
-  "Garia Bus Stand": {},
-  "Garia Metro": {
-    "lat": 22.468,
-    "lon": 88.397
-  },
-  "Garia Station": {},
-  "Gariahat": {
-    "lat": 22.517,
-    "lon": 88.366
-  },
-  "Garomba": {},
-  "Gayeshpur": {},
-  "Gazole": {},
-  "Ghasbagan": {},
-  "Ghatakpukur": {},
-  "Ghatal": {
-    "district": "Purba Medinipur",
-    "lat": 22.66244,
-    "lon": 87.73399
-  },
-  "Ghola Kadam Tala": {},
-  "Gidhni": {
-    "district": "Jhargram",
-    "lat": 22.48449,
-    "lon": 86.85498
-  },
-  "Goaltore": {
-    "lat": 22.70989,
-    "lon": 87.169777
-  },
-  "Gobindapur": {
-    "district": "Howrah",
-    "lat": 22.59306,
-    "lon": 88.09139
-  },
-  "Godapiasal": {
-    "district": "Paschim Medinipur",
-    "lat": 22.53641,
-    "lon": 87.32783
-  },
-  "Gogra": {},
-  "Golf Green": {},
-  "Golpark": {
-    "lat": 22.513,
-    "lon": 88.365
-  },
-  "Gomunda": {},
-  "Gopalganj Bihar": {},
-  "Gopalnagar": {
-    "district": "Hooghly",
-    "lat": 22.83089,
-    "lon": 88.22493
-  },
-  "Gopalpur": {
-    "district": "North 24 Parganas",
-    "lat": 22.61845,
-    "lon": 88.75119
-  },
-  "Gopiballabpur": {},
-  "Gopiganj": {
-    "lat": 22.6,
-    "lon": 87.72
-  },
-  "Gorakhpur": {},
-  "Gouripur": {},
-  "Goyespur": {},
-  "Greenfield City": {},
-  "Guniada": {},
-  "Gurap": {},
-  "Guskara": {
-    "lat": 23.489998,
-    "lon": 87.733397
-  },
-  "HMG College": {},
-  "Habra": {},
-  "Habra Depot": {},
-  "Habra Station": {},
-  "Habra WBTC Depot": {},
-  "Hakimpur": {},
-  "Haldia": {
-    "district": "Purba Medinipur",
-    "lat": 22.06046,
-    "lon": 88.10975
-  },
-  "Haldia Township": {},
-  "Haldia Via-Kolkata": {},
-  "Haludkanali": {
-    "lat": 22.879806,
-    "lon": 86.878606
-  },
-  "Hantal": {},
-  "Hari Mohan Ghosh College": {},
-  "Haridebpur": {},
-  "Haridevpur": {},
-  "Harinarayanpur": {
-    "district": "Howrah",
-    "lat": 22.60028,
-    "lon": 88.1125
-  },
-  "Harinavi": {},
-  "Haripal Station": {},
-  "Harishpur": {},
-  "Haroa Bazar": {},
-  "Haroa Bridge": {},
-  "Hasnabad": {},
-  "Hatiara": {},
-  "Hatibari": {},
-  "Hatibari Border": {},
-  "Hatishala": {},
-  "Hazaribagh": {},
-  "Hematpur": {
-    "lat": 24.57969,
-    "lon": 85.22925
-  },
-  "Hemnagar": {},
-  "Henria": {
-    "lat": 21.968524,
-    "lon": 87.803593
-  },
-  "Hetia": {},
-  "Hetiya": {},
-  "High Court": {},
-  "Hijli Sorif": {},
-  "Hili": {
-    "lat": 25.285,
-    "lon": 88.995
-  },
-  "Hoomgarh": {
-    "lat": 22.852862,
-    "lon": 87.34661
-  },
-  "Howrah": {
-    "district": "Howrah",
-    "lat": 22.57688,
-    "lon": 88.31857
-  },
-  "Howrah Fire Station": {},
-  "Howrah Maidan": {
-    "lat": 22.589,
-    "lon": 88.334
-  },
-  "Howrah Station": {
-    "lat": 22.5838,
-    "lon": 88.3426
-  },
-  "Howrah Station to": {},
-  "Hura": {
-    "district": "Purulia",
-    "lat": 23.30337,
-    "lon": 86.65717
-  },
-  "Illambazar": {
-    "lat": 23.690296,
-    "lon": 87.512895
-  },
-  "Indas": {},
-  "Indus": {
-    "lat": 23.12951,
-    "lon": 87.61517
-  },
-  "Indus Via-Kolkata": {},
-  "Irhpala": {},
-  "Islampur": {
-    "district": "Jalpaiguri",
-    "lat": 26.26541,
-    "lon": 88.18982
-  },
-  "Itaberia": {},
-  "Jadavpore": {},
-  "Jadavpur 8B": {
-    "lat": 22.497,
-    "lon": 88.371
-  },
-  "Jagardanga": {},
-  "Jagatballavpur": {},
-  "Jaguli": {},
-  "Jaigaon": {},
-  "Jairambati": {},
-  "Jajigram": {},
-  "Jaleswar": {
-    "lat": 21.79749,
-    "lon": 87.220491
-  },
-  "Jalpaiguri": {
-    "lat": 26.5414,
-    "lon": 88.7196
-  },
-  "Jamalpur": {
-    "district": "Purba Bardhaman",
-    "lat": 23.06664,
-    "lon": 87.99181
-  },
-  "Jamirgachi": {},
-  "Jamtora": {},
-  "Jamtoria": {
-    "lat": 22.903638,
-    "lon": 86.638829
-  },
-  "Jamuria": {
-    "lat": 23.7,
-    "lon": 87.08
-  },
-  "Jangipara": {},
-  "Jangipur": {
-    "district": "Murshidabad",
-    "lat": 24.47001,
-    "lon": 88.07659
-  },
-  "Japani Gate": {},
-  "Jaydeb Kenduli": {},
-  "Jayrambati": {
-    "lat": 22.92387,
-    "lon": 87.610545
-  },
-  "Jhalda": {},
-  "Jhantipahari": {
-    "lat": 23.353363,
-    "lon": 86.904491
-  },
-  "Jhargram": {
-    "district": "Jhargram",
-    "lat": 22.45384,
-    "lon": 86.99497
-  },
-  "Jharia": {},
-  "Jharkhali": {},
-  "Jhikira": {},
-  "Jhilimili": {
-    "district": "Jhargram",
-    "lat": 22.81392,
-    "lon": 86.64575
-  },
-  "Jibantala": {},
-  "Jirabaid": {},
-  "Jirat": {
-    "lat": 23.09,
-    "lon": 88.46
-  },
-  "Jodhpur Park": {
-    "lat": 22.5055,
-    "lon": 88.3635
-  },
-  "Joka": {},
-  "Joka Bridge": {},
-  "Joka Depot": {},
-  "Jorda": {
-    "lat": 23.168688,
-    "lon": 86.834018
-  },
-  "Jorehira": {
-    "lat": 23.428865,
-    "lon": 86.888028
-  },
-  "Joydeb": {},
-  "Joynagar": {},
-  "Joypur": {
-    "lat": 23.040584,
-    "lon": 87.456204
-  },
-  "Joyrambati": {},
-  "Joyrampur": {
-    "district": "Purba Bardhaman",
-    "lat": 22.85984,
-    "lon": 87.82673
-  },
-  "Julpia": {},
-  "Jumainaskar Hat": {},
-  "Junput": {},
-  "Kachrapara": {},
-  "Kachuberia Sagar Island": {},
-  "Kadamtala": {},
-  "Kaijuri Bazar": {},
-  "Kakdwip": {},
-  "Kakdwip Bus Stand": {},
-  "Kaktiya": {},
-  "Kalabani": {},
-  "Kalitala Rajchandrapur": {},
-  "Kalna": {
-    "district": "Nadia",
-    "lat": 23.21944,
-    "lon": 88.36295
-  },
-  "Kalyani": {
-    "district": "Hooghly",
-    "lat": 22.9757,
-    "lon": 88.4337
-  },
-  "Kalyani (Ishwargupta Setu)": {},
-  "Kalyani Aiims": {},
-  "Kalyani Ishwsar Gupta Setu": {},
-  "Kamal Talkies": {},
-  "Kamalgazi": {
-    "lat": 22.449524,
-    "lon": 88.395539
-  },
-  "Kamalpur": {
-    "district": "Uttar Dinajpur",
-    "lat": 25.92484,
-    "lon": 87.85641
-  },
-  "Kamardanga": {},
-  "Kamarhati": {
-    "lat": 22.672,
-    "lon": 88.376
-  },
-  "Kamarpukur": {
-    "district": "South 24 Parganas",
-    "lat": 22.23121,
-    "lon": 88.40108
-  },
-  "Kanchkol": {},
-  "Kanchrapara": {},
-  "Kandi": {
-    "district": "Murshidabad",
-    "lat": 23.95946,
-    "lon": 88.04018
-  },
-  "Kandra": {},
-  "Kankardanga": {},
-  "Kankrajhore": {},
-  "Kankurgachi": {
-    "lat": 22.58,
-    "lon": 88.396
-  },
-  "Kanmari Bazar": {},
-  "Kantakhali": {},
-  "Kantore": {},
-  "Karimpur": {
-    "district": "Murshidabad",
-    "lat": 23.97594,
-    "lon": 88.61917
-  },
-  "Karunamoyee": {
-    "lat": 22.58638,
-    "lon": 88.421531
-  },
-  "Kasba Rathtala": {},
-  "Kashipur": {
-    "district": "Purulia",
-    "lat": 23.43444,
-    "lon": 86.66723
-  },
-  "Katwa": {
-    "district": "Nadia",
-    "lat": 23.64558,
-    "lon": 88.13258
-  },
-  "Kenjakura": {
-    "lat": 23.271639,
-    "lon": 86.934038
-  },
-  "Keshargarh": {},
-  "Keshpur": {
-    "district": "Paschim Medinipur",
-    "lat": 22.55468,
-    "lon": 87.46109
-  },
-  "Kestor": {},
-  "Ketugram": {
-    "district": "Murshidabad",
-    "lat": 23.70115,
-    "lon": 88.04532
-  },
-  "Khagraghat": {
-    "lat": 24.106842,
-    "lon": 88.226481
-  },
-  "Kharagpur": {
-    "district": "Paschim Medinipur",
-    "lat": 22.33971,
-    "lon": 87.32501
-  },
-  "Kharagpur Bus Stand": {},
-  "Kharagpur Station": {},
-  "Khardah Police Station": {},
-  "Khardaha": {},
-  "Kharibari": {
-    "lat": 26.57,
-    "lon": 88.19
-  },
-  "Khariberia": {},
-  "Kharika": {},
-  "Kharika Mathani": {},
-  "Kharkushma": {},
-  "Khatra": {
-    "district": "Bankura",
-    "lat": 22.97617,
-    "lon": 86.85462
-  },
-  "Khetua": {
-    "lat": 24.04074,
-    "lon": 86.1222
-  },
-  "Khidderpur": {},
-  "Khirpai": {
-    "district": "Paschim Medinipur",
-    "lat": 22.70996,
-    "lon": 87.61768
-  },
-  "Khudiram Park": {},
-  "Khudiram Park (Sarsuna)": {},
-  "Kidderpore": {
-    "lat": 22.538,
-    "lon": 88.332
-  },
-  "Kirnahar": {
-    "district": "Birbhum",
-    "lat": 23.75802,
-    "lon": 87.87404
-  },
-  "Kishorimohonpur": {},
-  "Kolaghat": {
-    "lat": 22.43252,
-    "lon": 87.85938
-  },
-  "Kolkata": {
-    "district": "Kolkata",
-    "lat": 22.56263,
-    "lon": 88.36304
-  },
-  "Kolkata (Chandpal)": {},
-  "Kolkata A.C": {},
-  "Kolkata Station": {},
-  "Kolkata West International City": {},
-  "Kona": {},
-  "Kotshila": {
-    "district": "Purulia",
-    "lat": 23.40207,
-    "lon": 86.07017
-  },
-  "Kotulpur": {
-    "district": "Purba Bardhaman",
-    "lat": 23.0119,
-    "lon": 87.59382
-  },
-  "Krishnabati": {},
-  "Krishnanagar": {
-    "district": "Nadia",
-    "lat": 23.40576,
-    "lon": 88.49073
-  },
-  "Krishnanagar High Road": {},
-  "Kudghat": {},
-  "Kuilapal": {},
-  "Kukrahati": {
-    "lat": 22.187065,
-    "lon": 88.119895
-  },
-  "Kulgachia": {},
-  "Kuli": {
-    "district": "Malda",
-    "lat": 24.72489,
-    "lon": 87.93038
-  },
-  "Kulpi": {},
-  "Kulti": {
-    "district": "Paschim Bardhaman",
-    "lat": 23.73166,
-    "lon": 86.84372
-  },
-  "Kultikri": {},
-  "Kundghat": {},
-  "Kushdwip": {},
-  "Kuthighat": {},
-  "Kutni": {
-    "lat": 25.01282,
-    "lon": 87.47037
-  },
-  "Labhpur": {},
-  "Lachhipur": {},
-  "Lake Town (Jaya Cinema)": {},
-  "Laketown": {},
-  "Lakshanpur": {},
-  "Lakshmikantapur Station": {},
-  "Lakshmisagar": {
-    "district": "Bankura",
-    "lat": 22.92744,
-    "lon": 87.01375
-  },
-  "Lalgarh": {
-    "district": "Jhargram",
-    "lat": 22.58732,
-    "lon": 87.04968
-  },
-  "Lalgola": {
-    "district": "Murshidabad",
-    "lat": 24.42244,
-    "lon": 88.25238
-  },
-  "Lalpur": {
-    "lat": 24.747459,
-    "lon": 87.912243
-  },
-  "Langalhata": {},
-  "Langolpota": {},
-  "Lauhati": {},
-  "Layalka": {},
-  "Leather Complex": {},
-  "Lebukhali": {},
-  "Lodda": {},
-  "Lot No. 8": {},
-  "Lucknow": {},
-  "Madanmohanpur": {
-    "lat": 24.488461,
-    "lon": 86.785648
-  },
-  "Madansole": {},
-  "Madha Khali": {},
-  "Madhyamgram": {
-    "district": "North 24 Parganas",
-    "lat": 22.68944,
-    "lon": 88.44594
-  },
-  "Magra": {
-    "district": "Hooghly",
-    "lat": 22.98809,
-    "lon": 88.37308
-  },
-  "Mahamayatala": {},
-  "Mahara": {
-    "district": "Malda",
-    "lat": 24.81667,
-    "lon": 87.8
-  },
-  "Maheshpur": {},
-  "Mahishbathan": {},
-  "Maipith": {},
-  "Majhdia": {
-    "lat": 23.414562,
-    "lon": 88.719031
-  },
-  "Majuria": {},
-  "Malancha": {},
-  "Malbazar": {
-    "district": "Kalimpong",
-    "lat": 26.85,
-    "lon": 88.75
-  },
-  "Malda": {
-    "district": "Malda",
-    "lat": 25.00447,
-    "lon": 88.14573
-  },
-  "Maldanga": {},
-  "Malipanchghara": {},
-  "Manbazar": {
-    "district": "Purulia",
-    "lat": 23.0591,
-    "lon": 86.66269
-  },
-  "Mandarmani": {},
-  "Mandirtala": {},
-  "Mango": {},
-  "Mangrol": {},
-  "Mangrul": {},
-  "Manihara": {
-    "lat": 22.598809,
-    "lon": 88.377167
-  },
-  "Matapara": {},
-  "Mathabhanga": {
-    "district": "Cooch Behar",
-    "lat": 26.34197,
-    "lon": 89.21555
-  },
-  "Mathpukur": {},
-  "Maugram": {},
-  "Mayapur": {
-    "district": "Purba Medinipur",
-    "lat": 22.41667,
-    "lon": 88.11667
-  },
-  "Mayapur Hulor Ghat Bus Stand": {},
-  "Maynaguri": {
-    "lat": 26.578607,
-    "lon": 88.822868
-  },
-  "Mayta": {},
-  "Mecheda": {
-    "lat": 22.414105,
-    "lon": 87.85883
-  },
-  "Mecheda Station": {},
-  "Medinipur": {
-    "district": "Paschim Medinipur",
-    "lat": 22.42114,
-    "lon": 87.32257
-  },
-  "Memari": {
-    "district": "Purba Bardhaman",
-    "lat": 23.17647,
-    "lon": 88.09749
-  },
-  "Metiabruz": {},
-  "Metiabruz S.S. Hospital": {},
-  "Metiabruz Ssp Hospital": {},
-  "Midnapore": {
-    "lat": 22.4257,
-    "lon": 87.3199
-  },
-  "Midnapore Central Bus Stand": {},
-  "Midnapore Town": {},
-  "Midnapur": {},
-  "Milan More": {},
-  "Milk Colony": {},
-  "Milk Colony 3B": {},
-  "Mirzapur": {
-    "district": "Murshidabad",
-    "lat": 24.40574,
-    "lon": 88.06512
-  },
-  "Modanshola": {},
-  "Mohanpur": {
-    "district": "Paschim Medinipur",
-    "lat": 21.83888,
-    "lon": 87.42565
-  },
-  "Mohar": {},
-  "Mohishpota": {},
-  "Molian": {
-    "lat": 23.102678,
-    "lon": 86.805762
-  },
-  "Moonbeam": {},
-  "Morebandh": {},
-  "Mougram": {},
-  "Mourigram": {},
-  "Moyna": {
-    "lat": 22.239382,
-    "lon": 87.754265
-  },
-  "Moyna Checkpost": {},
-  "Moynaguri": {},
-  "Moynapur": {},
-  "Muchighata": {},
-  "Mukundapur": {
-    "district": "Hooghly",
-    "lat": 22.84166,
-    "lon": 88.43797
-  },
-  "Mukutmanipur": {
-    "lat": 22.962559,
-    "lon": 86.787522
-  },
-  "Mundumari": {},
-  "Munshirhat": {},
-  "Muzaffarpur Bihar": {},
-  "NJP": {},
-  "NJP-GB-MM": {},
-  "Nababhat": {},
-  "Nabadwip": {
-    "district": "Nadia",
-    "lat": 23.4067,
-    "lon": 88.36861
-  },
-  "Nabadwip Railgate": {},
-  "Nabanna": {},
-  "Nabatkati": {},
-  "Nadanghat": {
-    "lat": 23.373418,
-    "lon": 88.253147
-  },
-  "Nadihi": {},
-  "Nagar": {
-    "lat": 23.98,
-    "lon": 88.08
-  },
-  "Nager Bazar": {
-    "lat": 22.63,
-    "lon": 88.42
-  },
-  "Nahata": {},
-  "Naihati": {},
-  "Naihati Bus Terminus": {},
-  "Naihati Municipality": {},
-  "Naihati Station": {},
-  "Nainan": {},
-  "Namkhana": {},
-  "Nandakumar": {
-    "district": "Purba Medinipur",
-    "lat": 22.18982,
-    "lon": 87.91873
-  },
-  "Nandi Bagan": {},
-  "Nandigram": {
-    "district": "Purba Medinipur",
-    "lat": 22.00176,
-    "lon": 87.95944
-  },
-  "Nanur": {},
-  "Napara": {
-    "district": "North 24 Parganas",
-    "lat": 22.67278,
-    "lon": 88.46944
-  },
-  "Narit": {},
-  "Natunhat": {},
-  "Nawpara": {},
-  "Nayabad": {},
-  "Nazat": {},
-  "Nazipur": {},
-  "Neilgunj": {},
-  "Neradeul": {},
-  "Netaji Nagar": {
-    "lat": 22.483,
-    "lon": 88.362
-  },
-  "New Alipore": {
-    "lat": 22.504,
-    "lon": 88.332
-  },
-  "New Barrackpore": {},
-  "New Town": {},
-  "New Town (Sapoorji)": {},
-  "Newtown": {
-    "lat": 22.581,
-    "lon": 88.464
-  },
-  "Newtown Bus Stand": {},
-  "Nilgunge": {},
-  "Nimpith": {},
-  "Nimta Bazar": {},
-  "Nirsa": {},
-  "Noapara": {},
-  "Noorpur": {},
-  "Nutanhat": {},
-  "Old Dakghar": {},
-  "Old Digha": {},
-  "Omarpur": {
-    "lat": 24.41,
-    "lon": 88.02
-  },
-  "P More": {
-    "lat": 25.430345,
-    "lon": 85.85676
-  },
-  "Padmapukur": {},
-  "Padmashree": {},
-  "Paikpara": {},
-  "Pailan": {},
-  "Pairachali": {
-    "lat": 23.082238,
-    "lon": 86.720583
-  },
-  "Palashipara": {},
-  "Palbazar": {},
-  "Pancharul": {},
-  "Panchla": {},
-  "Panchmura": {
-    "district": "Bankura",
-    "lat": 22.96546,
-    "lon": 87.16135
-  },
-  "Panchthupi": {
-    "district": "Murshidabad",
-    "lat": 23.88847,
-    "lon": 87.98843
-  },
-  "Pandaveswar": {
-    "district": "Paschim Bardhaman",
-    "lat": 23.72793,
-    "lon": 87.27089
-  },
-  "Pandua": {
-    "district": "Hooghly",
-    "lat": 23.07492,
-    "lon": 88.28637
-  },
-  "Paniparul": {
-    "district": "Purba Medinipur",
-    "lat": 21.74949,
-    "lon": 87.53621
-  },
-  "Panna": {
-    "lat": 22.499211,
-    "lon": 88.317066
-  },
-  "Panshkura": {},
-  "Panskura": {
-    "district": "Purba Medinipur",
-    "lat": 22.40418,
-    "lon": 87.71746
-  },
-  "Panskura Station": {},
-  "Parasidanga": {},
-  "Pardankuni": {},
-  "Park Circus": {
-    "lat": 22.539,
-    "lon": 88.367
-  },
-  "Park Circus 7 Point": {},
-  "Park Circus Xing": {},
-  "Park Street": {
-    "lat": 22.553,
-    "lon": 88.352
-  },
-  "Parnashree": {},
-  "Parnashri": {},
-  "Parnasree": {},
-  "Parsola": {},
-  "Patharchapuri": {},
-  "Patharghata": {},
-  "Patharmora": {
-    "lat": 25.430345,
-    "lon": 85.85676
-  },
-  "Patharpara": {},
-  "Patharpratima": {},
-  "Patrasayer": {
-    "lat": 23.217327,
-    "lon": 87.536508
-  },
-  "Patuli": {
-    "lat": 22.472,
-    "lon": 88.394
-  },
-  "Phoolbagan": {
-    "lat": 22.576,
-    "lon": 88.392
-  },
-  "Phulberia": {},
-  "Phulkusma": {},
-  "Picnic Garden": {},
-  "Pingla": {
-    "lat": 22.28315,
-    "lon": 87.58654
-  },
-  "Pirakata": {
-    "district": "Paschim Medinipur",
-    "lat": 22.56491,
-    "lon": 87.17945
-  },
-  "Piyali": {},
-  "Polerhat": {},
-  "Pratap Dighi": {
-    "district": "Purba Medinipur",
-    "lat": 21.98123,
-    "lon": 87.60068
-  },
-  "Purash": {},
-  "Purbasthali": {},
-  "Puri": {},
-  "Purulia": {
-    "district": "Purulia",
-    "lat": 23.33062,
-    "lon": 86.36303
-  },
-  "Rabindra Nagar": {},
-  "Rabindra Sadan": {
-    "lat": 22.544,
-    "lon": 88.347
-  },
-  "Radhanagar": {
-    "district": "Bankura",
-    "lat": 23.15462,
-    "lon": 87.32344
-  },
-  "Raghunathpur": {
-    "district": "Paschim Bardhaman",
-    "lat": 23.53878,
-    "lon": 86.6735
-  },
-  "Rahara Bazar": {},
-  "Raichak": {},
-  "Raidighi": {},
-  "Raiganj": {
-    "district": "Uttar Dinajpur",
-    "lat": 25.61281,
-    "lon": 88.12449
-  },
-  "Raipur": {
-    "district": "Jhargram",
-    "lat": 22.79866,
-    "lon": 86.95145
-  },
-  "Raja Bazar Junction Sealdah": {},
-  "Rajabazar": {
-    "lat": 22.579,
-    "lon": 88.376
-  },
-  "Rajabazar Tram Depot": {},
-  "Rajarhat": {},
-  "Rajbalhat": {},
-  "Rajchandrapur": {},
-  "Rajgram": {},
-  "Ramakrishna Talkies Naihati": {},
-  "Ramganga": {},
-  "Ramgarh": {
-    "district": "Jhargram",
-    "lat": 22.69295,
-    "lon": 87.05872
-  },
-  "Ramharipur": {},
-  "Ramjibanpur": {
-    "district": "Purba Bardhaman",
-    "lat": 22.82815,
-    "lon": 87.60888
-  },
-  "Ramjibanpur Central Bus Stand": {},
-  "Ramnagar": {
-    "district": "Hooghly",
-    "lat": 22.77778,
-    "lon": 88.24639
-  },
-  "Rampur": {
-    "district": "Purulia",
-    "lat": 23.48441,
-    "lon": 86.56714
-  },
-  "Rampurhat": {
-    "lat": 24.179797,
-    "lon": 87.782147
-  },
-  "Ramrajatala": {},
-  "Ramsagar": {
-    "lat": 23.106248,
-    "lon": 87.277063
-  },
-  "Ranaghat": {
-    "district": "Nadia",
-    "lat": 23.17623,
-    "lon": 88.56667
-  },
-  "Ranchi": {},
-  "Ranibandh": {
-    "district": "Bankura",
-    "lat": 22.86453,
-    "lon": 86.78357
-  },
-  "Ranichak": {
-    "district": "Purba Medinipur",
-    "lat": 22.61546,
-    "lon": 87.81199
-  },
-  "Raniganj": {
-    "district": "Paschim Bardhaman",
-    "lat": 23.6164,
-    "lon": 87.13061
-  },
-  "Ranihati": {},
-  "Rashbehari": {
-    "lat": 22.514,
-    "lon": 88.353
-  },
-  "Raskundu": {
-    "lat": 22.839261,
-    "lon": 87.346336
-  },
-  "Rasulpur": {
-    "district": "Uttar Dinajpur",
-    "lat": 25.40056,
-    "lon": 87.97454
-  },
-  "Rathtala": {},
-  "Rohini": {
-    "district": "Jhargram",
-    "lat": 22.16404,
-    "lon": 87.09006
-  },
-  "Ruby": {
-    "lat": 22.513245,
-    "lon": 88.402565
-  },
-  "Rudra": {
-    "district": "Howrah",
-    "lat": 22.63028,
-    "lon": 88.17528
-  },
-  "Ruiya Purbapara": {},
-  "Runakuraghat": {},
-  "Rupnarayanpur": {
-    "district": "Paschim Bardhaman",
-    "lat": 23.81489,
-    "lon": 86.88646
-  },
-  "SM Nagar": {},
-  "Sabaldaha": {},
-  "Sabrakon": {},
-  "Sabrakone": {},
-  "Sagarpara": {
-    "district": "Murshidabad",
-    "lat": 24.24546,
-    "lon": 88.70052
-  },
-  "Sahararhat": {},
-  "Sainthia": {
-    "district": "Birbhum",
-    "lat": 23.94826,
-    "lon": 87.68045
-  },
-  "Saiyadpara": {},
-  "Sajirhat": {},
-  "Sakher Bazar": {
-    "lat": 22.486,
-    "lon": 88.309
-  },
-  "Sakuntala Park": {},
-  "Salap": {},
-  "Salar": {
-    "district": "Murshidabad",
-    "lat": 23.77082,
-    "lon": 88.10213
-  },
-  "Salkia Chowrasta": {},
-  "Salt Lake": {},
-  "Salt Lake Depot Gate": {},
-  "Saltlake": {},
-  "Saltlake 206": {},
-  "Saltlake Karunamoyee": {},
-  "Saltlake Stadium": {
-    "lat": 22.57,
-    "lon": 88.405
-  },
-  "Saltora": {
-    "district": "Paschim Bardhaman",
-    "lat": 23.52274,
-    "lon": 86.936
-  },
-  "Salugara": {},
-  "Saluka": {},
-  "Samaspur": {
-    "district": "Uttar Dinajpur",
-    "lat": 25.95192,
-    "lon": 87.97966
-  },
-  "Samshernagar": {},
-  "Sandhipur": {},
-  "Sankrail": {},
-  "Santaldih": {
-    "lat": 23.596661,
-    "lon": 86.483123
-  },
-  "Santasram": {
-    "lat": 23.11446,
-    "lon": 87.571807
-  },
-  "Santipur": {
-    "lat": 23.24723,
-    "lon": 88.43302
-  },
-  "Santragachi": {
-    "district": "Howrah",
-    "lat": 22.58333,
-    "lon": 88.3
-  },
-  "Sapoorjee": {},
-  "Sapoorji": {},
-  "Sapuipara": {},
-  "Sarenga": {
-    "district": "Jhargram",
-    "lat": 22.76193,
-    "lon": 87.02124
-  },
-  "Sarsuna": {},
-  "Sasaram": {},
-  "Sashtir": {},
-  "Sasthir More": {},
-  "Satyabala": {},
-  "Sautia": {},
-  "Science City": {
-    "lat": 22.54,
-    "lon": 88.395
-  },
-  "Sealdah": {
-    "district": "Kolkata",
-    "lat": 22.56263,
-    "lon": 88.36304
-  },
-  "Sector V": {
-    "lat": 22.576,
-    "lon": 88.432
-  },
-  "Sehara Bazar": {},
-  "Seharabazar": {},
-  "Serampore": {},
-  "Shakuntala Park": {},
-  "Shalimar Station": {},
-  "Shambazar": {},
-  "Shankarpur": {},
-  "Shapooji Housing": {},
-  "Shapoorji": {},
-  "Shibgunge": {},
-  "Shibpur Td": {},
-  "Shibrampur": {},
-  "Shibtala Math": {},
-  "Shikarpur": {
-    "district": "Murshidabad",
-    "lat": 23.98082,
-    "lon": 88.71973
-  },
-  "Shikharpur": {},
-  "Shilda": {},
-  "Shilpara": {},
-  "Shimuliyahat": {},
-  "Shirakole": {},
-  "Shyambazar": {
-    "lat": 22.601335,
-    "lon": 88.372497
-  },
-  "Shyamnagar": {
-    "district": "Hooghly",
-    "lat": 22.83333,
-    "lon": 88.36667
-  },
-  "Shyampur": {
-    "lat": 22.34363,
-    "lon": 88.00087
-  },
-  "Shyamsundar": {},
-  "Silda": {
-    "district": "Jhargram",
-    "lat": 22.61667,
-    "lon": 86.81667
-  },
-  "Siliguri": {
-    "district": "Jalpaiguri",
-    "lat": 26.71004,
-    "lon": 88.42851
-  },
-  "Siliguri MM": {},
-  "Siliguri NJP": {},
-  "Siliguri-Courtmore": {},
-  "Siliguri-Hili": {},
-  "Simlabandh": {},
-  "Simlapal": {
-    "district": "Bankura",
-    "lat": 22.91315,
-    "lon": 87.07183
-  },
-  "Sindurpeti": {},
-  "Singhee": {},
-  "Sinthi": {
-    "lat": 22.623,
-    "lon": 88.387
-  },
-  "SinthiMore": {},
-  "Sishu Mangal": {},
-  "Sitalia": {},
-  "Sodepur Girja": {},
-  "Sohai Bazar": {},
-  "Solpatta": {
-    "lat": 21.830674,
-    "lon": 87.387559
-  },
-  "Sonachura": {
-    "lat": 21.9,
-    "lon": 87.97
-  },
-  "Sonakhali": {},
-  "Sonamukhi": {
-    "district": "Bankura",
-    "lat": 23.30521,
-    "lon": 87.41336
-  },
-  "Sonamukhi Bazar": {},
-  "Sonaraithari": {},
-  "Sonarpur": {},
-  "Sonarpur Station": {},
-  "Sonathali": {},
-  "Srimantapur": {},
-  "Srinagar": {
-    "district": "Paschim Medinipur",
-    "lat": 22.80573,
-    "lon": 87.58283
-  },
-  "State University": {},
-  "Suisa": {
-    "district": "Purulia",
-    "lat": 23.19351,
-    "lon": 85.90227
-  },
-  "Sukanta Park": {},
-  "Sulekha More": {},
-  "Supa": {},
-  "Suri": {
-    "district": "Birbhum",
-    "lat": 23.90806,
-    "lon": 87.52773
-  },
-  "Suryasen Nagar": {},
-  "Susunia Hill": {
-    "lat": 23.397599,
-    "lon": 86.984843
-  },
-  "Tajpur": {},
-  "Taki": {},
-  "Taldangra": {
-    "district": "Bankura",
-    "lat": 23.01756,
-    "lon": 87.10286
-  },
-  "Tamluk": {
-    "district": "Purba Medinipur",
-    "lat": 22.30083,
-    "lon": 87.92593
-  },
-  "Tangra": {},
-  "Tangrakhali": {},
-  "Tapan": {},
-  "Tarakeshwar": {},
-  "Tarakeswar": {
-    "lat": 22.8869,
-    "lon": 88.0203
-  },
-  "Taranipur": {},
-  "Tarapith": {
-    "district": "Birbhum",
-    "lat": 24.11197,
-    "lon": 87.7972
-  },
-  "Taratala": {
-    "lat": 22.516,
-    "lon": 88.312
-  },
-  "Tarkeshwar": {
-    "lat": 22.882582,
-    "lon": 88.013437
-  },
-  "Tata": {},
-  "Tatanagar": {
-    "lat": 22.768954,
-    "lon": 86.20056
-  },
-  "Tatarpur": {},
-  "Technopolis": {},
-  "Teghoria": {},
-  "Telami": {},
-  "Teliavasa": {},
-  "Tentulia": {
-    "district": "Birbhum",
-    "lat": 24.02,
-    "lon": 87.59609
-  },
-  "Thakurpukur": {
-    "lat": 22.467,
-    "lon": 88.305
-  },
-  "Tikiapara": {},
-  "Tinkonia": {},
-  "Tollygunge": {
-    "lat": 22.501,
-    "lon": 88.346
-  },
-  "Tollygunge Metro": {},
-  "Tollygunge Phari": {
-    "lat": 22.502,
-    "lon": 88.35
-  },
-  "Topsia": {},
-  "Trilochanpur": {},
-  "Tufanganj": {},
-  "Tulshiberia": {},
-  "Turka": {},
-  "Udaynarayanpur": {},
-  "Ukhra": {},
-  "Ukhradihi": {
-    "lat": 23.653692,
-    "lon": 87.232537
-  },
-  "Ultadanga": {
-    "lat": 22.591,
-    "lon": 88.399
-  },
-  "Ultadanga - Salt Lake-Ultadanga": {},
-  "Uluberia": {
-    "district": "South 24 Parganas",
-    "lat": 22.4756,
-    "lon": 88.09898
-  },
-  "Unitech Gate 1": {},
-  "Unitech Gate 2": {},
-  "Usthi": {},
-  "Uttar Panchannagram": {},
-  "Uttar Ramnagar": {},
-  "Uttarpara College": {},
-  "VIP Bazar": {},
-  "kalna": {}
+ "2 No Rail Gate": {},
+ "Aantpur": {},
+ "Achipur": {
+  "lat": 22.432916,
+  "lon": 88.155397
+ },
+ "Agardanga": {},
+ "Agarpara Station": {
+  "lat": 22.68333,
+  "lon": 88.36667
+ },
+ "Ahiritola": {
+  "lat": 22.5931,
+  "lon": 88.3582
+ },
+ "Airport": {
+  "lat": 22.6547,
+  "lon": 88.4467
+ },
+ "Airport Gate 1": {
+  "lat": 22.647,
+  "lon": 88.441
+ },
+ "Airport Gate 3": {
+  "lat": 22.65005,
+  "lon": 88.43729
+ },
+ "Airport Gate No. 1": {
+  "lat": 22.640882,
+  "lon": 88.432245
+ },
+ "Airport Terminal": {
+  "lat": 22.640774,
+  "lon": 88.432361
+ },
+ "Ajodhya Hills": {
+  "lat": 23.19,
+  "lon": 86.13
+ },
+ "Akra Bazar": {},
+ "Akra Fatak": {
+  "lat": 22.537045,
+  "lon": 88.25907
+ },
+ "Akra Rabindra Nagar": {
+  "lat": 22.533226,
+  "lon": 88.25806
+ },
+ "Alampur": {
+  "lat": 22.582123,
+  "lon": 88.207685
+ },
+ "Aliah University": {
+  "lat": 22.589179,
+  "lon": 88.484665
+ },
+ "Alipore Zoo": {
+  "lat": 22.536,
+  "lon": 88.332
+ },
+ "Alipurduar": {
+  "lat": 26.4919,
+  "lon": 89.5271
+ },
+ "Alisha": {
+  "lat": 23.21848,
+  "lon": 87.89488
+ },
+ "Alisha Bus Stand": {
+  "lat": 23.218128,
+  "lon": 87.887946
+ },
+ "Ambika Nagar": {
+  "lat": 22.9442,
+  "lon": 86.76938
+ },
+ "Ambola": {},
+ "Amity University": {
+  "lat": 22.596543,
+  "lon": 88.486954
+ },
+ "Amlai": {},
+ "Amlasuli": {
+  "lat": 22.855164,
+  "lon": 87.184628
+ },
+ "Amta": {
+  "district": "Howrah",
+  "lat": 22.58344,
+  "lon": 88.01039
+ },
+ "Amtala": {
+  "lat": 22.360411,
+  "lon": 88.277425
+ },
+ "Anandapur": {
+  "district": "Alipurduar",
+  "lat": 22.514295,
+  "lon": 88.411012
+ },
+ "Andal": {
+  "lat": 23.58013,
+  "lon": 87.1832
+ },
+ "Andul Station": {},
+ "Antpur": {},
+ "Aquatica": {},
+ "Arambag": {
+  "lat": 22.8833,
+  "lon": 87.7833
+ },
+ "Arambagh": {
+  "district": "Purba Bardhaman",
+  "lat": 22.88333,
+  "lon": 87.78333
+ },
+ "Aranghata": {
+  "lat": 23.198996,
+  "lon": 88.5817
+ },
+ "Araria Bihar": {
+  "lat": 26.1511,
+  "lon": 87.5181
+ },
+ "Argoal": {
+  "district": "Purba Medinipur",
+  "lat": 21.96939,
+  "lon": 87.63398
+ },
+ "Ariadaha": {
+  "lat": 22.670643,
+  "lon": 88.375703
+ },
+ "Arsha": {
+  "district": "Purulia",
+  "lat": 23.32663,
+  "lon": 86.17329
+ },
+ "Asansol": {
+  "district": "Paschim Bardhaman",
+  "lat": 23.68333,
+  "lon": 86.98333
+ },
+ "Asansol A.C.": {},
+ "Aurangabad Bihar": {},
+ "Aushbali": {
+  "lat": 22.749836,
+  "lon": 88.183687
+ },
+ "Avishikta Mandirpara": {},
+ "B Garden": {
+  "lat": 22.752571,
+  "lon": 88.325485
+ },
+ "BBD Bag": {
+  "lat": 22.5697,
+  "lon": 88.3486
+ },
+ "BBD Bagh": {
+  "lat": 22.571632,
+  "lon": 88.347395
+ },
+ "BNR Hospital": {
+  "lat": 22.546174,
+  "lon": 88.310149
+ },
+ "BT College": {
+  "lat": 22.6714,
+  "lon": 88.431
+ },
+ "Babughat": {
+  "lat": 22.535797,
+  "lon": 88.327084
+ },
+ "Babuijore": {
+  "district": "Birbhum",
+  "lat": 23.79055,
+  "lon": 87.26908
+ },
+ "Baburhat": {
+  "lat": 26.325716,
+  "lon": 89.475207
+ },
+ "Badanganj": {
+  "district": "Purba Bardhaman",
+  "lat": 22.9023,
+  "lon": 87.54214
+ },
+ "Badartala": {
+  "lat": 22.555788,
+  "lon": 88.256768
+ },
+ "Baduria": {},
+ "Bagbazar": {
+  "lat": 22.601,
+  "lon": 88.365
+ },
+ "Bagdogra": {
+  "lat": 26.698299,
+  "lon": 88.324402
+ },
+ "Baghajatin": {
+  "lat": 22.479,
+  "lon": 88.387
+ },
+ "Baghmundi": {
+  "district": "Purulia",
+  "lat": 23.18982,
+  "lon": 86.05547
+ },
+ "Bagnan": {
+  "district": "Hooghly",
+  "lat": 22.46256,
+  "lon": 87.97012
+ },
+ "Bagpota": {},
+ "Baguiati": {
+  "lat": 22.613,
+  "lon": 88.431
+ },
+ "Baharagora": {
+  "lat": 23.012857,
+  "lon": 87.133863
+ },
+ "Baharampur": {
+  "district": "Murshidabad",
+  "lat": 24.10473,
+  "lon": 88.25155
+ },
+ "Baidyanathpur": {
+  "district": "Purba Medinipur",
+  "lat": 23.859858,
+  "lon": 87.96641
+ },
+ "Bainchi": {
+  "district": "Hooghly",
+  "lat": 23.11132,
+  "lon": 88.217469
+ },
+ "Baisnabghata": {
+  "lat": 22.470361,
+  "lon": 88.379202
+ },
+ "Bajitpur": {
+  "district": "Hooghly",
+  "lat": 23.114113,
+  "lon": 87.54046
+ },
+ "Bajkul": {
+  "lat": 22.024535,
+  "lon": 87.821415
+ },
+ "Bakkhali": {
+  "lat": 21.5608,
+  "lon": 88.2673
+ },
+ "Bakshi": {},
+ "Baksi": {
+  "lat": 22.671776,
+  "lon": 86.941005
+ },
+ "Bakultala": {
+  "lat": 22.564972,
+  "lon": 88.284138
+ },
+ "Balaipanda": {
+  "lat": 25.536634,
+  "lon": 88.247236
+ },
+ "Balaka Housing (EcoPark)": {},
+ "Balarampur": {
+  "district": "Purulia",
+  "lat": 23.09714,
+  "lon": 86.22292
+ },
+ "Balgona": {
+  "lat": 23.45805,
+  "lon": 87.950456
+ },
+ "Balichak": {
+  "lat": 22.358186,
+  "lon": 87.553354
+ },
+ "Ballygunge": {},
+ "Ballygunge Station": {
+  "lat": 22.529,
+  "lon": 88.365
+ },
+ "Ballyhalt": {
+  "lat": 22.652431,
+  "lon": 88.347929
+ },
+ "Ballykhal": {
+  "lat": 22.653883,
+  "lon": 88.348417
+ },
+ "Baluhati": {
+  "lat": 22.655817,
+  "lon": 88.27196
+ },
+ "Balurghat": {
+  "lat": 25.2216,
+  "lon": 88.7644
+ },
+ "Bamunpara": {},
+ "Bandar": {
+  "lat": 23.658244,
+  "lon": 87.886688
+ },
+ "Bandha Ghat": {
+  "lat": 22.602802,
+  "lon": 88.349713
+ },
+ "Bandowan": {
+  "lat": 22.876833,
+  "lon": 86.504894
+ },
+ "Banduan": {
+  "lat": 22.87784,
+  "lon": 86.50366
+ },
+ "Bandwan": {
+  "district": "Purulia",
+  "lat": 22.877794,
+  "lon": 86.50362
+ },
+ "Bangalore": {},
+ "Bangaon": {
+  "district": "Hooghly",
+  "lat": 23.04553,
+  "lon": 88.83084
+ },
+ "Bangla": {
+  "lat": 23.156886,
+  "lon": 86.92171
+ },
+ "Bangur Avenue": {
+  "lat": 22.616,
+  "lon": 88.406
+ },
+ "Bankra Bazar": {
+  "lat": 22.608487,
+  "lon": 88.267219
+ },
+ "Bankura": {
+  "district": "Bankura",
+  "lat": 23.23241,
+  "lon": 87.0716
+ },
+ "Bankura Bus Stand": {
+  "lat": 23.23241,
+  "lon": 87.0716
+ },
+ "Bansdroni": {
+  "lat": 22.48,
+  "lon": 88.365
+ },
+ "Banspahari": {
+  "lat": 22.789044,
+  "lon": 86.637573
+ },
+ "Bantala It Park": {
+  "lat": 22.50747,
+  "lon": 88.51466
+ },
+ "Barabazar": {
+  "district": "Purulia",
+  "lat": 22.56667,
+  "lon": 88.35
+ },
+ "Barakar": {
+  "lat": 23.741683,
+  "lon": 86.818859
+ },
+ "Barasat": {
+  "district": "North 24 Parganas",
+  "lat": 22.72154,
+  "lon": 88.48198
+ },
+ "Barasat (Chapadali)": {
+  "lat": 22.72154,
+  "lon": 88.48198
+ },
+ "Barasat A.C": {},
+ "Barasat Algaria": {},
+ "Barasat Champadali More": {
+  "lat": 22.737526,
+  "lon": 88.470493
+ },
+ "Barasat Colony": {
+  "lat": 22.72154,
+  "lon": 88.48198
+ },
+ "Barasat Kazipara Depot": {},
+ "Barasat/ Ecospace": {},
+ "Barddhaman": {
+  "lat": 23.25572,
+  "lon": 87.85691
+ },
+ "Barddhaman Alisha Bus Stand": {
+  "lat": 23.25572,
+  "lon": 87.85691
+ },
+ "Barddhaman Birhata": {
+  "lat": 23.231876,
+  "lon": 87.868483
+ },
+ "Barddhaman Nawabhat Bus Stand": {
+  "lat": 23.25572,
+  "lon": 87.85691
+ },
+ "Barddhaman Tinkonia": {
+  "lat": 23.25572,
+  "lon": 87.85691
+ },
+ "Bardhaman": {
+  "district": "Purba Bardhaman",
+  "lat": 23.25572,
+  "lon": 87.85691
+ },
+ "Bardhaman Alisha": {},
+ "Bardhaman Alisha Bus Stand": {
+  "lat": 23.25572,
+  "lon": 87.85691
+ },
+ "Bardhaman Station": {
+  "lat": 23.25572,
+  "lon": 87.85691
+ },
+ "Bargachia": {
+  "lat": 22.673632,
+  "lon": 88.161661
+ },
+ "Bargaria": {},
+ "Barisha": {
+  "lat": 22.486132,
+  "lon": 88.318421
+ },
+ "Barjora": {
+  "lat": 23.42754,
+  "lon": 87.29037
+ },
+ "Barrackpore": {
+  "lat": 22.761065,
+  "lon": 88.371428
+ },
+ "Barrackpore Chiria": {
+  "lat": 22.7522,
+  "lon": 88.3708
+ },
+ "Barrackpore Court": {
+  "lat": 22.770951,
+  "lon": 88.346644
+ },
+ "Barrackpore Station": {
+  "lat": 22.764948,
+  "lon": 88.362647
+ },
+ "Barrackpur": {},
+ "Barrackpur Court": {},
+ "Barshal": {
+  "lat": 24.151024,
+  "lon": 87.781119
+ },
+ "Baruipur": {
+  "district": "South 24 Parganas",
+  "lat": 22.36544,
+  "lon": 88.4325
+ },
+ "Baruipur A.C": {},
+ "Baruipur Hospital": {
+  "lat": 22.366571,
+  "lon": 88.432036
+ },
+ "Baruipur New Terminus": {},
+ "Basanti": {
+  "lat": 22.20323,
+  "lon": 88.70764
+ },
+ "Basirhat": {
+  "lat": 22.6574,
+  "lon": 88.8914
+ },
+ "Basirhat Court": {},
+ "Basubati Darbar Sharif": {},
+ "Batanagar": {
+  "lat": 22.498917,
+  "lon": 88.229276
+ },
+ "Begunkodor": {},
+ "Behala": {
+  "lat": 22.499057,
+  "lon": 88.316812
+ },
+ "Behala 14 No": {
+  "lat": 22.506,
+  "lon": 88.317
+ },
+ "Behala Airport": {
+  "lat": 22.50383,
+  "lon": 88.29354
+ },
+ "Behala Chowrasta": {
+  "lat": 22.498,
+  "lon": 88.311
+ },
+ "Behala Chowrastha": {
+  "lat": 22.499057,
+  "lon": 88.316812
+ },
+ "Bejra": {},
+ "Belda": {
+  "district": "Paschim Medinipur",
+  "lat": 22.08427,
+  "lon": 87.35204
+ },
+ "Beldanga": {
+  "district": "Murshidabad",
+  "lat": 23.93428,
+  "lon": 88.26018
+ },
+ "Beleghata Building": {
+  "lat": 22.563269,
+  "lon": 88.407065
+ },
+ "Belgachia": {
+  "lat": 22.601,
+  "lon": 88.385
+ },
+ "Belgachia Tram Deport": {},
+ "Belgharia": {
+  "lat": 22.65814,
+  "lon": 88.38519
+ },
+ "Belgharia Rathtala": {
+  "lat": 22.65814,
+  "lon": 88.38519
+ },
+ "Belgharia Station": {
+  "lat": 22.651617,
+  "lon": 88.347776
+ },
+ "Belghoria": {
+  "lat": 22.660822,
+  "lon": 88.388371
+ },
+ "Beliatore": {
+  "lat": 23.32052,
+  "lon": 87.22081
+ },
+ "Belpahari": {
+  "district": "Jhargram",
+  "lat": 22.63207,
+  "lon": 86.76426
+ },
+ "Belurmath": {
+  "lat": 22.623548,
+  "lon": 88.353464
+ },
+ "Belut": {
+  "lat": 23.19269,
+  "lon": 86.762383
+ },
+ "Benachity": {
+  "lat": 23.561689,
+  "lon": 87.274961
+ },
+ "Beraberi": {
+  "lat": 22.851656,
+  "lon": 88.206931
+ },
+ "Berachampa": {
+  "lat": 22.693687,
+  "lon": 88.680627
+ },
+ "Berada": {
+  "lat": 23.176369,
+  "lon": 86.277184
+ },
+ "Berhampore": {
+  "lat": 24.0988,
+  "lon": 88.268
+ },
+ "Berhampur": {
+  "lat": 26.465477,
+  "lon": 88.912194
+ },
+ "Beri Gopalpur": {},
+ "Bhagabanpur": {
+  "district": "Malda",
+  "lat": 22.10126,
+  "lon": 87.76551
+ },
+ "Bhalukbasa": {},
+ "Bhangar": {},
+ "Bhangore": {
+  "lat": 22.610149,
+  "lon": 88.515169
+ },
+ "Bhattanagar": {
+  "lat": 22.634607,
+  "lon": 88.324243
+ },
+ "Bhebia Chowrasta": {
+  "lat": 22.55209,
+  "lon": 88.823
+ },
+ "Bhedia Bus Stand": {
+  "lat": 23.587999,
+  "lon": 87.70863
+ },
+ "Bhubaneswar": {
+  "lat": 26.388205,
+  "lon": 89.494466
+ },
+ "Bhutsahar": {
+  "lat": 22.902714,
+  "lon": 87.1931
+ },
+ "Bhutshahar": {
+  "lat": 22.902714,
+  "lon": 87.1931
+ },
+ "Bibarda": {
+  "lat": 23.052151,
+  "lon": 87.032045
+ },
+ "Bibirhat": {},
+ "Bichali Ghat": {
+  "lat": 22.551222,
+  "lon": 88.28561
+ },
+ "Bichalighat": {
+  "lat": 22.551222,
+  "lon": 88.28561
+ },
+ "Bidyanagar": {
+  "lat": 23.405815,
+  "lon": 88.318967
+ },
+ "Biharinath": {},
+ "Bijaygunge Bazar": {},
+ "Bikash Bhawan": {
+  "lat": 22.590403,
+  "lon": 88.416927
+ },
+ "Binpur": {
+  "district": "Jhargram",
+  "lat": 22.58132,
+  "lon": 86.92072
+ },
+ "Birati": {
+  "lat": 22.661843,
+  "lon": 88.432428
+ },
+ "Birati More": {
+  "lat": 22.653261,
+  "lon": 88.431086
+ },
+ "Birati Station": {
+  "lat": 22.66377,
+  "lon": 88.42731
+ },
+ "Birati Tantkal": {
+  "lat": 22.653261,
+  "lon": 88.431086
+ },
+ "Birlapur": {},
+ "Birshibpur": {
+  "lat": 22.479755,
+  "lon": 88.043624
+ },
+ "Birsingha": {
+  "lat": 23.19913,
+  "lon": 87.450527
+ },
+ "Bishnupur": {
+  "district": "Bankura",
+  "lat": 23.0738,
+  "lon": 87.31991
+ },
+ "Bisunupur": {
+  "lat": 22.810182,
+  "lon": 87.864391
+ },
+ "Bitra": {},
+ "Boalghata": {},
+ "Boalia": {
+  "lat": 23.155582,
+  "lon": 88.356457
+ },
+ "Boga": {
+  "lat": 25.07756,
+  "lon": 87.68794
+ },
+ "Bokaro": {},
+ "Bolpur": {
+  "district": "Birbhum",
+  "lat": 23.66278,
+  "lon": 87.69695
+ },
+ "Bongaon": {
+  "lat": 23.0437,
+  "lon": 88.8266
+ },
+ "Bongaon 1 No Railgate Petrol Pump": {
+  "lat": 23.04553,
+  "lon": 88.83084
+ },
+ "Bonhooghly": {
+  "lat": 22.636,
+  "lon": 88.382
+ },
+ "Boromuria": {},
+ "Botanical Garden": {},
+ "Boyra": {},
+ "Brahmandiha": {
+  "lat": 22.69103,
+  "lon": 86.99766
+ },
+ "Budbud": {
+  "district": "Purba Bardhaman",
+  "lat": 23.40131,
+  "lon": 87.53895
+ },
+ "Buglidih": {},
+ "Buniadpur": {
+  "lat": 25.385,
+  "lon": 88.384
+ },
+ "Burdwan": {
+  "lat": 23.2324,
+  "lon": 87.8615
+ },
+ "Burdwan Alisa Bus Stand": {},
+ "Burdwan Alisha": {
+  "lat": 23.21848,
+  "lon": 87.89488
+ },
+ "Burdwan Alisha Bus Stand": {
+  "lat": 23.25572,
+  "lon": 87.85691
+ },
+ "Burdwan Bus Stand": {
+  "lat": 23.2324,
+  "lon": 87.8615
+ },
+ "Burdwan Nababhat Bus Stand": {
+  "lat": 23.268347,
+  "lon": 87.826598
+ },
+ "Burdwan Nababhat Bustand": {},
+ "Burdwan Nawabhat Bus Stand": {
+  "lat": 23.25572,
+  "lon": 87.85691
+ },
+ "Burdwan Raj College": {},
+ "Burul": {
+  "lat": 22.384449,
+  "lon": 88.147385
+ },
+ "Canal West": {
+  "lat": 22.582617,
+  "lon": 88.378815
+ },
+ "Canning": {
+  "lat": 22.3094,
+  "lon": 88.6575
+ },
+ "Chaital Ghat": {
+  "lat": 22.51519,
+  "lon": 88.77576
+ },
+ "Chaitanyapur": {
+  "lat": 22.136048,
+  "lon": 88.08323
+ },
+ "Chakla": {
+  "lat": 25.423965,
+  "lon": 88.33571
+ },
+ "Chakta": {
+  "lat": 23.834325,
+  "lon": 87.998281
+ },
+ "Chakulia": {
+  "lat": 22.478149,
+  "lon": 86.721161
+ },
+ "Chalauni": {
+  "lat": 26.88413,
+  "lon": 88.79068
+ },
+ "Champadali More": {
+  "lat": 22.716043,
+  "lon": 88.483086
+ },
+ "Chanchal": {
+  "lat": 25.3891,
+  "lon": 87.9942
+ },
+ "Chandankyari": {},
+ "Chandannagar": {
+  "lat": 22.86225,
+  "lon": 88.36796
+ },
+ "Chandipur": {
+  "district": "South 24 Parganas",
+  "lat": 22.090515,
+  "lon": 87.857727
+ },
+ "Chanditala": {
+  "district": "Howrah",
+  "lat": 22.69316,
+  "lon": 88.25786
+ },
+ "Chandrakona Road": {
+  "district": "Paschim Medinipur",
+  "lat": 22.73523,
+  "lon": 87.33643
+ },
+ "Chandrakona Road Central Bus Stand": {},
+ "Chandrakona Town": {
+  "lat": 22.729481,
+  "lon": 87.51424
+ },
+ "Chapadanga": {
+  "lat": 22.8834,
+  "lon": 88.0152
+ },
+ "Chapra": {
+  "district": "Nadia",
+  "lat": 23.52791,
+  "lon": 88.55429
+ },
+ "Chelyama": {
+  "district": "Purulia",
+  "lat": 23.61576,
+  "lon": 86.55245
+ },
+ "Chendapathar": {
+  "lat": 22.760339,
+  "lon": 86.748104
+ },
+ "Chepua": {
+  "lat": 23.062635,
+  "lon": 86.606193
+ },
+ "Chetla": {
+  "lat": 22.517042,
+  "lon": 88.338381
+ },
+ "Chetla Park": {
+  "lat": 22.52026,
+  "lon": 88.338053
+ },
+ "Chhirudi": {
+  "lat": 23.230028,
+  "lon": 86.756215
+ },
+ "Chichra": {
+  "lat": 22.310761,
+  "lon": 86.885664
+ },
+ "China Mandir": {},
+ "Chingrighata": {
+  "lat": 22.578,
+  "lon": 88.415
+ },
+ "Chinsurah": {
+  "lat": 22.9031,
+  "lon": 88.3968
+ },
+ "Chinsurah Court": {},
+ "Chiria More": {
+  "lat": 22.618724,
+  "lon": 88.3793
+ },
+ "Chirkunda": {
+  "lat": 23.74771,
+  "lon": 86.78804
+ },
+ "Chittaranjan": {
+  "district": "Paschim Bardhaman",
+  "lat": 23.85681,
+  "lon": 86.90324
+ },
+ "Choto Finga": {},
+ "Chowrangee": {},
+ "Chuchura": {
+  "lat": 22.890191,
+  "lon": 88.3695
+ },
+ "Chunakhali": {},
+ "Chunavati": {
+  "lat": 22.56723,
+  "lon": 88.267136
+ },
+ "College More": {
+  "lat": 22.577,
+  "lon": 88.429
+ },
+ "Contai": {
+  "district": "Purba Medinipur",
+  "lat": 21.77985,
+  "lon": 87.74892
+ },
+ "Contai Central": {},
+ "Cooch Behar": {
+  "lat": 26.3239,
+  "lon": 89.4511
+ },
+ "Cossipore": {
+  "lat": 22.615,
+  "lon": 88.368
+ },
+ "Dadpur( Ferighat)": {},
+ "Dahighat": {},
+ "Daichakuria": {
+  "lat": 22.440569,
+  "lon": 86.791456
+ },
+ "Daihata": {},
+ "Dainhat": {
+  "district": "Nadia",
+  "lat": 23.60518,
+  "lon": 88.17172
+ },
+ "Dakghar": {},
+ "Dakshinapan Shopping Complex Dhakuria": {
+  "lat": 22.51055,
+  "lon": 88.366048
+ },
+ "Dakshineswar": {
+  "district": "Howrah",
+  "lat": 22.65567,
+  "lon": 88.3672
+ },
+ "Damda": {
+  "district": "South 24 Parganas",
+  "lat": 23.275966,
+  "lon": 86.353665
+ },
+ "Damniya": {},
+ "Danesh Shaikh Lane": {
+  "lat": 22.557578,
+  "lon": 88.295158
+ },
+ "Dankuni": {
+  "lat": 22.677422,
+  "lon": 88.291491
+ },
+ "Dankuni Housing": {
+  "lat": 22.681454,
+  "lon": 88.295884
+ },
+ "Danrikadoba": {},
+ "Danrka": {
+  "lat": 23.869664,
+  "lon": 87.813597
+ },
+ "Dantan": {
+  "district": "Paschim Medinipur",
+  "lat": 21.94658,
+  "lon": 87.27678
+ },
+ "Dantol": {},
+ "Darbhanga Bihar": {},
+ "Darjeeling": {
+  "lat": 27.041,
+  "lon": 88.2663
+ },
+ "Daroka": {
+  "lat": 25.453024,
+  "lon": 87.866685
+ },
+ "Dasghara": {
+  "lat": 22.96316,
+  "lon": 88.01798
+ },
+ "Dasnagar": {
+  "lat": 22.605093,
+  "lon": 88.310513
+ },
+ "Daspara": {
+  "lat": 22.488898,
+  "lon": 88.421165
+ },
+ "Debra": {
+  "district": "Paschim Medinipur",
+  "lat": 22.3952,
+  "lon": 87.56015
+ },
+ "Delhi": {
+  "lat": 23.217523,
+  "lon": 87.860701
+ },
+ "Derozio College": {
+  "lat": 22.633447,
+  "lon": 88.458295
+ },
+ "Deulihat": {
+  "lat": 22.280668,
+  "lon": 87.966902
+ },
+ "Dhabani": {
+  "lat": 22.859488,
+  "lon": 86.626077
+ },
+ "Dhadka": {
+  "district": "Purulia",
+  "lat": 22.78333,
+  "lon": 86.5
+ },
+ "Dhakuria": {
+  "lat": 22.504,
+  "lon": 88.368
+ },
+ "Dhaldanga": {
+  "lat": 23.204846,
+  "lon": 87.069666
+ },
+ "Dhamakhali": {
+  "lat": 22.3619,
+  "lon": 88.8687
+ },
+ "Dhanara": {
+  "lat": 22.738128,
+  "lon": 86.986761
+ },
+ "Dhanbad": {
+  "lat": 23.790966,
+  "lon": 86.428956
+ },
+ "Dhanmath": {
+  "lat": 26.282216,
+  "lon": 89.694005
+ },
+ "Dharmatala": {
+  "lat": 22.563752,
+  "lon": 88.353457
+ },
+ "Dharsa": {},
+ "Dheko": {
+  "district": "Murshidabad",
+  "lat": 24.47638,
+  "lon": 87.81591
+ },
+ "Dhulagarh": {
+  "lat": 22.58213,
+  "lon": 88.171
+ },
+ "Dhulagori": {
+  "lat": 22.583323,
+  "lon": 88.180905
+ },
+ "Dhulian": {
+  "lat": 24.677401,
+  "lon": 87.928703
+ },
+ "Dhuliyan": {
+  "lat": 24.677401,
+  "lon": 87.928703
+ },
+ "Dhumsai": {
+  "lat": 22.1121,
+  "lon": 87.2141
+ },
+ "Dhupguri": {
+  "lat": 26.58904,
+  "lon": 89.00732
+ },
+ "Diamond": {},
+ "Diamond Harbour": {
+  "lat": 22.1912,
+  "lon": 88.1903
+ },
+ "Diamond Park": {
+  "lat": 22.4514,
+  "lon": 88.302731
+ },
+ "Digha": {
+  "district": "Purba Medinipur",
+  "lat": 21.62776,
+  "lon": 87.51965
+ },
+ "Digha Border": {
+  "lat": 21.622499,
+  "lon": 87.508698
+ },
+ "Digha Border &amp; Bus Stand": {},
+ "Dihibhursut": {
+  "lat": 22.778485,
+  "lon": 87.982318
+ },
+ "Dinanathpur": {},
+ "Dinhata": {
+  "district": "Cooch Behar",
+  "lat": 26.13526,
+  "lon": 89.46129
+ },
+ "Dobhi": {
+  "lat": 24.5821,
+  "lon": 84.9712
+ },
+ "Domjur": {
+  "lat": 22.635937,
+  "lon": 88.220971
+ },
+ "Domkal": {
+  "district": "Murshidabad",
+  "lat": 24.12065,
+  "lon": 88.54393
+ },
+ "Dostipur": {
+  "lat": 22.275099,
+  "lon": 88.212956
+ },
+ "Dum Dum": {
+  "lat": 22.633253,
+  "lon": 88.414136
+ },
+ "Dum Dum 11A Stand": {},
+ "Dumdum": {
+  "lat": 22.642,
+  "lon": 88.431
+ },
+ "Dumdum Canton": {
+  "lat": 22.63341,
+  "lon": 88.42286
+ },
+ "Dumdum Cantonment": {
+  "lat": 22.63333,
+  "lon": 88.41667
+ },
+ "Dumdum Station": {
+  "lat": 22.642,
+  "lon": 88.431
+ },
+ "Dumka": {
+  "lat": 22.267063,
+  "lon": 88.62733
+ },
+ "Dumurjola": {},
+ "Dumurtore": {},
+ "Dunlop": {
+  "lat": 22.652496,
+  "lon": 88.3773
+ },
+ "Durgachak": {
+  "district": "Purba Medinipur",
+  "lat": 22.07576,
+  "lon": 88.13747
+ },
+ "Durgapur": {
+  "lat": 23.5204,
+  "lon": 87.3119
+ },
+ "Durgapur (City Center)": {
+  "lat": 23.495046,
+  "lon": 87.297902
+ },
+ "Durgapur City Center": {
+  "lat": 23.538776,
+  "lon": 87.293811
+ },
+ "Durgapur St.": {
+  "lat": 23.55575,
+  "lon": 87.274273
+ },
+ "Durgapur Station": {
+  "lat": 23.5204,
+  "lon": 87.3119
+ },
+ "Duttapara": {},
+ "Duttaphulia": {
+  "lat": 23.239877,
+  "lon": 88.705662
+ },
+ "Duttapukur": {
+  "lat": 22.7711,
+  "lon": 88.53964
+ },
+ "Eco Space": {
+  "lat": 22.58664,
+  "lon": 88.49063
+ },
+ "Eden City": {},
+ "Egra": {
+  "district": "Purba Medinipur",
+  "lat": 21.89947,
+  "lon": 87.53794
+ },
+ "Eklakshmi": {},
+ "Esplanade": {
+  "lat": 22.5645,
+  "lon": 88.351
+ },
+ "Esplanade Metro": {
+  "lat": 22.561554,
+  "lon": 88.350085
+ },
+ "Falakata": {
+  "lat": 26.5167,
+  "lon": 89.2
+ },
+ "Falta": {
+  "lat": 22.296376,
+  "lon": 88.105847
+ },
+ "Falta Sector 1": {},
+ "Farakka": {
+  "district": "Malda",
+  "lat": 24.81667,
+  "lon": 87.9
+ },
+ "Fatehpur": {
+  "district": "Birbhum",
+  "lat": 22.28601,
+  "lon": 88.23627
+ },
+ "Fatickgachi": {},
+ "Fatikgachi": {
+  "lat": 22.6841,
+  "lon": 88.1972
+ },
+ "Fishery Gate": {},
+ "Forbesganj Bihar": {},
+ "Fulberia": {
+  "lat": 22.890877,
+  "lon": 87.415119
+ },
+ "Fulkusma": {
+  "lat": 22.70987,
+  "lon": 86.86558
+ },
+ "Furfura Sharif": {},
+ "Futishanko": {
+  "lat": 23.745049,
+  "lon": 87.947095
+ },
+ "Gadiara": {
+  "lat": 22.221681,
+  "lon": 88.045431
+ },
+ "Gadkhali": {},
+ "Gaighata (Habra)": {
+  "lat": 22.936058,
+  "lon": 88.743338
+ },
+ "Galsi": {
+  "lat": 23.33928,
+  "lon": 87.68926
+ },
+ "Ganga Nagar": {},
+ "Gangadharpur": {
+  "lat": 23.144128,
+  "lon": 88.396698
+ },
+ "Ganganagar": {},
+ "Gangarampur": {
+  "lat": 25.4,
+  "lon": 88.52
+ },
+ "Gangasagar": {},
+ "Gangtok": {},
+ "Garamba": {},
+ "Garchakraberia": {
+  "lat": 22.514668,
+  "lon": 88.249021
+ },
+ "Garerghat": {},
+ "Garh Bhowanipore": {},
+ "Garhbeta": {
+  "district": "Paschim Medinipur",
+  "lat": 22.844562,
+  "lon": 87.320972
+ },
+ "Garhbhowanipur": {},
+ "Garia": {
+  "district": "South 24 Parganas",
+  "lat": 22.46323,
+  "lon": 88.39788
+ },
+ "Garia A.C": {},
+ "Garia Bus Stand": {
+  "lat": 22.46323,
+  "lon": 88.39788
+ },
+ "Garia Metro": {
+  "lat": 22.468,
+  "lon": 88.397
+ },
+ "Garia Station": {
+  "lat": 22.46323,
+  "lon": 88.39788
+ },
+ "Gariahat": {
+  "lat": 22.517,
+  "lon": 88.366
+ },
+ "Garomba": {},
+ "Gayeshpur": {
+  "lat": 22.953206,
+  "lon": 88.473657
+ },
+ "Gazole": {
+  "lat": 25.211304,
+  "lon": 88.193909
+ },
+ "Ghasbagan": {},
+ "Ghatakpukur": {
+  "lat": 22.494623,
+  "lon": 88.608698
+ },
+ "Ghatal": {
+  "district": "Purba Medinipur",
+  "lat": 22.66244,
+  "lon": 87.73399
+ },
+ "Ghola Kadam Tala": {},
+ "Ghumuria": {},
+ "Gidhni": {
+  "district": "Jhargram",
+  "lat": 22.48449,
+  "lon": 86.85498
+ },
+ "Goaltore": {
+  "lat": 22.70989,
+  "lon": 87.169777
+ },
+ "Gobindapur": {
+  "district": "Howrah",
+  "lat": 22.372846,
+  "lon": 88.416076
+ },
+ "Godapiasal": {
+  "district": "Paschim Medinipur",
+  "lat": 22.53641,
+  "lon": 87.32783
+ },
+ "Gogra": {
+  "lat": 23.015399,
+  "lon": 87.581606
+ },
+ "Golf Green": {
+  "lat": 22.491954,
+  "lon": 88.361515
+ },
+ "Golpark": {
+  "lat": 22.513,
+  "lon": 88.365
+ },
+ "Gomunda": {
+  "lat": 21.818491,
+  "lon": 87.341399
+ },
+ "Gopalganj Bihar": {},
+ "Gopalnagar": {
+  "district": "Hooghly",
+  "lat": 23.1371,
+  "lon": 86.594481
+ },
+ "Gopalpur": {
+  "district": "North 24 Parganas",
+  "lat": 22.50754,
+  "lon": 88.281532
+ },
+ "Gopiballabpur": {
+  "lat": 22.206679,
+  "lon": 86.896087
+ },
+ "Gopiganj": {
+  "lat": 22.6,
+  "lon": 87.72
+ },
+ "Gorakhpur": {},
+ "Gotan": {},
+ "Gouripur": {
+  "lat": 22.662466,
+  "lon": 88.442071
+ },
+ "Goyespur": {},
+ "Greenfield City": {
+  "lat": 22.49664,
+  "lon": 88.275105
+ },
+ "Guniada": {
+  "lat": 23.366529,
+  "lon": 86.863077
+ },
+ "Gurap": {
+  "lat": 23.034397,
+  "lon": 88.12172
+ },
+ "Gurudaspur": {},
+ "Guskara": {
+  "lat": 23.489998,
+  "lon": 87.733397
+ },
+ "HMG College": {},
+ "Habra": {
+  "lat": 22.84202,
+  "lon": 88.65606
+ },
+ "Habra Depot": {
+  "lat": 22.84047,
+  "lon": 88.66033
+ },
+ "Habra Station": {
+  "lat": 22.84202,
+  "lon": 88.65606
+ },
+ "Habra WBTC Depot": {},
+ "Hakimpur": {},
+ "Haldia": {
+  "district": "Purba Medinipur",
+  "lat": 22.06046,
+  "lon": 88.10975
+ },
+ "Haldia Township": {},
+ "Haldia Via-Kolkata": {},
+ "Haludkanali": {
+  "lat": 22.879806,
+  "lon": 86.878606
+ },
+ "Hantal": {},
+ "Hari Mohan Ghosh College": {},
+ "Haridebpur": {
+  "lat": 22.480862,
+  "lon": 88.336241
+ },
+ "Haridevpur": {
+  "lat": 22.45713,
+  "lon": 88.337396
+ },
+ "Harinarayanpur": {
+  "district": "Howrah",
+  "lat": 22.60028,
+  "lon": 88.1125
+ },
+ "Harinavi": {
+  "lat": 22.410657,
+  "lon": 88.41938
+ },
+ "Haripal Station": {
+  "lat": 22.83,
+  "lon": 88.11
+ },
+ "Harishpur": {
+  "lat": 24.512727,
+  "lon": 87.935557
+ },
+ "Haroa (upto Kholapota)": {},
+ "Haroa Bazar": {
+  "lat": 22.60648,
+  "lon": 88.67829
+ },
+ "Haroa Bridge": {
+  "lat": 22.610751,
+  "lon": 88.51907
+ },
+ "Hasnabad": {
+  "lat": 22.57073,
+  "lon": 88.91693
+ },
+ "Hatiara": {
+  "lat": 22.602417,
+  "lon": 88.442295
+ },
+ "Hatibari": {
+  "lat": 22.867161,
+  "lon": 87.095362
+ },
+ "Hatibari Border": {},
+ "Hatishala": {
+  "lat": 22.506728,
+  "lon": 88.537909
+ },
+ "Hazaribagh": {},
+ "Hazra": {
+  "lat": 22.52303,
+  "lon": 88.35058
+ },
+ "Hematpur": {
+  "lat": 23.4133,
+  "lon": 88.2578
+ },
+ "Hemnagar": {},
+ "Henria": {
+  "lat": 21.968524,
+  "lon": 87.803593
+ },
+ "Hetia": {
+  "lat": 23.093555,
+  "lon": 87.493233
+ },
+ "Hetiya": {},
+ "High Court": {
+  "lat": 22.56822,
+  "lon": 88.343384
+ },
+ "Hijli Sorif": {},
+ "Hili": {
+  "lat": 25.285,
+  "lon": 88.995
+ },
+ "Hoomgarh": {
+  "lat": 22.852862,
+  "lon": 87.34661
+ },
+ "Howrah": {
+  "district": "Howrah",
+  "lat": 22.57688,
+  "lon": 88.31857
+ },
+ "Howrah Fire Station": {
+  "lat": 22.589843,
+  "lon": 88.336298
+ },
+ "Howrah Maidan": {
+  "lat": 22.589,
+  "lon": 88.334
+ },
+ "Howrah Station": {
+  "lat": 22.5838,
+  "lon": 88.3426
+ },
+ "Hura": {
+  "district": "Purulia",
+  "lat": 23.30337,
+  "lon": 86.65717
+ },
+ "Illambazar": {
+  "lat": 23.620483,
+  "lon": 87.53833
+ },
+ "Indas": {
+  "lat": 23.106323,
+  "lon": 87.649719
+ },
+ "Indus": {
+  "lat": 23.12951,
+  "lon": 87.61517
+ },
+ "Indus Via-Kolkata": {},
+ "Irhpala": {},
+ "Islampur": {
+  "district": "Jalpaiguri",
+  "lat": 26.26541,
+  "lon": 88.18982
+ },
+ "Itaberia": {
+  "lat": 23.397216,
+  "lon": 88.567429
+ },
+ "Jadavpore": {},
+ "Jadavpur 8B": {
+  "lat": 22.497,
+  "lon": 88.371
+ },
+ "Jafarpur": {},
+ "Jafarpur(Barasat)": {
+  "lat": 22.77999,
+  "lon": 88.38518
+ },
+ "Jagardanga": {
+  "lat": 22.854907,
+  "lon": 87.227166
+ },
+ "Jagatballavpur": {
+  "lat": 22.450433,
+  "lon": 88.132487
+ },
+ "Jaguli": {
+  "lat": 23.037152,
+  "lon": 88.592105
+ },
+ "Jaigaon": {},
+ "Jairambati": {},
+ "Jajigram": {
+  "lat": 23.628508,
+  "lon": 88.103902
+ },
+ "Jaleswar": {
+  "lat": 21.79749,
+  "lon": 87.220491
+ },
+ "Jalpaiguri": {
+  "lat": 26.5414,
+  "lon": 88.7196
+ },
+ "Jamalpur": {
+  "district": "Purba Bardhaman",
+  "lat": 23.06312,
+  "lon": 87.991118
+ },
+ "Jamirgachi": {},
+ "Jamtora": {
+  "lat": 23.565853,
+  "lon": 86.677962
+ },
+ "Jamtoria": {
+  "lat": 22.903638,
+  "lon": 86.638829
+ },
+ "Jamuria": {
+  "lat": 23.7,
+  "lon": 87.08
+ },
+ "Jangipara": {
+  "lat": 22.769119,
+  "lon": 88.052296
+ },
+ "Jangipur": {
+  "district": "Murshidabad",
+  "lat": 24.47001,
+  "lon": 88.07659
+ },
+ "Japani Gate": {},
+ "Jaydeb Kenduli": {},
+ "Jayrambati": {
+  "lat": 22.92387,
+  "lon": 87.610545
+ },
+ "Jhalda": {
+  "lat": 23.3657,
+  "lon": 85.975899
+ },
+ "Jhantipahari": {
+  "lat": 23.353363,
+  "lon": 86.904491
+ },
+ "Jhargram": {
+  "district": "Jhargram",
+  "lat": 22.45384,
+  "lon": 86.99497
+ },
+ "Jharia": {},
+ "Jharkhali": {
+  "lat": 22.049258,
+  "lon": 88.663124
+ },
+ "Jhikira": {
+  "lat": 22.623551,
+  "lon": 87.914066
+ },
+ "Jhilimili": {
+  "district": "Jhargram",
+  "lat": 22.81392,
+  "lon": 86.64575
+ },
+ "Jibantala": {
+  "lat": 22.416439,
+  "lon": 88.660747
+ },
+ "Jirabaid": {},
+ "Jirat": {
+  "lat": 23.09,
+  "lon": 88.46
+ },
+ "Jodhpur Park": {
+  "lat": 22.5055,
+  "lon": 88.3635
+ },
+ "Joka": {
+  "lat": 22.4531,
+  "lon": 88.30227
+ },
+ "Joka Bridge": {
+  "lat": 22.450508,
+  "lon": 88.308738
+ },
+ "Joka Depot": {
+  "lat": 22.448395,
+  "lon": 88.293958
+ },
+ "Jorda": {
+  "lat": 23.168688,
+  "lon": 86.834018
+ },
+ "Jorehira": {
+  "lat": 23.428865,
+  "lon": 86.888028
+ },
+ "Joydeb": {
+  "lat": 25.195836,
+  "lon": 87.941331
+ },
+ "Joynagar": {
+  "lat": 22.171337,
+  "lon": 88.41446
+ },
+ "Joypur": {
+  "lat": 23.040584,
+  "lon": 87.456204
+ },
+ "Joyrambati": {
+  "lat": 22.922488,
+  "lon": 87.612584
+ },
+ "Joyrampur": {
+  "district": "Purba Bardhaman",
+  "lat": 23.179426,
+  "lon": 87.339815
+ },
+ "Julpia": {
+  "lat": 22.35841,
+  "lon": 88.35628
+ },
+ "Jumainaskar Hat": {},
+ "Junput": {},
+ "Kachrapara": {},
+ "Kachuberia Sagar Island": {},
+ "Kadamtala": {
+  "lat": 22.469917,
+  "lon": 88.310709
+ },
+ "Kaijuri Bazar": {},
+ "Kakdwip": {
+  "lat": 21.87914,
+  "lon": 88.1913
+ },
+ "Kaktiya": {
+  "lat": 23.211097,
+  "lon": 87.500254
+ },
+ "Kalabani": {
+  "lat": 23.404088,
+  "lon": 86.567118
+ },
+ "Kalitala Rajchandrapur": {
+  "lat": 22.655342,
+  "lon": 88.316997
+ },
+ "Kalna": {
+  "district": "Nadia",
+  "lat": 23.21944,
+  "lon": 88.36295
+ },
+ "Kalna Bus Stand": {
+  "lat": 23.21944,
+  "lon": 88.36295
+ },
+ "Kalyani": {
+  "district": "Hooghly",
+  "lat": 22.9757,
+  "lon": 88.4337
+ },
+ "Kalyani (Ishwargupta Setu)": {
+  "lat": 22.9757,
+  "lon": 88.4337
+ },
+ "Kalyani Ishwsar Gupta Setu": {},
+ "Kamal Talkies": {
+  "lat": 22.548294,
+  "lon": 88.289061
+ },
+ "Kamalgazi": {
+  "lat": 22.449524,
+  "lon": 88.395539
+ },
+ "Kamalnagar": {},
+ "Kamalpur": {
+  "district": "Uttar Dinajpur",
+  "lat": 23.2999401,
+  "lon": 86.8475514
+ },
+ "Kamardanga": {},
+ "Kamarhati": {
+  "lat": 22.672,
+  "lon": 88.376
+ },
+ "Kamarpukur": {
+  "district": "South 24 Parganas",
+  "lat": 22.91072,
+  "lon": 87.65064
+ },
+ "Kanchkol": {},
+ "Kanchrapara": {
+  "lat": 22.943604,
+  "lon": 88.462353
+ },
+ "Kandi": {
+  "district": "Murshidabad",
+  "lat": 23.95946,
+  "lon": 88.04018
+ },
+ "Kandra": {
+  "lat": 23.72879,
+  "lon": 87.97036
+ },
+ "Kankardanga": {},
+ "Kankrajhore": {},
+ "Kankurgachi": {
+  "lat": 22.58,
+  "lon": 88.396
+ },
+ "Kanmari Bazar": {},
+ "Kantakhali": {
+  "lat": 22.492234,
+  "lon": 88.897789
+ },
+ "Kantore": {
+  "lat": 22.883149,
+  "lon": 87.190287
+ },
+ "Karimpur": {
+  "district": "Murshidabad",
+  "lat": 23.980451,
+  "lon": 88.625923
+ },
+ "Karunamoyee": {
+  "lat": 22.58638,
+  "lon": 88.421531
+ },
+ "Kasba": {
+  "lat": 22.516,
+  "lon": 88.387
+ },
+ "Kasba Rathtala": {
+  "lat": 22.517554,
+  "lon": 88.374775
+ },
+ "Kashipur": {
+  "district": "Purulia",
+  "lat": 23.43444,
+  "lon": 86.66723
+ },
+ "Katakhali": {},
+ "Katwa": {
+  "district": "Nadia",
+  "lat": 23.64558,
+  "lon": 88.13258
+ },
+ "Kenjakura": {
+  "lat": 23.271639,
+  "lon": 86.934038
+ },
+ "Keshargarh": {},
+ "Keshpur": {
+  "district": "Paschim Medinipur",
+  "lat": 22.55468,
+  "lon": 87.46109
+ },
+ "Kestor": {
+  "lat": 24.420796,
+  "lon": 87.869244
+ },
+ "Ketugram": {
+  "district": "Murshidabad",
+  "lat": 23.70115,
+  "lon": 88.04532
+ },
+ "Khagraghat": {
+  "lat": 24.106842,
+  "lon": 88.226481
+ },
+ "Kharagpur": {
+  "district": "Paschim Medinipur",
+  "lat": 22.33971,
+  "lon": 87.32501
+ },
+ "Kharagpur Bus Stand": {
+  "lat": 22.33971,
+  "lon": 87.32501
+ },
+ "Kharagpur Station": {
+  "lat": 22.33971,
+  "lon": 87.32501
+ },
+ "Khardah Police Station": {},
+ "Khardaha": {
+  "lat": 22.71861,
+  "lon": 88.37806
+ },
+ "Kharibari": {
+  "lat": 22.64611,
+  "lon": 88.54928
+ },
+ "Khariberia": {
+  "lat": 22.40527,
+  "lon": 88.29234
+ },
+ "Kharika": {
+  "lat": 22.905677,
+  "lon": 86.988121
+ },
+ "Kharika Mathani": {
+  "lat": 22.003996,
+  "lon": 87.142755
+ },
+ "Kharkushma": {},
+ "Khatra": {
+  "district": "Bankura",
+  "lat": 22.97617,
+  "lon": 86.85462
+ },
+ "Khejurhati": {},
+ "Khetua": {
+  "lat": 22.660013,
+  "lon": 87.460922
+ },
+ "Khidderpur": {
+  "lat": 25.207499,
+  "lon": 88.755137
+ },
+ "Khirpai": {
+  "district": "Paschim Medinipur",
+  "lat": 22.70996,
+  "lon": 87.61768
+ },
+ "Khudiram Park": {},
+ "Khudiram Park (Sarsuna)": {},
+ "Kidderpore": {
+  "lat": 22.538,
+  "lon": 88.332
+ },
+ "Kirnahar": {
+  "district": "Birbhum",
+  "lat": 23.75802,
+  "lon": 87.87404
+ },
+ "Kishorimohonpur": {},
+ "Kolaghat": {
+  "lat": 22.43252,
+  "lon": 87.85938
+ },
+ "Kolkata": {
+  "district": "Kolkata",
+  "lat": 22.56263,
+  "lon": 88.36304
+ },
+ "Kolkata (Chandpal)": {
+  "lat": 22.56263,
+  "lon": 88.36304
+ },
+ "Kolkata A.C": {
+  "lat": 22.545027,
+  "lon": 88.272018
+ },
+ "Kolkata Station": {},
+ "Kolkata West International City": {},
+ "Kona": {
+  "lat": 22.626341,
+  "lon": 88.299385
+ },
+ "Kona More": {
+  "lat": 22.61847,
+  "lon": 88.29688
+ },
+ "Kotshila": {
+  "district": "Purulia",
+  "lat": 23.40207,
+  "lon": 86.07017
+ },
+ "Kotulpur": {
+  "district": "Purba Bardhaman",
+  "lat": 23.0119,
+  "lon": 87.59382
+ },
+ "Krishnabati": {
+  "lat": 22.896793,
+  "lon": 87.928863
+ },
+ "Krishnanagar": {
+  "district": "Nadia",
+  "lat": 23.40576,
+  "lon": 88.49073
+ },
+ "Krishnanagar High Road": {
+  "lat": 23.40576,
+  "lon": 88.49073
+ },
+ "Kudghat": {
+  "lat": 22.482549,
+  "lon": 88.346075
+ },
+ "Kuilapal": {
+  "lat": 22.831972,
+  "lon": 86.623391
+ },
+ "Kukrahati": {
+  "lat": 22.187065,
+  "lon": 88.119895
+ },
+ "Kulgachia": {
+  "lat": 22.468595,
+  "lon": 88.01692
+ },
+ "Kuli": {
+  "district": "Malda",
+  "lat": 23.969061,
+  "lon": 87.954768
+ },
+ "Kulpi": {
+  "lat": 22.07903,
+  "lon": 88.23741
+ },
+ "Kulti": {
+  "district": "Paschim Bardhaman",
+  "lat": 23.73166,
+  "lon": 86.84372
+ },
+ "Kultikri": {
+  "lat": 22.165919,
+  "lon": 87.162518
+ },
+ "Kundghat": {},
+ "Kushdwip": {
+  "lat": 23.153786,
+  "lon": 87.433741
+ },
+ "Kusumgram": {
+  "lat": 23.389846,
+  "lon": 88.127861
+ },
+ "Kusumgram Bus Stand": {
+  "lat": 23.389846,
+  "lon": 88.127861
+ },
+ "Kuthighat": {},
+ "Kutni": {
+  "lat": 22.977513,
+  "lon": 86.561167
+ },
+ "Labhpur": {
+  "lat": 23.818418,
+  "lon": 87.802636
+ },
+ "Lachhipur": {
+  "lat": 22.842464,
+  "lon": 86.886554
+ },
+ "Lake Town (Jaya Cinema)": {
+  "lat": 22.604267,
+  "lon": 88.407007
+ },
+ "Laketown": {
+  "lat": 22.604267,
+  "lon": 88.407007
+ },
+ "Lakhuria": {},
+ "Lakshanpur": {
+  "lat": 23.341189,
+  "lon": 86.573643
+ },
+ "Lakshmikantapur Station": {},
+ "Lakshmisagar": {
+  "district": "Bankura",
+  "lat": 22.92744,
+  "lon": 87.01375
+ },
+ "Lalgarh": {
+  "district": "Jhargram",
+  "lat": 22.58732,
+  "lon": 87.04968
+ },
+ "Lalgola": {
+  "district": "Murshidabad",
+  "lat": 24.42244,
+  "lon": 88.25238
+ },
+ "Lalpur": {
+  "lat": 23.310716,
+  "lon": 86.622644
+ },
+ "Langalhata": {},
+ "Langolpota": {},
+ "Lauhati": {
+  "lat": 22.625093,
+  "lon": 88.489158
+ },
+ "Layalka": {
+  "lat": 22.485519,
+  "lon": 88.370326
+ },
+ "Leather Complex": {
+  "lat": 22.507952,
+  "lon": 88.523935
+ },
+ "Lebukhali": {
+  "lat": 22.380338,
+  "lon": 88.95129
+ },
+ "Lodda": {},
+ "Lot No. 8": {},
+ "Lucknow": {},
+ "Madanmohanpur": {
+  "lat": 24.488461,
+  "lon": 86.785648
+ },
+ "Madansole": {},
+ "Madha Khali": {
+  "lat": 21.99828,
+  "lon": 87.745419
+ },
+ "Madhyamgram": {
+  "district": "North 24 Parganas",
+  "lat": 22.68944,
+  "lon": 88.44594
+ },
+ "Magra": {
+  "district": "Hooghly",
+  "lat": 22.98809,
+  "lon": 88.37308
+ },
+ "Mahamayatala": {
+  "lat": 22.452932,
+  "lon": 88.391113
+ },
+ "Mahara": {
+  "district": "Malda",
+  "lat": 23.082506,
+  "lon": 86.5078
+ },
+ "Maheshpur": {
+  "lat": 25.334344,
+  "lon": 88.274285
+ },
+ "Mahishbathan": {
+  "lat": 23.929185,
+  "lon": 88.612105
+ },
+ "Mainaguri": {
+  "lat": 26.56263,
+  "lon": 88.8204
+ },
+ "Maipith": {},
+ "Majhdia": {
+  "lat": 23.414562,
+  "lon": 88.719031
+ },
+ "Majuria": {
+  "lat": 23.559405,
+  "lon": 87.501619
+ },
+ "Malamba": {
+  "lat": 23.364306,
+  "lon": 88.069713
+ },
+ "Malancha": {
+  "lat": 22.500242,
+  "lon": 88.767235
+ },
+ "Malbazar": {
+  "district": "Kalimpong",
+  "lat": 26.85,
+  "lon": 88.75
+ },
+ "Malda": {
+  "district": "Malda",
+  "lat": 25.00447,
+  "lon": 88.14573
+ },
+ "Maldanga Bus Stand": {
+  "lat": 23.357751,
+  "lon": 87.176232
+ },
+ "Malipanchghara": {
+  "lat": 22.602337,
+  "lon": 88.363223
+ },
+ "Manbazar": {
+  "district": "Purulia",
+  "lat": 23.0591,
+  "lon": 86.66269
+ },
+ "Mandarmani": {
+  "lat": 21.6661,
+  "lon": 87.7011
+ },
+ "Mandirtala": {
+  "lat": 22.44893,
+  "lon": 88.428504
+ },
+ "Mango": {},
+ "Mangrol": {},
+ "Mangrul": {
+  "lat": 22.790564,
+  "lon": 87.667765
+ },
+ "Manihara": {
+  "lat": 23.426219,
+  "lon": 86.839978
+ },
+ "Matapara": {},
+ "Mathabhanga": {
+  "district": "Cooch Behar",
+  "lat": 26.539303,
+  "lon": 88.817877
+ },
+ "Mathpukur": {
+  "lat": 22.548669,
+  "lon": 88.40052
+ },
+ "Mayapur": {
+  "district": "Purba Medinipur",
+  "lat": 22.862378,
+  "lon": 87.860427
+ },
+ "Mayapur Hulor Ghat Bus Stand": {
+  "lat": 23.426259,
+  "lon": 88.391867
+ },
+ "Maynaguri": {
+  "lat": 26.578607,
+  "lon": 88.822868
+ },
+ "Mayta": {},
+ "Mecheda": {
+  "lat": 22.414105,
+  "lon": 87.85883
+ },
+ "Mecheda Station": {
+  "lat": 22.414105,
+  "lon": 87.85883
+ },
+ "Medinipur": {
+  "district": "Paschim Medinipur",
+  "lat": 22.42114,
+  "lon": 87.32257
+ },
+ "Memari": {
+  "district": "Purba Bardhaman",
+  "lat": 23.17647,
+  "lon": 88.09749
+ },
+ "Metiabruz": {
+  "lat": 22.545949,
+  "lon": 88.270277
+ },
+ "Metiabruz S.S. Hospital": {},
+ "Metiabruz Ssp Hospital": {
+  "lat": 22.545961,
+  "lon": 88.262267
+ },
+ "Midnapore": {
+  "lat": 22.4257,
+  "lon": 87.3199
+ },
+ "Midnapore Central Bus Stand": {
+  "lat": 22.438901,
+  "lon": 87.315401
+ },
+ "Midnapur": {
+  "lat": 22.42114,
+  "lon": 87.32257
+ },
+ "Milan More": {},
+ "Milk Colony": {
+  "lat": 22.60349,
+  "lon": 88.392718
+ },
+ "Milk Colony 3B": {
+  "lat": 22.60349,
+  "lon": 88.392718
+ },
+ "Mirganj": {},
+ "Mirzapur": {
+  "district": "Murshidabad",
+  "lat": 23.286582,
+  "lon": 87.882868
+ },
+ "Modanshola": {},
+ "Mohanpur": {
+  "district": "Paschim Medinipur",
+  "lat": 22.227049,
+  "lon": 88.187861
+ },
+ "Mohar": {
+  "lat": 22.521433,
+  "lon": 88.346446
+ },
+ "Mohishpota": {
+  "lat": 25.226836,
+  "lon": 88.56584
+ },
+ "Molian": {
+  "lat": 23.102678,
+  "lon": 86.805762
+ },
+ "Monteswar": {},
+ "Moonbeam": {},
+ "Morebandh": {},
+ "Mougram": {},
+ "Mourigram": {
+  "lat": 22.604729,
+  "lon": 88.249834
+ },
+ "Moyna": {
+  "lat": 22.252502,
+  "lon": 87.774475
+ },
+ "Moyna Checkpost": {
+  "lat": 22.753925,
+  "lon": 88.508669
+ },
+ "Moynaguri": {},
+ "Moynapur": {},
+ "Muchighata": {},
+ "Mukundapur": {
+  "district": "Hooghly",
+  "lat": 22.492739,
+  "lon": 88.402186
+ },
+ "Mukutmanipur": {
+  "lat": 22.962559,
+  "lon": 86.787522
+ },
+ "Mundumari": {
+  "lat": 22.308008,
+  "lon": 87.541119
+ },
+ "Munshirhat": {
+  "lat": 22.662482,
+  "lon": 88.094765
+ },
+ "Muzaffarpur Bihar": {},
+ "NJP": {},
+ "NJP-GB-MM": {},
+ "Nababhat": {
+  "lat": 23.268347,
+  "lon": 87.826598
+ },
+ "Nabadwip": {
+  "district": "Nadia",
+  "lat": 23.4067,
+  "lon": 88.36861
+ },
+ "Nabadwip Bus Stand": {
+  "lat": 23.4067,
+  "lon": 88.36861
+ },
+ "Nabadwip Railgate": {
+  "lat": 23.4067,
+  "lon": 88.36861
+ },
+ "Nabanna": {
+  "lat": 22.5562,
+  "lon": 88.3241
+ },
+ "Nabatkati": {},
+ "Nadanghat": {
+  "lat": 23.373418,
+  "lon": 88.253147
+ },
+ "Nadanghat Bus Stand": {
+  "lat": 23.373418,
+  "lon": 88.253147
+ },
+ "Nadihi": {
+  "lat": 23.398789,
+  "lon": 87.018459
+ },
+ "Nagar": {
+  "lat": 24.09077,
+  "lon": 87.98695
+ },
+ "Nager Bazar": {
+  "lat": 22.63,
+  "lon": 88.42
+ },
+ "Nahata": {
+  "lat": 23.412671,
+  "lon": 88.736022
+ },
+ "Naihati": {
+  "lat": 22.88661,
+  "lon": 88.4242
+ },
+ "Naihati Bus Terminus": {},
+ "Naihati Municipality": {},
+ "Naihati Station": {
+  "lat": 22.89396,
+  "lon": 88.41521
+ },
+ "Nainan": {
+  "lat": 22.267795,
+  "lon": 88.095925
+ },
+ "Namkhana": {
+  "lat": 21.75668,
+  "lon": 88.22223
+ },
+ "Nandakumar": {
+  "district": "Purba Medinipur",
+  "lat": 22.18982,
+  "lon": 87.91873
+ },
+ "Nandi Bagan": {
+  "lat": 22.507778,
+  "lon": 88.386903
+ },
+ "Nandigram": {
+  "district": "Purba Medinipur",
+  "lat": 22.00176,
+  "lon": 87.95944
+ },
+ "Nanur": {
+  "lat": 23.702698,
+  "lon": 87.867493
+ },
+ "Napara": {
+  "district": "North 24 Parganas",
+  "lat": 22.67278,
+  "lon": 88.46944
+ },
+ "Narit": {},
+ "Natunhat": {
+  "lat": 23.5402,
+  "lon": 87.9024
+ },
+ "Nawabhat Bus Stand": {
+  "lat": 23.268347,
+  "lon": 87.826598
+ },
+ "Nawabhat Bus Stand, Burdwan": {
+  "lat": 23.268347,
+  "lon": 87.826598
+ },
+ "Nawpara": {},
+ "Nayabad": {
+  "lat": 22.485653,
+  "lon": 88.412459
+ },
+ "Nazat": {},
+ "Nazipur": {
+  "lat": 23.875715,
+  "lon": 88.537312
+ },
+ "Neilgunj": {},
+ "Neradeul": {
+  "lat": 22.6274,
+  "lon": 87.4444
+ },
+ "Netaji Nagar": {
+  "lat": 22.483,
+  "lon": 88.362
+ },
+ "New Alipore": {
+  "lat": 22.504,
+  "lon": 88.332
+ },
+ "New Barrackpore": {
+  "lat": 22.68724,
+  "lon": 88.44476
+ },
+ "New Town": {
+  "lat": 22.59062,
+  "lon": 88.476222
+ },
+ "New Town (Sapoorji)": {
+  "lat": 22.58161,
+  "lon": 88.45273
+ },
+ "Newtown Bus Stand": {
+  "lat": 22.581,
+  "lon": 88.464
+ },
+ "Nigon": {},
+ "Nilgunge": {
+  "lat": 22.733915,
+  "lon": 88.408135
+ },
+ "Nimpith": {
+  "lat": 22.154654,
+  "lon": 88.451532
+ },
+ "Nimta Bazar": {
+  "lat": 22.667638,
+  "lon": 88.407654
+ },
+ "Nirsa": {},
+ "Noapara": {
+  "lat": 22.639842,
+  "lon": 88.394134
+ },
+ "Noorpur": {
+  "lat": 26.63708,
+  "lon": 89.679513
+ },
+ "Nutanhat": {
+  "lat": 23.54176,
+  "lon": 87.907852
+ },
+ "Old Dakghar": {},
+ "Old Digha": {
+  "lat": 21.624429,
+  "lon": 87.524975
+ },
+ "Omarpur": {
+  "lat": 24.41,
+  "lon": 88.02
+ },
+ "P More": {
+  "lat": 22.802277,
+  "lon": 86.946006
+ },
+ "Padmapukur": {
+  "lat": 22.563697,
+  "lon": 88.300751
+ },
+ "Padmashree": {},
+ "Paikpara": {
+  "lat": 22.613156,
+  "lon": 88.381001
+ },
+ "Pailan": {
+  "lat": 22.428921,
+  "lon": 88.300671
+ },
+ "Pairachali": {
+  "lat": 23.082238,
+  "lon": 86.720583
+ },
+ "Palashan": {},
+ "Palashipara": {
+  "lat": 23.790831,
+  "lon": 88.448509
+ },
+ "Palbazar": {
+  "lat": 22.497789,
+  "lon": 88.374158
+ },
+ "Panagarh": {
+  "lat": 23.45606,
+  "lon": 87.44718
+ },
+ "Pancharul": {},
+ "Panchla": {
+  "lat": 22.53665,
+  "lon": 88.13785
+ },
+ "Panchmura": {
+  "district": "Bankura",
+  "lat": 22.96546,
+  "lon": 87.16135
+ },
+ "Panchthupi": {
+  "district": "Murshidabad",
+  "lat": 23.88847,
+  "lon": 87.98843
+ },
+ "Pandaveswar": {
+  "district": "Paschim Bardhaman",
+  "lat": 23.72793,
+  "lon": 87.27089
+ },
+ "Pandua": {
+  "district": "Hooghly",
+  "lat": 23.137252,
+  "lon": 87.43801
+ },
+ "Paniparul": {
+  "district": "Purba Medinipur",
+  "lat": 21.74949,
+  "lon": 87.53621
+ },
+ "Panna": {
+  "lat": 22.629242,
+  "lon": 87.694146
+ },
+ "Panshkura": {
+  "lat": 22.392592,
+  "lon": 87.742768
+ },
+ "Panskura": {
+  "district": "Purba Medinipur",
+  "lat": 22.39259,
+  "lon": 87.74277
+ },
+ "Panskura Station": {
+  "lat": 22.39259,
+  "lon": 87.74277
+ },
+ "Para": {
+  "lat": 23.510992,
+  "lon": 86.508666
+ },
+ "Parasidanga": {},
+ "Pardankuni": {
+  "lat": 22.693908,
+  "lon": 88.291153
+ },
+ "Park Circus": {
+  "lat": 22.539,
+  "lon": 88.367
+ },
+ "Park Circus 7 Point": {
+  "lat": 22.543403,
+  "lon": 88.36603
+ },
+ "Park Circus Xing": {
+  "lat": 22.537776,
+  "lon": 88.368586
+ },
+ "Park Street": {
+  "lat": 22.553,
+  "lon": 88.352
+ },
+ "Parnashri": {},
+ "Parnasree": {
+  "lat": 22.4962,
+  "lon": 88.3051
+ },
+ "Parsola": {
+  "lat": 22.915661,
+  "lon": 86.977438
+ },
+ "Parthapur": {
+  "lat": 22.714778,
+  "lon": 88.401313
+ },
+ "Patharchapuri": {
+  "lat": 23.930421,
+  "lon": 87.437897
+ },
+ "Patharghata": {
+  "lat": 26.587621,
+  "lon": 88.478152
+ },
+ "Patharmora": {
+  "lat": 23.236177,
+  "lon": 87.36338
+ },
+ "Patharpara": {
+  "lat": 22.798127,
+  "lon": 87.110821
+ },
+ "Patharpratima": {
+  "lat": 21.791045,
+  "lon": 88.351186
+ },
+ "Patrasayer": {
+  "lat": 23.21657,
+  "lon": 87.52341
+ },
+ "Patuli": {
+  "lat": 22.472,
+  "lon": 88.394
+ },
+ "Phoolbagan": {
+  "lat": 22.576,
+  "lon": 88.392
+ },
+ "Phulberia": {
+  "lat": 23.340043,
+  "lon": 87.216917
+ },
+ "Phulkusma": {
+  "lat": 22.70987,
+  "lon": 86.86558
+ },
+ "Picnic Garden": {
+  "lat": 22.530856,
+  "lon": 88.382232
+ },
+ "Pingla": {
+  "lat": 22.28315,
+  "lon": 87.58654
+ },
+ "Pirakata": {
+  "district": "Paschim Medinipur",
+  "lat": 22.56491,
+  "lon": 87.17945
+ },
+ "Piyali": {},
+ "Polerhat": {},
+ "Pratap Dighi": {
+  "district": "Purba Medinipur",
+  "lat": 21.98123,
+  "lon": 87.60068
+ },
+ "Punta Bhavan": {},
+ "Purash": {},
+ "Puratangram": {
+  "lat": 24.001583,
+  "lon": 87.622272
+ },
+ "Purbasthali": {
+  "lat": 23.4533,
+  "lon": 88.3239
+ },
+ "Puri": {},
+ "Purra Bhavan": {},
+ "Purta Bhavan": {},
+ "Purulia": {
+  "district": "Purulia",
+  "lat": 23.33062,
+  "lon": 86.36303
+ },
+ "Rabindra Nagar": {
+  "lat": 22.496942,
+  "lon": 88.297533
+ },
+ "Rabindra Sadan": {
+  "lat": 22.544,
+  "lon": 88.347
+ },
+ "Radhanagar": {
+  "district": "Bankura",
+  "lat": 22.689451,
+  "lon": 87.654094
+ },
+ "Raghunathpur": {
+  "district": "Paschim Bardhaman",
+  "lat": 23.53878,
+  "lon": 86.6735
+ },
+ "Rahara Bazar": {},
+ "Raichak": {},
+ "Raidighi": {
+  "lat": 22.484609,
+  "lon": 88.295904
+ },
+ "Raiganj": {
+  "district": "Uttar Dinajpur",
+  "lat": 25.61281,
+  "lon": 88.12449
+ },
+ "Raipur": {
+  "district": "Jhargram",
+  "lat": 22.79866,
+  "lon": 86.95145
+ },
+ "Raja Bazar Junction Sealdah": {
+  "lat": 22.567615,
+  "lon": 88.370925
+ },
+ "Rajabazar": {
+  "lat": 22.579,
+  "lon": 88.376
+ },
+ "Rajabazar Tram Depot": {
+  "lat": 22.5741,
+  "lon": 88.374
+ },
+ "Rajarhat": {},
+ "Rajbalhat": {
+  "lat": 22.765616,
+  "lon": 88.004507
+ },
+ "Rajchandrapur": {
+  "lat": 22.65274,
+  "lon": 88.32122
+ },
+ "Rajgram": {
+  "lat": 22.933349,
+  "lon": 87.711196
+ },
+ "Ramakrishna Talkies Naihati": {},
+ "Ramganga": {
+  "lat": 21.804957,
+  "lon": 88.375258
+ },
+ "Ramgarh": {
+  "district": "Jhargram",
+  "lat": 22.69295,
+  "lon": 87.05872
+ },
+ "Ramharipur": {},
+ "Ramjibanpur": {
+  "district": "Purba Bardhaman",
+  "lat": 22.82815,
+  "lon": 87.60888
+ },
+ "Ramjibanpur Central Bus Stand": {},
+ "Ramnagar": {
+  "district": "Hooghly",
+  "lat": 21.676884,
+  "lon": 87.553927
+ },
+ "Rampur": {
+  "district": "Purulia",
+  "lat": 22.764342,
+  "lon": 87.959014
+ },
+ "Rampurhat": {
+  "lat": 24.179797,
+  "lon": 87.782147
+ },
+ "Ramrajatala": {
+  "lat": 22.595738,
+  "lon": 88.296247
+ },
+ "Ramsagar": {
+  "lat": 23.106248,
+  "lon": 87.277063
+ },
+ "Ranaghat": {
+  "district": "Nadia",
+  "lat": 23.17623,
+  "lon": 88.56667
+ },
+ "Ranchi": {
+  "lat": 23.345868,
+  "lon": 86.34904
+ },
+ "Ranibandh": {
+  "district": "Bankura",
+  "lat": 22.86453,
+  "lon": 86.78357
+ },
+ "Ranichak": {
+  "district": "Purba Medinipur",
+  "lat": 22.052004,
+  "lon": 88.086958
+ },
+ "Raniganj": {
+  "district": "Paschim Bardhaman",
+  "lat": 23.6164,
+  "lon": 87.13061
+ },
+ "Ranihati": {
+  "lat": 22.56833,
+  "lon": 88.15482
+ },
+ "Rashbehari": {
+  "lat": 22.514,
+  "lon": 88.353
+ },
+ "Raskundu": {
+  "lat": 22.839261,
+  "lon": 87.346336
+ },
+ "Rasulpur": {
+  "district": "Uttar Dinajpur",
+  "lat": 23.18723,
+  "lon": 88.03999
+ },
+ "Rathtala": {
+  "lat": 22.6637,
+  "lon": 88.3767
+ },
+ "Rohini": {
+  "district": "Jhargram",
+  "lat": 22.16404,
+  "lon": 87.09006
+ },
+ "Ruby": {
+  "lat": 22.513245,
+  "lon": 88.402565
+ },
+ "Rudra": {
+  "district": "Howrah",
+  "lat": 22.904763,
+  "lon": 86.732189
+ },
+ "Ruiya Purbapara": {},
+ "Runakuraghat": {},
+ "Rupnarayanpur": {
+  "district": "Paschim Bardhaman",
+  "lat": 23.81489,
+  "lon": 86.88646
+ },
+ "SM Nagar": {
+  "lat": 22.509329,
+  "lon": 88.226169
+ },
+ "Sabaldaha": {},
+ "Sabrakon": {
+  "lat": 22.943935,
+  "lon": 87.253649
+ },
+ "Sabrakone": {
+  "lat": 22.943935,
+  "lon": 87.253649
+ },
+ "Sagarpara": {
+  "district": "Murshidabad",
+  "lat": 24.24546,
+  "lon": 88.70052
+ },
+ "Sahararhat": {
+  "lat": 22.301427,
+  "lon": 88.143711
+ },
+ "Sainthia": {
+  "district": "Birbhum",
+  "lat": 23.94826,
+  "lon": 87.68045
+ },
+ "Saiyadpara": {},
+ "Sajirhat": {},
+ "Sakher Bazar": {
+  "lat": 22.486,
+  "lon": 88.309
+ },
+ "Sakuntala Park": {
+  "lat": 22.486012,
+  "lon": 88.285132
+ },
+ "Salap": {
+  "lat": 22.6042,
+  "lon": 88.2456
+ },
+ "Salar": {
+  "district": "Murshidabad",
+  "lat": 23.77082,
+  "lon": 88.10213
+ },
+ "Salkia Chowrasta": {
+  "lat": 22.58333,
+  "lon": 88.35
+ },
+ "Salt Lake": {
+  "lat": 22.584273,
+  "lon": 88.400045
+ },
+ "Salt Lake Depot Gate": {},
+ "Saltlake": {
+  "lat": 22.59108,
+  "lon": 88.431799
+ },
+ "Saltlake 206": {
+  "lat": 22.584273,
+  "lon": 88.400045
+ },
+ "Saltlake Stadium": {
+  "lat": 22.57,
+  "lon": 88.405
+ },
+ "Saltora": {
+  "district": "Paschim Bardhaman",
+  "lat": 23.52274,
+  "lon": 86.936
+ },
+ "Salugara": {
+  "lat": 26.769002,
+  "lon": 88.443398
+ },
+ "Saluka": {
+  "lat": 22.692101,
+  "lon": 87.111317
+ },
+ "Samaspur": {
+  "district": "Uttar Dinajpur",
+  "lat": 23.465235,
+  "lon": 88.20196
+ },
+ "Samshernagar": {},
+ "Samudragarh": {
+  "lat": 23.335767,
+  "lon": 88.324967
+ },
+ "Sandhipur": {
+  "lat": 22.851391,
+  "lon": 87.506798
+ },
+ "Sankrail": {
+  "lat": 22.5671,
+  "lon": 88.2412
+ },
+ "Santaldih": {
+  "lat": 23.596661,
+  "lon": 86.483123
+ },
+ "Santasram": {
+  "lat": 23.11446,
+  "lon": 87.571807
+ },
+ "Santipur": {
+  "lat": 23.24723,
+  "lon": 88.43302
+ },
+ "Santragachi": {
+  "district": "Howrah",
+  "lat": 22.58333,
+  "lon": 88.3
+ },
+ "Sapuipara": {
+  "lat": 22.638074,
+  "lon": 88.32281
+ },
+ "Sarenga": {
+  "district": "Jhargram",
+  "lat": 22.76193,
+  "lon": 87.02124
+ },
+ "Sarsuna": {
+  "lat": 22.480621,
+  "lon": 88.287214
+ },
+ "Sasaram": {
+  "lat": 22.558842,
+  "lon": 88.353144
+ },
+ "Sashtir": {},
+ "Sasthir More": {},
+ "Satgachia": {
+  "lat": 23.27186,
+  "lon": 88.12691
+ },
+ "Satyabala": {},
+ "Sautia": {},
+ "Science City": {
+  "lat": 22.54,
+  "lon": 88.395
+ },
+ "Sealdah": {
+  "district": "Kolkata",
+  "lat": 22.56263,
+  "lon": 88.36304
+ },
+ "Sector V": {
+  "lat": 22.576,
+  "lon": 88.432
+ },
+ "Sehara Bazar": {
+  "lat": 23.096157,
+  "lon": 87.803938
+ },
+ "Seharabazar": {
+  "lat": 23.109686,
+  "lon": 87.802817
+ },
+ "Serampore": {
+  "lat": 22.74978,
+  "lon": 88.331158
+ },
+ "Serorai": {},
+ "Shakuntala Park": {
+  "lat": 22.483347,
+  "lon": 88.287646
+ },
+ "Shalimar Station": {
+  "lat": 22.55,
+  "lon": 88.31667
+ },
+ "Shambazar": {},
+ "Shankarpur": {
+  "lat": 25.420509,
+  "lon": 88.60269
+ },
+ "Shantipur": {
+  "lat": 23.26266,
+  "lon": 88.43503
+ },
+ "Shapoorji": {
+  "lat": 22.566035,
+  "lon": 88.514649
+ },
+ "Shibpur Td": {},
+ "Shibrampur": {
+  "lat": 22.482286,
+  "lon": 88.271266
+ },
+ "Shibtala Math": {},
+ "Shikarpur": {
+  "district": "Murshidabad",
+  "lat": 23.98082,
+  "lon": 88.71973
+ },
+ "Shikharpur": {
+  "lat": 22.609181,
+  "lon": 88.528193
+ },
+ "Shilpara": {
+  "lat": 22.4705,
+  "lon": 88.3102
+ },
+ "Shimuliyahat": {},
+ "Shirakole": {
+  "lat": 22.328576,
+  "lon": 88.260649
+ },
+ "Shyambazar": {
+  "lat": 22.601335,
+  "lon": 88.372497
+ },
+ "Shyamnagar": {
+  "district": "Hooghly",
+  "lat": 22.899417,
+  "lon": 87.397319
+ },
+ "Shyampur": {
+  "lat": 22.34363,
+  "lon": 88.00087
+ },
+ "Shyamsundar": {
+  "lat": 23.093802,
+  "lon": 87.875176
+ },
+ "Silda": {
+  "district": "Jhargram",
+  "lat": 22.61667,
+  "lon": 86.81667
+ },
+ "Siliguri": {
+  "district": "Jalpaiguri",
+  "lat": 26.71004,
+  "lon": 88.42851
+ },
+ "Siliguri MM": {
+  "lat": 26.709631,
+  "lon": 88.428617
+ },
+ "Siliguri NJP": {},
+ "Siliguri-Courtmore": {
+  "lat": 26.709631,
+  "lon": 88.428617
+ },
+ "Siliguri-Hili": {},
+ "Sillaghat": {},
+ "Simlabandh": {
+  "lat": 23.058264,
+  "lon": 86.747858
+ },
+ "Simlapal": {
+  "district": "Bankura",
+  "lat": 22.91315,
+  "lon": 87.07183
+ },
+ "Sindurpeti": {},
+ "Singee": {},
+ "Singhee": {
+  "lat": 23.603563,
+  "lon": 87.802382
+ },
+ "Sinthi": {
+  "lat": 22.623,
+  "lon": 88.387
+ },
+ "SinthiMore": {
+  "lat": 22.626315,
+  "lon": 88.385008
+ },
+ "Sishu Mangal": {
+  "lat": 22.52358,
+  "lon": 88.3521
+ },
+ "Sitalia": {},
+ "Sodepur Girja": {
+  "lat": 22.700292,
+  "lon": 88.386822
+ },
+ "Sodpur": {
+  "lat": 22.70428,
+  "lon": 88.39166
+ },
+ "Sohai Bazar": {},
+ "Solpatta": {
+  "lat": 21.830674,
+  "lon": 87.387559
+ },
+ "Somespur": {},
+ "Sonachura": {
+  "lat": 21.9,
+  "lon": 87.97
+ },
+ "Sonakhali": {
+  "lat": 23.001301,
+  "lon": 88.555445
+ },
+ "Sonamukhi": {
+  "district": "Bankura",
+  "lat": 23.30521,
+  "lon": 87.41336
+ },
+ "Sonamukhi Bazar": {
+  "lat": 22.476185,
+  "lon": 88.28505
+ },
+ "Sonaraithari": {},
+ "Sonarpur": {
+  "lat": 22.444533,
+  "lon": 88.430317
+ },
+ "Sonarpur Station": {
+  "lat": 22.446716,
+  "lon": 88.389632
+ },
+ "Sonathali": {
+  "lat": 23.001301,
+  "lon": 88.555445
+ },
+ "Srimantapur": {},
+ "Srinagar": {
+  "district": "Paschim Medinipur",
+  "lat": 22.80573,
+  "lon": 87.58283
+ },
+ "State University": {},
+ "Suisa": {
+  "district": "Purulia",
+  "lat": 23.19351,
+  "lon": 85.90227
+ },
+ "Sukanta Park": {
+  "lat": 22.724857,
+  "lon": 87.999904
+ },
+ "Sukur": {},
+ "Sulekha More": {
+  "lat": 22.513733,
+  "lon": 88.370225
+ },
+ "Supa": {},
+ "Suri": {
+  "district": "Birbhum",
+  "lat": 23.90806,
+  "lon": 87.52773
+ },
+ "Suryasen Nagar": {
+  "lat": 22.478774,
+  "lon": 88.279506
+ },
+ "Susunia Hill": {
+  "lat": 23.397599,
+  "lon": 86.984843
+ },
+ "Tajpur": {
+  "lat": 21.849261,
+  "lon": 87.614368
+ },
+ "Taki": {},
+ "Taldangra": {
+  "district": "Bankura",
+  "lat": 23.01756,
+  "lon": 87.10286
+ },
+ "Tamluk": {
+  "district": "Purba Medinipur",
+  "lat": 22.30083,
+  "lon": 87.92593
+ },
+ "Tangra": {
+  "lat": 22.55,
+  "lon": 88.38333
+ },
+ "Tangrakhali": {},
+ "Tapan": {
+  "lat": 25.293762,
+  "lon": 88.572949
+ },
+ "Tarakeshwar": {
+  "lat": 22.881701,
+  "lon": 88.015297
+ },
+ "Tarakeswar": {
+  "lat": 22.8869,
+  "lon": 88.0203
+ },
+ "Taranipur": {},
+ "Tarapith": {
+  "district": "Birbhum",
+  "lat": 24.11197,
+  "lon": 87.7972
+ },
+ "Taratala": {
+  "lat": 22.516,
+  "lon": 88.312
+ },
+ "Tarkeshwar": {
+  "lat": 22.882582,
+  "lon": 88.013437
+ },
+ "Tata": {},
+ "Tatanagar": {
+  "lat": 22.768954,
+  "lon": 86.20056
+ },
+ "Tatarpur": {
+  "lat": 22.793346,
+  "lon": 87.63258
+ },
+ "Technopolis": {
+  "lat": 22.580225,
+  "lon": 88.438111
+ },
+ "Teghoria": {
+  "lat": 22.617291,
+  "lon": 88.432399
+ },
+ "Telami": {},
+ "Teliavasa": {},
+ "Tentulia": {
+  "district": "Birbhum",
+  "lat": 22.724208,
+  "lon": 88.529022
+ },
+ "Thakurpukur": {
+  "lat": 22.467,
+  "lon": 88.305
+ },
+ "Tikiapara": {
+  "lat": 22.59904,
+  "lon": 88.32432
+ },
+ "Tinkonia": {
+  "lat": 23.24632,
+  "lon": 87.86943
+ },
+ "Tollygunge": {
+  "lat": 22.501,
+  "lon": 88.346
+ },
+ "Tollygunge Metro": {
+  "lat": 22.50409,
+  "lon": 88.35975
+ },
+ "Tollygunge Phari": {
+  "lat": 22.502,
+  "lon": 88.35
+ },
+ "Topsia": {
+  "lat": 22.533533,
+  "lon": 88.384233
+ },
+ "Trilochanpur": {
+  "lat": 22.229203,
+  "lon": 87.452975
+ },
+ "Tufanganj": {
+  "lat": 26.31688,
+  "lon": 89.66549
+ },
+ "Tulshiberia": {},
+ "Turka": {},
+ "Udaynarayanpur": {
+  "lat": 22.722209,
+  "lon": 87.976629
+ },
+ "Ukhra": {
+  "lat": 23.65369,
+  "lon": 87.23254
+ },
+ "Ukhradihi": {
+  "lat": 23.653692,
+  "lon": 87.232537
+ },
+ "Ultadanga": {
+  "lat": 22.591,
+  "lon": 88.399
+ },
+ "Ultadanga - Salt Lake-Ultadanga": {},
+ "Uluberia": {
+  "district": "South 24 Parganas",
+  "lat": 22.4756,
+  "lon": 88.09898
+ },
+ "Umarpur": {
+  "lat": 24.44802,
+  "lon": 88.03266
+ },
+ "Unitech Gate 1": {
+  "lat": 22.573323,
+  "lon": 88.480152
+ },
+ "Unitech Gate 2": {
+  "lat": 22.576897,
+  "lon": 88.483372
+ },
+ "Usthi": {},
+ "Uttar Panchannagram": {
+  "lat": 22.531904,
+  "lon": 88.396363
+ },
+ "Uttar Ramnagar": {
+  "lat": 23.648612,
+  "lon": 87.621831
+ },
+ "Uttarpara College": {
+  "lat": 22.669263,
+  "lon": 88.345525
+ },
+ "VIP Bazar": {
+  "lat": 22.524543,
+  "lon": 88.3985
+ }
 }
