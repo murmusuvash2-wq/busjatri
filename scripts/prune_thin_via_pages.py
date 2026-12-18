@@ -19,9 +19,10 @@ ROOT = Path(__file__).resolve().parents[1]
 VIA = ROOT / "via"
 SITEMAP = ROOT / "sitemap-via.xml"
 
-MIN_SERVICES = 3  # noindex pages listing fewer than this many bus services
+MIN_SERVICES = 5  # noindex pages listing fewer than this many bus services or zero timings
 
-COUNT_RE = re.compile(r"([0-9]+) bus services")
+COUNT_RE = re.compile(r"([0-9]+)\s+(?:bus services|buses)")
+AMPM_RE = re.compile(r"\d{1,2}:\d{2}\s*(?:AM|PM)")
 ROBOTS_RE = re.compile(r'<meta\s+name="robots"[^>]*>\s*', re.I)
 HEAD_END = "</head>"
 OUR_META = '<meta name="robots" content="noindex,follow">\n'
@@ -38,14 +39,17 @@ def main() -> int:
     added = removed = 0
 
     for p in sorted(VIA.glob("*.html")):
+        if p.stem == "index":
+            continue
         s = p.read_text(encoding="utf-8")
         n = services(s)
         if n is None:
             continue
+        has_time = bool(AMPM_RE.search(s))
         slug = p.stem
         has_meta = bool(ROBOTS_RE.search(s))
 
-        if n < MIN_SERVICES:
+        if n < MIN_SERVICES or not has_time:
             thin_slugs.add(slug)
             if not has_meta:
                 idx = s.lower().find(HEAD_END)

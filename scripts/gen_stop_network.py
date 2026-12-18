@@ -17,7 +17,9 @@ route links can be verified). Idempotent.
 """
 import html
 import json
+import os
 import re
+import subprocess
 import sys
 from collections import Counter, defaultdict
 from datetime import date
@@ -32,6 +34,7 @@ except Exception:
     def bn_place(x): return str(x or "")
     def bn_num(x): return str(x)
 MIN_BUSES = 2
+MIN_INDEXABLE_BUSES = 5
 MAX_ROWS = 1000
 MAX_CHIPS = 80
 TODAY = date.today().isoformat()
@@ -80,23 +83,25 @@ POLISH_CSS = (
     "border-radius:12px;background:color-mix(in srgb,var(--accent,#b8791f) 8%,transparent);"
     "color:var(--ink-dim,#665);font-size:.82rem;line-height:1.5}.trust-note strong{color:var(--ink,#222)}\n"
     "a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}\n"
+    ".est-tag{display:inline-block;margin-left:5px;padding:1px 5px;border-radius:5px;font-size:.66rem;font-weight:700;"
+    "letter-spacing:.03em;vertical-align:middle;background:var(--amber-soft,#f6e7c6);color:var(--amber-ink,#6b4610)}\n"
     "@media(max-width:759px){.bus-row .dep{font-variant-numeric:tabular-nums;white-space:nowrap}}\n"
     "</style>"
 )
 
 HEADER = """<header class="header">
   <div class="container header-inner">
-    <a href="../index.html" class="logo" style="text-decoration:none;color:inherit">
-      <img class="brand-logo" src="/logo.png" alt="BusJatri" style="width:30px;height:30px;border-radius:50%">
+    <a href="../" class="logo" style="text-decoration:none;color:inherit">
+      <img class="brand-logo" src="/logo.png" alt="BusJatri" width="30" height="30" style="width:30px;height:30px;border-radius:50%">
 
 
       Bus<span>Jatri</span>
     </a>
     <nav style="display:flex;gap:10px;align-items:center;font-size:13px">
-      <a href="../index.html" style="color:var(--ink-dim);text-decoration:none;font-weight:600">Home</a>
-      <a href="../bus-time-table/" style="color:var(--ink-dim);text-decoration:none;font-weight:600">Routes</a>
-      <a href="./" style="color:var(--ink-dim);text-decoration:none;font-weight:600">Stops</a>
-    <button id="bjThemeBtn" aria-label="Toggle dark mode" style="background:var(--surface,#fffcf4);border:1px solid var(--line,#ccc);border-radius:999px;padding:6px 12px;cursor:pointer;font-weight:600;color:var(--ink-dim,#665);font-size:13px;font-family:inherit;line-height:1.2">◔</button>
+      <a class="bj-navlink" href="../" style="color:var(--ink-dim);text-decoration:none;font-weight:600">Home</a>
+      <a class="bj-navlink" href="../bus-time-table/" style="color:var(--ink-dim);text-decoration:none;font-weight:600">Routes</a>
+      <a class="bj-navlink" href="./" style="color:var(--ink-dim);text-decoration:none;font-weight:600">Stops</a>
+    <button id="bjThemeBtn" aria-label="Toggle dark mode" style="background:var(--surface,#fffcf4);border:1px solid var(--line,#ccc);border-radius:999px;padding:6px 12px;cursor:pointer;font-weight:600;color:var(--ink-dim,#665);font-size:13px;font-family:inherit;line-height:1.2;min-height:38px">◔</button>
 </nav>
   </div>
 </header>"""
@@ -160,16 +165,62 @@ def no_time_label(b):
     return "Freq." if city else "N/A"
 
 
-def build_index(buses):
-    """slug(stop) -> {display Counter, rows: [ (min, time_str, towards, bus) ]}"""
+def compute_stop_estimates():
+    """Run js/bus-page.js bjBuildEstArray once via Node for 100% frontend Est. parity."""
+    js_bus_page = ROOT / "js" / "bus-page.js"
+    stop_pts = ROOT / "data" / "stop-points.json"
+    bus_data = ROOT / "data" / "busjatri_data.json"
+    if not (js_bus_page.exists() and stop_pts.exists() and bus_data.exists()):
+        return {}
+    node_code = (
+        "const fs=require('fs'),vm=require('vm');"
+        "const data=JSON.parse(fs.readFileSync('data/busjatri_data.json','utf8'));"
+        "const rawPts=JSON.parse(fs.readFileSync('data/stop-points.json','utf8'));"
+        "const pts={};"
+        "if(Array.isArray(rawPts.s)){for(const r of rawPts.s){const k=String(r[0]||'').toLowerCase();if(k&&!pts[k])pts[k]={name:r[0],lat:r[1],lon:r[2],count:r[3]||1};}}"
+        "else{const src=rawPts.byKey||rawPts;for(const[k,v]of Object.entries(src))pts[k.toLowerCase()]=v;}"
+        "const ctx={window:{},document:undefined,console,Map,Set,Array,Object,Math,String,Number,JSON,RegExp};"
+        "vm.createContext(ctx);vm.runInContext(fs.readFileSync('js/bus-page.js','utf8'),ctx);"
+        "const out={};"
+        "for(const b of data.buses){"
+        "const sts=b.stoppages||[];if(!sts.length)continue;"
+        "const up=ctx.bjBuildEstArray(sts,pts,'up_time',b.departure_time,b.arrival_time);"
+        "const dn=ctx.bjBuildEstArray(sts,pts,'down_time',null,null);"
+        "if(up.some(Boolean)||dn.some(Boolean))out[b.id]={u:up,d:dn};"
+        "}"
+        "process.stdout.write(JSON.stringify(out));"
+    )
+    try:
+        res = subprocess.run(
+            ["node", "-e", node_code],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+            timeout=60,
+            check=True,
+        )
+        return json.loads(res.stdout) if res.stdout else {}
+    except Exception as ex:
+        print(f"warn: Est. stop computation skipped ({ex})", file=sys.stderr)
+        return {}
+
+
+def build_index(buses, est_map=None):
+    """slug(stop) -> {display Counter, rows: [ (min, time_str, towards, bus, is_est) ]}"""
+    est_map = est_map or {}
     idx = defaultdict(lambda: {"display": Counter(), "rows": []})
     for b in buses:
         stops = b.get("stoppages") or []
+        est_entry = est_map.get(b.get("id") or "", {})
+        up_est = est_entry.get("u") or []
+        dn_est = est_entry.get("d") or []
         if not stops:
             # origin/destination only bus: still index both ends
             stops = [{"name": b.get("origin"), "up_time": b.get("departure_time")},
                      {"name": b.get("destination"), "down_time": b.get("arrival_time")}]
-        for s in stops:
+            up_est = []
+            dn_est = []
+        for i_s, s in enumerate(stops):
             name = (s.get("name") or "").strip()
             if not name or name in {"—", "-"}:
                 continue
@@ -178,35 +229,51 @@ def build_index(buses):
                 continue
             e = idx[key]
             e["display"][name] += 1
-            if s.get("up_time") or s.get("down_time"):
-                if s.get("up_time"):
-                    e["rows"].append((to_min(s["up_time"]), s["up_time"], b.get("destination"), b))
-                if s.get("down_time"):
-                    e["rows"].append((to_min(s["down_time"]), s["down_time"], b.get("origin"), b))
-            else:
-                e["rows"].append((None, no_time_label(b), b.get("destination"), b))
+            off_u = (s.get("up_time") or "").strip()
+            off_d = (s.get("down_time") or "").strip()
+            est_u = (up_est[i_s] if i_s < len(up_est) else None) or ""
+            est_d = (dn_est[i_s] if i_s < len(dn_est) else None) or ""
+            added = False
+            if off_u:
+                e["rows"].append((to_min(off_u), off_u, b.get("destination"), b, False))
+                added = True
+            elif est_u:
+                e["rows"].append((to_min(est_u), est_u, b.get("destination"), b, True))
+                added = True
+            if off_d:
+                e["rows"].append((to_min(off_d), off_d, b.get("origin"), b, False))
+                added = True
+            elif est_d:
+                e["rows"].append((to_min(est_d), est_d, b.get("origin"), b, True))
+                added = True
+            if not added:
+                e["rows"].append((None, no_time_label(b), b.get("destination"), b, False))
     return idx
 
 
 def route_href(o, d, route_pages):
     fn = f"{slug(o)}-to-{slug(d)}.html"
     if fn in route_pages:
-        return f"../bus-time-table/{fn}"
+        return f"../bus-time-table/{fn[:-5]}"
     return None
 
 
 def row_html(row, route_pages, noindex_pages=None):
-    m, t, towards, b = row
+    m, t, towards, b = row[:4]
+    is_est = row[4] if len(row) > 4 else False
     fn = f"{slug(b.get('origin'))}-to-{slug(b.get('destination'))}.html"
-    href = f"../bus-time-table/{fn}" if fn in route_pages else ("/#/bus/" + str(b.get("id") or ""))
+    href = f"../bus-time-table/{fn[:-5]}" if fn in route_pages else ("/../#/bus/" + str(b.get("id") or ""))
+    if href.startswith("/../"):
+        href = "../" + href[4:]
     rel_attr = ' rel="nofollow"' if (noindex_pages and fn in noindex_pages) else ''
     n_stops = len(b.get("stoppages") or []) or b.get("total_stoppages") or 0
     op = esc(b.get("bus_name") or b.get("operator") or "Bus")
     if b.get("operator") and b.get("operator") not in {"—", ""} and (b.get("bus_name") or "").lower() != (b.get("operator") or "").lower():
         op += " · " + esc(b.get("operator"))
+    est_badge = '<span class="est-tag" title="Estimated stop time based on route &amp; stops">Est.</span>' if is_est else ""
     return (
         f'<a class="bus-row" href="{href}"{rel_attr}>\n'
-        f'  <div class="dep">{esc(t)}<small>→ {esc(towards)}</small></div>\n'
+        f'  <div class="dep">{esc(t)}{est_badge}<small>→ {esc(towards)}</small></div>\n'
         f'  <div class="bmid">\n'
         f'    <div class="op">{op}</div>\n'
         f'    <div class="mrow"><span>{esc(b.get("origin"))} → {esc(b.get("destination"))}</span>'
@@ -252,7 +319,7 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
     rows.sort(key=lambda r: (r[0] if r[0] is not None else 9999, str(r[3].get("bus_name") or "")))
     n_buses = len({id(r[3]) for r in e["rows"]})
     times = [r[0] for r in e["rows"] if r[0] is not None]
-    first = min(e["rows"], key=lambda r: r[0] or 9999) if times else None
+    first = min((r for r in e["rows"] if r[0] is not None), key=lambda r: r[0], default=None)
     last = max((r for r in e["rows"] if r[0] is not None), key=lambda r: r[0], default=None)
     night = any(r[0] is not None and (r[0] >= 22 * 60 or r[0] < 5 * 60) for r in e["rows"])
     dests = Counter()
@@ -321,7 +388,7 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
     chips = []
     for (o, d), c in sorted(routes.items(), key=lambda x: -x[1])[:MAX_CHIPS]:
         fn_c = f"{slug(o)}-to-{slug(d)}.html"
-        href = f"../bus-time-table/{fn_c}" if fn_c in route_pages else None
+        href = f"../bus-time-table/{fn_c[:-5]}" if fn_c in route_pages else None
         rel_c = ' rel="nofollow"' if (noindex_pages and fn_c in noindex_pages) else ''
         label = f"{esc(o)} → {esc(d)} ({c})" if c > 1 else f"{esc(o)} → {esc(d)}"
         if href:
@@ -368,6 +435,7 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
     title = f"Buses via {stop} · Timings at {stop} | BusJatri"
     desc = (f"All buses passing through {stop}: {n_buses} bus services with timings at {stop}, "
             f"routes and destinations across West Bengal. Bus timetable on BusJatri.")
+    is_indexable = (n_buses >= MIN_INDEXABLE_BUSES and len(times) > 0)
     s = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -375,7 +443,7 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-{"<meta name=\"robots\" content=\"noindex, follow\">" if n_buses <= 2 else ""}
+{"" if is_indexable else '<meta name="robots" content="noindex, follow">'}
 <link rel="canonical" href="{BASE}/via/{slug(stop)}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -389,8 +457,7 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="stylesheet" href="../css/seo.css">
-<link rel="stylesheet" href="../css/extras.css">
+<link rel="stylesheet" href="../css/seo.bundle.css">
 {HEAD_DARK}{GA4}<style>.bj-faq{{margin:26px 0 6px}}.bj-faq h2{{font-size:1.12rem;margin:0 0 10px}}.bj-faq details{{border:1px solid var(--line,#e5dcc7);border-radius:12px;padding:10px 14px;margin:8px 0;background:var(--surface,#fffcf4)}}.bj-faq summary{{cursor:pointer;font-weight:600;font-size:.92rem}}.bj-faq p{{margin:8px 0 0;font-size:.88rem;color:var(--ink-dim,#665)}}</style>
 {POLISH_CSS}
 <script type="application/ld+json">{crumb_ld}</script>
@@ -425,10 +492,7 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
 {faq_visible}
 </main>
 {FOOTER}
-<script defer src="../js/lang.js"></script>
-<script defer src="../js/hdr.js"></script>
-<script defer src="../js/route-slider.js"></script>
-<script defer src="/js/cookie-consent.js"></script>
+<script defer src="../js/seo.bundle.js"></script>
 </body>
 </html>
 """
@@ -446,7 +510,7 @@ def index_page(entries):
     sections = []
     for L in sorted(letters):
         chips = "".join(
-            f'<a class="rel-chip" href="{key}.html">{esc(stop)}</a>' for stop, key in letters[L]
+            f'<a class="rel-chip" href="{key}">{esc(stop)}</a>' for stop, key in letters[L]
         )
         sections.append(
             f'<section class="seo-section" id="{L}"><h3 class="section-title">{L}</h3>'
@@ -473,8 +537,7 @@ def index_page(entries):
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="stylesheet" href="../css/seo.css">
-<link rel="stylesheet" href="../css/extras.css">
+<link rel="stylesheet" href="../css/seo.bundle.css">
 {HEAD_DARK}{GA4}{POLISH_CSS}
 </head>
 <body>
@@ -493,10 +556,7 @@ def index_page(entries):
 {''.join(sections)}
 </main>
 {FOOTER}
-<script defer src="../js/lang.js"></script>
-<script defer src="../js/hdr.js"></script>
-<script defer src="../js/route-slider.js"></script>
-<script defer src="/js/cookie-consent.js"></script>
+<script defer src="../js/seo.bundle.js"></script>
 </body>
 </html>
 """
@@ -516,12 +576,13 @@ def main():
         if 'content="noindex' in p.read_text(encoding="utf-8", errors="ignore")[:2500].lower():
             noindex_pages.add(p.name)
 
-    idx = build_index(buses)
+    est_map = compute_stop_estimates()
+    idx = build_index(buses, est_map=est_map)
 
     via_dir = ROOT / "via"
     via_dir.mkdir(exist_ok=True)
 
-    # keep only stops with >= MIN_BUSES distinct buses; index stops with >= 3 buses
+    # keep only stops with >= MIN_BUSES distinct buses; index stops with >= MIN_INDEXABLE_BUSES and >=1 timed bus
     entries = []
     indexable_via_keys = set()
     for key, e in idx.items():
@@ -529,20 +590,27 @@ def main():
         if nb >= MIN_BUSES:
             stop = e["display"].most_common(1)[0][0]
             entries.append((stop, key))
-            if nb >= 3:
+            has_timed = any(r[0] is not None for r in e["rows"])
+            if nb >= MIN_INDEXABLE_BUSES and has_timed:
                 indexable_via_keys.add(key)
     entries.sort()
 
     import sys
     dry = "--write" not in sys.argv
     written = 0
+    active_stems = {key for _, key in entries}
+    stale_removed = 0
     if not dry:
+        for p in via_dir.glob("*.html"):
+            if p.stem != "index" and p.stem not in active_stems:
+                p.unlink()
+                stale_removed += 1
         for stop, key in entries:
             page = stop_page(stop, idx[key], route_pages, noindex_pages)
             (via_dir / f"{key}.html").write_text(page, encoding="utf-8")
             written += 1
         (via_dir / "index.html").write_text(index_page(entries), encoding="utf-8")
-    print(f"stop hubs: {written} pages (indexable >=3 buses: {len(indexable_via_keys)}, <=2 noindex: {written - len(indexable_via_keys)})")
+    print(f"stop hubs: {written} pages (indexable >={MIN_INDEXABLE_BUSES} timed buses: {len(indexable_via_keys)}, noindex: {written - len(indexable_via_keys)}, stale_removed: {stale_removed})")
 
     # --- linkify via-chips on route pages ---
     key_by_stop = {}
@@ -550,7 +618,7 @@ def main():
         key_by_stop[stop] = key
     # also allow variants of the display name to map to the same hub
     for key, e in idx.items():
-        if key in {k for _, k in entries}:
+        if key in active_stems:
             for name in e["display"]:
                 key_by_stop.setdefault(name, key)
 
@@ -568,7 +636,7 @@ def main():
                 if not key:
                     return m.group(0)
                 linked += 1
-                return (f'<a class="via-chip"{attrs} href="../via/{key}.html">{esc(name)}</a>')
+                return (f'<a class="via-chip"{attrs} href="../via/{key}">{esc(name)}</a>')
 
             s2 = CHIP_RE.sub(repl, s)
             if s2 != s:

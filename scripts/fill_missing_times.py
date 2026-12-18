@@ -59,11 +59,9 @@ def phase_a(data, write=False):
         last_dn = clean(stops[-1].get("down_time"))
         if not arr:
             # the bus's own journey is the up column: arrival = last stop's up_time
+            # never fall back to last_dn (down_time at stops[-1] is the return-trip departure)
             if valid_time(last_up):
                 b["arrival_time"] = last_up
-                filled_arr += 1
-            elif valid_time(last_dn):
-                b["arrival_time"] = last_dn
                 filled_arr += 1
         else:
             # repair arrivals that were derived from the return-direction column
