@@ -1521,15 +1521,20 @@ def generate_route_page(origin, destination, buses, robots=None):
     bus_word = "bus" if count == 1 else "buses"
     ops = [o for o in operators if o and o.strip() and o.strip() not in ("—", "-")][:3]
 
-    # High-CTR SEO: exact search query leading, operator signal, and '(Today)' temporal trigger
+    # High-CTR SEO: exact search query leading, operator/Volvo signal & road distance/duration
+    _type_lower = " ".join((b.get("bus_type") or "") for b in buses).lower()
     op_lower = " ".join((b.get("operator") or "") + " " + (b.get("bus_name") or "") for b in buses).lower()
+    has_volvo = ("volvo" in op_lower) or ("volvo" in _type_lower)
+    has_ac = has_volvo or ("a/c" in _type_lower) or (" ac" in (" " + _type_lower))
     op_tag = ""
     if "sbstc" in op_lower:
-        op_tag = "SBSTC & Private"
+        op_tag = "SBSTC, Volvo AC & Pvt" if has_volvo else "SBSTC & Private"
     elif "nbstc" in op_lower:
-        op_tag = "NBSTC & Express"
+        op_tag = "NBSTC Rocket & Express" if ("rocket" in op_lower or has_ac) else "NBSTC & Express"
     elif "wbtc" in op_lower or "cstc" in op_lower:
-        op_tag = "WBTC & Private"
+        op_tag = "WBTC AC & Pvt" if has_ac else "WBTC & Private"
+    elif has_volvo:
+        op_tag = "Volvo AC & Private"
     elif ops:
         op_tag = f"{ops[0]} & Others" if len(ops) > 1 else ops[0]
 
@@ -1546,55 +1551,7 @@ def generate_route_page(origin, destination, buses, robots=None):
         cut = " ".join(words).rstrip(" ,;:-&")
         return (cut + ".") if cut and not cut.endswith((".", "!", "?")) else (cut or txt[:limit])
 
-    _op_brand = ""
-    if "sbstc" in op_lower:
-        _op_brand = "SBSTC & Pvt"
-    elif "nbstc" in op_lower:
-        _op_brand = "NBSTC & Express"
-    elif "wbtc" in op_lower or "cstc" in op_lower:
-        _op_brand = "WBTC & Pvt"
-
-    _t_base = f"{d_origin} to {d_destination} Bus Time Table"
-    _t_first = f", {first}" if stats["first"] is not None else ""
-    _t_cnt = f"{count} Buses{_t_first}" if count > 1 else "Timings & Fare"
-    if _op_brand and count > 1 and len(f"{_t_base} ({count} {_op_brand}) | {SITE_NAME}") <= 66:
-        title = f"{_t_base} ({count} {_op_brand}) | {SITE_NAME}"
-    elif _op_brand and len(f"{_t_base} — {_op_brand} | {SITE_NAME}") <= 66:
-        title = f"{_t_base} — {_op_brand} | {SITE_NAME}"
-    elif len(f"{_t_base} ({_t_cnt}) | {SITE_NAME}") <= 66:
-        title = f"{_t_base} ({_t_cnt}) | {SITE_NAME}"
-    elif count > 1 and len(f"{_t_base} ({count} Buses) | {SITE_NAME}") <= 66:
-        title = f"{_t_base} ({count} Buses) | {SITE_NAME}"
-    elif len(f"{_t_base} — Timings & Fare | {SITE_NAME}") <= 66:
-        title = f"{_t_base} — Timings & Fare | {SITE_NAME}"
-    else:
-        title = f"{_t_base} | {SITE_NAME}"
-
-    op_str = f" ({', '.join(ops[:2])})" if ops else ""
-    if stats["first"] is not None and stats["last"] is not None:
-        if count == 1:
-            description = _trim_desc(
-                f"{d_origin} to {d_destination} bus time table{op_str}: 1 daily bus at {first}. "
-                f"Check stoppages, fare & return timings on {SITE_NAME}.",
-                155,
-            )
-        else:
-            description = _trim_desc(
-                f"{d_origin} to {d_destination} bus time table{op_str}: {count} daily buses, "
-                f"first {first}, last {last}. Check stops, fare & return timings.",
-                155,
-            )
-    else:
-        _svc_w = "listed service" if count == 1 else "listed services"
-        description = _trim_desc(
-            f"{d_origin} to {d_destination} bus time table: {count} {_svc_w} with stops, "
-            f"operators & ticket fare on {SITE_NAME}.",
-            155,
-        )
-    canonical = f"{BASE}/bus-time-table/{_clean_url(filename)}"
-    major_stops = stoppage_summary(buses)
-
-    # Calibrated distance calculation matching route_content.py
+    # Calibrated distance & duration first so title + meta description carry km & duration
     co = get_stop_coords(origin)
     cd = get_stop_coords(destination)
     od_km = round(haversine_km(co[0], co[1], cd[0], cd[1]) * 1.25, 1) if (co and cd) else None
@@ -1619,6 +1576,63 @@ def generate_route_page(origin, destination, buses, robots=None):
         est_mins = calculate_approx_time(dist_km)
         if est_mins:
             dur_text = fmt_duration(est_mins)
+
+    _op_brand = ""
+    _op_short = ""
+    if "sbstc" in op_lower:
+        _op_brand = "SBSTC & Volvo" if has_volvo else "SBSTC & Pvt"
+        _op_short = "SBSTC, Volvo" if has_volvo else "SBSTC"
+    elif "nbstc" in op_lower:
+        _op_brand = "NBSTC & Express"
+        _op_short = "NBSTC"
+    elif "wbtc" in op_lower or "cstc" in op_lower:
+        _op_brand = "WBTC AC & Pvt" if has_ac else "WBTC & Pvt"
+        _op_short = "WBTC"
+    elif has_volvo:
+        _op_brand = "Volvo AC"
+        _op_short = "Volvo AC"
+
+    _t_base = f"{d_origin} to {d_destination} Bus Time Table"
+    _t_first = f", {first}" if stats["first"] is not None else ""
+    _t_cnt = f"{count} Buses{_t_first}" if count > 1 else "Timings & Fare"
+    if _op_brand and count > 1 and len(f"{_t_base} ({count} {_op_brand}) | {SITE_NAME}") <= 68:
+        title = f"{_t_base} ({count} {_op_brand}) | {SITE_NAME}"
+    elif _op_brand and len(f"{_t_base} — {_op_brand} | {SITE_NAME}") <= 68:
+        title = f"{_t_base} — {_op_brand} | {SITE_NAME}"
+    elif _op_short and len(f"{_t_base} ({_op_short}) | {SITE_NAME}") <= 68:
+        title = f"{_t_base} ({_op_short}) | {SITE_NAME}"
+    elif len(f"{_t_base} ({_t_cnt}) | {SITE_NAME}") <= 68:
+        title = f"{_t_base} ({_t_cnt}) | {SITE_NAME}"
+    elif count > 1 and len(f"{_t_base} ({count} Buses) | {SITE_NAME}") <= 68:
+        title = f"{_t_base} ({count} Buses) | {SITE_NAME}"
+    elif len(f"{_t_base} — Timings & Fare | {SITE_NAME}") <= 68:
+        title = f"{_t_base} — Timings & Fare | {SITE_NAME}"
+    else:
+        title = f"{_t_base} | {SITE_NAME}"
+
+    _desc_op = f" ({op_tag})" if op_tag else (f" ({', '.join(ops[:2])})" if ops else "")
+    _desc_dist = f", ~{dist_km} km (~{dur_text})" if (dist_km and dur_text and dur_text != "—") else (f", ~{dist_km} km" if dist_km else "")
+    if stats["first"] is not None and stats["last"] is not None:
+        if count == 1:
+            description = _trim_desc(
+                f"{d_origin} to {d_destination} bus time table{_desc_op}: 1 bus at {first}{_desc_dist}. "
+                f"Stops, fare & return timings.",
+                155,
+            )
+        else:
+            description = _trim_desc(
+                f"{d_origin} to {d_destination} bus time table{_desc_op}: {count} buses, first {first}, last {last}{_desc_dist}. "
+                f"Stops, fare & return timings.",
+                155,
+            )
+    else:
+        _svc_w = "listed service" if count == 1 else "listed services"
+        description = _trim_desc(
+            f"{d_origin} to {d_destination} bus time table{_desc_op}: {count} {_svc_w}{_desc_dist} with stops & fare on {SITE_NAME}.",
+            155,
+        )
+    canonical = f"{BASE}/bus-time-table/{_clean_url(filename)}"
+    major_stops = stoppage_summary(buses)
 
     faqs = [
         (
@@ -2178,9 +2192,16 @@ def generate_via_page(origin, destination, via_stop, buses):
     first = format_time(min(dep_times)) if dep_times else '—'
     last = format_time(max(dep_times)) if dep_times else '—'
     ntot = len(buses)
-    _t_via = f'{origin} to {destination} via {via_stop} Bus Timetable | {SITE_NAME}'
-    title = _t_via if len(_t_via) <= 68 else f'{origin} to {destination} via {via_stop} | {SITE_NAME}'
-    description = f'{origin} to {destination} buses via {via_stop}: {n} of {ntot} buses pass through {via_stop}. First bus {first}, last bus {last}.'
+    _t_via_cnt = f'{origin} to {destination} via {via_stop} ({n} Buses) | {SITE_NAME}'
+    _t_via_base = f'{origin} to {destination} via {via_stop} | {SITE_NAME}'
+    _t_via_short = f'via {via_stop}: {origin} to {destination} | {SITE_NAME}'
+    if len(_t_via_cnt) <= 68:
+        title = _t_via_cnt
+    elif len(_t_via_base) <= 68:
+        title = _t_via_base
+    else:
+        title = _t_via_short
+    description = f'Buses via {via_stop} from {origin} to {destination}: {n} of {ntot} services pass through {via_stop} (first {first}, last {last}).'[:155]
     canonical = f'{BASE}/bus-time-table/{_clean_url(filename)}'
     trows = ''
     for r in rows:
@@ -2227,6 +2248,7 @@ def generate_via_page(origin, destination, via_stop, buses):
     body += '<div style="background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center"><div style="font-size:1.4rem;font-weight:700"><span class="label-en">' + first + '</span><span class="label-bn">' + bn_time(first) + '</span></div><div style="color:var(--ink-dim)"><span class="label-en">First bus</span><span class="label-bn">প্রথম বাস</span></div></div>'
     body += '<div style="background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center"><div style="font-size:1.4rem;font-weight:700"><span class="label-en">' + last + '</span><span class="label-bn">' + bn_time(last) + '</span></div><div style="color:var(--ink-dim)"><span class="label-en">Last bus</span><span class="label-bn">শেষ বাস</span></div></div>'
     body += '</div>'
+    body += '<p style="background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13.5px;margin:0 0 22px"><span class="label-en">Filtered view: ' + str(n) + ' of ' + str(ntot) + ' buses stopping at ' + esc(via_stop) + '. <a href="' + slug(origin) + '-to-' + slug(destination) + '" style="color:var(--amber);font-weight:600;text-decoration:underline">View all ' + str(ntot) + ' ' + esc(origin) + ' → ' + esc(destination) + ' buses →</a></span><span class="label-bn">' + esc(via_bn) + ' হয়ে ' + bn_num(n) + 'টি বাস দেখানো হচ্ছে। <a href="' + slug(origin) + '-to-' + slug(destination) + '" style="color:var(--amber);font-weight:600;text-decoration:underline">সব ' + bn_num(ntot) + 'টি ' + esc(bn_orig) + ' → ' + esc(bn_dest) + ' বাস দেখুন →</a></span></p>'
     body += '<h2 style="font-size:1.35rem;margin:28px 0 12px"><span class="label-en">' + esc(origin) + ' to ' + esc(destination) + ' - via ' + esc(via_stop) + ' Timings</span><span class="label-bn">' + esc(bn_orig) + ' থেকে ' + esc(bn_dest) + ' (' + esc(via_bn) + ' হয়ে) সময়সূচী</span></h2>'
     body += '<div style="overflow-x:auto;border:1px solid var(--border);border-radius:12px"><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr style="background:var(--panel);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.5px"><th style="padding:10px 12px;text-align:left"><span class="label-en">Bus</span><span class="label-bn">বাস</span></th><th style="padding:10px 12px;text-align:left"><span class="label-en">Departure</span><span class="label-bn">ছাড়ার সময়</span></th><th style="padding:10px 12px;text-align:left"><span class="label-en">At ' + esc(via_stop) + '</span><span class="label-bn">' + esc(via_bn) + '-এ</span></th><th style="padding:10px 12px;text-align:left"><span class="label-en">Arrival</span><span class="label-bn">পৌঁছানোর সময়</span></th><th style="padding:10px 12px;text-align:center"><span class="label-en">Stops</span><span class="label-bn">স্টপ</span></th></tr></thead><tbody>' + trows + '</tbody></table></div>'
     via_guide = generate_via_guide_html(
@@ -2807,6 +2829,32 @@ _index_body = f"""{_btt_css}
 <section class="section" id="routeMatchesSec" style="display:none">
   <h2 class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M10 6v12" stroke-dasharray="2 3"/></svg> <span class="label-en">Matching Routes</span><span class="label-bn">মিলছে এমন রুট</span></h2>
   <div class="chip-row" id="rmChips"></div>
+</section>
+
+<section class="section" id="trunkRoutesSec">
+  <h2 class="section-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg> <span class="label-en">Popular West Bengal Bus Routes &amp; Operators</span><span class="label-bn">জনপ্রিয় পশ্চিমবঙ্গ বাস রুট ও অপারেটর</span></h2>
+  <div class="qchips" style="margin-top:0">
+    <a class="qchip" href="asansol-to-kolkata">Asansol → Kolkata</a>
+    <a class="qchip" href="durgapur-to-kolkata">Durgapur → Kolkata</a>
+    <a class="qchip" href="kolkata-to-asansol">Kolkata → Asansol</a>
+    <a class="qchip" href="kolkata-to-digha">Kolkata → Digha</a>
+    <a class="qchip" href="digha-to-kolkata-a-c">Digha → Kolkata AC</a>
+    <a class="qchip" href="asansol-to-karunamoyee">Asansol → Karunamoyee</a>
+    <a class="qchip" href="bankura-to-kolkata">Bankura → Kolkata</a>
+    <a class="qchip" href="burdwan-to-kolkata">Burdwan → Kolkata</a>
+    <a class="qchip" href="siliguri-to-cooch-behar">Siliguri → Cooch Behar</a>
+    <a class="qchip" href="cooch-behar-to-siliguri">Cooch Behar → Siliguri</a>
+    <a class="qchip" href="alipurduar-to-siliguri">Alipurduar → Siliguri</a>
+    <a class="qchip" href="kolkata-to-malda">Kolkata → Malda</a>
+    <a class="qchip" href="manbazar-to-purulia">Manbazar → Purulia</a>
+    <a class="qchip" href="bankura-to-jhargram">Bankura → Jhargram</a>
+    <a class="qchip" href="sbstc-buses">SBSTC Bus Timetable</a>
+    <a class="qchip" href="nbstc-buses">NBSTC Bus Timetable</a>
+    <a class="qchip" href="wbtc-buses">WBTC Bus Timetable</a>
+    <a class="qchip" href="volvo-ac-buses">Volvo AC Buses</a>
+    <a class="qchip" href="shyamoli-paribahan-buses">Shyamoli Paribahan</a>
+    <a class="qchip" href="../kolkata-city-bus-timetable">Kolkata City Bus</a>
+  </div>
 </section>
 
 <section class="section" id="popSection">

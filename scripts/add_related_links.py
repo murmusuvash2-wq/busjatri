@@ -61,6 +61,7 @@ def h1_route(page_html):
 PAGES = {os.path.basename(f)[:-5] for f in glob.glob('bus-time-table/*.html')}
 
 route_ops = defaultdict(set)
+route_has_ac = set()
 from_origin = defaultdict(Counter)
 to_dest = defaultdict(Counter)
 for b in BUSES:
@@ -71,6 +72,9 @@ for b in BUSES:
     op = (b.get('operator') or '').strip()
     if op and op not in ('—', '-'):
         route_ops[(o, d)].add(op)
+    bt = ((b.get('bus_type') or '') + ' ' + (b.get('bus_name') or '') + ' ' + op).lower()
+    if 'volvo' in bt or 'a/c' in bt or ' ac' in (' ' + bt):
+        route_has_ac.add((o, d))
     from_origin[o][d] += 1
     to_dest[d][o] += 1
 
@@ -82,6 +86,8 @@ OP_STEMS = [
     ('volvo', 'volvo-ac-buses', 'Volvo AC'),
 ]
 
+KOL_METRO_KEYS = ('kolkata', 'howrah', 'esplanade', 'dharmatala', 'karunamoyee', 'garia', 'barasat', 'airport', 'salt lake', 'behala', 'dunlop', 'dum dum', 'sealdah', 'ballygunge', 'joka', 'new town', 'ruby', 'ultadan')
+
 
 def operator_links(origin, dest):
     out = []
@@ -92,7 +98,13 @@ def operator_links(origin, dest):
             if needle in low and stem not in seen and stem in PAGES:
                 seen.add(stem)
                 out.append((f'./{stem}', f'{label} buses'))
-    return out[:3]
+    if (origin, dest) in route_has_ac and 'volvo-ac-buses' not in seen and 'volvo-ac-buses' in PAGES:
+        seen.add('volvo-ac-buses')
+        out.append(('./volvo-ac-buses', 'Volvo & AC buses'))
+    od_low = (origin + ' ' + dest).lower()
+    if any(k in od_low for k in KOL_METRO_KEYS) and os.path.exists('kolkata-city-bus-timetable.html'):
+        out.append(('../kolkata-city-bus-timetable', 'Kolkata City Bus routes'))
+    return out[:4]
 
 
 def chip(href, text):

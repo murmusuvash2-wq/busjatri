@@ -1182,7 +1182,7 @@ pair[key] = (pair[key] || 0) + 1;
 return Object.entries(pair).sort((a, b) => b[1] - a[1]).slice(0, 10)
 .map(([k, n]) => { const [o, d] = k.split('||'); return { from: o, to: d, n }; });
 }
-const __BJ_SEO_SLUGS = new Set(['kolkata-to-bardhaman', 'durgapur-to-kolkata', 'bankura-to-durgapur', 'durgapur-to-bardhaman', 'durgapur-to-asansol', 'raniganj-to-asansol', 'kolkata-to-digha', 'bardhaman-to-asansol', 'bishnupur-to-bankura', 'bardhaman-to-raniganj', 'cooch-behar-to-siliguri', 'kolkata-to-haldia', 'kolkata-to-durgapur', 'kolkata-to-asansol', 'asansol-to-kolkata']);
+const __BJ_SEO_SLUGS = new Set(['kolkata-to-bardhaman', 'durgapur-to-kolkata', 'bankura-to-durgapur', 'durgapur-to-bardhaman', 'durgapur-to-asansol', 'raniganj-to-asansol', 'kolkata-to-digha', 'bardhaman-to-asansol', 'bishnupur-to-bankura', 'bardhaman-to-raniganj', 'cooch-behar-to-siliguri', 'siliguri-to-cooch-behar', 'alipurduar-to-siliguri', 'kolkata-to-haldia', 'kolkata-to-durgapur', 'kolkata-to-asansol', 'asansol-to-kolkata', 'asansol-to-karunamoyee', 'bankura-to-kolkata', 'kolkata-to-malda', 'burdwan-to-kolkata', 'digha-to-kolkata-a-c']);
 const __BJ_VIA_SLUGS = new Set(['digha', 'mukutmanipur', 'bishnupur', 'jhargram', 'purulia', 'tarapith', 'mayapur', 'bolpur', 'kolkata', 'mandarmani', 'bankura', 'darjeeling']);
 const __BJ_PLACE_IMAGES = new Set(['digha', 'mukutmanipur', 'bishnupur', 'jhargram', 'purulia', 'tarapith', 'mayapur', 'bolpur', 'kolkata', 'mandarmani', 'bankura', 'darjeeling']);
 function renderHome(el) {
@@ -6015,7 +6015,7 @@ css.textContent =
 '.bj-consent button{min-height:40px;padding:0 18px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;border:1px solid var(--line,#e0d6c4)}' +
 '.bj-consent .ok{background:var(--accent,#b8791f);color:#fff;border-color:transparent}' +
 '.bj-consent .no{background:transparent;color:var(--ink,#211c16)}' +
-'@media(max-width:560px){.bj-consent{padding:8px 12px;font-size:12px;gap:6px}.bj-consent p{flex:1 1 100%;line-height:1.35}.bj-consent button{min-height:40px;padding:0 16px;font-size:12.5px}}';
+'@media(max-width:560px){.bj-consent{padding:8px 12px;font-size:12px;gap:6px}.bj-consent p{flex:1 1 100%;line-height:1.35}.bj-consent button{min-height:34px;padding:0 14px;font-size:12px}}';
 document.head.appendChild(css);
 function decide(v) {
 localStorage.setItem(KEY, v);

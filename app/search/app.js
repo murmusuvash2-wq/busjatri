@@ -1021,7 +1021,7 @@ function computePopularRoutes() {
 
 
 /* SEO/via pages that exist as real files (homepage chips/cards link to these) */
-const __BJ_SEO_SLUGS = new Set(['kolkata-to-bardhaman', 'durgapur-to-kolkata', 'bankura-to-durgapur', 'durgapur-to-bardhaman', 'durgapur-to-asansol', 'raniganj-to-asansol', 'kolkata-to-digha', 'bardhaman-to-asansol', 'bishnupur-to-bankura', 'bardhaman-to-raniganj', 'cooch-behar-to-siliguri', 'kolkata-to-haldia', 'kolkata-to-durgapur', 'kolkata-to-asansol', 'asansol-to-kolkata']);
+const __BJ_SEO_SLUGS = new Set(['kolkata-to-bardhaman', 'durgapur-to-kolkata', 'bankura-to-durgapur', 'durgapur-to-bardhaman', 'durgapur-to-asansol', 'raniganj-to-asansol', 'kolkata-to-digha', 'bardhaman-to-asansol', 'bishnupur-to-bankura', 'bardhaman-to-raniganj', 'cooch-behar-to-siliguri', 'siliguri-to-cooch-behar', 'alipurduar-to-siliguri', 'kolkata-to-haldia', 'kolkata-to-durgapur', 'kolkata-to-asansol', 'asansol-to-kolkata', 'asansol-to-karunamoyee', 'bankura-to-kolkata', 'kolkata-to-malda', 'burdwan-to-kolkata', 'digha-to-kolkata-a-c']);
 const __BJ_VIA_SLUGS = new Set(['digha', 'mukutmanipur', 'bishnupur', 'jhargram', 'purulia', 'tarapith', 'mayapur', 'bolpur', 'kolkata', 'mandarmani', 'bankura', 'darjeeling']);
 const __BJ_PLACE_IMAGES = new Set(['digha', 'mukutmanipur', 'bishnupur', 'jhargram', 'purulia', 'tarapith', 'mayapur', 'bolpur', 'kolkata', 'mandarmani', 'bankura', 'darjeeling']);
 function renderHome(el) {

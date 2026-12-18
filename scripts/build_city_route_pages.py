@@ -78,9 +78,11 @@ def short_ends(t):
 def cstc_stops_page(route, obj, dirs, a0, b0, others):
     """City routes (AC-2, C43, S-9C …) have no published departure times — only
     the route and its stoppages. Renders the same CSTC design but stops-only."""
-    title = f'{a0} to {b0} Bus Route ({route}) | BusJatri'
-    desc = (f'{route} Kolkata city bus route — {a0} ⇄ {b0}, {len(dirs[0].get("stoppages") or [])} stoppages. '
-            f'City buses run to frequency (no fixed timetable). English and Bengali details on BusJatri.')[:300]
+    title = f'{route} Bus Route: {a0} to {b0} | BusJatri'
+    if len(title) > 68:
+        title = f'{route} Bus Route — Kolkata City Bus | BusJatri'
+    desc = (f'{route} Kolkata city bus route ({a0} to {b0}, {len(dirs[0].get("stoppages") or [])} stops): '
+            f'frequency-based service, stop list & metro connections on BusJatri.')[:155]
     canonical = f'{BASE}/bus-time-table/cstc-{slug(route)}'
 
     btns, panels = [], []
@@ -128,9 +130,11 @@ def cstc_page(route, obj, others):
     if total == 0:
         # city route with no published timetable — stops only
         return cstc_stops_page(route, obj, dirs, a0, b0, others)
-    title = f'{a0} to {b0} Bus Timetable ({route}) | BusJatri'
-    desc = (f'{route} CSTC Kolkata city bus timetable — {total} departures, first/last times and {len(stops0)} stoppages '
-            f'for {a0} ⇄ {b0}. English and Bengali route details on BusJatri.')[:300]
+    title = f'{route} Bus Timetable: {a0} to {b0} | BusJatri'
+    if len(title) > 68:
+        title = f'{route} Kolkata Bus Timetable ({a0} to {b0}) | BusJatri'
+    desc = (f'{route} WBTC/CSTC Kolkata bus timetable ({a0} to {b0}): {total} daily departures, '
+            f'{len(stops0)} stops & terminal arrival timings on BusJatri.')[:155]
     canonical = f'{BASE}/bus-time-table/cstc-{slug(route)}'
 
     # direction switch
