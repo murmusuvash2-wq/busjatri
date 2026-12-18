@@ -33,6 +33,7 @@ try:
 except Exception:
     def bn_place(x): return str(x or "")
     def bn_num(x): return str(x)
+from scripts.components.partner_links import stay_partner_section
 MIN_BUSES = 2
 MIN_INDEXABLE_BUSES = 5
 MAX_ROWS = 1000
@@ -489,6 +490,7 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
 <section class="seo-section">
   <a class="rel-chip" href="./">📚 Browse all stops A–Z</a>
 </section>
+{stay_partner_section(place=stop, page_kind="via")}
 {faq_visible}
 </main>
 {FOOTER}

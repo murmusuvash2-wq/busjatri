@@ -27,6 +27,7 @@ if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
 from scripts.components.icons import svg_icon
+from scripts.components.partner_links import stay_partner_section
 from scripts.geo.route_geo import (
     calculate_route_distance,
     calculate_fare,
@@ -1883,8 +1884,9 @@ def generate_route_page(origin, destination, buses, robots=None):
     route_visual = render_route_visual(d_origin, d_destination, major_stops)
     route_poster = pick_place_poster(d_destination, d_origin)
     route_og_img = f"{BASE}/img/places/{route_poster}" if route_poster else None
+    stay_section = stay_partner_section(place=d_destination, page_kind="route")
 
-    body = hero + summary_card + book_bar + reverse_section + timetable + route_visual + route_section + major_section + related_section + faq_section + about_route_section
+    body = hero + summary_card + book_bar + reverse_section + timetable + route_visual + route_section + major_section + related_section + stay_section + faq_section + about_route_section
 
     schema = (
         faq_schema([(q_en, a_en) for q_en, a_en, _, _ in faqs]) + "\n" +

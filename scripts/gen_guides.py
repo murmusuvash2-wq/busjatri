@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from components.header import header_html
 from components.footer import footer_html
 from components.icons import svg_icon
+from components.partner_links import stay_partner_section
 
 BASE = "https://busjatri.in"
 TODAY = date.today().isoformat()
@@ -1246,6 +1247,7 @@ def build_guide(g):
   <h2><span class="label-en">Popular Timetables Covered in This Guide</span><span class="label-bn">এই গাইড সম্পর্কিত জনপ্রিয় রুট</span></h2>
   <div class="g-chip-grid">{''.join(route_chips)}</div>
 </section>
+{stay_partner_section(page_kind="guide", guide_slug=g["slug"])}
 <section class="g-faq" aria-label="Frequently Asked Questions">
   <h2 style="font-size:1.05rem;margin:20px 0 8px"><span class="label-en">Quick Questions</span><span class="label-bn">সাধারণ প্রশ্নোত্তর</span></h2>
   {''.join(faq_items)}
