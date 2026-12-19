@@ -1474,11 +1474,12 @@ ${homeOpsCards}
 <p><span class="label-en">Help improve timings, layout, or report a missing route directly.</span><span class="label-bn">সময়সূচি, ডিজাইন বা নতুন রুটের পরামর্শ সরাসরি পাঠান।</span></p>
 </div>
 <div class="bj-fb-rates" role="group" aria-label="Rate BusJatri">
-<button type="button" class="bj-fb-rate" data-rate="1" onclick="bjPickFeedbackRate(this)" title="1 star" aria-label="1 star">★</button>
-<button type="button" class="bj-fb-rate" data-rate="2" onclick="bjPickFeedbackRate(this)" title="2 stars" aria-label="2 stars">★</button>
-<button type="button" class="bj-fb-rate" data-rate="3" onclick="bjPickFeedbackRate(this)" title="3 stars" aria-label="3 stars">★</button>
-<button type="button" class="bj-fb-rate" data-rate="4" onclick="bjPickFeedbackRate(this)" title="4 stars" aria-label="4 stars">★</button>
-<button type="button" class="bj-fb-rate" data-rate="5" onclick="bjPickFeedbackRate(this)" title="5 stars" aria-label="5 stars">★</button>
+<button type="button" class="bj-fb-rate" data-rate="1" onclick="bjPickFeedbackRate(this)" title="1 star" aria-label="1 star"><svg class="bj-star-ic" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+<button type="button" class="bj-fb-rate" data-rate="2" onclick="bjPickFeedbackRate(this)" title="2 stars" aria-label="2 stars"><svg class="bj-star-ic" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+<button type="button" class="bj-fb-rate" data-rate="3" onclick="bjPickFeedbackRate(this)" title="3 stars" aria-label="3 stars"><svg class="bj-star-ic" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+<button type="button" class="bj-fb-rate" data-rate="4" onclick="bjPickFeedbackRate(this)" title="4 stars" aria-label="4 stars"><svg class="bj-star-ic" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+<button type="button" class="bj-fb-rate" data-rate="5" onclick="bjPickFeedbackRate(this)" title="5 stars" aria-label="5 stars"><svg class="bj-star-ic" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+<span class="bj-fb-score" id="bjFbScore"><span class="label-en">Tap to rate</span><span class="label-bn">রেটিং দিন</span></span>
 </div>
 </div>
 <div id="bjFbForm">
@@ -1532,6 +1533,7 @@ bjSyncClearBtns();
 bjRenderRecents();
 renderBoard();
 detectNearestStand();
+if (typeof bjRestoreFeedbackRate === 'function') bjRestoreFeedbackRate();
 }
 async function renderSearch(el) {
 window.__bjTimeQuery = null;
@@ -2044,10 +2046,15 @@ btn.classList.add('on');
 var hid = document.getElementById('bjFbTag');
 if (hid) hid.value = btn.getAttribute('data-tag') || 'General feedback';
 }
-function bjPickFeedbackRate(btn) {
-if (!btn) return;
-var r = Number(btn.getAttribute('data-rate') || 0);
-var box = btn.closest('.bj-fb-rates');
+var FB_RATE_LABELS = {
+1: ['1/5 ★ · Poor', '১/৫ ★ · খারাপ'],
+2: ['2/5 ★ · Fair', '২/৫ ★ · মোটামুটি'],
+3: ['3/5 ★ · Okay', '৩/৫ ★ · ভালো'],
+4: ['4/5 ★ · Good', '৪/৫ ★ · খুব ভালো'],
+5: ['5/5 ★ · Loved it', '৫/৫ ★ · অসাধারণ']
+};
+function _applyFeedbackRateUI(r, persist) {
+var box = document.querySelector('#bjFeedbackSec .bj-fb-rates');
 if (box) {
 box.querySelectorAll('.bj-fb-rate').forEach(function (b) {
 b.classList.toggle('on', Number(b.getAttribute('data-rate') || 0) <= r);
@@ -2055,6 +2062,34 @@ b.classList.toggle('on', Number(b.getAttribute('data-rate') || 0) <= r);
 }
 var hid = document.getElementById('bjFbRate');
 if (hid) hid.value = String(r);
+var sc = document.getElementById('bjFbScore');
+if (sc) {
+if (r > 0 && FB_RATE_LABELS[r]) {
+sc.classList.add('is-rated');
+sc.innerHTML = '<span class="label-en">' + FB_RATE_LABELS[r][0] + '</span><span class="label-bn">' + FB_RATE_LABELS[r][1] + '</span>';
+} else {
+sc.classList.remove('is-rated');
+sc.innerHTML = '<span class="label-en">Tap to rate</span><span class="label-bn">রেটিং দিন</span>';
+}
+}
+if (persist) {
+try { localStorage.setItem('bj-fb-rate', String(r)); } catch (e) {}
+}
+}
+function bjPickFeedbackRate(btn) {
+if (!btn) return;
+var r = Number(btn.getAttribute('data-rate') || 0);
+_applyFeedbackRateUI(r, true);
+}
+function bjRestoreFeedbackRate() {
+try {
+var saved = Number(localStorage.getItem('bj-fb-rate') || 0);
+if (saved >= 1 && saved <= 5) _applyFeedbackRateUI(saved, false);
+} catch (e) {}
+}
+if (typeof document !== 'undefined') {
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bjRestoreFeedbackRate);
+else setTimeout(bjRestoreFeedbackRate, 0);
 }
 function sendHomeFeedback() {
 var msgEl = document.getElementById('bjFbMsg');
@@ -2075,12 +2110,14 @@ if (errEl) errEl.style.display = 'none';
 var nm = ((nameEl || {}).value || '').trim();
 var rt = ((routeEl || {}).value || '').trim();
 var tg = ((tagEl || {}).value || 'General feedback').trim();
-var star = (rateEl && Number(rateEl.value)) ? ('[' + rateEl.value + '/5] ') : '';
+var starNum = rateEl ? Number(rateEl.value || 0) : 0;
+var star = starNum ? ('[' + starNum + '/5] ') : '';
 if (nm) { try { localStorage.setItem('bj-name', nm); } catch (e) {} }
+if (starNum > 0) { try { localStorage.setItem('bj-fb-rate', String(starNum)); } catch (e) {} }
 sendReport({
 type: 'feedback',
 bus: 'Feedback (' + tg + ')',
-reg: rateEl && rateEl.value ? (rateEl.value + '/5') : '',
+reg: starNum ? (starNum + '/5') : '',
 route: rt || 'Website',
 current: '',
 time: '',

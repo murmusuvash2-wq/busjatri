@@ -1205,11 +1205,12 @@ function renderHome(el) {
           <p><span class="label-en">Help improve timings, layout, or report a missing route directly.</span><span class="label-bn">সময়সূচি, ডিজাইন বা নতুন রুটের পরামর্শ সরাসরি পাঠান।</span></p>
         </div>
         <div class="bj-fb-rates" role="group" aria-label="Rate BusJatri">
-          <button type="button" class="bj-fb-rate" data-rate="1" onclick="bjPickFeedbackRate(this)" title="1 star" aria-label="1 star">★</button>
-          <button type="button" class="bj-fb-rate" data-rate="2" onclick="bjPickFeedbackRate(this)" title="2 stars" aria-label="2 stars">★</button>
-          <button type="button" class="bj-fb-rate" data-rate="3" onclick="bjPickFeedbackRate(this)" title="3 stars" aria-label="3 stars">★</button>
-          <button type="button" class="bj-fb-rate" data-rate="4" onclick="bjPickFeedbackRate(this)" title="4 stars" aria-label="4 stars">★</button>
-          <button type="button" class="bj-fb-rate" data-rate="5" onclick="bjPickFeedbackRate(this)" title="5 stars" aria-label="5 stars">★</button>
+          <button type="button" class="bj-fb-rate" data-rate="1" onclick="bjPickFeedbackRate(this)" title="1 star" aria-label="1 star"><svg class="bj-star-ic" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+          <button type="button" class="bj-fb-rate" data-rate="2" onclick="bjPickFeedbackRate(this)" title="2 stars" aria-label="2 stars"><svg class="bj-star-ic" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+          <button type="button" class="bj-fb-rate" data-rate="3" onclick="bjPickFeedbackRate(this)" title="3 stars" aria-label="3 stars"><svg class="bj-star-ic" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+          <button type="button" class="bj-fb-rate" data-rate="4" onclick="bjPickFeedbackRate(this)" title="4 stars" aria-label="4 stars"><svg class="bj-star-ic" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+          <button type="button" class="bj-fb-rate" data-rate="5" onclick="bjPickFeedbackRate(this)" title="5 stars" aria-label="5 stars"><svg class="bj-star-ic" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+          <span class="bj-fb-score" id="bjFbScore"><span class="label-en">Tap to rate</span><span class="label-bn">রেটিং দিন</span></span>
         </div>
       </div>
       <div id="bjFbForm">
@@ -1272,6 +1273,7 @@ function renderHome(el) {
   bjRenderRecents();
   renderBoard();
   detectNearestStand();
+  if (typeof bjRestoreFeedbackRate === 'function') bjRestoreFeedbackRate();
 }
 
 async function renderSearch(el) {

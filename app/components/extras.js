@@ -91,10 +91,15 @@ function bjPickFeedbackTag(btn) {
   var hid = document.getElementById('bjFbTag');
   if (hid) hid.value = btn.getAttribute('data-tag') || 'General feedback';
 }
-function bjPickFeedbackRate(btn) {
-  if (!btn) return;
-  var r = Number(btn.getAttribute('data-rate') || 0);
-  var box = btn.closest('.bj-fb-rates');
+var FB_RATE_LABELS = {
+  1: ['1/5 ★ · Poor', '১/৫ ★ · খারাপ'],
+  2: ['2/5 ★ · Fair', '২/৫ ★ · মোটামুটি'],
+  3: ['3/5 ★ · Okay', '৩/৫ ★ · ভালো'],
+  4: ['4/5 ★ · Good', '৪/৫ ★ · খুব ভালো'],
+  5: ['5/5 ★ · Loved it', '৫/৫ ★ · অসাধারণ']
+};
+function _applyFeedbackRateUI(r, persist) {
+  var box = document.querySelector('#bjFeedbackSec .bj-fb-rates');
   if (box) {
     box.querySelectorAll('.bj-fb-rate').forEach(function (b) {
       b.classList.toggle('on', Number(b.getAttribute('data-rate') || 0) <= r);
@@ -102,6 +107,34 @@ function bjPickFeedbackRate(btn) {
   }
   var hid = document.getElementById('bjFbRate');
   if (hid) hid.value = String(r);
+  var sc = document.getElementById('bjFbScore');
+  if (sc) {
+    if (r > 0 && FB_RATE_LABELS[r]) {
+      sc.classList.add('is-rated');
+      sc.innerHTML = '<span class="label-en">' + FB_RATE_LABELS[r][0] + '</span><span class="label-bn">' + FB_RATE_LABELS[r][1] + '</span>';
+    } else {
+      sc.classList.remove('is-rated');
+      sc.innerHTML = '<span class="label-en">Tap to rate</span><span class="label-bn">রেটিং দিন</span>';
+    }
+  }
+  if (persist) {
+    try { localStorage.setItem('bj-fb-rate', String(r)); } catch (e) {}
+  }
+}
+function bjPickFeedbackRate(btn) {
+  if (!btn) return;
+  var r = Number(btn.getAttribute('data-rate') || 0);
+  _applyFeedbackRateUI(r, true);
+}
+function bjRestoreFeedbackRate() {
+  try {
+    var saved = Number(localStorage.getItem('bj-fb-rate') || 0);
+    if (saved >= 1 && saved <= 5) _applyFeedbackRateUI(saved, false);
+  } catch (e) {}
+}
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bjRestoreFeedbackRate);
+  else setTimeout(bjRestoreFeedbackRate, 0);
 }
 function sendHomeFeedback() {
   var msgEl = document.getElementById('bjFbMsg');
@@ -122,12 +155,14 @@ function sendHomeFeedback() {
   var nm = ((nameEl || {}).value || '').trim();
   var rt = ((routeEl || {}).value || '').trim();
   var tg = ((tagEl || {}).value || 'General feedback').trim();
-  var star = (rateEl && Number(rateEl.value)) ? ('[' + rateEl.value + '/5] ') : '';
+  var starNum = rateEl ? Number(rateEl.value || 0) : 0;
+  var star = starNum ? ('[' + starNum + '/5] ') : '';
   if (nm) { try { localStorage.setItem('bj-name', nm); } catch (e) {} }
+  if (starNum > 0) { try { localStorage.setItem('bj-fb-rate', String(starNum)); } catch (e) {} }
   sendReport({
     type: 'feedback',
     bus: 'Feedback (' + tg + ')',
-    reg: rateEl && rateEl.value ? (rateEl.value + '/5') : '',
+    reg: starNum ? (starNum + '/5') : '',
     route: rt || 'Website',
     current: '',
     time: '',
