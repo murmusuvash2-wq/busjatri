@@ -369,14 +369,17 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
             'background:var(--surface,#fffcf4);color:var(--ink,#211c16);font:inherit;font-size:14px">'
             '</div>'
             '<div id="viaRows">' + board + '</div>'
+            '<div id="viaEmpty" style="display:none;margin:12px 0"></div>'
             '<div id="viaMoreWrap" style="text-align:center;margin:12px 0">'
             '<button type="button" id="viaMoreBtn" style="background:var(--surface,#fffcf4);border:1px solid var(--amber,#b8791f);'
             'color:var(--amber-ink,#6b4610);border-radius:999px;padding:9px 18px;font:700 13px inherit;cursor:pointer;min-height:38px">'
             f'Show 30 more · {len(shown) - 30} left</button></div>'
-            '<script>(function(){var box=document.getElementById("viaRows"),inp=document.getElementById("viaFilter"),btn=document.getElementById("viaMoreBtn"),wrap=document.getElementById("viaMoreWrap");'
+            '<script>(function(){var box=document.getElementById("viaRows"),inp=document.getElementById("viaFilter"),btn=document.getElementById("viaMoreBtn"),wrap=document.getElementById("viaMoreWrap"),emptyEl=document.getElementById("viaEmpty");'
             'if(!box)return;var rows=Array.prototype.slice.call(box.querySelectorAll(".bus-row")),bkts=Array.prototype.slice.call(box.querySelectorAll(".via-bkt")),lim=30;'
+            f'var stopName={json.dumps(stop)};'
             'function sync(){var q=(inp&&inp.value||"").toLowerCase().trim(),vis=0;rows.forEach(function(r){var ok=!q||r.textContent.toLowerCase().indexOf(q)>-1;var show=ok&&(q||vis<lim);r.style.display=show?"":"none";if(ok)vis++;});'
             'bkts.forEach(function(b){if(q){b.style.display="none";return;}var n=b.nextElementSibling,any=false;while(n&&!n.classList.contains("via-bkt")){if(n.classList.contains("bus-row")&&n.style.display!=="none"){any=true;break;}n=n.nextElementSibling;}b.style.display=any?"":"none";});'
+            'if(emptyEl){if(q&&!vis){emptyEl.style.display="";var msg=\'<p style="margin:0 0 10px;font-size:13.5px;color:var(--ink-dim)"><span class="label-en">No listed buses via \'+stopName+\' matched your filter.</span><span class="label-bn">এই স্টপেজে আপনার খোঁজা বাসটি তালিকায় পাওয়া যায়নি।</span></p>\';if(window.bjBuildSuggestHtml){if(emptyEl.getAttribute("data-q")!==q){emptyEl.setAttribute("data-q",q);emptyEl.innerHTML=msg+window.bjBuildSuggestHtml({stop:stopName,route:"Via "+stopName+" ("+q+")"});if(window.bjBindSuggestForms)window.bjBindSuggestForms(emptyEl);}}else{emptyEl.innerHTML=msg;}}else{emptyEl.style.display="none";}}'
             'if(wrap&&btn){if(q||lim>=rows.length){wrap.style.display="none";}else{wrap.style.display="";btn.textContent="Show 30 more · "+(rows.length-lim)+" left";}}}'
             'sync();if(inp)inp.addEventListener("input",sync);if(btn)btn.addEventListener("click",function(){lim+=30;sync();});})();</script>'
         )
@@ -490,7 +493,7 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
 <section class="seo-section">
   <a class="rel-chip" href="./">📚 Browse all stops A–Z</a>
 </section>
-{stay_partner_section(place=stop, page_kind="via")}
+{stay_partner_section(place=stop, page_kind="via", n_buses=n_buses)}
 {faq_visible}
 </main>
 {FOOTER}
@@ -680,17 +683,7 @@ def main():
         sm.write_text(s, encoding="utf-8")
         print(f"sitemap updated: +{len(add_via)} unique via URLs")
 
-    # --- bus-time-table index: link to stops directory (idempotent) ---
-    if not dry:
-        p = ROOT / "bus-time-table" / "index.html"
-        s = p.read_text(encoding="utf-8")
-        link = '<a href="../via/" style="display:inline-block;margin:6px 8px 6px 0;padding:8px 14px;border:1px solid var(--line,#e5dcc7);border-radius:999px;text-decoration:none;color:var(--amber);font-weight:600;font-size:13px">📍 Browse all stops A–Z</a>'
-        if "Browse all stops A" not in s:
-            m = re.search(r'<div class="stat-chips">', s)
-            if m:
-                s = s[: m.start()] + link + s[m.start():]
-                p.write_text(s, encoding="utf-8")
-                print("bus-time-table index: stops directory link added")
+    # --- bus-time-table index: now renders bilingual Stops link cleanly inside gen_seo_pages.py ---
 
 
 if __name__ == "__main__":

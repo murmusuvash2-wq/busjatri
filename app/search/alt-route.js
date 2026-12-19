@@ -36,6 +36,7 @@
         window.__bjCards = cMeta.cards || null;
         window.__bjShown = cMeta.shown || 0;
       }
+      if (typeof window.bjBindSuggestForms === 'function') window.bjBindSuggestForms(el);
       var savedY = window.__BJ_SEARCH_SCROLL[curHash] || 0;
       setTimeout(function () { window.scrollTo(0, savedY); }, 10);
       return;
@@ -233,11 +234,100 @@
       head = '<span class="label-en">Alternative route · 1 change</span><span class="label-bn">বিকল্প পথ · ১ বার বাস বদল</span>';
       note = '<span class="label-en">The next direct bus is about <b>' + gapHrs + 'h away</b> — these routes may get you there sooner:</span><span class="label-bn">পরের সরাসরি বাস প্রায় <b>' + bnNum(gapHrs) + ' ঘণ্টা পরে</b> — এই পথগুলোতে আগে পৌঁছানো যেতে পারে:</span>';
     }
+    var sugHtml = (typeof window.bjBuildSuggestHtml === 'function')
+      ? window.bjBuildSuggestHtml({ route: fromLbl + ' → ' + toLbl })
+      : '';
     return '<div id="bj-alt-route" style="margin:26px 0 4px;border-top:1.5px dashed var(--line,rgba(33,28,22,.13));padding-top:18px">' +
       '<h3 style="font-size:15px;font-weight:800;margin:0 0 4px;color:var(--ink)">' + head + '</h3>' +
       '<p style="font-size:12.5px;color:var(--ink-dim,#665);margin:0 0 14px;line-height:1.5">' + note + '</p>' +
       opts.map(function (o, i) { o.fromLbl = fromLbl; o.toLbl = toLbl; return optCard(o, i + 1); }).join('') +
+      (mode !== 'B' ? sugHtml : '') +
       '</div>';
+  }
+
+  var SPA_STAY_HUBS = {
+    'digha': ['Digha & New Digha', 'দিঘা ও নিউ দিঘা', 'digha', 'img/places/digha.webp', 1],
+    'new digha': ['New Digha', 'নিউ দিঘা', 'digha', 'img/places/digha.webp', 1],
+    'mandarmani': ['Mandarmani', 'মন্দারমণি', 'mandarmani', 'img/places/mandarmani.webp', 1],
+    'tajpur': ['Tajpur & Mandarmani', 'তাজপুর ও মন্দারমণি', 'tajpur', 'img/places/mandarmani.webp', 1],
+    'darjeeling': ['Darjeeling Hills', 'দার্জিলিং', 'darjeeling', 'img/places/darjeeling.webp', 1],
+    'kalimpong': ['Kalimpong', 'কালিম্পং', 'kalimpong', 'img/places/darjeeling.webp', 1],
+    'mirik': ['Mirik', 'মিরিক', 'mirik', 'img/places/darjeeling.webp', 1],
+    'siliguri': ['Siliguri & NJP', 'শিলিগুড়ি ও এনজেপি', 'siliguri', 'img/places/darjeeling.webp', 0],
+    'cooch behar': ['Cooch Behar', 'কোচবিহার', 'cooch-behar', 'img/places/cooch-behar.webp', 1],
+    'malda': ['Malda', 'মালদা', 'malda', 'img/places/malda.webp', 0],
+    'tarapith': ['Tarapith & Rampurhat', 'তারাপীঠ', 'tarapith', 'img/places/tarapith.webp', 1],
+    'bolpur': ['Bolpur Santiniketan', 'বোলপুর শান্তিনিকেতন', 'bolpur', 'img/places/bolpur.webp', 1],
+    'santiniketan': ['Santiniketan', 'শান্তিনিকেতন', 'santiniketan', 'img/places/bolpur.webp', 1],
+    'mayapur': ['Mayapur & Nabadwip', 'মায়াপুর ও নবদ্বীপ', 'mayapur', 'img/places/mayapur.webp', 1],
+    'berhampore': ['Berhampore', 'বহরমপুর', 'berhampore', 'img/places/berhampore.webp', 0],
+    'bishnupur': ['Bishnupur', 'বিষ্ণুপুর', 'bishnupur', 'img/places/bishnupur.webp', 1],
+    'mukutmanipur': ['Mukutmanipur', 'মুকুটমণিপুর', 'mukutmanipur', 'img/places/mukutmanipur.webp', 1],
+    'bankura': ['Bankura', 'বাঁকুড়া', 'bankura', 'img/places/bankura.webp', 0],
+    'purulia': ['Purulia & Ajodhya', 'পুরুলিয়া ও অযোধ্যা', 'purulia', 'img/places/purulia.webp', 1],
+    'jhargram': ['Jhargram', 'ঝাড়গ্রাম', 'jhargram', 'img/places/jhargram.webp', 1],
+    'kolkata': ['Kolkata', 'কলকাতা', 'kolkata', 'img/places/kolkata.webp', 0],
+    'esplanade': ['Esplanade, Kolkata', 'ধর্মতলা, কলকাতা', 'kolkata', 'img/places/kolkata.webp', 0],
+    'howrah': ['Howrah & Kolkata', 'হাওড়া ও কলকাতা', 'howrah', 'img/places/howrah.webp', 0],
+    'karunamoyee': ['Salt Lake Karunamoyee', 'করুণাময়ী', 'karunamoyee', 'img/places/karunamoyee.webp', 0],
+    'barasat': ['Barasat', 'বারাসাত', 'barasat', 'img/places/barasat.webp', 0],
+    'airport': ['Kolkata Airport', 'এয়ারপোর্ট', 'airport', 'img/places/airport-newtown.webp', 0],
+    'arambagh': ['Arambagh', 'আরামবাগ', 'arambagh', 'img/places/arambagh.webp', 0],
+    'durgapur': ['Durgapur', 'দুর্গাপুর', 'durgapur', 'img/places/durgapur.webp', 0],
+    'asansol': ['Asansol', 'আসানসোল', 'asansol', 'img/places/durgapur.webp', 0],
+    'bardhaman': ['Bardhaman', 'বর্ধমান', 'bardhaman', 'img/partners/stay-banner.webp', 0],
+    'haldia': ['Haldia', 'হলদিয়া', 'haldia', 'img/partners/stay-banner.webp', 0],
+    'bakkhali': ['Bakkhali', 'বকখালি', 'bakkhali', 'img/partners/stay-banner.webp', 1]
+  };
+  var SPA_ALIASES = {
+    'dharamtala': 'esplanade', 'dharmatala': 'esplanade', 'babughat': 'esplanade',
+    'calcutta': 'kolkata', 'kolkata esplanade': 'esplanade', 'esplanade kolkata': 'esplanade',
+    'esplanade dharamtala': 'esplanade', 'burdwan': 'bardhaman', 'baharampur': 'berhampore',
+    'shantiniketan': 'santiniketan', 'new town': 'airport', 'tenzing norgay': 'siliguri', 'njp': 'siliguri'
+  };
+  function buildSpaStayHtml(toRaw, directList) {
+    if (!directList || !directList.length) return '';
+    var k = String(toRaw || '').toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/\b(bus stand|terminus|stand|more)\b/g, ' ').replace(/\s+/g, ' ').trim();
+    k = SPA_ALIASES[k] || k;
+    var hub = SPA_STAY_HUBS[k];
+    if (!hub) return '';
+    var durs = [];
+    for (var i = 0; i < directList.length && durs.length < 15; i++) {
+      var r = directList[i];
+      var t1 = stopAt(r.b, r.fi, r.dir), t2 = stopAt(r.b, r.ti, r.dir);
+      if (t1 != null && t2 != null) {
+        var d = t2 - t1; if (d < 0) d += 1440;
+        if (d > 10 && d < 900) durs.push(d);
+      }
+    }
+    var medDur = 0;
+    if (durs.length) { durs.sort(function (a, b) { return a - b; }); medDur = durs[Math.floor(durs.length / 2)]; }
+    if (medDur > 0 && medDur < 110) return '';
+    if (!(medDur >= 150 || (hub[4] && (medDur === 0 || medDur >= 110)))) return '';
+    var sub = 'bj-spa-' + hub[2];
+    var goiUrl = 'https://linksredirect.com/?cid=343449&source=linkkit&url=https%3A%2F%2Fwww.goibibo.com%2Fhotels%2F&subId=' + encodeURIComponent(sub + '-goibibo');
+    var mmtUrl = 'https://linksredirect.com/?cid=343449&source=linkkit&url=https%3A%2F%2Fwww.makemytrip.com%2Fhotels%2F&subId=' + encodeURIComponent(sub + '-mmt');
+    return '<section class="bj-stay-card" aria-label="Travel Stay Partners">' +
+      '<div class="bj-stay-hero">' +
+      '<img class="bj-stay-hero-img" src="' + hub[3] + '" alt="Hotels and stays in ' + esc(hub[0]) + '" loading="lazy" decoding="async" width="720" height="405">' +
+      '<div class="bj-stay-hero-top">' +
+      '<span class="bj-stay-pill"><span class="label-en">Travel Stay Partners</span><span class="label-bn">ভ্রমণ ও হোটেল পার্টনার</span></span>' +
+      '<span class="bj-stay-disc"><span class="label-en">Partner links</span><span class="label-bn">পার্টনার লিংক</span></span>' +
+      '</div>' +
+      '<div class="bj-stay-hero-copy">' +
+      '<h3 class="bj-stay-title"><span class="label-en">Planning an overnight stay in ' + esc(hub[0]) + '?</span><span class="label-bn">' + esc(hub[1]) + ' রাতে থাকার প্ল্যান আছে?</span></h3>' +
+      '<p class="bj-stay-sub"><span class="label-en">Compare verified hotels &amp; resorts on Goibibo and MakeMyTrip before you board.</span><span class="label-bn">বাসে ওঠার আগে গোইবিবো ও মেকমাইট্রিপে হোটেল রেট দেখে নিন।</span></p>' +
+      '</div></div>' +
+      '<div class="bj-stay-body"><div class="bj-stay-grid">' +
+      '<a class="bj-stay-item" href="' + goiUrl + '" target="_blank" rel="sponsored nofollow noopener noreferrer">' +
+      '<span class="bj-stay-logo-wrap"><img class="bj-stay-logo" src="img/partners/goibibo.png" alt="Goibibo" loading="lazy" decoding="async" width="68" height="24"></span>' +
+      '<span class="bj-stay-copy"><strong>Goibibo Hotels</strong><span><span class="label-en">Verified stays, resorts &amp; lodges</span><span class="label-bn">যাচাই করা হোটেল ও রিসর্ট</span></span></span>' +
+      '<span class="bj-stay-cta"><span class="label-en">Check Deals →</span><span class="label-bn">দাম দেখুন →</span></span></a>' +
+      '<a class="bj-stay-item" href="' + mmtUrl + '" target="_blank" rel="sponsored nofollow noopener noreferrer">' +
+      '<span class="bj-stay-logo-wrap"><img class="bj-stay-logo" src="img/partners/makemytrip.jpg" alt="MakeMyTrip" loading="lazy" decoding="async" width="68" height="24"></span>' +
+      '<span class="bj-stay-copy"><strong>MakeMyTrip Hotels</strong><span><span class="label-en">Compare hotels &amp; guest houses</span><span class="label-bn">হোটেল ও গেস্ট হাউস বুকিং</span></span></span>' +
+      '<span class="bj-stay-cta"><span class="label-en">Book Stay →</span><span class="label-bn">বুক করুন →</span></span></a>' +
+      '</div></div></section>';
   }
 
   /* ---- mount: decide trigger + inject ---- */
@@ -245,13 +335,19 @@
     var params = new URLSearchParams(location.hash.split('?')[1] || '');
     var from = (params.get('from') || '').toLowerCase().trim();
     var to = (params.get('to') || '').toLowerCase().trim();
-    if (!from || !to) return;
-    if ((params.get('stop') || '').trim()) return;
+    if (!from || !to) {
+      if (typeof window.bjBindSuggestForms === 'function') window.bjBindSuggestForms(el);
+      return;
+    }
+    if ((params.get('stop') || '').trim()) {
+      if (typeof window.bjBindSuggestForms === 'function') window.bjBindSuggestForms(el);
+      return;
+    }
     var container = el.querySelector && el.querySelector('.container');
     if (!container) return;
 
     var now = minutesNow();
-    var direct = [], minRel = Infinity, nextB = null, nextDep = null;
+    var direct = [], directMeta = [], minRel = Infinity, nextB = null, nextDep = null;
     var buses = (typeof bjFindCandidateBuses === 'function')
       ? (function () { var ts = new Set(bjFindCandidateBuses(to)); return bjFindCandidateBuses(from).filter(function (b) { return ts.has(b); }); })()
       : Object.values(BUSES);
@@ -263,9 +359,20 @@
       if (!b.stoppages) continue;
       var fi = posIn(b, from), ti = posIn(b, to);
       if (fi < 0 || ti < 0 || fi === ti) continue;
+      var dir = fi < ti ? 'up' : 'down';
       direct.push(b);
-      var dm = fi < ti ? stopAt(b, fi, 'up') : stopAt(b, fi, 'down');
+      directMeta.push({ b: b, fi: fi, ti: ti, dir: dir });
+      var dm = stopAt(b, fi, dir);
       if (dm != null) { if (dm < now) dm += 1440; if (dm - now < minRel) { minRel = dm - now; nextB = b; nextDep = dm; } }
+    }
+
+    var footer = container.querySelector('p[style*="border-top"]') || container.lastElementChild;
+    if (direct.length > 0 && !container.querySelector('.bj-stay-card')) {
+      var stayHtml = buildSpaStayHtml(to, directMeta);
+      if (stayHtml) {
+        if (footer && footer !== container.firstElementChild) footer.insertAdjacentHTML('beforebegin', stayHtml);
+        else container.insertAdjacentHTML('beforeend', stayHtml);
+      }
     }
 
     var mode = null;
@@ -374,14 +481,34 @@
         });
       }
       var chipRow = chips.length ? '<div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:10px">' + chips.join('') + '</div>' : '';
+      var viaLinks = [], viaSeen = Object.create(null);
+      var addVia = function (nm, countScore) {
+        if (!nm || countScore < 4) return;
+        var vs = slug(nm);
+        if (!vs || viaSeen[vs]) return;
+        viaSeen[vs] = 1;
+        viaLinks.push('<a style="' + chipStyle + ';border-color:color-mix(in srgb,var(--amber,#b8791f) 45%,transparent)" href="via/' + encodeURIComponent(vs) + '"><span class="label-en">Buses via ' + esc(nm) + ' &rarr;</span><span class="label-bn">' + esc(pn(nm)) + ' হয়ে বাস &rarr;</span></a>');
+      };
+      if (fromSeed.length >= 6) addVia(fromLbl, fromSeed.length);
+      if (toSeed.length >= 6) addVia(toLbl, toSeed.length);
+      var viaHubSeed = hasF ? topHubs(fromSeed, from, to, 3) : [];
+      var viaHubSeedT = hasT ? topHubs(toSeed, from, to, 3) : [];
+      viaHubSeed.concat(viaHubSeedT).slice(0, 4).forEach(function (h) { addVia(h, 6); });
+      var viaRow = viaLinks.length
+        ? '<div style="margin-top:12px"><div style="font-size:11.5px;font-weight:700;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px"><span class="label-en">Stop-wise Passing Bus Boards (/via)</span><span class="label-bn">স্টপেজ-ভিত্তিক পাসিং বাস বোর্ড</span></div><div style="display:flex;flex-wrap:wrap;gap:7px">' + viaLinks.join('') + '</div></div>'
+        : '';
+      var sugEmpty = (typeof window.bjBuildSuggestHtml === 'function')
+        ? window.bjBuildSuggestHtml({ route: fromLbl + ' → ' + toLbl })
+        : '';
       html = '<div id="bj-alt-route" data-empty-fallback="1" style="margin:26px 0 4px;border-top:1.5px dashed var(--line,rgba(33,28,22,.13));padding-top:18px">' +
         '<h3 style="font-size:15px;font-weight:800;margin:0 0 4px;color:var(--ink)"><span class="label-en">' + ttlEn + '</span><span class="label-bn">' + ttlBn + '</span></h3>' +
-        '<p style="font-size:12.5px;color:var(--ink-dim,#665);margin:0;line-height:1.6"><span class="label-en">' + msgEn + '</span><span class="label-bn">' + msgBn + '</span></p>' + chipRow + '</div>';
+        '<p style="font-size:12.5px;color:var(--ink-dim,#665);margin:0;line-height:1.6"><span class="label-en">' + msgEn + '</span><span class="label-bn">' + msgBn + '</span></p>' + chipRow + viaRow + sugEmpty + '</div>';
     }
     if (!html) return;
 
-    var footer = container.querySelector('p[style*="border-top"]') || container.lastElementChild;
-    if (footer && footer !== container.firstElementChild) footer.insertAdjacentHTML('beforebegin', html);
+    var footer2 = container.querySelector('p[style*="border-top"]') || container.lastElementChild;
+    if (footer2 && footer2 !== container.firstElementChild) footer2.insertAdjacentHTML('beforebegin', html);
     else container.insertAdjacentHTML('beforeend', html);
+    if (typeof window.bjBindSuggestForms === 'function') window.bjBindSuggestForms(container);
   }
 })();

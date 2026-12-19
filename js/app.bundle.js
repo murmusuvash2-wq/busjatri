@@ -1273,7 +1273,7 @@ var homeHTML = `
 <section class="home-ops" data-keep="1">
 <div class="home-ops-head">
 <h2><svg class="hg-ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M3 10h18M7 20l2-4m8 4-2-4"/></svg> <span class="label-en">Popular Operators &amp; Services</span><span class="label-bn">জনপ্রিয় বাস ও পরিষেবা</span></h2>
-<a class="home-ops-all" href="bus-time-table/"><span class="label-en">All Routes &rarr;</span><span class="label-bn">সব রুট &rarr;</span></a>
+<a class="home-ops-all" href="via/"><span class="label-en">All Bus Stops &rarr;</span><span class="label-bn">সব বাস স্টপ &rarr;</span></a>
 </div>
 <div class="home-ops-grid">
 <a href="bus-time-table/sbstc-buses" class="hop-card">
@@ -1584,14 +1584,18 @@ if (ta == null) return 1;
 if (tb == null) return -1;
 return ta - tb;
 });
+const limit = 20;
+const rem = Math.max(0, related.length - limit);
+const bnDigits = (n) => String(n).replace(/[0-9]/g, (d) => '০১২৩৪৫৬৭৮৯'[+d]);
 el.innerHTML = `
 <div class="container" style="padding-top:22px;padding-bottom:40px">
 ${freshnessNote()}
 <div class="back-btn" onclick="location.hash='#/'">${icon('chevronLeft')} <span class="label-en">Back</span><span class="label-bn">পিছনে</span></div>
 <h2 class="page-title">${esc(placeName)}</h2>
 <p style="color:var(--ink-dim);font-size:14px;margin-bottom:18px">${related.length} <span class="label-en">buses related to this place</span><span class="label-bn">বাস এই স্থানের সাথে যুক্ত</span></p>
+<div id="bjPlaceList">
 ${related.map((b, i) => `
-<div class="result-item" style="--i:${i}" onclick="location.hash='#/bus/${encodeURIComponent(b.id)}'">
+<div class="result-item${i >= limit ? ' bj-extra-place' : ''}" style="--i:${Math.min(i, 19)}${i >= limit ? ';display:none' : ''}" onclick="location.hash='#/bus/${encodeURIComponent(b.id)}'">
 <div class="ri-main">
 <div class="name">${esc(bnBusName(b.bus_name))} ${busTypeBadge(b.bus_type)}</div>
 <div class="route">${esc(b.origin)} → ${esc(b.destination)}</div>
@@ -1599,7 +1603,30 @@ ${related.map((b, i) => `
 </div>
 ${b.departure_time ? `<span class="time-pill">${icon('clock')} ${esc(b.departure_time)}</span>` : ((/^(cstc|wbtc|ac-|s-|e-|eb-|c-|v-|d-|m-|[0-9]{1,3}[a-z]?\b)/i.test(b.bus_name || '') || /(city|wbtc|cstc|mini\s*bus)/i.test((b.bus_type || '') + ' ' + (b.operator || ''))) ? `<span class="time-pill" style="opacity:.85;font-weight:500">${icon('clock')} <span class="label-en">Frequent (~10-15m)</span><span class="label-bn">ঘন ঘন (১০-১৫ মি.)</span></span>` : `<span class="time-pill" style="opacity:.55;font-weight:500">${icon('clock')} <span class="label-en">Time not listed</span><span class="label-bn">সময় নেই</span></span>`)}
 </div>`).join('') || `<div class="empty-state">${icon('bus')}<p>No buses found for this place.</p></div>`}
+</div>
+${rem > 0 ? `<div class="bj-showmore-wrap" id="bjPlaceMoreWrap"><button type="button" class="bj-showmore-btn" id="bjPlaceMoreBtn"><span class="label-en">Show 20 more (${rem} remaining)</span><span class="label-bn">আরও ২০টি বাস দেখুন (বাকি ${bnDigits(rem)}টি)</span></button><span class="bj-showmore-meta"><span class="label-en">Showing ${limit} of ${related.length}</span><span class="label-bn">দেখানো হচ্ছে ${bnDigits(limit)} / ${bnDigits(related.length)}</span></span></div>` : ''}
 </div>`;
+const moreBtn = document.getElementById('bjPlaceMoreBtn');
+if (moreBtn) {
+moreBtn.onclick = () => {
+const hidden = document.querySelectorAll('#bjPlaceList .bj-extra-place');
+for (let i = 0; i < hidden.length && i < 20; i++) {
+hidden[i].style.display = '';
+hidden[i].classList.remove('bj-extra-place');
+}
+const left = document.querySelectorAll('#bjPlaceList .bj-extra-place').length;
+const wrap = document.getElementById('bjPlaceMoreWrap');
+if (!left) { if (wrap) wrap.remove(); return; }
+const vis = related.length - left;
+const bEn = moreBtn.querySelector('.label-en'), bBn = moreBtn.querySelector('.label-bn');
+if (bEn) bEn.textContent = `Show 20 more (${left} remaining)`;
+if (bBn) bBn.textContent = `আরও ২০টি বাস দেখুন (বাকি ${bnDigits(left)}টি)`;
+const mEn = wrap && wrap.querySelector('.bj-showmore-meta .label-en');
+const mBn = wrap && wrap.querySelector('.bj-showmore-meta .label-bn');
+if (mEn) mEn.textContent = `Showing ${vis} of ${related.length}`;
+if (mBn) mBn.textContent = `দেখানো হচ্ছে ${bnDigits(vis)} / ${bnDigits(related.length)}`;
+};
+}
 }
 function stationBadge(name) {
 const st = (STOPS[name] || {}).nearest_station;
@@ -3026,26 +3053,57 @@ var near2 = related.filter(function (b) {
 var t = parseTime(b.departure_time);
 return t != null && (t < nowM ? t + 1440 : t) - nowM <= 180;
 }).length;
+var limit = 20;
+var rem = Math.max(0, related.length - limit);
+var bnDigits = function (n) { return String(n).replace(/[0-9]/g, function (d) { return '০১২৩৪৫৬৭৮৯'[+d]; }); };
+var emptySug = (!related.length && typeof window.bjBuildSuggestHtml === 'function')
+? window.bjBuildSuggestHtml({ route: placeName })
+: '';
 el.innerHTML =
 '<div class="container" style="padding-top:22px;padding-bottom:40px">' +
 '<div class="back-btn" onclick="location.hash=' + String.fromCharCode(39) + '#/' + String.fromCharCode(39) + '">' + icon('chevronLeft') + ' <span class="label-en">Back</span><span class="label-bn">পিছনে</span></div>' +
 '<h2 class="page-title" style="text-align:center;margin-bottom:2px">' + esc(placeName) + ' <span style="color:var(--ink-dim);font-family:var(--font-mono);font-size:1rem">(' + related.length + ')</span></h2>' +
 '<p style="text-align:center;font-size:12px;color:var(--ink-dim);margin:2px 0 0">' + related.length + ' <span class="label-en">buses · </span><span class="label-bn">বাস · </span>' + near2 + ' <span class="label-en">around current time</span><span class="label-bn">বর্তমান সময়ের কাছাকাছি</span></p>' +
 (near2 ? '<p class="near-label">' + icon('clock') + ' <span class="label-en">' + near2 + ' buses around current time</span><span class="label-bn">' + near2 + ' বাস বর্তমান সময়ের কাছাকাছি</span></p>' : '') +
-related.map(function (b, i) {
+'<div id="bjPlaceList">' +
+(related.length ? related.map(function (b, i) {
 var t = parseTime(b.departure_time);
 var dd = t == null ? null : (t < nowM ? t + 1440 : t) - nowM;
 var tPill = t != null ? '<span class="time-pill">' + icon('clock') + ' ' + fmtTime(t) + (dd != null && dd <= 180 ? ' · <b style="color:var(--amber)">' + countdownText(dd) + '</b>' : '') + '</span>' : '';
-return '<div class="result-item' + (dd != null && dd <= 180 ? ' near' : '') + '" style="--i:' + i + '" onclick="location.hash=' + String.fromCharCode(39) + '#/bus/' + encodeURIComponent(b.id) + String.fromCharCode(39) + '">' +
+return '<div class="result-item' + (dd != null && dd <= 180 ? ' near' : '') + (i >= limit ? ' bj-extra-place' : '') + '" style="--i:' + Math.min(i, 19) + (i >= limit ? ';display:none' : '') + '" onclick="location.hash=' + String.fromCharCode(39) + '#/bus/' + encodeURIComponent(b.id) + String.fromCharCode(39) + '">' +
 '<div class="ri-main">' +
 (dd != null && dd <= 180 ? '<div class="near-label">' + icon('clock') + ' <span class="label-en">Coming up</span><span class="label-bn">আসছে</span></div>' : '') +
 '<div class="name">' + esc(b.bus_name) + ' ' + busTypeBadge(b.bus_type) + '</div>' +
 '<div class="route">' + esc(pn(b.origin)) + ' <span class="rarr">→</span> ' + esc(pn(b.destination)) + '</div>' +
 '<div class="meta"><span>' + icon('stops') + ' ' + (b.total_stoppages || (b.stoppages || []).length || 0) + ' stops</span></div>' +
 '</div>' + tPill + '</div>';
-}).join('') +
+}).join('') : ('<div class="empty-state">' + icon('bus') + '<p><span class="label-en">No buses found for this place.</span><span class="label-bn">এই স্থানের কোনো বাস পাওয়া যায়নি।</span></p>' + emptySug + '</div>')) +
+'</div>' +
+(rem > 0 ? '<div class="bj-showmore-wrap" id="bjPlaceMoreWrap"><button type="button" class="bj-showmore-btn" id="bjPlaceMoreBtn"><span class="label-en">Show 20 more (' + rem + ' remaining)</span><span class="label-bn">আরও ২০টি বাস দেখুন (বাকি ' + bnDigits(rem) + 'টি)</span></button><span class="bj-showmore-meta"><span class="label-en">Showing ' + limit + ' of ' + related.length + '</span><span class="label-bn">দেখানো হচ্ছে ' + bnDigits(limit) + ' / ' + bnDigits(related.length) + '</span></span></div>' : '') +
 '<p style="text-align:center;font-size:11px;color:var(--ink-dim);margin:18px 0 0;border-top:1px solid var(--line,rgba(33,28,22,.13));padding-top:10px"><span class="label-en">Data last refreshed: </span><span class="label-bn">শেষ হালনাগাদ: </span><strong>' + esc((DATA.meta || {}).last_updated || '—') + '</strong> · <span class="label-en">Schedules may change. Verify with the operator before travel.</span><span class="label-bn">সময়সূচি বদলাতে পারে। যাত্রার আগে যাচাই করে নিন।</span></p>' +
 '</div>';
+var moreBtn = document.getElementById('bjPlaceMoreBtn');
+if (moreBtn) {
+moreBtn.onclick = function () {
+var hidden = document.querySelectorAll('#bjPlaceList .bj-extra-place');
+for (var j = 0; j < hidden.length && j < 20; j++) {
+hidden[j].style.display = '';
+hidden[j].classList.remove('bj-extra-place');
+}
+var left = document.querySelectorAll('#bjPlaceList .bj-extra-place').length;
+var wrap = document.getElementById('bjPlaceMoreWrap');
+if (!left) { if (wrap) wrap.remove(); return; }
+var vis = related.length - left;
+var bEn = moreBtn.querySelector('.label-en'), bBn = moreBtn.querySelector('.label-bn');
+if (bEn) bEn.textContent = 'Show 20 more (' + left + ' remaining)';
+if (bBn) bBn.textContent = 'আরও ২০টি বাস দেখুন (বাকি ' + bnDigits(left) + 'টি)';
+var mEn = wrap && wrap.querySelector('.bj-showmore-meta .label-en');
+var mBn = wrap && wrap.querySelector('.bj-showmore-meta .label-bn');
+if (mEn) mEn.textContent = 'Showing ' + vis + ' of ' + related.length;
+if (mBn) mBn.textContent = 'দেখানো হচ্ছে ' + bnDigits(vis) + ' / ' + bnDigits(related.length);
+};
+}
+if (typeof window.bjBindSuggestForms === 'function') window.bjBindSuggestForms(el);
 };
 }
 function bjBusesAt(slugKey) {
@@ -4492,15 +4550,18 @@ if (!window.__bjTimeQuery) {
 rows.sort(function (x, y) { return rel(x.depMin) - rel(y.depMin); });
 }
 var near = rows.filter(function (r) { return r.depMin != null && rel(r.depMin) <= 180; });
+var titleTxt = routeMode ? canonName(from) + ' → ' + canonName(to)
+: (stop ? canonName(stop) : (from || to || (opq ? opq.toUpperCase() : '')));
+if (titleTxt) document.title = titleTxt + ' Bus Timetable | BusJatri';
+var emptySuggest = (!routeMode && typeof window.bjBuildSuggestHtml === 'function')
+? window.bjBuildSuggestHtml({ route: titleTxt || '', stop: stop || '' })
+: '';
 var emptyState = '<div class="empty-state">' + icon('bus') +
 '<p><span class="label-en">No buses found for that route. Try a nearby town instead.</span><span class="label-bn">কোনো বাস পাওয়া যায়নি। কাছাকাছি কোনো শহর চেষ্টা করুন।</span></p>' +
 '<div class="chip-row">' +
 ['Bankura', 'Digha', 'Kolkata', 'Durgapur'].map(function (n) {
 return '<span class="sugg-chip" onclick="quickSearch(' + String.fromCharCode(39) + n + String.fromCharCode(39) + ')">' + esc(n) + '</span>';
-}).join('') + '</div></div>';
-var titleTxt = routeMode ? canonName(from) + ' → ' + canonName(to)
-: (stop ? canonName(stop) : (from || to || (opq ? opq.toUpperCase() : '')));
-if (titleTxt) document.title = titleTxt + ' Bus Timetable | BusJatri';
+}).join('') + '</div>' + emptySuggest + '</div>';
 var viaHtml = '';
 if (routeMode) {
 var viaCount = {};
@@ -5330,7 +5391,7 @@ renderFallbackBox(slot, targetQ, Number(btn.getAttribute('data-hi') || 0), hits,
 };
 });
 var altEl = document.getElementById('bj-alt-route');
-if (altEl && (altEl.getAttribute('data-empty-fallback') === '1' || /No 1-change route found|No listed route/.test(altEl.textContent || ''))) altEl.remove();
+if (altEl && !altEl.querySelector('.bj-suggest-card') && (altEl.getAttribute('data-empty-fallback') === '1' || /No 1-change route found|No listed route/.test(altEl.textContent || ''))) altEl.remove();
 if (window.__BJ_SEARCH_CACHE && location.hash.indexOf('#/search') === 0) {
 var pg = slot.closest && slot.closest('#app, main, body');
 if (pg) window.__BJ_SEARCH_CACHE[location.hash] = pg.innerHTML;
@@ -5384,6 +5445,148 @@ resolveEmpty: resolveEmpty
 };
 })();;
 (function () {
+"use strict";
+var REPORT_URL = "https://script.google.com/macros/s/AKfycby3uePQMRoPwXg-7rWRgtF5TIyHe7e1brhGscIC_t_CtzVJiHke8DOf3-Ff5zMk1VZv/exec";
+function esc(s) {
+return String(s || "").replace(/[&<>"']/g, function (c) {
+return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+});
+}
+function submitMissingBus(payload) {
+if (typeof window.sendReport === "function") {
+try {
+window.sendReport(payload);
+return true;
+} catch (e) {}
+}
+try {
+var body = new URLSearchParams();
+Object.keys(payload || {}).forEach(function (k) {
+if (payload[k] !== undefined && payload[k] !== null) body.append(k, String(payload[k]));
+});
+if (navigator.sendBeacon) {
+var blob = new Blob([body.toString()], { type: "application/x-www-form-urlencoded" });
+if (navigator.sendBeacon(REPORT_URL, blob)) return true;
+}
+fetch(REPORT_URL, {
+method: "POST",
+mode: "no-cors",
+headers: { "Content-Type": "application/x-www-form-urlencoded" },
+body: body.toString(),
+}).catch(function () {});
+return true;
+} catch (e) {
+return false;
+}
+}
+function buildHtml(opts) {
+opts = opts || {};
+var route = opts.route || "";
+var stop = opts.stop || "";
+var placeholderBus = opts.placeholderBus || "e.g. SBSTC / Maa Tara / S-9";
+var placeholderTime = opts.placeholderTime || "e.g. 7:30 AM, 2:15 PM";
+var uid = "bjSug_" + Math.random().toString(36).slice(2, 8);
+return (
+'<div class="bj-suggest-card" data-bj-suggest="' + uid + '">' +
+'<div class="bj-suggest-top">' +
+'<div>' +
+'<div class="bj-suggest-title">' +
+'<span class="label-en">Know a bus that runs here?</span>' +
+'<span class="label-bn">এই রুটে বাস চলে কিন্তু তালিকায় নেই?</span>' +
+'</div>' +
+'<p class="bj-suggest-sub">' +
+'<span class="label-en">Share the bus name &amp; departure time — we verify and add real schedules to BusJatri.</span>' +
+'<span class="label-bn">বাসের নাম ও ছাড়ার সময় পাঠান — যাচাই করে সময়সূচীতে যুক্ত করা হবে।</span>' +
+'</p>' +
+'</div>' +
+'<button type="button" class="bj-suggest-toggle" data-bj-toggle>' +
+'<span class="label-en">+ Suggest a bus</span>' +
+'<span class="label-bn">+ বাসের তথ্য দিন</span>' +
+'</button>' +
+'</div>' +
+'<form class="bj-suggest-form" data-bj-form hidden>' +
+'<div class="bj-suggest-fields">' +
+'<input type="text" class="bj-suggest-in" data-bj-route placeholder="' + esc(stop ? "Route / Via " + stop : "From → To (e.g. Bankura → Asansol)") + '" value="' + esc(route) + '" required>' +
+'<input type="text" class="bj-suggest-in" data-bj-bus placeholder="' + esc(placeholderBus) + '" required>' +
+'<input type="text" class="bj-suggest-in" data-bj-time placeholder="' + esc(placeholderTime) + '">' +
+'<input type="text" class="bj-suggest-in" data-bj-note placeholder="Via stops / notes (optional)">' +
+'</div>' +
+'<div class="bj-suggest-actions">' +
+'<button type="submit" class="bj-suggest-send">' +
+'<span class="label-en">Submit Bus Info &rarr;</span>' +
+'<span class="label-bn">তথ্য পাঠান &rarr;</span>' +
+'</button>' +
+'<span class="bj-suggest-status" data-bj-status></span>' +
+'</div>' +
+'</form>' +
+'</div>'
+);
+}
+function bindSuggestForms(root) {
+var scope = root || document;
+var cards = scope.querySelectorAll ? scope.querySelectorAll(".bj-suggest-card:not([data-bound])") : [];
+for (var i = 0; i < cards.length; i++) {
+(function (card) {
+card.setAttribute("data-bound", "1");
+var toggle = card.querySelector("[data-bj-toggle]");
+var form = card.querySelector("[data-bj-form]");
+var status = card.querySelector("[data-bj-status]");
+if (toggle && form) {
+toggle.addEventListener("click", function () {
+var isHidden = form.hasAttribute("hidden");
+if (isHidden) {
+form.removeAttribute("hidden");
+var firstIn = form.querySelector("[data-bj-bus]") || form.querySelector("input");
+if (firstIn) firstIn.focus();
+} else {
+form.setAttribute("hidden", "");
+}
+});
+}
+if (form) {
+form.addEventListener("submit", function (e) {
+e.preventDefault();
+var rVal = (form.querySelector("[data-bj-route]") || {}).value || "";
+var bVal = (form.querySelector("[data-bj-bus]") || {}).value || "";
+var tVal = (form.querySelector("[data-bj-time]") || {}).value || "";
+var nVal = (form.querySelector("[data-bj-note]") || {}).value || "";
+if (!rVal.trim() || !bVal.trim()) return;
+submitMissingBus({
+type: "missing-bus",
+bus: bVal.trim(),
+reg: "",
+route: rVal.trim(),
+current: "",
+time: tVal.trim(),
+note: (nVal.trim() ? nVal.trim() + " | " : "") + "Missing bus suggestion",
+page: location.href,
+name: "Commuter",
+});
+var btn = form.querySelector(".bj-suggest-send");
+if (btn) btn.disabled = true;
+if (status) {
+status.innerHTML = '<span class="label-en">Thank you! Received for verification.</span><span class="label-bn">ধন্যবাদ! তথ্যটি যাচাইয়ের জন্য পাঠানো হয়েছে।</span>';
+}
+});
+}
+})(cards[i]);
+}
+}
+window.bjBuildSuggestHtml = buildHtml;
+window.bjBindSuggestForms = bindSuggestForms;
+window.bjSubmitMissingBus = submitMissingBus;
+window.bjRenderSuggestBox = function (targetEl, opts) {
+if (!targetEl) return;
+targetEl.innerHTML = buildHtml(opts);
+bindSuggestForms(targetEl);
+};
+if (document.readyState === "loading") {
+document.addEventListener("DOMContentLoaded", function () { bindSuggestForms(document); });
+} else {
+bindSuggestForms(document);
+}
+})();;
+(function () {
 'use strict';
 if (window.__bjAltRouteV1) return;
 window.__bjAltRouteV1 = true;
@@ -5404,6 +5607,7 @@ if (cMeta) {
 window.__bjCards = cMeta.cards || null;
 window.__bjShown = cMeta.shown || 0;
 }
+if (typeof window.bjBindSuggestForms === 'function') window.bjBindSuggestForms(el);
 var savedY = window.__BJ_SEARCH_SCROLL[curHash] || 0;
 setTimeout(function () { window.scrollTo(0, savedY); }, 10);
 return;
@@ -5581,22 +5785,116 @@ note = '<span class="label-en">No direct bus, and no quick connection either —
 head = '<span class="label-en">Alternative route · 1 change</span><span class="label-bn">বিকল্প পথ · ১ বার বাস বদল</span>';
 note = '<span class="label-en">The next direct bus is about <b>' + gapHrs + 'h away</b> — these routes may get you there sooner:</span><span class="label-bn">পরের সরাসরি বাস প্রায় <b>' + bnNum(gapHrs) + ' ঘণ্টা পরে</b> — এই পথগুলোতে আগে পৌঁছানো যেতে পারে:</span>';
 }
+var sugHtml = (typeof window.bjBuildSuggestHtml === 'function')
+? window.bjBuildSuggestHtml({ route: fromLbl + ' → ' + toLbl })
+: '';
 return '<div id="bj-alt-route" style="margin:26px 0 4px;border-top:1.5px dashed var(--line,rgba(33,28,22,.13));padding-top:18px">' +
 '<h3 style="font-size:15px;font-weight:800;margin:0 0 4px;color:var(--ink)">' + head + '</h3>' +
 '<p style="font-size:12.5px;color:var(--ink-dim,#665);margin:0 0 14px;line-height:1.5">' + note + '</p>' +
 opts.map(function (o, i) { o.fromLbl = fromLbl; o.toLbl = toLbl; return optCard(o, i + 1); }).join('') +
+(mode !== 'B' ? sugHtml : '') +
 '</div>';
+}
+var SPA_STAY_HUBS = {
+'digha': ['Digha & New Digha', 'দিঘা ও নিউ দিঘা', 'digha', 'img/places/digha.webp', 1],
+'new digha': ['New Digha', 'নিউ দিঘা', 'digha', 'img/places/digha.webp', 1],
+'mandarmani': ['Mandarmani', 'মন্দারমণি', 'mandarmani', 'img/places/mandarmani.webp', 1],
+'tajpur': ['Tajpur & Mandarmani', 'তাজপুর ও মন্দারমণি', 'tajpur', 'img/places/mandarmani.webp', 1],
+'darjeeling': ['Darjeeling Hills', 'দার্জিলিং', 'darjeeling', 'img/places/darjeeling.webp', 1],
+'kalimpong': ['Kalimpong', 'কালিম্পং', 'kalimpong', 'img/places/darjeeling.webp', 1],
+'mirik': ['Mirik', 'মিরিক', 'mirik', 'img/places/darjeeling.webp', 1],
+'siliguri': ['Siliguri & NJP', 'শিলিগুড়ি ও এনজেপি', 'siliguri', 'img/places/darjeeling.webp', 0],
+'cooch behar': ['Cooch Behar', 'কোচবিহার', 'cooch-behar', 'img/places/cooch-behar.webp', 1],
+'malda': ['Malda', 'মালদা', 'malda', 'img/places/malda.webp', 0],
+'tarapith': ['Tarapith & Rampurhat', 'তারাপীঠ', 'tarapith', 'img/places/tarapith.webp', 1],
+'bolpur': ['Bolpur Santiniketan', 'বোলপুর শান্তিনিকেতন', 'bolpur', 'img/places/bolpur.webp', 1],
+'santiniketan': ['Santiniketan', 'শান্তিনিকেতন', 'santiniketan', 'img/places/bolpur.webp', 1],
+'mayapur': ['Mayapur & Nabadwip', 'মায়াপুর ও নবদ্বীপ', 'mayapur', 'img/places/mayapur.webp', 1],
+'berhampore': ['Berhampore', 'বহরমপুর', 'berhampore', 'img/places/berhampore.webp', 0],
+'bishnupur': ['Bishnupur', 'বিষ্ণুপুর', 'bishnupur', 'img/places/bishnupur.webp', 1],
+'mukutmanipur': ['Mukutmanipur', 'মুকুটমণিপুর', 'mukutmanipur', 'img/places/mukutmanipur.webp', 1],
+'bankura': ['Bankura', 'বাঁকুড়া', 'bankura', 'img/places/bankura.webp', 0],
+'purulia': ['Purulia & Ajodhya', 'পুরুলিয়া ও অযোধ্যা', 'purulia', 'img/places/purulia.webp', 1],
+'jhargram': ['Jhargram', 'ঝাড়গ্রাম', 'jhargram', 'img/places/jhargram.webp', 1],
+'kolkata': ['Kolkata', 'কলকাতা', 'kolkata', 'img/places/kolkata.webp', 0],
+'esplanade': ['Esplanade, Kolkata', 'ধর্মতলা, কলকাতা', 'kolkata', 'img/places/kolkata.webp', 0],
+'howrah': ['Howrah & Kolkata', 'হাওড়া ও কলকাতা', 'howrah', 'img/places/howrah.webp', 0],
+'karunamoyee': ['Salt Lake Karunamoyee', 'করুণাময়ী', 'karunamoyee', 'img/places/karunamoyee.webp', 0],
+'barasat': ['Barasat', 'বারাসাত', 'barasat', 'img/places/barasat.webp', 0],
+'airport': ['Kolkata Airport', 'এয়ারপোর্ট', 'airport', 'img/places/airport-newtown.webp', 0],
+'arambagh': ['Arambagh', 'আরামবাগ', 'arambagh', 'img/places/arambagh.webp', 0],
+'durgapur': ['Durgapur', 'দুর্গাপুর', 'durgapur', 'img/places/durgapur.webp', 0],
+'asansol': ['Asansol', 'আসানসোল', 'asansol', 'img/places/durgapur.webp', 0],
+'bardhaman': ['Bardhaman', 'বর্ধমান', 'bardhaman', 'img/partners/stay-banner.webp', 0],
+'haldia': ['Haldia', 'হলদিয়া', 'haldia', 'img/partners/stay-banner.webp', 0],
+'bakkhali': ['Bakkhali', 'বকখালি', 'bakkhali', 'img/partners/stay-banner.webp', 1]
+};
+var SPA_ALIASES = {
+'dharamtala': 'esplanade', 'dharmatala': 'esplanade', 'babughat': 'esplanade',
+'calcutta': 'kolkata', 'kolkata esplanade': 'esplanade', 'esplanade kolkata': 'esplanade',
+'esplanade dharamtala': 'esplanade', 'burdwan': 'bardhaman', 'baharampur': 'berhampore',
+'shantiniketan': 'santiniketan', 'new town': 'airport', 'tenzing norgay': 'siliguri', 'njp': 'siliguri'
+};
+function buildSpaStayHtml(toRaw, directList) {
+if (!directList || !directList.length) return '';
+var k = String(toRaw || '').toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/\b(bus stand|terminus|stand|more)\b/g, ' ').replace(/\s+/g, ' ').trim();
+k = SPA_ALIASES[k] || k;
+var hub = SPA_STAY_HUBS[k];
+if (!hub) return '';
+var durs = [];
+for (var i = 0; i < directList.length && durs.length < 15; i++) {
+var r = directList[i];
+var t1 = stopAt(r.b, r.fi, r.dir), t2 = stopAt(r.b, r.ti, r.dir);
+if (t1 != null && t2 != null) {
+var d = t2 - t1; if (d < 0) d += 1440;
+if (d > 10 && d < 900) durs.push(d);
+}
+}
+var medDur = 0;
+if (durs.length) { durs.sort(function (a, b) { return a - b; }); medDur = durs[Math.floor(durs.length / 2)]; }
+if (medDur > 0 && medDur < 110) return '';
+if (!(medDur >= 150 || (hub[4] && (medDur === 0 || medDur >= 110)))) return '';
+var sub = 'bj-spa-' + hub[2];
+var goiUrl = 'https://linksredirect.com/?cid=343449&source=linkkit&url=https%3A%2F%2Fwww.goibibo.com%2Fhotels%2F&subId=' + encodeURIComponent(sub + '-goibibo');
+var mmtUrl = 'https://linksredirect.com/?cid=343449&source=linkkit&url=https%3A%2F%2Fwww.makemytrip.com%2Fhotels%2F&subId=' + encodeURIComponent(sub + '-mmt');
+return '<section class="bj-stay-card" aria-label="Travel Stay Partners">' +
+'<div class="bj-stay-hero">' +
+'<img class="bj-stay-hero-img" src="' + hub[3] + '" alt="Hotels and stays in ' + esc(hub[0]) + '" loading="lazy" decoding="async" width="720" height="405">' +
+'<div class="bj-stay-hero-top">' +
+'<span class="bj-stay-pill"><span class="label-en">Travel Stay Partners</span><span class="label-bn">ভ্রমণ ও হোটেল পার্টনার</span></span>' +
+'<span class="bj-stay-disc"><span class="label-en">Partner links</span><span class="label-bn">পার্টনার লিংক</span></span>' +
+'</div>' +
+'<div class="bj-stay-hero-copy">' +
+'<h3 class="bj-stay-title"><span class="label-en">Planning an overnight stay in ' + esc(hub[0]) + '?</span><span class="label-bn">' + esc(hub[1]) + ' রাতে থাকার প্ল্যান আছে?</span></h3>' +
+'<p class="bj-stay-sub"><span class="label-en">Compare verified hotels &amp; resorts on Goibibo and MakeMyTrip before you board.</span><span class="label-bn">বাসে ওঠার আগে গোইবিবো ও মেকমাইট্রিপে হোটেল রেট দেখে নিন।</span></p>' +
+'</div></div>' +
+'<div class="bj-stay-body"><div class="bj-stay-grid">' +
+'<a class="bj-stay-item" href="' + goiUrl + '" target="_blank" rel="sponsored nofollow noopener noreferrer">' +
+'<span class="bj-stay-logo-wrap"><img class="bj-stay-logo" src="img/partners/goibibo.png" alt="Goibibo" loading="lazy" decoding="async" width="68" height="24"></span>' +
+'<span class="bj-stay-copy"><strong>Goibibo Hotels</strong><span><span class="label-en">Verified stays, resorts &amp; lodges</span><span class="label-bn">যাচাই করা হোটেল ও রিসর্ট</span></span></span>' +
+'<span class="bj-stay-cta"><span class="label-en">Check Deals →</span><span class="label-bn">দাম দেখুন →</span></span></a>' +
+'<a class="bj-stay-item" href="' + mmtUrl + '" target="_blank" rel="sponsored nofollow noopener noreferrer">' +
+'<span class="bj-stay-logo-wrap"><img class="bj-stay-logo" src="img/partners/makemytrip.jpg" alt="MakeMyTrip" loading="lazy" decoding="async" width="68" height="24"></span>' +
+'<span class="bj-stay-copy"><strong>MakeMyTrip Hotels</strong><span><span class="label-en">Compare hotels &amp; guest houses</span><span class="label-bn">হোটেল ও গেস্ট হাউস বুকিং</span></span></span>' +
+'<span class="bj-stay-cta"><span class="label-en">Book Stay →</span><span class="label-bn">বুক করুন →</span></span></a>' +
+'</div></div></section>';
 }
 function mount(el) {
 var params = new URLSearchParams(location.hash.split('?')[1] || '');
 var from = (params.get('from') || '').toLowerCase().trim();
 var to = (params.get('to') || '').toLowerCase().trim();
-if (!from || !to) return;
-if ((params.get('stop') || '').trim()) return;
+if (!from || !to) {
+if (typeof window.bjBindSuggestForms === 'function') window.bjBindSuggestForms(el);
+return;
+}
+if ((params.get('stop') || '').trim()) {
+if (typeof window.bjBindSuggestForms === 'function') window.bjBindSuggestForms(el);
+return;
+}
 var container = el.querySelector && el.querySelector('.container');
 if (!container) return;
 var now = minutesNow();
-var direct = [], minRel = Infinity, nextB = null, nextDep = null;
+var direct = [], directMeta = [], minRel = Infinity, nextB = null, nextDep = null;
 var buses = (typeof bjFindCandidateBuses === 'function')
 ? (function () { var ts = new Set(bjFindCandidateBuses(to)); return bjFindCandidateBuses(from).filter(function (b) { return ts.has(b); }); })()
 : Object.values(BUSES);
@@ -5608,9 +5906,19 @@ b.stoppages = b.sx.map(function (x, k) { return { name: DATA.sn[x] || '', um: (b
 if (!b.stoppages) continue;
 var fi = posIn(b, from), ti = posIn(b, to);
 if (fi < 0 || ti < 0 || fi === ti) continue;
+var dir = fi < ti ? 'up' : 'down';
 direct.push(b);
-var dm = fi < ti ? stopAt(b, fi, 'up') : stopAt(b, fi, 'down');
+directMeta.push({ b: b, fi: fi, ti: ti, dir: dir });
+var dm = stopAt(b, fi, dir);
 if (dm != null) { if (dm < now) dm += 1440; if (dm - now < minRel) { minRel = dm - now; nextB = b; nextDep = dm; } }
+}
+var footer = container.querySelector('p[style*="border-top"]') || container.lastElementChild;
+if (direct.length > 0 && !container.querySelector('.bj-stay-card')) {
+var stayHtml = buildSpaStayHtml(to, directMeta);
+if (stayHtml) {
+if (footer && footer !== container.firstElementChild) footer.insertAdjacentHTML('beforebegin', stayHtml);
+else container.insertAdjacentHTML('beforeend', stayHtml);
+}
 }
 var mode = null;
 if (!direct.length) mode = 'A';
@@ -5709,14 +6017,34 @@ chips.push('<a style="' + chipStyle + '" href="#/search?from=' + encodeURICompon
 });
 }
 var chipRow = chips.length ? '<div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:10px">' + chips.join('') + '</div>' : '';
+var viaLinks = [], viaSeen = Object.create(null);
+var addVia = function (nm, countScore) {
+if (!nm || countScore < 4) return;
+var vs = slug(nm);
+if (!vs || viaSeen[vs]) return;
+viaSeen[vs] = 1;
+viaLinks.push('<a style="' + chipStyle + ';border-color:color-mix(in srgb,var(--amber,#b8791f) 45%,transparent)" href="via/' + encodeURIComponent(vs) + '"><span class="label-en">Buses via ' + esc(nm) + ' &rarr;</span><span class="label-bn">' + esc(pn(nm)) + ' হয়ে বাস &rarr;</span></a>');
+};
+if (fromSeed.length >= 6) addVia(fromLbl, fromSeed.length);
+if (toSeed.length >= 6) addVia(toLbl, toSeed.length);
+var viaHubSeed = hasF ? topHubs(fromSeed, from, to, 3) : [];
+var viaHubSeedT = hasT ? topHubs(toSeed, from, to, 3) : [];
+viaHubSeed.concat(viaHubSeedT).slice(0, 4).forEach(function (h) { addVia(h, 6); });
+var viaRow = viaLinks.length
+? '<div style="margin-top:12px"><div style="font-size:11.5px;font-weight:700;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px"><span class="label-en">Stop-wise Passing Bus Boards (/via)</span><span class="label-bn">স্টপেজ-ভিত্তিক পাসিং বাস বোর্ড</span></div><div style="display:flex;flex-wrap:wrap;gap:7px">' + viaLinks.join('') + '</div></div>'
+: '';
+var sugEmpty = (typeof window.bjBuildSuggestHtml === 'function')
+? window.bjBuildSuggestHtml({ route: fromLbl + ' → ' + toLbl })
+: '';
 html = '<div id="bj-alt-route" data-empty-fallback="1" style="margin:26px 0 4px;border-top:1.5px dashed var(--line,rgba(33,28,22,.13));padding-top:18px">' +
 '<h3 style="font-size:15px;font-weight:800;margin:0 0 4px;color:var(--ink)"><span class="label-en">' + ttlEn + '</span><span class="label-bn">' + ttlBn + '</span></h3>' +
-'<p style="font-size:12.5px;color:var(--ink-dim,#665);margin:0;line-height:1.6"><span class="label-en">' + msgEn + '</span><span class="label-bn">' + msgBn + '</span></p>' + chipRow + '</div>';
+'<p style="font-size:12.5px;color:var(--ink-dim,#665);margin:0;line-height:1.6"><span class="label-en">' + msgEn + '</span><span class="label-bn">' + msgBn + '</span></p>' + chipRow + viaRow + sugEmpty + '</div>';
 }
 if (!html) return;
-var footer = container.querySelector('p[style*="border-top"]') || container.lastElementChild;
-if (footer && footer !== container.firstElementChild) footer.insertAdjacentHTML('beforebegin', html);
+var footer2 = container.querySelector('p[style*="border-top"]') || container.lastElementChild;
+if (footer2 && footer2 !== container.firstElementChild) footer2.insertAdjacentHTML('beforebegin', html);
 else container.insertAdjacentHTML('beforeend', html);
+if (typeof window.bjBindSuggestForms === 'function') window.bjBindSuggestForms(container);
 }
 })();;
 (function () {

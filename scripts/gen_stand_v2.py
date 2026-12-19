@@ -32,6 +32,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen_route_v2 as v2
 from components.icons import svg_icon
+from components.partner_links import stay_partner_section
 from content.route_content import _pick_guide_link
 
 g = v2.g
@@ -1468,6 +1469,7 @@ def generate_stand_page_v2(stand):
 {allsec}
 <div class="note">{pin_ic} {note}</div>
 {guide}
+{stay}
 {faq}
 <footer>{disp} · {n} listed buses · {d} destinations (alias-merged) · <a href="../about.html">About</a><a href="../contribute.html">Contribute</a><a href="../privacy-policy.html">Privacy</a></footer>
 </div>
@@ -1478,7 +1480,9 @@ def generate_stand_page_v2(stand):
                          home=L("Home", "হোম"), btt=L("Bus Timetable", "বাস টাইম টেবিল"),
                          disp=g.esc(disp), bn=g.esc(v2.bnplace(stand)), chips=chips,
                          popular=popular_section, allsec=all_section, note=note, pin_ic=svg_icon("map-pin", 14),
-                         guide=guide_section, guide_pill=guide_pill, faq=faq_section,
+                         guide=guide_section, guide_pill=guide_pill,
+                         stay=stay_partner_section(place=stand, page_kind="stand", n_buses=count, include_css=True),
+                         faq=faq_section,
                          n=count, d=len(dest_groups), js=JS)
 
     schema = (g.faq_schema(en + bn) + "\n"

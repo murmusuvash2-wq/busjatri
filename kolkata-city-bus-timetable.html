@@ -735,6 +735,19 @@ body.dark .alt-change { color: #8fca92; background: rgba(143, 202, 146, .1); }
 .only-bn{display:none}
 body.lang-bn .only-en{display:none}
 body.lang-bn .only-bn{display:block}
+.bj-suggest-card{margin:16px 0 6px;padding:15px;border-radius:16px;background:var(--surface,#fffcf4);border:1.5px dashed color-mix(in srgb,var(--amber,#b8791f) 55%,transparent);text-align:left}
+.bj-suggest-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bj-suggest-title{font-family:var(--font-display,Georgia,serif);font-size:1rem;font-weight:700;color:var(--ink,#211c16);margin:0 0 3px}
+.bj-suggest-sub{font-size:12.5px;color:var(--ink-dim,#6f6653);margin:0;line-height:1.45}
+.bj-suggest-toggle{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:7px 14px;border-radius:999px;border:1px solid var(--amber,#b8791f);background:var(--amber-soft,rgba(184,121,31,.14));color:var(--amber-ink,#6b4610);font:700 12.5px inherit;cursor:pointer}
+.bj-suggest-form{margin-top:12px;padding-top:12px;border-top:1px solid var(--line,rgba(33,28,22,.13))}
+.bj-suggest-form[hidden]{display:none}
+.bj-suggest-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.bj-suggest-in{width:100%;min-height:40px;padding:8px 11px;border-radius:10px;border:1px solid var(--line-strong,rgba(33,28,22,.2));background:var(--bg,#f5efe1);color:var(--ink,#211c16);font:500 13.5px inherit}
+.bj-suggest-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bj-suggest-send{min-height:40px;padding:8px 18px;border-radius:999px;border:none;background:var(--amber,#b8791f);color:#fff9ee;font:700 13px inherit;cursor:pointer}
+.bj-suggest-status{font-size:12.5px;font-weight:600;color:#2e7d32}
+@media(max-width:560px){.bj-suggest-fields{grid-template-columns:1fr}.bj-suggest-in{font-size:16px}}
 </style>
 <style>
 /* ===== per-direction page + hub ===== */
@@ -960,7 +973,7 @@ details.full-list .bus-row{margin-top:8px}
   gtag('js', new Date());
   gtag('config', 'G-L4E3D1YX9X');
 </script>
-<link rel="stylesheet" href="css/extras.css?v=05987dce">
+<link rel="stylesheet" href="css/extras.css?v=4446cea2">
 <link rel="stylesheet" href="css/cstc-city.css?v=cf795451">
 <script>(function(){try{var t=localStorage.getItem('bj-theme')||localStorage.getItem('seo-theme');if(t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://busjatri.in/"},{"@type":"ListItem","position":2,"name":"Kolkata City Bus Timetable","item":"https://busjatri.in/kolkata-city-bus-timetable"}]}</script>
@@ -1212,8 +1225,13 @@ function searchBus(){
     html+='<a class="res-row'+(r.ok?'':(r.pvt?'':' dis'))+'" href="'+href+'"><span class="rn">'+r.n+'</span><span class="rr">'+(window.BJLang?window.BJLang.translate(r.a):r.a)+' ⟷ '+(window.BJLang?window.BJLang.translate(r.b):r.b)+'</span><span class="go">'+(r.ok?'<span class="label-en">View timetable &rarr;</span><span class="label-bn">টাইমটেবিল &rarr;</span>':'<span class="label-en">View route &rarr;</span><span class="label-bn">রুট &rarr;</span>')+'</span></a>';
   });
   if(hits.length>10)html+='<div class="no-res">+'+(hits.length-10)+' more — add "To" to narrow down</div>';
-  if(!hits.length)html='<div class="no-res">No bus found — try a nearby stop or place name</div>';
+  if(!hits.length){
+    var sugRoute=(document.getElementById('fromQ').value||'').trim()+(document.getElementById('toQ').value.trim()?(' → '+document.getElementById('toQ').value.trim()):'');
+    html='<div class="no-res"><span class="label-en">No Kolkata city bus matched — try a nearby stop name, or suggest a missing bus below.</span><span class="label-bn">মিলছে এমন কলকাতা সিটি বাস পাওয়া যায়নি — কাছের স্টপ লিখুন বা নিচে মিসিং বাস যোগ করুন।</span></div>';
+    if(window.bjBuildSuggestHtml)html+=window.bjBuildSuggestHtml({route:sugRoute||'Kolkata City Bus',placeholderBus:'e.g. S-9A / AC-12 / 215A'});
+  }
   list.innerHTML=html;
+  if(window.bjBindSuggestForms)window.bjBindSuggestForms(list);
   cnt.innerHTML='<b>'+hits.length+'</b> '+(hits.length==1?'bus':'buses')+' found';
   box.style.display='block';
   box.scrollIntoView({behavior:'smooth',block:'nearest'});
@@ -1225,6 +1243,7 @@ if(window.BJLang){window.BJLang.onChange(function(){var box=document.getElementB
 </script>
 
 <script defer src="js/hdr.js?v=7d23deaf"></script>
+<script defer src="js/suggest-bus.js?v=ba7664cf"></script>
 <script defer src="/js/cookie-consent.js?v=d1122f0b"></script>
 </body>
 </html>

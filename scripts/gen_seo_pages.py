@@ -1704,9 +1704,44 @@ def generate_route_page(origin, destination, buses, robots=None):
         buses,
         key=lambda b: (lambda t: (0, t) if t is not None else (1, 9999))(parse_time(b.get("departure_time"))),
     )
+    _page_limit = 20
+    _cards_html = []
+    for _bi, _b in enumerate(sorted_buses):
+        _card = bus_card(_b)
+        if _bi >= _page_limit:
+            _card = _card.replace('<div class="bus-row"', '<div class="bus-row bj-extra-row" style="display:none"', 1)
+        _cards_html.append(_card)
+    _showmore_html = ""
+    if len(sorted_buses) > _page_limit:
+        _rem = len(sorted_buses) - _page_limit
+        _showmore_html = (
+            f'<div class="bj-showmore-wrap" id="bjRouteMoreWrap">'
+            f'<button type="button" class="bj-showmore-btn" id="bjRouteMoreBtn">'
+            f'<span class="label-en">Show 20 more ({_rem} remaining)</span>'
+            f'<span class="label-bn">আরও ২০টি বাস দেখুন (বাকি {bn_num(_rem)}টি)</span>'
+            f'</button>'
+            f'<span class="bj-showmore-meta"><span class="label-en">Showing {min(_page_limit, len(sorted_buses))} of {len(sorted_buses)}</span>'
+            f'<span class="label-bn">দেখানো হচ্ছে {bn_num(min(_page_limit, len(sorted_buses)))} / {bn_num(len(sorted_buses))}</span></span>'
+            f'</div>'
+            f'<script>(function(){{var btn=document.getElementById("bjRouteMoreBtn"),wrap=document.getElementById("bjRouteMoreWrap");'
+            f'if(!btn||!wrap)return;var step=20;btn.addEventListener("click",function(){{'
+            f'var hidden=document.querySelectorAll(".seo-section .bus-row.bj-extra-row");'
+            f'var shown=0;for(var i=0;i<hidden.length&&i<step;i++){{hidden[i].style.display="";hidden[i].classList.remove("bj-extra-row");shown++;}}'
+            f'var left=document.querySelectorAll(".seo-section .bus-row.bj-extra-row").length;'
+            f'var total=document.querySelectorAll(".seo-section .bus-row").length,vis=total-left;'
+            f'if(!left){{wrap.remove();return;}}'
+            f'var bEn=btn.querySelector(".label-en"),bBn=btn.querySelector(".label-bn");'
+            f'if(bEn)bEn.textContent="Show 20 more ("+left+" remaining)";'
+            f'if(bBn)bBn.textContent="আরও ২০টি বাস দেখুন (বাকি "+String(left).replace(/[0-9]/g,function(d){{return"০১২৩৪৫৬৭৮৯"[+d]}})+"টি)";'
+            f'var mEn=wrap.querySelector(".bj-showmore-meta .label-en"),mBn=wrap.querySelector(".bj-showmore-meta .label-bn");'
+            f'if(mEn)mEn.textContent="Showing "+vis+" of "+total;'
+            f'if(mBn)mBn.textContent="দেখানো হচ্ছে "+String(vis).replace(/[0-9]/g,function(d){{return"০১২৩৪৫৬৭৮৯"[+d]}})+" / "+String(total).replace(/[0-9]/g,function(d){{return"০১২৩৪৫৬৭৮৯"[+d]}});'
+            f'}});}})();</script>'
+        )
     timetable = f"""<section class="seo-section">
   <h2 class="section-title"><span class="label-en">Today's Departures</span><span class="label-bn">আজকের বাস সময়সূচী</span></h2>
-  {''.join(bus_card(b) for b in sorted_buses)}
+  {''.join(_cards_html)}
+  {_showmore_html}
 </section>"""
 
     route_section = ""  # horizontal "Route Map" removed (2026-10-07) - stoppages are listed below
@@ -1884,7 +1919,12 @@ def generate_route_page(origin, destination, buses, robots=None):
     route_visual = render_route_visual(d_origin, d_destination, major_stops)
     route_poster = pick_place_poster(d_destination, d_origin)
     route_og_img = f"{BASE}/img/places/{route_poster}" if route_poster else None
-    stay_section = stay_partner_section(place=d_destination, page_kind="route")
+    stay_section = stay_partner_section(
+        place=d_destination,
+        page_kind="route",
+        dist_km=dist_km or 0,
+        dur_mins=duration or 0,
+    )
 
     body = hero + summary_card + book_bar + reverse_section + timetable + route_visual + route_section + major_section + related_section + stay_section + faq_section + about_route_section
 
@@ -2527,10 +2567,15 @@ _faq_html = "\n".join(
 
 # --- CSS (new classes only — base from seo.css) ---
 _btt_css = """<style>
-.hero{padding:10px 0 8px}
-.hero h1{font-size:clamp(1.55rem,4.8vw,2.25rem);margin-bottom:4px}
-.tagline{margin-bottom:10px;font-size:13.5px}
-.stat-chips{margin-bottom:8px}
+.hero{padding:14px 0 10px;text-align:center}
+.hero h1{font-size:clamp(1.55rem,4.8vw,2.25rem);margin-bottom:6px;line-height:1.15}
+.tagline{margin:0 auto 12px;font-size:13.5px;max-width:560px}
+.hero-nav-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.hero-stops-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--amber,#b8791f) 45%,transparent);background:var(--amber-soft);color:var(--amber-ink,#6b4610);font-weight:700;font-size:12.5px;text-decoration:none;min-height:36px;transition:background .15s,border-color .15s}
+.hero-stops-pill:hover{border-color:var(--amber);background:var(--amber);color:#fff9ee}
+[data-theme="dark"] .hero-stops-pill:hover{color:#241706}
+.trust-note{max-width:660px;margin:8px auto 12px;text-align:center}
+.stat-chips{margin-bottom:10px;justify-content:center}
 .stat-chip strong{font-variant-numeric:tabular-nums}
 .live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;animation:lvPulse 1.8s infinite;flex-shrink:0}
 .result-info{font-family:var(--font-mono);font-size:12px;color:var(--ink-dim);padding:10px 4px 0;display:none}
@@ -2555,9 +2600,11 @@ _btt_css = """<style>
 .rm-chip:hover{border-color:var(--amber);background:var(--amber-soft)}
 .rm-chip .arr{color:var(--amber-ink);font-family:var(--font-mono)}
 .rm-chip .n{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-dim);background:var(--surface-2);border-radius:999px;padding:1px 8px}
-.az-nav{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:16px;position:sticky;top:60px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);padding:8px 0;z-index:50;border-bottom:1px solid var(--line)}
-.search-box{position:static!important;top:auto!important}
-.search-go{border:none;border-radius:var(--radius);background:var(--amber-btn,#965d0f);color:#fffcf4;font:700 14px var(--font-body);padding:0 18px;cursor:pointer;min-height:44px;flex:0 0 auto;margin-left:6px}
+.az-nav{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:16px;position:sticky;top:58px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);padding:8px 0;z-index:50;border-bottom:1px solid var(--line)}
+.search-box{position:static!important;top:auto!important;padding:12px!important}
+.search-row{display:flex;align-items:stretch;gap:8px}
+.search-field{flex:1;min-width:0}
+.search-go{border:none;border-radius:var(--radius);background:var(--amber-btn,#965d0f);color:#fffcf4;font:700 14px var(--font-body);padding:0 18px;cursor:pointer;min-height:44px;flex:0 0 auto;margin-left:0}
 .az-btn{font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--ink-dim);background:var(--surface);border:1px solid var(--line);border-radius:7px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .12s}
 .az-btn:hover{border-color:var(--amber);color:var(--amber)}
 .az-btn.has{color:var(--ink);border-color:var(--line-strong)}
@@ -2570,7 +2617,7 @@ _btt_css = """<style>
 .lh-chev{color:var(--ink-dim);transition:transform .2s;flex:0 0 auto}
 .letter-group[open]>summary .lh-chev{transform:rotate(180deg)}
 .letter-group>.place-list{padding:2px 0 6px}
-.letter-head{font-family:var(--font-display);font-size:1.35rem;font-weight:700;color:var(--amber);padding:12px 4px 8px;position:sticky;top:100px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);z-index:40;border-bottom:1px solid var(--line)}
+.letter-head{font-family:var(--font-display);font-size:1.35rem;font-weight:700;color:var(--amber);padding:12px 4px 8px;position:sticky;top:106px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);z-index:40;border-bottom:1px solid var(--line)}
 .place-list{display:flex;flex-direction:column;gap:6px;padding-top:8px}
 .place-row{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;animation:fadeUp .35s ease both}
 .place-row.open{border-color:var(--amber)}
@@ -2597,7 +2644,8 @@ _btt_css = """<style>
 .empty{padding:34px 16px;text-align:center;color:var(--ink-dim);display:none;animation:fadeUp .3s ease both}
 .empty svg{width:34px;height:34px;opacity:.5;margin-bottom:10px}
 .empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:3px}
-@media(max-width:640px){.place-grid{grid-template-columns:repeat(2,1fr)}.az-nav{top:56px}.letter-head{top:96px;font-size:1.15rem}.search-field input{font-size:16px}}
+@media(max-width:700px){.az-nav{top:96px;padding:7px 0;gap:4px}.letter-head{top:148px;font-size:1.15rem}}
+@media(max-width:640px){.place-grid{grid-template-columns:repeat(2,1fr)}.search-row{flex-wrap:wrap}.search-field{flex:1 0 100%}.search-go{flex:1;min-height:42px}.search-field input{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.reveal,.eyebrow svg,.live-dot,.place-row .route-chip,.place-card,.tagline,.hero h1{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}
 </style>"""
 
@@ -2750,6 +2798,11 @@ function bjBusSearch(q,rm,rmc,info,empty){
     return;
   }
   empty.style.display="block";
+  var sug=document.getElementById("emptySug");
+  if(sug&&window.bjRenderSuggestBox&&sug.getAttribute("data-q")!==q){
+    sug.setAttribute("data-q",q);
+    window.bjRenderSuggestBox(sug,{route:q});
+  }
 }
 function countUp(el,target,dur){
   var s=performance.now();
@@ -2803,6 +2856,7 @@ _index_body = f"""{_btt_css}
 <div class="hero">
   <h1><span class="label-en">West Bengal <span class="accent">Bus Time Table</span></span><span class="label-bn">পশ্চিমবঙ্গ <span class="accent">বাস টাইম টেবিল</span></span></h1>
   <p class="tagline"><span class="label-en">Daily timings across SBSTC, WBTC, NBSTC &amp; private operators.</span><span class="label-bn">SBSTC, WBTC, NBSTC ও বেসরকারি বাসের দৈনিক সময়সূচী।</span></p>
+  <div class="hero-nav-row"><a class="hero-stops-pill" href="../via/"><span class="label-en">Browse All Bus Stops A–Z &rarr;</span><span class="label-bn">সব বাস স্টপ তালিকা A–Z &rarr;</span></a><a class="hero-stops-pill" href="../kolkata-city-routes"><span class="label-en">Kolkata City Buses &rarr;</span><span class="label-bn">কলকাতা সিটি বাস &rarr;</span></a></div>
   <div class="stat-chips">
     <span class="stat-chip"><strong data-count="{_total_places}">{_total_places:,}</strong> <span class="label-en">places</span><span class="label-bn">স্থান</span></span>
     <span class="stat-chip"><strong data-count="{_total_routes}">{_total_routes:,}</strong> <span class="label-en">routes</span><span class="label-bn">রুট</span></span>
@@ -2872,7 +2926,8 @@ _index_body = f"""{_btt_css}
   <div id="azGroups">{_az_html}</div>
   <div class="empty" id="emptyState">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-    <b><span class="label-en">No matches found</span><span class="label-bn">কিছু পাওয়া যায়নি</span></b><span class="label-en">Try a different place name</span><span class="label-bn">অন্য নাম লিখে দেখুন</span>
+    <b><span class="label-en">No matches found</span><span class="label-bn">কিছু পাওয়া যায়নি</span></b><span class="label-en">Try a different place name or route below</span><span class="label-bn">অন্য নাম লিখুন বা মিসিং বাসের তথ্য দিন</span>
+    <div id="emptySug" style="margin-top:14px"></div>
   </div>
 </section>
 

@@ -1117,7 +1117,7 @@ function renderHome(el) {
     <section class="home-ops" data-keep="1">
     <div class="home-ops-head">
       <h2><svg class="hg-ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M3 10h18M7 20l2-4m8 4-2-4"/></svg> <span class="label-en">Popular Operators &amp; Services</span><span class="label-bn">জনপ্রিয় বাস ও পরিষেবা</span></h2>
-      <a class="home-ops-all" href="bus-time-table/"><span class="label-en">All Routes &rarr;</span><span class="label-bn">সব রুট &rarr;</span></a>
+      <a class="home-ops-all" href="via/"><span class="label-en">All Bus Stops &rarr;</span><span class="label-bn">সব বাস স্টপ &rarr;</span></a>
     </div>
     <div class="home-ops-grid">
       <a href="bus-time-table/sbstc-buses" class="hop-card">
@@ -1451,14 +1451,18 @@ function renderPlace(el, placeName) {
     return ta - tb;
   });
 
+  const limit = 20;
+  const rem = Math.max(0, related.length - limit);
+  const bnDigits = (n) => String(n).replace(/[0-9]/g, (d) => '০১২৩৪৫৬৭৮৯'[+d]);
   el.innerHTML = `
   <div class="container" style="padding-top:22px;padding-bottom:40px">
     ${freshnessNote()}
     <div class="back-btn" onclick="location.hash='#/'">${icon('chevronLeft')} <span class="label-en">Back</span><span class="label-bn">পিছনে</span></div>
     <h2 class="page-title">${esc(placeName)}</h2>
     <p style="color:var(--ink-dim);font-size:14px;margin-bottom:18px">${related.length} <span class="label-en">buses related to this place</span><span class="label-bn">বাস এই স্থানের সাথে যুক্ত</span></p>
+    <div id="bjPlaceList">
     ${related.map((b, i) => `
-      <div class="result-item" style="--i:${i}" onclick="location.hash='#/bus/${encodeURIComponent(b.id)}'">
+      <div class="result-item${i >= limit ? ' bj-extra-place' : ''}" style="--i:${Math.min(i, 19)}${i >= limit ? ';display:none' : ''}" onclick="location.hash='#/bus/${encodeURIComponent(b.id)}'">
         <div class="ri-main">
           <div class="name">${esc(bnBusName(b.bus_name))} ${busTypeBadge(b.bus_type)}</div>
           <div class="route">${esc(b.origin)} → ${esc(b.destination)}</div>
@@ -1466,7 +1470,30 @@ function renderPlace(el, placeName) {
         </div>
         ${b.departure_time ? `<span class="time-pill">${icon('clock')} ${esc(b.departure_time)}</span>` : ((/^(cstc|wbtc|ac-|s-|e-|eb-|c-|v-|d-|m-|[0-9]{1,3}[a-z]?\b)/i.test(b.bus_name || '') || /(city|wbtc|cstc|mini\s*bus)/i.test((b.bus_type || '') + ' ' + (b.operator || ''))) ? `<span class="time-pill" style="opacity:.85;font-weight:500">${icon('clock')} <span class="label-en">Frequent (~10-15m)</span><span class="label-bn">ঘন ঘন (১০-১৫ মি.)</span></span>` : `<span class="time-pill" style="opacity:.55;font-weight:500">${icon('clock')} <span class="label-en">Time not listed</span><span class="label-bn">সময় নেই</span></span>`)}
       </div>`).join('') || `<div class="empty-state">${icon('bus')}<p>No buses found for this place.</p></div>`}
+    </div>
+    ${rem > 0 ? `<div class="bj-showmore-wrap" id="bjPlaceMoreWrap"><button type="button" class="bj-showmore-btn" id="bjPlaceMoreBtn"><span class="label-en">Show 20 more (${rem} remaining)</span><span class="label-bn">আরও ২০টি বাস দেখুন (বাকি ${bnDigits(rem)}টি)</span></button><span class="bj-showmore-meta"><span class="label-en">Showing ${limit} of ${related.length}</span><span class="label-bn">দেখানো হচ্ছে ${bnDigits(limit)} / ${bnDigits(related.length)}</span></span></div>` : ''}
   </div>`;
+  const moreBtn = document.getElementById('bjPlaceMoreBtn');
+  if (moreBtn) {
+    moreBtn.onclick = () => {
+      const hidden = document.querySelectorAll('#bjPlaceList .bj-extra-place');
+      for (let i = 0; i < hidden.length && i < 20; i++) {
+        hidden[i].style.display = '';
+        hidden[i].classList.remove('bj-extra-place');
+      }
+      const left = document.querySelectorAll('#bjPlaceList .bj-extra-place').length;
+      const wrap = document.getElementById('bjPlaceMoreWrap');
+      if (!left) { if (wrap) wrap.remove(); return; }
+      const vis = related.length - left;
+      const bEn = moreBtn.querySelector('.label-en'), bBn = moreBtn.querySelector('.label-bn');
+      if (bEn) bEn.textContent = `Show 20 more (${left} remaining)`;
+      if (bBn) bBn.textContent = `আরও ২০টি বাস দেখুন (বাকি ${bnDigits(left)}টি)`;
+      const mEn = wrap && wrap.querySelector('.bj-showmore-meta .label-en');
+      const mBn = wrap && wrap.querySelector('.bj-showmore-meta .label-bn');
+      if (mEn) mEn.textContent = `Showing ${vis} of ${related.length}`;
+      if (mBn) mBn.textContent = `দেখানো হচ্ছে ${bnDigits(vis)} / ${bnDigits(related.length)}`;
+    };
+  }
 }
 
 function stationBadge(name) {

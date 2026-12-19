@@ -273,26 +273,57 @@
         var t = parseTime(b.departure_time);
         return t != null && (t < nowM ? t + 1440 : t) - nowM <= 180;
       }).length;
+      var limit = 20;
+      var rem = Math.max(0, related.length - limit);
+      var bnDigits = function (n) { return String(n).replace(/[0-9]/g, function (d) { return '০১২৩৪৫৬৭৮৯'[+d]; }); };
+      var emptySug = (!related.length && typeof window.bjBuildSuggestHtml === 'function')
+        ? window.bjBuildSuggestHtml({ route: placeName })
+        : '';
       el.innerHTML =
         '<div class="container" style="padding-top:22px;padding-bottom:40px">' +
         '<div class="back-btn" onclick="location.hash=' + String.fromCharCode(39) + '#/' + String.fromCharCode(39) + '">' + icon('chevronLeft') + ' <span class="label-en">Back</span><span class="label-bn">পিছনে</span></div>' +
         '<h2 class="page-title" style="text-align:center;margin-bottom:2px">' + esc(placeName) + ' <span style="color:var(--ink-dim);font-family:var(--font-mono);font-size:1rem">(' + related.length + ')</span></h2>' +
         '<p style="text-align:center;font-size:12px;color:var(--ink-dim);margin:2px 0 0">' + related.length + ' <span class="label-en">buses · </span><span class="label-bn">বাস · </span>' + near2 + ' <span class="label-en">around current time</span><span class="label-bn">বর্তমান সময়ের কাছাকাছি</span></p>' +
         (near2 ? '<p class="near-label">' + icon('clock') + ' <span class="label-en">' + near2 + ' buses around current time</span><span class="label-bn">' + near2 + ' বাস বর্তমান সময়ের কাছাকাছি</span></p>' : '') +
-        related.map(function (b, i) {
+        '<div id="bjPlaceList">' +
+        (related.length ? related.map(function (b, i) {
           var t = parseTime(b.departure_time);
           var dd = t == null ? null : (t < nowM ? t + 1440 : t) - nowM;
           var tPill = t != null ? '<span class="time-pill">' + icon('clock') + ' ' + fmtTime(t) + (dd != null && dd <= 180 ? ' · <b style="color:var(--amber)">' + countdownText(dd) + '</b>' : '') + '</span>' : '';
-          return '<div class="result-item' + (dd != null && dd <= 180 ? ' near' : '') + '" style="--i:' + i + '" onclick="location.hash=' + String.fromCharCode(39) + '#/bus/' + encodeURIComponent(b.id) + String.fromCharCode(39) + '">' +
+          return '<div class="result-item' + (dd != null && dd <= 180 ? ' near' : '') + (i >= limit ? ' bj-extra-place' : '') + '" style="--i:' + Math.min(i, 19) + (i >= limit ? ';display:none' : '') + '" onclick="location.hash=' + String.fromCharCode(39) + '#/bus/' + encodeURIComponent(b.id) + String.fromCharCode(39) + '">' +
             '<div class="ri-main">' +
             (dd != null && dd <= 180 ? '<div class="near-label">' + icon('clock') + ' <span class="label-en">Coming up</span><span class="label-bn">আসছে</span></div>' : '') +
             '<div class="name">' + esc(b.bus_name) + ' ' + busTypeBadge(b.bus_type) + '</div>' +
             '<div class="route">' + esc(pn(b.origin)) + ' <span class="rarr">→</span> ' + esc(pn(b.destination)) + '</div>' +
             '<div class="meta"><span>' + icon('stops') + ' ' + (b.total_stoppages || (b.stoppages || []).length || 0) + ' stops</span></div>' +
             '</div>' + tPill + '</div>';
-        }).join('') +
+        }).join('') : ('<div class="empty-state">' + icon('bus') + '<p><span class="label-en">No buses found for this place.</span><span class="label-bn">এই স্থানের কোনো বাস পাওয়া যায়নি।</span></p>' + emptySug + '</div>')) +
+        '</div>' +
+        (rem > 0 ? '<div class="bj-showmore-wrap" id="bjPlaceMoreWrap"><button type="button" class="bj-showmore-btn" id="bjPlaceMoreBtn"><span class="label-en">Show 20 more (' + rem + ' remaining)</span><span class="label-bn">আরও ২০টি বাস দেখুন (বাকি ' + bnDigits(rem) + 'টি)</span></button><span class="bj-showmore-meta"><span class="label-en">Showing ' + limit + ' of ' + related.length + '</span><span class="label-bn">দেখানো হচ্ছে ' + bnDigits(limit) + ' / ' + bnDigits(related.length) + '</span></span></div>' : '') +
         '<p style="text-align:center;font-size:11px;color:var(--ink-dim);margin:18px 0 0;border-top:1px solid var(--line,rgba(33,28,22,.13));padding-top:10px"><span class="label-en">Data last refreshed: </span><span class="label-bn">শেষ হালনাগাদ: </span><strong>' + esc((DATA.meta || {}).last_updated || '—') + '</strong> · <span class="label-en">Schedules may change. Verify with the operator before travel.</span><span class="label-bn">সময়সূচি বদলাতে পারে। যাত্রার আগে যাচাই করে নিন।</span></p>' +
         '</div>';
+      var moreBtn = document.getElementById('bjPlaceMoreBtn');
+      if (moreBtn) {
+        moreBtn.onclick = function () {
+          var hidden = document.querySelectorAll('#bjPlaceList .bj-extra-place');
+          for (var j = 0; j < hidden.length && j < 20; j++) {
+            hidden[j].style.display = '';
+            hidden[j].classList.remove('bj-extra-place');
+          }
+          var left = document.querySelectorAll('#bjPlaceList .bj-extra-place').length;
+          var wrap = document.getElementById('bjPlaceMoreWrap');
+          if (!left) { if (wrap) wrap.remove(); return; }
+          var vis = related.length - left;
+          var bEn = moreBtn.querySelector('.label-en'), bBn = moreBtn.querySelector('.label-bn');
+          if (bEn) bEn.textContent = 'Show 20 more (' + left + ' remaining)';
+          if (bBn) bBn.textContent = 'আরও ২০টি বাস দেখুন (বাকি ' + bnDigits(left) + 'টি)';
+          var mEn = wrap && wrap.querySelector('.bj-showmore-meta .label-en');
+          var mBn = wrap && wrap.querySelector('.bj-showmore-meta .label-bn');
+          if (mEn) mEn.textContent = 'Showing ' + vis + ' of ' + related.length;
+          if (mBn) mBn.textContent = 'দেখানো হচ্ছে ' + bnDigits(vis) + ' / ' + bnDigits(related.length);
+        };
+      }
+      if (typeof window.bjBindSuggestForms === 'function') window.bjBindSuggestForms(el);
     };
   }
 

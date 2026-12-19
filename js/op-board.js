@@ -429,12 +429,17 @@
     var allWbHref = '/#/search?from=' + encodeURIComponent(fRaw) + '&to=' + encodeURIComponent(tRaw);
 
     if (!matches.length) {
+      var sugRoute = (fRaw && tRaw) ? (fRaw + ' → ' + tRaw) : (fRaw || tRaw || opName);
+      var sugBox = (typeof window.bjBuildSuggestHtml === 'function')
+        ? window.bjBuildSuggestHtml({ route: sugRoute, placeholderBus: opName + ' / Bus Name' })
+        : '';
       resEl.innerHTML = '<div class="op-res-card">' +
         '<div class="op-res-h">' + (isBn ? 'এই অপারেটরে সরাসরি রুট মেলেনি' : 'No exact ' + esc(opName) + ' match found') + '</div>' +
         '<p style="font-size:13px;color:var(--ink-dim);margin:0 0 10px">' +
         (isBn ? 'সব সরকারি ও বেসরকারি বাস দেখতে নিচের বাটনে সার্চ করুন:' : 'Check all West Bengal government & private buses on this corridor:') +
         '</p><a class="op-cta" style="margin-top:0" href="' + allWbHref + '">' +
-        (isBn ? 'সব বাসে খুঁজুন ↗' : 'Search ALL West Bengal buses ↗') + '</a></div>';
+        (isBn ? 'সব বাসে খুঁজুন ↗' : 'Search ALL West Bengal buses ↗') + '</a></div>' + sugBox;
+      if (typeof window.bjBindSuggestForms === 'function') window.bjBindSuggestForms(resEl);
       return;
     }
 

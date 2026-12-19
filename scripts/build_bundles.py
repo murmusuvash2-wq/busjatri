@@ -34,6 +34,7 @@ JS_FILES = [
     "ux-fixes.js",
     "stop-search-all.js",
     "near-stop.js",
+    "suggest-bus.js",
     "alt-route.js",
     "pwa-install.js",
     "hdr.js",
@@ -45,6 +46,7 @@ SEO_JS_FILES = [
     "hdr.js",
     "route-slider.js",
     "cookie-consent.js",
+    "suggest-bus.js",
 ]
 
 _REGEX_KW = frozenset((

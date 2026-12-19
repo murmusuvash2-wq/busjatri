@@ -786,16 +786,18 @@
       }
       var near = rows.filter(function (r) { return r.depMin != null && rel(r.depMin) <= 180; });
 
+      var titleTxt = routeMode ? canonName(from) + ' → ' + canonName(to)
+        : (stop ? canonName(stop) : (from || to || (opq ? opq.toUpperCase() : '')));
+      if (titleTxt) document.title = titleTxt + ' Bus Timetable | BusJatri';
+      var emptySuggest = (!routeMode && typeof window.bjBuildSuggestHtml === 'function')
+        ? window.bjBuildSuggestHtml({ route: titleTxt || '', stop: stop || '' })
+        : '';
       var emptyState = '<div class="empty-state">' + icon('bus') +
         '<p><span class="label-en">No buses found for that route. Try a nearby town instead.</span><span class="label-bn">কোনো বাস পাওয়া যায়নি। কাছাকাছি কোনো শহর চেষ্টা করুন।</span></p>' +
         '<div class="chip-row">' +
         ['Bankura', 'Digha', 'Kolkata', 'Durgapur'].map(function (n) {
           return '<span class="sugg-chip" onclick="quickSearch(' + String.fromCharCode(39) + n + String.fromCharCode(39) + ')">' + esc(n) + '</span>';
-        }).join('') + '</div></div>';
-
-      var titleTxt = routeMode ? canonName(from) + ' → ' + canonName(to)
-        : (stop ? canonName(stop) : (from || to || (opq ? opq.toUpperCase() : '')));
-      if (titleTxt) document.title = titleTxt + ' Bus Timetable | BusJatri';
+        }).join('') + '</div>' + emptySuggest + '</div>';
       var viaHtml = '';
       if (routeMode) {
         var viaCount = {};

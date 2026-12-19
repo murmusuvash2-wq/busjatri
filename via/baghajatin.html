@@ -19,7 +19,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=e0a6689c">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png?v=a091b1ab">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=8d4d9f07" />
-<link rel="stylesheet" href="../css/seo.bundle.css?v=175ca93e">
+<link rel="stylesheet" href="../css/seo.bundle.css?v=5f8759b4">
 <script>(function(){try{var t=localStorage.getItem("bj-theme")||localStorage.getItem("seo-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
 <!-- Google tag (gtag.js) - GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L4E3D1YX9X"></script>
@@ -164,14 +164,14 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Airport Gate 1 → Garia</span><span>78 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row"  href="../bus-time-table/howrah-station-to-garia-station" rel="nofollow">
+</a><a class="bus-row"  href="../bus-time-table/howrah-station-to-garia-station">
   <div class="dep">7:35 AM<small>→ Howrah</small></div>
   <div class="bmid">
     <div class="op">NS 5 · WBTC</div>
     <div class="mrow"><span>Howrah → Garia</span><span>34 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row"  href="../bus-time-table/howrah-station-to-garia-station" rel="nofollow">
+</a><a class="bus-row"  href="../bus-time-table/howrah-station-to-garia-station">
   <div class="dep">8:11 AM<small>→ Garia</small></div>
   <div class="bmid">
     <div class="op">NS 5 · WBTC</div>
@@ -206,7 +206,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Baruipur → Babughat</span><span>27 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/babughat-to-baruipur" rel="nofollow">
+</a><a class="bus-row" href="../bus-time-table/babughat-to-baruipur">
   <div class="dep">Freq.<small>→ Baruipur</small></div>
   <div class="bmid">
     <div class="op">218 · Private</div>
@@ -255,7 +255,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Garia Station → Beleghata Building</span><span>24 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/garia-metro-to-esplanade">
+</a><a class="bus-row" href="../bus-time-table/garia-metro-to-esplanade" rel="nofollow">
   <div class="dep">Freq.<small>→ Esplanade</small></div>
   <div class="bmid">
     <div class="op">80B · Private</div>
@@ -339,12 +339,12 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     <div class="mrow"><span>Garia → Nabanna</span><span>13 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a></div><div id="viaMoreWrap" style="text-align:center;margin:12px 0"><button type="button" id="viaMoreBtn" style="background:var(--surface,#fffcf4);border:1px solid var(--amber,#b8791f);color:var(--amber-ink,#6b4610);border-radius:999px;padding:9px 18px;font:700 13px inherit;cursor:pointer;min-height:38px">Show 30 more · 6 left</button></div><script>(function(){var box=document.getElementById("viaRows"),inp=document.getElementById("viaFilter"),btn=document.getElementById("viaMoreBtn"),wrap=document.getElementById("viaMoreWrap");if(!box)return;var rows=Array.prototype.slice.call(box.querySelectorAll(".bus-row")),bkts=Array.prototype.slice.call(box.querySelectorAll(".via-bkt")),lim=30;function sync(){var q=(inp&&inp.value||"").toLowerCase().trim(),vis=0;rows.forEach(function(r){var ok=!q||r.textContent.toLowerCase().indexOf(q)>-1;var show=ok&&(q||vis<lim);r.style.display=show?"":"none";if(ok)vis++;});bkts.forEach(function(b){if(q){b.style.display="none";return;}var n=b.nextElementSibling,any=false;while(n&&!n.classList.contains("via-bkt")){if(n.classList.contains("bus-row")&&n.style.display!=="none"){any=true;break;}n=n.nextElementSibling;}b.style.display=any?"":"none";});if(wrap&&btn){if(q||lim>=rows.length){wrap.style.display="none";}else{wrap.style.display="";btn.textContent="Show 30 more · "+(rows.length-lim)+" left";}}}sync();if(inp)inp.addEventListener("input",sync);if(btn)btn.addEventListener("click",function(){lim+=30;sync();});})();</script>
+</a></div><div id="viaEmpty" style="display:none;margin:12px 0"></div><div id="viaMoreWrap" style="text-align:center;margin:12px 0"><button type="button" id="viaMoreBtn" style="background:var(--surface,#fffcf4);border:1px solid var(--amber,#b8791f);color:var(--amber-ink,#6b4610);border-radius:999px;padding:9px 18px;font:700 13px inherit;cursor:pointer;min-height:38px">Show 30 more · 6 left</button></div><script>(function(){var box=document.getElementById("viaRows"),inp=document.getElementById("viaFilter"),btn=document.getElementById("viaMoreBtn"),wrap=document.getElementById("viaMoreWrap"),emptyEl=document.getElementById("viaEmpty");if(!box)return;var rows=Array.prototype.slice.call(box.querySelectorAll(".bus-row")),bkts=Array.prototype.slice.call(box.querySelectorAll(".via-bkt")),lim=30;var stopName="Baghajatin";function sync(){var q=(inp&&inp.value||"").toLowerCase().trim(),vis=0;rows.forEach(function(r){var ok=!q||r.textContent.toLowerCase().indexOf(q)>-1;var show=ok&&(q||vis<lim);r.style.display=show?"":"none";if(ok)vis++;});bkts.forEach(function(b){if(q){b.style.display="none";return;}var n=b.nextElementSibling,any=false;while(n&&!n.classList.contains("via-bkt")){if(n.classList.contains("bus-row")&&n.style.display!=="none"){any=true;break;}n=n.nextElementSibling;}b.style.display=any?"":"none";});if(emptyEl){if(q&&!vis){emptyEl.style.display="";var msg='<p style="margin:0 0 10px;font-size:13.5px;color:var(--ink-dim)"><span class="label-en">No listed buses via '+stopName+' matched your filter.</span><span class="label-bn">এই স্টপেজে আপনার খোঁজা বাসটি তালিকায় পাওয়া যায়নি।</span></p>';if(window.bjBuildSuggestHtml){if(emptyEl.getAttribute("data-q")!==q){emptyEl.setAttribute("data-q",q);emptyEl.innerHTML=msg+window.bjBuildSuggestHtml({stop:stopName,route:"Via "+stopName+" ("+q+")"});if(window.bjBindSuggestForms)window.bjBindSuggestForms(emptyEl);}}else{emptyEl.innerHTML=msg;}}else{emptyEl.style.display="none";}}if(wrap&&btn){if(q||lim>=rows.length){wrap.style.display="none";}else{wrap.style.display="";btn.textContent="Show 30 more · "+(rows.length-lim)+" left";}}}sync();if(inp)inp.addEventListener("input",sync);if(btn)btn.addEventListener("click",function(){lim+=30;sync();});})();</script>
   
 </section>
 <section class="seo-section">
   <h2 class="section-title">Routes via Baghajatin</h2>
-  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/garia-to-howrah">Garia → Howrah (4)</a><a class="rel-chip" href="../bus-time-table/garia-to-nabanna">Garia → Nabanna (2)</a><a class="rel-chip" href="../bus-time-table/garia-bus-stand-to-howrah-station">Garia Bus Stand → Howrah Station (2)</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-garia-bus-stand">Howrah Station → Garia Bus Stand (2)</a><a class="rel-chip" href="../bus-time-table/padmashree-to-airport-1-no" rel="nofollow">Padmashree → Airport 1 No (2)</a><a class="rel-chip" href="../bus-time-table/airport-gate-1-to-garia">Airport Gate 1 → Garia (2)</a><a class="rel-chip"  href="../bus-time-table/howrah-station-to-garia-station" rel="nofollow">Howrah → Garia (2)</a><a class="rel-chip" href="../bus-time-table/old-dakghar-to-baghajatin" rel="nofollow">Old Dakghar → Baghajatin</a><a class="rel-chip" href="../bus-time-table/airport-gate-1-to-baisnabghata">Airport Gate 1 → Baisnabghata</a><a class="rel-chip" href="../bus-time-table/airport-gate-1-to-garia-station" rel="nofollow">Airport Gate 1 → Garia Station</a><a class="rel-chip" href="../bus-time-table/beleghata-building-to-garia-station" rel="nofollow">Beleghata Building → Garia Station</a><a class="rel-chip" href="../bus-time-table/garia-metro-to-esplanade">Garia Metro → Esplanade</a><a class="rel-chip" href="../bus-time-table/baruipur-to-babughat" rel="nofollow">Baruipur → Babughat</a><a class="rel-chip" href="../bus-time-table/garia-bus-stand-to-bbd-bag">Garia Bus Stand → BBD Bag</a><a class="rel-chip" href="../bus-time-table/baisnabghata-to-howrah-maidan" rel="nofollow">Baisnabghata → Howrah Maidan</a><a class="rel-chip" href="../bus-time-table/sonarpur-station-to-unitech-gate-1" rel="nofollow">Sonarpur Station → Unitech Gate 1</a><a class="rel-chip" href="../bus-time-table/garia-bus-stand-to-nabanna">Garia Bus Stand → Nabanna</a><a class="rel-chip" href="../bus-time-table/baghajatin-to-old-dakghar" rel="nofollow">Baghajatin → Old Dakghar</a><a class="rel-chip" href="../bus-time-table/baisnabghata-to-airport-gate-1">Baisnabghata → Airport Gate 1</a><a class="rel-chip" href="../bus-time-table/garia-station-to-airport-gate-1" rel="nofollow">Garia Station → Airport Gate 1</a><a class="rel-chip" href="../bus-time-table/garia-station-to-beleghata-building" rel="nofollow">Garia Station → Beleghata Building</a><a class="rel-chip" href="../bus-time-table/esplanade-to-garia-metro">Esplanade → Garia Metro</a><a class="rel-chip" href="../bus-time-table/babughat-to-baruipur" rel="nofollow">Babughat → Baruipur</a><a class="rel-chip" href="../bus-time-table/bbd-bag-to-garia-bus-stand" rel="nofollow">BBD Bag → Garia Bus Stand</a><a class="rel-chip" href="../bus-time-table/howrah-maidan-to-baisnabghata" rel="nofollow">Howrah Maidan → Baisnabghata</a><a class="rel-chip" href="../bus-time-table/unitech-gate-1-to-sonarpur-station" rel="nofollow">Unitech Gate 1 → Sonarpur Station</a><a class="rel-chip" href="../bus-time-table/nabanna-to-garia-bus-stand">Nabanna → Garia Bus Stand</a></div>
+  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/garia-to-howrah">Garia → Howrah (4)</a><a class="rel-chip" href="../bus-time-table/garia-to-nabanna">Garia → Nabanna (2)</a><a class="rel-chip" href="../bus-time-table/garia-bus-stand-to-howrah-station">Garia Bus Stand → Howrah Station (2)</a><a class="rel-chip" href="../bus-time-table/howrah-station-to-garia-bus-stand">Howrah Station → Garia Bus Stand (2)</a><a class="rel-chip" href="../bus-time-table/padmashree-to-airport-1-no" rel="nofollow">Padmashree → Airport 1 No (2)</a><a class="rel-chip" href="../bus-time-table/airport-gate-1-to-garia">Airport Gate 1 → Garia (2)</a><a class="rel-chip"  href="../bus-time-table/howrah-station-to-garia-station">Howrah → Garia (2)</a><a class="rel-chip" href="../bus-time-table/old-dakghar-to-baghajatin" rel="nofollow">Old Dakghar → Baghajatin</a><a class="rel-chip" href="../bus-time-table/airport-gate-1-to-baisnabghata">Airport Gate 1 → Baisnabghata</a><a class="rel-chip" href="../bus-time-table/airport-gate-1-to-garia-station" rel="nofollow">Airport Gate 1 → Garia Station</a><a class="rel-chip" href="../bus-time-table/beleghata-building-to-garia-station" rel="nofollow">Beleghata Building → Garia Station</a><a class="rel-chip" href="../bus-time-table/garia-metro-to-esplanade" rel="nofollow">Garia Metro → Esplanade</a><a class="rel-chip" href="../bus-time-table/baruipur-to-babughat" rel="nofollow">Baruipur → Babughat</a><a class="rel-chip" href="../bus-time-table/garia-bus-stand-to-bbd-bag">Garia Bus Stand → BBD Bag</a><a class="rel-chip" href="../bus-time-table/baisnabghata-to-howrah-maidan" rel="nofollow">Baisnabghata → Howrah Maidan</a><a class="rel-chip" href="../bus-time-table/sonarpur-station-to-unitech-gate-1" rel="nofollow">Sonarpur Station → Unitech Gate 1</a><a class="rel-chip" href="../bus-time-table/garia-bus-stand-to-nabanna">Garia Bus Stand → Nabanna</a><a class="rel-chip" href="../bus-time-table/baghajatin-to-old-dakghar" rel="nofollow">Baghajatin → Old Dakghar</a><a class="rel-chip" href="../bus-time-table/baisnabghata-to-airport-gate-1">Baisnabghata → Airport Gate 1</a><a class="rel-chip" href="../bus-time-table/garia-station-to-airport-gate-1" rel="nofollow">Garia Station → Airport Gate 1</a><a class="rel-chip" href="../bus-time-table/garia-station-to-beleghata-building" rel="nofollow">Garia Station → Beleghata Building</a><a class="rel-chip" href="../bus-time-table/esplanade-to-garia-metro">Esplanade → Garia Metro</a><a class="rel-chip" href="../bus-time-table/babughat-to-baruipur">Babughat → Baruipur</a><a class="rel-chip" href="../bus-time-table/bbd-bag-to-garia-bus-stand" rel="nofollow">BBD Bag → Garia Bus Stand</a><a class="rel-chip" href="../bus-time-table/howrah-maidan-to-baisnabghata" rel="nofollow">Howrah Maidan → Baisnabghata</a><a class="rel-chip" href="../bus-time-table/unitech-gate-1-to-sonarpur-station" rel="nofollow">Unitech Gate 1 → Sonarpur Station</a><a class="rel-chip" href="../bus-time-table/nabanna-to-garia-bus-stand">Nabanna → Garia Bus Stand</a></div>
 </section>
 <section class="seo-section">
   <a class="rel-chip" href="./">📚 Browse all stops A–Z</a>
@@ -368,7 +368,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     </div>
   </div>
 </footer>
-<script defer src="../js/seo.bundle.js?v=2e04f754"></script>
+<script defer src="../js/seo.bundle.js?v=575d4b1b"></script>
 <script defer src="../js/lang.js?v=aa56435f"></script>
 <script defer src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="/js/cookie-consent.js?v=d1122f0b"></script>
