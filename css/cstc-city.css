@@ -49,11 +49,13 @@ body:has(.cstc-hero), body:has(.seo-hero) { background:var(--bg,#f5efe1); }
 /* 2026-10-07: bus-row flex children must be allowed to shrink inside their
    #popGrid cell. Without min-width:0 the row overflowed its grid cell and
    the Kolkata hub showed a ~21px horizontal scroll on phones. */
-#popGrid .bus-row{overflow:hidden;}
-#popGrid .bus-row .bmid{min-width:0;flex:1 1 auto;overflow:hidden;}
-#popGrid .bus-row .bnum{flex:0 0 auto;}
-#popGrid .bus-row .bright{flex:0 0 auto;text-align:right;}
-#popGrid .bus-row .broute{overflow-wrap:anywhere;}
+#popGrid .bus-row,.bus-row{overflow:hidden;max-width:100%;box-sizing:border-box;}
+#popGrid .bus-row .bmid,.bus-row .bmid{min-width:0;flex:1 1 auto;overflow:hidden;}
+#popGrid .bus-row .bnum,.bus-row .bnum{flex:0 0 auto;}
+#popGrid .bus-row .bright,.bus-row .bright{flex:0 0 auto;text-align:right;}
+#popGrid .bus-row .broute,.bus-row .broute{overflow-wrap:anywhere;white-space:normal;}
+.bus-row .bmeta{white-space:normal!important;overflow-wrap:anywhere;}
+.bj-route-tools,.bj-filter-bar{max-width:100%;box-sizing:border-box;}
 .schip-ic,.pl-ic,.sec-ic{width:14px;height:14px;flex:0 0 auto;display:inline-block;vertical-align:middle}
 .seo-section .section-title{display:flex!important;align-items:center!important;gap:8px!important;margin-bottom:12px!important}
 .seo-section .section-title svg{width:18px;height:18px;color:var(--amber-ink);flex:0 0 auto}

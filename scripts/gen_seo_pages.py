@@ -2609,7 +2609,7 @@ _btt_css = """<style>
 .search-row{display:flex;align-items:stretch;gap:8px}
 .search-field{flex:1;min-width:0}
 .search-go{border:none;border-radius:var(--radius);background:var(--amber-btn,#965d0f);color:#fffcf4;font:700 14px var(--font-body);padding:0 18px;cursor:pointer;min-height:44px;flex:0 0 auto;margin-left:0}
-.az-btn{font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--ink-dim);background:var(--surface);border:1px solid var(--line);border-radius:7px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .12s}
+.az-btn{font-family:var(--font-mono);font-size:13px;font-weight:700;color:var(--ink-dim);background:var(--surface);border:1px solid var(--line);border-radius:8px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .12s}
 .az-btn:hover{border-color:var(--amber);color:var(--amber)}
 .az-btn.has{color:var(--ink);border-color:var(--line-strong)}
 .az-btn.miss{opacity:.35;cursor:default}
@@ -2648,7 +2648,7 @@ _btt_css = """<style>
 .empty{padding:34px 16px;text-align:center;color:var(--ink-dim);display:none;animation:fadeUp .3s ease both}
 .empty svg{width:34px;height:34px;opacity:.5;margin-bottom:10px}
 .empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:3px}
-@media(max-width:700px){.az-nav{top:96px;padding:7px 0;gap:4px}.letter-head{top:148px;font-size:1.15rem}}
+@media(max-width:700px){.az-nav{top:114px;padding:7px 0;gap:5px}.letter-head{position:static;font-size:1.15rem}}
 @media(max-width:640px){.place-grid{grid-template-columns:repeat(2,1fr)}.search-row{flex-wrap:wrap}.search-field{flex:1 0 100%}.search-go{flex:1;min-height:42px}.search-field input{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.reveal,.eyebrow svg,.live-dot,.place-row .route-chip,.place-card,.tagline,.hero h1{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}
 </style>"""

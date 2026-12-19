@@ -167,7 +167,7 @@ body.lang-bn .badge{text-transform:none;letter-spacing:0}
 
 /* via chips */
 .chip-row,.via-chips{display:flex;flex-wrap:wrap;gap:8px}
-.via-chip,.rel-chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;text-decoration:none;transition:all .15s;min-height:40px;display:inline-flex;align-items:center;animation:fadeUp .4s ease both;animation-delay:calc(var(--i,0)*35ms)}
+.via-chip,.rel-chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;text-decoration:none;transition:all .15s;min-height:40px;max-width:100%;overflow-wrap:anywhere;display:inline-flex;align-items:center;animation:fadeUp .4s ease both;animation-delay:calc(var(--i,0)*35ms)}
 .via-chip:hover,.rel-chip:hover{border-color:var(--amber);background:var(--amber-soft);color:var(--amber)}
 
 /* FAQ */

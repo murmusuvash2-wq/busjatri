@@ -376,7 +376,7 @@ body.lang-bn .home-ops-head h2 {
   text-transform: none;
   letter-spacing: 0;
 }
-.home-ops-all {
+.home-ops-all, .hg-all {
   font-size: 13px;
   font-weight: 700;
   color: var(--amber-ink, #6b4610);
