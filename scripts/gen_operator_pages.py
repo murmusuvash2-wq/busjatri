@@ -31,6 +31,7 @@ if str(ROOT / "scripts") not in sys.path:
 from components.footer import footer_html
 from components.header import header_html
 from components.icons import svg_icon
+from components.brand_icons import brand_icon
 from content.route_content import bn_num, bn_place, canon_place
 
 PAGES = ROOT / "bus-time-table"
@@ -809,7 +810,10 @@ def build_page(op, stems):
 <div class="op-hero">
   <div class="op-hero-top">
     <div class="op-hero-copy">
-      <div class="op-kicker"><span class="label-en">{esc(hk_en)}</span><span class="label-bn">{esc(hk_bn)}</span></div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+        {brand_icon(op['stem'], 44, uid_suffix='opHero')}
+        <div class="op-kicker" style="margin-bottom:0"><span class="label-en">{esc(hk_en)}</span><span class="label-bn">{esc(hk_bn)}</span></div>
+      </div>
       <h1><span class="label-en">{esc(h1_en)}</span><span class="label-bn">{esc(h1_bn)}</span></h1>
       <p class="op-sub"><span class="label-en">{esc(op['h1_sub_en'])}</span><span class="label-bn">{esc(op['h1_sub_bn'])}</span></p>
     </div>

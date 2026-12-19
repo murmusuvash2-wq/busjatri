@@ -1056,6 +1056,33 @@ function renderHome(el) {
       : `<span class="route-chip" onclick="${hashNav}">${inner}</span>`;
   }).join('');
 
+  const opCardHtml = (href, brandKey, enName, bnName, enSub, bnSub) => {
+    const ic = (typeof window.bjBrandIcon === 'function')
+      ? window.bjBrandIcon(brandKey, 42, 'home_' + brandKey.replace(/[^a-z0-9]/g, ''))
+      : `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="14" rx="3"/><path d="M4 11h16"/></svg>`;
+    const nameMarkup = bnName
+      ? `<span class="label-en">${enName}</span><span class="label-bn">${bnName}</span>`
+      : enName;
+    return `<a href="${href}" class="hop-card">` +
+      `<span class="hop-icon">${ic}</span>` +
+      `<span class="hop-info">` +
+      `<span class="hop-name">${nameMarkup}</span>` +
+      `<span class="hop-sub"><span class="label-en">${enSub}</span><span class="label-bn">${bnSub}</span></span>` +
+      `</span>` +
+      `<svg class="hop-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>` +
+      `</a>`;
+  };
+  const homeOpsCards = [
+    opCardHtml('bus-time-table/sbstc-buses', 'sbstc', 'SBSTC', '', '597 buses &middot; 205 routes', '৫৯৭ বাস &middot; ২০৫ রুট'),
+    opCardHtml('bus-time-table/wbtc-buses', 'wbtc', 'WBTC', '', '1,291 buses &middot; 971 routes', '১,২৯১ বাস &middot; ৯৭১ রুট'),
+    opCardHtml('bus-time-table/nbstc-buses', 'nbstc', 'NBSTC', '', '493 buses &middot; 227 routes', '৪৯৩ বাস &middot; ২২৭ রুট'),
+    opCardHtml('kolkata-city-bus-timetable', 'kolkata-city', 'Kolkata City Bus', 'কলকাতা সিটি বাস', '73 CSTC &middot; 254 pvt routes', '৭৩ CSTC &middot; ২৫৪ প্রাইভেট'),
+    opCardHtml('bus-time-table/shyamoli-paribahan-buses', 'shyamoli', 'Shyamoli', 'শ্যামলী', '178 buses &middot; 112 routes', '১৭৮ বাস &middot; ১১২ রুট'),
+    opCardHtml('bus-time-table/volvo-ac-buses', 'volvo-ac', 'Volvo AC', 'ভলভো এসি', '631 AC &middot; 410 routes', '৬৩১ এসি &middot; ৪১০ রুট'),
+    opCardHtml('#/search?op=santosh', 'santosh', 'Santosh Bus', 'সন্তোষ বাস', '65 buses &middot; Burdwan–Rarh', '৬৫ বাস &middot; বর্ধমান–রাঢ়'),
+    opCardHtml('#/search?op=greenline', 'greenline', 'Greenline AC', 'গ্রীনলাইন এসি', '14 AC luxury coaches', '১৪ এসি বিলাসবহুল বাস'),
+  ].join('');
+
   var homeHTML = `
   <div class="hero">
     <div class="hero-route-line">${icon('bus')}</div>
@@ -1120,54 +1147,7 @@ function renderHome(el) {
       <a class="home-ops-all" href="via/"><span class="label-en">All Bus Stops &rarr;</span><span class="label-bn">সব বাস স্টপ &rarr;</span></a>
     </div>
     <div class="home-ops-grid">
-      <a href="bus-time-table/sbstc-buses" class="hop-card">
-        <span class="hop-icon hop-sbstc"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="14" rx="3"/><path d="M4 11h16M8 18v2M16 18v2M7.5 14.5h.01M16.5 14.5h.01M8 4V2.5h8V4"/></svg></span>
-        <span class="hop-info">
-          <span class="hop-name">SBSTC</span>
-          <span class="hop-sub"><span class="label-en">597 buses &middot; 205 routes</span><span class="label-bn">৫৯৭ বাস &middot; ২০৫ রুট</span></span>
-        </span>
-        <svg class="hop-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-      </a>
-      <a href="bus-time-table/wbtc-buses" class="hop-card">
-        <span class="hop-icon hop-wbtc"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v3M8 5h8M5 8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8Z"/><path d="M5 12h14M8 18l-1.5 3M16 18l1.5 3M8.5 15h.01M15.5 15h.01"/></svg></span>
-        <span class="hop-info">
-          <span class="hop-name">WBTC</span>
-          <span class="hop-sub"><span class="label-en">1,291 buses &middot; 971 routes</span><span class="label-bn">১,২৯১ বাস &middot; ৯৭১ রুট</span></span>
-        </span>
-        <svg class="hop-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-      </a>
-      <a href="bus-time-table/nbstc-buses" class="hop-card">
-        <span class="hop-icon hop-nbstc"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 18 6-9 4 5 3-4 5 8H3Z"/><circle cx="17.5" cy="6.5" r="2"/></svg></span>
-        <span class="hop-info">
-          <span class="hop-name">NBSTC</span>
-          <span class="hop-sub"><span class="label-en">493 buses &middot; 227 routes</span><span class="label-bn">৪৯৩ বাস &middot; ২২৭ রুট</span></span>
-        </span>
-        <svg class="hop-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-      </a>
-      <a href="kolkata-city-bus-timetable" class="hop-card">
-        <span class="hop-icon hop-city"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14h20M5 14V9l3-3 4 4 4-4 3 3v5"/><path d="M4 18h16M7 14v4M12 10v8M17 14v4"/></svg></span>
-        <span class="hop-info">
-          <span class="hop-name"><span class="label-en">Kolkata City Bus</span><span class="label-bn">কলকাতা সিটি বাস</span></span>
-          <span class="hop-sub"><span class="label-en">73 CSTC &middot; 254 pvt routes</span><span class="label-bn">৭৩ CSTC &middot; ২৫৪ প্রাইভেট</span></span>
-        </span>
-        <svg class="hop-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-      </a>
-      <a href="bus-time-table/shyamoli-paribahan-buses" class="hop-card">
-        <span class="hop-icon hop-pvt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15V8a2 2 0 0 1 2-2h11l4 4v5a1 1 0 0 1-1 1h-1"/><path d="M3 16h2m4 0h6m4 0h1"/><circle cx="7" cy="16.5" r="1.5"/><circle cx="17" cy="16.5" r="1.5"/><path d="M3 11h17"/></svg></span>
-        <span class="hop-info">
-          <span class="hop-name"><span class="label-en">Shyamoli</span><span class="label-bn">শ্যামলী</span></span>
-          <span class="hop-sub"><span class="label-en">178 buses &middot; 112 routes</span><span class="label-bn">১৭৮ বাস &middot; ১১২ রুট</span></span>
-        </span>
-        <svg class="hop-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-      </a>
-      <a href="bus-time-table/volvo-ac-buses" class="hop-card">
-        <span class="hop-icon hop-ac"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/><path d="m9.5 4.5 2.5 2.5 2.5-2.5M9.5 19.5l2.5-2.5 2.5 2.5"/></svg></span>
-        <span class="hop-info">
-          <span class="hop-name"><span class="label-en">Volvo AC</span><span class="label-bn">ভলভো এসি</span></span>
-          <span class="hop-sub"><span class="label-en">631 AC &middot; 410 routes</span><span class="label-bn">৬৩১ এসি &middot; ৪১০ রুট</span></span>
-        </span>
-        <svg class="hop-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-      </a>
+      ${homeOpsCards}
     </div>
   </section>
   <div class="container home-desk-wrap">

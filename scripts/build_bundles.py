@@ -26,6 +26,7 @@ SEO_CSS_FILES = [
 
 JS_FILES = [
     "lang.js",
+    "brand-icons.js",
     "time-overrides.js",
     "app.js",
     "extras.js",

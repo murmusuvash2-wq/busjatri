@@ -176,6 +176,120 @@ if (n.nodeType===1) translateDom(n);
 }
 })(window,document);;
 (function () {
+"use strict";
+var BRAND_SVGS = {
+sbstc:
+'<svg viewBox="0 0 40 40" width="{s}" height="{s}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+'<defs><linearGradient id="bjgSbstc{u}" x1="0" y1="0" x2="1" y2="1">' +
+'<stop offset="0%" stop-color="#dc5a21"/><stop offset="100%" stop-color="#9e300d"/></linearGradient></defs>' +
+'<rect x="1" y="1" width="38" height="38" rx="11" fill="url(#bjgSbstc{u})" stroke="rgba(255,244,224,.28)" stroke-width="1"/>' +
+'<path d="M9 12c0-2.5 2-4 5-4h12c3 0 5 1.5 5 4v14.5c0 1.4-1.1 2.5-2.5 2.5h-17C10.1 29 9 27.9 9 26.5V12Z" fill="#fff6e8"/>' +
+'<path d="M9 19.5h22v4.5H9z" fill="#e05d22" opacity=".92"/>' +
+'<rect x="11.5" y="11" width="7.8" height="6.8" rx="1.6" fill="#2c1d13"/>' +
+'<rect x="20.7" y="11" width="7.8" height="6.8" rx="1.6" fill="#2c1d13"/>' +
+'<rect x="14" y="8.8" width="12" height="1.6" rx=".8" fill="#c94b16"/>' +
+'<circle cx="13" cy="26" r="1.9" fill="#f5a623"/><circle cx="27" cy="26" r="1.9" fill="#f5a623"/>' +
+'<rect x="16.5" y="25" width="7" height="2.2" rx="1" fill="#4b3222"/>' +
+'<rect x="11.5" y="29" width="3" height="2.5" rx=".9" fill="#2c1d13"/><rect x="25.5" y="29" width="3" height="2.5" rx=".9" fill="#2c1d13"/>' +
+'</svg>',
+wbtc:
+'<svg viewBox="0 0 40 40" width="{s}" height="{s}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+'<defs><linearGradient id="bjgWbtc{u}" x1="0" y1="0" x2="1" y2="1">' +
+'<stop offset="0%" stop-color="#2268b8"/><stop offset="100%" stop-color="#133d73"/></linearGradient></defs>' +
+'<rect x="1" y="1" width="38" height="38" rx="11" fill="url(#bjgWbtc{u})" stroke="rgba(220,238,255,.3)" stroke-width="1"/>' +
+'<rect x="13" y="7" width="14" height="2.4" rx="1.2" fill="#9bd1ff"/>' +
+'<path d="M9.5 12.2c0-2 1.6-3.2 4.2-3.2h12.6c2.6 0 4.2 1.2 4.2 3.2v14.3c0 1.4-1.1 2.5-2.5 2.5H12c-1.4 0-2.5-1.1-2.5-2.5V12.2Z" fill="#f7fbff"/>' +
+'<path d="M9.5 20.5h21v4.2h-21z" fill="#1d65b8"/>' +
+'<rect x="11.5" y="11" width="17" height="8" rx="2" fill="#10294a"/>' +
+'<path d="M12.5 12.2h6l-3 5.5h-3z" fill="#52a5ff" opacity=".28"/>' +
+'<circle cx="13" cy="26.4" r="1.7" fill="#ffd166"/><circle cx="27" cy="26.4" r="1.7" fill="#ffd166"/>' +
+'<rect x="16.2" y="25.6" width="7.6" height="1.7" rx=".8" fill="#133d73"/>' +
+'<rect x="12" y="29" width="2.8" height="2.5" rx=".8" fill="#0d2340"/><rect x="25.2" y="29" width="2.8" height="2.5" rx=".8" fill="#0d2340"/>' +
+'</svg>',
+nbstc:
+'<svg viewBox="0 0 40 40" width="{s}" height="{s}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+'<defs><linearGradient id="bjgNbstc{u}" x1="0" y1="0" x2="1" y2="1">' +
+'<stop offset="0%" stop-color="#227948"/><stop offset="100%" stop-color="#114528"/></linearGradient></defs>' +
+'<rect x="1" y="1" width="38" height="38" rx="11" fill="url(#bjgNbstc{u})" stroke="rgba(215,245,224,.28)" stroke-width="1"/>' +
+'<circle cx="29" cy="10.5" r="3" fill="#ffd25a"/>' +
+'<path d="M4 23l7.5-9.5 5 5.8 5.2-7.3 7.8 9.2 6.5-5V32H4Z" fill="#195c36" opacity=".65"/>' +
+'<path d="M16.5 19.3 21.7 12l4.4 5.2-2.8-1-1.6 1.8-2.2-1.4z" fill="#e9f9ef" opacity=".88"/>' +
+'<path d="M9.5 21.5c0-1.6 1.3-2.5 3.3-2.5h14.4c2 0 3.3.9 3.3 2.5v6.8c0 1.2-1 2.2-2.2 2.2H11.7c-1.2 0-2.2-1-2.2-2.2v-6.8Z" fill="#fffaf0"/>' +
+'<rect x="11.5" y="20.6" width="17" height="3.8" rx="1.2" fill="#163c27"/>' +
+'<path d="M9.5 25.5h21v2.2h-21z" fill="#25804c"/>' +
+'<circle cx="13" cy="28.7" r="1.4" fill="#ffb703"/><circle cx="27" cy="28.7" r="1.4" fill="#ffb703"/>' +
+'</svg>',
+"kolkata-city":
+'<svg viewBox="0 0 40 40" width="{s}" height="{s}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+'<defs><linearGradient id="bjgKol{u}" x1="0" y1="0" x2="1" y2="1">' +
+'<stop offset="0%" stop-color="#c9801d"/><stop offset="100%" stop-color="#8c331e"/></linearGradient></defs>' +
+'<rect x="1" y="1" width="38" height="38" rx="11" fill="url(#bjgKol{u})" stroke="rgba(255,238,200,.32)" stroke-width="1"/>' +
+'<path d="M7 22l4.5-11L15 22M25 22l3.5-11L33 22M11.5 11h17M8.5 16.5h23M15 22l5-5.5L25 22" fill="none" stroke="#ffe5b4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>' +
+'<path d="M10.5 21.5c0-1.5 1.2-2.5 3-2.5h13c1.8 0 3 1 3 2.5v7c0 1.1-.9 2-2 2h-15c-1.1 0-2-.9-2-2v-7Z" fill="#fff9ee"/>' +
+'<rect x="12.5" y="20.6" width="15" height="3.8" rx="1.1" fill="#1e3a5f"/>' +
+'<path d="M10.5 25.5h19v2.2h-19z" fill="#236bb5"/>' +
+'<circle cx="13.5" cy="28.7" r="1.4" fill="#ffb703"/><circle cx="26.5" cy="28.7" r="1.4" fill="#ffb703"/>' +
+'</svg>',
+shyamoli:
+'<svg viewBox="0 0 40 40" width="{s}" height="{s}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+'<defs><linearGradient id="bjgShy{u}" x1="0" y1="0" x2="1" y2="1">' +
+'<stop offset="0%" stop-color="#b5282c"/><stop offset="100%" stop-color="#6e1116"/></linearGradient></defs>' +
+'<rect x="1" y="1" width="38" height="38" rx="11" fill="url(#bjgShy{u})" stroke="rgba(255,218,140,.35)" stroke-width="1"/>' +
+'<path d="M6 17.5C6 13.5 9 11 13.5 11H28c3.6 0 6 2.3 6 5.5v8.8c0 1.2-1 2.2-2.2 2.2H8.2c-1.2 0-2.2-1-2.2-2.2v-7.8Z" fill="#fff7ed"/>' +
+'<path d="M6.2 20.5h27.6v2.2H6.2z" fill="#d97706"/>' +
+'<path d="M6.2 23.2h27.6v1.4H6.2z" fill="#b5282c"/>' +
+'<path d="M8.5 13h17l4.2 5.8H8.5z" fill="#2b1718"/>' +
+'<circle cx="12.5" cy="27.8" r="2.6" fill="#2b1718" stroke="#fbbf24" stroke-width="1.2"/>' +
+'<circle cx="27.5" cy="27.8" r="2.6" fill="#2b1718" stroke="#fbbf24" stroke-width="1.2"/>' +
+'<path d="M10.5 8.5h15l2 1.8h-17z" fill="#fbbf24"/>' +
+'</svg>',
+"volvo-ac":
+'<svg viewBox="0 0 40 40" width="{s}" height="{s}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+'<defs><linearGradient id="bjgVol{u}" x1="0" y1="0" x2="1" y2="1">' +
+'<stop offset="0%" stop-color="#0f7c8a"/><stop offset="100%" stop-color="#0a3f4a"/></linearGradient></defs>' +
+'<rect x="1" y="1" width="38" height="38" rx="11" fill="url(#bjgVol{u})" stroke="rgba(165,243,252,.32)" stroke-width="1"/>' +
+'<path d="M9.5 11.5C9.5 9.2 11.4 8 14 8h12c2.6 0 4.5 1.2 4.5 3.5v15c0 1.4-1.1 2.5-2.5 2.5H12c-1.4 0-2.5-1.1-2.5-2.5v-15Z" fill="#ecfeff"/>' +
+'<rect x="11.5" y="10.2" width="17" height="9.2" rx="2.2" fill="#0d2e36"/>' +
+'<path d="M14 14.8l2-2.6m2 2.6l2-2.6" stroke="#67e8f9" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>' +
+'<path d="M9.5 21.6h21v2.6h-21z" fill="#0891b2"/>' +
+'<circle cx="13" cy="26.4" r="1.6" fill="#67e8f9"/><circle cx="27" cy="26.4" r="1.6" fill="#67e8f9"/>' +
+'<path d="M17.2 25.4h5.6l-2.8 2.4z" fill="#0e7490"/>' +
+'<rect x="12" y="29" width="2.8" height="2.4" rx=".8" fill="#0a2e36"/><rect x="25.2" y="29" width="2.8" height="2.4" rx=".8" fill="#0a2e36"/>' +
+'</svg>',
+santosh:
+'<svg viewBox="0 0 40 40" width="{s}" height="{s}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+'<defs><linearGradient id="bjgSan{u}" x1="0" y1="0" x2="1" y2="1">' +
+'<stop offset="0%" stop-color="#c26513"/><stop offset="100%" stop-color="#7c3609"/></linearGradient></defs>' +
+'<rect x="1" y="1" width="38" height="38" rx="11" fill="url(#bjgSan{u})" stroke="rgba(254,243,199,.3)" stroke-width="1"/>' +
+'<path d="M8 28c4-5 10-7.5 16-7.5 3.2 0 6 .6 8 1.5v5c0 1.4-1.1 2.5-2.5 2.5h-19C9.1 29.5 8 28.9 8 28Z" fill="#fde68a" opacity=".28"/>' +
+'<path d="M9.5 13c0-2 1.6-3.5 4-3.5h13c2.4 0 4 1.5 4 3.5v13.2c0 1.3-1 2.3-2.3 2.3H11.8c-1.3 0-2.3-1-2.3-2.3V13Z" fill="#fffbeb"/>' +
+'<rect x="11.5" y="12.2" width="17" height="6.8" rx="1.6" fill="#451a03"/>' +
+'<path d="M9.5 20.5h21v3.2h-21z" fill="#d97706"/>' +
+'<circle cx="13" cy="25.8" r="1.6" fill="#f59e0b"/><circle cx="27" cy="25.8" r="1.6" fill="#f59e0b"/>' +
+'<path d="M17.5 10.4h5" stroke="#b45309" stroke-width="1.6" stroke-linecap="round"/>' +
+'</svg>',
+greenline:
+'<svg viewBox="0 0 40 40" width="{s}" height="{s}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+'<defs><linearGradient id="bjgGrn{u}" x1="0" y1="0" x2="1" y2="1">' +
+'<stop offset="0%" stop-color="#13855d"/><stop offset="100%" stop-color="#0a4d36"/></linearGradient></defs>' +
+'<rect x="1" y="1" width="38" height="38" rx="11" fill="url(#bjgGrn{u})" stroke="rgba(167,243,208,.32)" stroke-width="1"/>' +
+'<path d="M6.5 17c0-3.2 2.4-5.5 6-5.5H28c3.4 0 5.5 2.2 5.5 5.2v8.6c0 1.2-1 2.2-2.2 2.2H8.7c-1.2 0-2.2-1-2.2-2.2V17Z" fill="#f0fdf4"/>' +
+'<path d="M7 20.5h26.5v2.4H7z" fill="#10b981"/>' +
+'<path d="M8.8 13.4h16.5l4.4 5.5H8.8z" fill="#064e3b"/>' +
+'<path d="M12 21.7l5-3m2 3l5-3" stroke="#d1fae5" stroke-width="1.2" stroke-linecap="round"/>' +
+'<circle cx="12.5" cy="27.8" r="2.5" fill="#064e3b" stroke="#6ee7b7" stroke-width="1.2"/>' +
+'<circle cx="27.5" cy="27.8" r="2.5" fill="#064e3b" stroke="#6ee7b7" stroke-width="1.2"/>' +
+'</svg>'
+};
+window.bjBrandIcon = function (key, size, uid) {
+var k = String(key || "").toLowerCase().trim();
+var s = size || 40;
+var u = uid || k.replace(/[^a-z0-9]/g, "");
+var tpl = BRAND_SVGS[k] || BRAND_SVGS.sbstc;
+return tpl.replace(/\{s\}/g, String(s)).replace(/\{u\}/g, String(u));
+};
+})();;
+(function () {
 'use strict';
 var OVERRIDES = {};
 var ready = fetch('/data/time-overrides.json', { cache: 'no-cache' })
@@ -1212,6 +1326,32 @@ return __BJ_SEO_SLUGS.has(slug)
 ? `<a class="route-chip" href="bus-time-table/${slug}" onclick="event.preventDefault();${hashNav}">${inner}</a>`
 : `<span class="route-chip" onclick="${hashNav}">${inner}</span>`;
 }).join('');
+const opCardHtml = (href, brandKey, enName, bnName, enSub, bnSub) => {
+const ic = (typeof window.bjBrandIcon === 'function')
+? window.bjBrandIcon(brandKey, 42, 'home_' + brandKey.replace(/[^a-z0-9]/g, ''))
+: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="14" rx="3"/><path d="M4 11h16"/></svg>`;
+const nameMarkup = bnName
+? `<span class="label-en">${enName}</span><span class="label-bn">${bnName}</span>`
+: enName;
+return `<a href="${href}" class="hop-card">` +
+`<span class="hop-icon">${ic}</span>` +
+`<span class="hop-info">` +
+`<span class="hop-name">${nameMarkup}</span>` +
+`<span class="hop-sub"><span class="label-en">${enSub}</span><span class="label-bn">${bnSub}</span></span>` +
+`</span>` +
+`<svg class="hop-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>` +
+`</a>`;
+};
+const homeOpsCards = [
+opCardHtml('bus-time-table/sbstc-buses', 'sbstc', 'SBSTC', '', '597 buses &middot; 205 routes', '৫৯৭ বাস &middot; ২০৫ রুট'),
+opCardHtml('bus-time-table/wbtc-buses', 'wbtc', 'WBTC', '', '1,291 buses &middot; 971 routes', '১,২৯১ বাস &middot; ৯৭১ রুট'),
+opCardHtml('bus-time-table/nbstc-buses', 'nbstc', 'NBSTC', '', '493 buses &middot; 227 routes', '৪৯৩ বাস &middot; ২২৭ রুট'),
+opCardHtml('kolkata-city-bus-timetable', 'kolkata-city', 'Kolkata City Bus', 'কলকাতা সিটি বাস', '73 CSTC &middot; 254 pvt routes', '৭৩ CSTC &middot; ২৫৪ প্রাইভেট'),
+opCardHtml('bus-time-table/shyamoli-paribahan-buses', 'shyamoli', 'Shyamoli', 'শ্যামলী', '178 buses &middot; 112 routes', '১৭৮ বাস &middot; ১১২ রুট'),
+opCardHtml('bus-time-table/volvo-ac-buses', 'volvo-ac', 'Volvo AC', 'ভলভো এসি', '631 AC &middot; 410 routes', '৬৩১ এসি &middot; ৪১০ রুট'),
+opCardHtml('#/search?op=santosh', 'santosh', 'Santosh Bus', 'সন্তোষ বাস', '65 buses &middot; Burdwan–Rarh', '৬৫ বাস &middot; বর্ধমান–রাঢ়'),
+opCardHtml('#/search?op=greenline', 'greenline', 'Greenline AC', 'গ্রীনলাইন এসি', '14 AC luxury coaches', '১৪ এসি বিলাসবহুল বাস'),
+].join('');
 var homeHTML = `
 <div class="hero">
 <div class="hero-route-line">${icon('bus')}</div>
@@ -1276,54 +1416,7 @@ var homeHTML = `
 <a class="home-ops-all" href="via/"><span class="label-en">All Bus Stops &rarr;</span><span class="label-bn">সব বাস স্টপ &rarr;</span></a>
 </div>
 <div class="home-ops-grid">
-<a href="bus-time-table/sbstc-buses" class="hop-card">
-<span class="hop-icon hop-sbstc"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="14" rx="3"/><path d="M4 11h16M8 18v2M16 18v2M7.5 14.5h.01M16.5 14.5h.01M8 4V2.5h8V4"/></svg></span>
-<span class="hop-info">
-<span class="hop-name">SBSTC</span>
-<span class="hop-sub"><span class="label-en">597 buses &middot; 205 routes</span><span class="label-bn">৫৯৭ বাস &middot; ২০৫ রুট</span></span>
-</span>
-<svg class="hop-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-</a>
-<a href="bus-time-table/wbtc-buses" class="hop-card">
-<span class="hop-icon hop-wbtc"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v3M8 5h8M5 8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8Z"/><path d="M5 12h14M8 18l-1.5 3M16 18l1.5 3M8.5 15h.01M15.5 15h.01"/></svg></span>
-<span class="hop-info">
-<span class="hop-name">WBTC</span>
-<span class="hop-sub"><span class="label-en">1,291 buses &middot; 971 routes</span><span class="label-bn">১,২৯১ বাস &middot; ৯৭১ রুট</span></span>
-</span>
-<svg class="hop-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-</a>
-<a href="bus-time-table/nbstc-buses" class="hop-card">
-<span class="hop-icon hop-nbstc"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 18 6-9 4 5 3-4 5 8H3Z"/><circle cx="17.5" cy="6.5" r="2"/></svg></span>
-<span class="hop-info">
-<span class="hop-name">NBSTC</span>
-<span class="hop-sub"><span class="label-en">493 buses &middot; 227 routes</span><span class="label-bn">৪৯৩ বাস &middot; ২২৭ রুট</span></span>
-</span>
-<svg class="hop-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-</a>
-<a href="kolkata-city-bus-timetable" class="hop-card">
-<span class="hop-icon hop-city"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14h20M5 14V9l3-3 4 4 4-4 3 3v5"/><path d="M4 18h16M7 14v4M12 10v8M17 14v4"/></svg></span>
-<span class="hop-info">
-<span class="hop-name"><span class="label-en">Kolkata City Bus</span><span class="label-bn">কলকাতা সিটি বাস</span></span>
-<span class="hop-sub"><span class="label-en">73 CSTC &middot; 254 pvt routes</span><span class="label-bn">৭৩ CSTC &middot; ২৫৪ প্রাইভেট</span></span>
-</span>
-<svg class="hop-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-</a>
-<a href="bus-time-table/shyamoli-paribahan-buses" class="hop-card">
-<span class="hop-icon hop-pvt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15V8a2 2 0 0 1 2-2h11l4 4v5a1 1 0 0 1-1 1h-1"/><path d="M3 16h2m4 0h6m4 0h1"/><circle cx="7" cy="16.5" r="1.5"/><circle cx="17" cy="16.5" r="1.5"/><path d="M3 11h17"/></svg></span>
-<span class="hop-info">
-<span class="hop-name"><span class="label-en">Shyamoli</span><span class="label-bn">শ্যামলী</span></span>
-<span class="hop-sub"><span class="label-en">178 buses &middot; 112 routes</span><span class="label-bn">১৭৮ বাস &middot; ১১২ রুট</span></span>
-</span>
-<svg class="hop-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-</a>
-<a href="bus-time-table/volvo-ac-buses" class="hop-card">
-<span class="hop-icon hop-ac"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/><path d="m9.5 4.5 2.5 2.5 2.5-2.5M9.5 19.5l2.5-2.5 2.5 2.5"/></svg></span>
-<span class="hop-info">
-<span class="hop-name"><span class="label-en">Volvo AC</span><span class="label-bn">ভলভো এসি</span></span>
-<span class="hop-sub"><span class="label-en">631 AC &middot; 410 routes</span><span class="label-bn">৬৩১ এসি &middot; ৪১০ রুট</span></span>
-</span>
-<svg class="hop-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-</a>
+${homeOpsCards}
 </div>
 </section>
 <div class="container home-desk-wrap">

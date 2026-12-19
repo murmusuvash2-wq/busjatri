@@ -27,6 +27,7 @@ if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
 from scripts.components.icons import svg_icon
+from scripts.components.brand_icons import brand_icon
 from scripts.components.partner_links import stay_partner_section
 from scripts.geo.route_geo import (
     calculate_route_distance,
@@ -1888,28 +1889,31 @@ def generate_route_page(origin, destination, buses, robots=None):
     )
     _book_links = []
     if _has_sbstc:
+        _ic_sb = brand_icon("sbstc", 18, "bkSb")
         _book_links.append(
-            '<a class="bj-book-btn is-gov" href="https://sbstconline.co.in/reservation-home" target="_blank" rel="noopener nofollow">'
-            '<span class="label-en">Book SBSTC Ticket (Official) &nearr;</span>'
-            '<span class="label-bn">SBSTC অফিসিয়াল টিকিট বুকিং &nearr;</span></a>'
-            '<a class="bj-book-btn" href="sbstc-buses">'
-            '<span class="label-en">All SBSTC Routes &rsaquo;</span>'
-            '<span class="label-bn">সব SBSTC রুট &rsaquo;</span></a>'
+            f'<a class="bj-book-btn is-gov" href="https://sbstconline.co.in/reservation-home" target="_blank" rel="noopener nofollow">'
+            f'{_ic_sb} <span class="label-en">Book SBSTC Ticket (Official) &nearr;</span>'
+            f'<span class="label-bn">SBSTC অফিসিয়াল টিকিট বুকিং &nearr;</span></a>'
+            f'<a class="bj-book-btn" href="sbstc-buses">'
+            f'{_ic_sb} <span class="label-en">All SBSTC Routes &rsaquo;</span>'
+            f'<span class="label-bn">সব SBSTC রুট &rsaquo;</span></a>'
         )
     if _has_nbstc:
+        _ic_nb = brand_icon("nbstc", 18, "bkNb")
         _book_links.append(
-            '<a class="bj-book-btn is-gov" href="https://nbstc.in/online-booking.php" target="_blank" rel="noopener nofollow">'
-            '<span class="label-en">Book NBSTC Ticket (Official) &nearr;</span>'
-            '<span class="label-bn">NBSTC অফিসিয়াল টিকিট বুকিং &nearr;</span></a>'
-            '<a class="bj-book-btn" href="nbstc-buses">'
-            '<span class="label-en">All NBSTC Routes &rsaquo;</span>'
-            '<span class="label-bn">সব NBSTC রুট &rsaquo;</span></a>'
+            f'<a class="bj-book-btn is-gov" href="https://nbstc.in/online-booking.php" target="_blank" rel="noopener nofollow">'
+            f'{_ic_nb} <span class="label-en">Book NBSTC Ticket (Official) &nearr;</span>'
+            f'<span class="label-bn">NBSTC অফিসিয়াল টিকিট বুকিং &nearr;</span></a>'
+            f'<a class="bj-book-btn" href="nbstc-buses">'
+            f'{_ic_nb} <span class="label-en">All NBSTC Routes &rsaquo;</span>'
+            f'<span class="label-bn">সব NBSTC রুট &rsaquo;</span></a>'
         )
     if _has_wbtc and not (_has_sbstc or _has_nbstc):
+        _ic_wb = brand_icon("wbtc", 18, "bkWb")
         _book_links.append(
-            '<a class="bj-book-btn" href="wbtc-buses">'
-            '<span class="label-en">All WBTC &amp; AC Bus Routes &rsaquo;</span>'
-            '<span class="label-bn">সব WBTC ও এসি রুট &rsaquo;</span></a>'
+            f'<a class="bj-book-btn" href="wbtc-buses">'
+            f'{_ic_wb} <span class="label-en">All WBTC &amp; AC Bus Routes &rsaquo;</span>'
+            f'<span class="label-bn">সব WBTC ও এসি রুট &rsaquo;</span></a>'
         )
     book_bar = (
         f'<div class="bj-book-bar" aria-label="Official ticket booking and operator timetable">{"".join(_book_links)}</div>'
@@ -2904,12 +2908,12 @@ _index_body = f"""{_btt_css}
     <a class="qchip" href="kolkata-to-malda">Kolkata → Malda</a>
     <a class="qchip" href="manbazar-to-purulia">Manbazar → Purulia</a>
     <a class="qchip" href="bankura-to-jhargram">Bankura → Jhargram</a>
-    <a class="qchip" href="sbstc-buses">SBSTC Bus Timetable</a>
-    <a class="qchip" href="nbstc-buses">NBSTC Bus Timetable</a>
-    <a class="qchip" href="wbtc-buses">WBTC Bus Timetable</a>
-    <a class="qchip" href="volvo-ac-buses">Volvo AC Buses</a>
-    <a class="qchip" href="shyamoli-paribahan-buses">Shyamoli Paribahan</a>
-    <a class="qchip" href="../kolkata-city-bus-timetable">Kolkata City Bus</a>
+    <a class="qchip bj-op-chip-ic" href="sbstc-buses">{brand_icon("sbstc", 20, "bttSb")} SBSTC Bus Timetable</a>
+    <a class="qchip bj-op-chip-ic" href="nbstc-buses">{brand_icon("nbstc", 20, "bttNb")} NBSTC Bus Timetable</a>
+    <a class="qchip bj-op-chip-ic" href="wbtc-buses">{brand_icon("wbtc", 20, "bttWb")} WBTC Bus Timetable</a>
+    <a class="qchip bj-op-chip-ic" href="volvo-ac-buses">{brand_icon("volvo-ac", 20, "bttVo")} Volvo AC Buses</a>
+    <a class="qchip bj-op-chip-ic" href="shyamoli-paribahan-buses">{brand_icon("shyamoli", 20, "bttSh")} Shyamoli Paribahan</a>
+    <a class="qchip bj-op-chip-ic" href="../kolkata-city-bus-timetable">{brand_icon("kolkata-city", 20, "bttKc")} Kolkata City Bus</a>
   </div>
 </section>
 
