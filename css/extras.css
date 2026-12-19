@@ -505,13 +505,13 @@ body.lang-bn .home-ops-head h2 {
   transform: translateX(2px);
 }
 
-@media (min-width: 760px) {
+@media (min-width: 640px) {
   .home-ops-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 11px;
   }
   .hop-card {
-    padding: 12px 13px;
+    padding: 13px 15px;
   }
 }
 @media (max-width: 390px) {

@@ -1349,8 +1349,6 @@ opCardHtml('bus-time-table/nbstc-buses', 'nbstc', 'NBSTC', '', '493 buses &middo
 opCardHtml('kolkata-city-bus-timetable', 'kolkata-city', 'Kolkata City Bus', 'কলকাতা সিটি বাস', '73 CSTC &middot; 254 pvt routes', '৭৩ CSTC &middot; ২৫৪ প্রাইভেট'),
 opCardHtml('bus-time-table/shyamoli-paribahan-buses', 'shyamoli', 'Shyamoli', 'শ্যামলী', '178 buses &middot; 112 routes', '১৭৮ বাস &middot; ১১২ রুট'),
 opCardHtml('bus-time-table/volvo-ac-buses', 'volvo-ac', 'Volvo AC', 'ভলভো এসি', '631 AC &middot; 410 routes', '৬৩১ এসি &middot; ৪১০ রুট'),
-opCardHtml('#/search?op=santosh', 'santosh', 'Santosh Bus', 'সন্তোষ বাস', '65 buses &middot; Burdwan–Rarh', '৬৫ বাস &middot; বর্ধমান–রাঢ়'),
-opCardHtml('#/search?op=greenline', 'greenline', 'Greenline AC', 'গ্রীনলাইন এসি', '14 AC luxury coaches', '১৪ এসি বিলাসবহুল বাস'),
 ].join('');
 var homeHTML = `
 <div class="hero">
@@ -1413,7 +1411,6 @@ var homeHTML = `
 <section class="home-ops" data-keep="1">
 <div class="home-ops-head">
 <h2><svg class="hg-ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M3 10h18M7 20l2-4m8 4-2-4"/></svg> <span class="label-en">Popular Operators &amp; Services</span><span class="label-bn">জনপ্রিয় বাস ও পরিষেবা</span></h2>
-<a class="home-ops-all" href="via/"><span class="label-en">All Bus Stops &rarr;</span><span class="label-bn">সব বাস স্টপ &rarr;</span></a>
 </div>
 <div class="home-ops-grid">
 ${homeOpsCards}
