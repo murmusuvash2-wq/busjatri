@@ -25,6 +25,17 @@ function assetPathExists(cleanPath) {
   return false;
 }
 
+const redirMap = new Map(
+  fs.readFileSync(path.join(ROOT, '_redirects'), 'utf8')
+    .split('\n')
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith('#'))
+    .map((l) => {
+      const parts = l.split(/\s+/);
+      return [parts[0], parts[1]];
+    })
+);
+
 const mockEnv = {
   ASSETS: {
     async fetch(req) {
@@ -32,6 +43,9 @@ const mockEnv = {
       if (assetPathExists(u.pathname)) {
         const body = u.pathname === '/404.html' ? fs.readFileSync(path.join(ROOT, '404.html')) : 'ok';
         return new Response(req.method === 'HEAD' ? null : body, { status: 200 });
+      }
+      if (redirMap.has(u.pathname)) {
+        return new Response(null, { status: 301, headers: { Location: redirMap.get(u.pathname) } });
       }
       return new Response('Not found', { status: 404 });
     },
@@ -91,7 +105,25 @@ for (const u of gsc35) {
 }
 console.log(`[PASS] GSC 35 live 404 URLs -> 35/35 return 301 to valid 200 targets`);
 
-// 2. All 853 unredirected historical deleted slugs from git history
+// 2. Retired /via/*.html edge cases from GSC noindex report
+const viaHtmlCases = [
+  '/via/nurpur.html',
+  '/via/indus-via-kolkata.html',
+  '/via/sitai-siliguri.html',
+  '/via/goyespur.html',
+  '/via/baruipur-a-c.html',
+  '/via/diamond.html',
+  '/via/asansol-a-c.html',
+];
+for (const u of viaHtmlCases) {
+  const res = await runReq(u);
+  assert.equal(res.status, 301, `Expected 301 for ${u}, got ${res.status}`);
+  const loc = res.headers.get('Location');
+  assert.ok(loc && assetPathExists(loc), `Invalid redirect target for ${u}: ${loc}`);
+}
+console.log(`[PASS] GSC 7 /via/*.html retired stop variants -> 7/7 return 301 to valid 200 targets`);
+
+// 3. All 853 unredirected historical deleted slugs from git history
 const redirSrc = new Set(
   fs.readFileSync(path.join(ROOT, '_redirects'), 'utf8')
     .split('\n')

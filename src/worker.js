@@ -66,6 +66,8 @@ const STOP_ALIASES = {
   'park-circus-xing': ['park-circus'],
   'kolkata-station': ['kolkata'],
   dumdum: ['dum-dum'],
+  goyespur: ['gayeshpur'],
+  diamond: ['diamond-harbour'],
 };
 
 const STAND_EXACT_ROUTES = {
@@ -121,10 +123,21 @@ function buildCandidates(pathname) {
     return out;
   }
 
-  // Broken relative links under /via/ or /guides/
+  // Broken / retired /via/<stop> variants & .html legacy paths
   if (clean.startsWith('/via/') && clean.length > 5) {
     const vs = clean.slice(5);
-    for (const c of expandStand(vs)) add('/via/' + c);
+    const viaVariants = [vs];
+    const noVia = vs.replace(/-via-.+$/, '');
+    const noSuffix = noVia.replace(/-(?:a-c|ac|non-ac|rocket|rkt)$/, '');
+    const stripCity = noSuffix.replace(/-(?:siliguri|kolkata|howrah|durgapur|asansol)$/, '');
+    viaVariants.push(noVia, noSuffix, stripCity);
+    for (const v of viaVariants) {
+      if (!v) continue;
+      for (const c of expandStand(v)) {
+        add('/via/' + c);
+        add('/bus-time-table/buses-from-' + c);
+      }
+    }
     return out;
   }
   if (clean.startsWith('/guides/') && clean.length > 8) {
@@ -228,11 +241,16 @@ function buildCandidates(pathname) {
   return out;
 }
 
-async function assetExists(env, origin, path) {
+async function resolveAssetTarget(env, origin, path) {
   const res = await env.ASSETS.fetch(
     new Request(origin + path, { method: 'HEAD', redirect: 'manual' })
   );
-  return res.status === 200;
+  if (res.status === 200) return path;
+  if (res.status === 301 || res.status === 307 || res.status === 308) {
+    const loc = res.headers.get('Location');
+    if (loc && loc !== path) return loc.startsWith('http') ? new URL(loc).pathname : loc;
+  }
+  return null;
 }
 
 export default {
@@ -242,10 +260,11 @@ export default {
 
     if (method === 'GET' || method === 'HEAD') {
       const candidates = buildCandidates(url.pathname).slice(0, 32);
-      for (const target of candidates) {
-        if (target === url.pathname) continue;
+      for (const cand of candidates) {
+        if (cand === url.pathname) continue;
         try {
-          if (await assetExists(env, url.origin, target)) {
+          const target = await resolveAssetTarget(env, url.origin, cand);
+          if (target && target !== url.pathname) {
             return new Response(null, {
               status: 301,
               headers: {
