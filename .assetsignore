@@ -9,6 +9,7 @@
 /design/
 /parts/
 /scripts/
+/src/
 
 # Docs, configs, and temporary reports
 .assetsignore
