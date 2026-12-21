@@ -131,8 +131,10 @@ def cstc_page(route, obj, others):
         # city route with no published timetable — stops only
         return cstc_stops_page(route, obj, dirs, a0, b0, others)
     title = f'{route} Bus Timetable: {a0} to {b0} | BusJatri'
-    if len(title) > 68:
+    if len(title) > 62:
         title = f'{route} Kolkata Bus Timetable ({a0} to {b0}) | BusJatri'
+    if len(title) > 62:
+        title = f'{route} Kolkata Bus Timetable | BusJatri'
     desc = (f'{route} WBTC/CSTC Kolkata bus timetable ({a0} to {b0}): {total} daily departures, '
             f'{len(stops0)} stops & terminal arrival timings on BusJatri.')[:155]
     canonical = f'{BASE}/bus-time-table/cstc-{slug(route)}'
@@ -210,8 +212,16 @@ def private_page(o, d, buses, others, robots=None, canon_slug=None):
     operators = sorted({(b.get('operator') or '').strip() for b in buses if (b.get('operator') or '').strip()})
     op = ' · '.join(operators[:2]) or 'Kolkata city bus'
     n = len(stops)
-    title = f'{o} to {d} Bus Route & Stops ({rn}) | BusJatri'
-    desc = (f'{o} to {d} {rn} Kolkata city bus route — full {n} stoppages and daytime frequency info in English and Bengali on BusJatri.')[:300]
+    if rn and rn != 'City Bus':
+        title = f'{o} to {d} Bus Route ({rn}) | BusJatri'
+        if len(title) > 64:
+            title = f'{o} to {d} Bus ({rn}) | BusJatri'
+    else:
+        title = f'{o} to {d} Bus Route & Stops | BusJatri'
+    if len(title) > 64:
+        title = f'{o} to {d} Bus Route | BusJatri'
+    _rn_desc = f' {rn}' if (rn and rn != 'City Bus') else ''
+    desc = (f'{o} to {d}{_rn_desc} Kolkata city bus route — full {n} stoppages and daytime frequency info in English and Bengali on BusJatri.')[:300]
     canonical = f'{BASE}/bus-time-table/{canon_slug or (slug(o) + "-to-" + slug(d))}'
     items = []
     for i, s in enumerate(stops):

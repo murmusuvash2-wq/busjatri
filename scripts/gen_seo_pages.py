@@ -616,7 +616,8 @@ def fmt_duration(minutes):
     return f"{mins}m"
 
 
-def calculate_duration(bus):
+def calculate_duration(bus, dist_km=None):
+    """Return realistic travel duration in minutes, guarding against >68 km/h arrival artifacts."""
     dep = parse_time(bus.get("departure_time"))
     arr = parse_time(bus.get("arrival_time"))
 
@@ -628,7 +629,11 @@ def calculate_duration(bus):
     if duration < 0:
         duration += 1440
 
-    if duration <= 0 or duration >= 900:
+    max_mins = max(1320, int((dist_km / 12.0) * 60.0)) if (dist_km and dist_km > 50) else 1320
+    if duration <= 0 or duration >= max_mins:
+        return None
+
+    if dist_km and dist_km > 20 and duration < (dist_km / 68.0) * 60.0:
         return None
 
     return duration
@@ -1279,7 +1284,7 @@ def webpage_schema(title, description, canonical, is_route=True):
 # ROUTE DATA
 # ------------------------------------------------------------
 
-def route_stats(buses):
+def route_stats(buses, dist_km=None):
     times = [
         parse_time(bus.get("departure_time"))
         for bus in buses
@@ -1290,7 +1295,7 @@ def route_stats(buses):
     last = max(times) if times else None
 
     durations = [
-        calculate_duration(bus)
+        calculate_duration(bus, dist_km=dist_km)
         for bus in buses
     ]
     durations = [
@@ -1417,13 +1422,13 @@ def route_stops_html(buses, origin=None, destination=None):
 </section>"""
 
 
-def bus_card(bus):
+def bus_card(bus, dist_km=None):
     name = clean_text(bus.get("bus_name")) or "Bus service"
     dep = format_time(parse_time(bus.get("departure_time")))
     arr = format_time(parse_time(bus.get("arrival_time")))
     operator = operator_name(bus)
     stops = total_stops(bus)
-    duration = calculate_duration(bus)
+    duration = calculate_duration(bus, dist_km=dist_km)
     dur_text = fmt_duration(duration) if duration else "—"
     fare = clean_text(bus.get("fare")) or "—"
     bid = bus.get("id") or ""
@@ -1453,7 +1458,8 @@ def bus_card(bus):
         _label_bn = "নিয়মিত ব্যবধানে চলাচল" if _city else "সময় জানা নেই"
         dep_html = f'{clock}<span class="no-time"><span class="label-en">{_label_en}</span><span class="label-bn">{_label_bn}</span></span>'
     else:
-        small = f'<small><span class="label-en">{esc(arr)} arr</span><span class="label-bn">{bn_time(arr)} পৌঁছাবে</span></small>' if arr != "—" else ""
+        sane_arr = (arr != "—") and (duration is not None or not dist_km or dist_km <= 20)
+        small = f'<small><span class="label-en">{esc(arr)} arr</span><span class="label-bn">{bn_time(arr)} পৌঁছাবে</span></small>' if sane_arr else ""
         dep_html = f'{clock}<div class="depcol"><span class="dep-t"><span class="label-en">{esc(dep)}</span><span class="label-bn">{bn_time(dep)}</span></span>{small}</div>'
     meta_bits = []
     if fare != "—":
@@ -1512,7 +1518,27 @@ def generate_route_page(origin, destination, buses, robots=None):
     bn_orig = bn_place(d_origin)
     bn_dest = bn_place(d_destination)
     route_bn = f"{bn_orig} থেকে {bn_dest}"
-    stats = route_stats(buses)
+
+    # Calibrate route distance first so route_stats rejects >68 km/h arrival artifacts
+    co = get_stop_coords(origin)
+    cd = get_stop_coords(destination)
+    od_km = round(haversine_km(co[0], co[1], cd[0], cd[1]) * 1.25, 1) if (co and cd) else None
+
+    seq = None
+    for b in (buses or []):
+        st = b.get("stoppages") or []
+        if len(st) >= 2:
+            seq = [s.get("name") if isinstance(s, dict) else str(s) for s in st]
+            break
+
+    dist_km = calculate_route_distance(seq or [], origin, destination)
+    if od_km:
+        if not dist_km or dist_km > od_km * 1.6:
+            dist_km = round(od_km * 1.1, 1)
+        elif dist_km < od_km:
+            dist_km = od_km
+
+    stats = route_stats(buses, dist_km=dist_km)
     first = format_time(stats["first"])
     last = format_time(stats["last"])
     duration = stats["duration"]
@@ -1553,29 +1579,11 @@ def generate_route_page(origin, destination, buses, robots=None):
         cut = " ".join(words).rstrip(" ,;:-&")
         return (cut + ".") if cut and not cut.endswith((".", "!", "?")) else (cut or txt[:limit])
 
-    # Calibrated distance & duration first so title + meta description carry km & duration
-    co = get_stop_coords(origin)
-    cd = get_stop_coords(destination)
-    od_km = round(haversine_km(co[0], co[1], cd[0], cd[1]) * 1.25, 1) if (co and cd) else None
-
-    seq = None
-    for b in (buses or []):
-        st = b.get("stoppages") or []
-        if len(st) >= 2:
-            seq = [s.get("name") if isinstance(s, dict) else str(s) for s in st]
-            break
-
-    dist_km = calculate_route_distance(seq or [], origin, destination)
-    if od_km:
-        if not dist_km or dist_km > od_km * 1.6:
-            dist_km = round(od_km * 1.1, 1)
-        elif dist_km < od_km:
-            dist_km = od_km
-
     fare_info = calculate_fare(dist_km) if dist_km else None
 
     if (not duration or dur_text == "—") and dist_km:
-        est_mins = calculate_approx_time(dist_km)
+        _est_bt = "AC Express" if (has_ac or "sbstc" in op_lower or "nbstc" in op_lower) else "Ordinary"
+        est_mins = calculate_approx_time(dist_km, _est_bt)
         if est_mins:
             dur_text = fmt_duration(est_mins)
 
@@ -1597,17 +1605,17 @@ def generate_route_page(origin, destination, buses, robots=None):
     _t_base = f"{d_origin} to {d_destination} Bus Time Table"
     _t_first = f", {first}" if stats["first"] is not None else ""
     _t_cnt = f"{count} Buses{_t_first}" if count > 1 else "Timings & Fare"
-    if _op_brand and count > 1 and len(f"{_t_base} ({count} {_op_brand}) | {SITE_NAME}") <= 68:
+    if _op_brand and count > 1 and len(f"{_t_base} ({count} {_op_brand}) | {SITE_NAME}") <= 62:
         title = f"{_t_base} ({count} {_op_brand}) | {SITE_NAME}"
-    elif _op_brand and len(f"{_t_base} — {_op_brand} | {SITE_NAME}") <= 68:
+    elif _op_brand and len(f"{_t_base} — {_op_brand} | {SITE_NAME}") <= 62:
         title = f"{_t_base} — {_op_brand} | {SITE_NAME}"
-    elif _op_short and len(f"{_t_base} ({_op_short}) | {SITE_NAME}") <= 68:
+    elif _op_short and len(f"{_t_base} ({_op_short}) | {SITE_NAME}") <= 62:
         title = f"{_t_base} ({_op_short}) | {SITE_NAME}"
-    elif len(f"{_t_base} ({_t_cnt}) | {SITE_NAME}") <= 68:
+    elif len(f"{_t_base} ({_t_cnt}) | {SITE_NAME}") <= 62:
         title = f"{_t_base} ({_t_cnt}) | {SITE_NAME}"
-    elif count > 1 and len(f"{_t_base} ({count} Buses) | {SITE_NAME}") <= 68:
+    elif count > 1 and len(f"{_t_base} ({count} Buses) | {SITE_NAME}") <= 62:
         title = f"{_t_base} ({count} Buses) | {SITE_NAME}"
-    elif len(f"{_t_base} — Timings & Fare | {SITE_NAME}") <= 68:
+    elif len(f"{_t_base} — Timings & Fare | {SITE_NAME}") <= 62:
         title = f"{_t_base} — Timings & Fare | {SITE_NAME}"
     else:
         title = f"{_t_base} | {SITE_NAME}"
@@ -1708,7 +1716,7 @@ def generate_route_page(origin, destination, buses, robots=None):
     _page_limit = 20
     _cards_html = []
     for _bi, _b in enumerate(sorted_buses):
-        _card = bus_card(_b)
+        _card = bus_card(_b, dist_km=dist_km)
         if _bi >= _page_limit:
             _card = _card.replace('<div class="bus-row"', '<div class="bus-row bj-extra-row" style="display:none"', 1)
         _cards_html.append(_card)

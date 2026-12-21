@@ -201,11 +201,11 @@ def main():
 
         _rev_cand = f"{dd} to {o} Bus Time Table ({n_stops_total} Return Buses) | BusJatri"
         _rev_short = f"{dd} to {o} Bus Time Table ({n_stops_total} Buses) | BusJatri"
-        if n_stops_total > 1 and len(_rev_cand) <= 66:
+        if n_stops_total > 1 and len(_rev_cand) <= 62:
             title = _rev_cand
-        elif n_stops_total > 1 and len(_rev_short) <= 66:
+        elif n_stops_total > 1 and len(_rev_short) <= 62:
             title = _rev_short
-        elif len(f"{dd} to {o} Return Bus Time Table | BusJatri") <= 66:
+        elif len(f"{dd} to {o} Return Bus Time Table | BusJatri") <= 62:
             title = f"{dd} to {o} Return Bus Time Table | BusJatri"
         else:
             title = f"{dd} to {o} Return Bus Timings | BusJatri"

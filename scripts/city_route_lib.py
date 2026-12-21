@@ -61,7 +61,7 @@ def collect_stops(bs):
 def routenum(name):
     n = re.sub(r'^(WBTC|CSTC|SBSTC)\s+', '', (name or '').strip(), flags=re.I)
     m = re.search(r'([A-Za-z]{0,3}-?\d+[A-Za-z0-9/]*)', n)
-    return m.group(1) if m else (n[:12] or 'CITY')
+    return m.group(1) if m else 'City Bus'
 
 CSS = """<style>
 [data-theme="dark"],body.dark{--bg:#17130d;--surface:#211b12;--surface-2:#2a2318;--ink:#f3ead9;--ink-dim:#b6a98f;--line:rgba(243,234,217,.14);--line-strong:rgba(243,234,217,.28);--amber:#e0a23c;--amber-ink:#f2c579;--amber-soft:rgba(224,162,60,.16);--green:#7fb08a;--green-soft:rgba(127,176,138,.16)}
