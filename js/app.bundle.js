@@ -1394,15 +1394,15 @@ var homeHTML = `
 <div class="empty-search"><p>${icon('search')} <span class="label-en">Fill <strong>From</strong> + <strong>To</strong> for routes, or just a <strong>Stoppage</strong> to see every bus that halts there.</span><span class="label-bn"><strong>কোথা থেকে</strong> ও <strong>কোথায়</strong> লিখুন, অথবা শুধু একটি <strong>স্টপেজ</strong> লিখলে সেখানে থামা সব বাস দেখা যাবে।</span></p></div>
 <div class="stats-inline stats-strip" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.12));border-radius:12px;padding:9px 4px;margin:14px auto 0;max-width:460px;box-shadow:0 1px 4px rgba(0,0,0,.03);text-align:center;align-items:center">
 <div class="stat-col" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 2px">
-<div class="stat-num">${((DATA && DATA.meta && DATA.meta.total_buses) || 5890).toLocaleString('en-IN')}+</div>
+<div class="stat-num">${((DATA && DATA.meta && DATA.meta.total_buses) || 6368).toLocaleString('en-IN')}+</div>
 <div class="stat-lbl" style="font-size:11px;color:var(--ink-dim,#6f6653);margin-top:2px;font-weight:600;white-space:nowrap;letter-spacing:.02em"><span class="label-en">Buses</span><span class="label-bn">টি বাস</span></div>
 </div>
 <div class="stat-col" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 2px;border-left:1px solid var(--line,rgba(33,28,22,.15));border-right:1px solid var(--line,rgba(33,28,22,.15))">
-<div class="stat-num">${((DATA && DATA.meta && DATA.meta.total_routes) || 3537).toLocaleString('en-IN')}+</div>
+<div class="stat-num">${((DATA && DATA.meta && DATA.meta.total_routes) || 3778).toLocaleString('en-IN')}+</div>
 <div class="stat-lbl" style="font-size:11px;color:var(--ink-dim,#6f6653);margin-top:2px;font-weight:600;white-space:nowrap;letter-spacing:.02em"><span class="label-en">Routes</span><span class="label-bn">টি রুট</span></div>
 </div>
 <div class="stat-col" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 2px">
-<div class="stat-num">${((DATA && DATA.meta && DATA.meta.total_stops) || 6311).toLocaleString('en-IN')}+</div>
+<div class="stat-num">${((DATA && DATA.meta && DATA.meta.total_stops) || 6367).toLocaleString('en-IN')}+</div>
 <div class="stat-lbl" style="font-size:11px;color:var(--ink-dim,#6f6653);margin-top:2px;font-weight:600;white-space:nowrap;letter-spacing:.02em"><span class="label-en">Stoppages</span><span class="label-bn">টি স্টপেজ</span></div>
 </div>
 </div>
@@ -1934,8 +1934,8 @@ const sources = [
 'Open-Meteo',
 'Nominatim OSM',
 ];
-const busesCount = (DATA.meta?.total_buses || 5831).toLocaleString('en-IN');
-const routesCount = (DATA.meta?.total_routes || 3499).toLocaleString('en-IN');
+const busesCount = (DATA.meta?.total_buses || 6368).toLocaleString('en-IN');
+const routesCount = (DATA.meta?.total_routes || 3778).toLocaleString('en-IN');
 el.innerHTML = `
 <div class="container" style="padding-top:26px;padding-bottom:40px">
 <div class="back-btn" onclick="location.hash='#/'">${icon('chevronLeft')} <span class="label-en">Back</span><span class="label-bn">পিছনে</span></div>

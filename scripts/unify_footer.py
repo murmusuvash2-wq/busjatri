@@ -62,6 +62,7 @@ FOOTER_CSS = (
 
 ROOT_FOOT = footer_html("")
 SUB_FOOT = footer_html("../")
+ABS_FOOT = footer_html("/")
 
 
 def needs_footer_css(html: str) -> bool:
@@ -84,7 +85,7 @@ def process(path: Path, write: bool) -> str:
     if not m:
         return "no-footer"
 
-    target_foot = ROOT_FOOT if path.parent == ROOT else SUB_FOOT
+    target_foot = ABS_FOOT if path.name == "404.html" else (ROOT_FOOT if path.parent == ROOT else SUB_FOOT)
     new_html = html
     changed = False
 
