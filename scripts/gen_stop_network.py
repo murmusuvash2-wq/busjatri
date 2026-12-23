@@ -437,8 +437,9 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
     ]})
 
     title = f"Buses via {stop} · Timings at {stop} | BusJatri"
-    desc = (f"All buses passing through {stop}: {n_buses} bus services with timings at {stop}, "
-            f"routes and destinations across West Bengal. Bus timetable on BusJatri.")
+    _desc_long = f"All buses passing through {stop}: {n_buses} bus services across {len(routes)} routes with stop timings in West Bengal. Timetable on BusJatri."
+    _desc_short = f"{n_buses} buses via {stop} across {len(routes)} routes with stop timings on BusJatri."
+    desc = _desc_long if len(_desc_long) <= 155 else (_desc_short if len(_desc_short) <= 155 else (_desc_short[:154].rsplit(" ", 1)[0].rstrip(" ,;:-&") + "."))
     is_indexable = (n_buses >= MIN_INDEXABLE_BUSES and len(times) > 0)
     s = f"""<!DOCTYPE html>
 <html lang="en">
@@ -522,7 +523,7 @@ def index_page(entries):
             f'<div class="chip-row">{chips}</div></section>'
         )
     title = "All Bus Stops A–Z in West Bengal | BusJatri"
-    desc = "Browse every bus stop on BusJatri — see all buses and timings passing through each stop across West Bengal."
+    desc = f"Browse {len(entries):,} West Bengal bus stops (A–Z): passing SBSTC, WBTC, NBSTC & private buses, timings & routes on BusJatri."
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>

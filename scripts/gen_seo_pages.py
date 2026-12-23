@@ -617,7 +617,7 @@ def fmt_duration(minutes):
 
 
 def calculate_duration(bus, dist_km=None):
-    """Return realistic travel duration in minutes, guarding against >68 km/h arrival artifacts."""
+    """Return realistic travel duration in minutes, guarding against >68 km/h and <15 km/h artifacts."""
     dep = parse_time(bus.get("departure_time"))
     arr = parse_time(bus.get("arrival_time"))
 
@@ -634,6 +634,12 @@ def calculate_duration(bus, dist_km=None):
         return None
 
     if dist_km and dist_km > 20 and duration < (dist_km / 68.0) * 60.0:
+        return None
+
+    if dist_km and dist_km > 12 and duration > (dist_km / 15.0) * 60.0:
+        return None
+
+    if dist_km and dist_km <= 12 and duration > 120:
         return None
 
     return duration
@@ -1533,10 +1539,18 @@ def generate_route_page(origin, destination, buses, robots=None):
 
     dist_km = calculate_route_distance(seq or [], origin, destination)
     if od_km:
-        if not dist_km or dist_km > od_km * 1.6:
+        if od_km < 10 and dist_km and dist_km > 50 and len(seq or []) >= 5:
+            pass  # homonym stand coord (e.g. Barabazar): keep stoppage-chain road distance
+        elif not dist_km or dist_km > od_km * 1.6:
             dist_km = round(od_km * 1.1, 1)
         elif dist_km < od_km:
             dist_km = od_km
+    if dist_km and dist_km < 5:
+        for _b in (buses or []):
+            _d0, _a0 = parse_time(_b.get("departure_time")), parse_time(_b.get("arrival_time"))
+            if _d0 is not None and _a0 is not None and ((_a0 - _d0) % 1440) > 180:
+                dist_km = None  # suppress homonym local distance on a >3h intercity route
+                break
 
     stats = route_stats(buses, dist_km=dist_km)
     first = format_time(stats["first"])
@@ -1622,18 +1636,23 @@ def generate_route_page(origin, destination, buses, robots=None):
 
     _desc_op = f" ({op_tag})" if op_tag else (f" ({', '.join(ops[:2])})" if ops else "")
     _desc_dist = f", ~{dist_km} km (~{dur_text})" if (dist_km and dur_text and dur_text != "—") else (f", ~{dist_km} km" if dist_km else "")
+    def _pick_desc(head, tails):
+        head = " ".join(str(head or "").split())
+        for tail in tails:
+            cand = f"{head} {tail}".strip() if tail else head
+            if len(cand) <= 155:
+                return cand
+        return _trim_desc(head, 155)
     if stats["first"] is not None and stats["last"] is not None:
         if count == 1:
-            description = _trim_desc(
-                f"{d_origin} to {d_destination} bus time table{_desc_op}: 1 bus at {first}{_desc_dist}. "
-                f"Stops, fare & return timings.",
-                155,
+            description = _pick_desc(
+                f"{d_origin} to {d_destination} bus time table{_desc_op}: 1 bus at {first}{_desc_dist}.",
+                ["Stops, fare & return timings.", "Stops & return timings.", "Stops & times."],
             )
         else:
-            description = _trim_desc(
-                f"{d_origin} to {d_destination} bus time table{_desc_op}: {count} buses, first {first}, last {last}{_desc_dist}. "
-                f"Stops, fare & return timings.",
-                155,
+            description = _pick_desc(
+                f"{d_origin} to {d_destination} bus time table{_desc_op}: {count} buses, first {first}, last {last}{_desc_dist}.",
+                ["Stops, fare & return timings.", "Stops & return timings.", "Stops & times."],
             )
     else:
         _svc_w = "listed service" if count == 1 else "listed services"

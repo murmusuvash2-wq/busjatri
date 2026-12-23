@@ -6664,12 +6664,11 @@
     "source": "variant-alias"
   },
   "Delhi": {
-    "lat": 23.217523,
-    "lon": 87.860701,
-    "confidence": "medium",
-    "score": 88,
-    "source": "poly-arcgis",
-    "pin": "713361"
+    "lat": 28.6675,
+    "lon": 77.2282,
+    "confidence": "high",
+    "score": 95,
+    "source": "verified-fix"
   },
   "GIRISH PARK": {
     "lat": 22.587,
@@ -6723,12 +6722,11 @@
     "pin": "743165"
   },
   "Sasaram": {
-    "lat": 22.558842,
-    "lon": 88.353144,
+    "lat": 24.9498,
+    "lon": 84.0314,
     "confidence": "high",
-    "score": 88,
-    "source": "poly-arcgis",
-    "pin": "700087"
+    "score": 95,
+    "source": "verified-fix"
   },
   "Dobhi": {
     "lat": 24.5821,

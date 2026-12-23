@@ -210,14 +210,15 @@ def main():
         else:
             title = f"{dd} to {o} Return Bus Timings | BusJatri"
         _bus_word = "return bus" if n_stops_total == 1 else "return buses"
-        _raw_desc = (
-            f"{dd} to {o} bus time table: {n_stops_total} {_bus_word}, "
-            f"first {first_t}, last {last_t}. View stoppages, timings & main service on BusJatri."
-        )
-        if len(_raw_desc) <= 155:
-            desc = _raw_desc
-        else:
-            desc = _raw_desc[:155].rsplit(" ", 1)[0].rstrip(" ,;:-&") + "."
+        _desc_head = f"{dd} to {o} bus time table: {n_stops_total} {_bus_word}, first {first_t}, last {last_t}."
+        desc = ""
+        for _tail in ("View stoppages, timings & main service on BusJatri.", "Stoppages & timings on BusJatri.", "Stops & times."):
+            _cand = f"{_desc_head} {_tail}"
+            if len(_cand) <= 155:
+                desc = _cand
+                break
+        if not desc:
+            desc = _desc_head[:154].rsplit(" ", 1)[0].rstrip(" ,;:-&") + "."
         faq = [
             (f"What is the first bus from {dd} to {o}?", f"The first listed service departs {dd} at {first_t}."),
             (f"What is the last bus from {dd} to {o}?", f"The last listed service departs {dd} at {last_t}."),
