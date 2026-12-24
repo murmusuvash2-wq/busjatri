@@ -133,7 +133,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
   <div class="dep">6:40 AM<small>→ Digha</small></div>
   <div class="bmid">
     <div class="op">Jhargram to Digha · WBTC</div>
-    <div class="mrow"><span>Jhargram → Digha</span><span>24 stops</span></div>
+    <div class="mrow"><span>Jhargram → Digha</span><span>21 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
 </a><a class="bus-row" href="../bus-time-table/esplanade-to-dantan">
@@ -308,7 +308,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
   <div class="dep">10:30 AM<small>→ Khatra</small></div>
   <div class="bmid">
     <div class="op">ARMAN</div>
-    <div class="mrow"><span>Digha → Khatra</span><span>33 stops</span></div>
+    <div class="mrow"><span>Digha → Khatra</span><span>28 stops</span></div>
   </div>
   <span class="badge badge-priv">Private</span>
 </a><a class="bus-row" href="../bus-time-table/esplanade-to-midnapore">
@@ -357,7 +357,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
   <div class="dep">11:45 AM<small>→ Khatra</small></div>
   <div class="bmid">
     <div class="op">Digha to Khatra · WBTC</div>
-    <div class="mrow"><span>Digha → Khatra</span><span>33 stops</span></div>
+    <div class="mrow"><span>Digha → Khatra</span><span>28 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
 </a><a class="bus-row" href="../bus-time-table/digha-to-durgapur">
@@ -546,7 +546,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
   <div class="dep">4:05 PM<small>→ Digha</small></div>
   <div class="bmid">
     <div class="op">Digha to Khatra · WBTC</div>
-    <div class="mrow"><span>Khatra → Digha</span><span>34 stops</span></div>
+    <div class="mrow"><span>Khatra → Digha</span><span>29 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
 </a><a class="bus-row" href="../bus-time-table/karunamoyee-to-midnapur">
@@ -567,7 +567,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
   <div class="dep">5:05 PM<small>→ Jhargram</small></div>
   <div class="bmid">
     <div class="op">Jhargram to Digha · WBTC</div>
-    <div class="mrow"><span>Digha → Jhargram</span><span>23 stops</span></div>
+    <div class="mrow"><span>Digha → Jhargram</span><span>20 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
 </a><a class="bus-row" href="../bus-time-table/dhamakhali-to-midnapur">
@@ -686,7 +686,7 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
   <div class="dep">Freq.<small>→ Khatra</small></div>
   <div class="bmid">
     <div class="op">SBSTC Digha-Khatra · SBSTC</div>
-    <div class="mrow"><span>Digha → Khatra</span><span>33 stops</span></div>
+    <div class="mrow"><span>Digha → Khatra</span><span>28 stops</span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
 </a></div><div id="viaEmpty" style="display:none;margin:12px 0"></div><div id="viaMoreWrap" style="text-align:center;margin:12px 0"><button type="button" id="viaMoreBtn" style="background:var(--surface,#fffcf4);border:1px solid var(--amber,#b8791f);color:var(--amber-ink,#6b4610);border-radius:999px;padding:9px 18px;font:700 13px inherit;cursor:pointer;min-height:38px">Show 30 more · 56 left</button></div><script>(function(){var box=document.getElementById("viaRows"),inp=document.getElementById("viaFilter"),btn=document.getElementById("viaMoreBtn"),wrap=document.getElementById("viaMoreWrap"),emptyEl=document.getElementById("viaEmpty");if(!box)return;var rows=Array.prototype.slice.call(box.querySelectorAll(".bus-row")),bkts=Array.prototype.slice.call(box.querySelectorAll(".via-bkt")),lim=30;var stopName="Midnapore";function sync(){var q=(inp&&inp.value||"").toLowerCase().trim(),vis=0;rows.forEach(function(r){var ok=!q||r.textContent.toLowerCase().indexOf(q)>-1;var show=ok&&(q||vis<lim);r.style.display=show?"":"none";if(ok)vis++;});bkts.forEach(function(b){if(q){b.style.display="none";return;}var n=b.nextElementSibling,any=false;while(n&&!n.classList.contains("via-bkt")){if(n.classList.contains("bus-row")&&n.style.display!=="none"){any=true;break;}n=n.nextElementSibling;}b.style.display=any?"":"none";});if(emptyEl){if(q&&!vis){emptyEl.style.display="";var msg='<p style="margin:0 0 10px;font-size:13.5px;color:var(--ink-dim)"><span class="label-en">No listed buses via '+stopName+' matched your filter.</span><span class="label-bn">এই স্টপেজে আপনার খোঁজা বাসটি তালিকায় পাওয়া যায়নি।</span></p>';if(window.bjBuildSuggestHtml){if(emptyEl.getAttribute("data-q")!==q){emptyEl.setAttribute("data-q",q);emptyEl.innerHTML=msg+window.bjBuildSuggestHtml({stop:stopName,route:"Via "+stopName+" ("+q+")"});if(window.bjBindSuggestForms)window.bjBindSuggestForms(emptyEl);}}else{emptyEl.innerHTML=msg;}}else{emptyEl.style.display="none";}}if(wrap&&btn){if(q||lim>=rows.length){wrap.style.display="none";}else{wrap.style.display="";btn.textContent="Show 30 more · "+(rows.length-lim)+" left";}}}sync();if(inp)inp.addEventListener("input",sync);if(btn)btn.addEventListener("click",function(){lim+=30;sync();});})();</script>
