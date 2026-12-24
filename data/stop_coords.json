@@ -18484,12 +18484,12 @@
     "pin": "711113"
   },
   "Ramchandrapur": {
-    "lat": 22.433546,
-    "lon": 88.389582,
-    "confidence": "medium",
-    "score": 88,
-    "source": "poly-arcgis",
-    "pin": "700150"
+    "lat": 23.57309,
+    "lon": 86.80569,
+    "confidence": "high",
+    "score": 96,
+    "source": "arcgis-verified",
+    "pin": "723142"
   },
   "Hiranmoypur": {
     "lat": 22.126728,

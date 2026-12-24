@@ -102,6 +102,10 @@ jobs:
           print('OK - exactly one FAQ per route page')
           EOF
 
+      - name: Run full release verification gate
+        run: |
+          python3 scripts/verify_release.py
+
       - name: Commit and push
         env:
           SITE_BASE: https://busjatri.in

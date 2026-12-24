@@ -412,6 +412,85 @@ async function runTests() {
     failed++;
   }
 
+  // Regression guards: timing cleanliness, messy names, internal dup stops, untimed dedup, non-collision, affiliate URLs
+  let bad24h = 0, badParen = 0, badDep0AmPm = 0, badUp = 0, badIntDup = 0;
+  function pMin(t) {
+    if (!t || typeof t !== 'string') return null;
+    const m = t.trim().toUpperCase().replace('.', ':').match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/);
+    if (!m) return null;
+    let h = +m[1], mn = +m[2], ap = m[3];
+    if (h < 1 || h > 12 || mn < 0 || mn > 59) return null;
+    if (ap === 'AM') h = h === 12 ? 0 : h;
+    else h = h === 12 ? 12 : h + 12;
+    return h * 60 + mn;
+  }
+  for (const b of (fullData.buses || [])) {
+    const bn = String(b.bus_name || '');
+    if (bn.includes('(') && !bn.includes(')')) badParen++;
+    const sts = b.stoppages || [];
+    const depM = pMin(b.departure_time);
+    if (b.departure_time && depM == null) bad24h++;
+    if (b.arrival_time && pMin(b.arrival_time) == null) bad24h++;
+    if (sts.length) {
+      const s0M = pMin(sts[0].up_time);
+      if (depM != null && s0M != null && Math.abs(depM - s0M) === 720) badDep0AmPm++;
+    }
+    let prevU = null, wraps = 0;
+    const seenSt = new Set();
+    for (let si = 0; si < sts.length; si++) {
+      const st = sts[si];
+      if (st.up_time && pMin(st.up_time) == null) bad24h++;
+      if (st.down_time && pMin(st.down_time) == null) bad24h++;
+      const sk = String(st.name || '').trim().toLowerCase();
+      if (seenSt.has(sk) && !(si === sts.length - 1 && sk === String((sts[0] || {}).name || '').trim().toLowerCase())) badIntDup++;
+      seenSt.add(sk);
+      const uM = pMin(st.up_time);
+      if (uM != null) {
+        if (prevU != null && uM < prevU) {
+          if (prevU >= 18 * 60 && uM <= 9 * 60 && wraps === 0) wraps++;
+          else { badUp++; break; }
+        }
+        prevU = uM;
+      }
+    }
+  }
+  if (bad24h === 0 && badParen === 0 && badDep0AmPm === 0 && badUp === 0 && badIntDup === 0) {
+    console.log(`[PASS] Timing & schema gate -> 24h=0, unclosedParen=0, dep0AmPm=0, upBackwards=0, internalDupStops=0`);
+    passed++;
+  } else {
+    console.error(`[FAIL] Timing & schema gate -> 24h=${bad24h}, paren=${badParen}, dep0AmPm=${badDep0AmPm}, upBack=${badUp}, intDup=${badIntDup}`);
+    failed++;
+  }
+
+  // Verify untimed dedup (Barasat->Howrah), clean Bankura->Ramchandrapur, redBus Karunamoyee->Kolkata, and S-12D/S-47 non-collision
+  location.hash = '#/search?from=Barasat&to=Howrah';
+  window.__bjCards = null;
+  await renderSearch(benchEl);
+  const bhCards = (window.__bjCards || benchEl.innerHTML.match(/<div class="result-item rc[\s\S]*?<\/div><\/div>/g) || []).filter(c => c.includes('result-item rc'));
+  const bhNames = bhCards.map(c => ((c.match(/<div class="name">([\s\S]*?)<(?:span|div)/) || [])[1] || '').trim()).filter(Boolean);
+  const bhUnique = new Set(bhNames.map(n => n.toLowerCase()));
+  location.hash = '#/search?from=Bankura&to=Ramchandrapur';
+  window.__bjCards = null;
+  await renderSearch(benchEl);
+  const brCards = (window.__bjCards || benchEl.innerHTML.match(/<div class="result-item rc[\s\S]*?<\/div><\/div>/g) || []).filter(c => c.includes('result-item rc'));
+  location.hash = '#/search?from=Bankura&to=Karunamoyee';
+  window.__bjCards = null;
+  await renderSearch(benchEl);
+  const bkHtml = (window.__bjCards || [benchEl.innerHTML]).join('');
+  const karunamoyeeOk = bkHtml.includes('redbus.in/bus-tickets/bankura-to-kolkata') && !bkHtml.includes('bankura-to-haldia');
+  location.hash = '#/search?stop=Howrah';
+  window.__bjCards = null;
+  await renderSearch(benchEl);
+  const hwText = (window.__bjCards || []).join(' ');
+  const noCodeCollision = hwText.includes('S-12D') && hwText.includes('S-47');
+  if (bhNames.length > 0 && bhNames.length === bhUnique.size && brCards.length === 1 && karunamoyeeOk && noCodeCollision) {
+    console.log(`[PASS] Dedup & Affiliate gate -> Barasat->Howrah(${bhNames.length} unique), Bankura->Ramchandrapur(1), Karunamoyee->kolkata, S-12D & S-47 distinct`);
+    passed++;
+  } else {
+    console.error(`[FAIL] Dedup & Affiliate gate -> bh=${bhNames.length}/${bhUnique.size}, br=${brCards.length}, kar=${karunamoyeeOk}, s12d/47=${noCodeCollision}`);
+    failed++;
+  }
+
   console.log(`\nResults: ${passed} passed, ${failed} failed.`);
   if (failed > 0) process.exit(1);
 }
