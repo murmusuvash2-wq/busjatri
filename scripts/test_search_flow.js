@@ -483,11 +483,14 @@ async function runTests() {
   await renderSearch(benchEl);
   const hwText = (window.__bjCards || []).join(' ');
   const noCodeCollision = hwText.includes('S-12D') && hwText.includes('S-47');
-  if (bhNames.length > 0 && bhNames.length === bhUnique.size && brCards.length === 1 && karunamoyeeOk && noCodeCollision) {
-    console.log(`[PASS] Dedup & Affiliate gate -> Barasat->Howrah(${bhNames.length} unique), Bankura->Ramchandrapur(1), Karunamoyee->kolkata, S-12D & S-47 distinct`);
+  const sbVolvoOk = (fullData.buses || []).some(b => b.id === 'sbstc-karunamoyee-bankura-volvo-415pm');
+  const sbAsansol0 = (fullData.buses || []).find(b => b.id === 'sbstc-kolkata-asansol-0');
+  const sbDurOk = sbAsansol0 && pMin(sbAsansol0.arrival_time) - pMin(sbAsansol0.departure_time) >= 240;
+  if (bhNames.length > 0 && bhNames.length === bhUnique.size && brCards.length === 1 && karunamoyeeOk && noCodeCollision && sbVolvoOk && sbDurOk) {
+    console.log(`[PASS] Dedup & Affiliate gate -> Barasat->Howrah(${bhNames.length} unique), Bankura->Ramchandrapur(1), Karunamoyee->kolkata, S-12D & S-47 distinct, SBSTC Volvo+Asansol dur OK`);
     passed++;
   } else {
-    console.error(`[FAIL] Dedup & Affiliate gate -> bh=${bhNames.length}/${bhUnique.size}, br=${brCards.length}, kar=${karunamoyeeOk}, s12d/47=${noCodeCollision}`);
+    console.error(`[FAIL] Dedup & Affiliate gate -> bh=${bhNames.length}/${bhUnique.size}, br=${brCards.length}, kar=${karunamoyeeOk}, s12d/47=${noCodeCollision}, volvo=${sbVolvoOk}, sbDur=${sbDurOk}`);
     failed++;
   }
 

@@ -551,7 +551,7 @@
         'panskura station': 'panskura', 'panskura bus stand': 'panskura',
         'kharagpur station': 'kharagpur',
         medinipur: 'midnapore', midnapur: 'midnapore',
-        tarakeswar: 'tarkeshwar', tarakeshwar: 'tarkeshwar',
+        tarakeswar: 'tarkeshwar', tarakeshwar: 'tarkeshwar', arambag: 'arambagh',
         banduan: 'bandwan', mougram: 'maugram', siuri: 'suri',
         'durgapur station': 'durgapur', 'durgapur city center': 'durgapur',
         'durgapur city centre': 'durgapur', prantika: 'durgapur',
@@ -596,6 +596,8 @@
         if (a === b) return true;
         if (a.length === 4 && b.length > 4 && b.slice(-4) === a) return true;
         if (b.length === 4 && a.length > 4 && a.slice(-4) === b) return true;
+        var ma = a.match(/^([A-Z]{2}\d{2})[A-Z]*(\d{4})$/), mb = b.match(/^([A-Z]{2}\d{2})[A-Z]*(\d{4})$/);
+        if (ma && mb && ma[1] === mb[1] && ma[2] === mb[2]) return true;
         return false;
       }
       function isAcBus(b) {

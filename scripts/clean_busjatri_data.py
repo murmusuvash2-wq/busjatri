@@ -61,6 +61,33 @@ def hhmm24_to_12(val):
     return val
 
 
+STAND_MAP = {
+    "nababhat": "bardhaman",
+    "alisha": "bardhaman",
+    "tinkonia": "bardhaman",
+    "ullash": "bardhaman",
+    "burdwan": "bardhaman",
+    "barddhaman": "bardhaman",
+    "mango": "tatanagar",
+    "jamshedpur": "tatanagar",
+    "esplanade": "kolkata",
+    "dharmatala": "kolkata",
+    "babughat": "kolkata",
+    "durgapur station": "durgapur",
+    "durgapur city center": "durgapur",
+    "durgapur city centre": "durgapur",
+    "benachity": "durgapur",
+    "prantika": "durgapur",
+    "medinipur": "midnapore",
+    "midnapur": "midnapore",
+    "siuri": "suri",
+    "banduan": "bandwan",
+    "tarakeswar": "tarkeshwar",
+    "tarakeshwar": "tarkeshwar",
+    "arambag": "arambagh",
+}
+
+
 def norm_place(s):
     s = (s or "").lower()
     s = re.sub(r"\([^)]*\)", " ", s)
@@ -69,7 +96,8 @@ def norm_place(s):
         " ",
         s,
     )
-    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+    s = re.sub(r"[^a-z0-9]+", " ", s).strip()
+    return STAND_MAP.get(s, s)
 
 
 def route_code_key(s):
@@ -107,6 +135,24 @@ def norm_reg(r):
     if len(s) >= 6 and len(s) <= 12 and any(c.isdigit() for c in s):
         return s
     return ""
+
+
+def reg_tokens(b):
+    """Extract normalized reg numbers and 4-digit registration digits from reg_no + id."""
+    r = re.sub(r"[^A-Z0-9]", "", (b.get("reg_no") or "").upper())
+    r = re.sub(r"TYPE$", "", r)
+    if r in ("NONUMBER", "UNKNOWN", "SBSTC", "WBEXPRESSNEW"):
+        r = ""
+    four = set()
+    if len(r) >= 4 and r[-4:].isdigit():
+        four.add(r[-4:])
+    # Catch dual-reg whereismybus IDs like kangsabati-wb55a4296-or-kangsabati-wb55a4949-...
+    for m in re.findall(r"(?:wb|jh|br|od)\d{2}[a-z]{0,2}(\d{4})", b.get("id", "").lower()):
+        four.add(m)
+    for m in re.findall(r"-(\d{4})(?:-\d+|$)", b.get("id", "")):
+        if int(m) >= 500:  # avoid short route seq ids like -0, -1, -30
+            four.add(m)
+    return r, four
 
 
 def is_generic_route_name(n, o0, d0):
@@ -368,11 +414,12 @@ def find_duplicate_drops(buses):
                 is_ac_b = ("ac" in (bb.get("bus_type") or "").lower() or "(ac" in nb.lower()) and "non" not in (bb.get("bus_type") or "").lower()
                 if is_ac_a != is_ac_b:
                     continue
-                if ra and rb and ra != rb:
+                r1_full, f1 = reg_tokens(ba)
+                r2_full, f2 = reg_tokens(bb)
+                shared_four = bool(f1 and f2 and (f1 & f2))
+                if ra and rb and ra != rb and not shared_four:
                     continue
-                id_num_a = re.search(r"-(\d{4})(?:-\d+)?$", ba["id"])
-                id_num_b = re.search(r"-(\d{4})(?:-\d+)?$", bb["id"])
-                if id_num_a and id_num_b and id_num_a.group(1) != id_num_b.group(1):
+                if r1_full and r2_full and f1 and f2 and not (f1 & f2):
                     continue
                 rca, rcb = route_code_key(na), route_code_key(nb)
                 if rca or rcb:
@@ -385,7 +432,7 @@ def find_duplicate_drops(buses):
                         sbstc_pair or bool(nna and nnb and (nna in nnb or nnb in nna))
                     )
                 gen_vs_named = ga ^ gb
-                same_reg = bool(ra and rb and ra == rb)
+                same_reg = bool((ra and rb and ra == rb) or shared_four)
                 same_src = (ba.get("source") or "").strip().lower() == (bb.get("source") or "").strip().lower()
 
                 reason = None
@@ -393,8 +440,8 @@ def find_duplicate_drops(buses):
                     diff = abs(ta - tb)
                     if diff == 0 and (same_exact or short_long or gen_vs_named or same_reg):
                         reason = "same_time_dup"
-                    elif 0 < diff <= 15 and same_reg:
-                        reason = "near_15m_same_reg"
+                    elif 0 < diff <= 30 and same_reg and (same_exact or short_long):
+                        reason = "near_30m_same_reg"
                     elif 0 < diff <= 10 and (same_exact or short_long) and not same_src and not (
                         ba["id"].startswith(("nbstc-", "sbstc-", "wbtc-"))
                         and bb["id"].startswith(("nbstc-", "sbstc-", "wbtc-"))
@@ -429,6 +476,97 @@ def find_duplicate_drops(buses):
     return dropped, merges
 
 
+def apply_sbstc_redbus_updates(buses, stats):
+    """Fix artificial 150m (15m-step) SBSTC durations and add verified redBus Karunamoyee->Bankura trips."""
+    existing_keys = {
+        (norm_place(b.get("origin")), norm_place(b.get("destination")), (b.get("departure_time") or "").strip().upper())
+        for b in buses
+        if "sbstc" in (b.get("id", "") + b.get("bus_name", "") + b.get("operator", "")).lower()
+    }
+    for b in buses:
+        bid = b.get("id", "")
+        if "sbstc" not in bid:
+            continue
+        dep, arr = parse_time(b.get("departure_time", "")), parse_time(b.get("arrival_time", ""))
+        if dep is None or arr is None:
+            continue
+        dur = (arr - dep) % 1440
+        if dur != 150:
+            continue
+        no, nd = norm_place(b.get("origin")), norm_place(b.get("destination"))
+        if {no, nd} == {"kolkata", "asansol"}:
+            new_arr = fmt_time(dep + 265)  # 4h 25m verified against redBus 234 km schedule
+            b["arrival_time"] = new_arr
+            sts = b.get("stoppages") or []
+            if len(sts) >= 3:
+                sts[0]["up_time"] = b["departure_time"]
+                for st in sts[1:-1]:
+                    st["up_time"] = ""
+                sts[-1]["up_time"] = new_arr
+            stats["sbstc_150m_fixed"] += 1
+        elif {no, nd} == {"kolkata", "bankura"}:
+            via_arambagh = "arambag" in bid or any("arambag" in (s.get("name") or "").lower() for s in (b.get("stoppages") or []))
+            new_arr = fmt_time(dep + (270 if via_arambagh else 300))  # 4h 30m via Arambagh, 5h 00m via Durgapur
+            b["arrival_time"] = new_arr
+            sts = b.get("stoppages") or []
+            if sts and (sts[-1].get("up_time") or "").strip():
+                sts[-1]["up_time"] = new_arr
+            stats["sbstc_150m_fixed"] += 1
+
+    additions = [
+        {
+            "id": "sbstc-karunamoyee-bankura-400pm",
+            "bus_name": "SBSTC Karunamoyee-Bankura",
+            "reg_no": "",
+            "operator": "SBSTC",
+            "bus_type": "Government - SBSTC",
+            "origin": "Karunamoyee",
+            "destination": "Bankura",
+            "departure_time": "4:00 PM",
+            "arrival_time": "9:30 PM",
+            "stoppages": [
+                {"name": "Karunamoyee", "up_time": "4:00 PM", "down_time": ""},
+                {"name": "Dankuni", "up_time": "", "down_time": ""},
+                {"name": "Burdwan", "up_time": "", "down_time": ""},
+                {"name": "Panagarh", "up_time": "", "down_time": ""},
+                {"name": "Durgapur (City Center)", "up_time": "7:45 PM", "down_time": ""},
+                {"name": "Barjora", "up_time": "", "down_time": ""},
+                {"name": "Beliatore", "up_time": "", "down_time": ""},
+                {"name": "Bankura", "up_time": "9:30 PM", "down_time": ""},
+            ],
+            "source": "redbus.in / sbstc (verified)",
+        },
+        {
+            "id": "sbstc-karunamoyee-bankura-volvo-415pm",
+            "bus_name": "SBSTC Karunamoyee-Bankura (Volvo AC)",
+            "reg_no": "",
+            "operator": "SBSTC",
+            "bus_type": "Government - SBSTC (AC)",
+            "origin": "Karunamoyee",
+            "destination": "Bankura",
+            "departure_time": "4:15 PM",
+            "arrival_time": "9:30 PM",
+            "stoppages": [
+                {"name": "Karunamoyee", "up_time": "4:15 PM", "down_time": ""},
+                {"name": "Dankuni", "up_time": "", "down_time": ""},
+                {"name": "Burdwan", "up_time": "", "down_time": ""},
+                {"name": "Panagarh", "up_time": "", "down_time": ""},
+                {"name": "Durgapur (City Center)", "up_time": "8:00 PM", "down_time": ""},
+                {"name": "Barjora", "up_time": "", "down_time": ""},
+                {"name": "Beliatore", "up_time": "", "down_time": ""},
+                {"name": "Bankura", "up_time": "9:30 PM", "down_time": ""},
+            ],
+            "source": "redbus.in / sbstc (verified)",
+        },
+    ]
+    for nb in additions:
+        k = (norm_place(nb["origin"]), norm_place(nb["destination"]), nb["departure_time"])
+        if k not in existing_keys and not any(x["id"] == nb["id"] for x in buses):
+            buses.append(nb)
+            existing_keys.add(k)
+            stats["sbstc_added"] += 1
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true", help="Write changes to JSON files")
@@ -437,6 +575,9 @@ def main():
     raw = json.loads(DATA_FILE.read_text(encoding="utf-8"))
     buses = raw["buses"]
     stats = defaultdict(int)
+
+    # Phase 0: SBSTC verified updates from redBus official listing
+    apply_sbstc_redbus_updates(buses, stats)
 
     # Phase A: Deduplicate safe confirmed same-corridor duplicates first
     dropped, merges = find_duplicate_drops(buses)

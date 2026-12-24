@@ -39,8 +39,23 @@ function normalizeCommunityTime(value) {
   return h + ':' + String(mi).padStart(2, '0') + ' ' + ap;
 }
 function addCommunityTime(busId, stopIndex, direction, stopName) {
-  var value = normalizeCommunityTime(window.prompt('Enter time, for example 11:30 AM'));
-  if (!value) { window.alert('Please enter time like 11:30 AM.'); return; }
+  var rawVal = window.prompt('Enter time, for example 11:30 AM');
+  if (rawVal === null) return;
+  var value = normalizeCommunityTime(rawVal);
+  if (!value) {
+    var msgEl = document.getElementById('bjTtMsg');
+    if (!msgEl) {
+      var bar = document.querySelector('.bj-tt-tools') || document.querySelector('.bj-tt-bar');
+      if (bar) {
+        msgEl = document.createElement('div');
+        msgEl.id = 'bjTtMsg';
+        msgEl.style.cssText = 'margin:6px 0;padding:8px 12px;border-radius:8px;background:#fef2f2;color:#991b1b;font-size:13px;font-weight:600';
+        bar.insertAdjacentElement('afterend', msgEl);
+      }
+    }
+    if (msgEl) { msgEl.textContent = 'Invalid time format. Please enter a time like 11:30 AM.'; setTimeout(function () { if (msgEl && msgEl.parentNode) msgEl.remove(); }, 4000); }
+    return;
+  }
   var times = communityTimes();
   times[communityTimeKey(busId, stopIndex, direction)] = value;
   try { localStorage.setItem(COMMUNITY_TIME_KEY, JSON.stringify(times)); } catch (e) {}
