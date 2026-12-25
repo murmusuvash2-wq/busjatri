@@ -84,11 +84,48 @@ if sb.exists():
 FAQ_CSS = '<style>.bj-faq{margin:26px 0 6px}.bj-faq h2{font-size:1.12rem;margin:0 0 10px}.bj-faq details{border:1px solid var(--line,rgba(33,28,22,.13));border-radius:10px;margin:8px 0;background:var(--surface,#fffdf7)}.bj-faq summary{padding:10px 14px;cursor:pointer;font-weight:600;font-size:.92rem;list-style:none;color:var(--ink,#211c16)}.bj-faq summary::-webkit-details-marker{display:none}.bj-faq summary::after{content:"+";float:right;color:var(--amber,#b8791f);font-weight:700}.bj-faq details[open] summary::after{content:"\\2013"}.bj-faq .bjfa{padding:0 14px 12px;color:var(--ink-dim,#6f6653);font-size:.88rem;line-height:1.55}</style>'
 
 JSONLD_RE = re.compile(r'<script type="application/ld\+json">\{"@context": "https://schema\.org", "@type": "FAQPage".*?</script>', re.S)
+ANY_JSONLD_RE = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 FAQ_SECTION_RE = re.compile(r'<section class="bj-faq".*?</section>\s*', re.S)
 DIV_FAQ_RE = re.compile(r'<div class="bj-faq">.*?</div>\s*', re.S)
 FAQ_STYLE_RE = re.compile(r'<style>\.bj-faq\{.*?</style>\s*', re.S)
 # the generator's own (smaller, plain) FAQ section — superseded by bj-faq
 OLD_FAQ_RE = re.compile(r'<section class="seo-section">\s*<h[23] class="section-title">FAQ</h[23]>.*?</section>', re.S)
+
+def _replace_faq_jsonld(html_text, new_tag):
+    """Ensure exactly one FAQPage JSON-LD exists without dropping BreadcrumbList."""
+    replaced = [False]
+    def _sub(m):
+        raw = m.group(1).strip()
+        if '"FAQPage"' not in raw:
+            return m.group(0)
+        try:
+            obj = json.loads(raw)
+        except Exception:
+            if not replaced[0]:
+                replaced[0] = True
+                return new_tag
+            return ''
+        if isinstance(obj, list):
+            kept = [x for x in obj if not (isinstance(x, dict) and x.get('@type') == 'FAQPage')]
+            parts = []
+            if kept:
+                out_json = kept[0] if len(kept) == 1 else kept
+                parts.append('<script type="application/ld+json">' + json.dumps(out_json, ensure_ascii=False) + '</script>')
+            if not replaced[0]:
+                replaced[0] = True
+                parts.append(new_tag)
+            return '\n'.join(parts)
+        if isinstance(obj, dict) and obj.get('@type') == 'FAQPage':
+            if not replaced[0]:
+                replaced[0] = True
+                return new_tag
+            return ''
+        return m.group(0)
+
+    out = ANY_JSONLD_RE.sub(_sub, html_text)
+    if not replaced[0] and '</head>' in out:
+        out = out.replace('</head>', new_tag + '\n</head>', 1)
+    return out
 
 def first_dep(b):
     t = to_min(b.get('departure_time'))
@@ -344,10 +381,7 @@ def main():
                 ], ensure_ascii=False)
                 jld = ('<script type="application/ld+json">{"@context": "https://schema.org", '
                        '"@type": "FAQPage", "mainEntity": ' + me + '}</script>')
-                if JSONLD_RE.search(s2):
-                    s2 = JSONLD_RE.sub(lambda _: jld, s2)
-                elif '</head>' in s2:
-                    s2 = s2.replace('</head>', jld + '\n</head>', 1)
+                s2 = _replace_faq_jsonld(s2, jld)
             if s2 != s:
                 p.write_text(s2, encoding='utf-8')
             n_via += 1
@@ -379,10 +413,7 @@ def main():
         s = DIV_FAQ_RE.sub('', s)
         s = FAQ_STYLE_RE.sub('', s)
         s = OLD_FAQ_RE.sub('', s)
-        if JSONLD_RE.search(s):
-            s = JSONLD_RE.sub(lambda _: jsonld, s)
-        elif '</head>' in s:
-            s = s.replace('</head>', jsonld + '\n</head>', 1)
+        s = _replace_faq_jsonld(s, jsonld)
         if '</main>' in s:
             s = s.replace('</main>', sec + '\n</main>', 1)
         elif '</body>' in s:

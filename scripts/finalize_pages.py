@@ -17,6 +17,8 @@ trust = (f'<div class="trust-note" role="note">'
          f'বাস ছাড়ার সময় পরিবর্তন হতে পারে; যাত্রার আগে অপারেটরের সাথে যাচাই করুন।</span></div>')
 seo_css = '<style id="busjatri-ux-polish">\n.trust-note{margin:12px 0;padding:10px 14px;border:1px solid color-mix(in srgb,var(--accent,#b8791f) 35%,transparent);border-radius:12px;background:color-mix(in srgb,var(--accent,#b8791f) 8%,transparent);color:var(--ink-dim,#665);font-size:.82rem;line-height:1.5}.trust-note strong{color:var(--ink,#222)}\n.no-results,.empty-state{display:none}.bus-card{transition:transform .18s ease,box-shadow .18s ease}.bus-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(50,35,10,.10)}.bus-card .dep{font-variant-numeric:tabular-nums;white-space:nowrap}.missing-data{color:var(--ink-dim,#777);font-style:italic}\n@media(min-width:760px){.bus-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.bus-card{height:fit-content}.search-panel,.search-box{position:sticky;top:10px;z-index:4}.letter-nav{position:sticky;top:0;z-index:3;background:var(--paper,#fbf7ee);padding:8px 0}}\n@media(max-width:759px){.bus-card{border-radius:14px}.trust-note{font-size:.76rem}.letter-nav{overflow-x:auto;white-space:nowrap}}\n</style>'
 
+TRUST_RE = re.compile(r'<div class="trust-note"[^>]*>(?:(?!</?div\b).)*?</div>', re.S)
+
 def inject_once(s, marker, value):
     if 'id="busjatri-ux-polish"' in value and 'id="busjatri-ux-polish"' in s:
         return s
@@ -49,6 +51,7 @@ s = re.sub(r'The timetable covers [^<]+daily bus services listed[.]',
            f'The timetable covers {_routes:,} bus routes connecting {_places} places across West Bengal, with {_buses:,} listed bus services.', s)
 s = s.replace('<b>No matches found</b>', '<b class="no-results">No matches found</b>')
 s = s.replace('buses daily', 'listed buses')
+s = TRUST_RE.sub('', s)
 s = inject_once(s, '<div class="stat-chips">', trust)
 s = inject_once(s, '</head>', seo_css)
 p.write_text(s, encoding='utf-8')
@@ -61,6 +64,7 @@ for p in (ROOT / 'bus-time-table').glob('*.html'):
     s = s.replace("Today's Departures", 'Scheduled Departures')
     s = s.replace('Live Departures', 'Scheduled Departures')
     s = re.sub(r'>0 stops<', '><span class="missing-data">Stops not available</span><', s)
+    s = TRUST_RE.sub('', s)
     s = inject_once(s, '<div class="stat-chips">', trust)
     s = inject_once(s, '</head>', seo_css)
     p.write_text(s, encoding='utf-8')

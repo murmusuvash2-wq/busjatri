@@ -37,18 +37,19 @@ def slug(s):
 
 
 def h1_route(page_html):
-    # First check for bilingual <span class="label-en">
-    m_en = re.search(r'<h1[^>]*>.*?<span class="label-en">(.*?)(?:<span class="arr"[^>]*>.*?</span>|&rarr;|→)(.*?)</span>', page_html, re.S)
+    m = H1.search(page_html)
+    if not m:
+        return None
+    h1_inner = m.group(1)
+    # First check for bilingual <span class="label-en"> strictly INSIDE <h1>
+    m_en = re.search(r'<span class="label-en">(.*?)(?:<span class="arr"[^>]*>.*?</span>|&rarr;|→)(.*?)</span>', h1_inner, re.S)
     if m_en:
         a = re.sub(r'<[^>]+>', '', m_en.group(1)).strip()
         b = re.sub(r'<[^>]+>', '', m_en.group(2)).strip()
         if a and b:
             return (html.unescape(a), html.unescape(b))
 
-    m = H1.search(page_html)
-    if not m:
-        return None
-    txt = ARR.sub('|', m.group(1))
+    txt = ARR.sub('|', h1_inner)
     txt = re.sub(r'<[^>]+>', '', txt)
     txt = html.unescape(txt)
     if '|' not in txt:

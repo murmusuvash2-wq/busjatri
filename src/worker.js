@@ -68,6 +68,12 @@ const STOP_ALIASES = {
   dumdum: ['dum-dum'],
   goyespur: ['gayeshpur'],
   diamond: ['diamond-harbour'],
+  amlai: ['amlai-bazar'],
+  'bardhaman-alisha': ['barddhaman-alisha-bus-stand', 'burdwan-alisha-bus-stand', 'bardhaman'],
+  'chandrakona-road-central-bus-stand': ['chandrakona-road'],
+  padmashree: ['padmashree-cinema-hall'],
+  'ramjibanpur-central-bus-stand': ['ramjibanpur'],
+  'state-university': ['barasat-state-university'],
 };
 
 const STAND_EXACT_ROUTES = {
@@ -75,6 +81,7 @@ const STAND_EXACT_ROUTES = {
   keshargarh: '/bus-time-table/keshargarh-to-santaldih',
   madanmohanpur: '/bus-time-table/madanmohanpur-to-asansol',
   mango: '/bus-time-table/mango-to-bankura',
+  mangrol: '/bus-time-table/mangrol-to-digha',
   ramharipur: '/bus-time-table/ramharipur-to-purulia',
   runakuraghat: '/bus-time-table/runakuraghat-to-bankura',
 };
