@@ -194,7 +194,7 @@ GUIDES = [
         "summary_en": "How to transfer quickly between Howrah/Santragachi railway platforms, Kolkata Airport terminal gates, and WBTC AC / long-distance bus bays.",
         "summary_bn": "হাওড়া ও সাঁতরাগাছি রেল স্টেশন এবং কলকাতা বিমানবন্দর থেকে শহরের বিভিন্ন প্রান্ত ও দূরপাল্লার বাস ধরার সম্পূর্ণ গাইড।",
         "routes": [
-            ("../bus-time-table/howrah-station-to-hiland-willow-picnic-park", "Howrah Station City Routes", "হাওড়া স্টেশন সিটি রুট"),
+            ("../bus-time-table/howrah-to-digha", "Howrah → Digha", "হাওড়া → দীঘা"),
             ("../bus-time-table/buses-from-howrah-station", "All Buses from Howrah Station", "হাওড়া স্টেশন থেকে বাস"),
             ("../bus-time-table/buses-from-santragachi", "All Buses from Santragachi", "সাঁতরাগাছি থেকে বাস"),
             ("../bus-time-table/buses-from-airport", "All Buses from Airport", "এয়ারপোর্ট থেকে বাস"),
@@ -625,7 +625,7 @@ GUIDES = [
         "routes": [
             ("../bus-time-table/buses-from-krishnanagar", "All Buses from Krishnanagar", "কৃষ্ণনগর থেকে সব বাস"),
             ("../bus-time-table/krishnanagar-to-kolkata", "Krishnanagar → Kolkata", "কৃষ্ণনগর → কলকাতা"),
-            ("../bus-time-table/buses-from-ranaghat", "All Buses from Ranaghat", "রানাঘাট থেকে সব বাস"),
+            ("../bus-time-table/ranaghat-to-krishnanagar", "Ranaghat → Krishnanagar", "রানাঘাট → কৃষ্ণনগর"),
             ("../bus-time-table/buses-from-mayapur", "All Buses from Mayapur", "মায়াপুর থেকে সব বাস"),
             ("../bus-time-table/esplanade-to-mayapur", "Esplanade → Mayapur", "এসপ্ল্যানেড → মায়াপুর"),
         ],
@@ -756,7 +756,7 @@ GUIDES = [
             ("../bus-time-table/barasat-to-digha", "Barasat → Digha", "বারাসাত → দীঘা"),
             ("../bus-time-table/barasat-to-berhampore", "Barasat → Berhampore", "বারাসাত → বহরমপুর"),
             ("../bus-time-table/barasat-to-midnapore", "Barasat → Midnapore", "বারাসাত → মেদিনীপুর"),
-            ("../bus-time-table/barasat-to-amta", "Barasat → Amta", "বারাসাত → আমতা"),
+            ("../bus-time-table/barasat-to-howrah", "Barasat → Howrah", "বারাসাত → হাওড়া"),
         ],
         "sections": [
             (
@@ -841,8 +841,8 @@ GUIDES = [
             ("../bus-time-table/buses-from-bishnupur", "All Buses from Bishnupur", "বিষ্ণুপুর থেকে সব বাস"),
             ("../bus-time-table/bishnupur-to-kolkata", "Bishnupur → Kolkata", "বিষ্ণুপুর → কলকাতা"),
             ("../bus-time-table/bankura-to-bishnupur", "Bankura → Bishnupur", "বাঁকুড়া → বিষ্ণুপুর"),
-            ("../bus-time-table/mukutmanipur-to-rasulpur", "Mukutmanipur → Rasulpur", "মুকুটমণিপুর → রসুলপুর"),
-            ("../bus-time-table/adra-to-khatra", "Adra → Khatra", "আদ্রা → খাতড়া"),
+            ("../via/mukutmanipur", "Buses via Mukutmanipur", "মুকুটমণিপুর হয়ে বাস"),
+            ("../bus-time-table/khatra-to-bankura", "Khatra → Bankura", "খাতড়া → বাঁকুড়া"),
         ],
         "sections": [
             (
@@ -883,9 +883,9 @@ GUIDES = [
         "routes": [
             ("../bus-time-table/buses-from-airport", "All Buses from Airport", "এয়ারপোর্ট থেকে সব বাস"),
             ("../bus-time-table/buses-from-new-town", "All Buses from New Town", "নিউটাউন থেকে সব বাস"),
-            ("../bus-time-table/new-town-to-howrah", "New Town → Howrah", "নিউটাউন → হাওড়া"),
-            ("../bus-time-table/airport-gate-1-to-bbd-bag", "Airport Gate 1 → BBD Bag", "এয়ারপোর্ট ১ নং গেট → বিবাদী বাগ"),
-            ("../bus-time-table/airport-gate-1-to-garia-bus-stand", "Airport Gate 1 → Garia", "এয়ারপোর্ট ১ নং গেট → গড়িয়া"),
+            ("../via/new-town", "Buses via New Town", "নিউটাউন হয়ে বাস"),
+            ("../via/airport-gate-1", "Airport Gate 1 Buses", "এয়ারপোর্ট ১ নং গেট বাস"),
+            ("../bus-time-table/barasat-to-garia", "Barasat → Garia", "বারাসাত → গড়িয়া"),
         ],
         "sections": [
             (

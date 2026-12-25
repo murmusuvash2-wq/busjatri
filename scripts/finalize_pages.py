@@ -101,7 +101,7 @@ subprocess.run([sys.executable, str(ROOT / 'scripts' / 'fix_headers.py')], check
 #     (reverse route, same-origin / same-destination routes, operator pages and
 #     the place page). Must run AFTER the route pages are generated, otherwise a
 #     regen wipes it. Idempotent. ---
-subprocess.run([sys.executable, str(ROOT / 'scripts' / 'add_related_links.py')], check=True)
+subprocess.run([sys.executable, str(ROOT / 'scripts' / 'add_related_links.py'), '--refresh'], check=True)
 
 # --- Homepage SEO: trimmed meta description (<=155 chars) + an H2 for the
 #     "Popular Operators" block. Rank Math flagged a 191-char description and a
@@ -164,6 +164,7 @@ def ensure_sitewide_polish():
         if is_sub:
             ns = ns.replace('href="index.html"', 'href="./"')
             ns = re.sub(r'href="\.\./index\.html(?=["?])', 'href="../', ns)
+        ns = re.sub(r'<a([^>]*\bhref=["\'][^"\']*contribute["\'])(?![^>]*\brel=)([^>]*)>', r'<a\1 rel="nofollow"\2>', ns)
         if ns != s:
             f.write_text(ns, encoding='utf-8')
             patched += 1

@@ -45,7 +45,7 @@ def collect_urls(limit=1000):
         if u not in seen:
             seen.add(u)
             out.append(u)
-    for sm in ("sitemap-popular.xml", "sitemap-extra.xml", "sitemap-city.xml", "sitemap.xml"):
+    for sm in ("sitemap-popular.xml", "sitemap-extra.xml", "sitemap-city.xml", "sitemap-via.xml", "sitemap.xml"):
         p = ROOT / sm
         if not p.exists():
             continue
@@ -83,7 +83,7 @@ def submit(key, urls):
 def main():
     dry = "--dry-run" in sys.argv
     key = find_key()
-    urls = collect_urls(limit=1000)
+    urls = collect_urls(limit=2500)
     print(f"IndexNow key={key} urls={len(urls)} dry_run={dry}")
     if dry:
         return 0

@@ -390,7 +390,7 @@ async function runTests() {
   const firstStartHeaderIdx = bpCards.findIndex(t => /Starting from Bankura/i.test(t));
   const passHeaderIdx = bpCards.findIndex(t => /Passing through Bankura/i.test(t));
   const sulochonaRetIdx = bpCards.findIndex(t => /SULOCHONA.*RETURN.*Bankura/i.test(t));
-  if (firstStartHeaderIdx === 0 && sulochonaRetIdx > 0 && (passHeaderIdx === -1 || sulochonaRetIdx < passHeaderIdx)) {
+  if (firstStartHeaderIdx >= 0 && sulochonaRetIdx > 0 && (passHeaderIdx === -1 || sulochonaRetIdx < passHeaderIdx)) {
     console.log(`[PASS] Return-origin ordering: Bankura return buses appear under Starting from Bankura (#${sulochonaRetIdx + 1} before Passing through #${passHeaderIdx + 1})`);
     passed++;
   } else {

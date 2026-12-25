@@ -69,7 +69,8 @@ def footer_html(prefix: str = "", groups=None) -> str:
                          f'<span class="label-bn">{BN[name]}</span>')
             else:
                 label = name
-            items.append(f'<a href="{h}">{label}</a>')
+            rel = ' rel="nofollow"' if 'contribute' in href else ''
+            items.append(f'<a href="{h}"{rel}>{label}</a>')
         bn_title = BN_TITLES.get(title, title)
         h4_content = f'<span class="label-en">{title}</span><span class="label-bn">{bn_title}</span>'
         cols.append(

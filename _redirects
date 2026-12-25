@@ -1033,3 +1033,34 @@
 /bus-time-table/bolpur-to-digha-via-mecheda /bus-time-table/bolpur-to-digha 301
 /bus-time-table/chandrakona-road-to-tamajuri-via-medinipur /bus-time-table/chandrakona-road-to-tamajuri 301
 /bus-time-table/chandrakona-road-to-tamajuri-via-salboni /bus-time-table/chandrakona-road-to-tamajuri 301
+
+# GSC 2026-12-22 remaining missing route URLs -> active canonical route or hub
+/bus-time-table/digha-to-newtown /via/newtown 301
+/bus-time-table/newtown-to-shyampur /via/shyampur 301
+/bus-time-table/buses-from-barshal /via/barshal 301
+/bus-time-table/siliguri-to-kolkata-rocket /bus-time-table/siliguri-to-kolkata 301
+/bus-time-table/siliguri-to-cooch-behar-ac.html /bus-time-table/siliguri-to-cooch-behar 301
+/bus-time-table/siliguri-to-cooch-behar-ac /bus-time-table/siliguri-to-cooch-behar 301
+/bus-time-table/bardhaman-to-mayapur /bus-time-table/mayapur-to-bardhaman 301
+/bus-time-table/dinhata-to-malda.html /bus-time-table/dinhata-to-siliguri 301
+/bus-time-table/dinhata-to-malda /bus-time-table/dinhata-to-siliguri 301
+/bus-time-table/shilda-to-midnapore /bus-time-table/silda-to-medinipur 301
+/bus-time-table/baruipur-to-supa.html /bus-time-table/buses-from-baruipur 301
+/bus-time-table/baruipur-to-supa /bus-time-table/buses-from-baruipur 301
+/bus-time-table/bankura-bus-stand-to-barakar /bus-time-table/bankura-to-asansol 301
+/bus-time-table/howrah-to-kuthighat /bus-time-table/buses-from-howrah 301
+/bus-time-table/andul-station-to-ecospace /via/ecospace 301
+/bus-time-table/panskura-station-to-arambagh /bus-time-table/panskura-to-arambagh 301
+/bus-time-table/krishnanagar-to-asansol-via-golapbag /bus-time-table/krishnanagar-to-asansol 301
+/bus-time-table/jhargram-to-digha-via-ramnagar /bus-time-table/jhargram-to-digha 301
+/bus-time-table/contai-to-medinipur-via-khakurda /bus-time-table/contai-to-medinipur 301
+/bus-time-table/barasat-to-digha-via-madhyamgram /bus-time-table/barasat-to-digha 301
+/bus-time-table/barasat-to-digha-via-kolkata-airport /bus-time-table/barasat-to-digha 301
+/bus-time-table/dinhata-to-siliguri-via-mathabhanga /bus-time-table/dinhata-to-siliguri 301
+/bus-time-table/medinipur-to-digha-via-khakurda /bus-time-table/medinipur-to-digha 301
+/bus-time-table/asansol-to-digha-via-barjora /bus-time-table/asansol-to-digha 301
+/bus-time-table/asansol-to-kolkata-via-burdwan /bus-time-table/asansol-to-kolkata 301
+/bus-time-table/fulkusma-to-tarkeshwar-via-motgoda /bus-time-table/fulkusma-to-tarkeshwar 301
+/bus-time-table/cooch-behar-to-siliguri-via-dinhata /bus-time-table/cooch-behar-to-siliguri 301
+/bus-time-table/khatra-to-bankura-via-indpur /bus-time-table/khatra-to-bankura 301
+/bus-time-table/medinipur-to-bankura-via-bhadutala /bus-time-table/medinipur-to-bankura 301

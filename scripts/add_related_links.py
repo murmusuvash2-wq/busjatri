@@ -58,7 +58,11 @@ def h1_route(page_html):
     return (a, b) if a and b else None
 
 
-PAGES = {os.path.basename(f)[:-5] for f in glob.glob('bus-time-table/*.html')}
+PAGES = {
+    os.path.basename(f)[:-5]
+    for f in glob.glob('bus-time-table/*.html')
+    if 'content="noindex' not in open(f, encoding='utf-8', errors='ignore').read(2500).lower()
+}
 
 route_ops = defaultdict(set)
 route_has_ac = set()
@@ -148,6 +152,8 @@ def build_block(origin, dest):
 
 
 def main():
+    import sys
+    refresh = '--refresh' in sys.argv
     changed = skipped = 0
     for path in sorted(glob.glob('bus-time-table/*.html')):
         base = os.path.basename(path)[:-5]
@@ -156,15 +162,21 @@ def main():
             continue
         page = open(path, encoding='utf-8').read()
         if 'class="related-routes"' in page:
-            skipped += 1
-            continue
+            if not refresh:
+                skipped += 1
+                continue
+            page = re.sub(r'<section class="related-routes"[^>]*>.*?</section>', '', page, flags=re.S)
         r = h1_route(page)
         if not r:
             skipped += 1
             continue
         block = build_block(*r)
         if not block:
-            skipped += 1
+            if refresh:
+                open(path, 'w', encoding='utf-8').write(page)
+                changed += 1
+            else:
+                skipped += 1
             continue
         i = page.rfind('</main>')
         if i == -1:

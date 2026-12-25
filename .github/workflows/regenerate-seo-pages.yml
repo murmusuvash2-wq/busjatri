@@ -121,3 +121,8 @@ jobs:
           # site serving stale pages). GITHUB_TOKEN pushes do not
           # re-trigger this workflow, so there is no loop.
           bash scripts/push_retry.sh
+
+      - name: Notify IndexNow (Bing / DuckDuckGo)
+        run: |
+          sleep 30
+          python3 scripts/submit_indexnow.py || true

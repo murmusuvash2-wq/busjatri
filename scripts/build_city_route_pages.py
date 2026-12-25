@@ -206,7 +206,7 @@ def cstc_page(route, obj, others):
     return shell(title, desc, canonical, body, jsonld)
 
 # ---------------- private city page (stops only) ----------------
-def private_page(o, d, buses, others, robots=None, canon_slug=None):
+def private_page(o, d, buses, others, robots=None, canon_slug=None, has_cstc=False):
     rn = routenum(buses[0].get('bus_name'))
     stops = collect_stops(buses)
     operators = sorted({(b.get('operator') or '').strip() for b in buses if (b.get('operator') or '').strip()})
@@ -229,9 +229,14 @@ def private_page(o, d, buses, others, robots=None, canon_slug=None):
         bn_str = f"<span class='bn'>{esc(bn(s))}</span>" if bn(s) else ""
         items.append(f'<li{cls_end}><span class="dot"></span><span class="sn">{esc(s)}</span>{bn_str}</li>')
     li = ''.join(items)
+    h1_tag = (
+        f'<h1><span class="rcode">{esc(rn)}</span>{esc(o)} <span class="bi">→</span> {esc(d)} Stops</h1>'
+        if has_cstc else
+        f'<h1><span class="rcode">{esc(rn)}</span>{esc(o)} <span class="bi">⇄</span> {esc(d)}</h1>'
+    )
     body = (f'<div class="crumb"><a href="../"><span class="label-en">Home</span><span class="label-bn">হোম</span></a> / <a href="../kolkata-city-bus-timetable"><span class="label-en">Kolkata City Bus</span><span class="label-bn">কলকাতা শহরের বাস</span></a> / <span>{esc(rn)}</span></div>'
             f'<section class="hero"><span class="eyebrow"><span class="label-en">Kolkata city bus</span><span class="label-bn">কলকাতা শহরের বাস</span></span>'
-            f'<h1><span class="rcode">{esc(rn)}</span>{esc(o)} <span class="bi">⇄</span> {esc(d)}</h1>'
+            f'{h1_tag}'
             f'<div class="stats"><span class="stat"><b>{n}</b> <span class="label-en">stops</span><span class="label-bn">স্টপ</span></span><span class="stat">{esc(op)}</span>'
             f'<span class="stat"><span class="label-en">Runs to <b>frequency</b></span><span class="label-bn"><b>ফ্রিকোয়েন্সি</b> অনুযায়ী চলে</span></span></div></section>'
             f'<div class="meta">{n} <span class="label-en">route stops ·</span><span class="label-bn">রুট স্টপ ·</span> {esc(o)} ⇄ {esc(d)}</div>'
@@ -310,6 +315,7 @@ def main():
             o, d, bs, others,
             robots='noindex, follow' if is_mirror else None,
             canon_slug=rev_s if is_mirror else cur_s,
+            has_cstc=routenum(bs[0].get('bus_name')) in cstc,
         )
         open(os.path.join(OUT, f'{cur_s}.html'), 'w', encoding='utf-8').write(page)
         n_priv += 1

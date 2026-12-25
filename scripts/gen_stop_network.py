@@ -263,10 +263,14 @@ def row_html(row, route_pages, noindex_pages=None):
     m, t, towards, b = row[:4]
     is_est = row[4] if len(row) > 4 else False
     fn = f"{slug(b.get('origin'))}-to-{slug(b.get('destination'))}.html"
-    href = f"../bus-time-table/{fn[:-5]}" if fn in route_pages else ("/../#/bus/" + str(b.get("id") or ""))
-    if href.startswith("/../"):
-        href = "../" + href[4:]
-    rel_attr = ' rel="nofollow"' if (noindex_pages and fn in noindex_pages) else ''
+    if noindex_pages and fn in noindex_pages:
+        href = "../#/bus/" + str(b.get("id") or "")
+        rel_attr = ''
+    else:
+        href = f"../bus-time-table/{fn[:-5]}" if fn in route_pages else ("/../#/bus/" + str(b.get("id") or ""))
+        if href.startswith("/../"):
+            href = "../" + href[4:]
+        rel_attr = ''
     n_stops = len(b.get("stoppages") or []) or b.get("total_stoppages") or 0
     op = esc(b.get("bus_name") or b.get("operator") or "Bus")
     if b.get("operator") and b.get("operator") not in {"—", ""} and (b.get("bus_name") or "").lower() != (b.get("operator") or "").lower():
@@ -392,11 +396,11 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
     chips = []
     for (o, d), c in sorted(routes.items(), key=lambda x: -x[1])[:MAX_CHIPS]:
         fn_c = f"{slug(o)}-to-{slug(d)}.html"
-        href = f"../bus-time-table/{fn_c[:-5]}" if fn_c in route_pages else None
-        rel_c = ' rel="nofollow"' if (noindex_pages and fn_c in noindex_pages) else ''
+        is_no = bool(noindex_pages and fn_c in noindex_pages)
+        href = f"../bus-time-table/{fn_c[:-5]}" if (fn_c in route_pages and not is_no) else None
         label = f"{esc(o)} → {esc(d)} ({c})" if c > 1 else f"{esc(o)} → {esc(d)}"
         if href:
-            chips.append(f'<a class="rel-chip" href="{href}"{rel_c}>{label}</a>')
+            chips.append(f'<a class="rel-chip" href="{href}">{label}</a>')
         else:
             chips.append(f'<span class="rel-chip">{label}</span>')
 
