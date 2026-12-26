@@ -117,6 +117,33 @@ def display_name(stand):
 # destination grouping (merge alias names onto one route page)
 # ------------------------------------------------------------
 
+def _noindex_route_files():
+    out = set()
+    try:
+        for fn in os.listdir(g.OUT):
+            if not fn.endswith(".html"):
+                continue
+            try:
+                head = open(os.path.join(g.OUT, fn), "r", encoding="utf-8", errors="ignore").read(2500).lower()
+                if 'content="noindex' in head:
+                    out.add(fn)
+            except OSError:
+                pass
+    except OSError:
+        pass
+    return out
+
+
+_NOINDEX_CACHE = None
+
+
+def _is_noindex_file(fn):
+    global _NOINDEX_CACHE
+    if _NOINDEX_CACHE is None:
+        _NOINDEX_CACHE = _noindex_route_files()
+    return fn in _NOINDEX_CACHE
+
+
 def destination_groups(stand, buses):
     """[dict(display, count, times, na, link)] sorted by count desc.
 
@@ -152,7 +179,7 @@ def destination_groups(stand, buses):
             display = d
             link = None
         if key not in groups:
-            groups[key] = {"display": display, "link": link, "count": 0, "times": set(), "na": 0}
+            groups[key] = {"display": display, "link": link, "nofollow": bool(link and _is_noindex_file(link)), "count": 0, "times": set(), "na": 0}
         grp = groups[key]
         grp["count"] += 1
         t = g.parse_time(b.get("departure_time"))
@@ -1308,12 +1335,13 @@ def _popular_card(grp):
     bn = v2.bnplace(grp["display"])
     bn_span = ' <span class="dbn">{}</span>'.format(g.esc(bn)) if bn and bn != grp["display"] else ""
     href = grp["link"] if grp["link"] else "#minis"
-    return """<a class="dcard" href="{href}">
+    nf = ' rel="nofollow"' if grp.get("nofollow") and grp["link"] else ""
+    return """<a class="dcard" href="{href}"{nf}>
   <div class="dhead"><div><div class="dname">{name}{bn}</div>
   <div class="dcount">{n} buses listed</div></div><span class="arr">›</span></div>
   <div class="dtimes">{chips}</div>
   {na}
-</a>""".format(href=g.esc(href), name=g.esc(grp["display"]), bn=bn_span,
+</a>""".format(href=g.esc(href), nf=nf, name=g.esc(grp["display"]), bn=bn_span,
                n=grp["count"], chips=chips, na=na)
 
 
@@ -1322,10 +1350,11 @@ def _mini_card(grp):
     bn = v2.bnplace(grp["display"])
     bn_span = ' <span class="mbn">{}</span>'.format(g.esc(bn)) if bn and bn != grp["display"] else ""
     href = grp["link"] if grp["link"] else "#cards"
-    return """<a class="mcard" href="{href}">
+    nf = ' rel="nofollow"' if grp.get("nofollow") and grp["link"] else ""
+    return """<a class="mcard" href="{href}"{nf}>
   <div class="mname">{name}{bn}</div>
   <div class="mmeta"><b>{n}</b> buses · from {first}</div>
-</a>""".format(href=g.esc(href), name=g.esc(grp["display"]), bn=bn_span,
+</a>""".format(href=g.esc(href), nf=nf, name=g.esc(grp["display"]), bn=bn_span,
                n=grp["count"], first=g.esc(first))
 
 

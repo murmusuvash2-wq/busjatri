@@ -233,7 +233,7 @@ def main():
     print(f"Unseen reg_no URLs: {len(candidates)} | already cached: {len(candidates) - len(todo)} | to fetch: {len(todo)}")
 
     def work(u):
-        time.sleep(0.35)
+        time.sleep(0.65 if workers == 1 else 0.35)
         try:
             h = fetch_curl(u, timeout=30)
             if not h or "<h1" not in h:
