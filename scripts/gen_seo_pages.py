@@ -1286,6 +1286,45 @@ def webpage_schema(title, description, canonical, is_route=True):
     })
 
 
+def bustrip_schema(origin, destination, buses, limit=5):
+    """Emit Schema.org BusTrip ItemList for top scheduled services on the route."""
+    trips = []
+    for b in buses:
+        dep = clean_text(b.get("departure_time"))
+        if not dep or parse_time(dep) is None:
+            continue
+        name = clean_text(b.get("bus_name")) or f"{origin} to {destination} Bus"
+        op = clean_text(b.get("operator"))
+        reg = clean_text(b.get("reg_no"))
+        trip = {
+            "@type": "BusTrip",
+            "name": name,
+            "departureBusStop": {"@type": "BusStation", "name": origin},
+            "arrivalBusStop": {"@type": "BusStation", "name": destination},
+            "departureTime": dep,
+        }
+        arr = clean_text(b.get("arrival_time"))
+        if arr and parse_time(arr) is not None and not b.get("is_estimated_arrival"):
+            trip["arrivalTime"] = arr
+        if op and op not in ("—", "-"):
+            trip["provider"] = {"@type": "Organization", "name": op}
+        if reg:
+            trip["identifier"] = reg
+        trips.append(trip)
+        if len(trips) >= limit:
+            break
+    if not trips:
+        return ""
+    return jsonld({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": idx, "item": t}
+            for idx, t in enumerate(trips, 1)
+        ],
+    })
+
+
 # ------------------------------------------------------------
 # ROUTE DATA
 # ------------------------------------------------------------
@@ -1962,7 +2001,8 @@ def generate_route_page(origin, destination, buses, robots=None):
     schema = (
         faq_schema([(q_en, a_en) for q_en, a_en, _, _ in faqs]) + "\n" +
         breadcrumb_schema([("Home", "/"), ("Bus Timetable", "/bus-time-table/"), (f"{d_origin} to {d_destination}", f"/bus-time-table/{_clean_url(filename)}")]) + "\n" +
-        webpage_schema(title, description, canonical, is_route=True)
+        webpage_schema(title, description, canonical, is_route=True) +
+        ("\n" + _bt_ld if (_bt_ld := bustrip_schema(d_origin, d_destination, sorted_buses)) else "")
     )
     return filename, shell(title, description, canonical, body, schema, robots=robots, og_img=route_og_img)
 

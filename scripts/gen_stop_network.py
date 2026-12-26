@@ -512,7 +512,7 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
     return s
 
 
-def index_page(entries):
+def index_page(entries, indexable_keys=None):
     letters = defaultdict(list)
     for stop, key in sorted(entries):
         letters[stop[0].upper()].append((stop, key))
@@ -523,14 +523,15 @@ def index_page(entries):
     sections = []
     for L in sorted(letters):
         chips = "".join(
-            f'<a class="rel-chip" href="{key}">{esc(stop)}</a>' for stop, key in letters[L]
+            f'<a class="rel-chip" href="{key}"' + ("" if (indexable_keys is None or key in indexable_keys) else ' rel="nofollow"') + f'>{esc(stop)}</a>'
+            for stop, key in letters[L]
         )
         sections.append(
             f'<section class="seo-section" id="{L}"><h3 class="section-title">{L}</h3>'
             f'<div class="chip-row">{chips}</div></section>'
         )
-    title = "All Bus Stops A–Z in West Bengal | BusJatri"
-    desc = f"Browse {len(entries):,} West Bengal bus stops (A–Z): passing SBSTC, WBTC, NBSTC & private buses, timings & routes on BusJatri."
+    title = "West Bengal Bus Stops A–Z — First & Last Timings | BusJatri"
+    desc = f"Check passing SBSTC, NBSTC, WBTC & private buses at {len(entries):,} West Bengal bus stops (A–Z) with first-last timings & routes on BusJatri."
     idx_schema = json.dumps({
         "@context": "https://schema.org",
         "@graph": [
@@ -633,7 +634,7 @@ def main():
             page = stop_page(stop, idx[key], route_pages, noindex_pages)
             (via_dir / f"{key}.html").write_text(page, encoding="utf-8")
             written += 1
-        (via_dir / "index.html").write_text(index_page(entries), encoding="utf-8")
+        (via_dir / "index.html").write_text(index_page(entries, indexable_via_keys), encoding="utf-8")
     print(f"stop hubs: {written} pages (indexable >={MIN_INDEXABLE_BUSES} timed buses: {len(indexable_via_keys)}, noindex: {written - len(indexable_via_keys)}, stale_removed: {stale_removed})")
 
     # --- linkify via-chips on route pages ---
