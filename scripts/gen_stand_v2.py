@@ -1392,7 +1392,9 @@ def generate_stand_page_v2(stand):
     first, last = stats["first"], stats["last"]
     count = len(buses)
 
-    title = "{} – Bus Time Table | বাস সময়সূচী | {}".format(disp, g.SITE_NAME)
+    _t_bi = "{} – Bus Time Table | বাস সময়সূচী | {}".format(disp, g.SITE_NAME)
+    _t_en = "{} – Bus Time Table | {}".format(disp, g.SITE_NAME)
+    title = _t_bi if len(_t_bi) <= 64 else _t_en
     if count == 0:
         description = "Bus services from {} — destinations, operators and timetable information on {}.".format(disp, g.SITE_NAME)
     else:

@@ -21,6 +21,7 @@ const STOP_ALIASES = {
   alisha: ['bardhaman', 'burdwan', 'alisha-bus-stand'],
   'burdwan-alisha': ['bardhaman', 'burdwan'],
   esplanade: ['kolkata'],
+  kolkata: ['esplanade', 'karunamoyee', 'dharmatala', 'howrah', 'barasat'],
   dharmatala: ['kolkata'],
   'dharmatala-kolkata': ['kolkata'],
   'kolkata-esplanade': ['kolkata'],

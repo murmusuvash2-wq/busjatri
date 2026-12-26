@@ -440,7 +440,10 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
         {"@type": "ListItem", "position": 3, "name": stop}
     ]})
 
-    title = f"Buses via {stop} · Timings at {stop} | BusJatri"
+    _t_long = f"Buses via {stop} — Timings & Routes | BusJatri"
+    _t_med = f"Buses via {stop} · Timings | BusJatri"
+    _t_short = f"Buses via {stop} | BusJatri"
+    title = _t_long if len(_t_long) <= 62 else (_t_med if len(_t_med) <= 62 else _t_short)
     _desc_long = f"All buses passing through {stop}: {n_buses} bus services across {len(routes)} routes with stop timings in West Bengal. Timetable on BusJatri."
     _desc_short = f"{n_buses} buses via {stop} across {len(routes)} routes with stop timings on BusJatri."
     desc = _desc_long if len(_desc_long) <= 155 else (_desc_short if len(_desc_short) <= 155 else (_desc_short[:154].rsplit(" ", 1)[0].rstrip(" ,;:-&") + "."))
@@ -528,6 +531,16 @@ def index_page(entries):
         )
     title = "All Bus Stops A–Z in West Bengal | BusJatri"
     desc = f"Browse {len(entries):,} West Bengal bus stops (A–Z): passing SBSTC, WBTC, NBSTC & private buses, timings & routes on BusJatri."
+    idx_schema = json.dumps({
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "CollectionPage", "name": title, "url": f"{BASE}/via/", "description": desc},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{BASE}/"},
+                {"@type": "ListItem", "position": 2, "name": "Stops A–Z", "item": f"{BASE}/via/"},
+            ]},
+        ],
+    }, ensure_ascii=False)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -549,6 +562,7 @@ def index_page(entries):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="stylesheet" href="../css/seo.bundle.css">
 {HEAD_DARK}{GA4}{POLISH_CSS}
+<script type="application/ld+json">{idx_schema}</script>
 </head>
 <body>
 {HEADER}
