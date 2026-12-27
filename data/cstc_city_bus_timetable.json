@@ -12994,7 +12994,15 @@
      "HUDCO/Ultadanga"
     ]
    }
-  ]
+  ],
+  "stops": [
+   "HUDCO/Ultadanga",
+   "Kankurgachi",
+   "Manicktala",
+   "Girish Park/C.R. Avn. Xing./M.G.Road Xing",
+   "Barrabazar"
+  ],
+  "stops_source": "wbtconline.in/wbtc-city-bus-routes (official WBTC)"
  },
  "5-N": {
   "route": "5-N",
@@ -13040,7 +13048,23 @@
      "Garia"
     ]
    }
-  ]
+  ],
+  "stops": [
+   "Garia",
+   "Ganguli Bagan",
+   "Baghajatin",
+   "Jadavpur",
+   "dhakuria",
+   "Golpark",
+   "D.Park",
+   "R.B.Ave",
+   "Hazra",
+   "Elgin",
+   "Exide",
+   "P.T.S",
+   "Nabanna"
+  ],
+  "stops_source": "wbtconline.in/wbtc-city-bus-routes (official WBTC)"
  },
  "6-N": {
   "route": "6-N",
@@ -13052,17 +13076,16 @@
     "arrivals": [],
     "stoppages": [
      "Garia",
-     "Ganguli Bagan",
-     "Baghajatin",
-     "Jadavpur",
-     "dhakuria",
-     "Golpark",
-     "D.Park",
+     "Naktala",
+     "Regentpark",
+     "Ranikhuti",
+     "Tolligunge Metro",
+     "Tollygunge Phari",
      "R.B.Ave",
      "Hazra",
      "Elgin",
      "Exide",
-     "P.T.S",
+     "PTS",
      "Nabanna"
     ]
    },
@@ -13072,21 +13095,35 @@
     "arrivals": [],
     "stoppages": [
      "Nabanna",
-     "P.T.S",
+     "PTS",
      "Exide",
      "Elgin",
      "Hazra",
      "R.B.Ave",
-     "D.Park",
-     "Golpark",
-     "dhakuria",
-     "Jadavpur",
-     "Baghajatin",
-     "Ganguli Bagan",
+     "Tollygunge Phari",
+     "Tolligunge Metro",
+     "Ranikhuti",
+     "Regentpark",
+     "Naktala",
      "Garia"
     ]
    }
-  ]
+  ],
+  "stops": [
+   "Garia",
+   "Naktala",
+   "Regentpark",
+   "Ranikhuti",
+   "Tolligunge Metro",
+   "Tollygunge Phari",
+   "R.B.Ave",
+   "Hazra",
+   "Elgin",
+   "Exide",
+   "PTS",
+   "Nabanna"
+  ],
+  "stops_source": "wbtconline.in/wbtc-city-bus-routes (official WBTC)"
  },
  "AC-40": {
   "route": "AC-40",
@@ -13296,7 +13333,7 @@
      "Kestopur/Baguihati",
      "Bangur/Dum Dum Park",
      "Lake Town Xing",
-     "HUDCO /Ultadanga",
+     "HUDCO/Ultadanga",
      "Kankurgachi",
      "Manicktala",
      "Girish Park/C.R. Avn. Xing",
@@ -13316,7 +13353,7 @@
      "Girish Park/C.R. Avn. Xing",
      "Manicktala",
      "Kankurgachi",
-     "HUDCO /Ultadanga",
+     "HUDCO/Ultadanga",
      "Lake Town Xing",
      "Bangur/Dum Dum Park",
      "Kestopur/Baguihati",
@@ -13332,7 +13369,30 @@
      "Hridaypur"
     ]
    }
-  ]
+  ],
+  "stops": [
+   "Hridaypur",
+   "Madhyamgram Chowrasta Xing",
+   "Doltala",
+   "New Barrackpur B.T. College",
+   "Michael Nagar",
+   "Bankra More",
+   "Birati More",
+   "Airport Gate No. 1",
+   "Kaikhali/Haldiram",
+   "Teghoria",
+   "Kestopur/Baguihati",
+   "Bangur/Dum Dum Park",
+   "Lake Town Xing",
+   "HUDCO/Ultadanga",
+   "Kankurgachi",
+   "Manicktala",
+   "Girish Park/C.R. Avn. Xing",
+   "M.G.Road Xing",
+   "Satyanarayan Park",
+   "Howrah Bridge (East)"
+  ],
+  "stops_source": "wbtconline.in/wbtc-city-bus-routes (official WBTC)"
  },
  "S-9C": {
   "route": "S-9C",
