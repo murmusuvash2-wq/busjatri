@@ -19,6 +19,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
       - name: Syntax check
         run: |
           python3 -c "import py_compile; py_compile.compile('scripts/build_city_route_pages.py', doraise=True)"
@@ -27,18 +37,13 @@ jobs:
       - name: Add researched CSTC route stoppages
         run: python3 scripts/add_cstc_stops.py
 
-      - name: Build Kolkata city route pages (CSTC + private, unified design)
-        run: python3 scripts/build_city_route_pages.py
+      - name: Full verified build (includes city pages + polish)
+        run: python3 scripts/build_all.py
 
-      - name: Patch hub (remove list + CSTC panel)
-        run: python3 scripts/patch_city_hub.py
-
-      - name: Keep GA4, cookie consent, clean URLs & asset hashes synced
+      - name: Patch hub (remove list + CSTC panel) & verify
         run: |
-          python3 scripts/add_ga4.py
-          python3 scripts/add_consent_banner.py --write
-          python3 scripts/fix_clean_urls.py
-          python3 scripts/bump_asset_versions.py
+          python3 scripts/patch_city_hub.py
+          python3 scripts/verify_release.py
 
       - name: Validate
         run: |
@@ -59,7 +64,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add bus-time-table kolkata-city-bus-timetable.html
+          git add data bus-time-table via guides css js sitemap*.xml kolkata-city-bus-timetable.html
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else

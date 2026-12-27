@@ -424,7 +424,7 @@ def faq_block(stop, n_buses, first, last, dests, night, n_routes=0, op_mix_en=""
     return visible, ld
 
 
-def stop_page(stop, e, route_pages, noindex_pages=None):
+def stop_page(stop, e, route_pages, noindex_pages=None, nearest_rail=None):
     rows = [r for r in e["rows"] if r[0] is not None] + [r for r in e["rows"] if r[0] is None]
     rows.sort(key=lambda r: (r[0] if r[0] is not None else 9999, str(r[3].get("bus_name") or "")))
     n_buses = len({id(r[3]) for r in e["rows"]})
@@ -619,7 +619,21 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
     bus_ic = svg_icon("bus", 13)
     clk_ic = svg_icon("clock", 13)
     pin_ic = svg_icon("map-pin", 13)
+    train_ic = svg_icon("train", 13)
     compass_ic = svg_icon("compass", 14)
+    rail_chip = ""
+    rail_note_en = ""
+    if nearest_rail and nearest_rail.get("name") and (nearest_rail.get("km") is None or nearest_rail.get("km", 99) <= 20):
+        rn = str(nearest_rail["name"]).title() if nearest_rail["name"].isupper() else str(nearest_rail["name"])
+        rc = f" ({nearest_rail['code']})" if nearest_rail.get("code") else ""
+        rkm = f" · ~{nearest_rail['km']} km" if nearest_rail.get("km") is not None else ""
+        rkm_bn = f" · ~{bn_num(nearest_rail['km'])} কিমি" if nearest_rail.get("km") is not None else ""
+        rail_chip = (
+            f'<span class="schip">{train_ic} '
+            f'<span class="label-en">Rail: {esc(rn)}{esc(rc)}{esc(rkm)}</span>'
+            f'<span class="label-bn">নিকটতম রেল: {esc(rn)}{rkm_bn}</span></span>'
+        )
+        rail_note_en = f" Nearest railway station is {rn}{rc}{rkm}."
     if first and last:
         first_last_chips = (
             f'<span class="schip hot">{clk_ic} <span class="label-en">First</span><span class="label-bn">প্রথম</span> {esc(first[1])}</span>'
@@ -635,7 +649,7 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
     bn_buses_cnt = bn_num(n_buses)
     overview_html = (
         f'<section class="seo-section">'
-        f'<div class="note"><span class="label-en"><strong>About {esc(stop)} bus stop:</strong> {esc(stop)} is served by {n_buses} listed bus services ({op_mix_en}) across {len(routes)} routes, {window_en}.{esc(dest_en)} Boarding times below show both outbound and return schedules where available.</span>'
+        f'<div class="note"><span class="label-en"><strong>About {esc(stop)} bus stop:</strong> {esc(stop)} is served by {n_buses} listed bus services ({op_mix_en}) across {len(routes)} routes, {window_en}.{esc(dest_en)}{esc(rail_note_en)} Boarding times below show both outbound and return schedules where available.</span>'
         f'<span class="label-bn"><strong>{esc(bn_stop)} বাস স্টপ তথ্য:</strong> এই স্টপেজে {bn_routes_cnt}টি রুটে মোট {bn_buses_cnt}টি বাস চলাচল করে। যাত্রার আগে বোর্ডের সময় ও রুটের দিক যাচাই করুন।</span></div>'
         f'</section>'
     )
@@ -694,6 +708,7 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
     <span class="schip">{bus_ic} <span class="label-en">{n_buses} buses</span><span class="label-bn">{bn_buses_cnt}টি বাস</span></span>
     {first_last_chips}
     <span class="schip">{pin_ic} <span class="label-en">{len(dests)} destinations</span><span class="label-bn">{bn_num(len(dests))}টি গন্তব্য</span></span>
+    {rail_chip}
   </div>
 </div>
 <section class="seo-section">
@@ -913,8 +928,13 @@ def main():
             if p.stem != "index" and p.stem not in active_stems:
                 p.unlink()
                 stale_removed += 1
+        rail_by_slug = {}
+        for sk, sv in (data.get("stops") or {}).items():
+            if isinstance(sv, dict) and sv.get("nearest_station"):
+                rail_by_slug.setdefault(slug(sk), sv["nearest_station"])
         for stop, key in entries:
-            page = stop_page(stop, idx[key], route_pages, noindex_pages)
+            nst = ((data.get("stops") or {}).get(stop) or {}).get("nearest_station") or rail_by_slug.get(key)
+            page = stop_page(stop, idx[key], route_pages, noindex_pages, nearest_rail=nst)
             (via_dir / f"{key}.html").write_text(page, encoding="utf-8")
             written += 1
         (via_dir / "index.html").write_text(index_page(entries, indexable_via_keys, hub_stats=hub_stats, total_buses=len(buses)), encoding="utf-8")

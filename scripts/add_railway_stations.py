@@ -194,7 +194,16 @@ def fetch_candidates(name, district):
     return candidates[:10]
 
 
+LOCAL_STATIONS = os.path.join("data", "wb_railways.json")
+
+
 def load_stations():
+    if os.path.isfile(LOCAL_STATIONS):
+        out = json.loads(open(LOCAL_STATIONS, encoding="utf-8").read())
+        return [
+            {"name": s.get("name"), "code": s.get("code"), "lat": s["lat"], "lon": s["lon"]}
+            for s in out if s.get("lat") is not None and s.get("lon") is not None
+        ]
     raw = json.loads(get(STATIONS_URL))
     out, rescued = [], 0
     for f in raw.get("features") or []:
@@ -462,7 +471,7 @@ def main():
             flush=True,
         )
 
-    cache_out = {}
+    cache_out = dict(existing)
     for n in sorted(assigned):
         info = assigned[n]
         cache_out[n] = {

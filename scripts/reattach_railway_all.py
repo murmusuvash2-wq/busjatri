@@ -28,6 +28,8 @@ def get_json(url):
         return json.loads(r.read().decode())
 
 def load_stations():
+    if os.path.isfile("data/wb_railways.json"):
+        return json.load(open("data/wb_railways.json", encoding="utf-8"))
     raw = get_json(STATIONS_URL)
     out = []
     for f in raw.get("features") or []:
