@@ -137,7 +137,9 @@ except Exception:
         from scripts.components.icons import svg_icon
     except Exception:
         def svg_icon(name, size=14, cls="bj-ic", style=""): return ""
+from components.header import header_html
 from components.footer import footer_html
+HEADER = header_html()
 FOOTER = footer_html("../")
 
 
@@ -326,7 +328,7 @@ def row_html(row, route_pages, noindex_pages=None):
     ac_attr = "1" if is_ac else "0"
     min_attr = f' data-min="{m}"' if m is not None else ""
     to_attr = f' data-to="{esc(slug(towards))}"' if towards else ""
-    clock_ic = svg_icon("clock", 14)
+    clock_ic = '<svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#bj-via-clk"/></svg>'
     stops_txt = (
         f'<span class="label-en">{n_stops} stops</span><span class="label-bn">{bn_num(n_stops)} স্টপ</span>'
         if n_stops else '<span class="label-en">Route details</span><span class="label-bn">রুট বিবরণ</span>'
@@ -645,13 +647,13 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
         {"@type": "ListItem", "position": 3, "name": stop}
     ]})
 
-    _t_long = f"Buses via {stop} — Timings & Routes | BusJatri"
-    _t_med = f"Buses via {stop} · Timings | BusJatri"
+    _t_long = f"Buses via {stop} — Bus Time & Routes | BusJatri"
+    _t_med = f"Buses via {stop} Bus Time | BusJatri"
     _t_short = f"Buses via {stop} | BusJatri"
-    title = _t_long if len(_t_long) <= 62 else (_t_med if len(_t_med) <= 62 else _t_short)
-    _desc_long = f"All buses passing through {stop}: {n_buses} bus services across {len(routes)} routes with stop timings in West Bengal. Timetable on BusJatri."
+    title = _t_long if len(_t_long) <= 58 else (_t_med if len(_t_med) <= 58 else _t_short)
+    _desc_long = f"Buses via {stop}: {n_buses} bus services across {len(routes)} routes with stop timings in West Bengal on BusJatri."
     _desc_short = f"{n_buses} buses via {stop} across {len(routes)} routes with stop timings on BusJatri."
-    desc = _desc_long if len(_desc_long) <= 155 else (_desc_short if len(_desc_short) <= 155 else (_desc_short[:154].rsplit(" ", 1)[0].rstrip(" ,;:-&") + "."))
+    desc = _desc_long if len(_desc_long) <= 148 else (_desc_short if len(_desc_short) <= 148 else (_desc_short[:147].rsplit(" ", 1)[0].rstrip(" ,;:-&") + "."))
     is_indexable = (n_buses >= MIN_INDEXABLE_BUSES and len(times) > 0)
     s = f"""<!DOCTYPE html>
 <html lang="en">
@@ -681,6 +683,7 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
 <script type="application/ld+json">{faq_ld}</script>
 </head>
 <body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="bj-via-clk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol></svg>
 {HEADER}
 <main class="container seo-main" style="padding-top:18px;padding-bottom:48px">
 <div class="crumbs"><a href="../"><span class="label-en">Home</span><span class="label-bn">হোম</span></a> › <a href="./"><span class="label-en">Stops</span><span class="label-bn">স্টপ</span></a> › <span><span class="label-en">Buses via {esc(stop)}</span><span class="label-bn">{esc(bn_stop)} বাস স্টপ</span></span></div>
@@ -693,12 +696,12 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
     <span class="schip">{pin_ic} <span class="label-en">{len(dests)} destinations</span><span class="label-bn">{bn_num(len(dests))}টি গন্তব্য</span></span>
   </div>
 </div>
-{overview_html}
 <section class="seo-section">
   <h2 class="section-title"><span class="label-en">Departures at {esc(stop)}</span><span class="label-bn">{esc(bn_stop)} স্টপ থেকে বাস ছাড়ার সময়</span></h2>
   {board}
   {more_note}
 </section>
+{overview_html}
 <section class="seo-section">
   <h2 class="section-title"><span class="label-en">Routes via {esc(stop)}</span><span class="label-bn">{esc(bn_stop)} হয়ে যাওয়া রুট</span></h2>
   <div class="chip-row hscroll">{''.join(chips)}</div>
@@ -710,6 +713,7 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
 {faq_visible}
 </main>
 {FOOTER}
+<script defer src="../js/lang.js"></script>
 <script defer src="../js/seo.bundle.js"></script>
 </body>
 </html>
@@ -856,6 +860,7 @@ function run(){{
 if(inp)inp.addEventListener("input",run);
 if(clr&&inp)clr.addEventListener("click",function(){{inp.value="";run();inp.focus();}});
 }})();</script>
+<script defer src="../js/lang.js"></script>
 <script defer src="../js/seo.bundle.js"></script>
 </body>
 </html>

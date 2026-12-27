@@ -1655,23 +1655,34 @@ def generate_route_page(origin, destination, buses, robots=None):
         _op_brand = "Volvo AC"
         _op_short = "Volvo AC"
 
-    _t_base = f"{d_origin} to {d_destination} Bus Time Table"
+    _t_base_full = f"{d_origin} to {d_destination} Bus Time Table"
+    _t_base_bt = f"{d_origin} to {d_destination} Bus Time"
     _t_first = f", {first}" if stats["first"] is not None else ""
     _t_cnt = f"{count} Buses{_t_first}" if count > 1 else "Timings & Fare"
-    if _op_brand and count > 1 and len(f"{_t_base} ({count} {_op_brand}) | {SITE_NAME}") <= 62:
-        title = f"{_t_base} ({count} {_op_brand}) | {SITE_NAME}"
-    elif _op_brand and len(f"{_t_base} — {_op_brand} | {SITE_NAME}") <= 62:
-        title = f"{_t_base} — {_op_brand} | {SITE_NAME}"
-    elif _op_short and len(f"{_t_base} ({_op_short}) | {SITE_NAME}") <= 62:
-        title = f"{_t_base} ({_op_short}) | {SITE_NAME}"
-    elif len(f"{_t_base} ({_t_cnt}) | {SITE_NAME}") <= 62:
-        title = f"{_t_base} ({_t_cnt}) | {SITE_NAME}"
-    elif count > 1 and len(f"{_t_base} ({count} Buses) | {SITE_NAME}") <= 62:
-        title = f"{_t_base} ({count} Buses) | {SITE_NAME}"
-    elif len(f"{_t_base} — Timings & Fare | {SITE_NAME}") <= 62:
-        title = f"{_t_base} — Timings & Fare | {SITE_NAME}"
-    else:
-        title = f"{_t_base} | {SITE_NAME}"
+    _title_cands = []
+    if _op_brand and count > 1:
+        _title_cands.append(f"{_t_base_full} ({count} {_op_brand}) | {SITE_NAME}")
+        _title_cands.append(f"{_t_base_bt} ({count} {_op_brand}) | {SITE_NAME}")
+    if _op_short and count > 1:
+        _title_cands.append(f"{_t_base_full} ({count} {_op_short}) | {SITE_NAME}")
+        _title_cands.append(f"{_t_base_bt} ({count} {_op_short}) | {SITE_NAME}")
+    _title_cands.append(f"{_t_base_full} ({_t_cnt}) | {SITE_NAME}")
+    _title_cands.append(f"{_t_base_bt} ({_t_cnt}) | {SITE_NAME}")
+    if _op_brand:
+        _title_cands.append(f"{_t_base_full} — {_op_brand} | {SITE_NAME}")
+        _title_cands.append(f"{_t_base_bt} — {_op_brand} | {SITE_NAME}")
+    if _op_short:
+        _title_cands.append(f"{_t_base_full} ({_op_short}) | {SITE_NAME}")
+        _title_cands.append(f"{_t_base_bt} ({_op_short}) | {SITE_NAME}")
+    if count > 1:
+        _title_cands.append(f"{_t_base_full} ({count} Buses) | {SITE_NAME}")
+        _title_cands.append(f"{_t_base_bt} ({count} Buses) | {SITE_NAME}")
+    _title_cands.extend([
+        f"{_t_base_full} — Timings & Fare | {SITE_NAME}",
+        f"{_t_base_full} | {SITE_NAME}",
+        f"{_t_base_bt} | {SITE_NAME}",
+    ])
+    title = next((c for c in _title_cands if len(c) <= 58), _title_cands[-1])
 
     _desc_op = f" ({op_tag})" if op_tag else (f" ({', '.join(ops[:2])})" if ops else "")
     _desc_dist = f", ~{dist_km} km (~{dur_text})" if (dist_km and dur_text and dur_text != "—") else (f", ~{dist_km} km" if dist_km else "")
@@ -1679,9 +1690,9 @@ def generate_route_page(origin, destination, buses, robots=None):
         head = " ".join(str(head or "").split())
         for tail in tails:
             cand = f"{head} {tail}".strip() if tail else head
-            if len(cand) <= 155:
+            if len(cand) <= 148:
                 return cand
-        return _trim_desc(head, 155)
+        return _trim_desc(head, 148)
     if stats["first"] is not None and stats["last"] is not None:
         if count == 1:
             description = _pick_desc(
@@ -1697,7 +1708,7 @@ def generate_route_page(origin, destination, buses, robots=None):
         _svc_w = "listed service" if count == 1 else "listed services"
         description = _trim_desc(
             f"{d_origin} to {d_destination} bus time table{_desc_op}: {count} {_svc_w}{_desc_dist} with stops & fare on {SITE_NAME}.",
-            155,
+            148,
         )
     canonical = f"{BASE}/bus-time-table/{_clean_url(filename)}"
     major_stops = stoppage_summary(buses)
@@ -1761,7 +1772,6 @@ def generate_route_page(origin, destination, buses, robots=None):
     hero = f"""<div class="crumbs"><a href="../"><span class="label-en">Home</span><span class="label-bn">হোম</span></a> › <a href="./"><span class="label-en">Bus Timetable</span><span class="label-bn">বাস সময়সূচী</span></a> › <span><span class="label-en">{esc(d_origin)} → {esc(d_destination)}</span><span class="label-bn">{esc(bn_orig)} → {esc(bn_dest)}</span></span></div>
 <div class="seo-hero">
   <h1><span class="label-en">{esc(d_origin)} <span class="arr">→</span> {esc(d_destination)}</span><span class="label-bn">{esc(bn_orig)} <span class="arr">→</span> {esc(bn_dest)}</span><span class="h1-sub"><span class="label-en">Bus Timetable, Timings &amp; Fare</span><span class="label-bn">বাসের সময়সূচি, ছাড়ার সময় ও ভাড়া</span></span></h1>
-  <p class="seo-voice-ans"><span class="label-en">{esc(_voice_en)}</span><span class="label-bn">{esc(_voice_bn)}</span></p>
   <div class="stat-chips">
     {schips_html}
   </div>
@@ -1806,7 +1816,7 @@ def generate_route_page(origin, destination, buses, robots=None):
             f'}});}})();</script>'
         )
     timetable = f"""<section class="seo-section">
-  <h2 class="section-title"><span class="label-en">Today's Departures</span><span class="label-bn">আজকের বাস সময়সূচী</span></h2>
+  <h2 class="section-title"><span class="label-en">Scheduled Departures</span><span class="label-bn">আজকের বাস সময়সূচী</span></h2>
   {''.join(_cards_html)}
   {_showmore_html}
 </section>"""
@@ -1884,7 +1894,7 @@ def generate_route_page(origin, destination, buses, robots=None):
     related_section = ""
     if related:
         links = "".join(
-            f'<a class="rel-chip" href="{slug(o)}-to-{slug(t)}"><span class="label-en">{esc(o)} → {esc(t)}</span><span class="label-bn">{esc(bn_place(o))} → {esc(bn_place(t))}</span></a>'
+            f'<a class="rel-chip" href="{slug(o)}-to-{slug(t)}"' + (' rel="nofollow"' if len(route_meta[(o, t)]) <= 1 else '') + f'><span class="label-en">{esc(o)} → {esc(t)}</span><span class="label-bn">{esc(bn_place(o))} → {esc(bn_place(t))}</span></a>'
             for o, t in related
         )
         related_section = f"""<section class="seo-section">
@@ -1897,19 +1907,13 @@ def generate_route_page(origin, destination, buses, robots=None):
         rev_count = len(route_meta[(destination, origin)])
         rev_bus_word = "bus" if rev_count == 1 else "buses"
         rev_file = f"{slug(destination)}-to-{slug(origin)}"
-        reverse_section = f"""<section class="seo-section rev-hero-card">
-  <div class="rev-card-inner">
-    <div class="rev-card-text">
-      <span class="rev-badge">{svg_icon("refresh", 12)} <span class="label-en">Return Journey</span><span class="label-bn">ফেরার বাস সময়সূচী</span></span>
-      <div class="rev-title"><span class="label-en">{esc(d_destination)} → {esc(d_origin)}</span><span class="label-bn">{esc(bn_dest)} → {esc(bn_orig)}</span></div>
-      <p class="rev-sub"><span class="label-en">{rev_count} return {rev_bus_word} listed with departure times &amp; stops</span><span class="label-bn">{bn_num(rev_count)}টি ফেরার বাসের সময়সূচী ও স্টপ তালিকা দেখুন</span></p>
-    </div>
-    <a class="rev-btn" href="{rev_file}">
-      <span class="label-en">View Return Timetable &rarr;</span>
-      <span class="label-bn">ফেরার সময়সূচী দেখুন &rarr;</span>
-    </a>
-  </div>
-</section>"""
+        reverse_section = (
+            f'<div class="bj-rev-strip">'
+            f'<span class="bj-rev-strip-l">{svg_icon("refresh", 13)} <span class="label-en">Return: {esc(d_destination)} → {esc(d_origin)} ({rev_count} {rev_bus_word})</span>'
+            f'<span class="label-bn">ফেরার বাস: {esc(bn_dest)} → {esc(bn_orig)} ({bn_num(rev_count)}টি)</span></span>'
+            f'<a class="bj-rev-strip-a" href="{rev_file}">'
+            f'<span class="label-en">Return Timetable &rarr;</span><span class="label-bn">সময়সূচী দেখুন &rarr;</span></a></div>'
+        )
 
     about_route_section = generate_about_route_html(
         d_origin, d_destination, sorted_buses, seq, fare_info=fare_info, dist_km=dist_km, dur_text=dur_text
@@ -1933,6 +1937,7 @@ def generate_route_page(origin, destination, buses, robots=None):
     <span><span class="label-en">Route Quick Summary</span><span class="label-bn">এক নজরে রুট তথ্য</span></span>
     <span><span class="label-en">{mix_en}</span><span class="label-bn">{mix_bn}</span></span>
   </div>
+  <p class="bj-voice-note"><span class="label-en">{esc(_voice_en)}</span><span class="label-bn">{esc(_voice_bn)}</span></p>
   <div class="bj-sum-grid">
     <div class="bj-sum-item"><div class="bj-sum-k"><span class="label-en">First – Last Bus</span><span class="label-bn">প্রথম ও শেষ বাস</span></div><div class="bj-sum-v"><span class="label-en">{esc(time_span_en)}</span><span class="label-bn">{time_span_bn}</span></div></div>
     <div class="bj-sum-item"><div class="bj-sum-k"><span class="label-en">Duration &amp; Distance</span><span class="label-bn">সময় ও দূরত্ব</span></div><div class="bj-sum-v"><span class="label-en">{esc(dist_dur_en)}</span><span class="label-bn">{dist_dur_bn}</span></div></div>
@@ -1940,6 +1945,42 @@ def generate_route_page(origin, destination, buses, robots=None):
     <div class="bj-sum-item"><div class="bj-sum-k"><span class="label-en">Key Via Stops</span><span class="label-bn">প্রধান স্টপেজ</span></div><div class="bj-sum-v"><span class="label-en">{esc(stands_en)}</span><span class="label-bn">{esc(stands_bn)}</span></div></div>
   </div>
 </section>"""
+
+    def _op_times(pred_fn):
+        sub = [b for b in sorted_buses if pred_fn(b)]
+        if len(sub) < 2:
+            return None
+        ts = [parse_time(b.get("departure_time")) for b in sub]
+        ts = [t for t in ts if t is not None]
+        if ts:
+            return len(sub), format_time(min(ts)), format_time(max(ts))
+        return len(sub), None, None
+
+    _sb_st = _op_times(lambda b: "sbstc" in ((b.get("source") or "") + " " + (b.get("bus_type") or "") + " " + (b.get("operator") or "")).lower())
+    _nb_st = _op_times(lambda b: "nbstc" in ((b.get("source") or "") + " " + (b.get("bus_type") or "") + " " + (b.get("operator") or "")).lower())
+    _wb_st = _op_times(lambda b: any(k in ((b.get("source") or "") + " " + (b.get("bus_type") or "") + " " + (b.get("operator") or "")).lower() for k in ("wbtc", "cstc")))
+    _mix_cards = []
+    for _lbl, _st, _bn_lbl in (("SBSTC Govt", _sb_st, "SBSTC সরকারি"), ("NBSTC Govt", _nb_st, "NBSTC সরকারি"), ("WBTC Govt", _wb_st, "WBTC সরকারি")):
+        if _st:
+            _n, _f0, _l0 = _st
+            _span_en = f" · {_f0} – {_l0}" if _f0 else ""
+            _span_bn = f" · {bn_time(_f0)} – {bn_time(_l0)}" if _f0 else ""
+            _mix_cards.append(
+                f'<div class="bj-op-mix-card"><strong><span class="label-en">{_lbl} ({_n})</span><span class="label-bn">{_bn_lbl} ({bn_num(_n)})</span></strong>'
+                f'<span><span class="label-en">{_n} scheduled buses{_span_en}</span><span class="label-bn">{bn_num(_n)}টি বাস{_span_bn}</span></span></div>'
+            )
+    if priv_n >= 2 and _mix_cards:
+        _mix_cards.append(
+            f'<div class="bj-op-mix-card"><strong><span class="label-en">Private Operators ({priv_n})</span><span class="label-bn">বেসরকারি বাস ({bn_num(priv_n)})</span></strong>'
+            f'<span><span class="label-en">{priv_n} private services on this corridor</span><span class="label-bn">এই রুটে {bn_num(priv_n)}টি বেসরকারি বাস</span></span></div>'
+        )
+    op_mix_section = (
+        f'<section class="bj-op-mix" aria-label="Operator Schedule Breakdown">'
+        f'<div class="bj-op-mix-h">{svg_icon("bus", 14)} <span class="label-en">Govt &amp; Private Bus Split ({esc(d_origin)} → {esc(d_destination)})</span>'
+        f'<span class="label-bn">সরকারি ও বেসরকারি বাসের বিভাজন</span></div>'
+        f'<div class="bj-op-mix-grid">{"".join(_mix_cards)}</div></section>'
+        if _mix_cards else ""
+    )
 
     _has_sbstc = any(
         "sbstc" in ((b.get("source") or "") + " " + (b.get("bus_type") or "") + " " + (b.get("operator") or "") + " " + (b.get("bus_name") or "")).lower()
@@ -1996,7 +2037,20 @@ def generate_route_page(origin, destination, buses, robots=None):
         dur_mins=duration or 0,
     )
 
-    body = hero + summary_card + book_bar + reverse_section + timetable + route_visual + route_section + major_section + related_section + stay_section + faq_section + about_route_section
+    ac_alt_note = ""
+    _so_l, _sd_l = slug(origin), slug(destination)
+    if _so_l.endswith("-a-c") or _sd_l.endswith("-a-c"):
+        _bo_l, _bd_l = re.sub(r"-a-c$", "", _so_l), re.sub(r"-a-c$", "", _sd_l)
+        if any(slug(o) == _bo_l and slug(d) == _bd_l for (o, d) in route_meta):
+            _base_href = f"{_bo_l}-to-{_bd_l}"
+            ac_alt_note = (
+                f'<div class="bj-rev-strip" style="border-style:dashed">'
+                f'<span class="bj-rev-strip-l"><span class="label-en">AC-tagged sub-route · see full all-bus corridor schedule:</span>'
+                f'<span class="label-bn">এই রুটের সব বাস (সরকারি ও এসি) একসাথে দেখুন:</span></span>'
+                f'<a class="bj-rev-strip-a" href="{_base_href}"><span class="label-en">All Buses Timetable &rarr;</span><span class="label-bn">সব বাসের সময়সূচী &rarr;</span></a></div>'
+            )
+
+    body = hero + book_bar + reverse_section + ac_alt_note + timetable + summary_card + op_mix_section + route_visual + route_section + major_section + related_section + stay_section + faq_section + about_route_section
 
     schema = (
         faq_schema([(q_en, a_en) for q_en, a_en, _, _ in faqs]) + "\n" +
@@ -2305,16 +2359,20 @@ def generate_via_page(origin, destination, via_stop, buses):
     first = format_time(min(dep_times)) if dep_times else '—'
     last = format_time(max(dep_times)) if dep_times else '—'
     ntot = len(buses)
-    _t_via_cnt = f'{origin} to {destination} via {via_stop} ({n} Buses) | {SITE_NAME}'
+    _t_via_bt = f'{origin} to {destination} via {via_stop} Bus Time ({n}) | {SITE_NAME}'
+    _t_via_bt_s = f'{origin} to {destination} via {via_stop} Bus Time | {SITE_NAME}'
+    _t_via_cnt = f'{origin} to {destination} via {via_stop} ({n}) | {SITE_NAME}'
     _t_via_base = f'{origin} to {destination} via {via_stop} | {SITE_NAME}'
-    _t_via_short = f'via {via_stop}: {origin} to {destination} | {SITE_NAME}'
-    if len(_t_via_cnt) <= 68:
-        title = _t_via_cnt
-    elif len(_t_via_base) <= 68:
-        title = _t_via_base
-    else:
-        title = _t_via_short
-    description = f'Buses via {via_stop} from {origin} to {destination}: {n} of {ntot} services pass through {via_stop} (first {first}, last {last}).'[:155]
+    _t_via_short = f'via {via_stop}: {origin} to {destination} Bus Time | {SITE_NAME}'
+    _t_via_min = f'via {via_stop}: {origin} to {destination} | {SITE_NAME}'
+    title = next(
+        (c for c in (_t_via_bt, _t_via_bt_s, _t_via_cnt, _t_via_base, _t_via_short) if len(c) <= 58),
+        _t_via_short if len(_t_via_short) <= 64 else _t_via_min,
+    )
+    _vd1 = f'{origin} to {destination} via {via_stop} bus time: {n} of {ntot} buses stop at {via_stop} (first {first}, last {last}). Stops & timings on {SITE_NAME}.'
+    _vd2 = f'{origin} to {destination} via {via_stop} bus time: {n} buses (first {first}, last {last}). Stops & timings on {SITE_NAME}.'
+    _vd3 = f'{n} buses from {origin} to {destination} via {via_stop} (first {first}, last {last}). Bus timings on {SITE_NAME}.'
+    description = next((d for d in (_vd1, _vd2, _vd3) if len(d) <= 148), _vd3[:148].rsplit(' ', 1)[0].rstrip(' ,;:-') + '.')
     canonical = f'{BASE}/bus-time-table/{_clean_url(filename)}'
     trows = ''
     for r in rows:
@@ -2385,10 +2443,18 @@ written = []
 
 
 # Route pages
+def _is_ac_suffix_dup(origin, destination):
+    so, sd = slug(origin), slug(destination)
+    if not (so.endswith("-a-c") or sd.endswith("-a-c")):
+        return False
+    bo, bd = re.sub(r"-a-c$", "", so), re.sub(r"-a-c$", "", sd)
+    return any(slug(o) == bo and slug(d) == bd for (o, d) in route_meta)
+
+
 for (origin, destination), buses in sorted(route_meta.items()):
-    # Protect Google crawl budget: mark thin 0-1 bus route pages noindex,follow
+    # Protect Google crawl budget: mark thin 0-1 bus route pages (and redundant *-a-c suffix variants) noindex,follow
     # and omit them from sitemap.xml while keeping internal links intact.
-    thin = len(buses) <= 1
+    thin = len(buses) <= 1 or _is_ac_suffix_dup(origin, destination)
     filename, content = generate_route_page(
         origin,
         destination,
@@ -2965,7 +3031,7 @@ _index_body = f"""{_btt_css}
     <a class="qchip" href="durgapur-to-kolkata">Durgapur → Kolkata</a>
     <a class="qchip" href="kolkata-to-asansol">Kolkata → Asansol</a>
     <a class="qchip" href="kolkata-to-digha">Kolkata → Digha</a>
-    <a class="qchip" href="digha-to-kolkata-a-c">Digha → Kolkata AC</a>
+    <a class="qchip" href="digha-to-kolkata">Digha → Kolkata</a>
     <a class="qchip" href="asansol-to-karunamoyee">Asansol → Karunamoyee</a>
     <a class="qchip" href="bankura-to-kolkata">Bankura → Kolkata</a>
     <a class="qchip" href="burdwan-to-kolkata">Burdwan → Kolkata</a>
