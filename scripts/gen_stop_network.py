@@ -177,7 +177,7 @@ def badge_for(bus):
         return '<span class="badge badge-govt">Govt</span>'
     if "ac" in bt and "non" not in bt:
         return '<span class="badge badge-ac">AC</span>'
-    return '<span class="badge badge-priv">Private</span>'
+    return '<span class="badge badge-priv">Pvt</span>'
 
 
 def fmt_min(m):

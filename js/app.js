@@ -257,7 +257,7 @@ function busTypeBadge(t) {
     return '<span class="badge badge-govt">Govt</span>';
   if (g.includes('ac') && !g.includes('non'))
     return '<span class="badge badge-ac">AC</span>';
-  return '<span class="badge badge-private">Private</span>';
+  return '<span class="badge badge-private">Pvt</span>';
 }
 
 function timeOrDash(t) {

@@ -596,7 +596,7 @@ if (g.includes('gov') || g.includes('sbstc') || g.includes('nbstc') || g.include
 return '<span class="badge badge-govt">Govt</span>';
 if (g.includes('ac') && !g.includes('non'))
 return '<span class="badge badge-ac">AC</span>';
-return '<span class="badge badge-private">Private</span>';
+return '<span class="badge badge-private">Pvt</span>';
 }
 function timeOrDash(t) {
 return t ? `<span class="stop-time">${esc(t)}</span>` : `<span class="no-time">—</span>`;

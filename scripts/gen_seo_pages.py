@@ -1483,7 +1483,7 @@ def bus_card(bus, dist_km=None):
     elif "ac" in bt_raw and "non" not in bt_raw:
         badge = '<span class="badge badge-ac">AC</span>'
     else:
-        badge = '<span class="badge badge-priv"><span class="label-en">Private</span><span class="label-bn">বেসরকারি</span></span>'
+        badge = '<span class="badge badge-priv"><span class="label-en">Pvt</span><span class="label-bn">বেসরকারি</span></span>'
     op_line = esc(name)
     if operator:
         nl, ol = name.lower().strip(), operator.lower().strip()
@@ -1516,6 +1516,7 @@ def bus_card(bus, dist_km=None):
         _orig_clean = re.sub(r"\s*\(([^)]+)\)", r" \1", str(bus["_orig_origin"])).strip()
         _bn_orig_clean = re.sub(r"\s*\(([^)]+)\)", r" \1", str(bn_place(bus["_orig_origin"]))).strip()
         meta_bits.append(f'<span class="bj-thru-tag"><span class="label-en">Via · from {esc(_orig_clean)}</span><span class="label-bn">ভায়া · {esc(_bn_orig_clean)} থেকে</span></span>')
+    meta_bits.append(badge)
     link = ""
     row_attr = ""
     if bid:
@@ -1527,7 +1528,7 @@ def bus_card(bus, dist_km=None):
     <div class="op" data-lang-static="en">{op_line}</div>
     <div class="mrow">{' · '.join(meta_bits)}</div>
   </div>
-  <div class="bright">{badge}{link}</div>
+  <div class="bright">{link}</div>
 </div>"""
 
 
@@ -1932,20 +1933,6 @@ def generate_route_page(origin, destination, buses, robots=None):
     dist_dur_bn = f"~{bn_duration(dur_text)}" + (f" · ~{bn_num(dist_km)} কিমি" if dist_km else "")
     stands_en = ", ".join(major_stops[:4]) if major_stops else f"{d_origin} – {d_destination}"
     stands_bn = ", ".join(bn_place(s) for s in major_stops[:4]) if major_stops else f"{bn_orig} – {bn_dest}"
-    summary_card = f"""<section class="bj-summary-card" aria-label="Route Quick Summary">
-  <div class="bj-sum-head">
-    <span><span class="label-en">Route Quick Summary</span><span class="label-bn">এক নজরে রুট তথ্য</span></span>
-    <span><span class="label-en">{mix_en}</span><span class="label-bn">{mix_bn}</span></span>
-  </div>
-  <p class="bj-voice-note"><span class="label-en">{esc(_voice_en)}</span><span class="label-bn">{esc(_voice_bn)}</span></p>
-  <div class="bj-sum-grid">
-    <div class="bj-sum-item"><div class="bj-sum-k"><span class="label-en">First – Last Bus</span><span class="label-bn">প্রথম ও শেষ বাস</span></div><div class="bj-sum-v"><span class="label-en">{esc(time_span_en)}</span><span class="label-bn">{time_span_bn}</span></div></div>
-    <div class="bj-sum-item"><div class="bj-sum-k"><span class="label-en">Duration &amp; Distance</span><span class="label-bn">সময় ও দূরত্ব</span></div><div class="bj-sum-v"><span class="label-en">{esc(dist_dur_en)}</span><span class="label-bn">{dist_dur_bn}</span></div></div>
-    <div class="bj-sum-item"><div class="bj-sum-k"><span class="label-en">Est. Bus Fare</span><span class="label-bn">আনুমানিক ভাড়া</span></div><div class="bj-sum-v"><span class="label-en">{esc(fare_en)}</span><span class="label-bn">{fare_bn}</span></div></div>
-    <div class="bj-sum-item"><div class="bj-sum-k"><span class="label-en">Key Via Stops</span><span class="label-bn">প্রধান স্টপেজ</span></div><div class="bj-sum-v"><span class="label-en">{esc(stands_en)}</span><span class="label-bn">{esc(stands_bn)}</span></div></div>
-  </div>
-</section>"""
-
     def _op_times(pred_fn):
         sub = [b for b in sorted_buses if pred_fn(b)]
         if len(sub) < 2:
@@ -1959,28 +1946,35 @@ def generate_route_page(origin, destination, buses, robots=None):
     _sb_st = _op_times(lambda b: "sbstc" in ((b.get("source") or "") + " " + (b.get("bus_type") or "") + " " + (b.get("operator") or "")).lower())
     _nb_st = _op_times(lambda b: "nbstc" in ((b.get("source") or "") + " " + (b.get("bus_type") or "") + " " + (b.get("operator") or "")).lower())
     _wb_st = _op_times(lambda b: any(k in ((b.get("source") or "") + " " + (b.get("bus_type") or "") + " " + (b.get("operator") or "")).lower() for k in ("wbtc", "cstc")))
-    _mix_cards = []
-    for _lbl, _st, _bn_lbl in (("SBSTC Govt", _sb_st, "SBSTC সরকারি"), ("NBSTC Govt", _nb_st, "NBSTC সরকারি"), ("WBTC Govt", _wb_st, "WBTC সরকারি")):
+    _mix_pills = []
+    for _lbl, _st, _bn_lbl in (("SBSTC", _sb_st, "SBSTC"), ("NBSTC", _nb_st, "NBSTC"), ("WBTC", _wb_st, "WBTC")):
         if _st:
             _n, _f0, _l0 = _st
-            _span_en = f" · {_f0} – {_l0}" if _f0 else ""
-            _span_bn = f" · {bn_time(_f0)} – {bn_time(_l0)}" if _f0 else ""
-            _mix_cards.append(
-                f'<div class="bj-op-mix-card"><strong><span class="label-en">{_lbl} ({_n})</span><span class="label-bn">{_bn_lbl} ({bn_num(_n)})</span></strong>'
-                f'<span><span class="label-en">{_n} scheduled buses{_span_en}</span><span class="label-bn">{bn_num(_n)}টি বাস{_span_bn}</span></span></div>'
+            _span_en = f" · {_f0}–{_l0}" if _f0 else ""
+            _span_bn = f" · {bn_time(_f0)}–{bn_time(_l0)}" if _f0 else ""
+            _mix_pills.append(
+                f'<span class="bj-op-pill"><b>{_lbl} ({_n})</b> <span class="label-en">{_span_en}</span><span class="label-bn">{_span_bn}</span></span>'
             )
-    if priv_n >= 2 and _mix_cards:
-        _mix_cards.append(
-            f'<div class="bj-op-mix-card"><strong><span class="label-en">Private Operators ({priv_n})</span><span class="label-bn">বেসরকারি বাস ({bn_num(priv_n)})</span></strong>'
-            f'<span><span class="label-en">{priv_n} private services on this corridor</span><span class="label-bn">এই রুটে {bn_num(priv_n)}টি বেসরকারি বাস</span></span></div>'
+    if priv_n >= 2 and _mix_pills:
+        _mix_pills.append(
+            f'<span class="bj-op-pill"><span class="label-en"><b>Pvt ({priv_n})</b></span><span class="label-bn"><b>বেসরকারি ({bn_num(priv_n)})</b></span></span>'
         )
-    op_mix_section = (
-        f'<section class="bj-op-mix" aria-label="Operator Schedule Breakdown">'
-        f'<div class="bj-op-mix-h">{svg_icon("bus", 14)} <span class="label-en">Govt &amp; Private Bus Split ({esc(d_origin)} → {esc(d_destination)})</span>'
-        f'<span class="label-bn">সরকারি ও বেসরকারি বাসের বিভাজন</span></div>'
-        f'<div class="bj-op-mix-grid">{"".join(_mix_cards)}</div></section>'
-        if _mix_cards else ""
-    )
+    _mix_strip = f'<div class="bj-sum-split">{"".join(_mix_pills)}</div>' if _mix_pills else ""
+
+    summary_card = f"""<section class="bj-summary-card" aria-label="Route Quick Summary">
+  <div class="bj-sum-head">
+    <span><span class="label-en">Route Quick Summary</span><span class="label-bn">এক নজরে রুট তথ্য</span></span>
+    <span><span class="label-en">{mix_en}</span><span class="label-bn">{mix_bn}</span></span>
+  </div>
+  <p class="bj-voice-note"><span class="label-en">{esc(_voice_en)}</span><span class="label-bn">{esc(_voice_bn)}</span></p>
+  <div class="bj-sum-grid">
+    <div class="bj-sum-item"><div class="bj-sum-k"><span class="label-en">First – Last Bus</span><span class="label-bn">প্রথম ও শেষ বাস</span></div><div class="bj-sum-v"><span class="label-en">{esc(time_span_en)}</span><span class="label-bn">{time_span_bn}</span></div></div>
+    <div class="bj-sum-item"><div class="bj-sum-k"><span class="label-en">Duration &amp; Distance</span><span class="label-bn">সময় ও দূরত্ব</span></div><div class="bj-sum-v"><span class="label-en">{esc(dist_dur_en)}</span><span class="label-bn">{dist_dur_bn}</span></div></div>
+    <div class="bj-sum-item"><div class="bj-sum-k"><span class="label-en">Est. Bus Fare</span><span class="label-bn">আনুমানিক ভাড়া</span></div><div class="bj-sum-v"><span class="label-en">{esc(fare_en)}</span><span class="label-bn">{fare_bn}</span></div></div>
+    <div class="bj-sum-item"><div class="bj-sum-k"><span class="label-en">Key Via Stops</span><span class="label-bn">প্রধান স্টপেজ</span></div><div class="bj-sum-v"><span class="label-en">{esc(stands_en)}</span><span class="label-bn">{esc(stands_bn)}</span></div></div>
+  </div>
+  {_mix_strip}
+</section>"""
 
     _has_sbstc = any(
         "sbstc" in ((b.get("source") or "") + " " + (b.get("bus_type") or "") + " " + (b.get("operator") or "") + " " + (b.get("bus_name") or "")).lower()
@@ -2050,7 +2044,7 @@ def generate_route_page(origin, destination, buses, robots=None):
                 f'<a class="bj-rev-strip-a" href="{_base_href}"><span class="label-en">All Buses Timetable &rarr;</span><span class="label-bn">সব বাসের সময়সূচী &rarr;</span></a></div>'
             )
 
-    body = hero + book_bar + reverse_section + ac_alt_note + timetable + summary_card + op_mix_section + route_visual + route_section + major_section + related_section + stay_section + faq_section + about_route_section
+    body = hero + book_bar + reverse_section + ac_alt_note + timetable + summary_card + route_visual + route_section + major_section + related_section + stay_section + faq_section + about_route_section
 
     schema = (
         faq_schema([(q_en, a_en) for q_en, a_en, _, _ in faqs]) + "\n" +

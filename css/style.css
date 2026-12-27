@@ -322,8 +322,8 @@ body.lang-bn .tagline.bn { font-family: var(--font-body); }
 .see-more-btn:hover { border-color: var(--amber); color: var(--amber-ink); }
 
 .badge {
-  display: inline-flex; align-items: center; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 6px;
-  text-transform: uppercase; letter-spacing: .04em;
+  display: inline-flex; align-items: center; font-size: 9.5px; font-weight: 700; padding: 1.5px 6px; border-radius: 5px;
+  text-transform: uppercase; letter-spacing: .04em; white-space: nowrap;
 }
 .badge-govt { background: var(--govt-soft); color: var(--govt); }
 .badge-private { background: var(--maroon-soft); color: var(--maroon); }

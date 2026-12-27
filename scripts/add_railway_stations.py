@@ -194,6 +194,16 @@ def fetch_candidates(name, district):
     return candidates[:10]
 
 
+STATION_JUNK_RE = re.compile(
+    r"\b(yard|cabin|sdg|siding|plant|exchange|goods|shed|loco|depot|workshop|colliery|block\s*hut|b/h|panel|relay|c/hut)\b",
+    re.I,
+)
+
+
+def is_passenger_station(name):
+    return bool(name) and not STATION_JUNK_RE.search(str(name))
+
+
 LOCAL_STATIONS = os.path.join("data", "wb_railways.json")
 
 
@@ -202,7 +212,8 @@ def load_stations():
         out = json.loads(open(LOCAL_STATIONS, encoding="utf-8").read())
         return [
             {"name": s.get("name"), "code": s.get("code"), "lat": s["lat"], "lon": s["lon"]}
-            for s in out if s.get("lat") is not None and s.get("lon") is not None
+            for s in out
+            if s.get("lat") is not None and s.get("lon") is not None and is_passenger_station(s.get("name"))
         ]
     raw = json.loads(get(STATIONS_URL))
     out, rescued = [], 0
@@ -212,9 +223,12 @@ def load_stations():
         if not c or len(c) < 2:
             continue
         lat, lon = c[1], c[0]
+        sname = p.get("name")
+        if not is_passenger_station(sname):
+            continue
         if p.get("state") in STATES or in_wb(lat, lon):
             out.append(
-                {"name": p.get("name"), "code": p.get("code"), "lat": lat, "lon": lon}
+                {"name": sname, "code": p.get("code"), "lat": lat, "lon": lon}
             )
             if p.get("state") is None:
                 rescued += 1
@@ -295,27 +309,48 @@ def load_existing_cache(path):
 
 
 def pick_railway(coord, stations, stop_name):
-    """Prefer station with matching name (even if coords are off), else nearest."""
+    """Prefer passenger station matching town/hub name (or Junction), else nearest."""
     best, bd = None, 1e9
     exact, ed = None, 1e9
-    nstop = norm(stop_name)
+    stop_base = re.sub(r"\(.*?\)|\b(station|bus stand|more|st\.?)\b", " ", str(stop_name or ""), flags=re.I)
+    nstop_full = norm(stop_name)
+    nstop = norm(stop_base)
+    if not nstop:
+        nstop = nstop_full
+    # Major multi-halt hubs: City Center / Bus Stand -> main Junction
+    hub_pref = None
+    if nstop.startswith("durgapur"):
+        hub_pref = "durgapur"
+    elif nstop.startswith("asansol"):
+        hub_pref = "asansol"
+    elif nstop.startswith("howrah"):
+        hub_pref = "howrah"
+
     for st in stations:
         d = haversine(coord, (st["lat"], st["lon"]))
         if d < bd:
             bd, best = d, st
-        nst = norm(st["name"])
-        if nst == nstop and d < ed:
-            ed, exact = d, st
+        sname = st.get("name") or ""
+        nst_full = norm(sname)
+        nst_base = norm(re.sub(r"\b(jn|junction)\b", "", sname, flags=re.I))
+        is_jn = "jn" in sname.lower() or "junction" in sname.lower()
+        eff_d = d - (1.2 if is_jn else 0.0)
+        if (nstop and (nst_base == nstop or nst_full == nstop_full)) and d <= 18:
+            if eff_d < ed:
+                ed, exact = eff_d, (st, d)
+        elif hub_pref and nst_base == hub_pref and d <= 8:
+            if eff_d < ed:
+                ed, exact = eff_d, (st, d)
         elif (
             exact is None
             and len(nstop) >= 5
-            and (nstop in nst or nst in nstop)
-            and d < 25
-            and d < ed
+            and (nstop in nst_base or nst_base in nstop)
+            and d < 18
+            and eff_d < ed
         ):
-            ed, exact = d, st
-    if exact is not None and ed <= 50:
-        return exact, ed, True
+            ed, exact = eff_d, (st, d)
+    if exact is not None:
+        return exact[0], exact[1], True
     return best, bd, False
 
 
@@ -428,6 +463,15 @@ def main():
 
             if name in existing:
                 ex = existing[name]
+                if skip_net:
+                    assigned[name] = {
+                        "lat": ex["lat"],
+                        "lon": ex["lon"],
+                        "confidence": ex.get("confidence") or confidence_label(ex.get("score", 50)),
+                        "score": round(ex.get("score", 50), 1),
+                        "source": ex.get("source", "preserved"),
+                    }
+                    continue
                 ex_score = ex.get("score", 50)
                 if nb_coords:
                     dmin = min(

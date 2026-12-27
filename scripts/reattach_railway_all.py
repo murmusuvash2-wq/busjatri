@@ -27,9 +27,16 @@ def get_json(url):
     with urllib.request.urlopen(req, timeout=40) as r:
         return json.loads(r.read().decode())
 
+STATION_JUNK_RE = re.compile(
+    r"\b(yard|cabin|sdg|siding|plant|exchange|goods|shed|loco|depot|workshop|colliery|block\s*hut|b/h|panel|relay|c/hut)\b",
+    re.I,
+)
+
+
 def load_stations():
     if os.path.isfile("data/wb_railways.json"):
-        return json.load(open("data/wb_railways.json", encoding="utf-8"))
+        raw_list = json.load(open("data/wb_railways.json", encoding="utf-8"))
+        return [s for s in raw_list if s.get("name") and not STATION_JUNK_RE.search(s["name"])]
     raw = get_json(STATIONS_URL)
     out = []
     for f in raw.get("features") or []:
@@ -37,8 +44,10 @@ def load_stations():
         c = g.get("coordinates") if g else None
         if not c or len(c) < 2: continue
         lat, lon = c[1], c[0]
+        sname = p.get("name") or ""
+        if not sname or STATION_JUNK_RE.search(sname): continue
         if p.get("state") in STATES or (WB_LAT[0] <= lat <= WB_LAT[1] and WB_LON[0] <= lon <= WB_LON[1]):
-            out.append({"name": p.get("name") or "", "code": p.get("code") or "", "lat": lat, "lon": lon})
+            out.append({"name": sname, "code": p.get("code") or "", "lat": lat, "lon": lon})
     return out
 
 def load_coords(path):
@@ -56,18 +65,28 @@ def load_coords(path):
 def pick_railway(coord, stations, stop_name):
     best, bd = None, 1e9
     exact, ed = None, 1e9
-    nstop = norm(stop_name)
+    stop_base = re.sub(r"\(.*?\)|\b(station|bus stand|more|st\.?)\b", " ", str(stop_name or ""), flags=re.I)
+    nstop_full = norm(stop_name)
+    nstop = norm(stop_base) or nstop_full
+    hub_pref = "durgapur" if nstop.startswith("durgapur") else ("asansol" if nstop.startswith("asansol") else ("howrah" if nstop.startswith("howrah") else None))
     for st in stations:
         d = haversine(coord, (st["lat"], st["lon"]))
         if d < bd:
             bd, best = d, st
-        nst = norm(st["name"])
-        if nst == nstop and d < ed:
-            ed, exact = d, st
-        elif exact is None and len(nstop) >= 5 and (nstop in nst or nst in nstop) and d < 50 and d < ed:
-            ed, exact = d, st
-    if exact is not None and ed <= 50:
-        return exact, ed
+        sname = st.get("name") or ""
+        nst_full = norm(sname)
+        nst_base = norm(re.sub(r"\b(jn|junction)\b", "", sname, flags=re.I))
+        eff_d = d - (1.2 if ("jn" in sname.lower() or "junction" in sname.lower()) else 0.0)
+        if (nstop and (nst_base == nstop or nst_full == nstop_full)) and d <= 18:
+            if eff_d < ed:
+                ed, exact = eff_d, (st, d)
+        elif hub_pref and nst_base == hub_pref and d <= 8:
+            if eff_d < ed:
+                ed, exact = eff_d, (st, d)
+        elif exact is None and len(nstop) >= 5 and (nstop in nst_base or nst_base in nstop) and d < 18 and eff_d < ed:
+            ed, exact = eff_d, (st, d)
+    if exact is not None:
+        return exact[0], exact[1]
     return best, bd
 
 def main():

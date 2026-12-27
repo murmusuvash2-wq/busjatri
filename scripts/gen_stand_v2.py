@@ -25,6 +25,7 @@ Usage (run from repo root):
   python3 scripts/gen_stand_v2.py --all
 """
 
+import json
 import os
 import re
 import sys
@@ -38,6 +39,24 @@ from content.route_content import _pick_guide_link
 g = v2.g
 L = v2.L
 bn_num = v2.bn_num
+
+_STAND_RAIL = {}
+_STAND_RAIL_SLUG = {}
+try:
+    _bd = json.loads(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "busjatri_data.json"), encoding="utf-8").read())
+    for _sk, _sv in (_bd.get("stops") or {}).items():
+        if isinstance(_sv, dict) and _sv.get("nearest_station"):
+            _STAND_RAIL[_sk] = _sv["nearest_station"]
+            _STAND_RAIL_SLUG.setdefault(g.slug(_sk), _sv["nearest_station"])
+except Exception:
+    pass
+
+
+def _rail_for_stand(stand, disp):
+    for k in (disp, stand):
+        if k in _STAND_RAIL:
+            return _STAND_RAIL[k]
+    return _STAND_RAIL_SLUG.get(g.slug(disp)) or _STAND_RAIL_SLUG.get(g.slug(stand))
 
 
 # ------------------------------------------------------------
@@ -1437,13 +1456,23 @@ def generate_stand_page_v2(stand):
     canonical = "{}/bus-time-table/{}".format(g.BASE, _urlname)
 
     # ---- hero chips (bilingual) ----
+    _nst = _rail_for_stand(stand, disp)
+    _rail_chip = ""
+    if _nst and _nst.get("name") and (_nst.get("km") is None or _nst.get("km", 99) <= 20):
+        _rn = str(_nst["name"]).title() if _nst["name"].isupper() else str(_nst["name"])
+        _rc = " ({})".format(_nst["code"]) if _nst.get("code") else ""
+        _rkm = " · ~{} km".format(_nst["km"]) if _nst.get("km") is not None else ""
+        _rkm_bn = " · ~{} কিমি".format(bn_num(_nst["km"])) if _nst.get("km") is not None else ""
+        _rail_chip = '<span class="schip">' + svg_icon("train", 13) + ' ' + L("Rail: {}{}{}".format(g.esc(_rn), g.esc(_rc), g.esc(_rkm)), "নিকটতম রেল: {}{}".format(g.esc(_rn), _rkm_bn)) + "</span>"
+
     if count == 0:
-        chips = '<span class="schip">' + svg_icon("bus", 13) + ' ' + L("No buses listed yet", "এখনও কোনো বাস তালিকাভুক্ত নেই") + "</span>"
+        chips = '<span class="schip">' + svg_icon("bus", 13) + ' ' + L("No buses listed yet", "এখনও কোনো বাস তালিকাভুক্ত নেই") + "</span>" + _rail_chip
     else:
         chips = ('<span class="schip">' + svg_icon("bus", 13) + ' ' + L("{} buses listed".format(count), "{}টি বাস তালিকাভুক্ত".format(bn_num(count))) + "</span>"
                  + '<span class="schip">' + svg_icon("map-pin", 13) + ' ' + L("{} destinations".format(len(dest_groups)), "{}টি গন্তব্য".format(bn_num(len(dest_groups)))) + "</span>"
                  + ('<span class="schip hot">' + svg_icon("clock", 13) + ' ' + L("First", "প্রথম") + " {}</span>".format(g.esc(g.format_time(first))) if first is not None else "")
-                 + ('<span class="schip hot">' + svg_icon("clock", 13) + ' ' + L("Last", "শেষ") + " {}</span>".format(g.esc(g.format_time(last))) if last is not None else ""))
+                 + ('<span class="schip hot">' + svg_icon("clock", 13) + ' ' + L("Last", "শেষ") + " {}</span>".format(g.esc(g.format_time(last))) if last is not None else "")
+                 + _rail_chip)
 
     # ---- popular routes (top 12) + all destinations (rest, A-Z) ----
     popular = dest_groups[:12]

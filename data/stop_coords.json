@@ -987,11 +987,11 @@
     "source": "legacy"
   },
   "Durgapur (City Center)": {
-    "lat": 23.495046,
-    "lon": 87.297902,
+    "lat": 23.538776,
+    "lon": 87.293811,
     "confidence": "high",
-    "score": 135,
-    "source": "rail-soft"
+    "score": 95,
+    "source": "dgr-city-centre"
   },
   "Durgapur (Muchipara)": {
     "lat": 23.495046,
@@ -1004,8 +1004,8 @@
     "lat": 23.495046,
     "lon": 87.297902,
     "confidence": "high",
-    "score": 155,
-    "source": "nominatim+rail-soft"
+    "score": 95,
+    "source": "rail-hub"
   },
   "Durlavpur": {
     "lat": 23.474064,
@@ -6770,11 +6770,11 @@
     "source": "variant-alias"
   },
   "Durgapur Station": {
-    "lat": 23.5204,
-    "lon": 87.3119,
+    "lat": 23.495046,
+    "lon": 87.297902,
     "confidence": "high",
-    "score": 110,
-    "source": "variant-alias"
+    "score": 95,
+    "source": "rail-hub"
   },
   "Mecheda Station": {
     "lat": 22.414105,
@@ -7995,11 +7995,11 @@
     "source": "variant-alias"
   },
   "Durgapur Station Bus Stand": {
-    "lat": 23.5204,
-    "lon": 87.3119,
+    "lat": 23.495046,
+    "lon": 87.297902,
     "confidence": "high",
-    "score": 110,
-    "source": "variant-alias"
+    "score": 95,
+    "source": "rail-hub"
   },
   "Bolpur (Jambuni)": {
     "lat": 23.66278,
@@ -8345,11 +8345,11 @@
     "source": "variant-alias"
   },
   "Durgapur (City Centre)": {
-    "lat": 23.5204,
-    "lon": 87.3119,
+    "lat": 23.538776,
+    "lon": 87.293811,
     "confidence": "high",
-    "score": 110,
-    "source": "variant-alias"
+    "score": 95,
+    "source": "dgr-city-centre"
   },
   "Bolpur Bus Stand": {
     "lat": 23.66278,
@@ -20342,11 +20342,11 @@
     "source": "poly-arcgis"
   },
   "Durgapur St.": {
-    "lat": 23.55575,
-    "lon": 87.274273,
+    "lat": 23.495046,
+    "lon": 87.297902,
     "confidence": "high",
-    "score": 108,
-    "source": "poly-arcgis"
+    "score": 95,
+    "source": "rail-hub"
   },
   "Rajra": {
     "lat": 23.423984,
