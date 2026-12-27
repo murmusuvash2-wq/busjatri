@@ -26,6 +26,8 @@ DATA_PATH = ROOT / "data" / "busjatri_data.json"
 
 STAND_ALIAS = {
     "alisha": "bardhaman",
+    "alisa": "bardhaman",
+    "alisa bus stand": "bardhaman",
     "alisha bus stand": "bardhaman",
     "alisha stand": "bardhaman",
     "nababhat": "bardhaman",
@@ -39,6 +41,17 @@ STAND_ALIAS = {
     "dharmatala": "kolkata",
     "babughat": "kolkata",
     "karunamoyee": "karunamoyee",
+    "karunamoyee salt lake": "karunamoyee",
+    "saltlake karunamoyee": "karunamoyee",
+    "haldia township": "haldia",
+    "durgachak": "haldia",
+    "air port": "airport",
+    "airport gate no": "airport",
+    "madansole": "modanshola",
+    "modanshola": "modanshola",
+    "hatibari border": "hatibari",
+    "hijli sorif": "hijli",
+    "hijli sharif": "hijli",
     "mango": "tatanagar",
     "panskura station": "panskura",
     "panskura bus stand": "panskura",
@@ -100,11 +113,12 @@ def canon_place(p: str | None) -> str:
     raw = str(p or "").lower().strip()
     if not raw:
         return ""
+    raw = re.sub(r",.*$", "", raw).strip()
     s_full = re.sub(r"[^a-z0-9]+", " ", raw).strip()
     if s_full in STAND_ALIAS:
         return STAND_ALIAS[s_full]
     s = re.sub(r"\([^)]*\)", " ", raw)
-    s = re.sub(r"\b(bus\s*stand|bus\s*terminus|terminus|stand|more|station|crossing)\b", " ", s)
+    s = re.sub(r"\b(bus\s*stand|bus\s*terminus|terminus|stand|more|station|crossing|township|gate\s*no\.?\s*\d*|gate\s*\d+|railway\s*st)\b", " ", s)
     s = re.sub(r"[^a-z0-9]+", " ", s).strip()
     return STAND_ALIAS.get(s, s)
 
@@ -121,7 +135,11 @@ def route_code(name: str | None) -> str:
 
 def name_skel(name: str | None) -> str:
     """Phonetic skeleton for Indian bus names (handles Chiranjit/Chiranjeet, Bhawani/Bhabani)."""
-    s = re.sub(r"\([^)]*\)", " ", str(name or "").lower())
+    raw = str(name or "")
+    m_to = re.match(r"^(.+?)\s+to\s+(.+)$", raw.strip(), re.I)
+    if m_to and not raw.strip().lower().startswith(GOVT_PREFIXES):
+        raw = m_to.group(1).strip()
+    s = re.sub(r"\([^)]*\)", " ", raw.lower())
     s = re.sub(
         r"\b(ac|non\s*ac|sleeper|seater|express|super\s*fast|travels|travel|bus|service|private|govt|paribahan|coach)\b",
         " ",
@@ -168,11 +186,14 @@ def richness(b: dict) -> tuple:
     sts = b.get("stoppages") or []
     up, dn = timed_stops(b)
     bid = str(b.get("id") or "")
+    o, de = str(b.get("origin") or ""), str(b.get("destination") or "")
+    clean_endpoints = 0 if ("," in o or "," in de or re.search(r"\b(township|gate\s*no|bus\s*stand|railway\s*st)\b", f"{o} {de}", re.I)) else 1
     has_single_reg = 1 if single_reg(b.get("reg_no")) else (0 if reg_tokens(b.get("reg_no")) else -1)
+    not_busgo = 0 if bid.startswith("busgo-") else 1
     not_twin = 0 if (bid.endswith("-1") or bid.endswith("-dn")) else 1
     not_stub = 0 if bid.startswith("wbbustimecom-") else 1
     extras = sum(1 for k in ("fare", "arrival_time", "bus_type", "distance_km") if (b.get(k).strip() if isinstance(b.get(k), str) else b.get(k)))
-    return (has_single_reg, not_stub, not_twin, up * 2 + dn + len(sts), extras, -len(bid))
+    return (clean_endpoints, not_busgo, not_stub, has_single_reg, not_twin, up * 2 + dn + len(sts), extras, -len(bid))
 
 
 def merge_into(winner: dict, loser: dict) -> None:
@@ -180,14 +201,19 @@ def merge_into(winner: dict, loser: dict) -> None:
         winner["reg_no"] = loser["reg_no"]
     elif not reg_tokens(winner.get("reg_no")) and reg_tokens(loser.get("reg_no")):
         winner["reg_no"] = loser["reg_no"]
-    for k in ("fare", "arrival_time", "bus_type", "distance_km", "frequency"):
+    for k in ("fare", "bus_type", "distance_km", "frequency"):
         if not winner.get(k) and loser.get(k):
             winner[k] = loser[k]
+    if not winner.get("arrival_time") and loser.get("arrival_time"):
+        w_sts_pre = winner.get("stoppages") or []
+        l_sts_pre = loser.get("stoppages") or []
+        if canon_place(winner.get("destination")) == canon_place(loser.get("destination")) and len(l_sts_pre) >= len(w_sts_pre):
+            winner["arrival_time"] = loser["arrival_time"]
     w_up, w_dn = timed_stops(winner)
     l_up, l_dn = timed_stops(loser)
     w_sts = winner.get("stoppages") or []
     l_sts = loser.get("stoppages") or []
-    if (l_up > w_up and len(l_sts) >= len(w_sts)) or (len(w_sts) == 0 and len(l_sts) > 0):
+    if (l_up >= 2 and l_up > w_up and len(l_sts) >= len(w_sts)) or (len(w_sts) == 0 and len(l_sts) > 0):
         winner["stoppages"] = l_sts
         winner["total_stoppages"] = len(l_sts)
     elif w_dn == 0 and l_dn > 0 and len(l_sts) == len(w_sts):
@@ -212,6 +238,8 @@ def stop_set(b: dict) -> set[str]:
 def places_compatible(a: dict, b: dict) -> bool:
     oa, da = canon_place(a.get("origin")), canon_place(a.get("destination"))
     ob, db = canon_place(b.get("origin")), canon_place(b.get("destination"))
+    if (oa and db and oa == db) or (da and ob and da == ob):
+        return False
     if oa and ob and oa == ob and da and db and da == db:
         return True
     if (oa and ob and oa == ob) or (da and db and da == db):
@@ -228,6 +256,26 @@ def deduplicate(data: dict) -> tuple[dict, dict]:
     stats = defaultdict(int)
     by_id = {b["id"]: b for b in buses}
     removed_ids: set[str] = set()
+
+    # Pass 0: Confirmed user-verified merges (e.g. WB67A8830 Madan Mohan 8:05 AM Jorehira)
+    mm_full = by_id.get("madan-mohan-genubala-sutaboi-dishergarh")
+    mm_part = by_id.get("madan-mohan-bankura-dishergarh-897")
+    if mm_full and mm_part:
+        p_times = {canon_place(s.get("name")): (s.get("up_time") or "").strip() for s in (mm_part.get("stoppages") or []) if (s.get("up_time") or "").strip()}
+        for s in mm_full.get("stoppages") or []:
+            cn = canon_place(s.get("name"))
+            if cn == "jorehira":
+                s["up_time"] = p_times.get("jorehira", "8:05 AM")
+            elif cn == "saltora" and p_times.get("saltora"):
+                s["up_time"] = p_times["saltora"]
+            elif cn == "tiluri" and p_times.get("tiluri"):
+                s["up_time"] = p_times["tiluri"]
+            elif cn == "madhukunda" and s.get("up_time") == "9:10 AM":
+                s["up_time"] = ""
+            elif cn == "dishergarh" and not (s.get("up_time") or "").strip():
+                s["up_time"] = mm_part.get("arrival_time") or "9:40 AM"
+        removed_ids.add(mm_part["id"])
+        stats["pass0_verified_merged"] += 1
 
     # Pass 1: Remove exact ktr-*-1 / *-dn twins whose base already carries down_time
     for b in buses:
@@ -275,6 +323,50 @@ def deduplicate(data: dict) -> tuple[dict, dict]:
                 kept.append(cand)
 
     buses = [b for b in buses if b["id"] not in pass2_drop]
+
+    # Pass 2b: Cross-source same single_reg + same forward stop order + close/same trip times
+    by_reg_cross: dict[str, list[dict]] = defaultdict(list)
+    for b in buses:
+        rn = single_reg(b.get("reg_no"))
+        if rn:
+            by_reg_cross[rn].append(b)
+
+    pass2b_drop: set[str] = set()
+    for _rn, grp in by_reg_cross.items():
+        if len(grp) < 2:
+            continue
+        grp_sorted = sorted(grp, key=richness, reverse=True)
+        kept: list[dict] = []
+        for cand in grp_sorted:
+            merged = False
+            for w in kept:
+                if w.get("source") == cand.get("source"):
+                    continue
+                sta = list(dict.fromkeys(canon_place(s.get("name")) for s in (w.get("stoppages") or []) if s.get("name")))
+                stb = list(dict.fromkeys(canon_place(s.get("name")) for s in (cand.get("stoppages") or []) if s.get("name")))
+                com = [x for x in sta if x in set(stb)]
+                if len(com) < 3:
+                    continue
+                idx_b = [stb.index(x) for x in com]
+                if not all(idx_b[k] < idx_b[k + 1] for k in range(len(idx_b) - 1)):
+                    continue
+                dw, dc = t2m(w.get("departure_time")), t2m(cand.get("departure_time"))
+                aw, ac = t2m(w.get("arrival_time")), t2m(cand.get("arrival_time"))
+                dep_diff = abs(dw - dc) if (dw is not None and dc is not None) else None
+                arr_diff = abs(aw - ac) if (aw is not None and ac is not None) else None
+                same_dep = dep_diff is not None and dep_diff <= 15
+                same_arr = arr_diff is not None and arr_diff <= 10 and (dep_diff is None or dep_diff <= 45)
+                one_untimed = (dw is None or dc is None)
+                if same_dep or same_arr or one_untimed:
+                    merge_into(w, cand)
+                    pass2b_drop.add(cand["id"])
+                    stats["pass2b_reg_cross_merged"] += 1
+                    merged = True
+                    break
+            if not merged:
+                kept.append(cand)
+
+    buses = [b for b in buses if b["id"] not in pass2b_drop]
 
     # Pass 3: Merge cross-source exact (canon_origin, canon_dest, depMin) & sub-route wbbustimecom stubs
     by_od_dep: dict[tuple[str, str, int], list[dict]] = defaultdict(list)
@@ -365,6 +457,42 @@ def deduplicate(data: dict) -> tuple[dict, dict]:
                 break
 
     buses = [b for b in buses if b["id"] not in pass3_drop]
+
+    # Pass 3c: Remove untimed duplicate stubs when a timed bus with identical (name_skel, route_code, canon_o, canon_d) exists
+    by_od_name: dict[tuple[str, str, str, str], list[dict]] = defaultdict(list)
+    for b in buses:
+        o, de = canon_place(b.get("origin")), canon_place(b.get("destination"))
+        sk = name_skel(b.get("bus_name"))
+        rc = route_code(b.get("bus_name"))
+        if o and de and sk:
+            by_od_name[(o, de, sk, rc)].append(b)
+
+    pass3c_drop: set[str] = set()
+    for _key, grp in by_od_name.items():
+        if len(grp) < 2:
+            continue
+        timed = [b for b in grp if t2m(b.get("departure_time")) is not None]
+        untimed = [b for b in grp if t2m(b.get("departure_time")) is None]
+        if not (timed and untimed):
+            continue
+        for u in untimed:
+            u_toks = set(reg_tokens(u.get("reg_no")))
+            u_digits = re.sub(r"\D", "", str(u.get("reg_no") or ""))[-4:]
+            matched_w = None
+            if len(timed) == 1 and not u_toks and not u_digits:
+                matched_w = timed[0]
+            elif u_digits:
+                for t in timed:
+                    t_digits = re.sub(r"\D", "", str(t.get("reg_no") or ""))[-4:]
+                    if t_digits == u_digits:
+                        matched_w = t
+                        break
+            if matched_w:
+                merge_into(matched_w, u)
+                pass3c_drop.add(u["id"])
+                stats["pass3c_untimed_stub_removed"] += 1
+
+    buses = [b for b in buses if b["id"] not in pass3c_drop]
 
     # Pass 4: Strip colliding down_time where a separate active reverse record exists within +-5 min
     by_reg: dict[str, list[dict]] = defaultdict(list)

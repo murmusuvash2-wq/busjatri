@@ -876,7 +876,7 @@ _MAJOR_HUBS = [
     "Raiganj", "Balurghat", "Berhampore", "Baharampur", "Krishnanagar",
     "Purulia", "Jhargram", "Bolpur", "Suri", "Rampurhat", "Katwa",
     "Kalna", "Arambagh", "Tarakeshwar", "Tamluk", "Barasat", "Baruipur",
-    "Diamond Harbour", "Kakdwip", "Namkhana",
+    "Diamond Harbour", "Kakdwip", "Namkhana", "Dishergarh",
 ]
 _SECONDARY_HUBS = [
     "Raniganj", "Panagarh", "Budbud", "Andal", "Dankuni", "Bagnan", "Dhulagarh",
@@ -908,7 +908,7 @@ for _h1 in _ALL_CORRIDOR_HUBS:
         if _sl in _REDIR_SRCS or not slug(_o1) or not slug(_t1):
             continue
         _thru = buses_for(_o1, _t1)
-        _min_need = 10 if (_o1 in _SECONDARY_SET or _t1 in _SECONDARY_SET) else 5
+        _min_need = 4 if ("Dishergarh" in (_o1, _t1)) else (10 if (_o1 in _SECONDARY_SET or _t1 in _SECONDARY_SET) else 5)
         if len(_thru) >= _min_need:
             route_meta[(_o1, _t1)] = _thru
 
@@ -1474,22 +1474,27 @@ def bus_card(bus, dist_km=None):
     operator = operator_name(bus)
     stops = total_stops(bus)
     duration = calculate_duration(bus, dist_km=dist_km)
-    dur_text = fmt_duration(duration) if duration else "—"
-    fare = clean_text(bus.get("fare")) or "—"
     bid = bus.get("id") or ""
-    bt_raw = (bus.get("bus_type") or "").lower()
-    if "gov" in bt_raw or "sbstc" in bt_raw or "nbstc" in bt_raw or "wbtc" in bt_raw:
-        badge = '<span class="badge badge-govt"><span class="label-en">Govt</span><span class="label-bn">সরকারি</span></span>'
-    elif "ac" in bt_raw and "non" not in bt_raw:
-        badge = '<span class="badge badge-ac">AC</span>'
+    bt_raw = f"{bus.get('bus_type') or ''} {operator or ''} {name}".lower()
+    is_govt = any(k in bt_raw for k in ("gov", "sbstc", "nbstc", "wbtc", "cstc"))
+    kind_cls = "bj-c-govt" if is_govt else "bj-c-pvt"
+    ctag = (
+        '<span class="bj-ctag bj-ctag-govt"><span class="label-en">Govt</span><span class="label-bn">সরকারি</span></span>'
+        if is_govt
+        else '<span class="bj-ctag bj-ctag-pvt"><span class="label-en">Pvt</span><span class="label-bn">বেসরকারি</span></span>'
+    )
+    if name.lower() in ("bus service", "private", "sbstc", "nbstc", "wbtc") and operator and operator.lower() not in ("private", "government"):
+        op_line = esc(operator)
     else:
-        badge = '<span class="badge badge-priv"><span class="label-en">Pvt</span><span class="label-bn">বেসরকারি</span></span>'
-    op_line = esc(name)
-    if operator:
-        nl, ol = name.lower().strip(), operator.lower().strip()
-        if ol not in nl and nl not in ol:
-            op_line += f' · {esc(operator)}'
+        op_line = esc(name)
+    r_from = clean_text(bus.get("_orig_origin") or bus.get("origin"))
+    r_to = clean_text(bus.get("_orig_dest") or bus.get("destination"))
+    route_sub = (
+        f'<span class="label-en">{esc(r_from)} <span class="rarr">→</span> {esc(r_to)}</span>'
+        f'<span class="label-bn">{esc(bn_place(r_from))} <span class="rarr">→</span> {esc(bn_place(r_to))}</span>'
+    ) if (r_from and r_to) else ""
     clock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+    board_stop = clean_text(bus.get("origin"))
     if dep == "—":
         _op_bt = f"{bus.get('operator') or ''} {bus.get('bus_type') or ''}".lower()
         _city = (
@@ -1499,36 +1504,33 @@ def bus_card(bus, dist_km=None):
             or "city" in _op_bt
             or bool(re.match(r"^(?:[A-Za-z]{1,4}[-\s/]*)?\d{1,3}(?:[A-Za-z]|/[A-Za-z0-9]+)?$", name))
         )
-        _label_en = "Runs to frequency" if _city else "Time N/A"
-        _label_bn = "নিয়মিত ব্যবধানে চলাচল" if _city else "সময় জানা নেই"
-        dep_html = f'{clock}<span class="no-time"><span class="label-en">{_label_en}</span><span class="label-bn">{_label_bn}</span></span>'
+        _label_en = "Freq." if _city else "Time N/A"
+        _label_bn = "নিয়মিত" if _city else "সময় নেই"
+        dep_html = f'{clock}<div class="depcol"><span class="no-time"><span class="label-en">{_label_en}</span><span class="label-bn">{_label_bn}</span></span></div>'
     else:
         sane_arr = (arr != "—") and (duration is not None or not dist_km or dist_km <= 20)
-        small = f'<small><span class="label-en">{esc(arr)} arr</span><span class="label-bn">{bn_time(arr)} পৌঁছাবে</span></small>' if sane_arr else ""
+        if bus.get("_segment") and board_stop:
+            small = f'<small><span class="label-en">@ {esc(board_stop)}</span><span class="label-bn">@ {esc(bn_place(board_stop))}</span></small>'
+        elif board_stop:
+            small = f'<small><span class="label-en">{esc(board_stop)}</span><span class="label-bn">{esc(bn_place(board_stop))}</span></small>'
+        elif sane_arr:
+            small = f'<small><span class="label-en">{esc(arr)} arr</span><span class="label-bn">{bn_time(arr)}</span></small>'
+        else:
+            small = ""
         dep_html = f'{clock}<div class="depcol"><span class="dep-t"><span class="label-en">{esc(dep)}</span><span class="label-bn">{bn_time(dep)}</span></span>{small}</div>'
-    meta_bits = []
-    if fare != "—":
-        meta_bits.append(f'<span class="fare"><span class="label-en">{esc(fare)}</span><span class="label-bn">{bn_num(fare)}</span></span>')
-    if dur_text and dur_text != "—":
-        meta_bits.append(f'{svg_icon("clock", 12)} ~<span class="label-en">{esc(dur_text)}</span><span class="label-bn">{bn_duration(dur_text)}</span>')
-    meta_bits.append(f'{svg_icon("map-pin", 12)} <span class="label-en">{stops or 0} stops</span><span class="label-bn">{bn_num(stops or 0)}টি স্টপ</span>')
-    if bus.get("_segment") and bus.get("_orig_origin"):
-        _orig_clean = re.sub(r"\s*\(([^)]+)\)", r" \1", str(bus["_orig_origin"])).strip()
-        _bn_orig_clean = re.sub(r"\s*\(([^)]+)\)", r" \1", str(bn_place(bus["_orig_origin"]))).strip()
-        meta_bits.append(f'<span class="bj-thru-tag"><span class="label-en">Via · from {esc(_orig_clean)}</span><span class="label-bn">ভায়া · {esc(_bn_orig_clean)} থেকে</span></span>')
-    meta_bits.append(badge)
     link = ""
     row_attr = ""
     if bid:
         link = f'<a class="bd-link" href="../#/bus/{esc(bid)}" aria-label="View full timetable for {esc(name)}"><span class="label-en">Details ›</span><span class="label-bn">বিস্তারিত ›</span></a>'
         row_attr = f' onclick="location.href=\'../#/bus/{esc(bid)}\'" style="cursor:pointer"'
-    return f"""<div class="bus-row"{row_attr}>
+    return f"""<div class="bus-row bj-c {kind_cls}"{row_attr}>
+  {ctag}
   <div class="dep">{dep_html}</div>
   <div class="bmid">
     <div class="op" data-lang-static="en">{op_line}</div>
-    <div class="mrow">{' · '.join(meta_bits)}</div>
+    <div class="broute-sub">{route_sub}</div>
   </div>
-  <div class="bright">{link}</div>
+  <div class="bright">{link}<span class="bchev" aria-hidden="true">›</span></div>
 </div>"""
 
 

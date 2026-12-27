@@ -42,7 +42,7 @@ body:has(.cstc-hero), body:has(.seo-hero) { background:var(--bg,#f5efe1); }
 #popGrid .bus-row{min-height:74px;padding:11px 12px!important;}
 #popGrid .bus-row:hover,.bus-row:hover{transform:translateY(-2px);border-color:var(--amber)!important;box-shadow:var(--shadow-sm)!important;}
 .bnum{color:var(--amber-ink)!important;font-family:var(--font-mono)!important;font-size:14px!important;min-width:52px!important;}
-.broute{font-weight:700!important;color:var(--ink)!important;line-height:1.25!important;}
+.broute{font-weight:700!important;color:var(--ink-deep, #0b0a08)!important;line-height:1.25!important;}
 .bmeta{color:var(--ink-dim)!important;font-family:var(--font-mono)!important;font-size:10px!important;}
 .bright{color:var(--amber-ink)!important;font-size:10px!important;}
 

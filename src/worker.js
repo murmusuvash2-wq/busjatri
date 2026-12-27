@@ -75,10 +75,13 @@ const STOP_ALIASES = {
   padmashree: ['padmashree-cinema-hall'],
   'ramjibanpur-central-bus-stand': ['ramjibanpur'],
   'state-university': ['barasat-state-university'],
+  'alisa-bus-stand': ['alisha', 'bardhaman', 'burdwan'],
+  alisa: ['alisha', 'bardhaman', 'burdwan'],
 };
 
 const STAND_EXACT_ROUTES = {
   madansole: '/bus-time-table/madansole-to-esplanade',
+  hetiya: '/bus-time-table/hetiya-to-alisha',
   keshargarh: '/bus-time-table/keshargarh-to-santaldih',
   madanmohanpur: '/bus-time-table/madanmohanpur-to-asansol',
   mango: '/bus-time-table/mango-to-bankura',

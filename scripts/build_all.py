@@ -46,6 +46,7 @@ def main() -> None:
         return
 
     run([py, "scripts/gen_seo_pages.py"])
+    run([py, "scripts/build_city_route_pages.py"])
     run([py, "scripts/gen_reverse_routes.py", "--write"])
     run([py, "scripts/gen_stand_v2.py", "--all"])
     run([py, "scripts/gen_stop_network.py", "--write"])

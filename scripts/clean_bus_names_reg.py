@@ -13,6 +13,29 @@ REG_RE = re.compile(r"\b((?:WB|JH|OD|OR|BR|AS)[-\s]?\d{1,2}[-\s]?[A-Z]{0,3}[-\s]
 HAS_REG_RE = re.compile(r"(WB|JH|OD|OR|BR|AS)[-\s]?\d{2}", re.I)
 TRAIL_4_TO_RE = re.compile(r"^(.+\bto\b.+?)[-\s]+(\d{4})$", re.I)
 TRAIL_4_DASH_RE = re.compile(r"^([A-Za-z][A-Za-z\s.&]+?)[-/](\d{4})$")
+ROUTE_TO_NAME_RE = re.compile(r"^(.+?)\s+to\s+(.+)$", re.I)
+
+
+def strip_route_suffix(bn, origin="", destination=""):
+    """Turn '<Bus Name> <Origin> To <Dest>' into '<Bus Name>' (preserving SBSTC route names)."""
+    s = str(bn or "").strip()
+    m = ROUTE_TO_NAME_RE.match(s)
+    if not m:
+        return s
+    left, right = m.group(1).strip(), m.group(2).strip()
+    ow1 = re.split(r"[\s,(]+", str(origin or "").strip())[0].lower()
+    if len(ow1) < 3:
+        return s
+    idx = left.lower().find(ow1)
+    if idx <= 0:
+        return s
+    bus_part = left[:idx].strip(" -–—")
+    if bus_part.lower() in ("sbstc", "nbstc", "wbtc", "cstc"):
+        route_tail = re.sub(r"\s+to\s+", "-", s[idx:].strip(), flags=re.I)
+        return f"{bus_part.upper()} {route_tail}".strip()
+    if len(bus_part) < 3 or bus_part.lower() in ("new", "old", "via", "bus"):
+        return s
+    return bus_part
 
 
 def clean_bus_name_and_reg(bn, cur_reg=""):
@@ -52,6 +75,11 @@ def clean_bus_name_and_reg(bn, cur_reg=""):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args()
+
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     updated = 0
     for b in data.get("buses", []):
@@ -59,12 +87,16 @@ def main():
         op = b.get("operator") or ""
         reg = b.get("reg_no") or ""
         dirty = False
-        if HAS_REG_RE.search(bn) or TRAIL_4_TO_RE.match(bn.strip()) or TRAIL_4_DASH_RE.match(bn.strip()):
-            cn, nreg = clean_bus_name_and_reg(bn, reg)
-            if cn != bn or nreg != reg:
-                b["bus_name"] = cn
-                b["reg_no"] = nreg
-                dirty = True
+        new_bn, new_reg = bn, reg
+        if HAS_REG_RE.search(new_bn) or TRAIL_4_TO_RE.match(new_bn.strip()) or TRAIL_4_DASH_RE.match(new_bn.strip()):
+            new_bn, new_reg = clean_bus_name_and_reg(new_bn, new_reg)
+        stripped = strip_route_suffix(new_bn, b.get("origin") or "", b.get("destination") or "")
+        if stripped != new_bn:
+            new_bn = stripped
+        if new_bn != bn or new_reg != reg:
+            b["bus_name"] = new_bn
+            b["reg_no"] = new_reg
+            dirty = True
         if HAS_REG_RE.search(op):
             cop, _ = clean_bus_name_and_reg(op, "")
             if cop != op:
@@ -73,9 +105,9 @@ def main():
         if dirty:
             updated += 1
 
-    if updated:
+    if updated and not args.dry_run:
         DATA_PATH.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"clean_bus_names_reg: {updated} bus record(s) cleaned")
+    print(f"clean_bus_names_reg: {updated} bus record(s) cleaned{' (dry-run)' if args.dry_run else ''}")
 
 
 if __name__ == "__main__":

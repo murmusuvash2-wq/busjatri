@@ -5,7 +5,7 @@
 .bus-head::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:repeating-linear-gradient(90deg,var(--amber) 0 14px,var(--maroon) 14px 28px)}
 .bus-head h2{font-family:var(--font-display);font-size:1.3rem;font-weight:700;letter-spacing:-.3px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .bus-head .reg{font-size:14px;color:var(--ink-dim);font-weight:500;font-family:var(--font-mono)}
-.bus-head .route-line{color:var(--ink-dim);font-size:14px;margin:4px 0 0;display:flex;align-items:center;gap:7px;font-weight:500}
+.bus-head .route-line{color:var(--ink-deep, #0b0a08);font-size:14px;margin:4px 0 0;display:flex;align-items:center;gap:7px;font-weight:500}
 .bus-head .route-line svg{width:14px;height:14px;color:var(--amber)}
 .info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px;margin-top:16px}
 .info-item{background:var(--surface-2);border-radius:9px;padding:9px 11px}

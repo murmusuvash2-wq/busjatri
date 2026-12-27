@@ -10,7 +10,9 @@
   --surface: #fffcf4;
   --surface-2: #f6efe0;
   --ink: #211c16;
+  --ink-deep: #0b0a08;
   --ink-dim: #6f6653;
+  --op-ink: #7c2319;
   --line: rgba(33, 28, 22, .12);
   --line-strong: rgba(33, 28, 22, .24);
   --amber: #b8791f;
@@ -26,7 +28,9 @@ body.dark {
   --surface: #211c16;
   --surface-2: #2a241c;
   --ink: #f0e9dc;
+  --ink-deep: #f7f2e6;
   --ink-dim: #a89d88;
+  --op-ink: #f4a498;
   --line: rgba(240, 233, 220, .13);
   --line-strong: rgba(240, 233, 220, .26);
   --amber: #d9a93c;

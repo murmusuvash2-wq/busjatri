@@ -110,6 +110,7 @@ POLISH_CSS = (
     ".via-hub-card span{font-size:11.5px;color:var(--ink-dim,#5e5645)}\n"
     "@media(max-width:759px){.bus-row .dep{font-variant-numeric:tabular-nums}}\n"
     ".bus-row .dep small{max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n"
+    "[data-theme=\"dark\"]{--op-ink:#f4a498;--ink-deep:#f7f2e6}\n"
     "</style>"
 )
 
@@ -316,8 +317,6 @@ def row_html(row, route_pages, noindex_pages=None):
         rel_attr = ''
     n_stops = len(b.get("stoppages") or []) or b.get("total_stoppages") or 0
     op = esc(b.get("bus_name") or b.get("operator") or "Bus")
-    if b.get("operator") and b.get("operator") not in {"—", ""} and (b.get("bus_name") or "").lower() != (b.get("operator") or "").lower():
-        op += " · " + esc(b.get("operator"))
     est_badge = '<span class="est-tag" title="Estimated stop time based on route &amp; stops">Est.</span>' if is_est else ""
     bt_low = (b.get("bus_type") or "").lower()
     op_low = (b.get("operator") or "").lower()
@@ -325,14 +324,16 @@ def row_html(row, route_pages, noindex_pages=None):
     is_govt = ("gov" in bt_low or "sbstc" in bt_low or "nbstc" in bt_low or "wbtc" in bt_low or "cstc" in bt_low or "sbstc" in op_low or "nbstc" in op_low or "wbtc" in op_low or "cstc" in op_low)
     is_ac = ("ac" in bt_low and "non" not in bt_low) or ("volvo" in bn_low)
     kind_attr = "govt" if is_govt else "priv"
+    kind_cls = "bj-c-govt" if is_govt else "bj-c-pvt"
+    ctag = (
+        '<span class="bj-ctag bj-ctag-govt"><span class="label-en">Govt</span><span class="label-bn">সরকারি</span></span>'
+        if is_govt
+        else '<span class="bj-ctag bj-ctag-pvt"><span class="label-en">Pvt</span><span class="label-bn">বেসরকারি</span></span>'
+    )
     ac_attr = "1" if is_ac else "0"
     min_attr = f' data-min="{m}"' if m is not None else ""
     to_attr = f' data-to="{esc(slug(towards))}"' if towards else ""
     clock_ic = '<svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#bj-via-clk"/></svg>'
-    stops_txt = (
-        f'<span class="label-en">{n_stops} stops</span><span class="label-bn">{bn_num(n_stops)} স্টপ</span>'
-        if n_stops else '<span class="label-en">Route details</span><span class="label-bn">রুট বিবরণ</span>'
-    )
     time_disp = esc(t) if t not in {"Freq.", "N/A"} else (
         '<span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span>' if t == "Freq."
         else '<span class="label-en">Time N/A</span><span class="label-bn">সময় নেই</span>'
@@ -342,14 +343,14 @@ def row_html(row, route_pages, noindex_pages=None):
         if bn_place(towards) != towards else esc(towards)
     )
     return (
-        f'<a class="bus-row" href="{href}"{rel_attr} data-kind="{kind_attr}" data-ac="{ac_attr}"{min_attr}{to_attr}>\n'
-        f'  <div class="dep">{clock_ic}<div class="depcol"><span>{time_disp}{est_badge}</span><small>→ {towards_lbl}</small></div></div>\n'
+        f'<a class="bus-row bj-c {kind_cls}" href="{href}"{rel_attr} data-kind="{kind_attr}" data-ac="{ac_attr}"{min_attr}{to_attr}>\n'
+        f'  {ctag}\n'
+        f'  <div class="dep">{clock_ic}<div class="depcol"><span class="dep-t">{time_disp}{est_badge}</span><small>→ {towards_lbl}</small></div></div>\n'
         f'  <div class="bmid">\n'
         f'    <div class="op">{op}</div>\n'
-        f'    <div class="mrow"><span>{esc(b.get("origin"))} → {esc(b.get("destination"))}</span>'
-        f'<span>{stops_txt}</span></div>\n'
+        f'    <div class="broute-sub">{esc(b.get("origin"))} <span class="rarr">→</span> {esc(b.get("destination"))}</div>\n'
         "  </div>\n"
-        f"  {badge_for(b)}\n"
+        '  <span class="bchev" aria-hidden="true">›</span>\n'
         "</a>"
     )
 

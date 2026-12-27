@@ -76,7 +76,7 @@
 .brand{font-family:var(--font-display);font-size:1.4rem;font-weight:700;cursor:pointer;text-decoration:none;color:var(--ink)}
 .brand .accent{color:var(--amber)}
 .bright{color:var(--amber-ink)!important;font-size:10px!important;}
-.broute{font-weight:700!important;color:var(--ink)!important;line-height:1.25!important;}
+.broute{font-weight:700!important;color:var(--ink-deep, #0b0a08)!important;line-height:1.25!important;}
 .browse-btn{display:inline-flex; align-items:center; justify-content:center; margin-left:8px; padding:0 14px; border:1px solid var(--line-strong); border-radius:11px; color:var(--amber-ink); font-size:12px; font-weight:700; white-space:nowrap;}
 .browse-btn:hover{background:var(--amber-soft); text-decoration:none; border-color:var(--amber);}
 .btn-whatsapp{background:#25D366;color:#fff;border:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:var(--radius-sm);font-family:var(--font-body);font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;transition:background .2s}
@@ -99,7 +99,7 @@
 .bus-card.open .chev{transform:rotate(180deg)}
 .bus-card:hover{border-color:var(--amber)}
 .bus-detail{background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 20px; box-shadow: var(--shadow-sm);}
-.bus-detail .route-line{color: var(--ink-dim); font-size: 14.5px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;}
+.bus-detail .route-line{color: var(--ink-deep, #0b0a08); font-size: 14.5px; font-weight: 500; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;}
 .bus-detail h2{font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 4px; font-weight: 700;}
 .bus-head .bus-info{flex:1;min-width:0}
 .bus-head .chev{color:var(--ink-dim);transition:transform .25s;flex-shrink:0}
@@ -107,8 +107,8 @@
 .bus-head .name{font-size:15px;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .bus-head .no-time{font-family:var(--font-mono);font-size:12px;color:var(--ink-dim);border:1px dashed var(--line-strong);padding:5px 10px;border-radius:7px;white-space:nowrap;flex-shrink:0}
 .bus-head .reg{font-size:14px;color:var(--ink-dim);font-weight:500;font-family:var(--font-mono)}
-.bus-head .route{font-size:12px;color:var(--ink-dim);margin-top:2px}
-.bus-head .route-line{color:var(--ink-dim);font-size:14px;margin:4px 0 0;display:flex;align-items:center;gap:7px;font-weight:500}
+.bus-head .route{font-size:12px;color:var(--ink-deep, #0b0a08);font-weight:500;margin-top:2px}
+.bus-head .route-line{color:var(--ink-deep, #0b0a08);font-size:14px;margin:4px 0 0;display:flex;align-items:center;gap:7px;font-weight:500}
 .bus-head .route-line svg{width:14px;height:14px;color:var(--amber)}
 .bus-head::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:repeating-linear-gradient(90deg,var(--amber) 0 14px,var(--maroon) 14px 28px)}
 .bus-list{display:flex;flex-direction:column;gap:10px}
@@ -330,15 +330,15 @@ body:has(.cstc-hero), body:has(.seo-hero){background:var(--bg,#f5efe1);}
 .report-form.show{display:block;animation:fadeIn .3s ease}
 .result-item .meta{display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 12px; color: var(--ink-dim);}
 .result-item .meta .icon{width: 12px; height: 12px;}
-.result-item .name{font-weight: 700; font-size: 15px; font-family: var(--font-display);}
+.result-item .name{font-weight: 700; font-size: 15px; font-family: var(--font-display); color: var(--ink-deep, #0b0a08);}
 .result-item .reg{color: var(--ink-dim); font-size: 12px; font-weight: 400; font-family: var(--font-mono);}
 .result-item .ri-main{flex: 1; min-width: 0;}
-.result-item .route{font-size: 13px; color: var(--ink-dim); margin: 3px 0 7px;}
+.result-item .route{font-size: 13px; color: var(--ink-deep, #0b0a08); font-weight: 500; margin: 3px 0 7px;}
 .result-item.near{border-left: 3px solid var(--amber);}
 .result-item.rc{padding: 8px 11px; margin-bottom: 6px; gap: 9px; border-radius: 10px;}
 .result-item.rc .badge{font-size: 9px; padding: 2px 6px;}
-.result-item.rc .name{font-size: 13px; font-weight: 700;}
-.result-item.rc .route{font-size: 11.5px; margin: 2px 0 0;}
+.result-item.rc .name{font-size: 13px; font-weight: 700; color: var(--ink-deep, #0b0a08);}
+.result-item.rc .route{font-size: 11.5px; color: var(--ink-deep, #0b0a08); font-weight: 500; margin: 2px 0 0;}
 .result-item.rc .time-pill{font-size: 11.5px; padding: 3px 8px; border-radius: 6px; align-self: center;}
 .result-item.rc a[href*="redbus.in"]{position: absolute !important; right: 10px !important; bottom: 5px !important; font-size: 10px !important; padding: 3px 9px !important;}
 .result-item.rc:has(a[href*="redbus.in"]){padding-bottom: 32px;}
@@ -461,12 +461,12 @@ body:has(.cstc-hero), body:has(.seo-hero){background:var(--bg,#f5efe1);}
 .wa-row .wa-btn:hover{background:#1fbf5a;border-color:#1fbf5a;color:#fff}
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Bengali:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
 
-:root{--bg:#f5efe1;--bg-alt:#ece2cb;--surface:#fffcf4;--surface-2:#efe6d3; --ink:#211c16;--ink-dim:#6f6653; --line:rgba(33,28,22,.13);--line-strong:rgba(33,28,22,.24); --amber:#b8791f;--amber-ink:#6b4610;--amber-soft:rgba(184,121,31,.14); --maroon:#a13b2e;--maroon-soft:rgba(161,59,46,.13); --green:#3f6b42;--green-soft:rgba(63,107,66,.13); --govt:#35608a;--govt-soft:rgba(53,96,138,.12); --shadow:0 10px 34px -12px rgba(33,28,22,.28);--shadow-sm:0 2px 12px rgba(33,28,22,.1); --radius-lg:20px;--radius:14px;--radius-sm:9px; --font-display:'Fraunces',Georgia,serif; --font-body:'IBM Plex Sans','IBM Plex Sans Bengali',system-ui,sans-serif; --font-mono:'IBM Plex Mono',ui-monospace,monospace; --panel:var(--surface-2);--border:var(--line);--border-strong:var(--line-strong);}
+:root{--bg:#f5efe1;--bg-alt:#ece2cb;--surface:#fffcf4;--surface-2:#efe6d3; --ink:#211c16;--ink-deep:#0b0a08;--ink-dim:#6f6653;--op-ink:#7c2319; --line:rgba(33,28,22,.13);--line-strong:rgba(33,28,22,.24); --amber:#b8791f;--amber-ink:#6b4610;--amber-soft:rgba(184,121,31,.14); --maroon:#a13b2e;--maroon-soft:rgba(161,59,46,.13); --green:#3f6b42;--green-soft:rgba(63,107,66,.13); --govt:#35608a;--govt-soft:rgba(53,96,138,.12); --shadow:0 10px 34px -12px rgba(33,28,22,.28);--shadow-sm:0 2px 12px rgba(33,28,22,.1); --radius-lg:20px;--radius:14px;--radius-sm:9px; --font-display:'Fraunces',Georgia,serif; --font-body:'IBM Plex Sans','IBM Plex Sans Bengali',system-ui,sans-serif; --font-mono:'IBM Plex Mono',ui-monospace,monospace; --panel:var(--surface-2);--border:var(--line);--border-strong:var(--line-strong);}
 @keyframes busSlide{0%{left:-30px}100%{left:calc(100% + 30px)}}
 @keyframes lvIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @keyframes lvPulse{50%{opacity:.25}}
 @keyframes shimmer{0% { background-position: 100% 0; } 100% { background-position: 0 0; }}
-[data-theme="dark"]{--bg: #15121d; --bg-alt: #1c1826; --surface: #201c2b; --surface-2: #29243570; --ink: #f1ead8; --ink-dim: #a89b87; --line: rgba(241, 234, 216, .1); --line-strong: rgba(241, 234, 216, .2); --border: rgba(241, 234, 216, .12); --panel: #29243570; --amber: #eda94a; --amber-ink: #f6cd8f; --amber-soft: rgba(237, 169, 74, .16); --maroon: #e0796a; --maroon-soft: rgba(224, 121, 106, .16); --green: #85c088; --green-soft: rgba(133, 192, 136, .16); --govt: #7fabd4; --govt-soft: rgba(127, 171, 212, .16); --shadow: 0 14px 44px -14px rgba(0, 0, 0, .6); --shadow-sm: 0 2px 14px rgba(0, 0, 0, .45);}
+[data-theme="dark"]{--bg: #15121d; --bg-alt: #1c1826; --surface: #201c2b; --surface-2: #29243570; --ink: #f1ead8; --ink-deep: #f7f2e6; --ink-dim: #a89b87; --op-ink: #f4a498; --line: rgba(241, 234, 216, .1); --line-strong: rgba(241, 234, 216, .2); --border: rgba(241, 234, 216, .12); --panel: #29243570; --amber: #eda94a; --amber-ink: #f6cd8f; --amber-soft: rgba(237, 169, 74, .16); --maroon: #e0796a; --maroon-soft: rgba(224, 121, 106, .16); --green: #85c088; --green-soft: rgba(133, 192, 136, .16); --govt: #7fabd4; --govt-soft: rgba(127, 171, 212, .16); --shadow: 0 14px 44px -14px rgba(0, 0, 0, .6); --shadow-sm: 0 2px 14px rgba(0, 0, 0, .45);}
 [data-theme="dark"] .lang-btn.active,
 :root:not([data-theme="light"]) .lang-btn.active{color: #241706;}
 [data-theme="dark"] .search-btn, :root:not([data-theme="light"]) .search-btn{color: #241706;}

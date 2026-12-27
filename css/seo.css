@@ -1,9 +1,9 @@
 /* BusJatri SEO Pages v5 — matches home design system (zero blocking @import) */
 
-:root{ --bg:#f5efe1 ; --bg-alt:#ece2cb ; --surface:#fffcf4 ; --surface-2:#efe6d3 ; --ink:#211c16 ; --ink-dim:#5e5645 ; --line:rgba(33,28,22,.13) ; --line-strong:rgba(33,28,22,.24) ; --amber:#b8791f ; --amber-ink:#6b4610 ; --amber-btn:#965d0f ; --amber-soft:rgba(184,121,31,.14) ; --maroon:#a13b2e ; --maroon-soft:rgba(161,59,46,.13) ; --green:#3f6b42 ; --green-soft:rgba(63,107,66,.13) ; --govt:#35608a ; --govt-soft:rgba(53,96,138,.12) ; --shadow:0 10px 34px -12px rgba(33,28,22,.28) ; --shadow-sm:0 2px 12px rgba(33,28,22,.1) ; --radius-lg:20px ; --radius:14px ; --radius-sm:9px ; --font-display:'Fraunces',Georgia,serif ; --font-body:'IBM Plex Sans','IBM Plex Sans Bengali',system-ui,sans-serif ; --font-mono:'IBM Plex Mono',ui-monospace,monospace ; --panel:var(--surface-2) ; --border:var(--line) ; --border-strong:var(--line-strong) }
+:root{ --bg:#f5efe1 ; --bg-alt:#ece2cb ; --surface:#fffcf4 ; --surface-2:#efe6d3 ; --ink:#211c16 ; --ink-deep:#0b0a08 ; --ink-dim:#5e5645 ; --op-ink:#7c2319 ; --line:rgba(33,28,22,.13) ; --line-strong:rgba(33,28,22,.24) ; --amber:#b8791f ; --amber-ink:#6b4610 ; --amber-btn:#965d0f ; --amber-soft:rgba(184,121,31,.14) ; --maroon:#a13b2e ; --maroon-soft:rgba(161,59,46,.13) ; --green:#3f6b42 ; --green-soft:rgba(63,107,66,.13) ; --govt:#35608a ; --govt-soft:rgba(53,96,138,.12) ; --shadow:0 10px 34px -12px rgba(33,28,22,.28) ; --shadow-sm:0 2px 12px rgba(33,28,22,.1) ; --radius-lg:20px ; --radius:14px ; --radius-sm:9px ; --font-display:'Fraunces',Georgia,serif ; --font-body:'IBM Plex Sans','IBM Plex Sans Bengali',system-ui,sans-serif ; --font-mono:'IBM Plex Mono',ui-monospace,monospace ; --panel:var(--surface-2) ; --border:var(--line) ; --border-strong:var(--line-strong) }
 [data-theme="dark"],body.dark{
   --bg:#15121d;--bg-alt:#1c1826;--surface:#201c2b;--surface-2:#2a2537;
-  --ink:#f1ead8;--ink-dim:#a89b87;
+  --ink:#f1ead8;--ink-deep:#f7f2e6;--ink-dim:#a89b87;--op-ink:#f4a498;
   --line:rgba(241,234,216,.13);--line-strong:rgba(241,234,216,.24);
   --amber:#d8963e;--amber-ink:#e8b45e;--amber-btn:#c48024;--amber-soft:rgba(216,150,62,.14);
   --maroon:#e0634a;--maroon-soft:rgba(224,99,74,.13);
@@ -115,7 +115,7 @@ body.lang-bn .uppercase-text,body.lang-bn .lv-clock-label,body.lang-bn .eyebrow,
 .bus-head{display:flex;align-items:center;gap:12px;padding:11px 14px;cursor:pointer;user-select:none}
 .bus-head .bus-info{flex:1;min-width:0}
 .bus-head .name{font-size:15px;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.bus-head .route{font-size:12px;color:var(--ink-dim);margin-top:2px}
+.bus-head .route{font-size:12px;color:var(--ink-deep, #0b0a08);font-weight:500;margin-top:2px}
 .bus-head .dep-time{font-family:var(--font-mono);font-size:14px;font-weight:700;color:var(--amber-ink);background:var(--amber-soft);padding:5px 12px;border-radius:7px;white-space:nowrap;flex-shrink:0}
 .bus-head .no-time{font-family:var(--font-mono);font-size:12px;color:var(--ink-dim);border:1px dashed var(--line-strong);padding:5px 10px;border-radius:7px;white-space:nowrap;flex-shrink:0}
 .bus-head .chev{color:var(--ink-dim);transition:transform .25s;flex-shrink:0}

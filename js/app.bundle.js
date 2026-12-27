@@ -4710,7 +4710,9 @@ if (fi < 0 || ti < 0 || fi === ti) return;
 if (stop && bjPosIn(b, stop) < 0) return;
 var fwd = fi < ti;
 var depRes = bjStopTimeRes(b, fi, fwd ? 'up' : 'down');
-rawRows.push({ b: b, fwd: fwd, depMin: depRes.min, approx: depRes.approx, fi: fi, ti: ti });
+var stsArr = b.stoppages || [];
+var boardName = (fi >= 1 && fi <= stsArr.length && stsArr[fi - 1] && stsArr[fi - 1].name) ? stsArr[fi - 1].name : canonName(from);
+rawRows.push({ b: b, fwd: fwd, depMin: depRes.min, approx: depRes.approx, fi: fi, ti: ti, atStop: boardName });
 });
 rows = dedupRows(rawRows, true);
 } else if (stop) {
@@ -4738,9 +4740,10 @@ else if (isO) tU = window.bjEstimatedStop(b, 0, 'up');
 if (tU != null) uApprox = true;
 }
 var tD = mS ? bjFromStop(mS, 'down') : null;
-if (tU != null) rawStopRows.push({ b: b, fwd: true, depMin: tU, approx: uApprox });
-if (tD != null) rawStopRows.push({ b: b, fwd: false, depMin: tD, approx: false });
-if (tU == null && tD == null) rawStopRows.push({ b: b, fwd: true, depMin: null, approx: false, untimed: true });
+var sLbl = (mS && mS.name) ? mS.name : canonName(stop);
+if (tU != null) rawStopRows.push({ b: b, fwd: true, depMin: tU, approx: uApprox, atStop: sLbl });
+if (tD != null) rawStopRows.push({ b: b, fwd: false, depMin: tD, approx: false, atStop: sLbl });
+if (tU == null && tD == null) rawStopRows.push({ b: b, fwd: true, depMin: null, approx: false, untimed: true, atStop: sLbl });
 });
 rows = dedupRows(rawStopRows, false);
 var seenStopIds = {};
@@ -4798,9 +4801,10 @@ return;
 if (pos > 0) {
 var td = bjStopMin(b, pos, 'down');
 var tuRes = pos <= stsLen ? bjStopTimeRes(b, pos, 'up') : { min: null, approx: false };
-if (td != null) rawSingleRows.push({ b: b, fwd: false, depMin: td, approx: false });
-if (tuRes.min != null) rawSingleRows.push({ b: b, fwd: true, depMin: tuRes.min, approx: tuRes.approx });
-if (td == null && tuRes.min == null) rawSingleRows.push({ b: b, fwd: pos <= stsLen, depMin: null, approx: false });
+var sLblF = (pos <= stsLen && b.stoppages && b.stoppages[pos - 1] && b.stoppages[pos - 1].name) ? b.stoppages[pos - 1].name : canonName(q);
+if (td != null) rawSingleRows.push({ b: b, fwd: false, depMin: td, approx: false, atStop: sLblF });
+if (tuRes.min != null) rawSingleRows.push({ b: b, fwd: true, depMin: tuRes.min, approx: tuRes.approx, atStop: sLblF });
+if (td == null && tuRes.min == null) rawSingleRows.push({ b: b, fwd: pos <= stsLen, depMin: null, approx: false, atStop: sLblF });
 return;
 }
 }
@@ -4926,15 +4930,21 @@ var isRet = !r.fwd;
 var revBadge = isRet ? '<span class="rc-ret"><span class="label-en">RETURN</span><span class="label-bn">ফেরার বাস</span></span>' : '';
 var ro = isRet ? b.destination : b.origin;
 var rd = isRet ? b.origin : b.destination;
+var govt = isGovtRow(b);
+var cTag = govt
+? '<span class="bj-ctag bj-ctag-govt"><span class="label-en">Govt</span><span class="label-bn">সরকারি</span></span>'
+: '<span class="bj-ctag bj-ctag-pvt"><span class="label-en">Pvt</span><span class="label-bn">বেসরকারি</span></span>';
+var stopTag = (r.atStop && r.depMin != null && (!routeMode || !rowStart(r))) ? (' <span class="bj-tstop">@ ' + esc(pn(dispName(r.atStop, b.operator))) + '</span>') : '';
 var isFreq = isFreqBus(b);
 var noTimeText = isFreq ? '<span class="label-en">Frequent (~10-15m)</span><span class="label-bn">ঘন ঘন (১০-১৫ মি.)</span>' : '<span class="label-en">Time not listed</span><span class="label-bn">সময় জানা নেই</span>';
 var tMain = r.depMin != null ? ((r.approx ? '~' : '') + fmtTime(r.depMin) + (r.approx ? ' <span class="est-badge" style="font-size:10px;opacity:.85;font-weight:700">(Est.)</span>' : '')) : '';
-var tPill = r.depMin != null ? '<span class="time-pill">' + icon('clock') + ' ' + tMain + (r.depMin < now ? ' · <span class="label-en">tomorrow</span><span class="label-bn">আগামীকাল</span>' : '') + (isNear ? ' · <b style="color:var(--amber)">' + countdownText(rel(r.depMin)) + '</b>' : '') + '</span>' : '<span class="time-pill" style="opacity:' + (isFreq ? '.85' : '.55') + ';font-weight:500">' + icon('clock') + ' ' + noTimeText + '</span>';
+var tPill = r.depMin != null ? '<span class="time-pill">' + icon('clock') + ' ' + tMain + (r.depMin < now ? ' · <span class="label-en">tomorrow</span><span class="label-bn">আগামীকাল</span>' : '') + (isNear ? ' · <b style="color:var(--amber)">' + countdownText(rel(r.depMin)) + '</b>' : '') + '</span>' + stopTag : '<span class="time-pill" style="opacity:' + (isFreq ? '.85' : '.55') + ';font-weight:500">' + icon('clock') + ' ' + noTimeText + '</span>';
 var seatBtn = bookChip(b, ro, rd, r.depMin != null && r.depMin < now);
-return '<div class="result-item rc' + (isNear ? ' near' : '') + '" style="--i:' + (i % RC_BATCH) + '" onclick="location.hash=' + String.fromCharCode(39) + '#/bus/' + encodeURIComponent(b.id) + String.fromCharCode(39) + '">' +
+return '<div class="result-item rc bj-c ' + (govt ? 'bj-c-govt' : 'bj-c-pvt') + (isNear ? ' near' : '') + '" style="--i:' + (i % RC_BATCH) + '" onclick="location.hash=' + String.fromCharCode(39) + '#/bus/' + encodeURIComponent(b.id) + String.fromCharCode(39) + '">' +
+cTag +
 '<div class="ri-main">' +
-'<div class="name">' + esc(b.bus_name) + ' ' + busTypeBadge(b.bus_type) + revBadge + '</div>' +
-'<div class="route">' + esc(pn(dispName(ro, b.operator))) + ' <span class="rarr">→</span> ' + esc(pn(dispName(rd, b.operator))) + (b.operator ? ' · ' + esc(b.operator) : '') + '</div>' +
+'<div class="name">' + esc(b.bus_name) + (revBadge ? ' ' + revBadge : '') + '</div>' +
+'<div class="route">' + esc(pn(dispName(ro, b.operator))) + ' <span class="rarr">→</span> ' + esc(pn(dispName(rd, b.operator))) + '</div>' +
 '</div><div class="rc-right">' + tPill + seatBtn + '</div></div>';
 }
 function rowStart(r) {
