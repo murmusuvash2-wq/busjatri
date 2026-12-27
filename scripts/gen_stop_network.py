@@ -86,7 +86,30 @@ POLISH_CSS = (
     "a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}\n"
     ".est-tag{display:inline-block;margin-left:5px;padding:1px 5px;border-radius:5px;font-size:.66rem;font-weight:700;"
     "letter-spacing:.03em;vertical-align:middle;background:var(--amber-soft,#f6e7c6);color:var(--amber-ink,#6b4610)}\n"
-    "@media(max-width:759px){.bus-row .dep{font-variant-numeric:tabular-nums;white-space:nowrap}}\n"
+    ".via-bkt{margin:18px 0 8px;font-size:.82rem;font-weight:700;color:var(--ink-dim,#665);"
+    "border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.05em;text-transform:uppercase}\n"
+    ".via-grid{display:grid;grid-template-columns:1fr;gap:8px}\n"
+    "@media(min-width:760px){.via-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.via-grid .bus-row{margin-bottom:0;height:100%}}\n"
+    ".via-search-box{display:flex;gap:8px;align-items:center;margin:10px 0 12px}\n"
+    ".via-search-inp{flex:1;padding:11px 14px;border:1.5px solid var(--line-strong,#d8cfc0);border-radius:12px;"
+    "background:var(--surface,#fffcf4);color:var(--ink,#211c16);font:inherit;font-size:14px;min-height:44px}\n"
+    ".via-search-inp:focus{outline:none;border-color:var(--amber,#b8791f);box-shadow:0 0 0 3px var(--amber-soft,rgba(184,121,31,.14))}\n"
+    ".via-clr-btn{padding:8px 13px;min-height:42px;border-radius:10px;border:1px solid var(--line-strong,#d8cfc0);"
+    "background:var(--surface-2,#efe6d3);color:var(--ink-dim,#5e5645);font:700 12.5px inherit;cursor:pointer}\n"
+    ".via-dest-bar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}\n"
+    ".via-dchip{background:var(--surface,#fffcf4);border:1px solid var(--line,#d8cfc0);border-radius:999px;"
+    "padding:5px 12px;min-height:34px;font:600 12px inherit;color:var(--ink-dim,#5e5645);cursor:pointer}\n"
+    ".via-dchip.on{background:var(--amber-soft,#f6e7c6);border-color:var(--amber,#b8791f);color:var(--amber-ink,#6b4610);font-weight:700}\n"
+    ".via-hubs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0 4px}\n"
+    "@media(min-width:720px){.via-hubs{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}\n"
+    ".via-hub-card{display:flex;flex-direction:column;gap:3px;padding:11px 13px;background:var(--surface,#fffcf4);"
+    "border:1px solid var(--line,#d8cfc0);border-radius:12px;text-decoration:none;color:var(--ink,#211c16);"
+    "transition:border-color .15s,transform .15s}\n"
+    ".via-hub-card:hover{border-color:var(--amber,#b8791f);transform:translateY(-1px)}\n"
+    ".via-hub-card strong{font-size:13.5px;font-weight:700;color:var(--ink,#211c16)}\n"
+    ".via-hub-card span{font-size:11.5px;color:var(--ink-dim,#5e5645)}\n"
+    "@media(max-width:759px){.bus-row .dep{font-variant-numeric:tabular-nums}}\n"
+    ".bus-row .dep small{max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n"
     "</style>"
 )
 
@@ -107,6 +130,13 @@ HEADER = """<header class="header">
   </div>
 </header>"""
 
+try:
+    from components.icons import svg_icon
+except Exception:
+    try:
+        from scripts.components.icons import svg_icon
+    except Exception:
+        def svg_icon(name, size=14, cls="bj-ic", style=""): return ""
 from components.footer import footer_html
 FOOTER = footer_html("../")
 
@@ -157,13 +187,24 @@ def fmt_min(m):
     return f"{h12}:{mi:02d} {ap}"
 
 
-def no_time_label(b):
-    """City / frequency services have no fixed departure time - say so instead of a bare dash."""
+def is_city_freq_bus(b):
+    """True only for city / metropolitan shuttle routes (WBTC/CSTC/Kolkata GTFS), not long rural routes."""
     src = (b.get("source") or "").lower()
     bt = (b.get("bus_type") or "").lower()
-    city = ("kolkata-travel-router" in src or "kolbusopedia" in src or "wbbustime" in src
-            or "wbtc" in bt or len(b.get("stoppages") or []) >= 15)
-    return "Freq." if city else "N/A"
+    op = (b.get("operator") or "").lower()
+    bn = (b.get("bus_name") or "").strip()
+    if any(k in src for k in ("kolkata-travel-router", "kolbusopedia", "wbbustime.in", "calcutta-transport", "india_gtfs", "wbtconline")):
+        return True
+    if "wbtc" in bt or "cstc" in bt or "wbtc" in op or "cstc" in op:
+        return True
+    if re.match(r"^(?:cstc|wbtc|ac|vs|s|e|eb|c|v|d|m|kb|dn|jm)[-\s]?\d+[a-z]?$|^\d{1,3}[a-z]?$", bn, re.I):
+        return True
+    return False
+
+
+def no_time_label(b):
+    """Kolkata/city shuttles run on frequency; rural/intercity missing slots show Time N/A honestly."""
+    return "Freq." if is_city_freq_bus(b) else "N/A"
 
 
 def compute_stop_estimates():
@@ -276,46 +317,108 @@ def row_html(row, route_pages, noindex_pages=None):
     if b.get("operator") and b.get("operator") not in {"—", ""} and (b.get("bus_name") or "").lower() != (b.get("operator") or "").lower():
         op += " · " + esc(b.get("operator"))
     est_badge = '<span class="est-tag" title="Estimated stop time based on route &amp; stops">Est.</span>' if is_est else ""
+    bt_low = (b.get("bus_type") or "").lower()
+    op_low = (b.get("operator") or "").lower()
+    bn_low = (b.get("bus_name") or "").lower()
+    is_govt = ("gov" in bt_low or "sbstc" in bt_low or "nbstc" in bt_low or "wbtc" in bt_low or "cstc" in bt_low or "sbstc" in op_low or "nbstc" in op_low or "wbtc" in op_low or "cstc" in op_low)
+    is_ac = ("ac" in bt_low and "non" not in bt_low) or ("volvo" in bn_low)
+    kind_attr = "govt" if is_govt else "priv"
+    ac_attr = "1" if is_ac else "0"
+    min_attr = f' data-min="{m}"' if m is not None else ""
+    to_attr = f' data-to="{esc(slug(towards))}"' if towards else ""
+    clock_ic = svg_icon("clock", 14)
+    stops_txt = (
+        f'<span class="label-en">{n_stops} stops</span><span class="label-bn">{bn_num(n_stops)} স্টপ</span>'
+        if n_stops else '<span class="label-en">Route details</span><span class="label-bn">রুট বিবরণ</span>'
+    )
+    time_disp = esc(t) if t not in {"Freq.", "N/A"} else (
+        '<span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span>' if t == "Freq."
+        else '<span class="label-en">Time N/A</span><span class="label-bn">সময় নেই</span>'
+    )
+    towards_lbl = (
+        f'<span class="label-en">{esc(towards)}</span><span class="label-bn">{esc(bn_place(towards))}</span>'
+        if bn_place(towards) != towards else esc(towards)
+    )
     return (
-        f'<a class="bus-row" href="{href}"{rel_attr}>\n'
-        f'  <div class="dep">{esc(t)}{est_badge}<small>→ {esc(towards)}</small></div>\n'
+        f'<a class="bus-row" href="{href}"{rel_attr} data-kind="{kind_attr}" data-ac="{ac_attr}"{min_attr}{to_attr}>\n'
+        f'  <div class="dep">{clock_ic}<div class="depcol"><span>{time_disp}{est_badge}</span><small>→ {towards_lbl}</small></div></div>\n'
         f'  <div class="bmid">\n'
         f'    <div class="op">{op}</div>\n'
         f'    <div class="mrow"><span>{esc(b.get("origin"))} → {esc(b.get("destination"))}</span>'
-        f"<span>{n_stops} stops</span></div>\n"
+        f'<span>{stops_txt}</span></div>\n'
         "  </div>\n"
         f"  {badge_for(b)}\n"
         "</a>"
     )
 
 
-def faq_block(stop, n_buses, first, last, dests, night):
+def faq_block(stop, n_buses, first, last, dests, night, n_routes=0, op_mix_en=""):
+    bn_stop = bn_place(stop)
+    dests_txt = ", ".join(dests) if dests else ""
+    bn_dests = ", ".join(bn_place(d) for d in dests) if dests else ""
+    no_slot_msg = (
+        f"Buses at {stop} operate across {n_routes} route(s) ({op_mix_en}) on local frequency or unscheduled slots — check bus cards above or suggest an updated timing."
+        if n_routes else "Services at this stop operate on local frequency or unscheduled slots."
+    )
+    no_slot_bn = (
+        f"{bn_stop} স্টপেজে {bn_num(n_routes)}টি রুটে নিয়মিত বা আনুমানিক সময়ের বাস চলে — উপরের কার্ডে বিস্তারিত দেখুন।"
+        if n_routes else "এই স্টপেজে লোকাল ফ্রিকোয়েন্সি বা আনুমানিক সময়ে বাস চলে।"
+    )
     qs = [
-        (f"How many buses pass through {stop}?",
-         f"{n_buses} bus services stop at {stop}. Check the departure board above for timings at this stop."),
-        (f"What is the first bus from {stop}?",
-         (f"The earliest listed service at {stop} is {first[1]} ({first[3].get('bus_name')}) towards {first[2]}."
-          if first else "Timings at this stop are still being collected.")),
-        (f"What is the last bus from {stop}?",
-         (f"The last listed service at {stop} is {last[1]} ({last[3].get('bus_name')}) towards {last[2]}."
-          if last else "Timings at this stop are still being collected.")),
-        (f"Which places can I reach from {stop} by bus?",
-         ("Direct buses from this stop head to " + ", ".join(dests) + "." if dests
-          else "Check the departure board above for destinations served from this stop.")),
-        (f"Is there a night bus at {stop}?",
-         (f"Yes — services are listed at {stop} between 10 PM and 5 AM." if night
-          else f"No night service is currently listed at {stop} in the 10 PM – 5 AM window.")),
+        (
+            f"How many buses pass through {stop}?",
+            f"{n_buses} bus services stop at {stop}. Check the departure board above for timings at this stop.",
+            f"{bn_stop} হয়ে কতগুলো বাস যায়?",
+            f"{bn_stop} স্টপেজে মোট {bn_num(n_buses)}টি বাস থামে। উপরের বোর্ডে সময়সূচী দেখুন।",
+        ),
+        (
+            f"What is the first bus from {stop}?",
+            (f"The earliest listed service at {stop} is {first[1]} ({first[3].get('bus_name')}) towards {first[2]}."
+             if first else no_slot_msg),
+            f"{bn_stop} থেকে প্রথম বাস কখন?",
+            (f"{bn_stop} থেকে প্রথম তালিকাভুক্ত বাস {first[1]} ({first[3].get('bus_name')}) — {bn_place(first[2])} মুখী।"
+             if first else no_slot_bn),
+        ),
+        (
+            f"What is the last bus from {stop}?",
+            (f"The last listed service at {stop} is {last[1]} ({last[3].get('bus_name')}) towards {last[2]}."
+             if last else no_slot_msg),
+            f"{bn_stop} থেকে শেষ বাস কখন?",
+            (f"{bn_stop} থেকে শেষ তালিকাভুক্ত বাস {last[1]} ({last[3].get('bus_name')}) — {bn_place(last[2])} মুখী।"
+             if last else no_slot_bn),
+        ),
+        (
+            f"Which places can I reach from {stop} by bus?",
+            ("Direct buses from this stop head to " + dests_txt + "." if dests_txt
+             else "Check the departure board above for destinations served from this stop."),
+            f"{bn_stop} থেকে কোন কোন জায়গায় বাস যায়?",
+            ("এই স্টপেজ থেকে সরাসরি বাস যায়: " + bn_dests + "।" if bn_dests
+             else "এই স্টপেজ থেকে গন্তব্য জানতে উপরের বোর্ড দেখুন।"),
+        ),
+        (
+            f"Is there a night bus at {stop}?",
+            (f"Yes — services are listed at {stop} between 10 PM and 5 AM." if night
+             else f"No night service is currently listed at {stop} in the 10 PM – 5 AM window."),
+            f"{bn_stop} হয়ে রাতের বাস আছে কি?",
+            (f"হ্যাঁ — {bn_stop} স্টপেজে রাত ১০টা থেকে ভোর ৫টার মধ্যে বাস আছে।" if night
+             else f"বর্তমানে রাত ১০টা থেকে ভোর ৫টার মধ্যে {bn_stop} স্টপেজে কোনো বাস তালিকাভুক্ত নেই।"),
+        ),
     ]
     ld = json.dumps(
         {"@context": "https://schema.org", "@type": "FAQPage",
          "mainEntity": [{"@type": "Question", "name": q,
-                         "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qs]},
+                         "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a, _, _ in qs]},
         ensure_ascii=False,
     )
     items = "".join(
-        f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in qs
+        f'<details><summary><span class="label-en">{esc(q)}</span><span class="label-bn">{esc(qb)}</span></summary>'
+        f'<p><span class="label-en">{esc(a)}</span><span class="label-bn">{esc(ab)}</span></p></details>'
+        for q, a, qb, ab in qs
     )
-    visible = f'<div class="bj-faq"><h2>FAQs — buses via {esc(stop)}</h2>{items}</div>'
+    visible = (
+        f'<div class="bj-faq"><h2><span class="label-en">FAQs — buses via {esc(stop)}</span>'
+        f'<span class="label-bn">সাধারণ প্রশ্নোত্তর — {esc(bn_stop)} বাস স্টপ</span></h2>{items}</div>'
+    )
     return visible, ld
 
 
@@ -341,51 +444,149 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
 
     def bucket(m):
         if m is None:
-            return None
+            return ("other", "Frequency & Unscheduled Slots", "লোকাল ফ্রিকোয়েন্সি ও সময় অজানা")
         if m < 5 * 60:
-            return "Early Morning"
+            return ("em", "Early Morning (12 AM – 5 AM)", "ভোর (১২টা – ৫টা)")
         if m < 12 * 60:
-            return "Morning"
+            return ("morn", "Morning (5 AM – 12 PM)", "সকাল (৫টা – ১২টা)")
         if m < 17 * 60:
-            return "Afternoon"
+            return ("aft", "Afternoon (12 PM – 5 PM)", "দুপুর ও বিকেল (১২টা – ৫টা)")
         if m < 22 * 60:
-            return "Evening"
-        return "Late Night"
+            return ("eve", "Evening (5 PM – 10 PM)", "সন্ধ্যা (৫টা – ১০টা)")
+        return ("night", "Late Night (10 PM – 12 AM)", "রাত (১০টা – ১২টা)")
 
     parts = []
-    cur_bucket = None
+    cur_key = None
+    in_grid = False
     for r in shown:
-        bkt = bucket(r[0])
-        if bkt and bkt != cur_bucket:
-            cur_bucket = bkt
+        bkey, ben, bbn = bucket(r[0])
+        if bkey != cur_key:
+            if in_grid:
+                parts.append("</div>")
+            cur_key = bkey
             parts.append(
-                '<div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);'
-                'border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">'
-                + bkt.upper() + "</div>"
+                f'<div class="via-bkt"><span class="label-en">{ben}</span><span class="label-bn">{bbn}</span></div>'
+                '<div class="via-grid">'
             )
+            in_grid = True
         parts.append(row_html(r, route_pages, noindex_pages))
-    board = "".join(parts)
-    if len(shown) > 30:
-        board = (
-            '<div style="display:flex;gap:8px;align-items:center;margin:8px 0 12px">'
-            '<input type="search" id="viaFilter" placeholder="Filter by destination or bus..." '
-            'style="flex:1;padding:10px 12px;border:1px solid var(--line-strong,#d8cfc0);border-radius:10px;'
-            'background:var(--surface,#fffcf4);color:var(--ink,#211c16);font:inherit;font-size:14px">'
+    if in_grid:
+        parts.append("</div>")
+    board_rows_html = "".join(parts)
+
+    # Counts for interactive filter pills (unique row badges across shown)
+    shown_govt = sum(1 for r in shown if "Govt" in badge_for(r[3]))
+    shown_priv = len(shown) - shown_govt
+    shown_ac = sum(1 for r in shown if ("ac" in (r[3].get("bus_type") or "").lower() and "non" not in (r[3].get("bus_type") or "").lower()) or "volvo" in (r[3].get("bus_name") or "").lower())
+
+    filter_pills = [
+        f'<button type="button" class="bj-fchip on" data-fkind="all"><span class="label-en">All ({len(shown)})</span><span class="label-bn">সব ({bn_num(len(shown))})</span></button>'
+    ]
+    if shown_govt:
+        filter_pills.append(f'<button type="button" class="bj-fchip" data-fkind="govt"><span class="label-en">Govt ({shown_govt})</span><span class="label-bn">সরকারি ({bn_num(shown_govt)})</span></button>')
+    if shown_priv:
+        filter_pills.append(f'<button type="button" class="bj-fchip" data-fkind="priv"><span class="label-en">Private ({shown_priv})</span><span class="label-bn">বেসরকারি ({bn_num(shown_priv)})</span></button>')
+    if shown_ac:
+        filter_pills.append(f'<button type="button" class="bj-fchip" data-fkind="ac">AC ({shown_ac})</button>')
+
+    tools_html = ""
+    if len(shown) >= 2:
+        tools_html = (
+            '<div class="bj-route-tools">'
+            '<span class="bj-next-pill" id="bjViaNext" style="display:none"></span>'
+            f'<div class="bj-filter-bar" role="group" aria-label="Filter buses">{"".join(filter_pills)}</div>'
             '</div>'
-            '<div id="viaRows">' + board + '</div>'
-            '<div id="viaEmpty" style="display:none;margin:12px 0"></div>'
-            '<div id="viaMoreWrap" style="text-align:center;margin:12px 0">'
-            '<button type="button" id="viaMoreBtn" style="background:var(--surface,#fffcf4);border:1px solid var(--amber,#b8791f);'
-            'color:var(--amber-ink,#6b4610);border-radius:999px;padding:9px 18px;font:700 13px inherit;cursor:pointer;min-height:38px">'
+        )
+
+    dest_bar_html = ""
+    if len(top_dests) >= 2 and len(shown) > 6:
+        d_chips = [
+            '<button type="button" class="via-dchip on" data-dto="all"><span class="label-en">All Destinations</span><span class="label-bn">সব গন্তব্য</span></button>'
+        ]
+        for d in top_dests[:6]:
+            d_chips.append(
+                f'<button type="button" class="via-dchip" data-dto="{esc(slug(d))}">'
+                f'<span class="label-en">{esc(d)}</span><span class="label-bn">{esc(bn_place(d))}</span></button>'
+            )
+        dest_bar_html = f'<div class="via-dest-bar" id="viaDestBar">{"".join(d_chips)}</div>'
+
+    search_bar_html = ""
+    if len(shown) > 10:
+        search_bar_html = (
+            '<div class="via-search-box">'
+            '<input type="search" id="viaFilter" class="via-search-inp" '
+            'data-ph-en="Search destination, route or bus name..." '
+            'data-ph-bn="গন্তব্য, রুট বা বাসের নাম খুঁজুন..." '
+            'placeholder="Search destination, route or bus name...">'
+            '<button type="button" id="viaFilterClr" class="via-clr-btn" style="display:none">'
+            '<span class="label-en">Clear</span><span class="label-bn">মুছুন</span></button>'
+            '</div>'
+        )
+
+    more_btn_html = ""
+    if len(shown) > 30:
+        more_btn_html = (
+            '<div id="viaMoreWrap" style="text-align:center;margin:14px 0">'
+            '<button type="button" id="viaMoreBtn" style="background:var(--surface,#fffcf4);border:1.5px solid var(--amber,#b8791f);'
+            'color:var(--amber-ink,#6b4610);border-radius:999px;padding:10px 20px;font:700 13px inherit;cursor:pointer;min-height:40px">'
             f'Show 30 more · {len(shown) - 30} left</button></div>'
-            '<script>(function(){var box=document.getElementById("viaRows"),inp=document.getElementById("viaFilter"),btn=document.getElementById("viaMoreBtn"),wrap=document.getElementById("viaMoreWrap"),emptyEl=document.getElementById("viaEmpty");'
-            'if(!box)return;var rows=Array.prototype.slice.call(box.querySelectorAll(".bus-row")),bkts=Array.prototype.slice.call(box.querySelectorAll(".via-bkt")),lim=30;'
+        )
+
+    board = (
+        tools_html
+        + dest_bar_html
+        + search_bar_html
+        + '<div id="viaRows">' + board_rows_html + '</div>'
+        + '<div id="viaEmpty" style="display:none;margin:12px 0"></div>'
+        + more_btn_html
+    )
+    if len(shown) >= 2:
+        board += (
+            '<script>(function(){'
+            'var box=document.getElementById("viaRows");if(!box)return;'
+            'var rows=Array.prototype.slice.call(box.querySelectorAll(".bus-row"));'
+            'var bkts=Array.prototype.slice.call(box.querySelectorAll(".via-bkt"));'
+            'var grids=Array.prototype.slice.call(box.querySelectorAll(".via-grid"));'
+            'var inp=document.getElementById("viaFilter"),clr=document.getElementById("viaFilterClr");'
+            'var btn=document.getElementById("viaMoreBtn"),wrap=document.getElementById("viaMoreWrap"),emptyEl=document.getElementById("viaEmpty");'
+            'var fBtns=Array.prototype.slice.call(document.querySelectorAll(".bj-filter-bar .bj-fchip"));'
+            'var dBtns=Array.prototype.slice.call(document.querySelectorAll("#viaDestBar .via-dchip"));'
+            'var nextPill=document.getElementById("bjViaNext");'
+            'var lim=rows.length>30?30:rows.length,fKind="all",fDto="all";'
             f'var stopName={json.dumps(stop)};'
-            'function sync(){var q=(inp&&inp.value||"").toLowerCase().trim(),vis=0;rows.forEach(function(r){var ok=!q||r.textContent.toLowerCase().indexOf(q)>-1;var show=ok&&(q||vis<lim);r.style.display=show?"":"none";if(ok)vis++;});'
-            'bkts.forEach(function(b){if(q){b.style.display="none";return;}var n=b.nextElementSibling,any=false;while(n&&!n.classList.contains("via-bkt")){if(n.classList.contains("bus-row")&&n.style.display!=="none"){any=true;break;}n=n.nextElementSibling;}b.style.display=any?"":"none";});'
-            'if(emptyEl){if(q&&!vis){emptyEl.style.display="";var msg=\'<p style="margin:0 0 10px;font-size:13.5px;color:var(--ink-dim)"><span class="label-en">No listed buses via \'+stopName+\' matched your filter.</span><span class="label-bn">এই স্টপেজে আপনার খোঁজা বাসটি তালিকায় পাওয়া যায়নি।</span></p>\';if(window.bjBuildSuggestHtml){if(emptyEl.getAttribute("data-q")!==q){emptyEl.setAttribute("data-q",q);emptyEl.innerHTML=msg+window.bjBuildSuggestHtml({stop:stopName,route:"Via "+stopName+" ("+q+")"});if(window.bjBindSuggestForms)window.bjBindSuggestForms(emptyEl);}}else{emptyEl.innerHTML=msg;}}else{emptyEl.style.display="none";}}'
-            'if(wrap&&btn){if(q||lim>=rows.length){wrap.style.display="none";}else{wrap.style.display="";btn.textContent="Show 30 more · "+(rows.length-lim)+" left";}}}'
-            'sync();if(inp)inp.addEventListener("input",sync);if(btn)btn.addEventListener("click",function(){lim+=30;sync();});})();</script>'
+            'function syncPh(){if(!inp)return;var bn=document.body&&document.body.classList.contains("lang-bn");inp.placeholder=bn?(inp.getAttribute("data-ph-bn")||inp.placeholder):(inp.getAttribute("data-ph-en")||inp.placeholder);}'
+            'syncPh();document.addEventListener("click",function(e){if(e.target&&(e.target.id==="langEn"||e.target.id==="langBn"))setTimeout(syncPh,20);});'
+            'if(nextPill){var d=new Date(),now=d.getHours()*60+d.getMinutes(),bestRow=null,bestDiff=9999;'
+            'rows.forEach(function(r){var mv=r.getAttribute("data-min");if(mv==null||mv==="")return;var m=+mv,diff=m>=now?(m-now):(m+1440-now);if(diff<bestDiff){bestDiff=diff;bestRow=r;}});'
+            'if(bestRow){bestRow.classList.add("bj-next-row");var bn=document.body&&document.body.classList.contains("lang-bn");'
+            'var h=Math.floor(bestDiff/60),m=bestDiff%60,waitEn=bestDiff===0?"Departing now":(h?(h+"h "+m+"m"):(m+" min"));'
+            'nextPill.innerHTML=\'<span class="label-en">Next bus: \'+waitEn+\'</span><span class="label-bn">পরবর্তী বাস: \'+waitEn+\'</span>\';nextPill.style.display="";}}'
+            'function sync(){'
+            'var q=(inp&&inp.value||"").toLowerCase().trim(),vis=0,matched=0,active=(!!q||fKind!=="all"||fDto!=="all");'
+            'if(clr)clr.style.display=q?"":"none";'
+            'rows.forEach(function(r){'
+            'var okQ=!q||r.textContent.toLowerCase().indexOf(q)>-1;'
+            'var okK=(fKind==="all")||(fKind==="ac"?r.getAttribute("data-ac")==="1":r.getAttribute("data-kind")===fKind);'
+            'var okD=(fDto==="all")||(r.getAttribute("data-to")===fDto);'
+            'var ok=okQ&&okK&&okD;if(ok)matched++;'
+            'var show=ok&&(active||vis<lim);'
+            'r.style.display=show?"":"none";if(show)vis++;'
+            '});'
+            'for(var gi=0;gi<grids.length;gi++){'
+            'var g=grids[gi],b=bkts[gi],any=false;'
+            'var ch=g.querySelectorAll(".bus-row");for(var ci=0;ci<ch.length;ci++){if(ch[ci].style.display!=="none"){any=true;break;}}'
+            'g.style.display=any?"":"none";if(b)b.style.display=any?"":"none";}'
+            'if(emptyEl){if(matched===0){emptyEl.style.display="";var msg=\'<p style="margin:0 0 10px;font-size:13.5px;color:var(--ink-dim)"><span class="label-en">No listed buses via \'+stopName+\' matched your filter.</span><span class="label-bn">এই স্টপেজে আপনার খোঁজা বাসটি তালিকায় পাওয়া যায়নি।</span></p>\';'
+            'if(window.bjBuildSuggestHtml&&q){var sk=q+"|"+fKind+"|"+fDto;if(emptyEl.getAttribute("data-q")!==sk){emptyEl.setAttribute("data-q",sk);emptyEl.innerHTML=msg+window.bjBuildSuggestHtml({stop:stopName,route:"Via "+stopName+" ("+q+")"});if(window.bjBindSuggestForms)window.bjBindSuggestForms(emptyEl);}}else{emptyEl.innerHTML=msg;}}else{emptyEl.style.display="none";}}'
+            'if(wrap&&btn){if(active||lim>=rows.length){wrap.style.display="none";}else{wrap.style.display="";btn.textContent="Show 30 more · "+(rows.length-lim)+" left";}}'
+            '}'
+            'sync();'
+            'if(inp)inp.addEventListener("input",sync);'
+            'if(clr&&inp)clr.addEventListener("click",function(){inp.value="";sync();inp.focus();});'
+            'if(btn)btn.addEventListener("click",function(){lim+=30;sync();});'
+            'fBtns.forEach(function(fb){fb.addEventListener("click",function(){fBtns.forEach(function(x){x.classList.remove("on");});fb.classList.add("on");fKind=fb.getAttribute("data-fkind")||"all";sync();});});'
+            'dBtns.forEach(function(db){db.addEventListener("click",function(){dBtns.forEach(function(x){x.classList.remove("on");});db.classList.add("on");fDto=db.getAttribute("data-dto")||"all";sync();});});'
+            '})();</script>'
         )
     more_note = f'<p style="font-size:13px;color:var(--ink-dim);margin:8px 2px">Showing first {MAX_ROWS} of {len(rows)} departures.</p>' if more > 0 else ""
 
@@ -404,16 +605,6 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
         else:
             chips.append(f'<span class="rel-chip">{label}</span>')
 
-    faq_visible, faq_ld = faq_block(stop, n_buses, first, last, top_dests, night)
-
-    if first and last:
-        first_last_chips = (
-            f'<span class="schip hot">⏰ First {esc(first[1])}</span>'
-            f'<span class="schip">⏰ Last {esc(last[1])}</span>'
-        )
-    else:
-        first_last_chips = '<span class="schip hot">⏰ Runs on frequency</span>'
-
     govt_n = sum(1 for _, b in {id(r[3]): r[3] for r in rows}.items() if "Govt" in badge_for(b))
     priv_n = max(0, n_buses - govt_n)
     top_dest_list = [d for d, _ in dests.most_common(4)]
@@ -421,6 +612,20 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
         f"{govt_n} government and {priv_n} private services" if (govt_n and priv_n)
         else (f"{govt_n} government corporation services" if govt_n else f"{n_buses} private / regional bus services")
     )
+    faq_visible, faq_ld = faq_block(stop, n_buses, first, last, top_dests, night, len(routes), op_mix_en)
+
+    bus_ic = svg_icon("bus", 13)
+    clk_ic = svg_icon("clock", 13)
+    pin_ic = svg_icon("map-pin", 13)
+    compass_ic = svg_icon("compass", 14)
+    if first and last:
+        first_last_chips = (
+            f'<span class="schip hot">{clk_ic} <span class="label-en">First</span><span class="label-bn">প্রথম</span> {esc(first[1])}</span>'
+            f'<span class="schip">{clk_ic} <span class="label-en">Last</span><span class="label-bn">শেষ</span> {esc(last[1])}</span>'
+        )
+    else:
+        first_last_chips = f'<span class="schip hot">{clk_ic} <span class="label-en">Frequency / Unscheduled</span><span class="label-bn">নিয়মিত / আনুমানিক সময়</span></span>'
+
     window_en = f"operating between {first[1]} and {last[1]}" if (first and last) else "running on local frequency or unscheduled slots"
     dest_en = f" Direct connections from {stop} reach {', '.join(top_dest_list)}." if top_dest_list else ""
     bn_stop = bn_place(stop)
@@ -477,29 +682,29 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
 </head>
 <body>
 {HEADER}
-<main class="container seo-main" style="padding-top:18px;padding-bottom:48px;max-width:720px">
-<div class="crumbs"><a href="../">Home</a> › <a href="./">Stops</a> › <span>Buses via {esc(stop)}</span></div>
+<main class="container seo-main" style="padding-top:18px;padding-bottom:48px">
+<div class="crumbs"><a href="../"><span class="label-en">Home</span><span class="label-bn">হোম</span></a> › <a href="./"><span class="label-en">Stops</span><span class="label-bn">স্টপ</span></a> › <span><span class="label-en">Buses via {esc(stop)}</span><span class="label-bn">{esc(bn_stop)} বাস স্টপ</span></span></div>
 <div class="seo-hero">
-  <h1>Buses via <span class="arr">→</span> {esc(stop)}</h1>
+  <h1><span class="label-en">Buses via <span class="arr">→</span> {esc(stop)}</span><span class="label-bn">{esc(bn_stop)} <span class="arr">→</span> সব বাসের সময়সূচী</span></h1>
   <p class="bn-sub"><span class="label-en">All buses passing through {esc(stop)}</span><span class="label-bn">{esc(bn_stop)} স্টপেজ হয়ে যাওয়া সব বাসের সময়সূচী</span></p>
   {TRUST}<div class="stat-chips">
-    <span class="schip">🚘 {n_buses} buses</span>
+    <span class="schip">{bus_ic} <span class="label-en">{n_buses} buses</span><span class="label-bn">{bn_buses_cnt}টি বাস</span></span>
     {first_last_chips}
-    <span class="schip">📍 {len(dests)} destinations</span>
+    <span class="schip">{pin_ic} <span class="label-en">{len(dests)} destinations</span><span class="label-bn">{bn_num(len(dests))}টি গন্তব্য</span></span>
   </div>
 </div>
 {overview_html}
 <section class="seo-section">
-  <h2 class="section-title">Departures at {esc(stop)}</h2>
+  <h2 class="section-title"><span class="label-en">Departures at {esc(stop)}</span><span class="label-bn">{esc(bn_stop)} স্টপ থেকে বাস ছাড়ার সময়</span></h2>
   {board}
   {more_note}
 </section>
 <section class="seo-section">
-  <h2 class="section-title">Routes via {esc(stop)}</h2>
+  <h2 class="section-title"><span class="label-en">Routes via {esc(stop)}</span><span class="label-bn">{esc(bn_stop)} হয়ে যাওয়া রুট</span></h2>
   <div class="chip-row hscroll">{''.join(chips)}</div>
 </section>
 <section class="seo-section">
-  <a class="rel-chip" href="./">📚 Browse all stops A–Z</a>
+  <a class="rel-chip" href="./">{compass_ic} <span class="label-en">Browse all stops A–Z</span><span class="label-bn">সব বাস স্টপ A–Z দেখুন</span></a>
 </section>
 {stay_partner_section(place=stop, page_kind="via", n_buses=n_buses)}
 {faq_visible}
@@ -512,9 +717,26 @@ def stop_page(stop, e, route_pages, noindex_pages=None):
     return s
 
 
-def index_page(entries, indexable_keys=None):
+def _is_noisy_typo_variant(stop, key, indexable_keys):
+    """Hide obvious misspelled/noisy non-indexable duplicates from /via/ visual chips (files still stay on disk for zero 404s)."""
+    if indexable_keys and key in indexable_keys:
+        return False
+    low = stop.lower().strip()
+    if any(t in low for t in ("airpport", "hospitlal", "applo ", "alisa ", "alish ", "bbd.bagb")):
+        return True
+    if re.search(r'\bairport\b.*\b(1no|1 no|no\.?\s*3|gate no)\b', low):
+        return True
+    return False
+
+
+def index_page(entries, indexable_keys=None, hub_stats=None, total_buses=0):
+    hub_stats = hub_stats or {}
+    visible_entries = [
+        (stop, key) for stop, key in entries
+        if not _is_noisy_typo_variant(stop, key, indexable_keys)
+    ]
     letters = defaultdict(list)
-    for stop, key in sorted(entries):
+    for stop, key in sorted(visible_entries):
         letters[stop[0].upper()].append((stop, key))
     nav = "".join(
         f'<a href="#{L}" style="font-weight:700;color:var(--amber);text-decoration:none;min-width:34px;min-height:34px;padding:4px 8px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px">{L}</a>'
@@ -523,15 +745,37 @@ def index_page(entries, indexable_keys=None):
     sections = []
     for L in sorted(letters):
         chips = "".join(
-            f'<a class="rel-chip" href="{key}"' + ("" if (indexable_keys is None or key in indexable_keys) else ' rel="nofollow"') + f'>{esc(stop)}</a>'
+            f'<a class="rel-chip via-idx-chip" href="{key}"' + ("" if (indexable_keys is None or key in indexable_keys) else ' rel="nofollow"') + f'>{esc(stop)}</a>'
             for stop, key in letters[L]
         )
         sections.append(
-            f'<section class="seo-section" id="{L}"><h3 class="section-title">{L}</h3>'
+            f'<section class="seo-section via-idx-sec" id="{L}"><h3 class="section-title">{L}</h3>'
             f'<div class="chip-row">{chips}</div></section>'
         )
+
+    # Top 16 Popular Major Bus Hubs
+    pop_candidates = []
+    for stop, key in visible_entries:
+        if indexable_keys and key not in indexable_keys:
+            continue
+        nb, nr = hub_stats.get(key, (0, 0))
+        if nb > 0:
+            pop_candidates.append((nb, nr, stop, key))
+    pop_candidates.sort(key=lambda x: (-x[0], x[2]))
+    pop_cards = "".join(
+        f'<a class="via-hub-card" href="{key}">'
+        f'<strong><span class="label-en">{esc(stop)}</span><span class="label-bn">{esc(bn_place(stop))}</span></strong>'
+        f'<span><span class="label-en">{nb} buses · {nr} routes</span><span class="label-bn">{bn_num(nb)} বাস · {bn_num(nr)} রুট</span></span>'
+        '</a>'
+        for nb, nr, stop, key in pop_candidates[:16]
+    )
+
+    pin_ic = svg_icon("map-pin", 13)
+    bus_ic = svg_icon("bus", 13)
+    clk_ic = svg_icon("clock", 13)
+    idx_cnt = len(indexable_keys) if indexable_keys is not None else len(visible_entries)
     title = "West Bengal Bus Stops A–Z — First & Last Timings | BusJatri"
-    desc = f"Check passing SBSTC, NBSTC, WBTC & private buses at {len(entries):,} West Bengal bus stops (A–Z) with first-last timings & routes on BusJatri."
+    desc = f"Check passing SBSTC, NBSTC, WBTC & private buses at {len(visible_entries):,} West Bengal bus stops (A–Z) with first-last timings & routes on BusJatri."
     idx_schema = json.dumps({
         "@context": "https://schema.org",
         "@graph": [
@@ -567,20 +811,51 @@ def index_page(entries, indexable_keys=None):
 </head>
 <body>
 {HEADER}
-<main class="container seo-main" style="padding-top:18px;padding-bottom:48px;max-width:720px">
-<div class="crumbs"><a href="../">Home</a> › <span>Stops A–Z</span></div>
+<main class="container seo-main" style="padding-top:18px;padding-bottom:48px">
+<div class="crumbs"><a href="../"><span class="label-en">Home</span><span class="label-bn">হোম</span></a> › <span><span class="label-en">Stops A–Z</span><span class="label-bn">সব বাস স্টপ</span></span></div>
 <div class="seo-hero">
-  <h1>All Bus Stops <span class="arr">A–Z</span></h1>
-  <p class="bn-sub"><span class="label-en">Every listed stop with departure boards across West Bengal</span><span class="label-bn">সব স্টপেজ — প্রতিটি স্টপ থেকে বাসের সময়সূচী</span></p>
+  <h1><span class="label-en">All Bus Stops <span class="arr">A–Z</span></span><span class="label-bn">পশ্চিমবঙ্গের সব বাস স্টপ <span class="arr">A–Z</span></span></h1>
+  <p class="bn-sub"><span class="label-en">Search or browse passing bus timings, first/last departures and routes across West Bengal stops</span><span class="label-bn">পশ্চিমবঙ্গের যেকোনো বাস স্টপেজ থেকে ছাড়া ও পৌঁছানোর সময়সূচী খুঁজুন</span></p>
   {TRUST}<div class="stat-chips">
-    <span class="schip">📍 {len(entries)} stops</span>
-    <span class="schip hot">🚘 {sum(1 for _ in entries)} hub pages</span>
+    <span class="schip">{pin_ic} <span class="label-en">{len(visible_entries):,} bus stops</span><span class="label-bn">{bn_num(len(visible_entries))}টি বাস স্টপ</span></span>
+    <span class="schip hot">{clk_ic} <span class="label-en">{idx_cnt:,} timed hubs</span><span class="label-bn">{bn_num(idx_cnt)}টি প্রধান হাব</span></span>
+    <span class="schip">{bus_ic} <span class="label-en">{total_buses or 6475:,} buses covered</span><span class="label-bn">{bn_num(total_buses or 6475)}টি বাস</span></span>
   </div>
 </div>
-<section class="seo-section" style="text-align:center;letter-spacing:1px">{nav}</section>
+<section class="seo-section">
+  <div class="via-search-box">
+    <input type="search" id="viaIdxSearch" class="via-search-inp" data-ph-en="Search any bus stop (e.g. Durgapur, Kolaghat, Bankura)..." data-ph-bn="যেকোনো বাস স্টপের নাম লিখুন (যেমন দুর্গাপুর, কোলাঘাট)..." placeholder="Search any bus stop (e.g. Durgapur, Kolaghat, Bankura)...">
+    <button type="button" id="viaIdxClr" class="via-clr-btn" style="display:none"><span class="label-en">Clear</span><span class="label-bn">মুছুন</span></button>
+  </div>
+  <p id="viaIdxStat" style="font-size:12.5px;color:var(--ink-dim);margin:0 2px;display:none"></p>
+</section>
+<section class="seo-section" id="viaPopHubs">
+  <h2 class="section-title"><span class="label-en">Popular Bus Hubs</span><span class="label-bn">জনপ্রিয় বাস স্ট্যান্ড ও হাব</span></h2>
+  <div class="via-hubs">{pop_cards}</div>
+</section>
+<section class="seo-section" id="viaAlphaNav" style="text-align:center;letter-spacing:1px">{nav}</section>
 {''.join(sections)}
 </main>
 {FOOTER}
+<script>(function(){{
+var inp=document.getElementById("viaIdxSearch"),clr=document.getElementById("viaIdxClr"),stat=document.getElementById("viaIdxStat");
+var pop=document.getElementById("viaPopHubs"),anav=document.getElementById("viaAlphaNav");
+var secs=Array.prototype.slice.call(document.querySelectorAll(".via-idx-sec"));
+var chips=Array.prototype.slice.call(document.querySelectorAll(".via-idx-chip"));
+function syncPh(){{if(!inp)return;var bn=document.body&&document.body.classList.contains("lang-bn");inp.placeholder=bn?(inp.getAttribute("data-ph-bn")||inp.placeholder):(inp.getAttribute("data-ph-en")||inp.placeholder);}}
+syncPh();document.addEventListener("click",function(e){{if(e.target&&(e.target.id==="langEn"||e.target.id==="langBn"))setTimeout(syncPh,20);}});
+function run(){{
+  var q=(inp&&inp.value||"").toLowerCase().trim(),shown=0;
+  if(clr)clr.style.display=q?"":"none";
+  if(pop)pop.style.display=q?"none":"";
+  if(anav)anav.style.display=q?"none":"";
+  chips.forEach(function(c){{var ok=!q||c.textContent.toLowerCase().indexOf(q)>-1;c.style.display=ok?"":"none";if(ok)shown++;}});
+  secs.forEach(function(s){{if(!q){{s.style.display="";return;}}var ch=s.querySelectorAll(".via-idx-chip"),any=false;for(var i=0;i<ch.length;i++){{if(ch[i].style.display!=="none"){{any=true;break;}}}}s.style.display=any?"":"none";}});
+  if(stat){{if(q){{stat.style.display="";stat.textContent=shown?("Showing "+shown+" matching stop"+(shown===1?"":"s")):"No bus stops matched that name — try a nearby town.";}}else{{stat.style.display="none";}}}}
+}}
+if(inp)inp.addEventListener("input",run);
+if(clr&&inp)clr.addEventListener("click",function(){{inp.value="";run();inp.focus();}});
+}})();</script>
 <script defer src="../js/seo.bundle.js"></script>
 </body>
 </html>
@@ -610,11 +885,14 @@ def main():
     # keep only stops with >= MIN_BUSES distinct buses; index stops with >= MIN_INDEXABLE_BUSES and >=1 timed bus
     entries = []
     indexable_via_keys = set()
+    hub_stats = {}
     for key, e in idx.items():
         nb = len({id(r[3]) for r in e["rows"]})
         if nb >= MIN_BUSES:
             stop = e["display"].most_common(1)[0][0]
             entries.append((stop, key))
+            nr = len({(r[3].get("origin"), r[3].get("destination")) for r in e["rows"]})
+            hub_stats[key] = (nb, nr)
             has_timed = any(r[0] is not None for r in e["rows"])
             if nb >= MIN_INDEXABLE_BUSES and has_timed:
                 indexable_via_keys.add(key)
@@ -634,7 +912,7 @@ def main():
             page = stop_page(stop, idx[key], route_pages, noindex_pages)
             (via_dir / f"{key}.html").write_text(page, encoding="utf-8")
             written += 1
-        (via_dir / "index.html").write_text(index_page(entries, indexable_via_keys), encoding="utf-8")
+        (via_dir / "index.html").write_text(index_page(entries, indexable_via_keys, hub_stats=hub_stats, total_buses=len(buses)), encoding="utf-8")
     print(f"stop hubs: {written} pages (indexable >={MIN_INDEXABLE_BUSES} timed buses: {len(indexable_via_keys)}, noindex: {written - len(indexable_via_keys)}, stale_removed: {stale_removed})")
 
     # --- linkify via-chips on route pages ---
@@ -648,22 +926,30 @@ def main():
                 key_by_stop.setdefault(name, key)
 
     linked = 0
+    a_chip_re = re.compile(r'<a class="via-chip"([^>]*)href="(?:\.\./)?via/([^"#]+)"([^>]*)>')
     if not dry:
         for p in (ROOT / "bus-time-table").glob("*.html"):
             s = p.read_text(encoding="utf-8")
-            if "<span class=\"via-chip\"" not in s:
-                continue
-
-            def repl(m):
-                nonlocal linked
-                attrs, name = m.group(1), m.group(2).strip()
-                key = key_by_stop.get(name)
-                if not key:
+            s2 = s
+            if "<span class=\"via-chip\"" in s2:
+                def repl(m):
+                    nonlocal linked
+                    attrs, name = m.group(1), m.group(2).strip()
+                    key = key_by_stop.get(name)
+                    if not key:
+                        return m.group(0)
+                    linked += 1
+                    rel_nf = ' rel="nofollow"' if (key not in indexable_via_keys and 'nofollow' not in attrs.lower()) else ''
+                    return f'<a class="via-chip"{attrs} href="../via/{key}"{rel_nf}>{esc(name)}</a>'
+                s2 = CHIP_RE.sub(repl, s2)
+            if 'class="via-chip"' in s2:
+                def repl_a(m):
+                    a1, key, a2 = m.group(1), m.group(2).strip(), m.group(3)
+                    all_a = (a1 + a2).lower()
+                    if key not in indexable_via_keys and "nofollow" not in all_a:
+                        return f'<a class="via-chip"{a1}href="../via/{key}"{a2} rel="nofollow">'
                     return m.group(0)
-                linked += 1
-                return (f'<a class="via-chip"{attrs} href="../via/{key}">{esc(name)}</a>')
-
-            s2 = CHIP_RE.sub(repl, s)
+                s2 = a_chip_re.sub(repl_a, s2)
             if s2 != s:
                 p.write_text(s2, encoding="utf-8")
     print(f"via-chips linked on route pages: {linked}")

@@ -157,6 +157,21 @@
     if (dir === 'down') return sts.length ? bjFromStop(sts[sts.length - 1], 'down') : null;
     return sts.length ? bjFromStop(sts[sts.length - 1], 'up') : parseTime(b.arrival_time);
   }
+  function bjStopTimeRes(b, posIdx, dir) {
+    var exact = bjStopMin(b, posIdx, dir);
+    if (exact != null) return { min: exact, approx: false };
+    if (dir === 'up' && typeof window !== 'undefined' && typeof window.bjEstimatedStop === 'function') {
+      var sts = b.stoppages || [];
+      if (sts.length) {
+        var est = null;
+        if (posIdx === 0) est = window.bjEstimatedStop(b, 0, 'up');
+        else if (posIdx >= 1 && posIdx <= sts.length) est = window.bjEstimatedStop(b, posIdx - 1, 'up');
+        else est = parseTime(b.arrival_time) || window.bjEstimatedStop(b, sts.length - 1, 'up');
+        if (est != null) return { min: est, approx: true };
+      }
+    }
+    return { min: null, approx: false };
+  }
 
     /* ---- 4. Autocomplete v2: fuzzy + alias aware, full name coverage ----
      ux-fixes.js autocomplete does prefix/substring only and reads just the
@@ -663,14 +678,26 @@
         var isStub = id.indexOf('wbbustimecom') === 0 ? -50 : 0;
         var isBusClone = /\sBus$/i.test(nm) ? -25 : 0;
         var hasParenTrunc = /\([^)]*$/.test(nm) ? -15 : 0;
-        return (normRegKey(b) ? 5000 : 0) + (x.fwd ? 1000 : 0) + (x.fi === 0 ? 100 : 0) + ((b.stoppages || []).length * 2) + isStub + isBusClone + hasParenTrunc;
+        return (normRegKey(b) ? 5000 : 0) + (x.fwd ? 1000 : 0) + (x.depMin != null && !x.approx ? 150 : 0) + (x.fi === 0 ? 100 : 0) + ((b.stoppages || []).length * 2) + isStub + isBusClone + hasParenTrunc;
       }
       function dedupRows(list, isRoute) {
-        var out = [], byRegTimed = new Map(), byRegUntimed = new Map(), byName = new Map(), byUntimed = new Map();
+        var out = [], byRegTimed = new Map(), byRegUntimed = new Map(), byName = new Map(), byNameTimed = new Map(), byUntimed = new Map();
         var timed = [], untimed = [];
         for (var li = 0; li < list.length; li++) {
           if (list[li].depMin != null) timed.push(list[li]);
           else untimed.push(list[li]);
+        }
+        function addTimedIndex(idx, reg, sk, rd, ro) {
+          if (reg) {
+            byRegTimed.set(reg + '|' + out[idx].depMin, idx);
+            byRegTimed.set(reg + '|' + rd, idx);
+          }
+          if (sk && rd) {
+            var ntk = sk + '|' + rd + '|' + ro;
+            var ntArr = byNameTimed.get(ntk) || [];
+            ntArr.push(idx);
+            byNameTimed.set(ntk, ntArr);
+          }
         }
         for (var ti = 0; ti < timed.length; ti++) {
           var r = timed[ti];
@@ -696,19 +723,12 @@
           }
           if (hitIdx >= 0) {
             if (rowScore(r) > rowScore(out[hitIdx])) out[hitIdx] = r;
-            var keptReg = normRegKey(out[hitIdx].b) || reg;
-            if (keptReg) {
-              byRegTimed.set(keptReg + '|' + r.depMin, hitIdx);
-              byRegTimed.set(keptReg + '|' + rd, hitIdx);
-            }
+            addTimedIndex(hitIdx, normRegKey(out[hitIdx].b) || reg, sk, rd, ro);
             continue;
           }
           var newIdx = out.length;
           out.push(r);
-          if (reg) {
-            byRegTimed.set(reg + '|' + r.depMin, newIdx);
-            byRegTimed.set(reg + '|' + rd, newIdx);
-          }
+          addTimedIndex(newIdx, reg, sk, rd, ro);
           candIdxs.push(newIdx);
           byName.set(nk, candIdxs);
         }
@@ -718,10 +738,19 @@
           var urd = normPlaceAlias((ur.fwd ? ur.b.destination : ur.b.origin) || (isRoute ? to : ''));
           var uro = normPlaceAlias((ur.fwd ? ur.b.origin : ur.b.destination) || '');
           var ucor = urd + (isRoute ? '' : '|' + uro);
-          var origDep = parseTime(ur.b && ur.b.departure_time);
+          var origDep = ur.fwd ? parseTime(ur.b && ur.b.departure_time) : null;
           var clk = origDep != null ? String(origDep) : 'nt';
+          if (clk === 'nt' && ureg && byRegTimed.has(ureg + '|' + urd)) continue;
+          var usk = routeBusKey(ur.b);
+          if (clk === 'nt' && usk && urd) {
+            var ntHits = byNameTimed.get(usk + '|' + urd + '|' + uro) || [];
+            var skipUntimed = false;
+            for (var nti = 0; nti < ntHits.length; nti++) {
+              if (sameReg(ureg, normRegKey(out[ntHits[nti]].b))) { skipUntimed = true; break; }
+            }
+            if (skipUntimed) continue;
+          }
           if (ureg) {
-            if (clk === 'nt' && byRegTimed.has(ureg + '|' + urd)) continue;
             var urk = ureg + '|' + clk + '|' + ucor;
             if (byRegUntimed.has(urk)) {
               var uri = byRegUntimed.get(urk);
@@ -764,31 +793,38 @@
           if (fi < 0 || ti < 0 || fi === ti) return;
           if (stop && bjPosIn(b, stop) < 0) return;
           var fwd = fi < ti;
-          var depMin = fwd ? bjStopMin(b, fi, 'up') : bjStopMin(b, fi, 'down');
-          if (depMin == null && fwd && fi === 0) depMin = parseTime(b.departure_time);
-          rawRows.push({ b: b, fwd: fwd, depMin: depMin, fi: fi, ti: ti });
+          var depRes = bjStopTimeRes(b, fi, fwd ? 'up' : 'down');
+          rawRows.push({ b: b, fwd: fwd, depMin: depRes.min, approx: depRes.approx, fi: fi, ti: ti });
         });
         rows = dedupRows(rawRows, true);
       } else if (stop) {
         var rawStopRows = [];
         var sCands = (typeof bjFindCandidateBuses === 'function') ? bjFindCandidateBuses(stop) : all;
         sCands.forEach(function (b) {
-          var mS = null;
-          (b.stoppages || []).forEach(function (s) {
-            if (!mS && placeMatches(s.name, stop)) mS = s;
-          });
+          var sts = b.stoppages || [];
+          var mIdx = -1;
+          for (var si = 0; si < sts.length; si++) {
+            if (placeMatches(sts[si].name, stop)) { mIdx = si; break; }
+          }
+          var mS = mIdx >= 0 ? sts[mIdx] : null;
           var isO = placeMatches(b.origin, stop);
           var isD = placeMatches(b.destination, stop);
           if (!mS && !isO && !isD) return;
           var tU = mS ? bjFromStop(mS, 'up') : null;
-          var tD = mS ? bjFromStop(mS, 'down') : null;
+          var uApprox = false;
           if (isO) {
             var dO = parseTime(b.departure_time);
             if (dO != null) tU = dO;
           }
-          if (tU != null) rawStopRows.push({ b: b, fwd: true, depMin: tU });
-          if (tD != null) rawStopRows.push({ b: b, fwd: false, depMin: tD });
-          if (tU == null && tD == null) rawStopRows.push({ b: b, fwd: true, depMin: null, untimed: true });
+          if (tU == null && typeof window !== 'undefined' && typeof window.bjEstimatedStop === 'function' && sts.length) {
+            if (mIdx >= 0) tU = window.bjEstimatedStop(b, mIdx, 'up');
+            else if (isO) tU = window.bjEstimatedStop(b, 0, 'up');
+            if (tU != null) uApprox = true;
+          }
+          var tD = mS ? bjFromStop(mS, 'down') : null;
+          if (tU != null) rawStopRows.push({ b: b, fwd: true, depMin: tU, approx: uApprox });
+          if (tD != null) rawStopRows.push({ b: b, fwd: false, depMin: tD, approx: false });
+          if (tU == null && tD == null) rawStopRows.push({ b: b, fwd: true, depMin: null, approx: false, untimed: true });
         });
         rows = dedupRows(rawStopRows, false);
         var seenStopIds = {};
@@ -839,15 +875,16 @@
             var pos = bjPosIn(b, q);
             var stsLen = (b.stoppages || []).length;
             if (pos === 0) {
-              rawSingleRows.push({ b: b, fwd: true, depMin: parseTime(b.departure_time) });
+              var dep0 = bjStopTimeRes(b, 0, 'up');
+              rawSingleRows.push({ b: b, fwd: true, depMin: dep0.min, approx: dep0.approx });
               return;
             }
             if (pos > 0) {
               var td = bjStopMin(b, pos, 'down');
-              var tu = pos <= stsLen ? bjStopMin(b, pos, 'up') : null;
-              if (td != null) rawSingleRows.push({ b: b, fwd: false, depMin: td });
-              if (tu != null) rawSingleRows.push({ b: b, fwd: true, depMin: tu });
-              if (td == null && tu == null) rawSingleRows.push({ b: b, fwd: pos <= stsLen, depMin: null });
+              var tuRes = pos <= stsLen ? bjStopTimeRes(b, pos, 'up') : { min: null, approx: false };
+              if (td != null) rawSingleRows.push({ b: b, fwd: false, depMin: td, approx: false });
+              if (tuRes.min != null) rawSingleRows.push({ b: b, fwd: true, depMin: tuRes.min, approx: tuRes.approx });
+              if (td == null && tuRes.min == null) rawSingleRows.push({ b: b, fwd: pos <= stsLen, depMin: null, approx: false });
               return;
             }
           }
@@ -875,14 +912,10 @@
       var rel = function (t) { return t == null ? Infinity : (t < now ? t + 1440 : t) - now; };
       if (!window.__bjTimeQuery) {
         rows.sort(function (x, y) {
-          var tx = x.depMin != null && x.depMin >= now ? 0 : (x.depMin == null ? 1 : 2);
-          var ty = y.depMin != null && y.depMin >= now ? 0 : (y.depMin == null ? 1 : 2);
+          var tx = x.depMin != null ? (x.depMin >= now ? 0 : 2) : (isFreqBus(x.b) ? 1 : 3);
+          var ty = y.depMin != null ? (y.depMin >= now ? 0 : 2) : (isFreqBus(y.b) ? 1 : 3);
           if (tx !== ty) return tx - ty;
-          if (tx === 1) {
-            var fx = isFreqBus(x.b) ? 0 : 1, fy = isFreqBus(y.b) ? 0 : 1;
-            if (fx !== fy) return fx - fy;
-            return 0;
-          }
+          if (tx === 1 || tx === 3) return 0;
           return rel(x.depMin) - rel(y.depMin);
         });
       }
@@ -981,10 +1014,10 @@
           var revBadge = isRet ? '<span class="rc-ret"><span class="label-en">RETURN</span><span class="label-bn">ফেরার বাস</span></span>' : '';
           var ro = isRet ? b.destination : b.origin;
           var rd = isRet ? b.origin : b.destination;
-          var isFreq = /^(cstc|wbtc|ac-|s-|e-|eb-|c-|v-|d-|m-|[0-9]{1,3}[a-z]?\b)/i.test(b.bus_name || '') ||
-            /(city|wbtc|cstc|mini\s*bus)/i.test((b.bus_type || '') + ' ' + (b.operator || ''));
+          var isFreq = isFreqBus(b);
           var noTimeText = isFreq ? '<span class="label-en">Frequent (~10-15m)</span><span class="label-bn">ঘন ঘন (১০-১৫ মি.)</span>' : '<span class="label-en">Time not listed</span><span class="label-bn">সময় জানা নেই</span>';
-          var tPill = r.depMin != null ? '<span class="time-pill">' + icon('clock') + ' ' + fmtTime(r.depMin) + (r.depMin < now ? ' · <span class="label-en">tomorrow</span><span class="label-bn">আগামীকাল</span>' : '') + (isNear ? ' · <b style="color:var(--amber)">' + countdownText(rel(r.depMin)) + '</b>' : '') + '</span>' : '<span class="time-pill" style="opacity:' + (isFreq ? '.85' : '.55') + ';font-weight:500">' + icon('clock') + ' ' + noTimeText + '</span>';
+          var tMain = r.depMin != null ? ((r.approx ? '~' : '') + fmtTime(r.depMin) + (r.approx ? ' <span class="est-badge" style="font-size:10px;opacity:.85;font-weight:700">(Est.)</span>' : '')) : '';
+          var tPill = r.depMin != null ? '<span class="time-pill">' + icon('clock') + ' ' + tMain + (r.depMin < now ? ' · <span class="label-en">tomorrow</span><span class="label-bn">আগামীকাল</span>' : '') + (isNear ? ' · <b style="color:var(--amber)">' + countdownText(rel(r.depMin)) + '</b>' : '') + '</span>' : '<span class="time-pill" style="opacity:' + (isFreq ? '.85' : '.55') + ';font-weight:500">' + icon('clock') + ' ' + noTimeText + '</span>';
           var seatBtn = bookChip(b, ro, rd, r.depMin != null && r.depMin < now);
           return '<div class="result-item rc' + (isNear ? ' near' : '') + '" style="--i:' + (i % RC_BATCH) + '" onclick="location.hash=' + String.fromCharCode(39) + '#/bus/' + encodeURIComponent(b.id) + String.fromCharCode(39) + '">' +
             '<div class="ri-main">' +
@@ -1017,9 +1050,11 @@
             pToday.forEach(function (r, i) { out.push(rowCard(r, i)); });
           }
           var unAll = oUn.concat(pUn);
-          if (unAll.length) {
-            out.push('<div class="rc-glabel"><span class="label-en">Frequent &amp; time not listed (' + unAll.length + ')</span><span class="label-bn">নিয়মিত ও সময় অজানা (' + bnD(unAll.length) + ')</span></div>');
-            unAll.forEach(function (r, i) { out.push(rowCard(r, i)); });
+          var freqUn = [], noTimeUn = [];
+          unAll.forEach(function (r) { (isFreqBus(r.b) ? freqUn : noTimeUn).push(r); });
+          if (freqUn.length) {
+            out.push('<div class="rc-glabel"><span class="label-en">Frequent city services (' + freqUn.length + ')</span><span class="label-bn">নিয়মিত সিটি বাস (' + bnD(freqUn.length) + ')</span></div>');
+            freqUn.forEach(function (r, i) { out.push(rowCard(r, i)); });
           }
           if (oTmr.length) {
             out.push('<div class="rc-glabel"><span class="label-en">Starting from ' + esc(fromCity) + ' · Tomorrow (' + oTmr.length + ')</span><span class="label-bn">' + esc(pn(fromCity)) + ' থেকে · আগামীকাল (' + bnD(oTmr.length) + ')</span></div>');
@@ -1028,6 +1063,10 @@
           if (pTmr.length) {
             out.push('<div class="rc-glabel"><span class="label-en">Passing through ' + esc(fromCity) + ' · Tomorrow (' + pTmr.length + ')</span><span class="label-bn">' + esc(pn(fromCity)) + ' হয়ে · আগামীকাল (' + bnD(pTmr.length) + ')</span></div>');
             pTmr.forEach(function (r, i) { out.push(rowCard(r, i)); });
+          }
+          if (noTimeUn.length) {
+            out.push('<div class="rc-glabel"><span class="label-en">Time not listed (' + noTimeUn.length + ')</span><span class="label-bn">সময় অজানা (' + bnD(noTimeUn.length) + ')</span></div>');
+            noTimeUn.forEach(function (r, i) { out.push(rowCard(r, i)); });
           }
         } else {
           subset.forEach(function (r, i) { out.push(rowCard(r, i)); });

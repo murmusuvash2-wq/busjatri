@@ -229,6 +229,7 @@
     var est = bjEstimatedStop(b, stopIndex, dir);
     return est == null ? null : { t: est, approx: true };
   }
+  if (typeof window !== 'undefined') window.bjEstimatedStop = bjEstimatedStop;
   function bjStopMin(b, posIdx, dir) {
     var sts = b.stoppages || [];
     if (posIdx === 0) {

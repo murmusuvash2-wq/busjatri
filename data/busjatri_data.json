@@ -895,7 +895,7 @@
           "name": "S.CITY"
         },
         {
-          "name": "CHINGRIGHATA"
+          "name": "Chingrighata"
         },
         {
           "name": "SUKANTA NAGAR"
@@ -913,7 +913,7 @@
           "name": "TECHONOPOLIS"
         },
         {
-          "name": "NEWTOWN"
+          "name": "New Town"
         },
         {
           "name": "HOMETOWN"
@@ -1301,10 +1301,10 @@
           "name": "PTS"
         },
         {
-          "name": "RABINDRA SADAN"
+          "name": "Rabindra Sadan"
         },
         {
-          "name": "ESPLANADE"
+          "name": "Esplanade"
         },
         {
           "name": "MISSION ROW XING"
@@ -1719,7 +1719,7 @@
           "name": "S.CITY"
         },
         {
-          "name": "CHINGRIGHATA"
+          "name": "Chingrighata"
         },
         {
           "name": "NICCO PARK"
@@ -1734,7 +1734,7 @@
           "name": "TECHNOPOLIS"
         },
         {
-          "name": "NEW TOWN"
+          "name": "New Town"
         },
         {
           "name": "HOME TOWN"
@@ -1867,7 +1867,7 @@
           "no": 10
         },
         {
-          "name": "ULTADANGA",
+          "name": "Ultadanga",
           "no": 11
         },
         {
@@ -2001,7 +2001,7 @@
           "name": "TECHONOPOLIS"
         },
         {
-          "name": "NEW TOWN"
+          "name": "New Town"
         },
         {
           "name": "HOME TOWN"
@@ -10097,7 +10097,7 @@
     {
       "id": "kalyan-dinhata-siliguri-1334",
       "bus_name": "KALYAN",
-      "reg_no": "‌‍WB63B6517",
+      "reg_no": "WB63B6517",
       "operator": "—",
       "bus_type": "Private - NON AC",
       "origin": "Dinhata",
@@ -34938,83 +34938,6 @@
       "source": "bussathi.in",
       "total_stoppages": 9,
       "detail_url": "https://bussathi.in/bus/258"
-    },
-    {
-      "id": "dharmaraj-sehara-bazar-bankura-0",
-      "bus_name": "DHARMARAJ",
-      "reg_no": "WB19A3696",
-      "operator": "DHARMARAJ TRAVELS",
-      "bus_type": "Private - NON AC",
-      "origin": "Sehara Bazar",
-      "destination": "Bankura",
-      "departure_time": "6:45 AM",
-      "arrival_time": "10:45 AM",
-      "contact_number": "8157351024",
-      "depot_name": "Sehara Bazar",
-      "route": "Sehara Bazar - Bankura",
-      "stoppages": [
-        {
-          "name": "Khandaghosh",
-          "up_time": "6:45 AM",
-          "no": 1
-        },
-        {
-          "name": "Rasulpur",
-          "up_time": "7:10 AM",
-          "is_est_up": true,
-          "no": 2
-        },
-        {
-          "name": "Patrasayer",
-          "up_time": "7:40 AM",
-          "is_est_up": true,
-          "no": 3
-        },
-        {
-          "name": "Dhansimla",
-          "up_time": "8:05 AM",
-          "is_est_up": true,
-          "no": 5
-        },
-        {
-          "name": "Sonamukhi",
-          "up_time": "8:30 AM",
-          "is_est_up": true,
-          "no": 6
-        },
-        {
-          "name": "Rampur",
-          "up_time": "9:00 AM",
-          "is_est_up": true,
-          "no": 7
-        },
-        {
-          "name": "Bhairabdanga",
-          "up_time": "9:25 AM",
-          "is_est_up": true,
-          "no": 8
-        },
-        {
-          "name": "Chhandar",
-          "up_time": "9:50 AM",
-          "is_est_up": true,
-          "no": 10
-        },
-        {
-          "name": "Beliatore",
-          "up_time": "10:20 AM",
-          "is_est_up": true,
-          "no": 11
-        },
-        {
-          "name": "Makurgram",
-          "up_time": "10:45 AM",
-          "no": 12
-        }
-      ],
-      "source": "bussathi.in",
-      "total_stoppages": 10,
-      "detail_url": "https://bussathi.in/bus/259"
     },
     {
       "id": "dinabandhu-dhumsai-belpahari-199",
@@ -330089,7 +330012,7 @@
     {
       "id": "digha-to-dumdum-station",
       "bus_name": "Digha to Dumdum Station",
-      "reg_no": "",
+      "reg_no": "WBTC150084",
       "operator": "WBTC",
       "bus_type": "Government - NON AC",
       "origin": "Digha",
@@ -433851,7 +433774,7 @@
     {
       "id": "dharmaraj-travels-seharabazar-bankura-bus-stand",
       "bus_name": "Dharmaraj Travels",
-      "reg_no": "",
+      "reg_no": "WB19A3696",
       "operator": "—",
       "bus_type": "Private - NON AC",
       "origin": "Seharabazar",
@@ -438099,7 +438022,7 @@
     {
       "id": "gobinda-midnapore-central-bus-stand-kanthi-central-bus-stand",
       "bus_name": "Gobinda",
-      "reg_no": "",
+      "reg_no": "WB-33F-0379",
       "operator": "—",
       "bus_type": "Private - NON AC",
       "origin": "Midnapore Central Bus Stand",
@@ -480035,7 +479958,7 @@
     },
     {
       "id": "sbstc-digha-midnapur-4627",
-      "bus_name": "SBSTC Digha-Digha via Kolkata",
+      "bus_name": "SBSTC Digha-Midnapur via Kolkata",
       "reg_no": "WB 39E 5641",
       "operator": "SBSTC",
       "bus_type": "Government - SBSTC",
@@ -504875,774 +504798,6 @@
       "service_note": ""
     },
     {
-      "id": "sbstc-kolkata-rampurhat-4971",
-      "bus_name": "SBSTC Kolkata-Rampurhat",
-      "reg_no": "WB 39E 7659",
-      "operator": "SBSTC",
-      "bus_type": "Government - SBSTC",
-      "origin": "Kolkata",
-      "destination": "Rampurhat",
-      "departure_time": "",
-      "arrival_time": "",
-      "contact_number": "",
-      "depot_name": "Rampurhat",
-      "route": "Kolkata - Toll Plaza - Santragachi - Salap - Dankuni - Shaktigarh - Burdwan Station - Dewandighi - Norja More - Muratipur - Natunhat - Palitpur - Nutangram - Pirtala - Futisanko - Sundarpur - Bahadurpur - Koralitala More - Kuli - Khargram - Eroali - Parulia - Budhigram - Tarapith - Barshal - Rampurhat",
-      "stoppages": [
-        {
-          "no": 1,
-          "name": "Kolkata",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 2,
-          "name": "Toll Plaza",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 3,
-          "name": "Santragachi",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 6,
-          "name": "Salap",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 7,
-          "name": "Dankuni",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 9,
-          "name": "Shaktigarh",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 10,
-          "name": "Burdwan Station",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 11,
-          "name": "Dewandighi",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 12,
-          "name": "Norja More",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 13,
-          "name": "Muratipur",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 14,
-          "name": "Natunhat",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 15,
-          "name": "Palitpur",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 16,
-          "name": "Nutangram",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 17,
-          "name": "Pirtala",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 18,
-          "name": "Futisanko",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 20,
-          "name": "Sundarpur",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 21,
-          "name": "Bahadurpur",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 22,
-          "name": "Koralitala More",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 23,
-          "name": "Kuli",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 24,
-          "name": "Khargram",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 25,
-          "name": "Eroali",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 26,
-          "name": "Parulia",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 27,
-          "name": "Budhigram",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 28,
-          "name": "Tarapith",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 29,
-          "name": "Barshal",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 30,
-          "name": "Rampurhat",
-          "up_time": "",
-          "down_time": ""
-        }
-      ],
-      "source": "SBSTC Rampurhat Depot (operator route chart)",
-      "time_source": "SBSTC Rampurhat Depot (operator route chart)",
-      "total_stoppages": 26,
-      "detail_url": "",
-      "service_note": ""
-    },
-    {
-      "id": "sbstc-rampurhat-kolkata-4972",
-      "bus_name": "SBSTC Rampurhat-Kolkata",
-      "reg_no": "WB 39E 7659",
-      "operator": "SBSTC",
-      "bus_type": "Government - SBSTC",
-      "origin": "Rampurhat",
-      "destination": "Kolkata",
-      "departure_time": "",
-      "arrival_time": "",
-      "contact_number": "",
-      "depot_name": "Rampurhat",
-      "route": "Rampurhat - Barshal - Tarapith - Budhigram - Parulia - Eroali - Khargram - Kuli - Koralitala More - Bahadurpur - Sundarpur - Futisanko - Pirtala - Nutangram - Palitpur - Natunhat - Muratipur - Norja More - Dewandighi - Burdwan Station - Shaktigarh - Dankuni - Salap - Santragachi - Toll Plaza - Kolkata",
-      "stoppages": [
-        {
-          "no": 1,
-          "name": "Rampurhat",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 2,
-          "name": "Barshal",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 3,
-          "name": "Tarapith",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 4,
-          "name": "Budhigram",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 5,
-          "name": "Parulia",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 6,
-          "name": "Eroali",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 7,
-          "name": "Khargram",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 8,
-          "name": "Kuli",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 9,
-          "name": "Koralitala More",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 10,
-          "name": "Bahadurpur",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 11,
-          "name": "Sundarpur",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 12,
-          "name": "Futisanko",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 13,
-          "name": "Pirtala",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 14,
-          "name": "Nutangram",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 15,
-          "name": "Palitpur",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 16,
-          "name": "Natunhat",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 17,
-          "name": "Muratipur",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 18,
-          "name": "Norja More",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 19,
-          "name": "Dewandighi",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 20,
-          "name": "Burdwan Station",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 21,
-          "name": "Shaktigarh",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 23,
-          "name": "Dankuni",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 24,
-          "name": "Salap",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 27,
-          "name": "Santragachi",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 28,
-          "name": "Toll Plaza",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 29,
-          "name": "Kolkata",
-          "up_time": "",
-          "down_time": ""
-        }
-      ],
-      "source": "SBSTC Rampurhat Depot (operator route chart)",
-      "time_source": "SBSTC Rampurhat Depot (operator route chart)",
-      "total_stoppages": 26,
-      "detail_url": "",
-      "service_note": ""
-    },
-    {
-      "id": "sbstc-midnapur-digha-4973",
-      "bus_name": "SBSTC Midnapur-Digha via Kolkata",
-      "reg_no": "WB 39E 5641",
-      "operator": "SBSTC",
-      "bus_type": "Government - SBSTC",
-      "origin": "Midnapur",
-      "destination": "Digha",
-      "departure_time": "",
-      "arrival_time": "",
-      "contact_number": "",
-      "depot_name": "Midnapore",
-      "route": "Midnapur - Chowringhee More - Basantapur - Debra - Ashari - Panshkura Bypass - Mechogram - Kolaghat - Bagnan - Uluberia Checkpost - Panchla - Ranihati - Dhulagarh - Santragachi - Toll Plaza - Esplanade (Halt) - Toll Plaza - Santragachi - Dhulagarh - Ranihati - Panchla - Uluberia Checkpost - Bagnan - Kolaghat - Mecheda - Radhamoni - Nimtauri - Nandakumar - Norghat - Chandipur - Bajkul - Henria - Nachinda - Contai - Pichaboni - Chaulkhola - Balisai - Ramnagar - Old Digha",
-      "stoppages": [
-        {
-          "no": 1,
-          "name": "Midnapur",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 2,
-          "name": "Chowringhee More",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 3,
-          "name": "Basantapur",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 4,
-          "name": "Debra",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 5,
-          "name": "Ashari",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 6,
-          "name": "Panshkura Bypass",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 7,
-          "name": "Mechogram",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 8,
-          "name": "Kolaghat",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 9,
-          "name": "Bagnan",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 10,
-          "name": "Uluberia Checkpost",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 11,
-          "name": "Panchla",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 12,
-          "name": "Ranihati",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 13,
-          "name": "Dhulagarh",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 19,
-          "name": "Santragachi",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 20,
-          "name": "Toll Plaza",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 21,
-          "name": "Esplanade (Halt)",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 30,
-          "name": "Mecheda",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 31,
-          "name": "Radhamoni",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 32,
-          "name": "Nimtauri",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 33,
-          "name": "Nandakumar",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 34,
-          "name": "Norghat",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 35,
-          "name": "Chandipur",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 36,
-          "name": "Bajkul",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 37,
-          "name": "Henria",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 38,
-          "name": "Nachinda",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 39,
-          "name": "Contai",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 40,
-          "name": "Pichaboni",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 41,
-          "name": "Chaulkhola",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 42,
-          "name": "Balisai",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 43,
-          "name": "Ramnagar",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 44,
-          "name": "Old Digha",
-          "up_time": "",
-          "down_time": ""
-        }
-      ],
-      "source": "SBSTC Midnapore Depot (operator route chart)",
-      "time_source": "SBSTC Midnapore Depot (operator route chart)",
-      "total_stoppages": 39,
-      "detail_url": "",
-      "service_note": ""
-    },
-    {
-      "id": "sbstc-digha-midnapur-4974",
-      "bus_name": "SBSTC Digha-Digha via Kolkata",
-      "reg_no": "WB 39E 5641",
-      "operator": "SBSTC",
-      "bus_type": "Government - SBSTC",
-      "origin": "Digha",
-      "destination": "Midnapur",
-      "departure_time": "",
-      "arrival_time": "",
-      "contact_number": "",
-      "depot_name": "Midnapore",
-      "route": "Old Digha - Ramnagar - Balisai - Chaulkhola - Pichaboni - Contai - Nachinda - Henria - Bajkul - Chandipur - Norghat - Nandakumar - Nimtauri - Radhamoni - Mecheda - Kolaghat - Bagnan - Uluberia Checkpost - Panchla - Ranihati - Dhulagarh - Santragachi - Toll Plaza - Esplanade (Halt) - Toll Plaza - Santragachi - Dhulagarh - Ranihati - Panchla - Uluberia Checkpost - Bagnan - Kolaghat - Mechogram - Panshkura Bypass - Ashari - Debra - Basantapur - Chowringhee More - Midnapur",
-      "stoppages": [
-        {
-          "no": 1,
-          "name": "Old Digha",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 2,
-          "name": "Ramnagar",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 3,
-          "name": "Balisai",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 4,
-          "name": "Chaulkhola",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 5,
-          "name": "Pichaboni",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 6,
-          "name": "Contai",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 7,
-          "name": "Nachinda",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 8,
-          "name": "Henria",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 9,
-          "name": "Bajkul",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 10,
-          "name": "Chandipur",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 11,
-          "name": "Norghat",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 12,
-          "name": "Nandakumar",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 13,
-          "name": "Nimtauri",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 14,
-          "name": "Radhamoni",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 15,
-          "name": "Mecheda",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 16,
-          "name": "Kolaghat",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 17,
-          "name": "Bagnan",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 18,
-          "name": "Uluberia Checkpost",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 19,
-          "name": "Panchla",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 20,
-          "name": "Ranihati",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 21,
-          "name": "Dhulagarh",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 27,
-          "name": "Santragachi",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 28,
-          "name": "Toll Plaza",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 29,
-          "name": "Esplanade (Halt)",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 38,
-          "name": "Mechogram",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 39,
-          "name": "Panshkura Bypass",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 40,
-          "name": "Ashari",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 41,
-          "name": "Debra",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 42,
-          "name": "Basantapur",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 43,
-          "name": "Chowringhee More",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 44,
-          "name": "Midnapur",
-          "up_time": "",
-          "down_time": ""
-        }
-      ],
-      "source": "SBSTC Midnapore Depot (operator route chart)",
-      "time_source": "SBSTC Midnapore Depot (operator route chart)",
-      "total_stoppages": 39,
-      "detail_url": "",
-      "service_note": ""
-    },
-    {
       "id": "biswas-travels-illambazar-nabadwip-4975",
       "bus_name": "BISWAS",
       "reg_no": "WB 41K 2961",
@@ -521768,7 +520923,7 @@
       "bus_type": "Private - NON AC",
       "origin": "Nababhat",
       "destination": "Nabadwip",
-      "departure_time": "",
+      "departure_time": "5:25 AM",
       "arrival_time": "",
       "route": "Nababhat - Nabadwip",
       "stoppages": [],
@@ -521861,7 +521016,7 @@
       "bus_type": "Private - NON AC",
       "origin": "Nababhat",
       "destination": "Nabadwip",
-      "departure_time": "",
+      "departure_time": "6:00 AM",
       "arrival_time": "",
       "route": "Nababhat - Nabadwip",
       "stoppages": [],
@@ -522031,7 +521186,7 @@
       "bus_type": "Private - NON AC",
       "origin": "Nababhat",
       "destination": "Nabadwip",
-      "departure_time": "",
+      "departure_time": "6:45 AM",
       "arrival_time": "",
       "route": "Nababhat - Nabadwip",
       "stoppages": [],
@@ -522047,7 +521202,7 @@
       "bus_type": "Private - NON AC",
       "origin": "Nababhat",
       "destination": "Nabadwip",
-      "departure_time": "",
+      "departure_time": "7:15 AM",
       "arrival_time": "",
       "route": "Nababhat - Nabadwip",
       "stoppages": [],
@@ -533203,7 +532358,7 @@
         },
         {
           "no": 12,
-          "name": "RABINDRA SADAN",
+          "name": "Rabindra Sadan",
           "up_time": "",
           "down_time": ""
         },
@@ -533221,7 +532376,7 @@
         },
         {
           "no": 15,
-          "name": "ESPLANADE",
+          "name": "Esplanade",
           "up_time": "",
           "down_time": ""
         },
@@ -533239,7 +532394,7 @@
         },
         {
           "no": 18,
-          "name": "SEALDAH",
+          "name": "Sealdah",
           "up_time": "",
           "down_time": ""
         },
@@ -610603,42 +609758,6 @@
       "total_stoppages": 7
     },
     {
-      "id": "bardhaman-memari-tarakeswar-3",
-      "bus_name": "Memari – Tarakeswar",
-      "reg_no": "",
-      "operator": "Private",
-      "bus_type": "Private",
-      "origin": "Memari",
-      "destination": "Tarakeswar",
-      "departure_time": "6:20 AM",
-      "arrival_time": "8:30 AM",
-      "contact_number": "Not Available !",
-      "depot_name": "Purba Bardhaman MV",
-      "route": "Memari - Tarakeswar",
-      "stoppages": [
-        {
-          "name": "Memari",
-          "up_time": "6:20 AM",
-          "down_time": "11:20 AM",
-          "no": 1
-        },
-        {
-          "name": "Surekalna",
-          "up_time": "7:20 AM",
-          "down_time": "10:20 AM",
-          "no": 3
-        },
-        {
-          "name": "Tarakeswar",
-          "up_time": "8:30 AM",
-          "down_time": "9:10 AM",
-          "no": 6
-        }
-      ],
-      "source": "Purba Bardhaman MV Section (Official PDF)",
-      "total_stoppages": 3
-    },
-    {
       "id": "bardhaman-hematpur-hematpur-3",
       "bus_name": "Hematpur – Hematpur",
       "reg_no": "",
@@ -623538,7 +622657,7 @@
     {
       "id": "kalyan-siliguri-dinhata",
       "bus_name": "KALYAN",
-      "reg_no": "‌‍WB63B6517",
+      "reg_no": "WB63B6517",
       "operator": "Private",
       "bus_type": "Private",
       "origin": "Siliguri",
@@ -644595,61 +643714,6 @@
         {
           "no": 6,
           "name": "Taldangra",
-          "up_time": "12:00 PM",
-          "down_time": ""
-        }
-      ],
-      "source": "wbbustime.in",
-      "total_stoppages": 6,
-      "detail_url": "https://busjatri.in/"
-    },
-    {
-      "id": "gobinda-midnapore-central-kanthi-central",
-      "bus_name": "Gobinda",
-      "reg_no": "WB-33F-0379",
-      "operator": "Gobinda",
-      "bus_type": "Private - NON AC",
-      "origin": "Midnapore Central Bus Stand",
-      "destination": "Kanthi Central",
-      "departure_time": "8:45 AM",
-      "arrival_time": "12:00 PM",
-      "contact_number": "Not Available !",
-      "depot_name": "",
-      "route": "Midnapore Central Bus Stand - Kanthi Central",
-      "stoppages": [
-        {
-          "no": 1,
-          "name": "Midnapore Central Bus Stand",
-          "up_time": "8:45 AM",
-          "down_time": ""
-        },
-        {
-          "no": 2,
-          "name": "Kharagpur",
-          "up_time": "9:45 AM",
-          "down_time": ""
-        },
-        {
-          "no": 3,
-          "name": "Belda",
-          "up_time": "10:45 AM",
-          "down_time": ""
-        },
-        {
-          "no": 4,
-          "name": "Egra",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 5,
-          "name": "Kanthi Central Bus Stand",
-          "up_time": "",
-          "down_time": ""
-        },
-        {
-          "no": 6,
-          "name": "Kanthi Central",
           "up_time": "12:00 PM",
           "down_time": ""
         }
@@ -695407,134 +694471,6 @@
       "total_stoppages": 30,
       "detail_url": "https://busgo.in/bus/ac37c-wbtc150083-1949",
       "is_estimated_arrival": true
-    },
-    {
-      "id": "busgo-digha-to-dumdum-station-digha-dum-dum",
-      "bus_name": "Digha to Dumdum Station",
-      "reg_no": "WBTC150084",
-      "operator": "—",
-      "bus_type": "Private - NON AC",
-      "origin": "Digha",
-      "destination": "Dum Dum",
-      "departure_time": "6:15 AM",
-      "arrival_time": "10:45 AM",
-      "contact_number": "Not Available !",
-      "depot_name": "",
-      "route": "Digha - Dum Dum",
-      "stoppages": [
-        {
-          "no": 1,
-          "name": "Digha",
-          "up_time": "6:15 AM",
-          "down_time": ""
-        },
-        {
-          "no": 2,
-          "name": "New Digha",
-          "up_time": "6:30 AM",
-          "down_time": ""
-        },
-        {
-          "no": 3,
-          "name": "Ramnagar",
-          "up_time": "6:45 AM",
-          "down_time": ""
-        },
-        {
-          "no": 4,
-          "name": "Balisai",
-          "up_time": "7:05 AM",
-          "down_time": ""
-        },
-        {
-          "no": 5,
-          "name": "Contai",
-          "up_time": "7:20 AM",
-          "down_time": ""
-        },
-        {
-          "no": 6,
-          "name": "Henria",
-          "up_time": "7:35 AM",
-          "down_time": ""
-        },
-        {
-          "no": 7,
-          "name": "Nandakumar",
-          "up_time": "7:50 AM",
-          "down_time": ""
-        },
-        {
-          "no": 8,
-          "name": "Mecheda",
-          "up_time": "8:05 AM",
-          "down_time": ""
-        },
-        {
-          "no": 9,
-          "name": "Radhamoni",
-          "up_time": "8:20 AM",
-          "down_time": ""
-        },
-        {
-          "no": 10,
-          "name": "Kolaghat",
-          "up_time": "8:40 AM",
-          "down_time": ""
-        },
-        {
-          "no": 11,
-          "name": "Bagnan",
-          "up_time": "8:55 AM",
-          "down_time": ""
-        },
-        {
-          "no": 12,
-          "name": "Uluberia Bypass",
-          "up_time": "9:10 AM",
-          "down_time": ""
-        },
-        {
-          "no": 13,
-          "name": "Dhulagarh",
-          "up_time": "9:25 AM",
-          "down_time": ""
-        },
-        {
-          "no": 14,
-          "name": "Salap",
-          "up_time": "9:40 AM",
-          "down_time": ""
-        },
-        {
-          "no": 15,
-          "name": "Bally",
-          "up_time": "9:55 AM",
-          "down_time": ""
-        },
-        {
-          "no": 16,
-          "name": "Dunlop",
-          "up_time": "10:15 AM",
-          "down_time": ""
-        },
-        {
-          "no": 17,
-          "name": "Dumdum Chiriya",
-          "up_time": "10:30 AM",
-          "down_time": ""
-        },
-        {
-          "no": 18,
-          "name": "Dum Dum",
-          "up_time": "10:45 AM",
-          "down_time": ""
-        }
-      ],
-      "source": "busgo.in",
-      "total_stoppages": 18,
-      "detail_url": "https://busgo.in/bus/digha-dumdum-station-wbtc150084-1953",
-      "fare": "₹85"
     },
     {
       "id": "busgo-baba-rakhal-maa-malati-egra-heria",
@@ -862400,9 +861336,9 @@
     }
   },
   "meta": {
-    "total_buses": 6475,
-    "total_routes": 3897,
-    "total_stops": 6991,
+    "total_buses": 6467,
+    "total_routes": 3909,
+    "total_stops": 7098,
     "version": "3.0.0",
     "last_updated": "2026-12-26",
     "name": "BusJatri",

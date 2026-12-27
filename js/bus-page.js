@@ -437,14 +437,21 @@ function bjCycDiffMin(a, b) {
 }
 function bjBuildEstArray(stops, pts, key, anchorDep, anchorArr) {
   var n = stops.length;
+  var minKey = key === 'up_time' ? 'um' : 'dm';
+  function stopOfficialMin(st) {
+    if (!st) return null;
+    if (st[key]) return bjParseClockMin(st[key]);
+    var m = st[minKey];
+    return (typeof m === 'number' && m > 0) ? m : null;
+  }
   var rawKnown = [];
   for (var i = 0; i < n; i++) {
-    var tm = bjParseClockMin(stops[i][key]);
+    var tm = stopOfficialMin(stops[i]);
     if (tm == null && i === 0 && key === 'up_time' && anchorDep) tm = bjParseClockMin(anchorDep);
     if (tm != null) rawKnown.push({ i: i, tm: tm });
   }
   var arrAnchorUsed = false;
-  if (key === 'up_time' && anchorArr && n >= 2 && !stops[n - 1][key]) {
+  if (key === 'up_time' && anchorArr && n >= 2 && stopOfficialMin(stops[n - 1]) == null) {
     var arrTm = bjParseClockMin(anchorArr);
     if (arrTm != null) {
       if (!rawKnown.length) {
@@ -590,11 +597,11 @@ function bjBuildEstArray(stops, pts, key, anchorDep, anchorArr) {
 
   var out = new Array(n);
   for (var k = 0; k < rawKnown.length; k++) out[rawKnown[k].i] = null; // already official
-  if (arrAnchorUsed && !stops[n - 1][key]) {
+  if (arrAnchorUsed && stopOfficialMin(stops[n - 1]) == null) {
     out[n - 1] = bjFmtClockMin(rawKnown[rawKnown.length - 1].tm);
   }
   for (var idx = 0; idx < n; idx++) {
-    if (stops[idx][key] || (idx === 0 && key === 'up_time' && anchorDep)) continue;
+    if (stopOfficialMin(stops[idx]) != null || (idx === 0 && key === 'up_time' && anchorDep)) continue;
     if (idx === n - 1 && arrAnchorUsed) continue;
     var prev = null, next = null;
     for (var p2 = known.length - 1; p2 >= 0; p2--) { if (known[p2].i < idx) { prev = known[p2]; break; } }

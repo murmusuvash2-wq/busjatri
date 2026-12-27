@@ -39,14 +39,27 @@
 .trust-note{margin:12px 0;padding:10px 14px;border:1px solid color-mix(in srgb,var(--accent,#b8791f) 35%,transparent);border-radius:12px;background:color-mix(in srgb,var(--accent,#b8791f) 8%,transparent);color:var(--ink-dim,#665);font-size:.82rem;line-height:1.5}.trust-note strong{color:var(--ink,#222)}
 a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
 .est-tag{display:inline-block;margin-left:5px;padding:1px 5px;border-radius:5px;font-size:.66rem;font-weight:700;letter-spacing:.03em;vertical-align:middle;background:var(--amber-soft,#f6e7c6);color:var(--amber-ink,#6b4610)}
-@media(max-width:759px){.bus-row .dep{font-variant-numeric:tabular-nums;white-space:nowrap}}
+.via-bkt{margin:18px 0 8px;font-size:.82rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.05em;text-transform:uppercase}
+.via-grid{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:760px){.via-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.via-grid .bus-row{margin-bottom:0;height:100%}}
+.via-search-box{display:flex;gap:8px;align-items:center;margin:10px 0 12px}
+.via-search-inp{flex:1;padding:11px 14px;border:1.5px solid var(--line-strong,#d8cfc0);border-radius:12px;background:var(--surface,#fffcf4);color:var(--ink,#211c16);font:inherit;font-size:14px;min-height:44px}
+.via-search-inp:focus{outline:none;border-color:var(--amber,#b8791f);box-shadow:0 0 0 3px var(--amber-soft,rgba(184,121,31,.14))}
+.via-clr-btn{padding:8px 13px;min-height:42px;border-radius:10px;border:1px solid var(--line-strong,#d8cfc0);background:var(--surface-2,#efe6d3);color:var(--ink-dim,#5e5645);font:700 12.5px inherit;cursor:pointer}
+.via-dest-bar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.via-dchip{background:var(--surface,#fffcf4);border:1px solid var(--line,#d8cfc0);border-radius:999px;padding:5px 12px;min-height:34px;font:600 12px inherit;color:var(--ink-dim,#5e5645);cursor:pointer}
+.via-dchip.on{background:var(--amber-soft,#f6e7c6);border-color:var(--amber,#b8791f);color:var(--amber-ink,#6b4610);font-weight:700}
+.via-hubs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0 4px}
+@media(min-width:720px){.via-hubs{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
+.via-hub-card{display:flex;flex-direction:column;gap:3px;padding:11px 13px;background:var(--surface,#fffcf4);border:1px solid var(--line,#d8cfc0);border-radius:12px;text-decoration:none;color:var(--ink,#211c16);transition:border-color .15s,transform .15s}
+.via-hub-card:hover{border-color:var(--amber,#b8791f);transform:translateY(-1px)}
+.via-hub-card strong{font-size:13.5px;font-weight:700;color:var(--ink,#211c16)}
+.via-hub-card span{font-size:11.5px;color:var(--ink-dim,#5e5645)}
+@media(max-width:759px){.bus-row .dep{font-variant-numeric:tabular-nums}}
+.bus-row .dep small{max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://busjatri.in/"}, {"@type": "ListItem", "position": 2, "name": "Stops", "item": "https://busjatri.in/via/"}, {"@type": "ListItem", "position": 3, "name": "Ecopark"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many buses pass through Ecopark?", "acceptedAnswer": {"@type": "Answer", "text": "72 bus services stop at Ecopark. Check the departure board above for timings at this stop."}}, {"@type": "Question", "name": "What is the first bus from Ecopark?", "acceptedAnswer": {"@type": "Answer", "text": "The earliest listed service at Ecopark is 7:15 AM (D-10) towards Amtala."}}, {"@type": "Question", "name": "What is the last bus from Ecopark?", "acceptedAnswer": {"@type": "Answer", "text": "The last listed service at Ecopark is 9:51 PM (SBSTC Karunamoyee-Haldia) towards Karunamoyee."}}, {"@type": "Question", "name": "Which places can I reach from Ecopark by bus?", "acceptedAnswer": {"@type": "Answer", "text": "Direct buses from this stop head to Karunamoyee, Barasat (Chapadali), Ballyhalt, Shapoorji, Park Circus, Saltlake 206, Dakshineswar, Sector V."}}, {"@type": "Question", "name": "Is there a night bus at Ecopark?", "acceptedAnswer": {"@type": "Answer", "text": "No night service is currently listed at Ecopark in the 10 PM – 5 AM window."}}]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Bengali:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Bengali:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
 <style id="bjFooterCss">.footer{text-align:center;padding:36px 18px 40px;color:var(--ink-dim);font-size:12.5px;border-top:1px solid var(--line);margin-top:36px;background:var(--surface,#fffcf4);position:relative;z-index:1}.footer-brand{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin:0 auto 24px;padding-bottom:18px;border-bottom:1px solid var(--line);max-width:640px}.footer-brand-logo{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--font-display,'Fraunces',Georgia,serif);font-size:1.3rem;font-weight:700;color:var(--ink,#211c16);letter-spacing:-.2px;line-height:1}.footer-brand-logo img{width:38px;height:38px;border-radius:50%;object-fit:contain;display:block}.footer-brand-logo strong{color:var(--amber-ink,#6b4610);font-weight:700}.footer-brand-tag{font-size:12.5px;color:var(--ink-dim);margin:0;line-height:1.45}.footer-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 20px;text-align:left;margin:12px auto 24px;max-width:760px}.fcol{display:flex;flex-direction:column}.fcol h4{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber-ink);font-weight:700;margin:0 0 12px;display:flex;align-items:center;gap:6px}.fcol-links{display:flex;flex-direction:column;gap:3px;align-items:flex-start}.fcol-links a{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:500;color:var(--ink);text-decoration:none;padding:6px 0;margin:0;min-height:36px;line-height:1.35;transition:color .16s ease,transform .16s ease}.fcol-links a:hover,.fcol-links a:active{color:var(--amber-ink);transform:translateX(3px)}.fcol-links a::before{content:"›";font-size:14px;line-height:1;color:var(--amber);opacity:.6}.footer-bottom{border-top:1px dashed var(--line);padding-top:20px;margin-top:8px;text-align:center}.footer p{font-size:12px;line-height:1.7;color:var(--ink-dim);margin:0 auto;max-width:580px}.footer p strong{color:var(--ink);font-weight:700}.footer a{color:var(--amber-ink);text-decoration:none}.footer p a{display:inline-flex;align-items:center;gap:4px;padding:3px 12px;margin-top:4px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:12px}@media(max-width:640px){.footer{padding:28px 16px 36px;margin-top:28px;border-radius:20px 20px 0 0}.footer-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;margin:8px auto 18px;width:100%}.fcol-links a{font-size:13px;min-height:38px}.footer-cols .fcol:nth-child(3){grid-column:1/-1;border-top:1px dashed var(--line);padding-top:14px;margin-top:2px}.footer-cols .fcol:nth-child(3) .fcol-links{flex-direction:row;flex-wrap:wrap;gap:8px 16px}.footer-cols .fcol:nth-child(3) .fcol-links a{padding:5px 0;min-height:36px;font-size:13px;color:var(--ink-dim)}.footer-cols .fcol:nth-child(3) .fcol-links a::before{content:"•";font-size:10px;color:var(--amber)}}</style>
 </head>
 <body>
@@ -73,585 +86,585 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
     </div>
   </div>
 </header>
-<main class="container seo-main" style="padding-top:18px;padding-bottom:48px;max-width:720px">
-<div class="crumbs"><a href="../">Home</a> › <a href="./">Stops</a> › <span>Buses via Ecopark</span></div>
+<main class="container seo-main" style="padding-top:18px;padding-bottom:48px">
+<div class="crumbs"><a href="../"><span class="label-en">Home</span><span class="label-bn">হোম</span></a> › <a href="./"><span class="label-en">Stops</span><span class="label-bn">স্টপ</span></a> › <span><span class="label-en">Buses via Ecopark</span><span class="label-bn">Ecopark বাস স্টপ</span></span></div>
 <div class="seo-hero">
-  <h1>Buses via <span class="arr">→</span> Ecopark</h1>
+  <h1><span class="label-en">Buses via <span class="arr">→</span> Ecopark</span><span class="label-bn">Ecopark <span class="arr">→</span> সব বাসের সময়সূচী</span></h1>
   <p class="bn-sub"><span class="label-en">All buses passing through Ecopark</span><span class="label-bn">Ecopark স্টপেজ হয়ে যাওয়া সব বাসের সময়সূচী</span></p>
-  <div class="trust-note" role="note"><strong>Schedule data refreshed 2026-12-26</strong> · Listed schedules can change; confirm with the operator before travel.</div><div class="stat-chips">
-    <span class="schip">🚘 72 buses</span>
-    <span class="schip hot">⏰ First 7:15 AM</span><span class="schip">⏰ Last 9:51 PM</span>
-    <span class="schip">📍 40 destinations</span>
+  <div class="trust-note" role="note"><strong>Schedule data refreshed 2026-12-27</strong> · Listed schedules can change; confirm with the operator before travel.</div><div class="stat-chips">
+    <span class="schip"><svg class="bj-ic" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg> <span class="label-en">72 buses</span><span class="label-bn">৭২টি বাস</span></span>
+    <span class="schip hot"><svg class="bj-ic" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg> <span class="label-en">First</span><span class="label-bn">প্রথম</span> 7:15 AM</span><span class="schip"><svg class="bj-ic" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg> <span class="label-en">Last</span><span class="label-bn">শেষ</span> 9:51 PM</span>
+    <span class="schip"><svg class="bj-ic" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> <span class="label-en">40 destinations</span><span class="label-bn">৪০টি গন্তব্য</span></span>
   </div>
 </div>
 <section class="seo-section"><div class="note"><span class="label-en"><strong>About Ecopark bus stop:</strong> Ecopark is served by 72 listed bus services (36 government and 36 private services) across 62 routes, operating between 7:15 AM and 9:51 PM. Direct connections from Ecopark reach Karunamoyee, Barasat (Chapadali), Ballyhalt, Shapoorji. Boarding times below show both outbound and return schedules where available.</span><span class="label-bn"><strong>Ecopark বাস স্টপ তথ্য:</strong> এই স্টপেজে ৬২টি রুটে মোট ৭২টি বাস চলাচল করে। যাত্রার আগে বোর্ডের সময় ও রুটের দিক যাচাই করুন।</span></div></section>
 <section class="seo-section">
-  <h2 class="section-title">Departures at Ecopark</h2>
-  <div style="display:flex;gap:8px;align-items:center;margin:8px 0 12px"><input type="search" id="viaFilter" placeholder="Filter by destination or bus..." style="flex:1;padding:10px 12px;border:1px solid var(--line-strong,#d8cfc0);border-radius:10px;background:var(--surface,#fffcf4);color:var(--ink,#211c16);font:inherit;font-size:14px"></div><div id="viaRows"><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">MORNING</div><a class="bus-row" href="../#/bus/d-10-barasat-amtala-10">
-  <div class="dep">7:15 AM<small>→ Amtala</small></div>
+  <h2 class="section-title"><span class="label-en">Departures at Ecopark</span><span class="label-bn">Ecopark স্টপ থেকে বাস ছাড়ার সময়</span></h2>
+  <div class="bj-route-tools"><span class="bj-next-pill" id="bjViaNext" style="display:none"></span><div class="bj-filter-bar" role="group" aria-label="Filter buses"><button type="button" class="bj-fchip on" data-fkind="all"><span class="label-en">All (79)</span><span class="label-bn">সব (৭৯)</span></button><button type="button" class="bj-fchip" data-fkind="govt"><span class="label-en">Govt (39)</span><span class="label-bn">সরকারি (৩৯)</span></button><button type="button" class="bj-fchip" data-fkind="priv"><span class="label-en">Private (40)</span><span class="label-bn">বেসরকারি (৪০)</span></button><button type="button" class="bj-fchip" data-fkind="ac">AC (13)</button></div></div><div class="via-dest-bar" id="viaDestBar"><button type="button" class="via-dchip on" data-dto="all"><span class="label-en">All Destinations</span><span class="label-bn">সব গন্তব্য</span></button><button type="button" class="via-dchip" data-dto="karunamoyee"><span class="label-en">Karunamoyee</span><span class="label-bn">করুণাময়ী</span></button><button type="button" class="via-dchip" data-dto="barasat-chapadali"><span class="label-en">Barasat (Chapadali)</span><span class="label-bn">বারাসাত চাপাড়ালি</span></button><button type="button" class="via-dchip" data-dto="ballyhalt"><span class="label-en">Ballyhalt</span><span class="label-bn">বালি হল্ট</span></button><button type="button" class="via-dchip" data-dto="shapoorji"><span class="label-en">Shapoorji</span><span class="label-bn">শাপুরজি</span></button><button type="button" class="via-dchip" data-dto="park-circus"><span class="label-en">Park Circus</span><span class="label-bn">পার্ক সার্কাস</span></button><button type="button" class="via-dchip" data-dto="saltlake-206"><span class="label-en">Saltlake 206</span><span class="label-bn">Saltlake 206</span></button></div><div class="via-search-box"><input type="search" id="viaFilter" class="via-search-inp" data-ph-en="Search destination, route or bus name..." data-ph-bn="গন্তব্য, রুট বা বাসের নাম খুঁজুন..." placeholder="Search destination, route or bus name..."><button type="button" id="viaFilterClr" class="via-clr-btn" style="display:none"><span class="label-en">Clear</span><span class="label-bn">মুছুন</span></button></div><div id="viaRows"><div class="via-bkt"><span class="label-en">Morning (5 AM – 12 PM)</span><span class="label-bn">সকাল (৫টা – ১২টা)</span></div><div class="via-grid"><a class="bus-row" href="../#/bus/d-10-barasat-amtala-10" data-kind="govt" data-ac="0" data-min="435" data-to="amtala">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span>7:15 AM</span><small>→ <span class="label-en">Amtala</span><span class="label-bn">আমতলা</span></small></div></div>
   <div class="bmid">
     <div class="op">D-10 · WBTC</div>
-    <div class="mrow"><span>Barasat (Chapadali) → Amtala</span><span>47 stops</span></div>
+    <div class="mrow"><span>Barasat (Chapadali) → Amtala</span><span><span class="label-en">47 stops</span><span class="label-bn">৪৭ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../#/bus/ac-37a-airport-terminal-garia-bus-stand">
-  <div class="dep">7:33 AM<span class="est-tag" title="Estimated stop time based on route &amp; stops">Est.</span><small>→ Garia Bus Stand</small></div>
+</a><a class="bus-row" href="../#/bus/ac-37a-airport-terminal-garia-bus-stand" data-kind="govt" data-ac="1" data-min="453" data-to="garia-bus-stand">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span>7:33 AM<span class="est-tag" title="Estimated stop time based on route &amp; stops">Est.</span></span><small>→ <span class="label-en">Garia Bus Stand</span><span class="label-bn">গড়িয়া বাস স্ট্যান্ড</span></small></div></div>
   <div class="bmid">
     <div class="op">AC-37A · WBTC</div>
-    <div class="mrow"><span>Airport Terminal → Garia Bus Stand</span><span>34 stops</span></div>
+    <div class="mrow"><span>Airport Terminal → Garia Bus Stand</span><span><span class="label-en">34 stops</span><span class="label-bn">৩৪ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-ballyhalt">
-  <div class="dep">7:59 AM<span class="est-tag" title="Estimated stop time based on route &amp; stops">Est.</span><small>→ Ballyhalt</small></div>
+</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-ballyhalt" data-kind="govt" data-ac="0" data-min="479" data-to="ballyhalt">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span>7:59 AM<span class="est-tag" title="Estimated stop time based on route &amp; stops">Est.</span></span><small>→ <span class="label-en">Ballyhalt</span><span class="label-bn">বালি হল্ট</span></small></div></div>
   <div class="bmid">
     <div class="op">S-23A · WBTC</div>
-    <div class="mrow"><span>Karunamoyee → Ballyhalt</span><span>30 stops</span></div>
+    <div class="mrow"><span>Karunamoyee → Ballyhalt</span><span><span class="label-en">30 stops</span><span class="label-bn">৩০ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-haldia">
-  <div class="dep">8:00 AM<small>→ Haldia</small></div>
+</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-haldia" data-kind="govt" data-ac="0" data-min="480" data-to="haldia">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span>8:00 AM</span><small>→ <span class="label-en">Haldia</span><span class="label-bn">হলদিয়া</span></small></div></div>
   <div class="bmid">
     <div class="op">SBSTC Karunamoyee-Haldia · SBSTC</div>
-    <div class="mrow"><span>Karunamoyee → Haldia</span><span>35 stops</span></div>
+    <div class="mrow"><span>Karunamoyee → Haldia</span><span><span class="label-en">35 stops</span><span class="label-bn">৩৫ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../#/bus/ac-37a-garia-bus-stand-airport-terminal-1">
-  <div class="dep">8:06 AM<span class="est-tag" title="Estimated stop time based on route &amp; stops">Est.</span><small>→ Airport Terminal</small></div>
+</a><a class="bus-row" href="../#/bus/ac-37a-garia-bus-stand-airport-terminal-1" data-kind="govt" data-ac="1" data-min="486" data-to="airport-terminal">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span>8:06 AM<span class="est-tag" title="Estimated stop time based on route &amp; stops">Est.</span></span><small>→ <span class="label-en">Airport Terminal</span><span class="label-bn">এয়ারপোর্ট টার্মিনাল</span></small></div></div>
   <div class="bmid">
     <div class="op">AC-37A · WBTC</div>
-    <div class="mrow"><span>Garia Bus Stand → Airport Terminal</span><span>34 stops</span></div>
+    <div class="mrow"><span>Garia Bus Stand → Airport Terminal</span><span><span class="label-en">34 stops</span><span class="label-bn">৩৪ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/ballyhalt-to-karunamoyee">
-  <div class="dep">8:19 AM<span class="est-tag" title="Estimated stop time based on route &amp; stops">Est.</span><small>→ Karunamoyee</small></div>
+</a><a class="bus-row" href="../bus-time-table/ballyhalt-to-karunamoyee" data-kind="govt" data-ac="0" data-min="499" data-to="karunamoyee">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span>8:19 AM<span class="est-tag" title="Estimated stop time based on route &amp; stops">Est.</span></span><small>→ <span class="label-en">Karunamoyee</span><span class="label-bn">করুণাময়ী</span></small></div></div>
   <div class="bmid">
     <div class="op">S-23A · WBTC</div>
-    <div class="mrow"><span>Ballyhalt → Karunamoyee</span><span>30 stops</span></div>
+    <div class="mrow"><span>Ballyhalt → Karunamoyee</span><span><span class="label-en">30 stops</span><span class="label-bn">৩০ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../#/bus/amta-to-shapoorji">
-  <div class="dep">8:20 AM<small>→ Shapoorji</small></div>
+</a><a class="bus-row" href="../#/bus/amta-to-shapoorji" data-kind="priv" data-ac="0" data-min="500" data-to="shapoorji">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span>8:20 AM</span><small>→ <span class="label-en">Shapoorji</span><span class="label-bn">শাপুরজি</span></small></div></div>
   <div class="bmid">
     <div class="op">Amta to Shapoorji · Private</div>
-    <div class="mrow"><span>Amta → Shapoorji</span><span>30 stops</span></div>
+    <div class="mrow"><span>Amta → Shapoorji</span><span><span class="label-en">30 stops</span><span class="label-bn">৩০ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/bagnan-to-karunamoyee">
-  <div class="dep">8:25 AM<small>→ Karunamoyee</small></div>
+</a><a class="bus-row" href="../bus-time-table/bagnan-to-karunamoyee" data-kind="priv" data-ac="0" data-min="505" data-to="karunamoyee">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span>8:25 AM</span><small>→ <span class="label-en">Karunamoyee</span><span class="label-bn">করুণাময়ী</span></small></div></div>
   <div class="bmid">
     <div class="op">Bagnan to Karunamoyee · Private</div>
-    <div class="mrow"><span>Bagnan → Karunamoyee</span><span>33 stops</span></div>
+    <div class="mrow"><span>Bagnan → Karunamoyee</span><span><span class="label-en">33 stops</span><span class="label-bn">৩৩ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../#/bus/ac-43-airport-terminal-golf-green-43">
-  <div class="dep">8:34 AM<span class="est-tag" title="Estimated stop time based on route &amp; stops">Est.</span><small>→ Golf Green</small></div>
+</a><a class="bus-row" href="../#/bus/ac-43-airport-terminal-golf-green-43" data-kind="govt" data-ac="1" data-min="514" data-to="golf-green">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span>8:34 AM<span class="est-tag" title="Estimated stop time based on route &amp; stops">Est.</span></span><small>→ <span class="label-en">Golf Green</span><span class="label-bn">গল্ফগ্রিন</span></small></div></div>
   <div class="bmid">
     <div class="op">AC-43 · WBTC</div>
-    <div class="mrow"><span>Airport Terminal → Golf Green</span><span>33 stops</span></div>
+    <div class="mrow"><span>Airport Terminal → Golf Green</span><span><span class="label-en">33 stops</span><span class="label-bn">৩৩ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../#/bus/ac-43-golf-green-airport-terminal-1">
-  <div class="dep">9:04 AM<span class="est-tag" title="Estimated stop time based on route &amp; stops">Est.</span><small>→ Airport Terminal</small></div>
+</a><a class="bus-row" href="../#/bus/ac-43-golf-green-airport-terminal-1" data-kind="govt" data-ac="1" data-min="544" data-to="airport-terminal">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span>9:04 AM<span class="est-tag" title="Estimated stop time based on route &amp; stops">Est.</span></span><small>→ <span class="label-en">Airport Terminal</span><span class="label-bn">এয়ারপোর্ট টার্মিনাল</span></small></div></div>
   <div class="bmid">
     <div class="op">AC-43 · WBTC</div>
-    <div class="mrow"><span>Golf Green → Airport Terminal</span><span>33 stops</span></div>
+    <div class="mrow"><span>Golf Green → Airport Terminal</span><span><span class="label-en">33 stops</span><span class="label-bn">৩৩ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/haldia-to-karunamoyee">
-  <div class="dep">9:10 AM<small>→ Karunamoyee</small></div>
+</a><a class="bus-row" href="../bus-time-table/haldia-to-karunamoyee" data-kind="priv" data-ac="0" data-min="550" data-to="karunamoyee">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span>9:10 AM</span><small>→ <span class="label-en">Karunamoyee</span><span class="label-bn">করুণাময়ী</span></small></div></div>
   <div class="bmid">
     <div class="op">Haldia to Karunamoyee · Private</div>
-    <div class="mrow"><span>Haldia → Karunamoyee</span><span>34 stops</span></div>
+    <div class="mrow"><span>Haldia → Karunamoyee</span><span><span class="label-en">34 stops</span><span class="label-bn">৩৪ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/egra-to-karunamoyee">
-  <div class="dep">9:30 AM<small>→ Karunamoyee</small></div>
+</a><a class="bus-row" href="../bus-time-table/egra-to-karunamoyee" data-kind="priv" data-ac="0" data-min="570" data-to="karunamoyee">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span>9:30 AM</span><small>→ <span class="label-en">Karunamoyee</span><span class="label-bn">করুণাময়ী</span></small></div></div>
   <div class="bmid">
     <div class="op">Monikanchan Bus Service</div>
-    <div class="mrow"><span>Egra → Karunamoyee</span><span>24 stops</span></div>
+    <div class="mrow"><span>Egra → Karunamoyee</span><span><span class="label-en">24 stops</span><span class="label-bn">২৪ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../#/bus/amta-to-shapoorji">
-  <div class="dep">9:55 AM<small>→ Amta</small></div>
+</a><a class="bus-row" href="../#/bus/amta-to-shapoorji" data-kind="priv" data-ac="0" data-min="595" data-to="amta">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span>9:55 AM</span><small>→ <span class="label-en">Amta</span><span class="label-bn">আমতা</span></small></div></div>
   <div class="bmid">
     <div class="op">Amta to Shapoorji · Private</div>
-    <div class="mrow"><span>Amta → Shapoorji</span><span>30 stops</span></div>
+    <div class="mrow"><span>Amta → Shapoorji</span><span><span class="label-en">30 stops</span><span class="label-bn">৩০ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/bagnan-to-karunamoyee">
-  <div class="dep">10:20 AM<small>→ Bagnan</small></div>
+</a><a class="bus-row" href="../bus-time-table/bagnan-to-karunamoyee" data-kind="priv" data-ac="0" data-min="620" data-to="bagnan">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span>10:20 AM</span><small>→ <span class="label-en">Bagnan</span><span class="label-bn">বাগনান</span></small></div></div>
   <div class="bmid">
     <div class="op">Bagnan to Karunamoyee · Private</div>
-    <div class="mrow"><span>Bagnan → Karunamoyee</span><span>33 stops</span></div>
+    <div class="mrow"><span>Bagnan → Karunamoyee</span><span><span class="label-en">33 stops</span><span class="label-bn">৩৩ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/egra-to-karunamoyee">
-  <div class="dep">11:02 AM<span class="est-tag" title="Estimated stop time based on route &amp; stops">Est.</span><small>→ Egra</small></div>
+</a><a class="bus-row" href="../bus-time-table/egra-to-karunamoyee" data-kind="priv" data-ac="0" data-min="662" data-to="egra">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span>11:02 AM<span class="est-tag" title="Estimated stop time based on route &amp; stops">Est.</span></span><small>→ <span class="label-en">Egra</span><span class="label-bn">এগরা</span></small></div></div>
   <div class="bmid">
     <div class="op">Monikanchan Bus Service</div>
-    <div class="mrow"><span>Egra → Karunamoyee</span><span>24 stops</span></div>
+    <div class="mrow"><span>Egra → Karunamoyee</span><span><span class="label-en">24 stops</span><span class="label-bn">২৪ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/boga-to-karunamoyee">
-  <div class="dep">11:40 AM<small>→ Karunamoyee</small></div>
+</a><a class="bus-row" href="../bus-time-table/boga-to-karunamoyee" data-kind="priv" data-ac="0" data-min="700" data-to="karunamoyee">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span>11:40 AM</span><small>→ <span class="label-en">Karunamoyee</span><span class="label-bn">করুণাময়ী</span></small></div></div>
   <div class="bmid">
     <div class="op">MAA LAXMI</div>
-    <div class="mrow"><span>Boga → Karunamoyee</span><span>35 stops</span></div>
+    <div class="mrow"><span>Boga → Karunamoyee</span><span><span class="label-en">35 stops</span><span class="label-bn">৩৫ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">AFTERNOON</div><a class="bus-row" href="../bus-time-table/haldia-to-karunamoyee">
-  <div class="dep">12:05 PM<small>→ Haldia</small></div>
+</a></div><div class="via-bkt"><span class="label-en">Afternoon (12 PM – 5 PM)</span><span class="label-bn">দুপুর ও বিকেল (১২টা – ৫টা)</span></div><div class="via-grid"><a class="bus-row" href="../bus-time-table/haldia-to-karunamoyee" data-kind="priv" data-ac="0" data-min="725" data-to="haldia">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span>12:05 PM</span><small>→ <span class="label-en">Haldia</span><span class="label-bn">হলদিয়া</span></small></div></div>
   <div class="bmid">
     <div class="op">Haldia to Karunamoyee · Private</div>
-    <div class="mrow"><span>Haldia → Karunamoyee</span><span>34 stops</span></div>
+    <div class="mrow"><span>Haldia → Karunamoyee</span><span><span class="label-en">34 stops</span><span class="label-bn">৩৪ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/amtala-to-dakshineswar">
-  <div class="dep">12:25 PM<small>→ Dakshineswar</small></div>
+</a><a class="bus-row" href="../bus-time-table/amtala-to-dakshineswar" data-kind="govt" data-ac="1" data-min="745" data-to="dakshineswar">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span>12:25 PM</span><small>→ <span class="label-en">Dakshineswar</span><span class="label-bn">দক্ষিণেশ্বর</span></small></div></div>
   <div class="bmid">
     <div class="op">VS-15A · WBTC</div>
-    <div class="mrow"><span>Amtala → Dakshineswar</span><span>48 stops</span></div>
+    <div class="mrow"><span>Amtala → Dakshineswar</span><span><span class="label-en">48 stops</span><span class="label-bn">৪৮ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/boga-to-karunamoyee">
-  <div class="dep">1:00 PM<small>→ Karunamoyee</small></div>
+</a><a class="bus-row" href="../bus-time-table/boga-to-karunamoyee" data-kind="priv" data-ac="0" data-min="780" data-to="karunamoyee">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span>1:00 PM</span><small>→ <span class="label-en">Karunamoyee</span><span class="label-bn">করুণাময়ী</span></small></div></div>
   <div class="bmid">
     <div class="op">RINA</div>
-    <div class="mrow"><span>Boga → Karunamoyee</span><span>35 stops</span></div>
+    <div class="mrow"><span>Boga → Karunamoyee</span><span><span class="label-en">35 stops</span><span class="label-bn">৩৫ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../#/bus/d-10-barasat-amtala-10">
-  <div class="dep">2:05 PM<small>→ Barasat (Chapadali)</small></div>
+</a><a class="bus-row" href="../#/bus/d-10-barasat-amtala-10" data-kind="govt" data-ac="0" data-min="845" data-to="barasat-chapadali">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span>2:05 PM</span><small>→ <span class="label-en">Barasat (Chapadali)</span><span class="label-bn">বারাসাত চাপাড়ালি</span></small></div></div>
   <div class="bmid">
     <div class="op">D-10 · WBTC</div>
-    <div class="mrow"><span>Barasat (Chapadali) → Amtala</span><span>47 stops</span></div>
+    <div class="mrow"><span>Barasat (Chapadali) → Amtala</span><span><span class="label-en">47 stops</span><span class="label-bn">৪৭ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/amtala-to-dakshineswar">
-  <div class="dep">3:35 PM<small>→ Amtala</small></div>
+</a><a class="bus-row" href="../bus-time-table/amtala-to-dakshineswar" data-kind="govt" data-ac="1" data-min="935" data-to="amtala">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span>3:35 PM</span><small>→ <span class="label-en">Amtala</span><span class="label-bn">আমতলা</span></small></div></div>
   <div class="bmid">
     <div class="op">VS-15A · WBTC</div>
-    <div class="mrow"><span>Amtala → Dakshineswar</span><span>48 stops</span></div>
+    <div class="mrow"><span>Amtala → Dakshineswar</span><span><span class="label-en">48 stops</span><span class="label-bn">৪৮ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><div class="via-bkt" style="margin:20px 0 8px;font-size:.85rem;font-weight:700;color:var(--ink-dim,#665);border-bottom:1px solid var(--line,#e5dcc7);padding-bottom:4px;letter-spacing:.5px">EVENING</div><a class="bus-row" href="../bus-time-table/karunamoyee-to-haldia">
-  <div class="dep">9:51 PM<span class="est-tag" title="Estimated stop time based on route &amp; stops">Est.</span><small>→ Karunamoyee</small></div>
+</a></div><div class="via-bkt"><span class="label-en">Evening (5 PM – 10 PM)</span><span class="label-bn">সন্ধ্যা (৫টা – ১০টা)</span></div><div class="via-grid"><a class="bus-row" href="../bus-time-table/karunamoyee-to-haldia" data-kind="govt" data-ac="0" data-min="1311" data-to="karunamoyee">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span>9:51 PM<span class="est-tag" title="Estimated stop time based on route &amp; stops">Est.</span></span><small>→ <span class="label-en">Karunamoyee</span><span class="label-bn">করুণাময়ী</span></small></div></div>
   <div class="bmid">
     <div class="op">SBSTC Karunamoyee-Haldia · SBSTC</div>
-    <div class="mrow"><span>Karunamoyee → Haldia</span><span>35 stops</span></div>
+    <div class="mrow"><span>Karunamoyee → Haldia</span><span><span class="label-en">35 stops</span><span class="label-bn">৩৫ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../#/bus/285-serampore-sector-v">
-  <div class="dep">Freq.<small>→ Sector V</small></div>
+</a></div><div class="via-bkt"><span class="label-en">Frequency & Unscheduled Slots</span><span class="label-bn">লোকাল ফ্রিকোয়েন্সি ও সময় অজানা</span></div><div class="via-grid"><a class="bus-row" href="../#/bus/285-serampore-sector-v" data-kind="priv" data-ac="0" data-to="sector-v">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Sector V</span><span class="label-bn">সেক্টর ফাইভ</span></small></div></div>
   <div class="bmid">
     <div class="op">285 · Private</div>
-    <div class="mrow"><span>Serampore → Sector V</span><span>32 stops</span></div>
+    <div class="mrow"><span>Serampore → Sector V</span><span><span class="label-en">32 stops</span><span class="label-bn">৩২ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../#/bus/285-sector-v-serampore-1">
-  <div class="dep">Freq.<small>→ Serampore</small></div>
+</a><a class="bus-row" href="../#/bus/285-sector-v-serampore-1" data-kind="priv" data-ac="0" data-to="serampore">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Serampore</span><span class="label-bn">শ্রীরামপুর</span></small></div></div>
   <div class="bmid">
     <div class="op">285 · Private</div>
-    <div class="mrow"><span>Sector V → Serampore</span><span>32 stops</span></div>
+    <div class="mrow"><span>Sector V → Serampore</span><span><span class="label-en">32 stops</span><span class="label-bn">৩২ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/ballyhalt-to-karunamoyee">
-  <div class="dep">Freq.<small>→ Karunamoyee</small></div>
+</a><a class="bus-row" href="../bus-time-table/ballyhalt-to-karunamoyee" data-kind="govt" data-ac="1" data-to="karunamoyee">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Karunamoyee</span><span class="label-bn">করুণাময়ী</span></small></div></div>
   <div class="bmid">
     <div class="op">AC-23A · WBTC</div>
-    <div class="mrow"><span>Ballyhalt → Karunamoyee</span><span>30 stops</span></div>
+    <div class="mrow"><span>Ballyhalt → Karunamoyee</span><span><span class="label-en">30 stops</span><span class="label-bn">৩০ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-ballyhalt">
-  <div class="dep">Freq.<small>→ Ballyhalt</small></div>
+</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-ballyhalt" data-kind="govt" data-ac="1" data-to="ballyhalt">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Ballyhalt</span><span class="label-bn">বালি হল্ট</span></small></div></div>
   <div class="bmid">
     <div class="op">AC-23A · WBTC</div>
-    <div class="mrow"><span>Karunamoyee → Ballyhalt</span><span>30 stops</span></div>
+    <div class="mrow"><span>Karunamoyee → Ballyhalt</span><span><span class="label-en">30 stops</span><span class="label-bn">৩০ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../#/bus/ac-38-dumdum-station-karunamoyee-38">
-  <div class="dep">Freq.<small>→ Karunamoyee</small></div>
+</a><a class="bus-row" href="../#/bus/ac-38-dumdum-station-karunamoyee-38" data-kind="govt" data-ac="1" data-to="karunamoyee">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Karunamoyee</span><span class="label-bn">করুণাময়ী</span></small></div></div>
   <div class="bmid">
     <div class="op">AC-38 · WBTC</div>
-    <div class="mrow"><span>Dumdum Station → Karunamoyee</span><span>27 stops</span></div>
+    <div class="mrow"><span>Dumdum Station → Karunamoyee</span><span><span class="label-en">27 stops</span><span class="label-bn">২৭ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../#/bus/ac-38-karunamoyee-dumdum-station-1">
-  <div class="dep">Freq.<small>→ Dumdum Station</small></div>
+</a><a class="bus-row" href="../#/bus/ac-38-karunamoyee-dumdum-station-1" data-kind="govt" data-ac="1" data-to="dumdum-station">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Dumdum Station</span><span class="label-bn">ডামডাম</span></small></div></div>
   <div class="bmid">
     <div class="op">AC-38 · WBTC</div>
-    <div class="mrow"><span>Karunamoyee → Dumdum Station</span><span>27 stops</span></div>
+    <div class="mrow"><span>Karunamoyee → Dumdum Station</span><span><span class="label-en">27 stops</span><span class="label-bn">২৭ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/barasat-to-karunamoyee">
-  <div class="dep">Freq.<small>→ Karunamoyee</small></div>
+</a><a class="bus-row" href="../bus-time-table/barasat-to-karunamoyee" data-kind="govt" data-ac="1" data-to="karunamoyee">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Karunamoyee</span><span class="label-bn">করুণাময়ী</span></small></div></div>
   <div class="bmid">
     <div class="op">AC36 · WBTC</div>
-    <div class="mrow"><span>Barasat → Karunamoyee</span><span>29 stops</span></div>
+    <div class="mrow"><span>Barasat → Karunamoyee</span><span><span class="label-en">29 stops</span><span class="label-bn">২৯ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/barasat-chapadali-to-karunamoyee">
-  <div class="dep">Freq.<small>→ Karunamoyee</small></div>
+</a><a class="bus-row" href="../bus-time-table/barasat-chapadali-to-karunamoyee" data-kind="govt" data-ac="1" data-to="karunamoyee">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Karunamoyee</span><span class="label-bn">করুণাময়ী</span></small></div></div>
   <div class="bmid">
     <div class="op">ACT-4 · WBTC</div>
-    <div class="mrow"><span>Barasat (Chapadali) → Karunamoyee</span><span>20 stops</span></div>
+    <div class="mrow"><span>Barasat (Chapadali) → Karunamoyee</span><span><span class="label-en">20 stops</span><span class="label-bn">২০ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-barasat-chapadali">
-  <div class="dep">Freq.<small>→ Barasat (Chapadali)</small></div>
+</a><a class="bus-row" href="../#/bus/act-4-karunamoyee-barasat-1" data-kind="govt" data-ac="1" data-to="barasat-chapadali">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Barasat (Chapadali)</span><span class="label-bn">বারাসাত চাপাড়ালি</span></small></div></div>
   <div class="bmid">
     <div class="op">ACT-4 · WBTC</div>
-    <div class="mrow"><span>Karunamoyee → Barasat (Chapadali)</span><span>20 stops</span></div>
+    <div class="mrow"><span>Karunamoyee → Barasat (Chapadali)</span><span><span class="label-en">20 stops</span><span class="label-bn">২০ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/alampur-to-shapoorji">
-  <div class="dep">Freq.<small>→ Shapoorji</small></div>
+</a><a class="bus-row" href="../bus-time-table/alampur-to-shapoorji" data-kind="priv" data-ac="0" data-to="shapoorji">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Shapoorji</span><span class="label-bn">শাপুরজি</span></small></div></div>
   <div class="bmid">
     <div class="op">Alampur to Shapoorji · Private</div>
-    <div class="mrow"><span>Alampur → Shapoorji</span><span>29 stops</span></div>
+    <div class="mrow"><span>Alampur → Shapoorji</span><span><span class="label-en">29 stops</span><span class="label-bn">২৯ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../#/bus/alampur-to-shapoorji-1">
-  <div class="dep">Freq.<small>→ Alampur</small></div>
+</a><a class="bus-row" href="../#/bus/alampur-to-shapoorji-1" data-kind="priv" data-ac="0" data-to="alampur">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ Alampur</small></div></div>
   <div class="bmid">
     <div class="op">Alampur to Shapoorji · Private</div>
-    <div class="mrow"><span>Shapoorji → Alampur</span><span>29 stops</span></div>
+    <div class="mrow"><span>Shapoorji → Alampur</span><span><span class="label-en">29 stops</span><span class="label-bn">২৯ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/ballyhalt-to-karunamoyee">
-  <div class="dep">Freq.<small>→ Karunamoyee</small></div>
+</a><a class="bus-row" href="../bus-time-table/ballyhalt-to-karunamoyee" data-kind="priv" data-ac="0" data-to="karunamoyee">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Karunamoyee</span><span class="label-bn">করুণাময়ী</span></small></div></div>
   <div class="bmid">
     <div class="op">Ballyhalt to Karunamoyee · Private</div>
-    <div class="mrow"><span>Ballyhalt → Karunamoyee</span><span>25 stops</span></div>
+    <div class="mrow"><span>Ballyhalt → Karunamoyee</span><span><span class="label-en">25 stops</span><span class="label-bn">২৫ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-ballyhalt">
-  <div class="dep">Freq.<small>→ Ballyhalt</small></div>
+</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-ballyhalt" data-kind="priv" data-ac="0" data-to="ballyhalt">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Ballyhalt</span><span class="label-bn">বালি হল্ট</span></small></div></div>
   <div class="bmid">
     <div class="op">Ballyhalt to Karunamoyee · Private</div>
-    <div class="mrow"><span>Karunamoyee → Ballyhalt</span><span>25 stops</span></div>
+    <div class="mrow"><span>Karunamoyee → Ballyhalt</span><span><span class="label-en">25 stops</span><span class="label-bn">২৫ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../#/bus/barasat-to-b-garden">
-  <div class="dep">Freq.<small>→ B Garden</small></div>
+</a><a class="bus-row" href="../#/bus/barasat-to-b-garden" data-kind="priv" data-ac="0" data-to="b-garden">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ B Garden</small></div></div>
   <div class="bmid">
     <div class="op">Barasat to B Garden · Private</div>
-    <div class="mrow"><span>Barasat (Chapadali) → B Garden</span><span>42 stops</span></div>
+    <div class="mrow"><span>Barasat (Chapadali) → B Garden</span><span><span class="label-en">42 stops</span><span class="label-bn">৪২ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../#/bus/barasat-to-b-garden-1">
-  <div class="dep">Freq.<small>→ Barasat (Chapadali)</small></div>
+</a><a class="bus-row" href="../#/bus/barasat-to-b-garden-1" data-kind="priv" data-ac="0" data-to="barasat-chapadali">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Barasat (Chapadali)</span><span class="label-bn">বারাসাত চাপাড়ালি</span></small></div></div>
   <div class="bmid">
     <div class="op">Barasat to B Garden · Private</div>
-    <div class="mrow"><span>B Garden → Barasat (Chapadali)</span><span>42 stops</span></div>
+    <div class="mrow"><span>B Garden → Barasat (Chapadali)</span><span><span class="label-en">42 stops</span><span class="label-bn">৪২ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/barasat-chapadali-to-santragachi">
-  <div class="dep">Freq.<small>→ Santragachi</small></div>
+</a><a class="bus-row" href="../bus-time-table/barasat-chapadali-to-santragachi" data-kind="priv" data-ac="0" data-to="santragachi">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Santragachi</span><span class="label-bn">সাঁতরাগাছি</span></small></div></div>
   <div class="bmid">
     <div class="op">Barasat to Santragachi · Private</div>
-    <div class="mrow"><span>Barasat (Chapadali) → Santragachi</span><span>35 stops</span></div>
+    <div class="mrow"><span>Barasat (Chapadali) → Santragachi</span><span><span class="label-en">35 stops</span><span class="label-bn">৩৫ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/santragachi-to-barasat-chapadali">
-  <div class="dep">Freq.<small>→ Barasat (Chapadali)</small></div>
+</a><a class="bus-row" href="../bus-time-table/santragachi-to-barasat-chapadali" data-kind="priv" data-ac="0" data-to="barasat-chapadali">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Barasat (Chapadali)</span><span class="label-bn">বারাসাত চাপাড়ালি</span></small></div></div>
   <div class="bmid">
     <div class="op">Barasat to Santragachi · Private</div>
-    <div class="mrow"><span>Santragachi → Barasat (Chapadali)</span><span>35 stops</span></div>
+    <div class="mrow"><span>Santragachi → Barasat (Chapadali)</span><span><span class="label-en">35 stops</span><span class="label-bn">৩৫ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../#/bus/mini-birati-station-saltlake-206-mini">
-  <div class="dep">Freq.<small>→ Saltlake 206</small></div>
+</a><a class="bus-row" href="../#/bus/mini-birati-station-saltlake-206-mini" data-kind="priv" data-ac="0" data-to="saltlake-206">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ Saltlake 206</small></div></div>
   <div class="bmid">
     <div class="op">Birati Station Saltlake 206 Mini · Mini Bus</div>
-    <div class="mrow"><span>Birati Station → Saltlake 206</span><span>24 stops</span></div>
+    <div class="mrow"><span>Birati Station → Saltlake 206</span><span><span class="label-en">24 stops</span><span class="label-bn">২৪ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../#/bus/boalia-to-karunamoyee">
-  <div class="dep">Freq.<small>→ Karunamoyee</small></div>
+</a><a class="bus-row" href="../#/bus/boalia-to-karunamoyee" data-kind="priv" data-ac="0" data-to="karunamoyee">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Karunamoyee</span><span class="label-bn">করুণাময়ী</span></small></div></div>
   <div class="bmid">
     <div class="op">Boalia to Karunamoyee · Private</div>
-    <div class="mrow"><span>Boalia → Karunamoyee</span><span>41 stops</span></div>
+    <div class="mrow"><span>Boalia → Karunamoyee</span><span><span class="label-en">41 stops</span><span class="label-bn">৪১ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../#/bus/boalia-to-karunamoyee-1">
-  <div class="dep">Freq.<small>→ Boalia</small></div>
+</a><a class="bus-row" href="../#/bus/boalia-to-karunamoyee-1" data-kind="priv" data-ac="0" data-to="boalia">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ Boalia</small></div></div>
   <div class="bmid">
     <div class="op">Boalia to Karunamoyee · Private</div>
-    <div class="mrow"><span>Karunamoyee → Boalia</span><span>41 stops</span></div>
+    <div class="mrow"><span>Karunamoyee → Boalia</span><span><span class="label-en">41 stops</span><span class="label-bn">৪১ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/boga-to-karunamoyee">
-  <div class="dep">Freq.<small>→ Karunamoyee</small></div>
+</a><a class="bus-row" href="../bus-time-table/boga-to-karunamoyee" data-kind="priv" data-ac="0" data-to="karunamoyee">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Karunamoyee</span><span class="label-bn">করুণাময়ী</span></small></div></div>
   <div class="bmid">
     <div class="op">Boga to Karunamoyee · Private</div>
-    <div class="mrow"><span>Boga → Karunamoyee</span><span>35 stops</span></div>
+    <div class="mrow"><span>Boga → Karunamoyee</span><span><span class="label-en">35 stops</span><span class="label-bn">৩৫ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../#/bus/boga-to-karunamoyee-1">
-  <div class="dep">Freq.<small>→ Boga</small></div>
+</a><a class="bus-row" href="../#/bus/boga-to-karunamoyee-1" data-kind="priv" data-ac="0" data-to="boga">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Boga</span><span class="label-bn">বোগা</span></small></div></div>
   <div class="bmid">
     <div class="op">Boga to Karunamoyee · Private</div>
-    <div class="mrow"><span>Karunamoyee → Boga</span><span>35 stops</span></div>
+    <div class="mrow"><span>Karunamoyee → Boga</span><span><span class="label-en">35 stops</span><span class="label-bn">৩৫ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../#/bus/c-23-dankuni-housing-park-circus-23">
-  <div class="dep">Freq.<small>→ Park Circus</small></div>
+</a><a class="bus-row" href="../#/bus/c-23-dankuni-housing-park-circus-23" data-kind="govt" data-ac="0" data-to="park-circus">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Park Circus</span><span class="label-bn">পার্ক সার্কাস</span></small></div></div>
   <div class="bmid">
     <div class="op">C-23 · WBTC</div>
-    <div class="mrow"><span>Dankuni Housing → Park Circus</span><span>30 stops</span></div>
+    <div class="mrow"><span>Dankuni Housing → Park Circus</span><span><span class="label-en">30 stops</span><span class="label-bn">৩০ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../#/bus/c-23-park-circus-dankuni-housing-1">
-  <div class="dep">Freq.<small>→ Dankuni Housing</small></div>
+</a><a class="bus-row" href="../#/bus/c-23-park-circus-dankuni-housing-1" data-kind="govt" data-ac="0" data-to="dankuni-housing">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ Dankuni Housing</small></div></div>
   <div class="bmid">
     <div class="op">C-23 · WBTC</div>
-    <div class="mrow"><span>Park Circus → Dankuni Housing</span><span>30 stops</span></div>
+    <div class="mrow"><span>Park Circus → Dankuni Housing</span><span><span class="label-en">30 stops</span><span class="label-bn">৩০ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/airport-gate-1-to-park-circus">
-  <div class="dep">Freq.<small>→ Park Circus</small></div>
+</a><a class="bus-row" href="../bus-time-table/airport-gate-1-to-park-circus" data-kind="govt" data-ac="0" data-to="park-circus">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Park Circus</span><span class="label-bn">পার্ক সার্কাস</span></small></div></div>
   <div class="bmid">
     <div class="op">C-23A · WBTC</div>
-    <div class="mrow"><span>Airport Gate 1 → Park Circus</span><span>21 stops</span></div>
+    <div class="mrow"><span>Airport Gate 1 → Park Circus</span><span><span class="label-en">21 stops</span><span class="label-bn">২১ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../#/bus/c-23a-park-circus-airport-gate-1">
-  <div class="dep">Freq.<small>→ Airport Gate 1</small></div>
+</a><a class="bus-row" href="../#/bus/c-23a-park-circus-airport-gate-1" data-kind="govt" data-ac="0" data-to="airport-gate-1">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Airport Gate 1</span><span class="label-bn">এয়ারপোর্ট গেট ১</span></small></div></div>
   <div class="bmid">
     <div class="op">C-23A · WBTC</div>
-    <div class="mrow"><span>Park Circus → Airport Gate 1</span><span>21 stops</span></div>
+    <div class="mrow"><span>Park Circus → Airport Gate 1</span><span><span class="label-en">21 stops</span><span class="label-bn">২১ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../#/bus/c-48-barasat-baruipur-48">
-  <div class="dep">Freq.<small>→ Baruipur</small></div>
+</a><a class="bus-row" href="../bus-time-table/barasat-chapadali-to-baruipur" data-kind="govt" data-ac="0" data-to="baruipur">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Baruipur</span><span class="label-bn">বারুইপুর</span></small></div></div>
   <div class="bmid">
     <div class="op">C-48 · WBTC</div>
-    <div class="mrow"><span>Barasat (Chapadali) → Baruipur</span><span>44 stops</span></div>
+    <div class="mrow"><span>Barasat (Chapadali) → Baruipur</span><span><span class="label-en">44 stops</span><span class="label-bn">৪৪ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/baruipur-to-barasat-chapadali">
-  <div class="dep">Freq.<small>→ Barasat (Chapadali)</small></div>
+</a><a class="bus-row" href="../#/bus/c-48-baruipur-barasat-1" data-kind="govt" data-ac="0" data-to="barasat-chapadali">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Barasat (Chapadali)</span><span class="label-bn">বারাসাত চাপাড়ালি</span></small></div></div>
   <div class="bmid">
     <div class="op">C-48 · WBTC</div>
-    <div class="mrow"><span>Baruipur → Barasat (Chapadali)</span><span>44 stops</span></div>
+    <div class="mrow"><span>Baruipur → Barasat (Chapadali)</span><span><span class="label-en">44 stops</span><span class="label-bn">৪৪ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../#/bus/c43-habra-wbtc-depot-garia-bus-stand">
-  <div class="dep">Freq.<small>→ Garia Bus Stand</small></div>
+</a><a class="bus-row" href="../#/bus/c43-habra-wbtc-depot-garia-bus-stand" data-kind="govt" data-ac="0" data-to="garia-bus-stand">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Garia Bus Stand</span><span class="label-bn">গড়িয়া বাস স্ট্যান্ড</span></small></div></div>
   <div class="bmid">
     <div class="op">C43 · WBTC (CTC)</div>
-    <div class="mrow"><span>Habra WBTC Depot → Garia Bus Stand</span><span>38 stops</span></div>
+    <div class="mrow"><span>Habra WBTC Depot → Garia Bus Stand</span><span><span class="label-en">38 stops</span><span class="label-bn">৩৮ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../#/bus/c8-barasat-kazipara-depot-joka-tram-depot">
-  <div class="dep">Freq.<small>→ Joka Tram Depot</small></div>
+</a><a class="bus-row" href="../#/bus/c8-barasat-kazipara-depot-joka-tram-depot" data-kind="govt" data-ac="0" data-to="joka-tram-depot">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Joka Tram Depot</span><span class="label-bn">জোকা ট্রাম ডিপো</span></small></div></div>
   <div class="bmid">
     <div class="op">C8 · WBTC (CTC)</div>
-    <div class="mrow"><span>Barasat Kazipara Depot → Joka Tram Depot</span><span>43 stops</span></div>
+    <div class="mrow"><span>Barasat Kazipara Depot → Joka Tram Depot</span><span><span class="label-en">43 stops</span><span class="label-bn">৪৩ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../#/bus/dn-2-1-shapoorji-dakshineswar-1">
-  <div class="dep">Freq.<small>→ Dakshineswar</small></div>
+</a><a class="bus-row" href="../#/bus/dn-2-1-shapoorji-dakshineswar-1" data-kind="govt" data-ac="0" data-to="dakshineswar">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Dakshineswar</span><span class="label-bn">দক্ষিণেশ্বর</span></small></div></div>
   <div class="bmid">
     <div class="op">DN-2/1 · WBTC</div>
-    <div class="mrow"><span>Shapoorji → Dakshineswar</span><span>21 stops</span></div>
+    <div class="mrow"><span>Shapoorji → Dakshineswar</span><span><span class="label-en">21 stops</span><span class="label-bn">২১ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/dakshineswar-to-shapoorji">
-  <div class="dep">Freq.<small>→ Shapoorji</small></div>
+</a><a class="bus-row" href="../bus-time-table/dakshineswar-to-shapoorji" data-kind="govt" data-ac="0" data-to="shapoorji">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Shapoorji</span><span class="label-bn">শাপুরজি</span></small></div></div>
   <div class="bmid">
     <div class="op">DN-2/1 · WBTC</div>
-    <div class="mrow"><span>Dakshineswar → Shapoorji</span><span>21 stops</span></div>
+    <div class="mrow"><span>Dakshineswar → Shapoorji</span><span><span class="label-en">21 stops</span><span class="label-bn">২১ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../#/bus/dn-46-ballyhalt-sector-v-46">
-  <div class="dep">Freq.<small>→ Sector V</small></div>
+</a><a class="bus-row" href="../#/bus/dn-46-ballyhalt-sector-v-46" data-kind="govt" data-ac="0" data-to="sector-v">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Sector V</span><span class="label-bn">সেক্টর ফাইভ</span></small></div></div>
   <div class="bmid">
     <div class="op">DN-46 · WBTC</div>
-    <div class="mrow"><span>Ballyhalt → Sector V</span><span>20 stops</span></div>
+    <div class="mrow"><span>Ballyhalt → Sector V</span><span><span class="label-en">20 stops</span><span class="label-bn">২০ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../#/bus/dn-46-sector-v-ballyhalt-1">
-  <div class="dep">Freq.<small>→ Ballyhalt</small></div>
+</a><a class="bus-row" href="../#/bus/dn-46-sector-v-ballyhalt-1" data-kind="govt" data-ac="0" data-to="ballyhalt">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Ballyhalt</span><span class="label-bn">বালি হল্ট</span></small></div></div>
   <div class="bmid">
     <div class="op">DN-46 · WBTC</div>
-    <div class="mrow"><span>Sector V → Ballyhalt</span><span>20 stops</span></div>
+    <div class="mrow"><span>Sector V → Ballyhalt</span><span><span class="label-en">20 stops</span><span class="label-bn">২০ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../#/bus/dn-47-barasat-colony-karunamoyee-47">
-  <div class="dep">Freq.<small>→ Karunamoyee</small></div>
+</a><a class="bus-row" href="../bus-time-table/barasat-colony-to-karunamoyee" data-kind="govt" data-ac="0" data-to="karunamoyee">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Karunamoyee</span><span class="label-bn">করুণাময়ী</span></small></div></div>
   <div class="bmid">
     <div class="op">DN-47 · WBTC</div>
-    <div class="mrow"><span>Barasat Colony → Karunamoyee</span><span>24 stops</span></div>
+    <div class="mrow"><span>Barasat Colony → Karunamoyee</span><span><span class="label-en">24 stops</span><span class="label-bn">২৪ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../#/bus/dn-47-karunamoyee-barasat-colony-1">
-  <div class="dep">Freq.<small>→ Barasat Colony</small></div>
+</a><a class="bus-row" href="../#/bus/dn-47-karunamoyee-barasat-colony-1" data-kind="govt" data-ac="0" data-to="barasat-colony">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ Barasat Colony</small></div></div>
   <div class="bmid">
     <div class="op">DN-47 · WBTC</div>
-    <div class="mrow"><span>Karunamoyee → Barasat Colony</span><span>24 stops</span></div>
+    <div class="mrow"><span>Karunamoyee → Barasat Colony</span><span><span class="label-en">24 stops</span><span class="label-bn">২৪ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/dhulagarh-to-chingrighata">
-  <div class="dep">Freq.<small>→ Chingrighata</small></div>
+</a><a class="bus-row" href="../bus-time-table/dhulagarh-to-chingrighata" data-kind="priv" data-ac="0" data-to="chingrighata">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ Chingrighata</small></div></div>
   <div class="bmid">
     <div class="op">Dhulagarh to Chingrighata · Private</div>
-    <div class="mrow"><span>Dhulagarh → Chingrighata</span><span>30 stops</span></div>
+    <div class="mrow"><span>Dhulagarh → Chingrighata</span><span><span class="label-en">30 stops</span><span class="label-bn">৩০ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/chingrighata-to-dhulagarh">
-  <div class="dep">Freq.<small>→ Dhulagarh</small></div>
+</a><a class="bus-row" href="../bus-time-table/chingrighata-to-dhulagarh" data-kind="priv" data-ac="0" data-to="dhulagarh">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Dhulagarh</span><span class="label-bn">ধূলাগড়</span></small></div></div>
   <div class="bmid">
     <div class="op">Dhulagarh to Chingrighata · Private</div>
-    <div class="mrow"><span>Chingrighata → Dhulagarh</span><span>30 stops</span></div>
+    <div class="mrow"><span>Chingrighata → Dhulagarh</span><span><span class="label-en">30 stops</span><span class="label-bn">৩০ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../#/bus/e-36a-shuttle">
-  <div class="dep">Freq.<small>→ Park Circus</small></div>
+</a><a class="bus-row" href="../#/bus/e-36a-shuttle" data-kind="govt" data-ac="0" data-to="park-circus">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Park Circus</span><span class="label-bn">পার্ক সার্কাস</span></small></div></div>
   <div class="bmid">
     <div class="op">E-36A Shuttle · WBTC</div>
-    <div class="mrow"><span>Habra Depot → Park Circus</span><span>31 stops</span></div>
+    <div class="mrow"><span>Habra Depot → Park Circus</span><span><span class="label-en">31 stops</span><span class="label-bn">৩১ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../#/bus/e-36a-shuttle-1">
-  <div class="dep">Freq.<small>→ Habra Depot</small></div>
+</a><a class="bus-row" href="../#/bus/e-36a-shuttle-1" data-kind="govt" data-ac="0" data-to="habra-depot">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Habra Depot</span><span class="label-bn">হাবড়া ডিপো</span></small></div></div>
   <div class="bmid">
     <div class="op">E-36A Shuttle · WBTC</div>
-    <div class="mrow"><span>Park Circus → Habra Depot</span><span>31 stops</span></div>
+    <div class="mrow"><span>Park Circus → Habra Depot</span><span><span class="label-en">31 stops</span><span class="label-bn">৩১ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/barasat-chapadali-to-santragachi">
-  <div class="dep">Freq.<small>→ Santragachi</small></div>
+</a><a class="bus-row" href="../bus-time-table/barasat-chapadali-to-santragachi" data-kind="govt" data-ac="0" data-to="santragachi">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Santragachi</span><span class="label-bn">সাঁতরাগাছি</span></small></div></div>
   <div class="bmid">
     <div class="op">E-36A Spl · WBTC</div>
-    <div class="mrow"><span>Barasat (Chapadali) → Santragachi</span><span>37 stops</span></div>
+    <div class="mrow"><span>Barasat (Chapadali) → Santragachi</span><span><span class="label-en">37 stops</span><span class="label-bn">৩৭ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/santragachi-to-barasat-chapadali">
-  <div class="dep">Freq.<small>→ Barasat (Chapadali)</small></div>
+</a><a class="bus-row" href="../bus-time-table/santragachi-to-barasat-chapadali" data-kind="govt" data-ac="0" data-to="barasat-chapadali">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Barasat (Chapadali)</span><span class="label-bn">বারাসাত চাপাড়ালি</span></small></div></div>
   <div class="bmid">
     <div class="op">E-36A Spl · WBTC</div>
-    <div class="mrow"><span>Santragachi → Barasat (Chapadali)</span><span>37 stops</span></div>
+    <div class="mrow"><span>Santragachi → Barasat (Chapadali)</span><span><span class="label-en">37 stops</span><span class="label-bn">৩৭ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../#/bus/e-75-barasat-ghatakpukur-75">
-  <div class="dep">Freq.<small>→ Ghatakpukur</small></div>
+</a><a class="bus-row" href="../#/bus/e-75-barasat-ghatakpukur-75" data-kind="govt" data-ac="0" data-to="ghatakpukur">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Ghatakpukur</span><span class="label-bn">ঘটকপুকুর</span></small></div></div>
   <div class="bmid">
     <div class="op">E-75 · WBTC</div>
-    <div class="mrow"><span>Barasat (Chapadali) → Ghatakpukur</span><span>10 stops</span></div>
+    <div class="mrow"><span>Barasat (Chapadali) → Ghatakpukur</span><span><span class="label-en">10 stops</span><span class="label-bn">১০ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../#/bus/e-75-ghatakpukur-barasat-1">
-  <div class="dep">Freq.<small>→ Barasat (Chapadali)</small></div>
+</a><a class="bus-row" href="../#/bus/e-75-ghatakpukur-barasat-1" data-kind="govt" data-ac="0" data-to="barasat-chapadali">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Barasat (Chapadali)</span><span class="label-bn">বারাসাত চাপাড়ালি</span></small></div></div>
   <div class="bmid">
     <div class="op">E-75 · WBTC</div>
-    <div class="mrow"><span>Ghatakpukur → Barasat (Chapadali)</span><span>10 stops</span></div>
+    <div class="mrow"><span>Ghatakpukur → Barasat (Chapadali)</span><span><span class="label-en">10 stops</span><span class="label-bn">১০ স্টপ</span></span></div>
   </div>
   <span class="badge badge-govt">Govt</span>
-</a><a class="bus-row" href="../bus-time-table/barasat-chapadali-to-karunamoyee">
-  <div class="dep">Freq.<small>→ Karunamoyee</small></div>
+</a><a class="bus-row" href="../bus-time-table/barasat-chapadali-to-karunamoyee" data-kind="priv" data-ac="0" data-to="karunamoyee">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Karunamoyee</span><span class="label-bn">করুণাময়ী</span></small></div></div>
   <div class="bmid">
     <div class="op">EB-12 · Private</div>
-    <div class="mrow"><span>Barasat (Chapadali) → Karunamoyee</span><span>24 stops</span></div>
+    <div class="mrow"><span>Barasat (Chapadali) → Karunamoyee</span><span><span class="label-en">24 stops</span><span class="label-bn">২৪ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-barasat-chapadali">
-  <div class="dep">Freq.<small>→ Barasat (Chapadali)</small></div>
+</a><a class="bus-row" href="../#/bus/eb-12-karunamoyee-barasat-1" data-kind="priv" data-ac="0" data-to="barasat-chapadali">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Barasat (Chapadali)</span><span class="label-bn">বারাসাত চাপাড়ালি</span></small></div></div>
   <div class="bmid">
     <div class="op">EB-12 · Private</div>
-    <div class="mrow"><span>Karunamoyee → Barasat (Chapadali)</span><span>24 stops</span></div>
+    <div class="mrow"><span>Karunamoyee → Barasat (Chapadali)</span><span><span class="label-en">24 stops</span><span class="label-bn">২৪ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../#/bus/eb-13-hatishala-howrah-station-13">
-  <div class="dep">Freq.<small>→ Howrah Station</small></div>
+</a><a class="bus-row" href="../#/bus/eb-13-hatishala-howrah-station-13" data-kind="priv" data-ac="0" data-to="howrah-station">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Howrah Station</span><span class="label-bn">হাওড়া স্টেশন</span></small></div></div>
   <div class="bmid">
     <div class="op">EB-13 · Private</div>
-    <div class="mrow"><span>Hatishala → Howrah Station</span><span>28 stops</span></div>
+    <div class="mrow"><span>Hatishala → Howrah Station</span><span><span class="label-en">28 stops</span><span class="label-bn">২৮ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../#/bus/eb-13-howrah-station-hatishala-1">
-  <div class="dep">Freq.<small>→ Hatishala</small></div>
+</a><a class="bus-row" href="../#/bus/eb-13-howrah-station-hatishala-1" data-kind="priv" data-ac="0" data-to="hatishala">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ Hatishala</small></div></div>
   <div class="bmid">
     <div class="op">EB-13 · Private</div>
-    <div class="mrow"><span>Howrah Station → Hatishala</span><span>28 stops</span></div>
+    <div class="mrow"><span>Howrah Station → Hatishala</span><span><span class="label-en">28 stops</span><span class="label-bn">২৮ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../#/bus/kashipur-to-ballyhalt">
-  <div class="dep">Freq.<small>→ Ballyhalt</small></div>
+</a><a class="bus-row" href="../#/bus/kashipur-to-ballyhalt" data-kind="priv" data-ac="0" data-to="ballyhalt">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Ballyhalt</span><span class="label-bn">বালি হল্ট</span></small></div></div>
   <div class="bmid">
     <div class="op">Kashipur to Ballyhalt · Private</div>
-    <div class="mrow"><span>Kashipur → Ballyhalt</span><span>31 stops</span></div>
+    <div class="mrow"><span>Kashipur → Ballyhalt</span><span><span class="label-en">31 stops</span><span class="label-bn">৩১ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../#/bus/kashipur-to-ballyhalt-1">
-  <div class="dep">Freq.<small>→ Kashipur</small></div>
+</a><a class="bus-row" href="../#/bus/kashipur-to-ballyhalt-1" data-kind="priv" data-ac="0" data-to="kashipur">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Kashipur</span><span class="label-bn">কাশীপুর</span></small></div></div>
   <div class="bmid">
     <div class="op">Kashipur to Ballyhalt · Private</div>
-    <div class="mrow"><span>Ballyhalt → Kashipur</span><span>31 stops</span></div>
+    <div class="mrow"><span>Ballyhalt → Kashipur</span><span><span class="label-en">31 stops</span><span class="label-bn">৩১ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../#/bus/rajarhat-to-nabanna">
-  <div class="dep">Freq.<small>→ Nabanna</small></div>
+</a><a class="bus-row" href="../#/bus/rajarhat-to-nabanna" data-kind="priv" data-ac="0" data-to="nabanna">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Nabanna</span><span class="label-bn">নবান্ন</span></small></div></div>
   <div class="bmid">
     <div class="op">Rajarhat to Nabanna · Private</div>
-    <div class="mrow"><span>Rajarhat → Nabanna</span><span>30 stops</span></div>
+    <div class="mrow"><span>Rajarhat → Nabanna</span><span><span class="label-en">30 stops</span><span class="label-bn">৩০ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../#/bus/rajarhat-to-nabanna-1">
-  <div class="dep">Freq.<small>→ Rajarhat</small></div>
+</a><a class="bus-row" href="../#/bus/rajarhat-to-nabanna-1" data-kind="priv" data-ac="0" data-to="rajarhat">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Rajarhat</span><span class="label-bn">রাজারহাট</span></small></div></div>
   <div class="bmid">
     <div class="op">Rajarhat to Nabanna · Private</div>
-    <div class="mrow"><span>Nabanna → Rajarhat</span><span>30 stops</span></div>
+    <div class="mrow"><span>Nabanna → Rajarhat</span><span><span class="label-en">30 stops</span><span class="label-bn">৩০ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../#/bus/rajchandrapur-to-saltlake-206">
-  <div class="dep">Freq.<small>→ Saltlake 206</small></div>
+</a><a class="bus-row" href="../#/bus/rajchandrapur-to-saltlake-206" data-kind="priv" data-ac="0" data-to="saltlake-206">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ Saltlake 206</small></div></div>
   <div class="bmid">
     <div class="op">Rajchandrapur to Saltlake 206 · Private</div>
-    <div class="mrow"><span>Rajchandrapur → Saltlake 206</span><span>28 stops</span></div>
+    <div class="mrow"><span>Rajchandrapur → Saltlake 206</span><span><span class="label-en">28 stops</span><span class="label-bn">২৮ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../#/bus/rajchandrapur-to-saltlake-206-1">
-  <div class="dep">Freq.<small>→ Rajchandrapur</small></div>
+</a><a class="bus-row" href="../#/bus/rajchandrapur-to-saltlake-206-1" data-kind="priv" data-ac="0" data-to="rajchandrapur">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Rajchandrapur</span><span class="label-bn">রাজচন্দ্রপুর</span></small></div></div>
   <div class="bmid">
     <div class="op">Rajchandrapur to Saltlake 206 · Private</div>
-    <div class="mrow"><span>Saltlake 206 → Rajchandrapur</span><span>28 stops</span></div>
+    <div class="mrow"><span>Saltlake 206 → Rajchandrapur</span><span><span class="label-en">28 stops</span><span class="label-bn">২৮ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/ranihati-to-karunamoyee">
-  <div class="dep">Freq.<small>→ Karunamoyee</small></div>
+</a><a class="bus-row" href="../bus-time-table/ranihati-to-karunamoyee" data-kind="priv" data-ac="0" data-to="karunamoyee">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ <span class="label-en">Karunamoyee</span><span class="label-bn">করুণাময়ী</span></small></div></div>
   <div class="bmid">
     <div class="op">Ranihati to Karunamoyee · Private</div>
-    <div class="mrow"><span>Ranihati → Karunamoyee</span><span>34 stops</span></div>
+    <div class="mrow"><span>Ranihati → Karunamoyee</span><span><span class="label-en">34 stops</span><span class="label-bn">৩৪ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-ranihati">
-  <div class="dep">Freq.<small>→ Ranihati</small></div>
+</a><a class="bus-row" href="../bus-time-table/karunamoyee-to-ranihati" data-kind="priv" data-ac="0" data-to="ranihati">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ Ranihati</small></div></div>
   <div class="bmid">
     <div class="op">Ranihati to Karunamoyee · Private</div>
-    <div class="mrow"><span>Karunamoyee → Ranihati</span><span>34 stops</span></div>
+    <div class="mrow"><span>Karunamoyee → Ranihati</span><span><span class="label-en">34 stops</span><span class="label-bn">৩৪ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a><a class="bus-row" href="../#/bus/mini-saltlake-206-birati-station-mini">
-  <div class="dep">Freq.<small>→ Birati Station</small></div>
+</a><a class="bus-row" href="../#/bus/mini-saltlake-206-birati-station-mini" data-kind="priv" data-ac="0" data-to="birati-station">
+  <div class="dep"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><div class="depcol"><span><span class="label-en">Freq.</span><span class="label-bn">নিয়মিত</span></span><small>→ Birati Station</small></div></div>
   <div class="bmid">
     <div class="op">Saltlake 206 Birati Station Mini · Mini Bus</div>
-    <div class="mrow"><span>Saltlake 206 → Birati Station</span><span>24 stops</span></div>
+    <div class="mrow"><span>Saltlake 206 → Birati Station</span><span><span class="label-en">24 stops</span><span class="label-bn">২৪ স্টপ</span></span></div>
   </div>
   <span class="badge badge-priv">Private</span>
-</a></div><div id="viaEmpty" style="display:none;margin:12px 0"></div><div id="viaMoreWrap" style="text-align:center;margin:12px 0"><button type="button" id="viaMoreBtn" style="background:var(--surface,#fffcf4);border:1px solid var(--amber,#b8791f);color:var(--amber-ink,#6b4610);border-radius:999px;padding:9px 18px;font:700 13px inherit;cursor:pointer;min-height:38px">Show 30 more · 49 left</button></div><script>(function(){var box=document.getElementById("viaRows"),inp=document.getElementById("viaFilter"),btn=document.getElementById("viaMoreBtn"),wrap=document.getElementById("viaMoreWrap"),emptyEl=document.getElementById("viaEmpty");if(!box)return;var rows=Array.prototype.slice.call(box.querySelectorAll(".bus-row")),bkts=Array.prototype.slice.call(box.querySelectorAll(".via-bkt")),lim=30;var stopName="Ecopark";function sync(){var q=(inp&&inp.value||"").toLowerCase().trim(),vis=0;rows.forEach(function(r){var ok=!q||r.textContent.toLowerCase().indexOf(q)>-1;var show=ok&&(q||vis<lim);r.style.display=show?"":"none";if(ok)vis++;});bkts.forEach(function(b){if(q){b.style.display="none";return;}var n=b.nextElementSibling,any=false;while(n&&!n.classList.contains("via-bkt")){if(n.classList.contains("bus-row")&&n.style.display!=="none"){any=true;break;}n=n.nextElementSibling;}b.style.display=any?"":"none";});if(emptyEl){if(q&&!vis){emptyEl.style.display="";var msg='<p style="margin:0 0 10px;font-size:13.5px;color:var(--ink-dim)"><span class="label-en">No listed buses via '+stopName+' matched your filter.</span><span class="label-bn">এই স্টপেজে আপনার খোঁজা বাসটি তালিকায় পাওয়া যায়নি।</span></p>';if(window.bjBuildSuggestHtml){if(emptyEl.getAttribute("data-q")!==q){emptyEl.setAttribute("data-q",q);emptyEl.innerHTML=msg+window.bjBuildSuggestHtml({stop:stopName,route:"Via "+stopName+" ("+q+")"});if(window.bjBindSuggestForms)window.bjBindSuggestForms(emptyEl);}}else{emptyEl.innerHTML=msg;}}else{emptyEl.style.display="none";}}if(wrap&&btn){if(q||lim>=rows.length){wrap.style.display="none";}else{wrap.style.display="";btn.textContent="Show 30 more · "+(rows.length-lim)+" left";}}}sync();if(inp)inp.addEventListener("input",sync);if(btn)btn.addEventListener("click",function(){lim+=30;sync();});})();</script>
+</a></div></div><div id="viaEmpty" style="display:none;margin:12px 0"></div><div id="viaMoreWrap" style="text-align:center;margin:14px 0"><button type="button" id="viaMoreBtn" style="background:var(--surface,#fffcf4);border:1.5px solid var(--amber,#b8791f);color:var(--amber-ink,#6b4610);border-radius:999px;padding:10px 20px;font:700 13px inherit;cursor:pointer;min-height:40px">Show 30 more · 49 left</button></div><script>(function(){var box=document.getElementById("viaRows");if(!box)return;var rows=Array.prototype.slice.call(box.querySelectorAll(".bus-row"));var bkts=Array.prototype.slice.call(box.querySelectorAll(".via-bkt"));var grids=Array.prototype.slice.call(box.querySelectorAll(".via-grid"));var inp=document.getElementById("viaFilter"),clr=document.getElementById("viaFilterClr");var btn=document.getElementById("viaMoreBtn"),wrap=document.getElementById("viaMoreWrap"),emptyEl=document.getElementById("viaEmpty");var fBtns=Array.prototype.slice.call(document.querySelectorAll(".bj-filter-bar .bj-fchip"));var dBtns=Array.prototype.slice.call(document.querySelectorAll("#viaDestBar .via-dchip"));var nextPill=document.getElementById("bjViaNext");var lim=rows.length>30?30:rows.length,fKind="all",fDto="all";var stopName="Ecopark";function syncPh(){if(!inp)return;var bn=document.body&&document.body.classList.contains("lang-bn");inp.placeholder=bn?(inp.getAttribute("data-ph-bn")||inp.placeholder):(inp.getAttribute("data-ph-en")||inp.placeholder);}syncPh();document.addEventListener("click",function(e){if(e.target&&(e.target.id==="langEn"||e.target.id==="langBn"))setTimeout(syncPh,20);});if(nextPill){var d=new Date(),now=d.getHours()*60+d.getMinutes(),bestRow=null,bestDiff=9999;rows.forEach(function(r){var mv=r.getAttribute("data-min");if(mv==null||mv==="")return;var m=+mv,diff=m>=now?(m-now):(m+1440-now);if(diff<bestDiff){bestDiff=diff;bestRow=r;}});if(bestRow){bestRow.classList.add("bj-next-row");var bn=document.body&&document.body.classList.contains("lang-bn");var h=Math.floor(bestDiff/60),m=bestDiff%60,waitEn=bestDiff===0?"Departing now":(h?(h+"h "+m+"m"):(m+" min"));nextPill.innerHTML='<span class="label-en">Next bus: '+waitEn+'</span><span class="label-bn">পরবর্তী বাস: '+waitEn+'</span>';nextPill.style.display="";}}function sync(){var q=(inp&&inp.value||"").toLowerCase().trim(),vis=0,matched=0,active=(!!q||fKind!=="all"||fDto!=="all");if(clr)clr.style.display=q?"":"none";rows.forEach(function(r){var okQ=!q||r.textContent.toLowerCase().indexOf(q)>-1;var okK=(fKind==="all")||(fKind==="ac"?r.getAttribute("data-ac")==="1":r.getAttribute("data-kind")===fKind);var okD=(fDto==="all")||(r.getAttribute("data-to")===fDto);var ok=okQ&&okK&&okD;if(ok)matched++;var show=ok&&(active||vis<lim);r.style.display=show?"":"none";if(show)vis++;});for(var gi=0;gi<grids.length;gi++){var g=grids[gi],b=bkts[gi],any=false;var ch=g.querySelectorAll(".bus-row");for(var ci=0;ci<ch.length;ci++){if(ch[ci].style.display!=="none"){any=true;break;}}g.style.display=any?"":"none";if(b)b.style.display=any?"":"none";}if(emptyEl){if(matched===0){emptyEl.style.display="";var msg='<p style="margin:0 0 10px;font-size:13.5px;color:var(--ink-dim)"><span class="label-en">No listed buses via '+stopName+' matched your filter.</span><span class="label-bn">এই স্টপেজে আপনার খোঁজা বাসটি তালিকায় পাওয়া যায়নি।</span></p>';if(window.bjBuildSuggestHtml&&q){var sk=q+"|"+fKind+"|"+fDto;if(emptyEl.getAttribute("data-q")!==sk){emptyEl.setAttribute("data-q",sk);emptyEl.innerHTML=msg+window.bjBuildSuggestHtml({stop:stopName,route:"Via "+stopName+" ("+q+")"});if(window.bjBindSuggestForms)window.bjBindSuggestForms(emptyEl);}}else{emptyEl.innerHTML=msg;}}else{emptyEl.style.display="none";}}if(wrap&&btn){if(active||lim>=rows.length){wrap.style.display="none";}else{wrap.style.display="";btn.textContent="Show 30 more · "+(rows.length-lim)+" left";}}}sync();if(inp)inp.addEventListener("input",sync);if(clr&&inp)clr.addEventListener("click",function(){inp.value="";sync();inp.focus();});if(btn)btn.addEventListener("click",function(){lim+=30;sync();});fBtns.forEach(function(fb){fb.addEventListener("click",function(){fBtns.forEach(function(x){x.classList.remove("on");});fb.classList.add("on");fKind=fb.getAttribute("data-fkind")||"all";sync();});});dBtns.forEach(function(db){db.addEventListener("click",function(){dBtns.forEach(function(x){x.classList.remove("on");});db.classList.add("on");fDto=db.getAttribute("data-dto")||"all";sync();});});})();</script>
   
 </section>
 <section class="seo-section">
-  <h2 class="section-title">Routes via Ecopark</h2>
-  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/ballyhalt-to-karunamoyee">Ballyhalt → Karunamoyee (3)</a><a class="rel-chip" href="../bus-time-table/boga-to-karunamoyee">Boga → Karunamoyee (3)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-ballyhalt">Karunamoyee → Ballyhalt (3)</a><span class="rel-chip">Amta → Shapoorji (2)</span><a class="rel-chip" href="../bus-time-table/bagnan-to-karunamoyee">Bagnan → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-santragachi">Barasat (Chapadali) → Santragachi (2)</a><a class="rel-chip" href="../bus-time-table/haldia-to-karunamoyee">Haldia → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-karunamoyee">Barasat (Chapadali) → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/amtala-to-dakshineswar">Amtala → Dakshineswar (2)</a><span class="rel-chip">Barasat (Chapadali) → Amtala (2)</span><a class="rel-chip" href="../bus-time-table/santragachi-to-barasat-chapadali">Santragachi → Barasat (Chapadali) (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-barasat-chapadali">Karunamoyee → Barasat (Chapadali) (2)</a><a class="rel-chip" href="../bus-time-table/egra-to-karunamoyee">Egra → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-haldia">Karunamoyee → Haldia (2)</a><span class="rel-chip">Birati Station → Saltlake 206</span><span class="rel-chip">Shapoorji → Dakshineswar</span><span class="rel-chip">Ballyhalt → Sector V</span><span class="rel-chip">Barasat Colony → Karunamoyee</span><span class="rel-chip">Serampore → Sector V</span><a class="rel-chip" href="../bus-time-table/alampur-to-shapoorji">Alampur → Shapoorji</a><span class="rel-chip">Barasat (Chapadali) → B Garden</span><span class="rel-chip">Boalia → Karunamoyee</span><a class="rel-chip" href="../bus-time-table/dhulagarh-to-chingrighata">Dhulagarh → Chingrighata</a><span class="rel-chip">Rajchandrapur → Saltlake 206</span><span class="rel-chip">Kashipur → Ballyhalt</span><span class="rel-chip">Rajarhat → Nabanna</span><a class="rel-chip" href="../bus-time-table/ranihati-to-karunamoyee">Ranihati → Karunamoyee</a><span class="rel-chip">Hatishala → Howrah Station</span><span class="rel-chip">Airport Terminal → Garia Bus Stand</span><span class="rel-chip">Dumdum Station → Karunamoyee</span><span class="rel-chip">Airport Terminal → Golf Green</span><span class="rel-chip">Dankuni Housing → Park Circus</span><a class="rel-chip" href="../bus-time-table/airport-gate-1-to-park-circus">Airport Gate 1 → Park Circus</a><span class="rel-chip">Barasat (Chapadali) → Baruipur</span><span class="rel-chip">Habra Depot → Park Circus</span><span class="rel-chip">Barasat (Chapadali) → Ghatakpukur</span><span class="rel-chip">Saltlake 206 → Birati Station</span><a class="rel-chip" href="../bus-time-table/dakshineswar-to-shapoorji">Dakshineswar → Shapoorji</a><span class="rel-chip">Sector V → Ballyhalt</span><span class="rel-chip">Karunamoyee → Barasat Colony</span><span class="rel-chip">Sector V → Serampore</span><span class="rel-chip">Shapoorji → Alampur</span><span class="rel-chip">B Garden → Barasat (Chapadali)</span><span class="rel-chip">Karunamoyee → Boalia</span><span class="rel-chip">Karunamoyee → Boga</span><a class="rel-chip" href="../bus-time-table/chingrighata-to-dhulagarh">Chingrighata → Dhulagarh</a><span class="rel-chip">Saltlake 206 → Rajchandrapur</span><span class="rel-chip">Ballyhalt → Kashipur</span><span class="rel-chip">Nabanna → Rajarhat</span><a class="rel-chip" href="../bus-time-table/karunamoyee-to-ranihati">Karunamoyee → Ranihati</a><span class="rel-chip">Howrah Station → Hatishala</span><span class="rel-chip">Garia Bus Stand → Airport Terminal</span><span class="rel-chip">Karunamoyee → Dumdum Station</span><span class="rel-chip">Golf Green → Airport Terminal</span><span class="rel-chip">Park Circus → Dankuni Housing</span><span class="rel-chip">Park Circus → Airport Gate 1</span><a class="rel-chip" href="../bus-time-table/baruipur-to-barasat-chapadali">Baruipur → Barasat (Chapadali)</a><span class="rel-chip">Park Circus → Habra Depot</span><span class="rel-chip">Ghatakpukur → Barasat (Chapadali)</span><a class="rel-chip" href="../bus-time-table/barasat-to-karunamoyee">Barasat → Karunamoyee</a><span class="rel-chip">Barasat Kazipara Depot → Joka Tram Depot</span><span class="rel-chip">Habra WBTC Depot → Garia Bus Stand</span></div>
+  <h2 class="section-title"><span class="label-en">Routes via Ecopark</span><span class="label-bn">Ecopark হয়ে যাওয়া রুট</span></h2>
+  <div class="chip-row hscroll"><a class="rel-chip" href="../bus-time-table/ballyhalt-to-karunamoyee">Ballyhalt → Karunamoyee (3)</a><a class="rel-chip" href="../bus-time-table/boga-to-karunamoyee">Boga → Karunamoyee (3)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-ballyhalt">Karunamoyee → Ballyhalt (3)</a><span class="rel-chip">Amta → Shapoorji (2)</span><a class="rel-chip" href="../bus-time-table/bagnan-to-karunamoyee">Bagnan → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-santragachi">Barasat (Chapadali) → Santragachi (2)</a><a class="rel-chip" href="../bus-time-table/haldia-to-karunamoyee">Haldia → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-karunamoyee">Barasat (Chapadali) → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/amtala-to-dakshineswar">Amtala → Dakshineswar (2)</a><span class="rel-chip">Barasat (Chapadali) → Amtala (2)</span><a class="rel-chip" href="../bus-time-table/santragachi-to-barasat-chapadali">Santragachi → Barasat (Chapadali) (2)</a><span class="rel-chip">Karunamoyee → Barasat (Chapadali) (2)</span><a class="rel-chip" href="../bus-time-table/egra-to-karunamoyee">Egra → Karunamoyee (2)</a><a class="rel-chip" href="../bus-time-table/karunamoyee-to-haldia">Karunamoyee → Haldia (2)</a><span class="rel-chip">Birati Station → Saltlake 206</span><span class="rel-chip">Shapoorji → Dakshineswar</span><span class="rel-chip">Ballyhalt → Sector V</span><a class="rel-chip" href="../bus-time-table/barasat-colony-to-karunamoyee">Barasat Colony → Karunamoyee</a><span class="rel-chip">Serampore → Sector V</span><a class="rel-chip" href="../bus-time-table/alampur-to-shapoorji">Alampur → Shapoorji</a><span class="rel-chip">Barasat (Chapadali) → B Garden</span><span class="rel-chip">Boalia → Karunamoyee</span><a class="rel-chip" href="../bus-time-table/dhulagarh-to-chingrighata">Dhulagarh → Chingrighata</a><span class="rel-chip">Rajchandrapur → Saltlake 206</span><span class="rel-chip">Kashipur → Ballyhalt</span><span class="rel-chip">Rajarhat → Nabanna</span><a class="rel-chip" href="../bus-time-table/ranihati-to-karunamoyee">Ranihati → Karunamoyee</a><span class="rel-chip">Hatishala → Howrah Station</span><span class="rel-chip">Airport Terminal → Garia Bus Stand</span><span class="rel-chip">Dumdum Station → Karunamoyee</span><span class="rel-chip">Airport Terminal → Golf Green</span><span class="rel-chip">Dankuni Housing → Park Circus</span><a class="rel-chip" href="../bus-time-table/airport-gate-1-to-park-circus">Airport Gate 1 → Park Circus</a><a class="rel-chip" href="../bus-time-table/barasat-chapadali-to-baruipur">Barasat (Chapadali) → Baruipur</a><span class="rel-chip">Habra Depot → Park Circus</span><span class="rel-chip">Barasat (Chapadali) → Ghatakpukur</span><span class="rel-chip">Saltlake 206 → Birati Station</span><a class="rel-chip" href="../bus-time-table/dakshineswar-to-shapoorji">Dakshineswar → Shapoorji</a><span class="rel-chip">Sector V → Ballyhalt</span><span class="rel-chip">Karunamoyee → Barasat Colony</span><span class="rel-chip">Sector V → Serampore</span><span class="rel-chip">Shapoorji → Alampur</span><span class="rel-chip">B Garden → Barasat (Chapadali)</span><span class="rel-chip">Karunamoyee → Boalia</span><span class="rel-chip">Karunamoyee → Boga</span><a class="rel-chip" href="../bus-time-table/chingrighata-to-dhulagarh">Chingrighata → Dhulagarh</a><span class="rel-chip">Saltlake 206 → Rajchandrapur</span><span class="rel-chip">Ballyhalt → Kashipur</span><span class="rel-chip">Nabanna → Rajarhat</span><a class="rel-chip" href="../bus-time-table/karunamoyee-to-ranihati">Karunamoyee → Ranihati</a><span class="rel-chip">Howrah Station → Hatishala</span><span class="rel-chip">Garia Bus Stand → Airport Terminal</span><span class="rel-chip">Karunamoyee → Dumdum Station</span><span class="rel-chip">Golf Green → Airport Terminal</span><span class="rel-chip">Park Circus → Dankuni Housing</span><span class="rel-chip">Park Circus → Airport Gate 1</span><span class="rel-chip">Baruipur → Barasat (Chapadali)</span><span class="rel-chip">Park Circus → Habra Depot</span><span class="rel-chip">Ghatakpukur → Barasat (Chapadali)</span><a class="rel-chip" href="../bus-time-table/barasat-to-karunamoyee">Barasat → Karunamoyee</a><span class="rel-chip">Barasat Kazipara Depot → Joka Tram Depot</span><span class="rel-chip">Habra WBTC Depot → Garia Bus Stand</span></div>
 </section>
 <section class="seo-section">
-  <a class="rel-chip" href="./">📚 Browse all stops A–Z</a>
+  <a class="rel-chip" href="./"><svg class="bj-ic" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;flex:0 0 auto"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg> <span class="label-en">Browse all stops A–Z</span><span class="label-bn">সব বাস স্টপ A–Z দেখুন</span></a>
 </section>
 
-<div class="bj-faq"><h2>FAQs — buses via Ecopark</h2><details><summary>How many buses pass through Ecopark?</summary><p>72 bus services stop at Ecopark. Check the departure board above for timings at this stop.</p></details><details><summary>What is the first bus from Ecopark?</summary><p>The earliest listed service at Ecopark is 7:15 AM (D-10) towards Amtala.</p></details><details><summary>What is the last bus from Ecopark?</summary><p>The last listed service at Ecopark is 9:51 PM (SBSTC Karunamoyee-Haldia) towards Karunamoyee.</p></details><details><summary>Which places can I reach from Ecopark by bus?</summary><p>Direct buses from this stop head to Karunamoyee, Barasat (Chapadali), Ballyhalt, Shapoorji, Park Circus, Saltlake 206, Dakshineswar, Sector V.</p></details><details><summary>Is there a night bus at Ecopark?</summary><p>No night service is currently listed at Ecopark in the 10 PM – 5 AM window.</p></details></div>
+<div class="bj-faq"><h2><span class="label-en">FAQs — buses via Ecopark</span><span class="label-bn">সাধারণ প্রশ্নোত্তর — Ecopark বাস স্টপ</span></h2><details><summary><span class="label-en">How many buses pass through Ecopark?</span><span class="label-bn">Ecopark হয়ে কতগুলো বাস যায়?</span></summary><p><span class="label-en">72 bus services stop at Ecopark. Check the departure board above for timings at this stop.</span><span class="label-bn">Ecopark স্টপেজে মোট ৭২টি বাস থামে। উপরের বোর্ডে সময়সূচী দেখুন।</span></p></details><details><summary><span class="label-en">What is the first bus from Ecopark?</span><span class="label-bn">Ecopark থেকে প্রথম বাস কখন?</span></summary><p><span class="label-en">The earliest listed service at Ecopark is 7:15 AM (D-10) towards Amtala.</span><span class="label-bn">Ecopark থেকে প্রথম তালিকাভুক্ত বাস 7:15 AM (D-10) — আমতলা মুখী।</span></p></details><details><summary><span class="label-en">What is the last bus from Ecopark?</span><span class="label-bn">Ecopark থেকে শেষ বাস কখন?</span></summary><p><span class="label-en">The last listed service at Ecopark is 9:51 PM (SBSTC Karunamoyee-Haldia) towards Karunamoyee.</span><span class="label-bn">Ecopark থেকে শেষ তালিকাভুক্ত বাস 9:51 PM (SBSTC Karunamoyee-Haldia) — করুণাময়ী মুখী।</span></p></details><details><summary><span class="label-en">Which places can I reach from Ecopark by bus?</span><span class="label-bn">Ecopark থেকে কোন কোন জায়গায় বাস যায়?</span></summary><p><span class="label-en">Direct buses from this stop head to Karunamoyee, Barasat (Chapadali), Ballyhalt, Shapoorji, Park Circus, Saltlake 206, Dakshineswar, Sector V.</span><span class="label-bn">এই স্টপেজ থেকে সরাসরি বাস যায়: করুণাময়ী, বারাসাত চাপাড়ালি, বালি হল্ট, শাপুরজি, পার্ক সার্কাস, Saltlake 206, দক্ষিণেশ্বর, সেক্টর ফাইভ।</span></p></details><details><summary><span class="label-en">Is there a night bus at Ecopark?</span><span class="label-bn">Ecopark হয়ে রাতের বাস আছে কি?</span></summary><p><span class="label-en">No night service is currently listed at Ecopark in the 10 PM – 5 AM window.</span><span class="label-bn">বর্তমানে রাত ১০টা থেকে ভোর ৫টার মধ্যে Ecopark স্টপেজে কোনো বাস তালিকাভুক্ত নেই।</span></p></details></div>
 </main>
 <footer class="footer">
   <div class="container">
@@ -670,7 +683,6 @@ a.bus-row,a.bus-row:visited{color:inherit;text-decoration:none}
   </div>
 </footer>
 <script defer src="../js/seo.bundle.js?v=575d4b1b"></script>
-<script defer src="../js/lang.js?v=aa56435f"></script>
 <script defer src="../js/hdr.js?v=7d23deaf"></script>
 <script defer src="/js/cookie-consent.js?v=d1122f0b"></script>
 </body>
