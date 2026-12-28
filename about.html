@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>About BusJatri &amp; Credits — WB Bus Timetable</title>
-  <meta name="description" content="Learn about BusJatri, West Bengal's free bus timetable covering 6,465+ buses and 3,900+ routes across SBSTC, WBTC, NBSTC and private operators.">
+  <meta name="description" content="Learn about BusJatri, West Bengal's free bus timetable covering 6,380+ buses and 3,870+ routes across SBSTC, WBTC, NBSTC and private operators.">
   <meta name="theme-color" content="#b8791f">
   <meta property="og:title" content="About BusJatri &amp; Credits — WB Bus Timetable">
-  <meta property="og:description" content="Learn about BusJatri, West Bengal's free bus timetable covering 6,465+ buses and 3,900+ routes across SBSTC, WBTC, NBSTC and private operators.">
+  <meta property="og:description" content="Learn about BusJatri, West Bengal's free bus timetable covering 6,380+ buses and 3,870+ routes across SBSTC, WBTC, NBSTC and private operators.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://busjatri.in/about">
   <meta property="og:image" content="https://busjatri.in/og-image.png?v=db311272">
@@ -48,19 +48,29 @@
   </script>
   <script defer src="js/lang.js?v=aa56435f"></script>
   <style>
-    .sec-h{font-family:var(--font-display);font-size:clamp(1.2rem,3.5vw,1.55rem);margin:24px 0 6px;color:var(--ink);scroll-margin-top:108px}
-    .founder-card{background:var(--surface,#fffcf4);border:1px solid var(--line,#e5decf);border-radius:var(--radius,14px);padding:20px;display:flex;gap:18px;align-items:center;margin-top:8px}
-    .founder-card .f-photo{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2.5px solid var(--amber,#b8791f);flex:0 0 84px}
-    .founder-card .f-name{display:flex;align-items:center;gap:7px;font-weight:800;font-size:17px;color:var(--ink,#211c16)}
-    .founder-card .f-role{font-size:11.5px;color:var(--amber-ink,#6b4610);font-weight:700;letter-spacing:.06em;margin-top:3px;font-family:var(--font-mono)}
-    .founder-card .f-bio{margin-top:10px;font-size:13.5px;color:var(--ink-dim,#6b6355);line-height:1.65}
-    .founder-card .f-bio p+p{margin-top:8px}
-    .founder-card .f-link{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:12.5px;font-weight:700;color:#0a66c2;text-decoration:none;border:1px solid #b8d4f0;background:#eef5fd;padding:7px 14px;border-radius:999px;min-height:36px}
+    .sec-h{font-family:var(--font-display);font-size:clamp(1.2rem,3.5vw,1.55rem);margin:26px 0 8px;color:var(--ink);scroll-margin-top:108px}
+    .founder-card{background:var(--surface,#fffcf4);border:1px solid var(--line,#e5decf);border-left:4px solid var(--amber,#b8791f);border-radius:var(--radius,16px);padding:22px;box-shadow:var(--shadow-sm,0 2px 12px rgba(33,28,22,.08));margin-top:10px}
+    .founder-top{display:flex;gap:16px;align-items:center}
+    .founder-card .f-photo{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2.5px solid var(--amber,#b8791f);box-shadow:0 0 0 4px var(--amber-soft,rgba(184,121,31,.14));flex:0 0 84px}
+    .founder-meta{min-width:0;flex:1}
+    .founder-card .f-name{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--font-display,'Fraunces',Georgia,serif);font-weight:700;font-size:clamp(1.22rem,3.5vw,1.45rem);line-height:1.2;letter-spacing:-.015em;color:var(--ink-deep,var(--ink,#211c16))}
+    .founder-card .f-role{font-size:11.5px;color:var(--amber-ink,#6b4610);font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-top:4px;font-family:var(--font-mono,monospace)}
+    [data-theme="dark"] .founder-card .f-role{color:var(--amber,#eda94a)}
+    .founder-card .f-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+    .founder-card .f-tag{font-family:var(--font-mono,monospace);font-size:11.5px;font-weight:600;color:var(--ink-dim,#6f6653);background:var(--surface-2,#efe6d3);border:1px solid var(--line,rgba(33,28,22,.13));border-radius:999px;padding:3px 10px;line-height:1.35}
+    .founder-card .f-bio{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line-strong,rgba(33,28,22,.2));font-family:var(--font-body);font-size:14.5px;color:var(--ink,#211c16);line-height:1.72;max-width:64ch;text-align:left}
+    .founder-card .f-quote{font-family:var(--font-display,'Fraunces',Georgia,serif);font-style:italic;font-size:15px;line-height:1.55;color:var(--ink-deep,var(--ink,#211c16));border-left:2.5px solid var(--amber,#b8791f);padding:2px 0 2px 12px;margin:0 0 12px}
+    .founder-card .f-bio p+p{margin-top:10px}
+    .founder-card .f-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+    .founder-card .f-link{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#0a66c2;text-decoration:none;border:1px solid #b8d4f0;background:#eef5fd;padding:7px 14px;border-radius:999px;min-height:38px;transition:background .15s}
     .founder-card .f-link:hover{background:#dbe9f9}
+    .founder-card .f-mail{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--amber-ink,#6b4610);text-decoration:none;border:1px solid color-mix(in srgb,var(--amber,#b8791f) 38%,transparent);background:var(--amber-soft,rgba(184,121,31,.13));padding:7px 14px;border-radius:999px;min-height:38px;transition:background .15s}
+    .founder-card .f-mail:hover{background:color-mix(in srgb,var(--amber,#b8791f) 22%,transparent)}
     [data-theme="dark"] .founder-card .f-link{color:#7cc0ff;background:rgba(10,102,194,.16);border-color:rgba(124,192,255,.35)}
-    .founder-card .vbadge{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#0a66c2;color:#fff;flex:0 0 16px}
-    .founder-card .vbadge svg{width:9px;height:9px}
-    @media(max-width:600px){.founder-card{flex-direction:column;text-align:center;gap:14px}.founder-card .f-name{justify-content:center}}
+    [data-theme="dark"] .founder-card .f-mail{color:var(--amber,#eda94a)}
+    .founder-card .vbadge{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:#0a66c2;color:#fff;flex:0 0 17px}
+    .founder-card .vbadge svg{width:10px;height:10px}
+    @media(max-width:520px){.founder-card{padding:18px 16px}.founder-top{gap:13px}.founder-card .f-photo{width:70px;height:70px;flex:0 0 70px}.founder-card .f-bio{font-size:14.5px;line-height:1.7}}
   </style>
 </head>
 <body>
@@ -107,8 +117,8 @@
     <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10"/><path d="M4 16h16"/><path d="M6 10h12"/></svg><span class="label-en">What is BusJatri?</span><span class="label-bn">BusJatri কী?</span></h2>
     <p><span class="label-en">BusJatri is a free, community-built bus timetable website for West Bengal. Major bus routes, departure times, and stoppages across SBSTC, WBTC, NBSTC, and private operators live in one place so passengers can check the next bus without calling around.</span><span class="label-bn">BusJatri (বাস যাত্রী) পশ্চিমবঙ্গের একটি বিনামূল্যের বাস টাইমটেবিল ওয়েবসাইট। রাজ্যের সব বাস রুট, ছাড়ার সময় ও স্টপেজ — SBSTC, WBTC, NBSTC এবং বেসরকারি পরিবহণের বাস — সব এক জায়গায়, যাতে যাত্রীরা কাউকে ফোন না করেই পরের বাসটি খুঁজে পান।</span></p>
     <ul>
-      <li><strong><span class="label-en">5,894+ buses &amp; 3,541+ routes</span><span class="label-bn">৫,৮৯৪+ বাস ও ৩,৫৪১+ রুট</span></strong>: <span class="label-en">covering all 23 districts of West Bengal</span><span class="label-bn">পশ্চিমবঙ্গের ২৩টি জেলাই কভার</span></li>
-      <li><strong><span class="label-en">Stoppage-level search (6,203+ stops)</span><span class="label-bn">স্টপেজ ধরে খোঁজা (৬,২০৩+ স্টপ)</span></strong>: <span class="label-en">find direct and connecting buses anywhere</span><span class="label-bn">যেকোনো জায়গা থেকে যেকোনো জায়গায়</span></li>
+      <li><strong><span class="label-en">6,380+ buses &amp; 3,870+ routes</span><span class="label-bn">৬,৩৮০+ বাস ও ৩,৮৭০+ রুট</span></strong>: <span class="label-en">covering all 23 districts of West Bengal</span><span class="label-bn">পশ্চিমবঙ্গের ২৩টি জেলাই কভার</span></li>
+      <li><strong><span class="label-en">Stoppage-level search (6,990+ stops)</span><span class="label-bn">স্টপেজ ধরে খোঁজা (৬,৯৯০+ স্টপ)</span></strong>: <span class="label-en">find direct and connecting buses anywhere</span><span class="label-bn">যেকোনো জায়গা থেকে যেকোনো জায়গায়</span></li>
       <li><strong><span class="label-en">Bilingual (English &amp; Bengali)</span><span class="label-bn">দুই ভাষায়</span></strong> — <span class="label-en">every route and stop page works in both languages</span><span class="label-bn">প্রতিটি পেজ ইংরেজি ও বাংলায়</span></li>
       <li><strong><span class="label-en">Nearest station &amp; weather</span><span class="label-bn">নিকটতম রেলওয়ে স্টেশন ও আবহাওয়া</span></strong> — <span class="label-en">shown alongside key stops and destinations</span><span class="label-bn">প্রধান স্টপ ও গন্তব্যের পাশেই দেখানো হয়</span></li>
       <li><strong><span class="label-en">100% free, no login</span><span class="label-bn">সম্পূর্ণ বিনামূল্যে</span></strong> — <span class="label-en">works offline as a PWA with no app install needed</span><span class="label-bn">কোনো লগইন বা অ্যাপ ইনস্টল লাগবে না</span></li>
@@ -184,19 +194,37 @@
 
   <h2 id="founder" class="sec-h"><span class="label-en">Built By</span><span class="label-bn">নির্মাতা</span></h2>
   <div class="founder-card">
-    <img class="f-photo" src="founder.webp?v=044d3818" alt="Suvash M — Founder, BusJatri" width="84" height="84" loading="lazy" decoding="async">
-    <div>
-      <div class="f-name">Suvash M
-        <span class="vbadge" title="Verified on LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+    <div class="founder-top">
+      <img class="f-photo" src="founder.webp?v=044d3818" alt="Suvash Murmu — Founder, BusJatri" width="84" height="84" loading="lazy" decoding="async">
+      <div class="founder-meta">
+        <div class="f-name">
+          <span class="label-en">Suvash M</span><span class="label-bn">সুভাষ এম</span>
+          <span class="vbadge" title="Verified on LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        </div>
+        <div class="f-role"><span class="label-en">Creator &amp; Founder, BusJatri</span><span class="label-bn">নির্মাতা ও প্রতিষ্ঠাতা, BusJatri</span></div>
+        <div class="f-tags">
+          <span class="f-tag"><span class="label-en">West Bengal, India</span><span class="label-bn">পশ্চিমবঙ্গ, ভারত</span></span>
+          <span class="f-tag"><span class="label-en">Web Developer · 6+ yrs</span><span class="label-bn">ওয়েব ডেভেলপার · ৬+ বছর</span></span>
+          <span class="f-tag"><span class="label-en">EN &amp; বাংলা</span><span class="label-bn">ইংরেজি ও বাংলা</span></span>
+        </div>
       </div>
-      <div class="f-role"><span class="label-en">CREATOR &amp; FOUNDER, BUSJATRI</span><span class="label-bn">নির্মাতা ও প্রতিষ্ঠাতা, BusJatri</span></div>
-      <div class="f-bio">
-        <p><span class="label-en">I am Suvash M, from West Bengal. For about six years I have worked online, building websites for clients abroad. Along the way one problem kept returning: the buses that carry Bengal every day had no timetable anywhere — not in one place, not in any language.</span><span class="label-bn">আমি সুভাষ এম, পশ্চিমবঙ্গ থেকে। প্রায় ছয় বছর ধরে বিদেশি ক্লায়েন্টদের জন্য ওয়েবসাইট তৈরি করার পাশাপাশি একটা সমস্যা বারবার চোখে পড়ত — বাংলার প্রতিদিনের বাসগুলোর কোনো নির্ভরযোগ্য টাইমটেবিল এক জায়গায় বা বাংলায় ছিল না।</span></p>
-        <p><span class="label-en">So I built BusJatri — stop by stop, district by district, in both Bengali and English. What you see here is the work of one person, growing together with a community of passengers.</span><span class="label-bn">তাই স্টপ বাই স্টপ, জেলা বাই জেলা ইংরেজি ও বাংলায় BusJatri তৈরি করেছি — যাত্রীদের সহযোগিতায় এটি প্রতিদিন আরও বড় হচ্ছে।</span></p>
-      </div>
+    </div>
+    <div class="f-bio">
+      <blockquote class="f-quote">
+        <span class="label-en">“The buses that carry Bengal every day had no single timetable online, in English or Bengali — BusJatri was built to change that.”</span>
+        <span class="label-bn">“বাংলার প্রতিদিনের যাতায়াতের বাসগুলোর কোনো একটি নির্ভরযোগ্য টাইমটেবিল ইংরেজি বা বাংলায় ছিল না — সেই অভাব দূর করতেই BusJatri।”</span>
+      </blockquote>
+      <p><span class="label-en">I am Suvash Murmu from West Bengal. After six years of building websites for international clients, I kept coming back to a local problem close to home: passengers still had to call stands or ask around just to know when the next rural or state bus departs.</span><span class="label-bn">আমি পশ্চিমবঙ্গের সুভাষ মুর্মু। প্রায় ছয় বছর ধরে বিদেশি ক্লায়েন্টদের জন্য ওয়েবসাইট তৈরির পাশাপাশি বাড়ির কাছের একটা সমস্যা বারবার চোখে পড়ত — পরের লোকাল বা সরকারি বাস কখন ছাড়বে তা জানতে এখনো যাত্রীদের বাসস্ট্যান্ডে খোঁজ নিতে হয়।</span></p>
+      <p><span class="label-en">So I started compiling BusJatri stop by stop and district by district, combining official SBSTC, NBSTC, and WBTC schedules with real village and highway corridors and passenger corrections across all 23 districts.</span><span class="label-bn">তাই ২৩টি জেলার জন্য SBSTC, NBSTC ও WBTC-র সরকারি সময়সূচির পাশাপাশি গ্রামাঞ্চল ও হাইওয়ে রুট এবং যাত্রীদের পাঠানো তথ্য মিলিয়ে ধাপে ধাপে BusJatri গড়ে তুলেছি।</span></p>
+    </div>
+    <div class="f-actions">
       <a class="f-link" href="https://www.linkedin.com/in/suvash-murmu" target="_blank" rel="noopener">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
         <span class="label-en">Verified on LinkedIn</span><span class="label-bn">LinkedIn-এ যাচাইকৃত</span>
+      </a>
+      <a class="f-mail" href="mailto:busjatri@zohomail.in">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        <span class="label-en">Contact Founder</span><span class="label-bn">যোগাযোগ করুন</span>
       </a>
     </div>
   </div>
