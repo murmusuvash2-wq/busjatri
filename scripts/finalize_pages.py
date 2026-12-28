@@ -135,6 +135,10 @@ def ensure_sitewide_polish():
         '<meta property="og:image:height" content="630">\n'
         '<meta property="og:image:type" content="image/png">'
     )
+    adsense_tag = (
+        '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3213003813207257"\n'
+        '     crossorigin="anonymous"></script>'
+    )
     patched = 0
     files = list(ROOT.glob('*.html')) + list((ROOT / 'bus-time-table').glob('*.html')) + list((ROOT / 'via').glob('*.html')) + list((ROOT / 'guides').glob('*.html'))
     for f in files:
@@ -162,6 +166,14 @@ def ensure_sitewide_polish():
                 head_part = ns[:head_end]
             if 'og:image' not in head_part and f.name != '404.html':
                 ns = ns[:head_end] + og_tag + '\n' + ns[head_end:]
+                head_end = ns.find('</head>')
+                head_part = ns[:head_end]
+            if (
+                'ca-pub-3213003813207257' not in head_part
+                and not (f.parent == ROOT and f.name in ('404.html', 'admin.html', 'contribute.html'))
+                and 'content="noindex' not in head_part.lower()
+            ):
+                ns = ns[:head_end] + adsense_tag + '\n' + ns[head_end:]
         if 'lang.js' not in ns and 'app.bundle.js' not in ns and '</body>' in ns:
             lang_tag = f'<script defer src="{prefix}js/lang.js"></script>\n'
             ns = ns.replace('</body>', lang_tag + '</body>', 1)
