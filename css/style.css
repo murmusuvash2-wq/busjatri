@@ -285,10 +285,14 @@ body.lang-bn .tagline.bn { font-family: var(--font-body); }
 .bj-mod-card { max-width: 100% !important; padding: 12px 14px !important; position: static !important; }
 .bj-mod-card .search-actions { padding-top: 8px; }
 .bj-mod-card .search-btn { padding: 10px 18px; font-size: 14px; }
-.bj-rev-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; padding: 7px 14px; font-size: 12.5px; font-weight: 700; color: var(--amber-ink); cursor: pointer; font-family: var(--font-body); transition: border-color .15s, background .15s; min-height: 38px; }
+.bj-rev-btn { display: inline-flex; align-items: center; gap: 5px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 700; color: var(--amber-ink); cursor: pointer; font-family: var(--font-body); transition: border-color .15s, background .15s; min-height: 34px; white-space: nowrap; }
 .bj-rev-btn:hover { border-color: var(--amber); background: var(--amber-soft); }
-.bj-search-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin: 10px 0 12px; }
-.bj-search-filters .bj-fchip { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; padding: 7px 14px; font-size: 12.5px; font-weight: 600; color: var(--ink-dim); cursor: pointer; font-family: var(--font-body); min-height: 38px; transition: .15s; }
+.bj-rev-btn.active { background: var(--amber); border-color: var(--amber); color: #fff9ee; }
+[data-theme="dark"] .bj-rev-btn.active { color: #241706; }
+.bj-search-filters { display: none; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; gap: 6px; margin: 8px 0 6px; padding-bottom: 4px; scrollbar-width: none; }
+.bj-search-filters.open { display: flex; }
+.bj-search-filters::-webkit-scrollbar { display: none; }
+.bj-search-filters .bj-fchip { flex-shrink: 0; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 600; color: var(--ink-dim); cursor: pointer; font-family: var(--font-body); min-height: 32px; transition: .15s; white-space: nowrap; }
 .bj-search-filters .bj-fchip.on { background: var(--amber); border-color: var(--amber); color: #fff9ee; }
 [data-theme="dark"] .bj-search-filters .bj-fchip.on { color: #241706; }
 .rc-ret {font-size: 9.5px; font-weight: 700; color: var(--maroon); border: 1px solid var(--maroon); border-radius: 5px; padding: 1px 6px; margin-left: 6px; white-space: nowrap;}

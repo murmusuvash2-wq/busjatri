@@ -17,25 +17,31 @@ ROUTE_TO_NAME_RE = re.compile(r"^(.+?)\s+to\s+(.+)$", re.I)
 
 
 def strip_route_suffix(bn, origin="", destination=""):
-    """Turn '<Bus Name> <Origin> To <Dest>' into '<Bus Name>' (preserving SBSTC route names)."""
+    """Turn '<Bus Name> <Origin> To/- <Dest>' into '<Bus Name>' (preserving SBSTC/WBTC route names)."""
     s = str(bn or "").strip()
-    m = ROUTE_TO_NAME_RE.match(s)
-    if not m:
-        return s
-    left, right = m.group(1).strip(), m.group(2).strip()
     ow1 = re.split(r"[\s,(]+", str(origin or "").strip())[0].lower()
-    if len(ow1) < 3:
+    dw1 = re.split(r"[\s,(]+", str(destination or "").strip())[0].lower()
+    if len(ow1) < 3 or len(dw1) < 3:
         return s
-    idx = left.lower().find(ow1)
-    if idx <= 0:
-        return s
-    bus_part = left[:idx].strip(" -–—")
-    if bus_part.lower() in ("sbstc", "nbstc", "wbtc", "cstc"):
-        route_tail = re.sub(r"\s+to\s+", "-", s[idx:].strip(), flags=re.I)
-        return f"{bus_part.upper()} {route_tail}".strip()
-    if len(bus_part) < 3 or bus_part.lower() in ("new", "old", "via", "bus"):
-        return s
-    return bus_part
+    m = ROUTE_TO_NAME_RE.match(s)
+    if m:
+        left = m.group(1).strip()
+        idx = left.lower().find(ow1)
+        if idx > 0:
+            bus_part = left[:idx].strip(" -–—")
+            if bus_part.lower() in ("sbstc", "nbstc", "wbtc", "cstc"):
+                route_tail = re.sub(r"\s+to\s+", "-", s[idx:].strip(), flags=re.I)
+                return f"{bus_part.upper()} {route_tail}".strip()
+            if len(bus_part) >= 3 and bus_part.lower() not in ("new", "old", "via", "bus"):
+                return bus_part
+    # Also strip inline '<Origin>-<Dest>' when followed by optional '(AC Sleeper)' etc.
+    hyph = re.search(rf"\s+{re.escape(ow1)}\w*\s*[-–—]\s*{re.escape(dw1)}\w*(?=\s*(?:\(|$))", s, flags=re.I)
+    if hyph and hyph.start() > 0:
+        bus_part = (s[:hyph.start()] + s[hyph.end():]).strip()
+        bus_part = re.sub(r"\s+", " ", bus_part).strip(" -–—")
+        if len(bus_part) >= 3 and not any(k in bus_part.lower() for k in ("sbstc", "nbstc", "wbtc", "cstc")):
+            return bus_part
+    return s
 
 
 def clean_bus_name_and_reg(bn, cur_reg=""):

@@ -5016,33 +5016,36 @@ window.__bjCards = cards;
 window.__bjShown = shownCount;
 listHtml += '<div id="bj-see-more-wrap" style="text-align:center;margin:4px 0 12px"><button class="see-more-btn" id="bj-see-more" onclick="bjSeeMore()"><span class="label-en">See 10 more · ' + (cards.length - shownCount) + ' left</span><span class="label-bn">আরও ১০টি · ' + bnD(cards.length - shownCount) + ' বাকি</span></button></div>';
 }
-var filterHtml = '';
+var filterHtml = '', filterBtn = '';
 if (rows.length >= 3) {
-var hasToday = rows.some(function (r) { return r.depMin != null && r.depMin >= now; });
-var hasUn = rows.some(function (r) { return r.depMin == null; });
-var hasTmr = rows.some(function (r) { return r.depMin != null && r.depMin < now; });
-var hasDirect = routeMode && rows.some(rowStart) && rows.some(function (r) { return !rowStart(r); });
 var hasG = rows.some(function (r) { return isGovtRow(r.b); });
 var hasA = rows.some(function (r) { return isAcRow(r.b); });
 var hasM = rows.some(function (r) { return r.depMin != null && r.depMin < 720; });
 var hasE = rows.some(function (r) { return r.depMin != null && r.depMin >= 720; });
 var fOpts = [['all', 'All (' + rows.length + ')', 'সব (' + bnD(rows.length) + ')']];
-if (hasToday && (hasUn || hasTmr)) fOpts.push(['today', 'Today', 'আজ']);
-if (hasUn && (hasToday || hasTmr)) fOpts.push(['notime', 'No time / Daily', 'সময় অজানা']);
-if (hasDirect) fOpts.push(['direct', 'Direct start', 'সরাসরি']);
 if (hasG) fOpts.push(['govt', 'Govt', 'সরকারি']);
 if (hasA) fOpts.push(['ac', 'AC', 'এসি']);
-if (hasM && hasE) { fOpts.push(['morn', 'Morning', 'সকাল']); fOpts.push(['eve', 'Afternoon / Night', 'বিকাল / রাত']); }
+if (hasM && hasE) { fOpts.push(['morn', 'Morning', 'সকাল']); fOpts.push(['eve', 'Evening', 'বিকাল / রাত']); }
 if (fOpts.length > 1) {
-filterHtml = '<div class="bj-filter-bar bj-search-filters">' + fOpts.map(function (fo, idx) {
+filterBtn = '<button type="button" class="bj-rev-btn" id="bjFilterBtn" onclick="bjToggleFilters()" title="Filter results"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M7 12h10M10 18h4"/></svg> <span class="label-en">Filter</span><span class="label-bn">ফিল্টার</span></button>';
+filterHtml = '<div id="bjFilterBar" class="bj-filter-bar bj-search-filters">' + fOpts.map(function (fo, idx) {
 return '<button type="button" class="bj-fchip' + (idx === 0 ? ' on' : '') + '" data-f="' + fo[0] + '" onclick="bjSearchFilter(\'' + fo[0] + '\', this)"><span class="label-en">' + fo[1] + '</span><span class="label-bn">' + fo[2] + '</span></button>';
 }).join('') + '</div>';
 }
 }
+window.bjToggleFilters = function () {
+var bar = document.getElementById('bjFilterBar');
+var btn = document.getElementById('bjFilterBtn');
+if (!bar) return;
+var open = bar.classList.toggle('open');
+if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+};
 window.bjSearchFilter = function (mode, btn) {
 var bar = btn && btn.closest && btn.closest('.bj-search-filters');
 if (bar) bar.querySelectorAll('.bj-fchip').forEach(function (x) { x.classList.remove('on'); });
 if (btn) btn.classList.add('on');
+var fbtn = document.getElementById('bjFilterBtn');
+if (fbtn) fbtn.classList.toggle('active', mode !== 'all');
 var sub = rows.filter(function (r) {
 if (mode === 'today') return r.depMin != null && r.depMin >= now;
 if (mode === 'notime') return r.depMin == null;
@@ -5097,15 +5100,14 @@ var modBoxHtml = '<div id="bjModBox" class="bj-mod-box">' +
 var autoNoteHtml = autoFixed.length ? '<p style="text-align:center;font-size:12px;color:var(--ink-dim);margin:2px 0 8px"><span class="label-en">Showing results for </span><span class="label-bn">দেখানো হচ্ছে: </span><strong>' + esc(autoFixed.join(' · ')) + '</strong></p>' : '';
 el.innerHTML =
 '<div class="container" style="padding-top:18px;padding-bottom:40px">' +
-'<div class="bj-search-top"><div class="back-btn" style="margin-bottom:0" onclick="location.hash=' + String.fromCharCode(39) + '#/' + String.fromCharCode(39) + '">' + icon('chevronLeft') + ' <span class="label-en">Back</span><span class="label-bn">পিছনে</span></div><div class="bj-top-actions">' + editBtn + revRouteBtn + '</div></div>' +
+'<div class="bj-search-top"><div class="back-btn" style="margin-bottom:0" onclick="location.hash=' + String.fromCharCode(39) + '#/' + String.fromCharCode(39) + '">' + icon('chevronLeft') + ' <span class="label-en">Back</span><span class="label-bn">পিছনে</span></div><div class="bj-top-actions">' + filterBtn + editBtn + revRouteBtn + '</div></div>' +
 modBoxHtml +
 '<h2 class="page-title" style="text-align:center;margin:10px 0 2px">' + esc(titleTxt) + ' <span style="color:var(--ink-dim);font-family:var(--font-mono);font-size:1rem">(' + rows.length + ')</span></h2>' +
 autoNoteHtml +
 viaHtml + timeHtml + opHtml + redbHtml + filterHtml +
 (stop && !from && !to && window.__bjStopCount ? '<p style="text-align:center;font-size:12px;color:var(--ink-dim);margin:2px 0 0">' + window.__bjStopCount + ' <span class="label-en">buses · </span><span class="label-bn">বাস · </span>' + window.__bjDepCount + ' <span class="label-en">with timings</span><span class="label-bn">সময় সহ</span></p>' : '') +
-(stop && !from && !to && window.__bjStopCount ? '<p style="text-align:center;font-size:11px;color:var(--ink-dim);margin:2px 0 10px"><span class="label-en">timed departures first · rest listed below</span><span class="label-bn">সময় সহ বাস আগে · বাকি নিচে</span></p>' : '') +
+(stop && !from && !to && window.__bjStopCount ? '<p style="text-align:center;font-size:11px;color:var(--ink-dim);margin:2px 0 8px"><span class="label-en">timed departures first · rest listed below</span><span class="label-bn">সময় সহ বাস আগে · বাকি নিচে</span></p>' : '') +
 (near.length ? '<p class="near-label">' + icon('clock') + ' <span class="label-en">' + near.length + ' buses around current time</span><span class="label-bn">' + near.length + ' বাস বর্তমান সময়ের কাছাকাছি</span></p>' : '') +
-(routeMode || (stop && !from && !to) ? '<p style="font-size:11.5px;color:var(--ink-dim);margin:0 0 10px"><b style="color:var(--amber)">⇗</b> <span class="label-en">outward · </span><span class="label-bn">যাত্রা · </span><b style="color:var(--maroon)">⇙</b> <span class="label-en">return service</span><span class="label-bn">ফেরার বাস</span></p>' : '') +
 '<div id="bj-search-list">' + (cards.length ? listHtml : ('<div id="bjNearFallback"></div>' + emptyState)) + '</div>' +
 '<p style="text-align:center;font-size:11px;color:var(--ink-dim);margin:18px 0 0;border-top:1px solid var(--line,rgba(33,28,22,.13));padding-top:10px"><span class="label-en">Data last refreshed: </span><span class="label-bn">শেষ হালনাগাদ: </span><strong>' + esc((DATA.meta || {}).last_updated || '—') + '</strong> · <span class="label-en">Schedules may change. Verify with the operator before travel.</span><span class="label-bn">সময়সূচি বদলাতে পারে। যাত্রার আগে যাচাই করে নিন।</span></p>' +
 '</div>';

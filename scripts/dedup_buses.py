@@ -494,6 +494,63 @@ def deduplicate(data: dict) -> tuple[dict, dict]:
 
     buses = [b for b in buses if b["id"] not in pass3c_drop]
 
+    # Pass 3d: Exact untimed city/govt route duplicate collapse (same normalized bus_name & O->D stops as a timed bus)
+    def _p3d_place(v):
+        x = canon_place(v)
+        x = re.sub(r"\b(depot|bus\s*stand|station|stn|chapadali|more|terminal)\b", " ", x)
+        return re.sub(r"[^a-z0-9]", "", x)
+
+    def _p3d_stops(bus):
+        return {_p3d_place(s.get("name")) for s in (bus.get("stoppages") or []) if _p3d_place(s.get("name"))}
+
+    timed_by_norm_name: dict[str, list[dict]] = defaultdict(list)
+    for b in buses:
+        if t2m(b.get("departure_time")) is not None:
+            nk = re.sub(r"[^a-z0-9]", "", str(b.get("bus_name") or "").lower())
+            if nk:
+                timed_by_norm_name[nk].append(b)
+
+    pass3d_drop: set[str] = set()
+    for b in buses:
+        if t2m(b.get("departure_time")) is not None:
+            continue
+        nk = re.sub(r"[^a-z0-9]", "", str(b.get("bus_name") or "").lower())
+        if not nk:
+            continue
+        bo, bd = _p3d_place(b.get("origin")), _p3d_place(b.get("destination"))
+        if not (bo and bd):
+            continue
+        b_reg = reg_tokens(b.get("reg_no"))
+        sb = _p3d_stops(b)
+        for t in timed_by_norm_name.get(nk, []):
+            if t["id"] == b["id"]:
+                continue
+            to, td = _p3d_place(t.get("origin")), _p3d_place(t.get("destination"))
+            if bo != to or bd != td:
+                continue
+            t_reg = reg_tokens(t.get("reg_no"))
+            # Never merge two distinct known vehicle registrations
+            if b_reg and t_reg and not (set(b_reg) & set(t_reg)):
+                continue
+            st = _p3d_stops(t)
+            if not sb or not st:
+                continue
+            ov = len(sb & st) / max(1, min(len(sb), len(st)))
+            if ov >= 0.75:
+                # Preserve WBTC/Govt classification when timed peer has placeholder '—' / 'Private'
+                if (t.get("operator") or "").strip() in ("", "—", "Private") and (b.get("operator") or "").strip() not in ("", "—"):
+                    t["operator"] = b["operator"]
+                if "private" in (t.get("bus_type") or "").lower() and "government" in (b.get("bus_type") or "").lower():
+                    t["bus_type"] = b["bus_type"]
+                if (t.get("arrival_time") or "").strip() and (t.get("arrival_time") or "").strip() == (t.get("departure_time") or "").strip():
+                    t["arrival_time"] = ""
+                merge_into(t, b)
+                pass3d_drop.add(b["id"])
+                stats["pass3d_untimed_city_dup_removed"] += 1
+                break
+
+    buses = [b for b in buses if b["id"] not in pass3d_drop]
+
     # Pass 4: Strip colliding down_time where a separate active reverse record exists within +-5 min
     by_reg: dict[str, list[dict]] = defaultdict(list)
     by_skel: dict[str, list[dict]] = defaultdict(list)
