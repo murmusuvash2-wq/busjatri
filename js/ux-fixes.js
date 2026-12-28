@@ -353,13 +353,13 @@
         var tuObj = bjStopTime(b, k, 'up');
         var tu = tuObj ? tuObj.t : null;
         var td = bjFromStop(sts[k], 'down');
-        if (tu != null) { var d = tu - now; if (d < -10) d += 1440; out.push({ b: b, t: tu, diff: d, dir: 'up', approx: !!(tuObj && tuObj.approx) }); addedUp = true; }
-        if (td != null) { var d2 = td - now; if (d2 < -10) d2 += 1440; out.push({ b: b, t: td, diff: d2, dir: 'down' }); }
+        if (tu != null) { var d = tu - now; if (d < -15) d += 1440; out.push({ b: b, t: tu, diff: d, dir: 'up', approx: !!(tuObj && tuObj.approx) }); addedUp = true; }
+        if (td != null) { var d2 = td - now; if (d2 < -15) d2 += 1440; out.push({ b: b, t: td, diff: d2, dir: 'down' }); }
         break;
       }
       if (!addedUp && slug(b.origin) === slugKey) {
         var tu2 = parseTime(b.departure_time);
-        if (tu2 != null) { var d3 = tu2 - now; if (d3 < -10) d3 += 1440; out.push({ b: b, t: tu2, diff: d3, dir: 'up' }); }
+        if (tu2 != null) { var d3 = tu2 - now; if (d3 < -15) d3 += 1440; out.push({ b: b, t: tu2, diff: d3, dir: 'up' }); }
       }
     });
     out.sort(function (x, y) { return x.diff - y.diff; });
@@ -399,7 +399,7 @@
         var snArr = (typeof SN !== 'undefined' && SN) ? SN : [];
         deps = DATA.lv[oSlug].map(function (r) {
           var t = r[3], d = t - now;
-          if (d < -10) d += 1440;
+          if (d < -15) d += 1440;
           var headNm = snArr[r[2]] || '';
           var isDown = r[4] === 1;
           return {
@@ -424,7 +424,8 @@
           } else if (i > idx && !allPast) {
             right = '<span class="lgone">+' + countdownText(n.diff) + '</span>';
           } else {
-            right = '';
+            cls = 'past';
+            right = '<span class="lgone">✓ ' + (n.diff < 0 ? (-n.diff) + 'm ago' : 'now') + '</span>';
           }
           var head = n.dir === 'down' ? n.b.origin : n.b.destination;
           var ret = n.dir === 'down' ? ' <span style="color:var(--maroon);font-weight:700">⇙</span>' : '';

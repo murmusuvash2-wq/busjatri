@@ -909,21 +909,36 @@
         });
       }
       var now = minutesNow();
+      var GRACE_MIN = 15;
+      function minsSince(t) { return (now - t + 1440) % 1440; }
+      function isRecentPast(t) {
+        if (t == null) return false;
+        var a = minsSince(t);
+        return a > 0 && a <= GRACE_MIN;
+      }
+      function isTodayDep(t) {
+        return t != null && (t >= now || isRecentPast(t));
+      }
       function isFreqBus(b) {
         return /^(cstc|wbtc|ac-|s-|e-|eb-|c-|v-|d-|m-|[0-9]{1,3}[a-z]?\b)/i.test((b && b.bus_name) || '') ||
           /(city|wbtc|cstc|mini\s*bus)/i.test(((b && b.bus_type) || '') + ' ' + ((b && b.operator) || ''));
       }
-      var rel = function (t) { return t == null ? Infinity : (t < now ? t + 1440 : t) - now; };
+      var rel = function (t) {
+        if (t == null) return Infinity;
+        var a = minsSince(t);
+        if (a > 0 && a <= GRACE_MIN) return -a;
+        return (t < now ? t + 1440 : t) - now;
+      };
       if (!window.__bjTimeQuery) {
         rows.sort(function (x, y) {
-          var tx = x.depMin != null ? (x.depMin >= now ? 0 : 2) : (isFreqBus(x.b) ? 1 : 3);
-          var ty = y.depMin != null ? (y.depMin >= now ? 0 : 2) : (isFreqBus(y.b) ? 1 : 3);
+          var tx = x.depMin != null ? (isTodayDep(x.depMin) ? 0 : 2) : (isFreqBus(x.b) ? 1 : 3);
+          var ty = y.depMin != null ? (isTodayDep(y.depMin) ? 0 : 2) : (isFreqBus(y.b) ? 1 : 3);
           if (tx !== ty) return tx - ty;
           if (tx === 1 || tx === 3) return 0;
           return rel(x.depMin) - rel(y.depMin);
         });
       }
-      var near = rows.filter(function (r) { return r.depMin != null && rel(r.depMin) <= 180; });
+      var near = rows.filter(function (r) { return r.depMin != null && !isRecentPast(r.depMin) && rel(r.depMin) <= 180; });
 
       var titleTxt = routeMode ? canonName(from) + ' → ' + canonName(to)
         : (stop ? canonName(stop) : (from || to || (opq ? opq.toUpperCase() : '')));
@@ -1013,7 +1028,9 @@
       }
       function rowCard(r, i) {
           var b = r.b;
-          var isNear = r.depMin != null && rel(r.depMin) <= 180;
+          var agoMin = r.depMin != null ? minsSince(r.depMin) : null;
+          var isRecent = agoMin != null && agoMin > 0 && agoMin <= GRACE_MIN;
+          var isNear = r.depMin != null && !isRecent && rel(r.depMin) <= 180;
           var isRet = !r.fwd;
           var revBadge = isRet ? '<span class="rc-ret"><span class="label-en">RETURN</span><span class="label-bn">ফেরার বাস</span></span>' : '';
           var ro = isRet ? b.destination : b.origin;
@@ -1026,8 +1043,11 @@
           var isFreq = isFreqBus(b);
           var noTimeText = isFreq ? '<span class="label-en">Frequent (~10-15m)</span><span class="label-bn">ঘন ঘন (১০-১৫ মি.)</span>' : '<span class="label-en">Time not listed</span><span class="label-bn">সময় জানা নেই</span>';
           var tMain = r.depMin != null ? ((r.approx ? '~' : '') + fmtTime(r.depMin) + (r.approx ? ' <span class="est-badge" style="font-size:10px;opacity:.85;font-weight:700">(Est.)</span>' : '')) : '';
-          var tPill = r.depMin != null ? '<span class="time-pill">' + icon('clock') + ' ' + tMain + (r.depMin < now ? ' · <span class="label-en">tomorrow</span><span class="label-bn">আগামীকাল</span>' : '') + (isNear ? ' · <b style="color:var(--amber)">' + countdownText(rel(r.depMin)) + '</b>' : '') + '</span>' + stopTag : '<span class="time-pill" style="opacity:' + (isFreq ? '.85' : '.55') + ';font-weight:500">' + icon('clock') + ' ' + noTimeText + '</span>';
-          var seatBtn = bookChip(b, ro, rd, r.depMin != null && r.depMin < now);
+          var tSubStatus = isRecent
+            ? ' · <span style="color:var(--ink-dim);font-weight:600"><span class="label-en">' + agoMin + 'm ago</span><span class="label-bn">' + bnD(agoMin) + ' মি. আগে</span></span>'
+            : (!isTodayDep(r.depMin) ? ' · <span class="label-en">tomorrow</span><span class="label-bn">আগামীকাল</span>' : (isNear ? ' · <b style="color:var(--amber)">' + countdownText(rel(r.depMin)) + '</b>' : ''));
+          var tPill = r.depMin != null ? '<span class="time-pill">' + icon('clock') + ' ' + tMain + tSubStatus + '</span>' + stopTag : '<span class="time-pill" style="opacity:' + (isFreq ? '.85' : '.55') + ';font-weight:500">' + icon('clock') + ' ' + noTimeText + '</span>';
+          var seatBtn = bookChip(b, ro, rd, r.depMin != null && !isTodayDep(r.depMin));
           return '<div class="result-item rc bj-c ' + (govt ? 'bj-c-govt' : 'bj-c-pvt') + (isNear ? ' near' : '') + '" style="--i:' + (i % RC_BATCH) + '" onclick="location.hash=' + String.fromCharCode(39) + '#/bus/' + encodeURIComponent(b.id) + String.fromCharCode(39) + '">' +
             cTag +
             '<div class="ri-main">' +
@@ -1047,7 +1067,7 @@
           var oToday = [], pToday = [], oUn = [], pUn = [], oTmr = [], pTmr = [];
           subset.forEach(function (r) {
             var isS = rowStart(r);
-            if (r.depMin != null && r.depMin >= now) (isS ? oToday : pToday).push(r);
+            if (isTodayDep(r.depMin)) (isS ? oToday : pToday).push(r);
             else if (r.depMin == null) (isS ? oUn : pUn).push(r);
             else (isS ? oTmr : pTmr).push(r);
           });
