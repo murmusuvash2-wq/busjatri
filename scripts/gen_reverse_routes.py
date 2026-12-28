@@ -25,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from scripts.content.route_content import generate_about_route_html
+from scripts.content.route_content import bn_place, generate_about_route_html
 BASE = "https://busjatri.in"
 TODAY = date.today().isoformat()
 
@@ -182,20 +182,41 @@ def main():
         last_t = _timed[-1][1] if _timed else "—"
 
         board = ""
+        clock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
         for m, dep, arr, b in rows:
             href = f"./{slug(o)}-to-{slug(dd)}"
-            op = esc(b.get("bus_name") or "Bus")
-            if b.get("operator") and (b.get("operator") or "").strip() not in {"", "—"} and (b.get("bus_name") or "").lower() != (b.get("operator") or "").lower():
-                op += " · " + esc(b.get("operator"))
-            arr_html = f"<small>{esc(arr)} arr</small>" if arr and arr != "—" else ""
+            bname = (b.get("bus_name") or "").strip() or "Bus"
+            operator = (b.get("operator") or "").strip()
+            bt_raw = f"{b.get('bus_type') or ''} {operator} {bname}".lower()
+            is_govt = any(k in bt_raw for k in ("gov", "sbstc", "nbstc", "wbtc", "cstc"))
+            kind_cls = "bj-c-govt" if is_govt else "bj-c-pvt"
+            ctag = (
+                '<span class="bj-ctag bj-ctag-govt"><span class="label-en">Govt</span><span class="label-bn">সরকারি</span></span>'
+                if is_govt
+                else '<span class="bj-ctag bj-ctag-pvt"><span class="label-en">Pvt</span><span class="label-bn">বেসরকারি</span></span>'
+            )
+            if bname.lower() in ("bus", "bus service", "private", "sbstc", "nbstc", "wbtc") and operator and operator.lower() not in ("", "—", "private", "government"):
+                op_line = esc(operator)
+            else:
+                op_line = esc(bname)
+            if dep == "—":
+                dep_html = f'{clock}<div class="depcol"><span class="no-time"><span class="label-en">Time N/A</span><span class="label-bn">সময় নেই</span></span></div>'
+            else:
+                arr_html = f'<small><span class="label-en">{esc(arr)} arr</span><span class="label-bn">{esc(arr)}</span></small>' if arr and arr != "—" else ""
+                dep_html = f'{clock}<div class="depcol"><span class="dep-t">{esc(dep)}</span>{arr_html}</div>'
+            route_sub = (
+                f'<span class="label-en">{esc(dd)} <span class="rarr">→</span> {esc(o)}</span>'
+                f'<span class="label-bn">{esc(bn_place(dd))} <span class="rarr">→</span> {esc(bn_place(o))}</span>'
+            )
             board += (
-                f'<a class="bus-row" href="{href}">\n'
-                f'  <div class="dep">{esc(dep)}{arr_html}</div>\n'
+                f'<a class="bus-row bj-c {kind_cls}" href="{href}">\n'
+                f'  {ctag}\n'
+                f'  <div class="dep">{dep_html}</div>\n'
                 f'  <div class="bmid">\n'
-                f'    <div class="op">{op}</div>\n'
-                f'    <div class="mrow"><span>{esc(dd)} → {esc(o)}</span><span>return service</span></div>\n'
-                f"  </div>\n"
-                f"  {badge_for(b)}\n"
+                f'    <div class="op">{op_line}</div>\n'
+                f'    <div class="broute-sub">{route_sub}</div>\n'
+                f'  </div>\n'
+                f'  <div class="bright"><span class="bchev" aria-hidden="true">›</span></div>\n'
                 "</a>"
             )
 
@@ -288,7 +309,7 @@ def main():
 <div class="crumbs"><a href="../">Home</a> › <a href="./">Bus Timetable</a> › <span>{esc(dd)} → {esc(o)}</span></div>
 <div class="seo-hero">
   <h1>{esc(dd)} <span class="arr">→</span> {esc(o)}</h1>
-  <p class="bn-sub">{esc(dd)} থেকে {esc(o)} বাসের সময়সূচী</p>
+  <p class="bn-sub">{esc(bn_place(dd))} থেকে {esc(bn_place(o))} বাসের সময়সূচী</p>
   {TRUST}<div class="stat-chips">
     <span class="schip">🚌 {n_stops_total} buses</span>
     <span class="schip hot">⏰ First {esc(first_t)}</span>

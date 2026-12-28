@@ -255,6 +255,9 @@ BN_PLACES = {
     "tarapith": "তারাপীঠ", "taratala": "তারাতলা", "tarkeshwar": "তারকেশ্বর",
     "tatanagar": "টাটানগর", "thakurpukur": "ঠাকুরপুকুর", "tollygunge": "টালিগঞ্জ",
     "tollygunge-metro": "টালিগঞ্জ মেট্রো", "ultadanga": "উল্টোডাঙ্গা",
+    "dishergarh": "দিশেরগড়", "sutaboi": "সুতাবই", "baisnabghata": "বৈষ্ণবঘাটা",
+    "kestopur": "কেষ্টপুর", "jorehira": "জোড়হীরা", "chhatna": "ছাতনা",
+    "saltora": "শালতোড়া", "tiluri": "তিলুড়ি", "madhukunda": "মধুকুণ্ডা",
 }
 
 
