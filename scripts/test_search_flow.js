@@ -494,6 +494,27 @@ async function runTests() {
     failed++;
   }
 
+  // Serial Morning-to-Night ordering on Stoppage Search & Madan Mohan alias check
+  location.hash = '#/search?stop=Kharbona';
+  window.__bjCards = null;
+  await renderSearch(benchEl);
+  const khCards = (window.__bjCards || []).filter(c => c.includes('result-item'));
+  const khMins = khCards.map(c => pMin(((c.match(/<div class="rc-right">([\s\S]*?)<\/div>(?:<\/div>)?$/) || [])[1] || '').replace(/<[^>]+>/g, ' ')));
+  let khJumps = 0, khSeenNull = false;
+  for (let i = 0; i < khMins.length; i++) {
+    if (khMins[i] == null) { khSeenNull = true; continue; }
+    if (khSeenNull || (i > 0 && khMins[i - 1] != null && khMins[i] < khMins[i - 1])) khJumps++;
+  }
+  const mmBus = busById.get('madan-mohan-genubala-sutaboi-dishergarh');
+  const idAliases = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'id-aliases.json'), 'utf8'));
+  if (khCards.length >= 140 && khJumps === 0 && mmBus && mmBus.stoppages.length === 16 && mmBus.total_stoppages === 16 && idAliases['bussathi-madan-mohan-897'] === 'madan-mohan-genubala-sutaboi-dishergarh') {
+    console.log(`[PASS] Stoppage serial sort & Madan Mohan gate -> Kharbona(${khCards.length} cards, 0 jumps), Madan Mohan 16/16 stops & alias OK`);
+    passed++;
+  } else {
+    console.error(`[FAIL] Stoppage serial sort / Madan Mohan gate -> cards=${khCards.length}, jumps=${khJumps}, mm=${mmBus && mmBus.stoppages.length}/${mmBus && mmBus.total_stoppages}`);
+    failed++;
+  }
+
   console.log(`\nResults: ${passed} passed, ${failed} failed.`);
   if (failed > 0) process.exit(1);
 }

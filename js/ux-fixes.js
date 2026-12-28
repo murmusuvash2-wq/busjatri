@@ -505,15 +505,18 @@
           });
           var nowM = minutesNow();
           allDeps.sort(function (x, y) {
-            var ax = x.t == null ? Infinity : (x.t < nowM ? x.t + 1440 : x.t);
-            var ay = y.t == null ? Infinity : (y.t < nowM ? y.t + 1440 : y.t);
-            return ax - ay;
+            if (x.t == null && y.t == null) return String((x.b && x.b.bus_name) || '').localeCompare(String((y.b && y.b.bus_name) || ''));
+            if (x.t == null) return 1;
+            if (y.t == null) return -1;
+            if (x.t !== y.t) return x.t - y.t;
+            return String((x.b && x.b.bus_name) || '').localeCompare(String((y.b && y.b.bus_name) || ''));
           });
-          return allDeps.map(function (n, i) {
+          var hdr = allDeps.length ? '<h3 class="timetable-title" style="margin-top:14px">' + icon('clock') + ' <span class="label-en">All Departures (Morning to Night)</span><span class="label-bn">সকল বাসের সময়সূচি (সকাল থেকে রাত)</span></h3>' : '';
+          return hdr + allDeps.map(function (n, i) {
             var isRet = !n.fwd;
             var head = isRet ? n.b.origin : n.b.destination;
             var tail = isRet ? n.b.destination : n.b.origin;
-            var dd = n.t == null ? null : n.t - nowM; if (dd != null && dd < 0) dd += 1440;
+            var dd = (n.t != null && n.t >= nowM) ? (n.t - nowM) : null;
             var near = dd != null && dd <= 180 ? ' · <b style="color:var(--amber)">' + countdownText(dd) + '</b>' : '';
             var badge = isRet ? ' <span style="font-size:10px;font-weight:700;color:var(--maroon);border:1px solid var(--maroon);border-radius:6px;padding:2px 7px;white-space:nowrap"><span class="label-en">RETURN</span><span class="label-bn">ফেরার বাস</span></span>' : '';
             return '<div class="result-item" style="--i:' + i + '" onclick="location.hash=' + String.fromCharCode(39) + '#/bus/' + encodeURIComponent(n.b.id) + String.fromCharCode(39) + '">' +

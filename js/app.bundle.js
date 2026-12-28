@@ -3429,15 +3429,18 @@ if (tU == null && tD == null) allDeps.push({ b: b, t: null, fwd: true });
 });
 var nowM = minutesNow();
 allDeps.sort(function (x, y) {
-var ax = x.t == null ? Infinity : (x.t < nowM ? x.t + 1440 : x.t);
-var ay = y.t == null ? Infinity : (y.t < nowM ? y.t + 1440 : y.t);
-return ax - ay;
+if (x.t == null && y.t == null) return String((x.b && x.b.bus_name) || '').localeCompare(String((y.b && y.b.bus_name) || ''));
+if (x.t == null) return 1;
+if (y.t == null) return -1;
+if (x.t !== y.t) return x.t - y.t;
+return String((x.b && x.b.bus_name) || '').localeCompare(String((y.b && y.b.bus_name) || ''));
 });
-return allDeps.map(function (n, i) {
+var hdr = allDeps.length ? '<h3 class="timetable-title" style="margin-top:14px">' + icon('clock') + ' <span class="label-en">All Departures (Morning to Night)</span><span class="label-bn">সকল বাসের সময়সূচি (সকাল থেকে রাত)</span></h3>' : '';
+return hdr + allDeps.map(function (n, i) {
 var isRet = !n.fwd;
 var head = isRet ? n.b.origin : n.b.destination;
 var tail = isRet ? n.b.destination : n.b.origin;
-var dd = n.t == null ? null : n.t - nowM; if (dd != null && dd < 0) dd += 1440;
+var dd = (n.t != null && n.t >= nowM) ? (n.t - nowM) : null;
 var near = dd != null && dd <= 180 ? ' · <b style="color:var(--amber)">' + countdownText(dd) + '</b>' : '';
 var badge = isRet ? ' <span style="font-size:10px;font-weight:700;color:var(--maroon);border:1px solid var(--maroon);border-radius:6px;padding:2px 7px;white-space:nowrap"><span class="label-en">RETURN</span><span class="label-bn">ফেরার বাস</span></span>' : '';
 return '<div class="result-item" style="--i:' + i + '" onclick="location.hash=' + String.fromCharCode(39) + '#/bus/' + encodeURIComponent(n.b.id) + String.fromCharCode(39) + '">' +
@@ -4845,16 +4848,37 @@ var a = minsSince(t);
 if (a > 0 && a <= GRACE_MIN) return -a;
 return (t < now ? t + 1440 : t) - now;
 };
+var serialMode = !routeMode && !window.__bjTimeQuery;
 if (!window.__bjTimeQuery) {
 rows.sort(function (x, y) {
+if (serialMode) {
+var sx = x.depMin != null ? 0 : (isFreqBus(x.b) ? 1 : 2);
+var sy = y.depMin != null ? 0 : (isFreqBus(y.b) ? 1 : 2);
+if (sx !== sy) return sx - sy;
+if (sx !== 0) return String((x.b && x.b.bus_name) || '').localeCompare(String((y.b && y.b.bus_name) || ''));
+if (x.depMin !== y.depMin) return x.depMin - y.depMin;
+return String((x.b && x.b.bus_name) || '').localeCompare(String((y.b && y.b.bus_name) || ''));
+}
 var tx = x.depMin != null ? (isTodayDep(x.depMin) ? 0 : 2) : (isFreqBus(x.b) ? 1 : 3);
 var ty = y.depMin != null ? (isTodayDep(y.depMin) ? 0 : 2) : (isFreqBus(y.b) ? 1 : 3);
 if (tx !== ty) return tx - ty;
 if (tx === 1 || tx === 3) return 0;
-return rel(x.depMin) - rel(y.depMin);
+var rd = rel(x.depMin) - rel(y.depMin);
+return rd !== 0 ? rd : String((x.b && x.b.bus_name) || '').localeCompare(String((y.b && y.b.bus_name) || ''));
 });
 }
 var near = rows.filter(function (r) { return r.depMin != null && !isRecentPast(r.depMin) && rel(r.depMin) <= 180; });
+var nextUpRow = null;
+var todayLeftCount = 0;
+if (serialMode) {
+var bestRel = Infinity;
+rows.forEach(function (r) {
+if (r.depMin == null) return;
+if (r.depMin >= now) todayLeftCount++;
+var rv = rel(r.depMin);
+if (rv < bestRel) { bestRel = rv; nextUpRow = r; }
+});
+}
 var titleTxt = routeMode ? canonName(from) + ' → ' + canonName(to)
 : (stop ? canonName(stop) : (from || to || (opq ? opq.toUpperCase() : '')));
 if (titleTxt) document.title = titleTxt + ' Bus Timetable | BusJatri';
@@ -4958,7 +4982,7 @@ var noTimeText = isFreq ? '<span class="label-en">Frequent (~10-15m)</span><span
 var tMain = r.depMin != null ? ((r.approx ? '~' : '') + fmtTime(r.depMin) + (r.approx ? ' <span class="est-badge" style="font-size:10px;opacity:.85;font-weight:700">(Est.)</span>' : '')) : '';
 var tSubStatus = isRecent
 ? ' · <span style="color:var(--ink-dim);font-weight:600"><span class="label-en">' + agoMin + 'm ago</span><span class="label-bn">' + bnD(agoMin) + ' মি. আগে</span></span>'
-: (!isTodayDep(r.depMin) ? ' · <span class="label-en">tomorrow</span><span class="label-bn">আগামীকাল</span>' : (isNear ? ' · <b style="color:var(--amber)">' + countdownText(rel(r.depMin)) + '</b>' : ''));
+: ((!serialMode && !isTodayDep(r.depMin)) ? ' · <span class="label-en">tomorrow</span><span class="label-bn">আগামীকাল</span>' : (isNear ? ' · <b style="color:var(--amber)">' + countdownText(rel(r.depMin)) + '</b>' : ''));
 var tPill = r.depMin != null ? '<span class="time-pill">' + icon('clock') + ' ' + tMain + tSubStatus + '</span>' + stopTag : '<span class="time-pill" style="opacity:' + (isFreq ? '.85' : '.55') + ';font-weight:500">' + icon('clock') + ' ' + noTimeText + '</span>';
 var seatBtn = bookChip(b, ro, rd, r.depMin != null && !isTodayDep(r.depMin));
 return '<div class="result-item rc bj-c ' + (govt ? 'bj-c-govt' : 'bj-c-pvt') + (isNear ? ' near' : '') + '" style="--i:' + (i % RC_BATCH) + '" onclick="location.hash=' + String.fromCharCode(39) + '#/bus/' + encodeURIComponent(b.id) + String.fromCharCode(39) + '">' +
@@ -5012,7 +5036,24 @@ out.push('<div class="rc-glabel"><span class="label-en">Time not listed (' + noT
 noTimeUn.forEach(function (r, i) { out.push(rowCard(r, i)); });
 }
 } else {
-subset.forEach(function (r, i) { out.push(rowCard(r, i)); });
+var sTimed = [], sFreq = [], sUntimed = [];
+subset.forEach(function (r) {
+if (r.depMin != null) sTimed.push(r);
+else if (isFreqBus(r.b)) sFreq.push(r);
+else sUntimed.push(r);
+});
+if (sTimed.length && (sFreq.length || sUntimed.length)) {
+out.push('<div class="rc-glabel"><span class="label-en">Timetable · Morning to Night (' + sTimed.length + ')</span><span class="label-bn">সময়সূচি · সকাল থেকে রাত (' + bnD(sTimed.length) + ')</span></div>');
+}
+sTimed.forEach(function (r, i) { out.push(rowCard(r, i)); });
+if (sFreq.length) {
+out.push('<div class="rc-glabel"><span class="label-en">Frequent city services (' + sFreq.length + ')</span><span class="label-bn">নিয়মিত সিটি বাস (' + bnD(sFreq.length) + ')</span></div>');
+sFreq.forEach(function (r, i) { out.push(rowCard(r, i)); });
+}
+if (sUntimed.length) {
+out.push('<div class="rc-glabel"><span class="label-en">Time not listed (' + sUntimed.length + ')</span><span class="label-bn">সময় জানা নেই (' + bnD(sUntimed.length) + ')</span></div>');
+sUntimed.forEach(function (r, i) { out.push(rowCard(r, i)); });
+}
 }
 return out;
 }
@@ -5043,7 +5084,10 @@ var hasG = rows.some(function (r) { return isGovtRow(r.b); });
 var hasA = rows.some(function (r) { return isAcRow(r.b); });
 var hasM = rows.some(function (r) { return r.depMin != null && r.depMin < 720; });
 var hasE = rows.some(function (r) { return r.depMin != null && r.depMin >= 720; });
+var hasTdy = rows.some(function (r) { return isTodayDep(r.depMin); });
+var hasPast = rows.some(function (r) { return r.depMin != null && !isTodayDep(r.depMin); });
 var fOpts = [['all', 'All (' + rows.length + ')', 'সব (' + bnD(rows.length) + ')']];
+if (serialMode && hasTdy && hasPast) fOpts.push(['today', 'Upcoming today', 'আজকের বাকি']);
 if (hasG) fOpts.push(['govt', 'Govt', 'সরকারি']);
 if (hasA) fOpts.push(['ac', 'AC', 'এসি']);
 if (hasM && hasE) { fOpts.push(['morn', 'Morning', 'সকাল']); fOpts.push(['eve', 'Evening', 'বিকাল / রাত']); }
@@ -5068,7 +5112,7 @@ if (btn) btn.classList.add('on');
 var fbtn = document.getElementById('bjFilterBtn');
 if (fbtn) fbtn.classList.toggle('active', mode !== 'all');
 var sub = rows.filter(function (r) {
-if (mode === 'today') return r.depMin != null && r.depMin >= now;
+if (mode === 'today') return isTodayDep(r.depMin);
 if (mode === 'notime') return r.depMin == null;
 if (mode === 'direct') return rowStart(r);
 if (mode === 'govt') return isGovtRow(r.b);
@@ -5127,8 +5171,8 @@ modBoxHtml +
 autoNoteHtml +
 viaHtml + timeHtml + opHtml + redbHtml + filterHtml +
 (stop && !from && !to && window.__bjStopCount ? '<p style="text-align:center;font-size:12px;color:var(--ink-dim);margin:2px 0 0">' + window.__bjStopCount + ' <span class="label-en">buses · </span><span class="label-bn">বাস · </span>' + window.__bjDepCount + ' <span class="label-en">with timings</span><span class="label-bn">সময় সহ</span></p>' : '') +
-(stop && !from && !to && window.__bjStopCount ? '<p style="text-align:center;font-size:11px;color:var(--ink-dim);margin:2px 0 8px"><span class="label-en">timed departures first · rest listed below</span><span class="label-bn">সময় সহ বাস আগে · বাকি নিচে</span></p>' : '') +
-(near.length ? '<p class="near-label">' + icon('clock') + ' <span class="label-en">' + near.length + ' buses around current time</span><span class="label-bn">' + near.length + ' বাস বর্তমান সময়ের কাছাকাছি</span></p>' : '') +
+(stop && !from && !to && window.__bjStopCount ? '<p style="text-align:center;font-size:11px;color:var(--ink-dim);margin:2px 0 8px"><span class="label-en">morning to night order · timed departures first</span><span class="label-bn">সকাল থেকে রাতের ক্রম · সময় সহ বাস আগে</span></p>' : '') +
+(serialMode && nextUpRow ? '<p class="near-label">' + icon('clock') + ' <span class="label-en">Next: <strong>' + fmtTime(nextUpRow.depMin) + '</strong>' + (isRecentPast(nextUpRow.depMin) ? ' (' + minsSince(nextUpRow.depMin) + 'm ago)' : (!isTodayDep(nextUpRow.depMin) ? ' tomorrow' : ' · in ' + countdownText(rel(nextUpRow.depMin)))) + ' · ' + esc(nextUpRow.b.bus_name) + (todayLeftCount > 0 ? ' · ' + todayLeftCount + ' left today' : '') + '</span><span class="label-bn">পরবর্তী: <strong>' + fmtTime(nextUpRow.depMin) + '</strong>' + (isRecentPast(nextUpRow.depMin) ? ' (' + bnD(minsSince(nextUpRow.depMin)) + ' মি. আগে)' : (!isTodayDep(nextUpRow.depMin) ? ' আগামীকাল' : ' · ' + countdownText(rel(nextUpRow.depMin)) + ' পরে')) + ' · ' + esc(nextUpRow.b.bus_name) + (todayLeftCount > 0 ? ' · আজ আরও ' + bnD(todayLeftCount) + 'টি' : '') + '</span></p>' : (near.length ? '<p class="near-label">' + icon('clock') + ' <span class="label-en">' + near.length + ' buses around current time</span><span class="label-bn">' + near.length + ' বাস বর্তমান সময়ের কাছাকাছি</span></p>' : '')) +
 '<div id="bj-search-list">' + (cards.length ? listHtml : ('<div id="bjNearFallback"></div>' + emptyState)) + '</div>' +
 '<p style="text-align:center;font-size:11px;color:var(--ink-dim);margin:18px 0 0;border-top:1px solid var(--line,rgba(33,28,22,.13));padding-top:10px"><span class="label-en">Data last refreshed: </span><span class="label-bn">শেষ হালনাগাদ: </span><strong>' + esc((DATA.meta || {}).last_updated || '—') + '</strong> · <span class="label-en">Schedules may change. Verify with the operator before travel.</span><span class="label-bn">সময়সূচি বদলাতে পারে। যাত্রার আগে যাচাই করে নিন।</span></p>' +
 '</div>';
