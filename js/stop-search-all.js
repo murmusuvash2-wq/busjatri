@@ -704,7 +704,7 @@
           var reg = normRegKey(r.b);
           var rd = normPlaceAlias((r.fwd ? r.b.destination : r.b.origin) || (isRoute ? to : ''));
           var ro = normPlaceAlias((r.fwd ? r.b.origin : r.b.destination) || '');
-          var corKey = rd + (isRoute ? '' : '|' + ro);
+          var corKey = rd + '|' + ro;
           if (reg) {
             var rk = reg + '|' + r.depMin;
             if (byRegTimed.has(rk)) {

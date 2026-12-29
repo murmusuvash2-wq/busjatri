@@ -515,6 +515,28 @@ async function runTests() {
     failed++;
   }
 
+  // Search-miss regression guard: Bardhaman stands, Suri/Siuri, Durgapur Centre/Center, distinct-origin Kolkata->Digha
+  location.hash = '#/search?from=Bardhaman&to=Nabadwip';
+  window.__bjCards = null;
+  await renderSearch(benchEl);
+  const bdnNabHtml = (window.__bjCards || [benchEl.innerHTML]).join('');
+  location.hash = '#/search?stop=Suri';
+  window.__bjCards = null;
+  await renderSearch(benchEl);
+  const suriHtml = (window.__bjCards || [benchEl.innerHTML]).join('');
+  location.hash = '#/search?from=Kolkata&to=Digha';
+  window.__bjCards = null;
+  await renderSearch(benchEl);
+  const kdHtml = (window.__bjCards || [benchEl.innerHTML]).join('');
+  if (bdnNabHtml.includes('jitdip-wb431839') && suriHtml.includes('sbstc-fb-bankura-siliguri-500pm') &&
+      kdHtml.includes('wbtc-official-tollygunge-digha-1') && kdHtml.includes('wbtc-official-karunamoyee-digha-1')) {
+    console.log(`[PASS] Search-miss regression gate -> Bardhaman->Nabadwip(Nababhat), Suri(Siuri), and distinct-origin Kolkata->Digha OK`);
+    passed++;
+  } else {
+    console.error(`[FAIL] Search-miss regression gate -> bdn=${bdnNabHtml.includes('jitdip-wb431839')}, siuri=${suriHtml.includes('sbstc-fb-bankura-siliguri-500pm')}, tolly=${kdHtml.includes('wbtc-official-tollygunge-digha-1')}, kar=${kdHtml.includes('wbtc-official-karunamoyee-digha-1')}`);
+    failed++;
+  }
+
   console.log(`\nResults: ${passed} passed, ${failed} failed.`);
   if (failed > 0) process.exit(1);
 }

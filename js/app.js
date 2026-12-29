@@ -443,7 +443,7 @@ function getStrMeta(s) {
   const raw = String(s || '');
   let m = __STR_META.get(raw);
   if (m) return m;
-  const l = raw.toLowerCase().trim();
+  const l = raw.toLowerCase().trim().replace(/\bcentre\b/g, 'center');
   const tk = l.replace(/[^a-z0-9\u0980-\u09ff]/g, '');
   const c = tk.replace(/ac$/, '');
   const isBn = /[\u0980-\u09ff]/.test(l);
@@ -556,7 +556,18 @@ const PLACE_ALIAS_GROUPS = [
   ['bardhaman', 'burdwan'],
   /* 2026-09-28: +babughat/dharmatala — normal users type 'kolkata', SBSTC/private
      intercity termini must be found. Howrah stays a separate city (user decision). */
-  ['kolkata', 'calcutta', 'esplanade', 'santragachi', 'garia', 'tollygunge', 'kudghat', 'karunamoyee', 'babughat', 'dharmatala', 'dharmatola'],
+  ['kolkata', 'calcutta', 'esplanade', 'santragachi', 'garia', 'tollygunge', 'kudghat', 'karunamoyee', 'babughat', 'dharmatala', 'dharmatola', 'kolkata (esplanade)', 'kolkata (karunamoyee)', 'kolkata (dharmatala)', 'kolkata (dharmatola)', 'kolkata (babughat)', 'kolkata (garia)', 'kolkata (tollygunge)'],
+  ['bardhaman', 'burdwan', 'barddhaman', 'nababhat', 'nawabhat', 'alisha', 'tinkonia', 'ullash', 'alisha bus stand', 'nababhat bus stand', 'nawabhat bus stand', 'tinkonia bus stand'],
+  ['suri', 'siuri', 'suri bus stand'],
+  ['maugram', 'mougram'],
+  ['arambagh', 'arambag', 'arambag bus stand', 'arambagh bus stand'],
+  ['chhatna', 'chatna', 'chatna more'],
+  ['guskara', 'gushkara', 'gukara', 'guskara bus stand'],
+  ['barasat', 'barasat chapadali', 'barasat (chapadali)', 'barasat champadali', 'chapadali', 'champadali', 'champadali more'],
+  ['durgapur (city center)', 'durgapur (city centre)', 'durgapur city center', 'durgapur city centre'],
+  ['siliguri', 'tenzing norgay', 'siliguri (tenzing norgay)', 'tncbt siliguri', 'siliguri tncbt', 'siliguri junction bus stand'],
+  ['medinipur', 'midnapore', 'midnapur', 'midnapore town'],
+  ['krishnanagar', 'krishnagar', 'krishnanagar high road'],
   ['bolpur', 'santiniketan'],
   ['tarakeswar', 'tarakeshwar'],
   ['malda', 'english bazar', 'malda town'],
