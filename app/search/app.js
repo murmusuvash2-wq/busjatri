@@ -554,11 +554,12 @@ function placeMatchesCore(value, query) {
 const PLACE_ALIAS_GROUPS = [
   ['contai', 'kanthi'],
   ['berhampore', 'baharampur'],
-  ['bardhaman', 'burdwan'],
-  /* 2026-09-28: +babughat/dharmatala — normal users type 'kolkata', SBSTC/private
-     intercity termini must be found. Howrah stays a separate city (user decision). */
-  ['kolkata', 'calcutta', 'esplanade', 'santragachi', 'garia', 'tollygunge', 'kudghat', 'karunamoyee', 'babughat', 'dharmatala', 'dharmatola'],
-  ['bardhaman', 'burdwan', 'barddhaman', 'nababhat', 'nawabhat', 'alisha', 'tinkonia', 'ullash'],
+  ['bardhaman', 'burdwan', 'barddhaman'],
+  ['kolkata', 'calcutta'],
+  /* Central Kolkata Esplanade/Dharmatala refer to the same stand; outer hubs (Karunamoyee,
+     Garia, Tollygunge, Kudghat, Santragachi) expand ONLY when user searches the parent city "Kolkata". */
+  ['esplanade', 'dharmatala', 'dharmatola'],
+  ['nababhat', 'nawabhat'],
   ['suri', 'siuri'],
   ['maugram', 'mougram'],
   ['arambagh', 'arambag'],
@@ -572,7 +573,6 @@ const PLACE_ALIAS_GROUPS = [
   ['tarakeswar', 'tarakeshwar'],
   ['malda', 'english bazar', 'malda town'],
   ['cooch behar', 'koch bihar'],
-  ['krishnanagar', 'krishnagar'],
   ['paarashya', 'parashya', 'paarashia', 'parashia'],
   ['jorehira', 'jorhira', 'jorhirah'],
   ['umarpur', 'omarpur'],
@@ -592,6 +592,15 @@ const PLACE_ALIAS_GROUPS = [
   ['bhowanipore', 'bhowanipor'],
   ['garhbhowanipur', 'garh bhowanipore', 'garh bhowanipur']
 ];
+/* 1-way city->stand expansion: querying "Kolkata" matches Karunamoyee/Garia/Esplanade,
+   but querying "Karunamoyee" does NOT bleed into Garia or Esplanade. */
+const CITY_HUB_CHILDREN = {
+  kolkata: ['esplanade', 'santragachi', 'garia', 'tollygunge', 'kudghat', 'karunamoyee', 'babughat', 'dharmatala', 'dharmatola'],
+  calcutta: ['esplanade', 'santragachi', 'garia', 'tollygunge', 'kudghat', 'karunamoyee', 'babughat', 'dharmatala', 'dharmatola'],
+  bardhaman: ['nababhat', 'nawabhat', 'alisha', 'tinkonia', 'ullash'],
+  burdwan: ['nababhat', 'nawabhat', 'alisha', 'tinkonia', 'ullash'],
+  barddhaman: ['nababhat', 'nawabhat', 'alisha', 'tinkonia', 'ullash']
+};
 const PLACE_ALIAS = {};
 PLACE_ALIAS_GROUPS.forEach(function (g) { g.forEach(function (n) { PLACE_ALIAS[n] = g; }); });
 if (typeof window !== 'undefined') {
@@ -668,14 +677,16 @@ function bnToEnVariants(q) {
 }
 if (typeof window !== 'undefined') window.bnToEnVariants = bnToEnVariants;
 const __ALIAS_CACHE = new Map();
-function aliasVariants(name) {
+const __ALIAS_Q_CACHE = new Map();
+function aliasVariants(name, expandHubs) {
   const k = String(name || '').toLowerCase().trim();
-  const hit = __ALIAS_CACHE.get(k);
+  const cache = expandHubs ? __ALIAS_Q_CACHE : __ALIAS_CACHE;
+  const hit = cache.get(k);
   if (hit !== undefined) return hit;
   let res;
   const kBase = k.indexOf('(') > -1 ? k.replace(/\s*\([^)]*\)/g, '').trim()
     : k.replace(/\s+(?:junction\s+bus\s+stand|bus\s*stand|high\s+road|more|stand)\s*$/g, '').trim();
-  const hasDirectAlias = !!(PLACE_ALIAS[k] || (kBase && PLACE_ALIAS[kBase]));
+  const hasDirectAlias = !!(PLACE_ALIAS[k] || (kBase && PLACE_ALIAS[kBase]) || (expandHubs && (CITY_HUB_CHILDREN[k] || (kBase && CITY_HUB_CHILDREN[kBase]))));
   if (!/[\u0980-\u09ff]/.test(k) && !hasDirectAlias) {
     res = [k];
   } else {
@@ -687,10 +698,13 @@ function aliasVariants(name) {
     seeds.forEach(function (s) {
       const g = PLACE_ALIAS[s];
       if (g) g.forEach(function (a) { if (expanded.indexOf(a) === -1) expanded.push(a); });
+      if (expandHubs && CITY_HUB_CHILDREN[s]) {
+        CITY_HUB_CHILDREN[s].forEach(function (a) { if (expanded.indexOf(a) === -1) expanded.push(a); });
+      }
     });
     res = expanded;
   }
-  if (__ALIAS_CACHE.size < 16000) __ALIAS_CACHE.set(k, res);
+  if (cache.size < 16000) cache.set(k, res);
   return res;
 }
 const __PM_Q = new Map();
@@ -707,13 +721,13 @@ function placeMatches(value, query) {
   if (hit !== undefined) return hit;
   let ok = placeMatchesCore(vStr, qStr);
   if (!ok) {
-    const aq = aliasVariants(qStr);
+    const aq = aliasVariants(qStr, true);
     for (let i = 1; i < aq.length; i++) {
       if (placeMatchesCore(vStr, aq[i])) { ok = true; break; }
     }
   }
   if (!ok) {
-    const av = aliasVariants(vStr);
+    const av = aliasVariants(vStr, false);
     for (let i = 1; i < av.length; i++) {
       if (placeMatchesCore(av[i], qStr)) { ok = true; break; }
     }

@@ -494,24 +494,51 @@ async function runTests() {
     failed++;
   }
 
-  // Serial Morning-to-Night ordering on Stoppage Search & Madan Mohan alias check
+  // Chronological 20m-window ordering on Stoppage Search (0 jumps per section) & Madan Mohan alias check
   location.hash = '#/search?stop=Kharbona';
   window.__bjCards = null;
   await renderSearch(benchEl);
+  const khHtmlAll = (window.__bjCards || []).join('\n');
   const khCards = (window.__bjCards || []).filter(c => c.includes('result-item'));
-  const khMins = khCards.map(c => pMin(((c.match(/<div class="rc-right">([\s\S]*?)<\/div>(?:<\/div>)?$/) || [])[1] || '').replace(/<[^>]+>/g, ' ')));
-  let khJumps = 0, khSeenNull = false;
-  for (let i = 0; i < khMins.length; i++) {
-    if (khMins[i] == null) { khSeenNull = true; continue; }
-    if (khSeenNull || (i > 0 && khMins[i - 1] != null && khMins[i] < khMins[i - 1])) khJumps++;
-  }
+  const tmrStart = khHtmlAll.indexOf('Earlier today / Tomorrow');
+  const khTodayHtml = tmrStart > -1 ? khHtmlAll.slice(0, tmrStart) : khHtmlAll;
+  const khTmrHtml = tmrStart > -1 ? khHtmlAll.slice(tmrStart) : '';
+  const extractMins = (chunk) => (chunk.match(/<div class="result-item[\s\S]*?<div class="rc-right">([\s\S]*?)<\/div>(?:<\/div>)?/g) || [])
+    .map(c => pMin(((c.match(/<div class="rc-right">([\s\S]*?)<\/div>/) || [])[1] || '').replace(/<[^>]+>/g, ' ')));
+  const countJumps = (arr) => {
+    let j = 0, seenN = false, wrapped = false;
+    for (let i = 0; i < arr.length; i++) {
+      if (arr[i] == null) { seenN = true; continue; }
+      if (seenN) j++;
+      else if (i > 0 && arr[i - 1] != null && arr[i] < arr[i - 1]) {
+        if (!wrapped && arr[i - 1] >= 22 * 60 && arr[i] <= 60) wrapped = true;
+        else j++;
+      }
+    }
+    return j;
+  };
+  const khJumps = countJumps(extractMins(khTodayHtml)) + countJumps(extractMins(khTmrHtml));
+  // Verify Karunamoyee stand isolation & 3-field (From+To+Stop) segment order
+  location.hash = '#/search?stop=Karunamoyee';
+  window.__bjCards = null;
+  await renderSearch(benchEl);
+  const karCards = (window.__bjCards || []).filter(c => c.includes('result-item'));
+  location.hash = '#/search?from=Bankura&to=Durgapur&stop=Asansol';
+  window.__bjCards = null;
+  await renderSearch(benchEl);
+  const segWrong = (window.__bjCards || []).filter(c => c.includes('result-item')).length;
+  location.hash = '#/search?from=Bankura&to=Durgapur&stop=Barjora';
+  window.__bjCards = null;
+  await renderSearch(benchEl);
+  const segRight = (window.__bjCards || []).filter(c => c.includes('result-item')).length;
+
   const mmBus = busById.get('madan-mohan-genubala-sutaboi-dishergarh');
   const idAliases = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'id-aliases.json'), 'utf8'));
-  if (khCards.length >= 140 && khJumps === 0 && mmBus && mmBus.stoppages.length === 16 && mmBus.total_stoppages === 16 && idAliases['bussathi-madan-mohan-897'] === 'madan-mohan-genubala-sutaboi-dishergarh') {
-    console.log(`[PASS] Stoppage serial sort & Madan Mohan gate -> Kharbona(${khCards.length} cards, 0 jumps), Madan Mohan 16/16 stops & alias OK`);
+  if (khCards.length >= 140 && khJumps === 0 && karCards.length < 900 && karCards.length >= 200 && segWrong === 0 && segRight > 0 && mmBus && mmBus.stoppages.length === 16 && mmBus.total_stoppages === 16 && idAliases['bussathi-madan-mohan-897'] === 'madan-mohan-genubala-sutaboi-dishergarh') {
+    console.log(`[PASS] Stoppage 20m-window, Karunamoyee stand (${karCards.length}), 3-field seg & Madan Mohan gate -> Kharbona(${khCards.length} cards, 0 jumps) OK`);
     passed++;
   } else {
-    console.error(`[FAIL] Stoppage serial sort / Madan Mohan gate -> cards=${khCards.length}, jumps=${khJumps}, mm=${mmBus && mmBus.stoppages.length}/${mmBus && mmBus.total_stoppages}`);
+    console.error(`[FAIL] Stoppage gate -> cards=${khCards.length}, jumps=${khJumps}, kar=${karCards.length}, segWrong=${segWrong}, segRight=${segRight}`);
     failed++;
   }
 

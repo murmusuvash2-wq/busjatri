@@ -329,7 +329,10 @@
   }
 
   /* ---- 7. Direction-aware departures: board + stop pages ---- */
-  function bjBusesAt(slugKey) {
+  function bjBusesAt(slugKey, stopNameHint) {
+    if (stopNameHint && typeof bjFindCandidateBuses === 'function') {
+      return bjFindCandidateBuses(stopNameHint);
+    }
     if (typeof bjFindBusesBySlug === 'function') return bjFindBusesBySlug(slugKey);
     var out = [];
     Object.values(BUSES).forEach(function (b) {
@@ -341,25 +344,28 @@
     });
     return out;
   }
-  function bjDepsAt(slugKey, limit) {
+  function bjDepsAt(slugKey, limit, stopNameHint) {
     var now = minutesNow();
     var out = [];
-    var list = bjBusesAt(slugKey);
+    var list = bjBusesAt(slugKey, stopNameHint);
     list.forEach(function (b) {
       var sts = b.stoppages || [];
       var addedUp = false;
       for (var k = 0; k < sts.length; k++) {
-        if (slug(sts[k].name) !== slugKey) continue;
+        var matchSt = stopNameHint ? placeMatches(sts[k].name, stopNameHint) : (slug(sts[k].name) === slugKey);
+        if (!matchSt) continue;
         var tuObj = bjStopTime(b, k, 'up');
         var tu = tuObj ? tuObj.t : null;
         var td = bjFromStop(sts[k], 'down');
-        if (tu != null) { var d = (tu % 1440) - now; if (d < -15) d += 1440; out.push({ b: b, t: tu, diff: d, dir: 'up', approx: !!(tuObj && tuObj.approx) }); addedUp = true; }
-        if (td != null) { var d2 = (td % 1440) - now; if (d2 < -15) d2 += 1440; out.push({ b: b, t: td, diff: d2, dir: 'down' }); }
+        var isTermOnly = (k === sts.length - 1) && !placeMatches(b.origin, stopNameHint || sts[k].name) && placeMatches(b.destination, stopNameHint || sts[k].name) && td == null;
+        if (tu != null && !isTermOnly) { var d = (tu % 1440) - now; if (d < -20) d += 1440; out.push({ b: b, t: tu, diff: d, dir: 'up', approx: !!(tuObj && tuObj.approx) }); addedUp = true; }
+        if (td != null) { var d2 = (td % 1440) - now; if (d2 < -20) d2 += 1440; out.push({ b: b, t: td, diff: d2, dir: 'down' }); }
         break;
       }
-      if (!addedUp && slug(b.origin) === slugKey) {
+      var matchOrig = stopNameHint ? placeMatches(b.origin, stopNameHint) : (slug(b.origin) === slugKey);
+      if (!addedUp && matchOrig) {
         var tu2 = parseTime(b.departure_time);
-        if (tu2 != null) { var d3 = (tu2 % 1440) - now; if (d3 < -15) d3 += 1440; out.push({ b: b, t: tu2, diff: d3, dir: 'up' }); }
+        if (tu2 != null) { var d3 = (tu2 % 1440) - now; if (d3 < -20) d3 += 1440; out.push({ b: b, t: tu2, diff: d3, dir: 'up' }); }
       }
     });
     out.sort(function (x, y) { return x.diff - y.diff; });
@@ -399,7 +405,7 @@
         var snArr = (typeof SN !== 'undefined' && SN) ? SN : [];
         deps = DATA.lv[oSlug].map(function (r) {
           var t = r[3], d = t - now;
-          if (d < -15) d += 1440;
+          if (d < -20) d += 1440;
           var headNm = snArr[r[2]] || '';
           var isDown = r[4] === 1;
           return {
@@ -464,12 +470,18 @@
         if (!stop && slug(s.name) === slugKey) stop = s;
       });
       if (!stop) {
+        Object.values(STOPS).forEach(function (s) {
+          if (!stop && s && s.name && placeMatches(s.name, slugKey.replace(/-/g, ' '))) stop = s;
+        });
+      }
+      if (!stop) {
         el.innerHTML = '<div class="container" style="padding:40px"><div class="empty-state">' + icon('alert') + '<p>Stop not found.</p></div></div>';
         return;
       }
-      var buses = bjBusesAt(slugKey);
+      var sHint = stop.name;
+      var buses = bjBusesAt(slugKey, sHint);
       var stn = stop.nearest_station;
-      var next = bjDepsAt(slugKey, 6);
+      var next = bjDepsAt(slugKey, 6, sHint);
       el.innerHTML =
         '<div class="container" style="padding-top:22px;padding-bottom:40px">' +
         '<div class="back-btn" onclick="location.hash=' + String.fromCharCode(39) + '#/' + String.fromCharCode(39) + '">' + icon('chevronLeft') + ' <span class="label-en">Back</span><span class="label-bn">পিছনে</span></div>' +
@@ -490,40 +502,72 @@
         (function () {
           var allDeps = [];
           buses.forEach(function (b) {
+            var sts = b.stoppages || [];
             var m = null, mIdx = -1;
-            (b.stoppages || []).forEach(function (s, k) { if (!m && slug(s.name) === slugKey) { m = s; mIdx = k; } });
+            sts.forEach(function (s, k) { if (!m && placeMatches(s.name, sHint)) { m = s; mIdx = k; } });
+            var isO = placeMatches(b.origin, sHint);
+            var isD = placeMatches(b.destination, sHint);
             var tuObj = mIdx >= 0 ? bjStopTime(b, mIdx, 'up') : null;
             var tU = tuObj ? tuObj.t : null;
             var tD = m ? bjFromStop(m, 'down') : null;
-            if (slug(b.origin) === slugKey) {
+            if (isO && mIdx <= 0) {
               var dO = parseTime(b.departure_time);
               if (dO != null) { tU = dO; tuObj = null; }
             }
-            if (tU != null) allDeps.push({ b: b, t: tU, fwd: true, approx: !!(tuObj && tuObj.approx) });
-            if (tD != null) allDeps.push({ b: b, t: tD, fwd: false });
-            if (tU == null && tD == null) allDeps.push({ b: b, t: null, fwd: true });
+            var isTerm = !!(isD && !isO && tD == null && (!m || mIdx === sts.length - 1));
+            if (tU == null && isTerm) tU = parseTime(b.arrival_time);
+            if (tU != null) allDeps.push({ b: b, t: tU, fwd: true, arriving: isTerm, approx: !!(tuObj && tuObj.approx) });
+            if (tD != null) allDeps.push({ b: b, t: tD, fwd: false, arriving: false });
+            if (tU == null && tD == null) allDeps.push({ b: b, t: null, fwd: true, arriving: false });
           });
-          var nowM = minutesNow();
-          allDeps.sort(function (x, y) {
-            if (x.t == null && y.t == null) return String((x.b && x.b.bus_name) || '').localeCompare(String((y.b && y.b.bus_name) || ''));
-            if (x.t == null) return 1;
-            if (y.t == null) return -1;
-            if (x.t !== y.t) return x.t - y.t;
+          var nowM = minutesNow(), GRACE = 20;
+          function relM(t) {
+            if (t == null) return Infinity;
+            var a = (nowM - (t % 1440) + 1440) % 1440;
+            if (a > 0 && a <= GRACE) return -a;
+            var tm = t % 1440;
+            return (tm < nowM ? tm + 1440 : tm) - nowM;
+          }
+          // Deduplicate colliding stop departures across duplicate scrapes/stands
+          var seenStop = new Map(), dedupDeps = [];
+          allDeps.forEach(function (item) {
+            var b = item.b || {};
+            var reg = String(b.reg_no || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+            var nmKey = String(b.bus_name || '').toLowerCase().replace(/\([^)]*\)/g, '').replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/)[0] || '';
+            var headNm = String(!item.fwd ? b.origin : b.destination).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/)[0] || '';
+            var dk = (item.t != null ? item.t : 'nt') + '|' + (reg || nmKey) + '|' + headNm + '|' + (item.fwd ? '1' : '0');
+            if (!seenStop.has(dk)) { seenStop.set(dk, dedupDeps.length); dedupDeps.push(item); }
+            else {
+              var prevI = seenStop.get(dk);
+              if (item.t != null && !item.approx && dedupDeps[prevI].approx) dedupDeps[prevI] = item;
+            }
+          });
+          dedupDeps.sort(function (x, y) {
+            var gx = x.t == null ? 3 : (x.arriving ? 2 : 0);
+            var gy = y.t == null ? 3 : (y.arriving ? 2 : 0);
+            if (gx !== gy) return gx - gy;
+            if (gx === 3) return String((x.b && x.b.bus_name) || '').localeCompare(String((y.b && y.b.bus_name) || ''));
+            var rx = relM(x.t), ry = relM(y.t);
+            if (rx !== ry) return rx - ry;
             return String((x.b && x.b.bus_name) || '').localeCompare(String((y.b && y.b.bus_name) || ''));
           });
-          var hdr = allDeps.length ? '<h3 class="timetable-title" style="margin-top:14px">' + icon('clock') + ' <span class="label-en">All Departures (Morning to Night)</span><span class="label-bn">সকল বাসের সময়সূচি (সকাল থেকে রাত)</span></h3>' : '';
-          return hdr + allDeps.map(function (n, i) {
+          var winStart = (nowM - GRACE + 1440) % 1440;
+          var hdr = dedupDeps.length ? '<h3 class="timetable-title" style="margin-top:14px">' + icon('clock') + ' <span class="label-en">Departures from ' + fmtTime(winStart) + ' (' + dedupDeps.length + ')</span><span class="label-bn">' + fmtTime(winStart) + ' থেকে বাস (' + dedupDeps.length + ')</span></h3>' : '';
+          return hdr + dedupDeps.map(function (n, i) {
             var isRet = !n.fwd;
             var head = isRet ? n.b.origin : n.b.destination;
             var tail = isRet ? n.b.destination : n.b.origin;
-            var dd = (n.t != null && n.t >= nowM) ? (n.t - nowM) : null;
-            var near = dd != null && dd <= 180 ? ' · <b style="color:var(--amber)">' + countdownText(dd) + '</b>' : '';
+            var agoM = n.t != null ? ((nowM - (n.t % 1440) + 1440) % 1440) : null;
+            var isRec = agoM != null && agoM > 0 && agoM <= GRACE;
+            var rm = n.t != null ? relM(n.t) : null;
+            var status = n.arriving ? '' : (isRec ? ' · <span style="color:var(--ink-dim)">' + agoM + 'm ago</span>' : (rm != null && rm >= 0 && rm <= 180 ? ' · <b style="color:var(--amber)">' + countdownText(rm) + '</b>' : ''));
             var badge = isRet ? ' <span style="font-size:10px;font-weight:700;color:var(--maroon);border:1px solid var(--maroon);border-radius:6px;padding:2px 7px;white-space:nowrap"><span class="label-en">RETURN</span><span class="label-bn">ফেরার বাস</span></span>' : '';
+            var tShow = n.t == null ? '<span class="label-en">Time not listed</span><span class="label-bn">সময় জানা নেই</span>' : ((n.arriving ? 'Arrives ' : '') + (n.approx ? '~' : '') + fmtTime(n.t) + (n.approx ? ' (Est.)' : ''));
             return '<div class="result-item" style="--i:' + i + '" onclick="location.hash=' + String.fromCharCode(39) + '#/bus/' + encodeURIComponent(n.b.id) + String.fromCharCode(39) + '">' +
               '<div class="ri-main"><div class="name">' + esc(n.b.bus_name) + badge + '</div>' +
               '<div class="route">' + esc(pn(tail)) + ' <span class="rarr">→</span> ' + esc(pn(head)) + '</div>' +
               '<div class="meta"><span>' + icon('stops') + ' ' + ((n.b.stoppages || []).length || n.b.total_stoppages || 0) + ' stops</span></div></div>' +
-              '<span class="time-pill">' + icon('clock') + ' ' + (n.t == null ? '<span class="label-en">Time not listed</span><span class="label-bn">সময় জানা নেই</span>' : (n.approx ? '≈ ' : '') + fmtTime(n.t)) + near + '</span></div>';
+              '<span class="time-pill">' + icon('clock') + ' ' + tShow + status + '</span></div>';
           }).join('');
         })() +
         '</div>';

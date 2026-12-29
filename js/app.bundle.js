@@ -861,9 +861,10 @@ return false;
 const PLACE_ALIAS_GROUPS = [
 ['contai', 'kanthi'],
 ['berhampore', 'baharampur'],
-['bardhaman', 'burdwan'],
-['kolkata', 'calcutta', 'esplanade', 'santragachi', 'garia', 'tollygunge', 'kudghat', 'karunamoyee', 'babughat', 'dharmatala', 'dharmatola'],
-['bardhaman', 'burdwan', 'barddhaman', 'nababhat', 'nawabhat', 'alisha', 'tinkonia', 'ullash'],
+['bardhaman', 'burdwan', 'barddhaman'],
+['kolkata', 'calcutta'],
+['esplanade', 'dharmatala', 'dharmatola'],
+['nababhat', 'nawabhat'],
 ['suri', 'siuri'],
 ['maugram', 'mougram'],
 ['arambagh', 'arambag'],
@@ -877,7 +878,6 @@ const PLACE_ALIAS_GROUPS = [
 ['tarakeswar', 'tarakeshwar'],
 ['malda', 'english bazar', 'malda town'],
 ['cooch behar', 'koch bihar'],
-['krishnanagar', 'krishnagar'],
 ['paarashya', 'parashya', 'paarashia', 'parashia'],
 ['jorehira', 'jorhira', 'jorhirah'],
 ['umarpur', 'omarpur'],
@@ -897,6 +897,13 @@ const PLACE_ALIAS_GROUPS = [
 ['bhowanipore', 'bhowanipor'],
 ['garhbhowanipur', 'garh bhowanipore', 'garh bhowanipur']
 ];
+const CITY_HUB_CHILDREN = {
+kolkata: ['esplanade', 'santragachi', 'garia', 'tollygunge', 'kudghat', 'karunamoyee', 'babughat', 'dharmatala', 'dharmatola'],
+calcutta: ['esplanade', 'santragachi', 'garia', 'tollygunge', 'kudghat', 'karunamoyee', 'babughat', 'dharmatala', 'dharmatola'],
+bardhaman: ['nababhat', 'nawabhat', 'alisha', 'tinkonia', 'ullash'],
+burdwan: ['nababhat', 'nawabhat', 'alisha', 'tinkonia', 'ullash'],
+barddhaman: ['nababhat', 'nawabhat', 'alisha', 'tinkonia', 'ullash']
+};
 const PLACE_ALIAS = {};
 PLACE_ALIAS_GROUPS.forEach(function (g) { g.forEach(function (n) { PLACE_ALIAS[n] = g; }); });
 if (typeof window !== 'undefined') {
@@ -968,14 +975,16 @@ return out;
 }
 if (typeof window !== 'undefined') window.bnToEnVariants = bnToEnVariants;
 const __ALIAS_CACHE = new Map();
-function aliasVariants(name) {
+const __ALIAS_Q_CACHE = new Map();
+function aliasVariants(name, expandHubs) {
 const k = String(name || '').toLowerCase().trim();
-const hit = __ALIAS_CACHE.get(k);
+const cache = expandHubs ? __ALIAS_Q_CACHE : __ALIAS_CACHE;
+const hit = cache.get(k);
 if (hit !== undefined) return hit;
 let res;
 const kBase = k.indexOf('(') > -1 ? k.replace(/\s*\([^)]*\)/g, '').trim()
 : k.replace(/\s+(?:junction\s+bus\s+stand|bus\s*stand|high\s+road|more|stand)\s*$/g, '').trim();
-const hasDirectAlias = !!(PLACE_ALIAS[k] || (kBase && PLACE_ALIAS[kBase]));
+const hasDirectAlias = !!(PLACE_ALIAS[k] || (kBase && PLACE_ALIAS[kBase]) || (expandHubs && (CITY_HUB_CHILDREN[k] || (kBase && CITY_HUB_CHILDREN[kBase]))));
 if (!/[\u0980-\u09ff]/.test(k) && !hasDirectAlias) {
 res = [k];
 } else {
@@ -987,10 +996,13 @@ const expanded = seeds.slice();
 seeds.forEach(function (s) {
 const g = PLACE_ALIAS[s];
 if (g) g.forEach(function (a) { if (expanded.indexOf(a) === -1) expanded.push(a); });
+if (expandHubs && CITY_HUB_CHILDREN[s]) {
+CITY_HUB_CHILDREN[s].forEach(function (a) { if (expanded.indexOf(a) === -1) expanded.push(a); });
+}
 });
 res = expanded;
 }
-if (__ALIAS_CACHE.size < 16000) __ALIAS_CACHE.set(k, res);
+if (cache.size < 16000) cache.set(k, res);
 return res;
 }
 const __PM_Q = new Map();
@@ -1007,13 +1019,13 @@ const hit = qMap.get(vStr);
 if (hit !== undefined) return hit;
 let ok = placeMatchesCore(vStr, qStr);
 if (!ok) {
-const aq = aliasVariants(qStr);
+const aq = aliasVariants(qStr, true);
 for (let i = 1; i < aq.length; i++) {
 if (placeMatchesCore(vStr, aq[i])) { ok = true; break; }
 }
 }
 if (!ok) {
-const av = aliasVariants(vStr);
+const av = aliasVariants(vStr, false);
 for (let i = 1; i < av.length; i++) {
 if (placeMatchesCore(av[i], qStr)) { ok = true; break; }
 }
@@ -3270,7 +3282,10 @@ if (mBn) mBn.textContent = 'দেখানো হচ্ছে ' + bnDigits(vis)
 if (typeof window.bjBindSuggestForms === 'function') window.bjBindSuggestForms(el);
 };
 }
-function bjBusesAt(slugKey) {
+function bjBusesAt(slugKey, stopNameHint) {
+if (stopNameHint && typeof bjFindCandidateBuses === 'function') {
+return bjFindCandidateBuses(stopNameHint);
+}
 if (typeof bjFindBusesBySlug === 'function') return bjFindBusesBySlug(slugKey);
 var out = [];
 Object.values(BUSES).forEach(function (b) {
@@ -3282,25 +3297,28 @@ if (slug(b.origin) === slugKey || slug(b.destination) === slugKey) out.push(b);
 });
 return out;
 }
-function bjDepsAt(slugKey, limit) {
+function bjDepsAt(slugKey, limit, stopNameHint) {
 var now = minutesNow();
 var out = [];
-var list = bjBusesAt(slugKey);
+var list = bjBusesAt(slugKey, stopNameHint);
 list.forEach(function (b) {
 var sts = b.stoppages || [];
 var addedUp = false;
 for (var k = 0; k < sts.length; k++) {
-if (slug(sts[k].name) !== slugKey) continue;
+var matchSt = stopNameHint ? placeMatches(sts[k].name, stopNameHint) : (slug(sts[k].name) === slugKey);
+if (!matchSt) continue;
 var tuObj = bjStopTime(b, k, 'up');
 var tu = tuObj ? tuObj.t : null;
 var td = bjFromStop(sts[k], 'down');
-if (tu != null) { var d = (tu % 1440) - now; if (d < -15) d += 1440; out.push({ b: b, t: tu, diff: d, dir: 'up', approx: !!(tuObj && tuObj.approx) }); addedUp = true; }
-if (td != null) { var d2 = (td % 1440) - now; if (d2 < -15) d2 += 1440; out.push({ b: b, t: td, diff: d2, dir: 'down' }); }
+var isTermOnly = (k === sts.length - 1) && !placeMatches(b.origin, stopNameHint || sts[k].name) && placeMatches(b.destination, stopNameHint || sts[k].name) && td == null;
+if (tu != null && !isTermOnly) { var d = (tu % 1440) - now; if (d < -20) d += 1440; out.push({ b: b, t: tu, diff: d, dir: 'up', approx: !!(tuObj && tuObj.approx) }); addedUp = true; }
+if (td != null) { var d2 = (td % 1440) - now; if (d2 < -20) d2 += 1440; out.push({ b: b, t: td, diff: d2, dir: 'down' }); }
 break;
 }
-if (!addedUp && slug(b.origin) === slugKey) {
+var matchOrig = stopNameHint ? placeMatches(b.origin, stopNameHint) : (slug(b.origin) === slugKey);
+if (!addedUp && matchOrig) {
 var tu2 = parseTime(b.departure_time);
-if (tu2 != null) { var d3 = (tu2 % 1440) - now; if (d3 < -15) d3 += 1440; out.push({ b: b, t: tu2, diff: d3, dir: 'up' }); }
+if (tu2 != null) { var d3 = (tu2 % 1440) - now; if (d3 < -20) d3 += 1440; out.push({ b: b, t: tu2, diff: d3, dir: 'up' }); }
 }
 });
 out.sort(function (x, y) { return x.diff - y.diff; });
@@ -3338,7 +3356,7 @@ deps = bjDepsAt(oSlug, 10);
 var snArr = (typeof SN !== 'undefined' && SN) ? SN : [];
 deps = DATA.lv[oSlug].map(function (r) {
 var t = r[3], d = t - now;
-if (d < -15) d += 1440;
+if (d < -20) d += 1440;
 var headNm = snArr[r[2]] || '';
 var isDown = r[4] === 1;
 return {
@@ -3402,12 +3420,18 @@ Object.values(STOPS).forEach(function (s) {
 if (!stop && slug(s.name) === slugKey) stop = s;
 });
 if (!stop) {
+Object.values(STOPS).forEach(function (s) {
+if (!stop && s && s.name && placeMatches(s.name, slugKey.replace(/-/g, ' '))) stop = s;
+});
+}
+if (!stop) {
 el.innerHTML = '<div class="container" style="padding:40px"><div class="empty-state">' + icon('alert') + '<p>Stop not found.</p></div></div>';
 return;
 }
-var buses = bjBusesAt(slugKey);
+var sHint = stop.name;
+var buses = bjBusesAt(slugKey, sHint);
 var stn = stop.nearest_station;
-var next = bjDepsAt(slugKey, 6);
+var next = bjDepsAt(slugKey, 6, sHint);
 el.innerHTML =
 '<div class="container" style="padding-top:22px;padding-bottom:40px">' +
 '<div class="back-btn" onclick="location.hash=' + String.fromCharCode(39) + '#/' + String.fromCharCode(39) + '">' + icon('chevronLeft') + ' <span class="label-en">Back</span><span class="label-bn">পিছনে</span></div>' +
@@ -3428,40 +3452,71 @@ return '<div class="result-item" onclick="location.hash=' + String.fromCharCode(
 (function () {
 var allDeps = [];
 buses.forEach(function (b) {
+var sts = b.stoppages || [];
 var m = null, mIdx = -1;
-(b.stoppages || []).forEach(function (s, k) { if (!m && slug(s.name) === slugKey) { m = s; mIdx = k; } });
+sts.forEach(function (s, k) { if (!m && placeMatches(s.name, sHint)) { m = s; mIdx = k; } });
+var isO = placeMatches(b.origin, sHint);
+var isD = placeMatches(b.destination, sHint);
 var tuObj = mIdx >= 0 ? bjStopTime(b, mIdx, 'up') : null;
 var tU = tuObj ? tuObj.t : null;
 var tD = m ? bjFromStop(m, 'down') : null;
-if (slug(b.origin) === slugKey) {
+if (isO && mIdx <= 0) {
 var dO = parseTime(b.departure_time);
 if (dO != null) { tU = dO; tuObj = null; }
 }
-if (tU != null) allDeps.push({ b: b, t: tU, fwd: true, approx: !!(tuObj && tuObj.approx) });
-if (tD != null) allDeps.push({ b: b, t: tD, fwd: false });
-if (tU == null && tD == null) allDeps.push({ b: b, t: null, fwd: true });
+var isTerm = !!(isD && !isO && tD == null && (!m || mIdx === sts.length - 1));
+if (tU == null && isTerm) tU = parseTime(b.arrival_time);
+if (tU != null) allDeps.push({ b: b, t: tU, fwd: true, arriving: isTerm, approx: !!(tuObj && tuObj.approx) });
+if (tD != null) allDeps.push({ b: b, t: tD, fwd: false, arriving: false });
+if (tU == null && tD == null) allDeps.push({ b: b, t: null, fwd: true, arriving: false });
 });
-var nowM = minutesNow();
-allDeps.sort(function (x, y) {
-if (x.t == null && y.t == null) return String((x.b && x.b.bus_name) || '').localeCompare(String((y.b && y.b.bus_name) || ''));
-if (x.t == null) return 1;
-if (y.t == null) return -1;
-if (x.t !== y.t) return x.t - y.t;
+var nowM = minutesNow(), GRACE = 20;
+function relM(t) {
+if (t == null) return Infinity;
+var a = (nowM - (t % 1440) + 1440) % 1440;
+if (a > 0 && a <= GRACE) return -a;
+var tm = t % 1440;
+return (tm < nowM ? tm + 1440 : tm) - nowM;
+}
+var seenStop = new Map(), dedupDeps = [];
+allDeps.forEach(function (item) {
+var b = item.b || {};
+var reg = String(b.reg_no || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+var nmKey = String(b.bus_name || '').toLowerCase().replace(/\([^)]*\)/g, '').replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/)[0] || '';
+var headNm = String(!item.fwd ? b.origin : b.destination).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/)[0] || '';
+var dk = (item.t != null ? item.t : 'nt') + '|' + (reg || nmKey) + '|' + headNm + '|' + (item.fwd ? '1' : '0');
+if (!seenStop.has(dk)) { seenStop.set(dk, dedupDeps.length); dedupDeps.push(item); }
+else {
+var prevI = seenStop.get(dk);
+if (item.t != null && !item.approx && dedupDeps[prevI].approx) dedupDeps[prevI] = item;
+}
+});
+dedupDeps.sort(function (x, y) {
+var gx = x.t == null ? 3 : (x.arriving ? 2 : 0);
+var gy = y.t == null ? 3 : (y.arriving ? 2 : 0);
+if (gx !== gy) return gx - gy;
+if (gx === 3) return String((x.b && x.b.bus_name) || '').localeCompare(String((y.b && y.b.bus_name) || ''));
+var rx = relM(x.t), ry = relM(y.t);
+if (rx !== ry) return rx - ry;
 return String((x.b && x.b.bus_name) || '').localeCompare(String((y.b && y.b.bus_name) || ''));
 });
-var hdr = allDeps.length ? '<h3 class="timetable-title" style="margin-top:14px">' + icon('clock') + ' <span class="label-en">All Departures (Morning to Night)</span><span class="label-bn">সকল বাসের সময়সূচি (সকাল থেকে রাত)</span></h3>' : '';
-return hdr + allDeps.map(function (n, i) {
+var winStart = (nowM - GRACE + 1440) % 1440;
+var hdr = dedupDeps.length ? '<h3 class="timetable-title" style="margin-top:14px">' + icon('clock') + ' <span class="label-en">Departures from ' + fmtTime(winStart) + ' (' + dedupDeps.length + ')</span><span class="label-bn">' + fmtTime(winStart) + ' থেকে বাস (' + dedupDeps.length + ')</span></h3>' : '';
+return hdr + dedupDeps.map(function (n, i) {
 var isRet = !n.fwd;
 var head = isRet ? n.b.origin : n.b.destination;
 var tail = isRet ? n.b.destination : n.b.origin;
-var dd = (n.t != null && n.t >= nowM) ? (n.t - nowM) : null;
-var near = dd != null && dd <= 180 ? ' · <b style="color:var(--amber)">' + countdownText(dd) + '</b>' : '';
+var agoM = n.t != null ? ((nowM - (n.t % 1440) + 1440) % 1440) : null;
+var isRec = agoM != null && agoM > 0 && agoM <= GRACE;
+var rm = n.t != null ? relM(n.t) : null;
+var status = n.arriving ? '' : (isRec ? ' · <span style="color:var(--ink-dim)">' + agoM + 'm ago</span>' : (rm != null && rm >= 0 && rm <= 180 ? ' · <b style="color:var(--amber)">' + countdownText(rm) + '</b>' : ''));
 var badge = isRet ? ' <span style="font-size:10px;font-weight:700;color:var(--maroon);border:1px solid var(--maroon);border-radius:6px;padding:2px 7px;white-space:nowrap"><span class="label-en">RETURN</span><span class="label-bn">ফেরার বাস</span></span>' : '';
+var tShow = n.t == null ? '<span class="label-en">Time not listed</span><span class="label-bn">সময় জানা নেই</span>' : ((n.arriving ? 'Arrives ' : '') + (n.approx ? '~' : '') + fmtTime(n.t) + (n.approx ? ' (Est.)' : ''));
 return '<div class="result-item" style="--i:' + i + '" onclick="location.hash=' + String.fromCharCode(39) + '#/bus/' + encodeURIComponent(n.b.id) + String.fromCharCode(39) + '">' +
 '<div class="ri-main"><div class="name">' + esc(n.b.bus_name) + badge + '</div>' +
 '<div class="route">' + esc(pn(tail)) + ' <span class="rarr">→</span> ' + esc(pn(head)) + '</div>' +
 '<div class="meta"><span>' + icon('stops') + ' ' + ((n.b.stoppages || []).length || n.b.total_stoppages || 0) + ' stops</span></div></div>' +
-'<span class="time-pill">' + icon('clock') + ' ' + (n.t == null ? '<span class="label-en">Time not listed</span><span class="label-bn">সময় জানা নেই</span>' : (n.approx ? '≈ ' : '') + fmtTime(n.t)) + near + '</span></div>';
+'<span class="time-pill">' + icon('clock') + ' ' + tShow + status + '</span></div>';
 }).join('');
 })() +
 '</div>';
@@ -4725,8 +4780,20 @@ var rawRows = [];
 cands.forEach(function (b) {
 var fi = bjPosIn(b, from), ti = bjPosIn(b, to);
 if (fi < 0 || ti < 0 || fi === ti) return;
-if (stop && bjPosIn(b, stop) < 0) return;
 var fwd = fi < ti;
+if (stop) {
+var lo = Math.min(fi, ti), hi = Math.max(fi, ti);
+var stsS = b.stoppages || [];
+var stopHit = false;
+if (lo <= 0 && hi >= 0 && placeMatches(b.origin, stop)) stopHit = true;
+if (!stopHit) {
+for (var si0 = Math.max(0, lo - 1); si0 < Math.min(stsS.length, hi); si0++) {
+if (placeMatches(stsS[si0].name, stop)) { stopHit = true; break; }
+}
+}
+if (!stopHit && lo <= stsS.length + 2 && hi >= stsS.length + 2 && placeMatches(b.destination, stop)) stopHit = true;
+if (!stopHit) return;
+}
 var depRes = bjStopTimeRes(b, fi, fwd ? 'up' : 'down');
 var stsArr = b.stoppages || [];
 var boardName = (fi >= 1 && fi <= stsArr.length && stsArr[fi - 1] && stsArr[fi - 1].name) ? stsArr[fi - 1].name : canonName(from);
@@ -4748,7 +4815,7 @@ var isD = placeMatches(b.destination, stop);
 if (!mS && !isO && !isD) return;
 var tU = mS ? bjFromStop(mS, 'up') : null;
 var uApprox = false;
-if (isO) {
+if (isO && mIdx <= 0) {
 var dO = parseTime(b.departure_time);
 if (dO != null) tU = dO;
 }
@@ -4758,8 +4825,13 @@ else if (isO) tU = window.bjEstimatedStop(b, 0, 'up');
 if (tU != null) uApprox = true;
 }
 var tD = mS ? bjFromStop(mS, 'down') : null;
+var isTermOnly = !!(isD && !isO && tD == null && (!mS || mIdx === sts.length - 1));
+if (tU == null && isTermOnly) {
+var arrT = parseTime(b.arrival_time);
+if (arrT != null) tU = arrT;
+}
 var sLbl = (mS && mS.name) ? mS.name : canonName(stop);
-if (tU != null) rawStopRows.push({ b: b, fwd: true, depMin: tU, approx: uApprox, atStop: sLbl });
+if (tU != null) rawStopRows.push({ b: b, fwd: true, depMin: tU, approx: uApprox, arriving: isTermOnly, atStop: sLbl });
 if (tD != null) rawStopRows.push({ b: b, fwd: false, depMin: tD, approx: false, atStop: sLbl });
 if (tU == null && tD == null) rawStopRows.push({ b: b, fwd: true, depMin: null, approx: false, untimed: true, atStop: sLbl });
 });
@@ -4821,8 +4893,10 @@ var td = bjStopMin(b, pos, 'down');
 var tuRes = pos <= stsLen ? bjStopTimeRes(b, pos, 'up') : { min: null, approx: false };
 var sLblF = (pos <= stsLen && b.stoppages && b.stoppages[pos - 1] && b.stoppages[pos - 1].name) ? b.stoppages[pos - 1].name : canonName(q);
 if (td != null) rawSingleRows.push({ b: b, fwd: false, depMin: td, approx: false, atStop: sLblF });
-if (tuRes.min != null) rawSingleRows.push({ b: b, fwd: true, depMin: tuRes.min, approx: tuRes.approx, atStop: sLblF });
-if (td == null && tuRes.min == null) rawSingleRows.push({ b: b, fwd: pos <= stsLen, depMin: null, approx: false, atStop: sLblF });
+var isEndOnly = (pos > stsLen && !placeMatches(b.origin, q) && td == null);
+if (tuRes.min != null) rawSingleRows.push({ b: b, fwd: true, depMin: tuRes.min, approx: tuRes.approx, arriving: isEndOnly, atStop: sLblF });
+else if (isEndOnly && parseTime(b.arrival_time) != null) rawSingleRows.push({ b: b, fwd: true, depMin: parseTime(b.arrival_time), approx: false, arriving: true, atStop: sLblF });
+if (td == null && tuRes.min == null && !(isEndOnly && parseTime(b.arrival_time) != null)) rawSingleRows.push({ b: b, fwd: pos <= stsLen, depMin: null, approx: false, atStop: sLblF });
 return;
 }
 }
@@ -4842,7 +4916,7 @@ return hay.indexOf(opq) > -1 || (opRaw !== opq && hay.indexOf(opRaw) > -1);
 });
 }
 var now = minutesNow();
-var GRACE_MIN = 15;
+var GRACE_MIN = 20;
 function minsSince(t) { return (now - (t % 1440) + 1440) % 1440; }
 function isRecentPast(t) {
 if (t == null) return false;
@@ -4869,32 +4943,24 @@ if (a > 0 && a <= GRACE_MIN) return -a;
 var tm = t % 1440;
 return (tm < now ? tm + 1440 : tm) - now;
 };
-var serialMode = !routeMode && !window.__bjTimeQuery;
+var windowStart = (now - GRACE_MIN + 1440) % 1440;
 if (!window.__bjTimeQuery) {
 rows.sort(function (x, y) {
-if (serialMode) {
-var sx = x.depMin != null ? 0 : (isFreqBus(x.b) ? 1 : 2);
-var sy = y.depMin != null ? 0 : (isFreqBus(y.b) ? 1 : 2);
-if (sx !== sy) return sx - sy;
-if (sx !== 0) return String((x.b && x.b.bus_name) || '').localeCompare(String((y.b && y.b.bus_name) || ''));
-if (x.depMin !== y.depMin) return x.depMin - y.depMin;
-return String((x.b && x.b.bus_name) || '').localeCompare(String((y.b && y.b.bus_name) || ''));
-}
-var tx = x.depMin != null ? (isTodayDep(x.depMin) ? 0 : 2) : (isFreqBus(x.b) ? 1 : 3);
-var ty = y.depMin != null ? (isTodayDep(y.depMin) ? 0 : 2) : (isFreqBus(y.b) ? 1 : 3);
+var tx = x.depMin != null ? (x.arriving ? 3 : (isTodayDep(x.depMin) ? 0 : 2)) : (isFreqBus(x.b) ? 1 : 4);
+var ty = y.depMin != null ? (y.arriving ? 3 : (isTodayDep(y.depMin) ? 0 : 2)) : (isFreqBus(y.b) ? 1 : 4);
 if (tx !== ty) return tx - ty;
-if (tx === 1 || tx === 3) return 0;
+if (tx === 1 || tx === 4) return String((x.b && x.b.bus_name) || '').localeCompare(String((y.b && y.b.bus_name) || ''));
 var rd = rel(x.depMin) - rel(y.depMin);
 return rd !== 0 ? rd : String((x.b && x.b.bus_name) || '').localeCompare(String((y.b && y.b.bus_name) || ''));
 });
 }
-var near = rows.filter(function (r) { return r.depMin != null && !isRecentPast(r.depMin) && rel(r.depMin) <= 180; });
+var near = rows.filter(function (r) { return r.depMin != null && !r.arriving && !isRecentPast(r.depMin) && rel(r.depMin) <= 180; });
 var nextUpRow = null;
 var todayLeftCount = 0;
-if (serialMode) {
+if (!routeMode && !window.__bjTimeQuery) {
 var bestRel = Infinity;
 rows.forEach(function (r) {
-if (r.depMin == null) return;
+if (r.depMin == null || r.arriving) return;
 if (r.depMin >= now) todayLeftCount++;
 var rv = rel(r.depMin);
 if (rv < bestRel) { bestRel = rv; nextUpRow = r; }
@@ -4999,11 +5065,13 @@ var cTag = govt
 : '<span class="bj-ctag bj-ctag-pvt"><span class="label-en">Pvt</span><span class="label-bn">বেসরকারি</span></span>';
 var stopTag = (r.atStop && r.depMin != null && (!routeMode || !rowStart(r))) ? (' <span class="bj-tstop">@ ' + esc(pn(dispName(r.atStop, b.operator))) + '</span>') : '';
 var isFreq = isFreqBus(b);
-var noTimeText = isFreq ? '<span class="label-en">Frequent (~10-15m)</span><span class="label-bn">ঘন ঘন (১০-১৫ মি.)</span>' : '<span class="label-en">Time not listed</span><span class="label-bn">সময় জানা নেই</span>';
-var tMain = r.depMin != null ? ((r.approx ? '~' : '') + fmtTime(r.depMin) + (r.approx ? ' <span class="est-badge" style="font-size:10px;opacity:.85;font-weight:700">(Est.)</span>' : '')) : '';
+var startHint = (!isFreq && b && b.departure_time && !placeMatches(b.origin, r.atStop || stop || '')) ? (' · <span class="label-en">Starts ' + esc(b.departure_time) + '</span><span class="label-bn">' + esc(b.departure_time) + ' শুরু</span>') : '';
+var noTimeText = isFreq ? '<span class="label-en">Frequent (~10-15m)</span><span class="label-bn">ঘন ঘন (১০-১৫ মি.)</span>' : '<span class="label-en">Time not listed</span><span class="label-bn">সময় জানা নেই</span>' + startHint;
+var arrPrefix = r.arriving ? '<span style="font-size:10px;font-weight:700;color:var(--ink-dim);margin-right:3px"><span class="label-en">Arrives</span><span class="label-bn">পৌঁছায়</span></span> ' : '';
+var tMain = r.depMin != null ? (arrPrefix + (r.approx ? '~' : '') + fmtTime(r.depMin) + (r.approx ? ' <span class="est-badge" style="font-size:10px;opacity:.85;font-weight:700">(Est.)</span>' : '')) : '';
 var tSubStatus = isRecent
 ? ' · <span style="color:var(--ink-dim);font-weight:600"><span class="label-en">' + agoMin + 'm ago</span><span class="label-bn">' + bnD(agoMin) + ' মি. আগে</span></span>'
-: ((!serialMode && !isTodayDep(r.depMin)) ? ' · <span class="label-en">tomorrow</span><span class="label-bn">আগামীকাল</span>' : (isNear ? ' · <b style="color:var(--amber)">' + countdownText(rel(r.depMin)) + '</b>' : ''));
+: ((!isTodayDep(r.depMin) && !r.arriving) ? ' · <span class="label-en">tomorrow</span><span class="label-bn">আগামীকাল</span>' : ((isNear && !r.arriving) ? ' · <b style="color:var(--amber)">' + countdownText(rel(r.depMin)) + '</b>' : ''));
 var tPill = r.depMin != null ? '<span class="time-pill">' + icon('clock') + ' ' + tMain + tSubStatus + '</span>' + stopTag : '<span class="time-pill" style="opacity:' + (isFreq ? '.85' : '.55') + ';font-weight:500">' + icon('clock') + ' ' + noTimeText + '</span>';
 var seatBtn = bookChip(b, ro, rd, r.depMin != null && !isTodayDep(r.depMin));
 return '<div class="result-item rc bj-c ' + (govt ? 'bj-c-govt' : 'bj-c-pvt') + (isNear ? ' near' : '') + '" style="--i:' + (i % RC_BATCH) + '" onclick="location.hash=' + String.fromCharCode(39) + '#/bus/' + encodeURIComponent(b.id) + String.fromCharCode(39) + '">' +
@@ -5019,7 +5087,7 @@ var stsLen = (r.b && r.b.stoppages) ? r.b.stoppages.length : 0;
 return r.fwd ? (fi === 0) : (fi >= stsLen && stsLen > 0 || (r.b && placeMatches(r.b.destination, from)));
 }
 var fromCity = routeMode ? canonName(from) : '';
-function buildCards(subset) {
+function buildCards(subset, opts) {
 var out = [];
 if (routeMode) {
 var oToday = [], pToday = [], oUn = [], pUn = [], oTmr = [], pTmr = [];
@@ -5056,20 +5124,54 @@ if (noTimeUn.length) {
 out.push('<div class="rc-glabel"><span class="label-en">Time not listed (' + noTimeUn.length + ')</span><span class="label-bn">সময় অজানা (' + bnD(noTimeUn.length) + ')</span></div>');
 noTimeUn.forEach(function (r, i) { out.push(rowCard(r, i)); });
 }
-} else {
-var sTimed = [], sFreq = [], sUntimed = [];
+} else if (opts && opts.full) {
+var sTimed = [], sFreq = [], sArr = [], sUntimed = [];
 subset.forEach(function (r) {
-if (r.depMin != null) sTimed.push(r);
+if (r.depMin != null) (r.arriving ? sArr : sTimed).push(r);
 else if (isFreqBus(r.b)) sFreq.push(r);
 else sUntimed.push(r);
 });
-if (sTimed.length && (sFreq.length || sUntimed.length)) {
-out.push('<div class="rc-glabel"><span class="label-en">Timetable · Morning to Night (' + sTimed.length + ')</span><span class="label-bn">সময়সূচি · সকাল থেকে রাত (' + bnD(sTimed.length) + ')</span></div>');
+if (sTimed.length) {
+out.push('<div class="rc-glabel"><span class="label-en">Full Day · Morning to Night (' + sTimed.length + ')</span><span class="label-bn">সারাদিন · সকাল থেকে রাত (' + bnD(sTimed.length) + ')</span></div>');
 }
 sTimed.forEach(function (r, i) { out.push(rowCard(r, i)); });
 if (sFreq.length) {
 out.push('<div class="rc-glabel"><span class="label-en">Frequent city services (' + sFreq.length + ')</span><span class="label-bn">নিয়মিত সিটি বাস (' + bnD(sFreq.length) + ')</span></div>');
 sFreq.forEach(function (r, i) { out.push(rowCard(r, i)); });
+}
+if (sArr.length) {
+out.push('<div class="rc-glabel"><span class="label-en">Arriving / Terminating here (' + sArr.length + ')</span><span class="label-bn">এখানে এসে থামে (' + bnD(sArr.length) + ')</span></div>');
+sArr.forEach(function (r, i) { out.push(rowCard(r, i)); });
+}
+if (sUntimed.length) {
+out.push('<div class="rc-glabel"><span class="label-en">Time not listed (' + sUntimed.length + ')</span><span class="label-bn">সময় জানা নেই (' + bnD(sUntimed.length) + ')</span></div>');
+sUntimed.forEach(function (r, i) { out.push(rowCard(r, i)); });
+}
+} else {
+var sToday = [], sFreq = [], sTmr = [], sArr = [], sUntimed = [];
+subset.forEach(function (r) {
+if (r.depMin != null) {
+if (r.arriving) sArr.push(r);
+else if (isTodayDep(r.depMin)) sToday.push(r);
+else sTmr.push(r);
+} else if (isFreqBus(r.b)) sFreq.push(r);
+else sUntimed.push(r);
+});
+if (sToday.length) {
+out.push('<div class="rc-glabel"><span class="label-en">Today · from ' + fmtTime(windowStart) + ' (' + sToday.length + ')</span><span class="label-bn">আজ · ' + fmtTime(windowStart) + ' থেকে (' + bnD(sToday.length) + ')</span></div>');
+sToday.forEach(function (r, i) { out.push(rowCard(r, i)); });
+}
+if (sFreq.length) {
+out.push('<div class="rc-glabel"><span class="label-en">Frequent city services (' + sFreq.length + ')</span><span class="label-bn">নিয়মিত সিটি বাস (' + bnD(sFreq.length) + ')</span></div>');
+sFreq.forEach(function (r, i) { out.push(rowCard(r, i)); });
+}
+if (sTmr.length) {
+out.push('<div class="rc-glabel"><span class="label-en">Earlier today / Tomorrow (' + sTmr.length + ')</span><span class="label-bn">আজ আগেই ছেড়েছে / আগামীকাল (' + bnD(sTmr.length) + ')</span></div>');
+sTmr.forEach(function (r, i) { out.push(rowCard(r, i)); });
+}
+if (sArr.length) {
+out.push('<div class="rc-glabel"><span class="label-en">Arriving / Terminating here (' + sArr.length + ')</span><span class="label-bn">এখানে এসে থামে (' + bnD(sArr.length) + ')</span></div>');
+sArr.forEach(function (r, i) { out.push(rowCard(r, i)); });
 }
 if (sUntimed.length) {
 out.push('<div class="rc-glabel"><span class="label-en">Time not listed (' + sUntimed.length + ')</span><span class="label-bn">সময় জানা নেই (' + bnD(sUntimed.length) + ')</span></div>');
@@ -5105,10 +5207,11 @@ var hasG = rows.some(function (r) { return isGovtRow(r.b); });
 var hasA = rows.some(function (r) { return isAcRow(r.b); });
 var hasM = rows.some(function (r) { return r.depMin != null && r.depMin < 720; });
 var hasE = rows.some(function (r) { return r.depMin != null && r.depMin >= 720; });
-var hasTdy = rows.some(function (r) { return isTodayDep(r.depMin); });
-var hasPast = rows.some(function (r) { return r.depMin != null && !isTodayDep(r.depMin); });
+var hasTdy = rows.some(function (r) { return !r.arriving && isTodayDep(r.depMin); });
+var hasPast = rows.some(function (r) { return !r.arriving && r.depMin != null && !isTodayDep(r.depMin); });
 var fOpts = [['all', 'All (' + rows.length + ')', 'সব (' + bnD(rows.length) + ')']];
-if (serialMode && hasTdy && hasPast) fOpts.push(['today', 'Upcoming today', 'আজকের বাকি']);
+if (!routeMode && hasTdy && hasPast) fOpts.push(['full', 'Full day (AM–PM)', 'সারাদিন (সকাল–রাত)']);
+if (!routeMode && hasTdy && hasPast) fOpts.push(['today', 'Today only', 'শুধু আজ']);
 if (hasG) fOpts.push(['govt', 'Govt', 'সরকারি']);
 if (hasA) fOpts.push(['ac', 'AC', 'এসি']);
 if (hasM && hasE) { fOpts.push(['morn', 'Morning', 'সকাল']); fOpts.push(['eve', 'Evening', 'বিকাল / রাত']); }
@@ -5133,7 +5236,7 @@ if (btn) btn.classList.add('on');
 var fbtn = document.getElementById('bjFilterBtn');
 if (fbtn) fbtn.classList.toggle('active', mode !== 'all');
 var sub = rows.filter(function (r) {
-if (mode === 'today') return isTodayDep(r.depMin);
+if (mode === 'today') return !r.arriving && isTodayDep(r.depMin);
 if (mode === 'notime') return r.depMin == null;
 if (mode === 'direct') return rowStart(r);
 if (mode === 'govt') return isGovtRow(r.b);
@@ -5142,7 +5245,16 @@ if (mode === 'morn') return r.depMin != null && r.depMin < 720;
 if (mode === 'eve') return r.depMin != null && r.depMin >= 720;
 return true;
 });
-var fCards = buildCards(sub);
+if (mode === 'full') {
+sub = sub.slice().sort(function (x, y) {
+var sx = x.depMin != null ? (x.arriving ? 3 : 0) : (isFreqBus(x.b) ? 1 : 2);
+var sy = y.depMin != null ? (y.arriving ? 3 : 0) : (isFreqBus(y.b) ? 1 : 2);
+if (sx !== sy) return sx - sy;
+if (x.depMin != null && y.depMin != null && x.depMin !== y.depMin) return x.depMin - y.depMin;
+return String((x.b && x.b.bus_name) || '').localeCompare(String((y.b && y.b.bus_name) || ''));
+});
+}
+var fCards = buildCards(sub, { full: mode === 'full' });
 var fShown = Math.min(fCards.length, RC_BATCH);
 window.__bjCards = fCards;
 window.__bjShown = fShown;
@@ -5192,8 +5304,8 @@ modBoxHtml +
 autoNoteHtml +
 viaHtml + timeHtml + opHtml + redbHtml + filterHtml +
 (stop && !from && !to && window.__bjStopCount ? '<p style="text-align:center;font-size:12px;color:var(--ink-dim);margin:2px 0 0">' + window.__bjStopCount + ' <span class="label-en">buses · </span><span class="label-bn">বাস · </span>' + window.__bjDepCount + ' <span class="label-en">with timings</span><span class="label-bn">সময় সহ</span></p>' : '') +
-(stop && !from && !to && window.__bjStopCount ? '<p style="text-align:center;font-size:11px;color:var(--ink-dim);margin:2px 0 8px"><span class="label-en">morning to night order · timed departures first</span><span class="label-bn">সকাল থেকে রাতের ক্রম · সময় সহ বাস আগে</span></p>' : '') +
-(serialMode && nextUpRow ? '<p class="near-label">' + icon('clock') + ' <span class="label-en">Next: <strong>' + fmtTime(nextUpRow.depMin) + '</strong>' + (isRecentPast(nextUpRow.depMin) ? ' (' + minsSince(nextUpRow.depMin) + 'm ago)' : (!isTodayDep(nextUpRow.depMin) ? ' tomorrow' : ' · in ' + countdownText(rel(nextUpRow.depMin)))) + ' · ' + esc(nextUpRow.b.bus_name) + (todayLeftCount > 0 ? ' · ' + todayLeftCount + ' left today' : '') + '</span><span class="label-bn">পরবর্তী: <strong>' + fmtTime(nextUpRow.depMin) + '</strong>' + (isRecentPast(nextUpRow.depMin) ? ' (' + bnD(minsSince(nextUpRow.depMin)) + ' মি. আগে)' : (!isTodayDep(nextUpRow.depMin) ? ' আগামীকাল' : ' · ' + countdownText(rel(nextUpRow.depMin)) + ' পরে')) + ' · ' + esc(nextUpRow.b.bus_name) + (todayLeftCount > 0 ? ' · আজ আরও ' + bnD(todayLeftCount) + 'টি' : '') + '</span></p>' : (near.length ? '<p class="near-label">' + icon('clock') + ' <span class="label-en">' + near.length + ' buses around current time</span><span class="label-bn">' + near.length + ' বাস বর্তমান সময়ের কাছাকাছি</span></p>' : '')) +
+(stop && !from && !to && window.__bjStopCount ? '<p style="text-align:center;font-size:11px;color:var(--ink-dim);margin:2px 0 8px"><span class="label-en">starting from ' + fmtTime(windowStart) + ' (includes 20m recent) · earlier buses below</span><span class="label-bn">' + fmtTime(windowStart) + ' থেকে শুরু (২০ মি. আগের সহ) · সকালের বাস নিচে</span></p>' : '') +
+(!routeMode && !window.__bjTimeQuery && nextUpRow ? '<p class="near-label">' + icon('clock') + ' <span class="label-en">Next: <strong>' + fmtTime(nextUpRow.depMin) + '</strong>' + (isRecentPast(nextUpRow.depMin) ? ' (' + minsSince(nextUpRow.depMin) + 'm ago)' : (!isTodayDep(nextUpRow.depMin) ? ' tomorrow' : ' · in ' + countdownText(rel(nextUpRow.depMin)))) + ' · ' + esc(nextUpRow.b.bus_name) + (todayLeftCount > 0 ? ' · ' + todayLeftCount + ' left today' : '') + '</span><span class="label-bn">পরবর্তী: <strong>' + fmtTime(nextUpRow.depMin) + '</strong>' + (isRecentPast(nextUpRow.depMin) ? ' (' + bnD(minsSince(nextUpRow.depMin)) + ' মি. আগে)' : (!isTodayDep(nextUpRow.depMin) ? ' আগামীকাল' : ' · ' + countdownText(rel(nextUpRow.depMin)) + ' পরে')) + ' · ' + esc(nextUpRow.b.bus_name) + (todayLeftCount > 0 ? ' · আজ আরও ' + bnD(todayLeftCount) + 'টি' : '') + '</span></p>' : (near.length ? '<p class="near-label">' + icon('clock') + ' <span class="label-en">' + near.length + ' buses around current time</span><span class="label-bn">' + near.length + ' বাস বর্তমান সময়ের কাছাকাছি</span></p>' : '')) +
 '<div id="bj-search-list">' + (cards.length ? listHtml : ('<div id="bjNearFallback"></div>' + emptyState)) + '</div>' +
 '<p style="text-align:center;font-size:11px;color:var(--ink-dim);margin:18px 0 0;border-top:1px solid var(--line,rgba(33,28,22,.13));padding-top:10px"><span class="label-en">Data last refreshed: </span><span class="label-bn">শেষ হালনাগাদ: </span><strong>' + esc((DATA.meta || {}).last_updated || '—') + '</strong> · <span class="label-en">Schedules may change. Verify with the operator before travel.</span><span class="label-bn">সময়সূচি বদলাতে পারে। যাত্রার আগে যাচাই করে নিন।</span></p>' +
 '</div>';
