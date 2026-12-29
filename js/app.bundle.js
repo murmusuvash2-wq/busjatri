@@ -766,7 +766,8 @@ function getStrMeta(s) {
 const raw = String(s || '');
 let m = __STR_META.get(raw);
 if (m) return m;
-const l = raw.toLowerCase().trim().replace(/\bcentre\b/g, 'center');
+const lRaw = raw.toLowerCase().trim();
+const l = lRaw.indexOf('centre') > -1 ? lRaw.replace(/\bcentre\b/g, 'center') : lRaw;
 const tk = l.replace(/[^a-z0-9\u0980-\u09ff]/g, '');
 const c = tk.replace(/ac$/, '');
 const isBn = /[\u0980-\u09ff]/.test(l);
@@ -861,18 +862,17 @@ const PLACE_ALIAS_GROUPS = [
 ['contai', 'kanthi'],
 ['berhampore', 'baharampur'],
 ['bardhaman', 'burdwan'],
-['kolkata', 'calcutta', 'esplanade', 'santragachi', 'garia', 'tollygunge', 'kudghat', 'karunamoyee', 'babughat', 'dharmatala', 'dharmatola', 'kolkata (esplanade)', 'kolkata (karunamoyee)', 'kolkata (dharmatala)', 'kolkata (dharmatola)', 'kolkata (babughat)', 'kolkata (garia)', 'kolkata (tollygunge)'],
-['bardhaman', 'burdwan', 'barddhaman', 'nababhat', 'nawabhat', 'alisha', 'tinkonia', 'ullash', 'alisha bus stand', 'nababhat bus stand', 'nawabhat bus stand', 'tinkonia bus stand'],
-['suri', 'siuri', 'suri bus stand'],
+['kolkata', 'calcutta', 'esplanade', 'santragachi', 'garia', 'tollygunge', 'kudghat', 'karunamoyee', 'babughat', 'dharmatala', 'dharmatola'],
+['bardhaman', 'burdwan', 'barddhaman', 'nababhat', 'nawabhat', 'alisha', 'tinkonia', 'ullash'],
+['suri', 'siuri'],
 ['maugram', 'mougram'],
-['arambagh', 'arambag', 'arambag bus stand', 'arambagh bus stand'],
-['chhatna', 'chatna', 'chatna more'],
-['guskara', 'gushkara', 'gukara', 'guskara bus stand'],
-['barasat', 'barasat chapadali', 'barasat (chapadali)', 'barasat champadali', 'chapadali', 'champadali', 'champadali more'],
-['durgapur (city center)', 'durgapur (city centre)', 'durgapur city center', 'durgapur city centre'],
-['siliguri', 'tenzing norgay', 'siliguri (tenzing norgay)', 'tncbt siliguri', 'siliguri tncbt', 'siliguri junction bus stand'],
+['arambagh', 'arambag'],
+['chhatna', 'chatna'],
+['guskara', 'gushkara', 'gukara'],
+['barasat', 'chapadali', 'champadali'],
+['siliguri', 'tenzing norgay', 'tncbt siliguri'],
 ['medinipur', 'midnapore', 'midnapur', 'midnapore town'],
-['krishnanagar', 'krishnagar', 'krishnanagar high road'],
+['krishnanagar', 'krishnagar'],
 ['bolpur', 'santiniketan'],
 ['tarakeswar', 'tarakeshwar'],
 ['malda', 'english bazar', 'malda town'],
@@ -880,7 +880,6 @@ const PLACE_ALIAS_GROUPS = [
 ['krishnanagar', 'krishnagar'],
 ['paarashya', 'parashya', 'paarashia', 'parashia'],
 ['jorehira', 'jorhira', 'jorhirah'],
-['medinipur', 'midnapore', 'midnapur'],
 ['umarpur', 'omarpur'],
 ['bandwan', 'banduan', 'bandowan'],
 ['baroda chowkan', 'borda choukan', 'barda chaukan', 'barda choukan', 'barada chaukan', 'borda choukon'],
@@ -974,12 +973,16 @@ const k = String(name || '').toLowerCase().trim();
 const hit = __ALIAS_CACHE.get(k);
 if (hit !== undefined) return hit;
 let res;
-if (!/[\u0980-\u09ff]/.test(k) && !PLACE_ALIAS[k]) {
+const kBase = k.indexOf('(') > -1 ? k.replace(/\s*\([^)]*\)/g, '').trim()
+: k.replace(/\s+(?:junction\s+bus\s+stand|bus\s*stand|high\s+road|more|stand)\s*$/g, '').trim();
+const hasDirectAlias = !!(PLACE_ALIAS[k] || (kBase && PLACE_ALIAS[kBase]));
+if (!/[\u0980-\u09ff]/.test(k) && !hasDirectAlias) {
 res = [k];
 } else {
 const out = [k];
 const bnEn = bnToEnVariants(k);
 const seeds = bnEn.length ? out.concat(bnEn) : out;
+if (kBase && seeds.indexOf(kBase) === -1) seeds.push(kBase);
 const expanded = seeds.slice();
 seeds.forEach(function (s) {
 const g = PLACE_ALIAS[s];
