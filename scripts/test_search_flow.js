@@ -100,7 +100,9 @@ async function runTests() {
     { name: 'Phonetic variant route: Bankura to Parashya excludes Purusha', hash: '#/search?from=Bankura&to=Parashya', minResults: 20, maxResults: 40, requireHeading: 'Bankura → Paarashya', forbidText: 'Purusha' },
     { name: 'Phonetic stop search: Parashya excludes Purusha & Purash', hash: '#/search?stop=Parashya', minResults: 40, maxResults: 60, requireHeading: 'Paarashya', forbidText: 'Purash' },
     { name: 'No cross-skeleton bleed: Kolaghat excludes Kalighat', hash: '#/search?stop=Kolaghat', minResults: 500, maxResults: 900, forbidText: 'Kalighat' },
-    { name: 'No-autocomplete typo search: Bankura to Bishnpur', hash: '#/search?from=Bankura&to=Bishnpur', minResults: 20 }
+    { name: 'No-autocomplete typo search: Bankura to Bishnpur', hash: '#/search?from=Bankura&to=Bishnpur', minResults: 20 },
+    { name: 'Vowel-drop typo search: Bankura to Durgpr', hash: '#/search?from=Bankura&to=Durgpr', minResults: 100 },
+    { name: 'Transliterated Bengali route: Barakar to Bankura', hash: '#/search?from=Barakar&to=Bankura', minResults: 1 }
   ];
 
   let passed = 0;

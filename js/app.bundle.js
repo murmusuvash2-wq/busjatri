@@ -856,6 +856,23 @@ if (/^(station|stn|busstand|bustand|junction|jn|terminal|depot|court|airport|roa
 return !distinctPlaceBlocked(vm.l, qm.l);
 }
 }
+if (!vm.isBn && !qm.isBn && qm.w.length === 1 && qm.c.length >= 5) {
+const v0 = vm.w[0] || '', q0 = qm.c;
+const diff = v0.length - q0.length;
+if (diff >= 1 && diff <= 2 && v0.slice(0, 2) === q0.slice(0, 2) && v0[v0.length - 1] === q0[q0.length - 1]) {
+let vi = 0, qi = 0, okSub = true;
+while (vi < v0.length && qi < q0.length) {
+if (v0[vi] === q0[qi]) { vi++; qi++; }
+else if ('aeiou'.indexOf(v0[vi]) > -1) vi++;
+else { okSub = false; break; }
+}
+while (okSub && vi < v0.length) {
+if ('aeiou'.indexOf(v0[vi]) > -1) vi++;
+else okSub = false;
+}
+if (okSub && qi === q0.length) return !distinctPlaceBlocked(vm.l, qm.l);
+}
+}
 return false;
 }
 const PLACE_ALIAS_GROUPS = [
