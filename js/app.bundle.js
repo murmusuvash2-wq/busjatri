@@ -3280,13 +3280,13 @@ if (slug(sts[k].name) !== slugKey) continue;
 var tuObj = bjStopTime(b, k, 'up');
 var tu = tuObj ? tuObj.t : null;
 var td = bjFromStop(sts[k], 'down');
-if (tu != null) { var d = tu - now; if (d < -15) d += 1440; out.push({ b: b, t: tu, diff: d, dir: 'up', approx: !!(tuObj && tuObj.approx) }); addedUp = true; }
-if (td != null) { var d2 = td - now; if (d2 < -15) d2 += 1440; out.push({ b: b, t: td, diff: d2, dir: 'down' }); }
+if (tu != null) { var d = (tu % 1440) - now; if (d < -15) d += 1440; out.push({ b: b, t: tu, diff: d, dir: 'up', approx: !!(tuObj && tuObj.approx) }); addedUp = true; }
+if (td != null) { var d2 = (td % 1440) - now; if (d2 < -15) d2 += 1440; out.push({ b: b, t: td, diff: d2, dir: 'down' }); }
 break;
 }
 if (!addedUp && slug(b.origin) === slugKey) {
 var tu2 = parseTime(b.departure_time);
-if (tu2 != null) { var d3 = tu2 - now; if (d3 < -15) d3 += 1440; out.push({ b: b, t: tu2, diff: d3, dir: 'up' }); }
+if (tu2 != null) { var d3 = (tu2 % 1440) - now; if (d3 < -15) d3 += 1440; out.push({ b: b, t: tu2, diff: d3, dir: 'up' }); }
 }
 });
 out.sort(function (x, y) { return x.diff - y.diff; });
@@ -4829,7 +4829,7 @@ return hay.indexOf(opq) > -1 || (opRaw !== opq && hay.indexOf(opRaw) > -1);
 }
 var now = minutesNow();
 var GRACE_MIN = 15;
-function minsSince(t) { return (now - t + 1440) % 1440; }
+function minsSince(t) { return (now - (t % 1440) + 1440) % 1440; }
 function isRecentPast(t) {
 if (t == null) return false;
 var a = minsSince(t);
@@ -4839,14 +4839,21 @@ function isTodayDep(t) {
 return t != null && (t >= now || isRecentPast(t));
 }
 function isFreqBus(b) {
-return /^(cstc|wbtc|ac-|s-|e-|eb-|c-|v-|d-|m-|[0-9]{1,3}[a-z]?\b)/i.test((b && b.bus_name) || '') ||
-/(city|wbtc|cstc|mini\s*bus)/i.test(((b && b.bus_type) || '') + ' ' + ((b && b.operator) || ''));
+var nm = (b && b.bus_name) || '';
+var meta = ((b && b.bus_type) || '') + ' ' + ((b && b.operator) || '');
+var routeTxt = ((b && b.origin) || '') + ' ' + ((b && b.destination) || '') + ' ' + nm;
+if (/\b(digha|purulia|asansol|siliguri|durgapur|bankura|haldia|malda|bakkhali|gangasagar|krishnanagar|tarapith|mayapur|bolpur|suri|rampurhat|midnapore|medinipur|kharagpur|bardhaman|burdwan|jhargram|balurghat|cooch\s*behar|alipurduar|jalpaiguri|kalna|katwa|arambagh|arambag|ghatal|tamluk|contai|kanthi|berhampore|baharampur|nabadwip|ranaghat|bongaon|basirhat|taki|hasnabad|kakdwip|namkhana|canning|diamond\s*harbour|raidighi|farakka|mandarmani)\b/i.test(routeTxt)) {
+return false;
+}
+return /^(cstc\b|wbtc\s+(?:ac|c|d|e|eb|kb|kt|m|mw|mx|s|st|t|v|vs)\b|ac-|s-|e-|eb-|c-|v-|d-|m-|kb-|st-|kt-|[0-9]{1,3}[a-z]?(?:\/[0-9]+)?\b)/i.test(nm) ||
+/(city|mini\s*bus)/i.test(meta);
 }
 var rel = function (t) {
 if (t == null) return Infinity;
 var a = minsSince(t);
 if (a > 0 && a <= GRACE_MIN) return -a;
-return (t < now ? t + 1440 : t) - now;
+var tm = t % 1440;
+return (tm < now ? tm + 1440 : tm) - now;
 };
 var serialMode = !routeMode && !window.__bjTimeQuery;
 if (!window.__bjTimeQuery) {

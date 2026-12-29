@@ -910,7 +910,7 @@
       }
       var now = minutesNow();
       var GRACE_MIN = 15;
-      function minsSince(t) { return (now - t + 1440) % 1440; }
+      function minsSince(t) { return (now - (t % 1440) + 1440) % 1440; }
       function isRecentPast(t) {
         if (t == null) return false;
         var a = minsSince(t);
@@ -920,14 +920,21 @@
         return t != null && (t >= now || isRecentPast(t));
       }
       function isFreqBus(b) {
-        return /^(cstc|wbtc|ac-|s-|e-|eb-|c-|v-|d-|m-|[0-9]{1,3}[a-z]?\b)/i.test((b && b.bus_name) || '') ||
-          /(city|wbtc|cstc|mini\s*bus)/i.test(((b && b.bus_type) || '') + ' ' + ((b && b.operator) || ''));
+        var nm = (b && b.bus_name) || '';
+        var meta = ((b && b.bus_type) || '') + ' ' + ((b && b.operator) || '');
+        var routeTxt = ((b && b.origin) || '') + ' ' + ((b && b.destination) || '') + ' ' + nm;
+        if (/\b(digha|purulia|asansol|siliguri|durgapur|bankura|haldia|malda|bakkhali|gangasagar|krishnanagar|tarapith|mayapur|bolpur|suri|rampurhat|midnapore|medinipur|kharagpur|bardhaman|burdwan|jhargram|balurghat|cooch\s*behar|alipurduar|jalpaiguri|kalna|katwa|arambagh|arambag|ghatal|tamluk|contai|kanthi|berhampore|baharampur|nabadwip|ranaghat|bongaon|basirhat|taki|hasnabad|kakdwip|namkhana|canning|diamond\s*harbour|raidighi|farakka|mandarmani)\b/i.test(routeTxt)) {
+          return false;
+        }
+        return /^(cstc\b|wbtc\s+(?:ac|c|d|e|eb|kb|kt|m|mw|mx|s|st|t|v|vs)\b|ac-|s-|e-|eb-|c-|v-|d-|m-|kb-|st-|kt-|[0-9]{1,3}[a-z]?(?:\/[0-9]+)?\b)/i.test(nm) ||
+          /(city|mini\s*bus)/i.test(meta);
       }
       var rel = function (t) {
         if (t == null) return Infinity;
         var a = minsSince(t);
         if (a > 0 && a <= GRACE_MIN) return -a;
-        return (t < now ? t + 1440 : t) - now;
+        var tm = t % 1440;
+        return (tm < now ? tm + 1440 : tm) - now;
       };
       var serialMode = !routeMode && !window.__bjTimeQuery;
       if (!window.__bjTimeQuery) {

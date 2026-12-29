@@ -31,7 +31,7 @@ def stop_id(name):
     return sn_index[name]
 
 def t2m(t):
-    """'7:50 PM' -> minutes past midnight (0 = missing)."""
+    """'7:50 PM' -> minutes past midnight (0 = missing, 1440 = 12:00 AM midnight)."""
     import re as _re
     if not t:
         return 0
@@ -43,7 +43,8 @@ def t2m(t):
         h += 12
     if ap == "AM" and h == 12:
         h = 0
-    return (h % 24) * 60 + mi
+    total = (h % 24) * 60 + mi
+    return 1440 if total == 0 else total
 
 search_fields = ("id", "bus_name", "reg_no", "operator", "bus_type", "origin", "destination", "departure_time", "arrival_time", "is_estimated_arrival", "fare")
 search_buses = []
