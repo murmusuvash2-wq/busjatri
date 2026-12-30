@@ -3167,36 +3167,54 @@ var __bjEstStopCache = {};
 var __bjEstCacheHasPts = false;
 function bjEstimatedStop(b, stopIndex, dir) {
 if (!b || !Array.isArray(b.stoppages) || stopIndex < 0 || stopIndex >= b.stoppages.length) return null;
-if (dir !== 'up') return null;
+dir = dir || 'up';
+var sts = b.stoppages;
+if (dir === 'down') {
+var dnFirst = -1, dnLast = -1, dnCnt = 0;
+for (var di = 0; di < sts.length; di++) {
+if (bjFromStop(sts[di], 'down') != null) {
+if (dnFirst < 0) dnFirst = di;
+dnLast = di;
+dnCnt++;
+}
+}
+if (dnCnt < 2 || stopIndex <= dnFirst || stopIndex >= dnLast) return null;
+}
 var hasPts = !!(typeof window !== 'undefined' && window.__bjStopPoints);
 if (hasPts && !__bjEstCacheHasPts) { __bjEstStopCache = {}; __bjEstCacheHasPts = true; }
 if (typeof window !== 'undefined' && typeof window.bjBuildEstArray === 'function') {
 var ck = (b.id || b.bus_name || '') + '|' + dir;
 if (!__bjEstStopCache[ck]) {
 __bjEstStopCache[ck] = window.bjBuildEstArray(
-b.stoppages,
+sts,
 hasPts ? window.__bjStopPoints : null,
-'up_time',
-b.departure_time,
-b.arrival_time
+dir === 'down' ? 'down_time' : 'up_time',
+dir === 'up' ? b.departure_time : null,
+dir === 'up' ? b.arrival_time : null
 );
 }
 var estStr = __bjEstStopCache[ck][stopIndex];
 return estStr ? parseTime(estStr) : null;
 }
-var sts = b.stoppages, prev = null, next = null;
+var prev = null, next = null;
 for (var i = stopIndex - 1; i >= 0; i--) {
-var tp = bjFromStop(sts[i], 'up') || (i === 0 ? parseTime(b.departure_time) : null);
+var tp = bjFromStop(sts[i], dir);
+if (tp == null && dir === 'up' && i === 0) tp = parseTime(b.departure_time);
 if (tp != null) { prev = { i: i, t: tp }; break; }
 }
 for (var j = stopIndex + 1; j < sts.length; j++) {
-var tn = bjFromStop(sts[j], 'up') || (j === sts.length - 1 ? parseTime(b.arrival_time) : null);
+var tn = bjFromStop(sts[j], dir);
+if (tn == null && dir === 'up' && j === sts.length - 1) tn = parseTime(b.arrival_time);
 if (tn != null) { next = { i: j, t: tn }; break; }
 }
 if (!prev || !next) return null;
-var span = (next.t - prev.t + 1440) % 1440;
-if (span <= 0 || span > 480) return null;
-return Math.round(prev.t + span * ((stopIndex - prev.i) / (next.i - prev.i))) % 1440;
+var spanFwd = (next.t - prev.t + 1440) % 1440;
+var spanRev = (prev.t - next.t + 1440) % 1440;
+if (dir === 'down' && spanRev > 0 && spanRev <= 780 && (spanFwd === 0 || spanRev < spanFwd)) {
+return Math.round(prev.t - spanRev * ((stopIndex - prev.i) / (next.i - prev.i)) + 1440) % 1440;
+}
+if (spanFwd <= 0 || spanFwd > 780) return null;
+return Math.round(prev.t + spanFwd * ((stopIndex - prev.i) / (next.i - prev.i))) % 1440;
 }
 function bjStopTime(b, stopIndex, dir) {
 var s = b && b.stoppages ? b.stoppages[stopIndex] : null;
@@ -4186,13 +4204,13 @@ return sts.length ? bjFromStop(sts[sts.length - 1], 'up') : parseTime(b.arrival_
 function bjStopTimeRes(b, posIdx, dir) {
 var exact = bjStopMin(b, posIdx, dir);
 if (exact != null) return { min: exact, approx: false };
-if (dir === 'up' && typeof window !== 'undefined' && typeof window.bjEstimatedStop === 'function') {
+if (typeof window !== 'undefined' && typeof window.bjEstimatedStop === 'function') {
 var sts = b.stoppages || [];
 if (sts.length) {
 var est = null;
-if (posIdx === 0) est = window.bjEstimatedStop(b, 0, 'up');
-else if (posIdx >= 1 && posIdx <= sts.length) est = window.bjEstimatedStop(b, posIdx - 1, 'up');
-else est = parseTime(b.arrival_time) || window.bjEstimatedStop(b, sts.length - 1, 'up');
+if (posIdx === 0) est = window.bjEstimatedStop(b, 0, dir);
+else if (posIdx >= 1 && posIdx <= sts.length) est = window.bjEstimatedStop(b, posIdx - 1, dir);
+else est = (dir === 'up' ? parseTime(b.arrival_time) : null) || window.bjEstimatedStop(b, sts.length - 1, dir);
 if (est != null) return { min: est, approx: true };
 }
 }
@@ -4842,6 +4860,11 @@ else if (isO) tU = window.bjEstimatedStop(b, 0, 'up');
 if (tU != null) uApprox = true;
 }
 var tD = mS ? bjFromStop(mS, 'down') : null;
+var dApprox = false;
+if (tD == null && mIdx >= 0 && typeof window !== 'undefined' && typeof window.bjEstimatedStop === 'function' && sts.length) {
+tD = window.bjEstimatedStop(b, mIdx, 'down');
+if (tD != null) dApprox = true;
+}
 var isTermOnly = !!(isD && !isO && tD == null && (!mS || mIdx === sts.length - 1));
 if (tU == null && isTermOnly) {
 var arrT = parseTime(b.arrival_time);
@@ -4849,7 +4872,7 @@ if (arrT != null) tU = arrT;
 }
 var sLbl = (mS && mS.name) ? mS.name : canonName(stop);
 if (tU != null) rawStopRows.push({ b: b, fwd: true, depMin: tU, approx: uApprox, arriving: isTermOnly, atStop: sLbl });
-if (tD != null) rawStopRows.push({ b: b, fwd: false, depMin: tD, approx: false, atStop: sLbl });
+if (tD != null) rawStopRows.push({ b: b, fwd: false, depMin: tD, approx: dApprox, atStop: sLbl });
 if (tU == null && tD == null) rawStopRows.push({ b: b, fwd: true, depMin: null, approx: false, untimed: true, atStop: sLbl });
 });
 rows = dedupRows(rawStopRows, false);
@@ -5106,36 +5129,26 @@ return r.fwd ? (fi === 0) : (fi >= stsLen && stsLen > 0 || (r.b && placeMatches(
 var fromCity = routeMode ? canonName(from) : '';
 function buildCards(subset, opts) {
 var out = [];
-if (routeMode) {
-var oToday = [], pToday = [], oUn = [], pUn = [], oTmr = [], pTmr = [];
+if (routeMode && !(opts && opts.full)) {
+var rToday = [], rUn = [], rTmr = [];
 subset.forEach(function (r) {
-var isS = rowStart(r);
-if (isTodayDep(r.depMin)) (isS ? oToday : pToday).push(r);
-else if (r.depMin == null) (isS ? oUn : pUn).push(r);
-else (isS ? oTmr : pTmr).push(r);
+if (isTodayDep(r.depMin)) rToday.push(r);
+else if (r.depMin == null) rUn.push(r);
+else rTmr.push(r);
 });
-if (oToday.length) {
-out.push('<div class="rc-glabel"><span class="label-en">Starting from ' + esc(fromCity) + ' · Today (' + oToday.length + ')</span><span class="label-bn">' + esc(pn(fromCity)) + ' থেকে ছাড়ে · আজ (' + bnD(oToday.length) + ')</span></div>');
-oToday.forEach(function (r, i) { out.push(rowCard(r, i)); });
+if (rToday.length) {
+out.push('<div class="rc-glabel"><span class="label-en">Today · from ' + fmtTime(windowStart) + ' (' + rToday.length + ')</span><span class="label-bn">আজ · ' + fmtTime(windowStart) + ' থেকে (' + bnD(rToday.length) + ')</span></div>');
+rToday.forEach(function (r, i) { out.push(rowCard(r, i)); });
 }
-if (pToday.length) {
-out.push('<div class="rc-glabel"><span class="label-en">Passing through ' + esc(fromCity) + ' · Today (' + pToday.length + ')</span><span class="label-bn">' + esc(pn(fromCity)) + ' হয়ে যায় · আজ (' + bnD(pToday.length) + ')</span></div>');
-pToday.forEach(function (r, i) { out.push(rowCard(r, i)); });
-}
-var unAll = oUn.concat(pUn);
 var freqUn = [], noTimeUn = [];
-unAll.forEach(function (r) { (isFreqBus(r.b) ? freqUn : noTimeUn).push(r); });
+rUn.forEach(function (r) { (isFreqBus(r.b) ? freqUn : noTimeUn).push(r); });
 if (freqUn.length) {
 out.push('<div class="rc-glabel"><span class="label-en">Frequent city services (' + freqUn.length + ')</span><span class="label-bn">নিয়মিত সিটি বাস (' + bnD(freqUn.length) + ')</span></div>');
 freqUn.forEach(function (r, i) { out.push(rowCard(r, i)); });
 }
-if (oTmr.length) {
-out.push('<div class="rc-glabel"><span class="label-en">Starting from ' + esc(fromCity) + ' · Tomorrow (' + oTmr.length + ')</span><span class="label-bn">' + esc(pn(fromCity)) + ' থেকে · আগামীকাল (' + bnD(oTmr.length) + ')</span></div>');
-oTmr.forEach(function (r, i) { out.push(rowCard(r, i)); });
-}
-if (pTmr.length) {
-out.push('<div class="rc-glabel"><span class="label-en">Passing through ' + esc(fromCity) + ' · Tomorrow (' + pTmr.length + ')</span><span class="label-bn">' + esc(pn(fromCity)) + ' হয়ে · আগামীকাল (' + bnD(pTmr.length) + ')</span></div>');
-pTmr.forEach(function (r, i) { out.push(rowCard(r, i)); });
+if (rTmr.length) {
+out.push('<div class="rc-glabel"><span class="label-en">Earlier today / Tomorrow (' + rTmr.length + ')</span><span class="label-bn">আজ আগেই ছেড়েছে / আগামীকাল (' + bnD(rTmr.length) + ')</span></div>');
+rTmr.forEach(function (r, i) { out.push(rowCard(r, i)); });
 }
 if (noTimeUn.length) {
 out.push('<div class="rc-glabel"><span class="label-en">Time not listed (' + noTimeUn.length + ')</span><span class="label-bn">সময় অজানা (' + bnD(noTimeUn.length) + ')</span></div>');
@@ -5226,9 +5239,12 @@ var hasM = rows.some(function (r) { return r.depMin != null && r.depMin < 720; }
 var hasE = rows.some(function (r) { return r.depMin != null && r.depMin >= 720; });
 var hasTdy = rows.some(function (r) { return !r.arriving && isTodayDep(r.depMin); });
 var hasPast = rows.some(function (r) { return !r.arriving && r.depMin != null && !isTodayDep(r.depMin); });
+var hasDirect = routeMode && rows.some(function (r) { return rowStart(r); });
+var hasPass = routeMode && rows.some(function (r) { return !rowStart(r); });
 var fOpts = [['all', 'All (' + rows.length + ')', 'সব (' + bnD(rows.length) + ')']];
-if (!routeMode && hasTdy && hasPast) fOpts.push(['full', 'Full day (AM–PM)', 'সারাদিন (সকাল–রাত)']);
-if (!routeMode && hasTdy && hasPast) fOpts.push(['today', 'Today only', 'শুধু আজ']);
+if (hasTdy && hasPast) fOpts.push(['full', 'Full day (AM–PM)', 'সারাদিন (সকাল–রাত)']);
+if (hasDirect && hasPass) fOpts.push(['direct', 'Direct start', 'এখান থেকে ছাড়ে']);
+if (hasTdy && hasPast) fOpts.push(['today', 'Today only', 'শুধু আজ']);
 if (hasG) fOpts.push(['govt', 'Govt', 'সরকারি']);
 if (hasA) fOpts.push(['ac', 'AC', 'এসি']);
 if (hasM && hasE) { fOpts.push(['morn', 'Morning', 'সকাল']); fOpts.push(['eve', 'Evening', 'বিকাল / রাত']); }
@@ -6136,6 +6152,7 @@ var hubCache = {};
 window.__BJ_SEARCH_CACHE = window.__BJ_SEARCH_CACHE || {};
 window.__BJ_SEARCH_CACHE_TS = window.__BJ_SEARCH_CACHE_TS || {};
 window.__BJ_SEARCH_CARDS = window.__BJ_SEARCH_CARDS || {};
+window.__BJ_SEARCH_FNS = window.__BJ_SEARCH_FNS || {};
 window.__BJ_SEARCH_SCROLL = window.__BJ_SEARCH_SCROLL || {};
 renderSearch = async function (el) {
 var curHash = location.hash;
@@ -6146,6 +6163,11 @@ var cMeta = window.__BJ_SEARCH_CARDS[curHash];
 if (cMeta) {
 window.__bjCards = cMeta.cards || null;
 window.__bjShown = cMeta.shown || 0;
+}
+var fMeta = window.__BJ_SEARCH_FNS[curHash];
+if (fMeta) {
+window.bjSearchFilter = fMeta.filter;
+window.bjSeeMore = fMeta.more;
 }
 if (typeof window.bjBindSuggestForms === 'function') window.bjBindSuggestForms(el);
 var savedY = window.__BJ_SEARCH_SCROLL[curHash] || 0;
@@ -6161,6 +6183,7 @@ try { mount(el); } catch (e) {  }
 window.__BJ_SEARCH_CACHE[curHash] = el.innerHTML;
 window.__BJ_SEARCH_CACHE_TS[curHash] = Date.now();
 window.__BJ_SEARCH_CARDS[curHash] = { cards: window.__bjCards || null, shown: window.__bjShown || 0 };
+window.__BJ_SEARCH_FNS[curHash] = { filter: window.bjSearchFilter, more: window.bjSeeMore };
 };
 document.addEventListener('click', function (e) {
 var card = e.target && e.target.closest && e.target.closest('.result-item, .bus-row, .rc, .bus-card');

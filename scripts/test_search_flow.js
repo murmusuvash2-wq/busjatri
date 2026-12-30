@@ -384,19 +384,23 @@ async function runTests() {
     console.error(`[FAIL] Est. interpolation mismatch -> up1=${upEst[1]}, dn1=${dnEst[1]}, dn12=${dnEst[12]}, kam4=${kamakhyaDn[4]}, bar0=${barnaliDn[0]}, gob3=${gobindaUp[3]}, ac39=${ac39Up[8]}/${ac39Up[14]}, ac5=${ac5Up[24]}`);
     failed++;
   }
-  // Ensure return-origin buses (e.g. Chirkunda/Manihara/Raghunathpur -> Bankura return trips) rank inside Starting from Bankura
+  // Ensure return-origin buses (e.g. Chirkunda/Manihara/Raghunathpur -> Bankura return trips) rank inside Today serial window & Direct filter works
   location.hash = '#/search?from=Bankura&to=Paarashya';
   window.__bjCards = null;
   await renderSearch(benchEl);
-  const bpCards = (window.__bjCards || []).map(c => c.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
-  const firstStartHeaderIdx = bpCards.findIndex(t => /Starting from Bankura/i.test(t));
-  const passHeaderIdx = bpCards.findIndex(t => /Passing through Bankura/i.test(t));
+  const bpHtml = (window.__bjCards || []).join('\n');
+  const bpCards = (window.__bjCards || []).filter(c => c.includes('result-item') || c.includes('rc-glabel')).map(c => c.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
   const sulochonaRetIdx = bpCards.findIndex(t => /SULOCHONA.*RETURN.*Bankura/i.test(t));
-  if (firstStartHeaderIdx >= 0 && sulochonaRetIdx > 0 && (passHeaderIdx === -1 || sulochonaRetIdx < passHeaderIdx)) {
-    console.log(`[PASS] Return-origin ordering: Bankura return buses appear under Starting from Bankura (#${sulochonaRetIdx + 1} before Passing through #${passHeaderIdx + 1})`);
+  const tmrHdrIdx = bpCards.findIndex(t => /Earlier today \/ Tomorrow/i.test(t));
+  // Test Direct start filter
+  if (typeof window.bjSearchFilter === 'function') window.bjSearchFilter('direct');
+  const dirCards = (window.__bjCards || []).filter(c => c.includes('result-item')).map(c => c.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+  const dirHasRet = dirCards.some(t => /SULOCHONA.*RETURN/i.test(t));
+  if (sulochonaRetIdx >= 0 && (tmrHdrIdx === -1 || sulochonaRetIdx > 0) && dirCards.length > 0 && dirHasRet) {
+    console.log(`[PASS] Unified live serial + Direct start filter: SULOCHONA RETURN at #${sulochonaRetIdx + 1}, Direct filter=${dirCards.length} cards`);
     passed++;
   } else {
-    console.error(`[FAIL] Return-origin ordering -> startIdx=${firstStartHeaderIdx}, retIdx=${sulochonaRetIdx}, passIdx=${passHeaderIdx}`);
+    console.error(`[FAIL] Unified live serial / Direct start -> retIdx=${sulochonaRetIdx}, tmrHdrIdx=${tmrHdrIdx}, dir=${dirCards.length}, dirHasRet=${dirHasRet}`);
     failed++;
   }
   for (const pt of ruralPts) {

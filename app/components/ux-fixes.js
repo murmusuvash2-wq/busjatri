@@ -189,37 +189,55 @@
   var __bjEstCacheHasPts = false;
   function bjEstimatedStop(b, stopIndex, dir) {
     if (!b || !Array.isArray(b.stoppages) || stopIndex < 0 || stopIndex >= b.stoppages.length) return null;
-    if (dir !== 'up') return null;
+    dir = dir || 'up';
+    var sts = b.stoppages;
+    if (dir === 'down') {
+      var dnFirst = -1, dnLast = -1, dnCnt = 0;
+      for (var di = 0; di < sts.length; di++) {
+        if (bjFromStop(sts[di], 'down') != null) {
+          if (dnFirst < 0) dnFirst = di;
+          dnLast = di;
+          dnCnt++;
+        }
+      }
+      if (dnCnt < 2 || stopIndex <= dnFirst || stopIndex >= dnLast) return null;
+    }
     var hasPts = !!(typeof window !== 'undefined' && window.__bjStopPoints);
     if (hasPts && !__bjEstCacheHasPts) { __bjEstStopCache = {}; __bjEstCacheHasPts = true; }
     if (typeof window !== 'undefined' && typeof window.bjBuildEstArray === 'function') {
       var ck = (b.id || b.bus_name || '') + '|' + dir;
       if (!__bjEstStopCache[ck]) {
         __bjEstStopCache[ck] = window.bjBuildEstArray(
-          b.stoppages,
+          sts,
           hasPts ? window.__bjStopPoints : null,
-          'up_time',
-          b.departure_time,
-          b.arrival_time
+          dir === 'down' ? 'down_time' : 'up_time',
+          dir === 'up' ? b.departure_time : null,
+          dir === 'up' ? b.arrival_time : null
         );
       }
       var estStr = __bjEstStopCache[ck][stopIndex];
       return estStr ? parseTime(estStr) : null;
     }
-    // Fallback before bus-page.js: neighbor-anchored interpolation
-    var sts = b.stoppages, prev = null, next = null;
+    // Fallback before bus-page.js: neighbor-anchored interpolation for both directions
+    var prev = null, next = null;
     for (var i = stopIndex - 1; i >= 0; i--) {
-      var tp = bjFromStop(sts[i], 'up') || (i === 0 ? parseTime(b.departure_time) : null);
+      var tp = bjFromStop(sts[i], dir);
+      if (tp == null && dir === 'up' && i === 0) tp = parseTime(b.departure_time);
       if (tp != null) { prev = { i: i, t: tp }; break; }
     }
     for (var j = stopIndex + 1; j < sts.length; j++) {
-      var tn = bjFromStop(sts[j], 'up') || (j === sts.length - 1 ? parseTime(b.arrival_time) : null);
+      var tn = bjFromStop(sts[j], dir);
+      if (tn == null && dir === 'up' && j === sts.length - 1) tn = parseTime(b.arrival_time);
       if (tn != null) { next = { i: j, t: tn }; break; }
     }
     if (!prev || !next) return null;
-    var span = (next.t - prev.t + 1440) % 1440;
-    if (span <= 0 || span > 480) return null;
-    return Math.round(prev.t + span * ((stopIndex - prev.i) / (next.i - prev.i))) % 1440;
+    var spanFwd = (next.t - prev.t + 1440) % 1440;
+    var spanRev = (prev.t - next.t + 1440) % 1440;
+    if (dir === 'down' && spanRev > 0 && spanRev <= 780 && (spanFwd === 0 || spanRev < spanFwd)) {
+      return Math.round(prev.t - spanRev * ((stopIndex - prev.i) / (next.i - prev.i)) + 1440) % 1440;
+    }
+    if (spanFwd <= 0 || spanFwd > 780) return null;
+    return Math.round(prev.t + spanFwd * ((stopIndex - prev.i) / (next.i - prev.i))) % 1440;
   }
 
   function bjStopTime(b, stopIndex, dir) {

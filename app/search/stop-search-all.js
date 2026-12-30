@@ -160,13 +160,13 @@
   function bjStopTimeRes(b, posIdx, dir) {
     var exact = bjStopMin(b, posIdx, dir);
     if (exact != null) return { min: exact, approx: false };
-    if (dir === 'up' && typeof window !== 'undefined' && typeof window.bjEstimatedStop === 'function') {
+    if (typeof window !== 'undefined' && typeof window.bjEstimatedStop === 'function') {
       var sts = b.stoppages || [];
       if (sts.length) {
         var est = null;
-        if (posIdx === 0) est = window.bjEstimatedStop(b, 0, 'up');
-        else if (posIdx >= 1 && posIdx <= sts.length) est = window.bjEstimatedStop(b, posIdx - 1, 'up');
-        else est = parseTime(b.arrival_time) || window.bjEstimatedStop(b, sts.length - 1, 'up');
+        if (posIdx === 0) est = window.bjEstimatedStop(b, 0, dir);
+        else if (posIdx >= 1 && posIdx <= sts.length) est = window.bjEstimatedStop(b, posIdx - 1, dir);
+        else est = (dir === 'up' ? parseTime(b.arrival_time) : null) || window.bjEstimatedStop(b, sts.length - 1, dir);
         if (est != null) return { min: est, approx: true };
       }
     }
@@ -836,6 +836,11 @@
             if (tU != null) uApprox = true;
           }
           var tD = mS ? bjFromStop(mS, 'down') : null;
+          var dApprox = false;
+          if (tD == null && mIdx >= 0 && typeof window !== 'undefined' && typeof window.bjEstimatedStop === 'function' && sts.length) {
+            tD = window.bjEstimatedStop(b, mIdx, 'down');
+            if (tD != null) dApprox = true;
+          }
           var isTermOnly = !!(isD && !isO && tD == null && (!mS || mIdx === sts.length - 1));
           if (tU == null && isTermOnly) {
             var arrT = parseTime(b.arrival_time);
@@ -843,7 +848,7 @@
           }
           var sLbl = (mS && mS.name) ? mS.name : canonName(stop);
           if (tU != null) rawStopRows.push({ b: b, fwd: true, depMin: tU, approx: uApprox, arriving: isTermOnly, atStop: sLbl });
-          if (tD != null) rawStopRows.push({ b: b, fwd: false, depMin: tD, approx: false, atStop: sLbl });
+          if (tD != null) rawStopRows.push({ b: b, fwd: false, depMin: tD, approx: dApprox, atStop: sLbl });
           if (tU == null && tD == null) rawStopRows.push({ b: b, fwd: true, depMin: null, approx: false, untimed: true, atStop: sLbl });
         });
         rows = dedupRows(rawStopRows, false);
@@ -1104,36 +1109,26 @@
       var fromCity = routeMode ? canonName(from) : '';
       function buildCards(subset, opts) {
         var out = [];
-        if (routeMode) {
-          var oToday = [], pToday = [], oUn = [], pUn = [], oTmr = [], pTmr = [];
+        if (routeMode && !(opts && opts.full)) {
+          var rToday = [], rUn = [], rTmr = [];
           subset.forEach(function (r) {
-            var isS = rowStart(r);
-            if (isTodayDep(r.depMin)) (isS ? oToday : pToday).push(r);
-            else if (r.depMin == null) (isS ? oUn : pUn).push(r);
-            else (isS ? oTmr : pTmr).push(r);
+            if (isTodayDep(r.depMin)) rToday.push(r);
+            else if (r.depMin == null) rUn.push(r);
+            else rTmr.push(r);
           });
-          if (oToday.length) {
-            out.push('<div class="rc-glabel"><span class="label-en">Starting from ' + esc(fromCity) + ' · Today (' + oToday.length + ')</span><span class="label-bn">' + esc(pn(fromCity)) + ' থেকে ছাড়ে · আজ (' + bnD(oToday.length) + ')</span></div>');
-            oToday.forEach(function (r, i) { out.push(rowCard(r, i)); });
+          if (rToday.length) {
+            out.push('<div class="rc-glabel"><span class="label-en">Today · from ' + fmtTime(windowStart) + ' (' + rToday.length + ')</span><span class="label-bn">আজ · ' + fmtTime(windowStart) + ' থেকে (' + bnD(rToday.length) + ')</span></div>');
+            rToday.forEach(function (r, i) { out.push(rowCard(r, i)); });
           }
-          if (pToday.length) {
-            out.push('<div class="rc-glabel"><span class="label-en">Passing through ' + esc(fromCity) + ' · Today (' + pToday.length + ')</span><span class="label-bn">' + esc(pn(fromCity)) + ' হয়ে যায় · আজ (' + bnD(pToday.length) + ')</span></div>');
-            pToday.forEach(function (r, i) { out.push(rowCard(r, i)); });
-          }
-          var unAll = oUn.concat(pUn);
           var freqUn = [], noTimeUn = [];
-          unAll.forEach(function (r) { (isFreqBus(r.b) ? freqUn : noTimeUn).push(r); });
+          rUn.forEach(function (r) { (isFreqBus(r.b) ? freqUn : noTimeUn).push(r); });
           if (freqUn.length) {
             out.push('<div class="rc-glabel"><span class="label-en">Frequent city services (' + freqUn.length + ')</span><span class="label-bn">নিয়মিত সিটি বাস (' + bnD(freqUn.length) + ')</span></div>');
             freqUn.forEach(function (r, i) { out.push(rowCard(r, i)); });
           }
-          if (oTmr.length) {
-            out.push('<div class="rc-glabel"><span class="label-en">Starting from ' + esc(fromCity) + ' · Tomorrow (' + oTmr.length + ')</span><span class="label-bn">' + esc(pn(fromCity)) + ' থেকে · আগামীকাল (' + bnD(oTmr.length) + ')</span></div>');
-            oTmr.forEach(function (r, i) { out.push(rowCard(r, i)); });
-          }
-          if (pTmr.length) {
-            out.push('<div class="rc-glabel"><span class="label-en">Passing through ' + esc(fromCity) + ' · Tomorrow (' + pTmr.length + ')</span><span class="label-bn">' + esc(pn(fromCity)) + ' হয়ে · আগামীকাল (' + bnD(pTmr.length) + ')</span></div>');
-            pTmr.forEach(function (r, i) { out.push(rowCard(r, i)); });
+          if (rTmr.length) {
+            out.push('<div class="rc-glabel"><span class="label-en">Earlier today / Tomorrow (' + rTmr.length + ')</span><span class="label-bn">আজ আগেই ছেড়েছে / আগামীকাল (' + bnD(rTmr.length) + ')</span></div>');
+            rTmr.forEach(function (r, i) { out.push(rowCard(r, i)); });
           }
           if (noTimeUn.length) {
             out.push('<div class="rc-glabel"><span class="label-en">Time not listed (' + noTimeUn.length + ')</span><span class="label-bn">সময় অজানা (' + bnD(noTimeUn.length) + ')</span></div>');
@@ -1225,9 +1220,12 @@
         var hasE = rows.some(function (r) { return r.depMin != null && r.depMin >= 720; });
         var hasTdy = rows.some(function (r) { return !r.arriving && isTodayDep(r.depMin); });
         var hasPast = rows.some(function (r) { return !r.arriving && r.depMin != null && !isTodayDep(r.depMin); });
+        var hasDirect = routeMode && rows.some(function (r) { return rowStart(r); });
+        var hasPass = routeMode && rows.some(function (r) { return !rowStart(r); });
         var fOpts = [['all', 'All (' + rows.length + ')', 'সব (' + bnD(rows.length) + ')']];
-        if (!routeMode && hasTdy && hasPast) fOpts.push(['full', 'Full day (AM–PM)', 'সারাদিন (সকাল–রাত)']);
-        if (!routeMode && hasTdy && hasPast) fOpts.push(['today', 'Today only', 'শুধু আজ']);
+        if (hasTdy && hasPast) fOpts.push(['full', 'Full day (AM–PM)', 'সারাদিন (সকাল–রাত)']);
+        if (hasDirect && hasPass) fOpts.push(['direct', 'Direct start', 'এখান থেকে ছাড়ে']);
+        if (hasTdy && hasPast) fOpts.push(['today', 'Today only', 'শুধু আজ']);
         if (hasG) fOpts.push(['govt', 'Govt', 'সরকারি']);
         if (hasA) fOpts.push(['ac', 'AC', 'এসি']);
         if (hasM && hasE) { fOpts.push(['morn', 'Morning', 'সকাল']); fOpts.push(['eve', 'Evening', 'বিকাল / রাত']); }

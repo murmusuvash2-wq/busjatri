@@ -24,6 +24,7 @@
   window.__BJ_SEARCH_CACHE = window.__BJ_SEARCH_CACHE || {};
   window.__BJ_SEARCH_CACHE_TS = window.__BJ_SEARCH_CACHE_TS || {};
   window.__BJ_SEARCH_CARDS = window.__BJ_SEARCH_CARDS || {};
+  window.__BJ_SEARCH_FNS = window.__BJ_SEARCH_FNS || {};
   window.__BJ_SEARCH_SCROLL = window.__BJ_SEARCH_SCROLL || {};
 
   renderSearch = async function (el) {
@@ -35,6 +36,11 @@
       if (cMeta) {
         window.__bjCards = cMeta.cards || null;
         window.__bjShown = cMeta.shown || 0;
+      }
+      var fMeta = window.__BJ_SEARCH_FNS[curHash];
+      if (fMeta) {
+        window.bjSearchFilter = fMeta.filter;
+        window.bjSeeMore = fMeta.more;
       }
       if (typeof window.bjBindSuggestForms === 'function') window.bjBindSuggestForms(el);
       var savedY = window.__BJ_SEARCH_SCROLL[curHash] || 0;
@@ -51,6 +57,7 @@
     window.__BJ_SEARCH_CACHE[curHash] = el.innerHTML;
     window.__BJ_SEARCH_CACHE_TS[curHash] = Date.now();
     window.__BJ_SEARCH_CARDS[curHash] = { cards: window.__bjCards || null, shown: window.__bjShown || 0 };
+    window.__BJ_SEARCH_FNS[curHash] = { filter: window.bjSearchFilter, more: window.bjSeeMore };
   };
 
   /* Save scroll position when clicking into a bus detail from search */
