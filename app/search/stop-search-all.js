@@ -1076,13 +1076,14 @@
           var isRecent = agoMin != null && agoMin > 0 && agoMin <= GRACE_MIN;
           var isNear = r.depMin != null && !isRecent && rel(r.depMin) <= 180;
           var isRet = !r.fwd;
-          var revBadge = isRet ? '<span class="rc-ret"><span class="label-en">RETURN</span><span class="label-bn">ফেরার বাস</span></span>' : '';
           var ro = isRet ? b.destination : b.origin;
           var rd = isRet ? b.origin : b.destination;
           var govt = isGovtRow(b);
           var cTag = govt
             ? '<span class="bj-ctag bj-ctag-govt"><span class="label-en">Govt</span><span class="label-bn">সরকারি</span></span>'
             : '<span class="bj-ctag bj-ctag-pvt"><span class="label-en">Pvt</span><span class="label-bn">বেসরকারি</span></span>';
+          var retTag = isRet ? '<span class="bj-ctag bj-ctag-ret"><span class="label-en">&#8617; RETURN</span><span class="label-bn">&#8617; ফেরত</span></span>' : '';
+          var cornerTags = retTag ? '<span class="bj-ctags">' + cTag + retTag + '</span>' : cTag;
           var stopTag = (r.atStop && r.depMin != null && (!routeMode || !rowStart(r))) ? (' <span class="bj-tstop">@ ' + esc(pn(dispName(r.atStop, b.operator))) + '</span>') : '';
           var isFreq = isFreqBus(b);
           var startHint = (!isFreq && b && b.departure_time && !placeMatches(b.origin, r.atStop || stop || '')) ? (' · <span class="label-en">Starts ' + esc(b.departure_time) + '</span><span class="label-bn">' + esc(b.departure_time) + ' শুরু</span>') : '';
@@ -1095,9 +1096,9 @@
           var tPill = r.depMin != null ? '<span class="time-pill">' + icon('clock') + ' ' + tMain + tSubStatus + '</span>' + stopTag : '<span class="time-pill" style="opacity:' + (isFreq ? '.85' : '.55') + ';font-weight:500">' + icon('clock') + ' ' + noTimeText + '</span>';
           var seatBtn = bookChip(b, ro, rd, r.depMin != null && !isTodayDep(r.depMin));
           return '<div class="result-item rc bj-c ' + (govt ? 'bj-c-govt' : 'bj-c-pvt') + (isNear ? ' near' : '') + '" style="--i:' + (i % RC_BATCH) + '" onclick="location.hash=' + String.fromCharCode(39) + '#/bus/' + encodeURIComponent(b.id) + String.fromCharCode(39) + '">' +
-            cTag +
+            cornerTags +
             '<div class="ri-main">' +
-            '<div class="name">' + esc(b.bus_name) + (revBadge ? ' ' + revBadge : '') + '</div>' +
+            '<div class="name">' + esc(b.bus_name) + '</div>' +
             '<div class="route">' + esc(pn(dispName(ro, b.operator))) + ' <span class="rarr">→</span> ' + esc(pn(dispName(rd, b.operator))) + '</div>' +
             '</div><div class="rc-right">' + tPill + seatBtn + '</div></div>';
       }

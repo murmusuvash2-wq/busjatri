@@ -579,10 +579,17 @@
             var isRec = agoM != null && agoM > 0 && agoM <= GRACE;
             var rm = n.t != null ? relM(n.t) : null;
             var status = n.arriving ? '' : (isRec ? ' · <span style="color:var(--ink-dim)">' + agoM + 'm ago</span>' : (rm != null && rm >= 0 && rm <= 180 ? ' · <b style="color:var(--amber)">' + countdownText(rm) + '</b>' : ''));
-            var badge = isRet ? ' <span style="font-size:10px;font-weight:700;color:var(--maroon);border:1px solid var(--maroon);border-radius:6px;padding:2px 7px;white-space:nowrap"><span class="label-en">RETURN</span><span class="label-bn">ফেরার বাস</span></span>' : '';
+            var btStr = String(((n.b && n.b.bus_type) || '') + ' ' + ((n.b && n.b.operator) || '') + ' ' + ((n.b && n.b.bus_name) || '')).toLowerCase();
+            var isGovt = btStr.indexOf('gov') > -1 || btStr.indexOf('sbstc') > -1 || btStr.indexOf('nbstc') > -1 || btStr.indexOf('wbtc') > -1 || btStr.indexOf('cstc') > -1;
+            var cTag = isGovt
+              ? '<span class="bj-ctag bj-ctag-govt"><span class="label-en">Govt</span><span class="label-bn">সরকারি</span></span>'
+              : '<span class="bj-ctag bj-ctag-pvt"><span class="label-en">Pvt</span><span class="label-bn">বেসরকারি</span></span>';
+            var retTag = isRet ? '<span class="bj-ctag bj-ctag-ret"><span class="label-en">&#8617; RETURN</span><span class="label-bn">&#8617; ফেরত</span></span>' : '';
+            var cornerTags = retTag ? '<span class="bj-ctags">' + cTag + retTag + '</span>' : cTag;
             var tShow = n.t == null ? '<span class="label-en">Time not listed</span><span class="label-bn">সময় জানা নেই</span>' : ((n.arriving ? 'Arrives ' : '') + (n.approx ? '~' : '') + fmtTime(n.t) + (n.approx ? ' (Est.)' : ''));
-            return '<div class="result-item" style="--i:' + i + '" onclick="location.hash=' + String.fromCharCode(39) + '#/bus/' + encodeURIComponent(n.b.id) + String.fromCharCode(39) + '">' +
-              '<div class="ri-main"><div class="name">' + esc(n.b.bus_name) + badge + '</div>' +
+            return '<div class="result-item rc bj-c ' + (isGovt ? 'bj-c-govt' : 'bj-c-pvt') + '" style="--i:' + i + '" onclick="location.hash=' + String.fromCharCode(39) + '#/bus/' + encodeURIComponent(n.b.id) + String.fromCharCode(39) + '">' +
+              cornerTags +
+              '<div class="ri-main"><div class="name">' + esc(n.b.bus_name) + '</div>' +
               '<div class="route">' + esc(pn(tail)) + ' <span class="rarr">→</span> ' + esc(pn(head)) + '</div>' +
               '<div class="meta"><span>' + icon('stops') + ' ' + ((n.b.stoppages || []).length || n.b.total_stoppages || 0) + ' stops</span></div></div>' +
               '<span class="time-pill">' + icon('clock') + ' ' + tShow + status + '</span></div>';

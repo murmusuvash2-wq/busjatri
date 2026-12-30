@@ -3545,10 +3545,17 @@ var agoM = n.t != null ? ((nowM - (n.t % 1440) + 1440) % 1440) : null;
 var isRec = agoM != null && agoM > 0 && agoM <= GRACE;
 var rm = n.t != null ? relM(n.t) : null;
 var status = n.arriving ? '' : (isRec ? ' · <span style="color:var(--ink-dim)">' + agoM + 'm ago</span>' : (rm != null && rm >= 0 && rm <= 180 ? ' · <b style="color:var(--amber)">' + countdownText(rm) + '</b>' : ''));
-var badge = isRet ? ' <span style="font-size:10px;font-weight:700;color:var(--maroon);border:1px solid var(--maroon);border-radius:6px;padding:2px 7px;white-space:nowrap"><span class="label-en">RETURN</span><span class="label-bn">ফেরার বাস</span></span>' : '';
+var btStr = String(((n.b && n.b.bus_type) || '') + ' ' + ((n.b && n.b.operator) || '') + ' ' + ((n.b && n.b.bus_name) || '')).toLowerCase();
+var isGovt = btStr.indexOf('gov') > -1 || btStr.indexOf('sbstc') > -1 || btStr.indexOf('nbstc') > -1 || btStr.indexOf('wbtc') > -1 || btStr.indexOf('cstc') > -1;
+var cTag = isGovt
+? '<span class="bj-ctag bj-ctag-govt"><span class="label-en">Govt</span><span class="label-bn">সরকারি</span></span>'
+: '<span class="bj-ctag bj-ctag-pvt"><span class="label-en">Pvt</span><span class="label-bn">বেসরকারি</span></span>';
+var retTag = isRet ? '<span class="bj-ctag bj-ctag-ret"><span class="label-en">&#8617; RETURN</span><span class="label-bn">&#8617; ফেরত</span></span>' : '';
+var cornerTags = retTag ? '<span class="bj-ctags">' + cTag + retTag + '</span>' : cTag;
 var tShow = n.t == null ? '<span class="label-en">Time not listed</span><span class="label-bn">সময় জানা নেই</span>' : ((n.arriving ? 'Arrives ' : '') + (n.approx ? '~' : '') + fmtTime(n.t) + (n.approx ? ' (Est.)' : ''));
-return '<div class="result-item" style="--i:' + i + '" onclick="location.hash=' + String.fromCharCode(39) + '#/bus/' + encodeURIComponent(n.b.id) + String.fromCharCode(39) + '">' +
-'<div class="ri-main"><div class="name">' + esc(n.b.bus_name) + badge + '</div>' +
+return '<div class="result-item rc bj-c ' + (isGovt ? 'bj-c-govt' : 'bj-c-pvt') + '" style="--i:' + i + '" onclick="location.hash=' + String.fromCharCode(39) + '#/bus/' + encodeURIComponent(n.b.id) + String.fromCharCode(39) + '">' +
+cornerTags +
+'<div class="ri-main"><div class="name">' + esc(n.b.bus_name) + '</div>' +
 '<div class="route">' + esc(pn(tail)) + ' <span class="rarr">→</span> ' + esc(pn(head)) + '</div>' +
 '<div class="meta"><span>' + icon('stops') + ' ' + ((n.b.stoppages || []).length || n.b.total_stoppages || 0) + ' stops</span></div></div>' +
 '<span class="time-pill">' + icon('clock') + ' ' + tShow + status + '</span></div>';
@@ -5096,13 +5103,14 @@ var agoMin = r.depMin != null ? minsSince(r.depMin) : null;
 var isRecent = agoMin != null && agoMin > 0 && agoMin <= GRACE_MIN;
 var isNear = r.depMin != null && !isRecent && rel(r.depMin) <= 180;
 var isRet = !r.fwd;
-var revBadge = isRet ? '<span class="rc-ret"><span class="label-en">RETURN</span><span class="label-bn">ফেরার বাস</span></span>' : '';
 var ro = isRet ? b.destination : b.origin;
 var rd = isRet ? b.origin : b.destination;
 var govt = isGovtRow(b);
 var cTag = govt
 ? '<span class="bj-ctag bj-ctag-govt"><span class="label-en">Govt</span><span class="label-bn">সরকারি</span></span>'
 : '<span class="bj-ctag bj-ctag-pvt"><span class="label-en">Pvt</span><span class="label-bn">বেসরকারি</span></span>';
+var retTag = isRet ? '<span class="bj-ctag bj-ctag-ret"><span class="label-en">&#8617; RETURN</span><span class="label-bn">&#8617; ফেরত</span></span>' : '';
+var cornerTags = retTag ? '<span class="bj-ctags">' + cTag + retTag + '</span>' : cTag;
 var stopTag = (r.atStop && r.depMin != null && (!routeMode || !rowStart(r))) ? (' <span class="bj-tstop">@ ' + esc(pn(dispName(r.atStop, b.operator))) + '</span>') : '';
 var isFreq = isFreqBus(b);
 var startHint = (!isFreq && b && b.departure_time && !placeMatches(b.origin, r.atStop || stop || '')) ? (' · <span class="label-en">Starts ' + esc(b.departure_time) + '</span><span class="label-bn">' + esc(b.departure_time) + ' শুরু</span>') : '';
@@ -5115,9 +5123,9 @@ var tSubStatus = isRecent
 var tPill = r.depMin != null ? '<span class="time-pill">' + icon('clock') + ' ' + tMain + tSubStatus + '</span>' + stopTag : '<span class="time-pill" style="opacity:' + (isFreq ? '.85' : '.55') + ';font-weight:500">' + icon('clock') + ' ' + noTimeText + '</span>';
 var seatBtn = bookChip(b, ro, rd, r.depMin != null && !isTodayDep(r.depMin));
 return '<div class="result-item rc bj-c ' + (govt ? 'bj-c-govt' : 'bj-c-pvt') + (isNear ? ' near' : '') + '" style="--i:' + (i % RC_BATCH) + '" onclick="location.hash=' + String.fromCharCode(39) + '#/bus/' + encodeURIComponent(b.id) + String.fromCharCode(39) + '">' +
-cTag +
+cornerTags +
 '<div class="ri-main">' +
-'<div class="name">' + esc(b.bus_name) + (revBadge ? ' ' + revBadge : '') + '</div>' +
+'<div class="name">' + esc(b.bus_name) + '</div>' +
 '<div class="route">' + esc(pn(dispName(ro, b.operator))) + ' <span class="rarr">→</span> ' + esc(pn(dispName(rd, b.operator))) + '</div>' +
 '</div><div class="rc-right">' + tPill + seatBtn + '</div></div>';
 }

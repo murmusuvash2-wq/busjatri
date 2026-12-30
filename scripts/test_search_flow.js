@@ -390,12 +390,12 @@ async function runTests() {
   await renderSearch(benchEl);
   const bpHtml = (window.__bjCards || []).join('\n');
   const bpCards = (window.__bjCards || []).filter(c => c.includes('result-item') || c.includes('rc-glabel')).map(c => c.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
-  const sulochonaRetIdx = bpCards.findIndex(t => /SULOCHONA.*RETURN.*Bankura/i.test(t));
+  const sulochonaRetIdx = bpCards.findIndex(t => /(?:RETURN.*SULOCHONA|SULOCHONA.*RETURN).*Bankura/i.test(t));
   const tmrHdrIdx = bpCards.findIndex(t => /Earlier today \/ Tomorrow/i.test(t));
   // Test Direct start filter
   if (typeof window.bjSearchFilter === 'function') window.bjSearchFilter('direct');
   const dirCards = (window.__bjCards || []).filter(c => c.includes('result-item')).map(c => c.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
-  const dirHasRet = dirCards.some(t => /SULOCHONA.*RETURN/i.test(t));
+  const dirHasRet = dirCards.some(t => /(?:RETURN.*SULOCHONA|SULOCHONA.*RETURN)/i.test(t));
   if (sulochonaRetIdx >= 0 && (tmrHdrIdx === -1 || sulochonaRetIdx > 0) && dirCards.length > 0 && dirHasRet) {
     console.log(`[PASS] Unified live serial + Direct start filter: SULOCHONA RETURN at #${sulochonaRetIdx + 1}, Direct filter=${dirCards.length} cards`);
     passed++;
