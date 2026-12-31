@@ -1085,10 +1085,14 @@ if (bset) bset.forEach(b => ss.add(b));
 __BJ_STOP_IDX = { count: buses.length, keys: keys, map: nameMap, slugMap: slugMap, buses: buses };
 return __BJ_STOP_IDX;
 }
+const __BJ_CAND_CACHE = new Map();
 function bjFindCandidateBuses(query) {
 const idx = bjBuildStopIdx();
 const q = String(query || '').trim();
 if (!q) return idx.buses;
+const ck = idx.count + '|' + q.toLowerCase();
+const hit = __BJ_CAND_CACHE.get(ck);
+if (hit) return hit;
 const out = new Set();
 for (let i = 0; i < idx.keys.length; i++) {
 const nm = idx.keys[i];
@@ -1097,7 +1101,10 @@ const set = idx.map.get(nm);
 if (set) set.forEach(b => out.add(b));
 }
 }
-return Array.from(out);
+const arr = Array.from(out);
+if (__BJ_CAND_CACHE.size >= 250) __BJ_CAND_CACHE.clear();
+__BJ_CAND_CACHE.set(ck, arr);
+return arr;
 }
 function bjFindBusesBySlug(slugKey) {
 const idx = bjBuildStopIdx();
@@ -3273,7 +3280,7 @@ var emptySug = (!related.length && typeof window.bjBuildSuggestHtml === 'functio
 el.innerHTML =
 '<div class="container" style="padding-top:22px;padding-bottom:40px">' +
 '<div class="back-btn" onclick="location.hash=' + String.fromCharCode(39) + '#/' + String.fromCharCode(39) + '">' + icon('chevronLeft') + ' <span class="label-en">Back</span><span class="label-bn">পিছনে</span></div>' +
-'<h2 class="page-title" style="text-align:center;margin-bottom:2px">' + esc(placeName) + ' <span style="color:var(--ink-dim);font-family:var(--font-mono);font-size:1rem">(' + related.length + ')</span></h2>' +
+'<h2 class="page-title" style="text-align:center;margin-bottom:2px">' + esc(String(placeName || '') === String(placeName || '').toLowerCase() ? String(placeName || '').replace(/\b([a-z])/g, function (_, c) { return c.toUpperCase(); }) : placeName) + ' <span style="color:var(--ink-dim);font-family:var(--font-mono);font-size:1rem">(' + related.length + ')</span></h2>' +
 '<p style="text-align:center;font-size:12px;color:var(--ink-dim);margin:2px 0 0">' + related.length + ' <span class="label-en">buses · </span><span class="label-bn">বাস · </span>' + near2 + ' <span class="label-en">around current time</span><span class="label-bn">বর্তমান সময়ের কাছাকাছি</span></p>' +
 (near2 ? '<p class="near-label">' + icon('clock') + ' <span class="label-en">' + near2 + ' buses around current time</span><span class="label-bn">' + near2 + ' বাস বর্তমান সময়ের কাছাকাছি</span></p>' : '') +
 '<div id="bjPlaceList">' +
@@ -5014,7 +5021,7 @@ if (rv < bestRel) { bestRel = rv; nextUpRow = r; }
 });
 }
 var titleTxt = routeMode ? canonName(from) + ' → ' + canonName(to)
-: (stop ? canonName(stop) : (from || to || (opq ? opq.toUpperCase() : '')));
+: (stop ? canonName(stop) : (from ? canonName(from) : (to ? canonName(to) : (opq ? opq.toUpperCase() : ''))));
 if (titleTxt) document.title = titleTxt + ' Bus Timetable | BusJatri';
 var emptySuggest = (!routeMode && typeof window.bjBuildSuggestHtml === 'function')
 ? window.bjBuildSuggestHtml({ route: titleTxt || '', stop: stop || '' })
@@ -5036,17 +5043,18 @@ var lo = Math.min(fi2, ti2), hi = Math.max(fi2, ti2);
 var sts2 = r.b.stoppages || [];
 for (var vi = 0; vi < sts2.length; vi++) {
 if (vi + 1 > lo && vi + 1 < hi && sts2[vi].name) {
-viaCount[sts2[vi].name] = (viaCount[sts2[vi].name] || 0) + 1;
+var vn = String(sts2[vi].name).replace(/([A-Za-z0-9])\(/g, '$1 (');
+viaCount[vn] = (viaCount[vn] || 0) + 1;
 }
 }
 });
 var viaTop = Object.keys(viaCount).sort(function (a, b) { return viaCount[b] - viaCount[a]; })
-.filter(function (n) { return slug(n) !== slug(from) && slug(n) !== slug(to); }).slice(0, 4);
+.filter(function (n) { return slug(n) !== slug(from) && slug(n) !== slug(to) && !placeMatches(n, from) && !placeMatches(n, to); }).slice(0, 4);
 if (viaTop.length) {
 viaHtml = '<p style="text-align:center;font-size:12px;color:var(--ink-dim);margin:2px 0 0"><span class="label-en">via </span><span class="label-bn">হয়ে </span>' + esc(viaTop.join(' · ')) + '</p>';
 }
 }
-var timeHtml = window.__bjTimeQuery ? '<p style="text-align:center;font-size:12.5px;color:var(--amber);font-weight:600;margin:2px 0 10px">Buses departing around ' + esc(window.__bjTimeQuery) + ' (±90 min)</p>' : '';
+var timeHtml = window.__bjTimeQuery ? '<p style="text-align:center;font-size:12.5px;color:var(--amber-ink);font-weight:600;margin:2px 0 10px">Buses departing around ' + esc(window.__bjTimeQuery) + ' (±90 min)</p>' : '';
 window.bjOpChipClear = function () {
 var h = location.hash.split('?');
 var p = new URLSearchParams(h[1] || '');
@@ -5097,6 +5105,17 @@ function isAcRow(b) {
 var t = String(b.bus_type || '').toUpperCase();
 return t.indexOf('AC') > -1 && t.indexOf('NON') === -1;
 }
+function cardBusName(b) {
+var bn = String(b && b.bus_name || '');
+var op = String(b && b.operator || '').trim();
+var o = String(b && b.origin || '').trim(), d = String(b && b.destination || '').trim();
+if (bn.length <= 26 || !op || !o || !d || /^(private|government|local|bus)$/i.test(op)) return bn;
+if (bn.toLowerCase().indexOf(op.toLowerCase()) !== 0) return bn;
+var escRe = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+var re = new RegExp('\\s+(?:' + escRe(o) + '\\s*(?:-|–|—|\\bto\\b)\\s*' + escRe(d) + '|' + escRe(d) + '\\s*(?:-|–|—|\\bto\\b)\\s*' + escRe(o) + ')(?:\\s*A\\.?C\\.?)?', 'i');
+var stripped = bn.replace(re, '').replace(/\s{2,}/g, ' ').trim();
+return (stripped.length >= op.length && stripped.length < bn.length) ? stripped : bn;
+}
 function rowCard(r, i) {
 var b = r.b;
 var agoMin = r.depMin != null ? minsSince(r.depMin) : null;
@@ -5115,17 +5134,17 @@ var stopTag = (r.atStop && r.depMin != null && (!routeMode || !rowStart(r))) ? (
 var isFreq = isFreqBus(b);
 var startHint = (!isFreq && b && b.departure_time && !placeMatches(b.origin, r.atStop || stop || '')) ? (' · <span class="label-en">Starts ' + esc(b.departure_time) + '</span><span class="label-bn">' + esc(b.departure_time) + ' শুরু</span>') : '';
 var noTimeText = isFreq ? '<span class="label-en">Frequent (~10-15m)</span><span class="label-bn">ঘন ঘন (১০-১৫ মি.)</span>' : '<span class="label-en">Time not listed</span><span class="label-bn">সময় জানা নেই</span>' + startHint;
-var arrPrefix = r.arriving ? '<span style="font-size:10px;font-weight:700;color:var(--ink-dim);margin-right:3px"><span class="label-en">Arrives</span><span class="label-bn">পৌঁছায়</span></span> ' : '';
-var tMain = r.depMin != null ? (arrPrefix + (r.approx ? '~' : '') + fmtTime(r.depMin) + (r.approx ? ' <span class="est-badge" style="font-size:10px;opacity:.85;font-weight:700">(Est.)</span>' : '')) : '';
+var arrPrefix = r.arriving ? '<span style="font-size:11px;font-weight:700;color:var(--ink-dim);margin-right:3px"><span class="label-en">Arrives</span><span class="label-bn">পৌঁছায়</span></span> ' : '';
+var tMain = r.depMin != null ? (arrPrefix + (r.approx ? '~' : '') + fmtTime(r.depMin) + (r.approx ? ' <span class="est-badge" style="font-size:11px;opacity:.85;font-weight:700">(Est.)</span>' : '')) : '';
 var tSubStatus = isRecent
 ? ' · <span style="color:var(--ink-dim);font-weight:600"><span class="label-en">' + agoMin + 'm ago</span><span class="label-bn">' + bnD(agoMin) + ' মি. আগে</span></span>'
-: ((!isTodayDep(r.depMin) && !r.arriving) ? ' · <span class="label-en">tomorrow</span><span class="label-bn">আগামীকাল</span>' : ((isNear && !r.arriving) ? ' · <b style="color:var(--amber)">' + countdownText(rel(r.depMin)) + '</b>' : ''));
+: ((!isTodayDep(r.depMin) && !r.arriving) ? ' · <span class="label-en">tomorrow</span><span class="label-bn">আগামীকাল</span>' : ((isNear && !r.arriving) ? ' · <b style="color:var(--amber-ink)">' + countdownText(rel(r.depMin)) + '</b>' : ''));
 var tPill = r.depMin != null ? '<span class="time-pill">' + icon('clock') + ' ' + tMain + tSubStatus + '</span>' + stopTag : '<span class="time-pill" style="opacity:' + (isFreq ? '.85' : '.55') + ';font-weight:500">' + icon('clock') + ' ' + noTimeText + '</span>';
 var seatBtn = bookChip(b, ro, rd, r.depMin != null && !isTodayDep(r.depMin));
 return '<div class="result-item rc bj-c ' + (govt ? 'bj-c-govt' : 'bj-c-pvt') + (isNear ? ' near' : '') + '" style="--i:' + (i % RC_BATCH) + '" onclick="location.hash=' + String.fromCharCode(39) + '#/bus/' + encodeURIComponent(b.id) + String.fromCharCode(39) + '">' +
 cornerTags +
 '<div class="ri-main">' +
-'<div class="name">' + esc(b.bus_name) + '</div>' +
+'<div class="name">' + esc(cardBusName(b)) + '</div>' +
 '<div class="route">' + esc(pn(dispName(ro, b.operator))) + ' <span class="rarr">→</span> ' + esc(pn(dispName(rd, b.operator))) + '</div>' +
 '</div><div class="rc-right">' + tPill + seatBtn + '</div></div>';
 }
@@ -6188,6 +6207,14 @@ await new Promise(function (r) { setTimeout(r, 0); });
 if (location.hash !== curHash) return;
 }
 try { mount(el); } catch (e) {  }
+var cKeys = Object.keys(window.__BJ_SEARCH_CACHE);
+if (cKeys.length >= 8 && !window.__BJ_SEARCH_CACHE[curHash]) {
+var oldK = cKeys[0];
+delete window.__BJ_SEARCH_CACHE[oldK];
+delete window.__BJ_SEARCH_CACHE_TS[oldK];
+delete window.__BJ_SEARCH_CARDS[oldK];
+delete window.__BJ_SEARCH_FNS[oldK];
+}
 window.__BJ_SEARCH_CACHE[curHash] = el.innerHTML;
 window.__BJ_SEARCH_CACHE_TS[curHash] = Date.now();
 window.__BJ_SEARCH_CARDS[curHash] = { cards: window.__bjCards || null, shown: window.__bjShown || 0 };
@@ -6277,17 +6304,18 @@ var b1 = fromBuses[i];
 var fPos = posIn(b1, from);
 if (fPos < 0 || posIn(b1, to) >= 0) continue;
 if (!b1.stoppages) continue;
+var depFrom1 = stopAt(b1, fPos, 'up');
+if (depFrom1 == null) continue;
 var lastHubPos = b1.stoppages.length + 2;
 for (var hp = fPos + 1; hp <= lastHubPos; hp++) {
 var hub = posName(b1, hp);
 if (!hub) continue;
-if (placeMatches(hub, from) || placeMatches(hub, to)) continue;
-var arrHub1 = stopAt(b1, hp, 'up');
-var depFrom1 = stopAt(b1, fPos, 'up');
-if (depFrom1 == null || arrHub1 == null) continue;
-var arr1 = arrHub1; if (arr1 < depFrom1) arr1 += 1440;
 var cands = HC.hubIndex[slug(hub)];
 if (!cands) continue;
+if (placeMatches(hub, from) || placeMatches(hub, to)) continue;
+var arrHub1 = stopAt(b1, hp, 'up');
+if (arrHub1 == null) continue;
+var arr1 = arrHub1; if (arr1 < depFrom1) arr1 += 1440;
 for (var c = 0; c < cands.length; c++) {
 var e = cands[c], b2 = e.b;
 if (b2 === b1 || b2.id === b1.id) continue;

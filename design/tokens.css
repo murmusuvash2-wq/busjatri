@@ -4,6 +4,7 @@
 :root{
   --amber:#b8791f;
   --amber-ink:#6b4610;
+  --amber-btn:#965d0f;
   --amber-soft:rgba(184, 121, 31, .14);
   --bg:#f5efe1;
   --bg-alt:#ece2cb;
@@ -16,7 +17,7 @@
   --green-soft:rgba(63, 107, 66, .13);
   --ink:#211c16;
   --ink-deep:#0b0a08;
-  --ink-dim:#6f6653;
+  --ink-dim:#5e5645;
   --op-ink:#7c2319;
   --line:rgba(33, 28, 22, .13);
   --line-strong:rgba(33, 28, 22, .24);

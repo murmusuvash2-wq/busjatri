@@ -48,11 +48,11 @@
 .hero-route-line::before,.hero-route-line::after{content:"";position:absolute;top:-5.5px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2.5px solid var(--line-strong);box-sizing:border-box}
 .hero>*,.seo-hero>*{margin-top:0}
 .lang-btn{background: transparent; border: none; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--ink-dim); transition: .2s; font-family: var(--font-body);}
-.lang-btn.active{background: var(--amber); color: #fff9ee;}
+.lang-btn.active{background: var(--amber-btn,#965d0f); color: #fff9ee;}
 .lang-group{display: flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; background: var(--surface-2);}
 .lang-switch{display: flex; border: 1.5px solid var(--line-strong); border-radius: 99px; padding: 2px; gap: 2px;}
 .lang-switch .pill{border: none; background: transparent; color: var(--ink-dim); font: 600 11.5px/1 var(--font-body); padding: 6px 10px; border-radius: 99px; cursor: pointer; min-width: 34px; text-align: center;}
-.lang-switch .pill.on{background: var(--amber); color: #fff;}
+.lang-switch .pill.on{background: var(--amber-btn,#965d0f); color: #fff;}
 .logo .icon{width: 1.35rem; height: 1.35rem; color: var(--amber); stroke-width: 1.6;}
 .page-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:12px}
 .page-card h3{font-size:15px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}

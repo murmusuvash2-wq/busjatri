@@ -791,10 +791,14 @@ function bjBuildStopIdx() {
   __BJ_STOP_IDX = { count: buses.length, keys: keys, map: nameMap, slugMap: slugMap, buses: buses };
   return __BJ_STOP_IDX;
 }
+const __BJ_CAND_CACHE = new Map();
 function bjFindCandidateBuses(query) {
   const idx = bjBuildStopIdx();
   const q = String(query || '').trim();
   if (!q) return idx.buses;
+  const ck = idx.count + '|' + q.toLowerCase();
+  const hit = __BJ_CAND_CACHE.get(ck);
+  if (hit) return hit;
   const out = new Set();
   for (let i = 0; i < idx.keys.length; i++) {
     const nm = idx.keys[i];
@@ -803,7 +807,10 @@ function bjFindCandidateBuses(query) {
       if (set) set.forEach(b => out.add(b));
     }
   }
-  return Array.from(out);
+  const arr = Array.from(out);
+  if (__BJ_CAND_CACHE.size >= 250) __BJ_CAND_CACHE.clear();
+  __BJ_CAND_CACHE.set(ck, arr);
+  return arr;
 }
 function bjFindBusesBySlug(slugKey) {
   const idx = bjBuildStopIdx();

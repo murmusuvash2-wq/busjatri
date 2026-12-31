@@ -94,7 +94,7 @@ body.dark {
 }
 
 .lang-switch .pill.on {
-  background: var(--amber);
+  background: var(--amber-btn, #965d0f);
   color: #fff;
 }
 
@@ -159,9 +159,9 @@ body.dark {
 .faq-v2 .fa-body b, .faq-v2 .fa-body strong { color: var(--ink); }
 
 .faq-lang-tag {
-  font: 700 9.5px/1 var(--font-mono);
+  font: 700 11px/1 var(--font-mono);
   letter-spacing: 1.2px;
-  color: var(--amber);
+  color: var(--amber-ink);
   text-transform: uppercase;
   margin: 14px 2px 8px;
 }

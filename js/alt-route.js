@@ -54,6 +54,14 @@
       if (location.hash !== curHash) return;
     }
     try { mount(el); } catch (e) { /* never break search */ }
+    var cKeys = Object.keys(window.__BJ_SEARCH_CACHE);
+    if (cKeys.length >= 8 && !window.__BJ_SEARCH_CACHE[curHash]) {
+      var oldK = cKeys[0];
+      delete window.__BJ_SEARCH_CACHE[oldK];
+      delete window.__BJ_SEARCH_CACHE_TS[oldK];
+      delete window.__BJ_SEARCH_CARDS[oldK];
+      delete window.__BJ_SEARCH_FNS[oldK];
+    }
     window.__BJ_SEARCH_CACHE[curHash] = el.innerHTML;
     window.__BJ_SEARCH_CACHE_TS[curHash] = Date.now();
     window.__BJ_SEARCH_CARDS[curHash] = { cards: window.__bjCards || null, shown: window.__bjShown || 0 };
@@ -155,17 +163,18 @@
       var fPos = posIn(b1, from);
       if (fPos < 0 || posIn(b1, to) >= 0) continue;
       if (!b1.stoppages) continue;
+      var depFrom1 = stopAt(b1, fPos, 'up');
+      if (depFrom1 == null) continue;
       var lastHubPos = b1.stoppages.length + 2;
       for (var hp = fPos + 1; hp <= lastHubPos; hp++) {
         var hub = posName(b1, hp);
         if (!hub) continue;
-        if (placeMatches(hub, from) || placeMatches(hub, to)) continue;
-        var arrHub1 = stopAt(b1, hp, 'up');
-        var depFrom1 = stopAt(b1, fPos, 'up');
-        if (depFrom1 == null || arrHub1 == null) continue;
-        var arr1 = arrHub1; if (arr1 < depFrom1) arr1 += 1440;
         var cands = HC.hubIndex[slug(hub)];
         if (!cands) continue;
+        if (placeMatches(hub, from) || placeMatches(hub, to)) continue;
+        var arrHub1 = stopAt(b1, hp, 'up');
+        if (arrHub1 == null) continue;
+        var arr1 = arrHub1; if (arr1 < depFrom1) arr1 += 1440;
         for (var c = 0; c < cands.length; c++) {
           var e = cands[c], b2 = e.b;
           if (b2 === b1 || b2.id === b1.id) continue;

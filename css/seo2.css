@@ -20,7 +20,7 @@
 /* smaller search box + amber search button */
 .search-box{padding:10px 12px;margin:8px 0 14px}
 .search-field input{padding:4px 2px}
-.sjx-go{display:inline-flex;align-items:center;gap:6px;background:var(--amber);color:#fff;border:0;border-radius:999px;padding:0 16px;min-height:38px;font-weight:700;font-size:13px;cursor:pointer;flex:0 0 auto;font-family:var(--font-body)}
+.sjx-go{display:inline-flex;align-items:center;gap:6px;background:var(--amber-btn,#965d0f);color:#fff;border:0;border-radius:999px;padding:0 16px;min-height:38px;font-weight:700;font-size:13px;cursor:pointer;flex:0 0 auto;font-family:var(--font-body)}
 .sjx-go svg{width:14px;height:14px}
 .sjx-go:active{transform:scale(.97)}
 
