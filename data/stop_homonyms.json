@@ -7,6 +7,12 @@
       "pin": "",
       "addr": "Barabazar, Puruliya, Bengal",
       "source": "poly-arcgis+geonames"
+    },
+    {
+      "lat": 22.5795,
+      "lon": 88.352,
+      "addr": "Burrabazar (Barabazar), Kolkata, West Bengal",
+      "source": "ktr-kolkata"
     }
   ],
   "Haripur": [
@@ -175,6 +181,124 @@
       "pin": "743503",
       "addr": "Bishnupur, Amtala-Diamond Harbour Rd, South 24 Parganas, West Bengal",
       "source": "wb-corridor-verified"
+    }
+  ],
+  "City Center 1": [
+    {
+      "lat": 22.58995,
+      "lon": 88.40841,
+      "addr": "City Centre Sector I, Salt Lake, Kolkata",
+      "source": "osm+arcgis-xverified"
+    },
+    {
+      "lat": 22.062903,
+      "lon": 88.083816,
+      "addr": "City Center, Haldia, Purba Medinipur",
+      "source": "osm-verified"
+    }
+  ],
+  "Mohanpur": [
+    {
+      "lat": 21.83888,
+      "lon": 87.42565,
+      "addr": "Mohanpur, Paschim Medinipur, West Bengal",
+      "source": "arcgis-xverified"
+    },
+    {
+      "lat": 22.227049,
+      "lon": 88.187861,
+      "addr": "Mohanpur, South 24 Parganas, West Bengal",
+      "source": "poly-arcgis"
+    },
+    {
+      "lat": 22.76602,
+      "lon": 88.36336,
+      "addr": "Mohanpur / Barrackpore belt, North 24 Parganas",
+      "source": "arcgis-xverified"
+    }
+  ],
+  "Kalikapur": [
+    {
+      "lat": 22.498564,
+      "lon": 88.394896,
+      "addr": "Kalikapur, EM Bypass, Kolkata",
+      "source": "poly-arcgis"
+    },
+    {
+      "lat": 22.73,
+      "lon": 87.58,
+      "addr": "Kalikapur, Chandrakona I, Paschim Medinipur",
+      "source": "arcgis-xverified"
+    }
+  ],
+  "Ramnagar": [
+    {
+      "lat": 21.676884,
+      "lon": 87.553927,
+      "addr": "Ramnagar, Purba Medinipur (Digha road)",
+      "source": "poly-arcgis"
+    },
+    {
+      "lat": 22.54595,
+      "lon": 88.27028,
+      "addr": "Ramnagar, Metiabruz, Kolkata",
+      "source": "arcgis-xverified"
+    }
+  ],
+  "Bakultala": [
+    {
+      "lat": 22.564972,
+      "lon": 88.284138,
+      "addr": "Bakultala, Behala, Kolkata",
+      "source": "poly-arcgis"
+    },
+    {
+      "lat": 22.60339,
+      "lon": 87.72625,
+      "addr": "Bakultala / Daspur, Paschim Medinipur",
+      "source": "arcgis-xverified"
+    }
+  ],
+  "Bahadurpur": [
+    {
+      "lat": 24.42246,
+      "lon": 87.83861,
+      "addr": "Bahadurpur, Murshidabad, West Bengal",
+      "source": "osm-verified"
+    },
+    {
+      "lat": 23.43883,
+      "lon": 88.46406,
+      "addr": "Bahadurpur Railway Station, Nadia, West Bengal",
+      "source": "osm-verified"
+    }
+  ],
+  "Padmapukur": [
+    {
+      "lat": 22.56826,
+      "lon": 88.30574,
+      "addr": "Padmapukur, Kona Expressway, Howrah",
+      "source": "osm-verified"
+    },
+    {
+      "lat": 22.36544,
+      "lon": 88.4325,
+      "addr": "Padmapukur, Baruipur, South 24 Parganas",
+      "source": "legacy-baruipur"
+    }
+  ],
+  "Rasulpur": [
+    {
+      "lat": 23.18744,
+      "lon": 88.04085,
+      "addr": "Rasulpur, Memari, Purba Bardhaman",
+      "source": "osm-verified"
+    },
+    {
+      "lat": 23.75617,
+      "lon": 87.3817,
+      "addr": "Rasulpur, Birbhum, West Bengal",
+      "source": "osm-verified"
     }
   ]
 }

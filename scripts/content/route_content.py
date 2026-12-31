@@ -30,6 +30,7 @@ from scripts.geo.route_geo import (
     format_duration,
     get_stop_coords,
     haversine_km,
+    resolve_od_coords,
 )
 
 
@@ -872,8 +873,8 @@ def generate_about_route_html(origin, destination, buses, stoppages=None, fare_i
 
     # 1. Calibrated distance, duration & fare
     if dist_km is None:
-        co = get_stop_coords(origin)
-        cd = get_stop_coords(destination)
+        _first_stops = next(([s.get("name") if isinstance(s, dict) else str(s) for s in (b.get("stoppages") or [])] for b in (buses or []) if len(b.get("stoppages") or []) >= 2), stoppages or [])
+        co, cd = resolve_od_coords(origin, destination, _first_stops)
         od_km = round(haversine_km(co[0], co[1], cd[0], cd[1]) * 1.25, 1) if (co and cd) else None
         seq = None
         cand_dists = []

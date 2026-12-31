@@ -16,9 +16,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 STOP_COORDS_FILE = ROOT / "data" / "stop_coords.json"
+HOMONYMS_FILE = ROOT / "data" / "stop_homonyms.json"
 PLACES_FILE = ROOT / "data" / "places" / "places.json"
 
 _COORDS_CACHE = None
+_HOMONYMS_CACHE = None
 
 
 def slug(s):
@@ -165,28 +167,136 @@ def haversine_km(lat1, lon1, lat2, lon2):
     return r * c
 
 
-def calculate_route_polyline(stoppages):
-    """Given a list of stop names or stop objects, returns list of [lat, lon] points."""
-    pts = []
+def load_homonyms():
+    """Returns dict of slug -> list of (lat, lon) candidates merging coords & homonyms."""
+    global _HOMONYMS_CACHE
+    if _HOMONYMS_CACHE is not None:
+        return _HOMONYMS_CACHE
+
+    coords = load_coords()
+    hom = {}
+    for k, pt in coords.items():
+        hom[k] = [pt]
+
+    if HOMONYMS_FILE.exists():
+        try:
+            with open(HOMONYMS_FILE, "r", encoding="utf-8") as f:
+                raw = json.load(f)
+                for name, items in raw.items():
+                    k = slug(name)
+                    if not isinstance(items, list):
+                        continue
+                    cands = hom.setdefault(k, [])
+                    for it in items:
+                        if isinstance(it, dict) and "lat" in it and "lon" in it:
+                            pt = (float(it["lat"]), float(it["lon"]))
+                            if all(haversine_km(pt[0], pt[1], e[0], e[1]) > 1.0 for e in cands):
+                                cands.append(pt)
+        except Exception:
+            pass
+
+    _HOMONYMS_CACHE = hom
+    return _HOMONYMS_CACHE
+
+
+def _cand_coords(stop_name):
+    """Returns list of candidate (lat, lon) tuples for a stop name."""
+    hom = load_homonyms()
+    k = slug(stop_name)
+    if k in hom:
+        return hom[k]
+    if k in ALIASES and ALIASES[k] in hom:
+        return hom[ALIASES[k]]
+    cleaned = re.sub(
+        r"-(station|stn|bus-stand|bustand|more|chowmatha|terminal|depot|bypass)$",
+        "",
+        k,
+    )
+    if cleaned in hom:
+        return hom[cleaned]
+    if cleaned in ALIASES and ALIASES[cleaned] in hom:
+        return hom[ALIASES[cleaned]]
+    return []
+
+
+def calculate_route_polyline(stoppages, origin=None, destination=None):
+    """Given a list of stop names or stop objects, returns list of [lat, lon] points.
+
+    Resolves multi-district homonyms (e.g. Barabazar, Bishnupur, Mohanpur) against
+    the surrounding unambiguous stops or origin/destination corridor anchors.
+    """
+    raw_cands = []
     for s in stoppages:
         name = s.get("name") if isinstance(s, dict) else str(s)
-        c = get_stop_coords(name)
-        if c:
-            pts.append([round(c[0], 5), round(c[1], 5)])
-    return pts
+        raw_cands.append(_cand_coords(name))
+
+    _o_cands = _cand_coords(origin) if origin else []
+    _d_cands = _cand_coords(destination) if destination else []
+    co = _o_cands[0] if len(_o_cands) == 1 else None
+    cd = _d_cands[0] if len(_d_cands) == 1 else None
+
+    # First pass: take single-candidate unambiguous points as anchors
+    resolved = [c[0] if len(c) == 1 else None for c in raw_cands]
+
+    # Resolve ambiguous origin/destination endpoints against unambiguous neighbor anchors
+    if co is None and _o_cands:
+        _r_anc = next((pt for pt in resolved if pt is not None), cd)
+        co = min(_o_cands, key=lambda p: haversine_km(_r_anc[0], _r_anc[1], p[0], p[1])) if _r_anc else _o_cands[0]
+    if cd is None and _d_cands:
+        _l_anc = next((pt for pt in reversed(resolved) if pt is not None), co)
+        cd = min(_d_cands, key=lambda p: haversine_km(_l_anc[0], _l_anc[1], p[0], p[1])) if _l_anc else _d_cands[0]
+
+    # Second pass: resolve ambiguous homonym stops against nearest anchor neighbors (or co/cd)
+    for i, cands in enumerate(raw_cands):
+        if len(cands) <= 1:
+            continue
+        left = next((resolved[j] for j in range(i - 1, -1, -1) if resolved[j] is not None), co)
+        right = next((resolved[j] for j in range(i + 1, len(resolved)) if resolved[j] is not None), cd)
+        anchors = [a for a in (left, right) if a is not None]
+        if not anchors:
+            resolved[i] = cands[0]
+            continue
+        if left and right:
+            best = min(cands, key=lambda p: haversine_km(left[0], left[1], p[0], p[1]) + haversine_km(p[0], p[1], right[0], right[1]))
+        else:
+            anch = anchors[0]
+            best = min(cands, key=lambda p: haversine_km(anch[0], anch[1], p[0], p[1]))
+        resolved[i] = best
+
+    return [[round(c[0], 5), round(c[1], 5)] for c in resolved if c is not None]
+
+
+def _resolve_od(origin, destination, pts):
+    """Resolve origin and destination coordinates cleanly using homonyms and resolved pts."""
+    _o_cands = _cand_coords(origin) if origin else []
+    _d_cands = _cand_coords(destination) if destination else []
+    co = _o_cands[0] if len(_o_cands) == 1 else None
+    cd = _d_cands[0] if len(_d_cands) == 1 else None
+    if co is None and _o_cands:
+        anc = (tuple(pts[0]) if pts else cd)
+        co = min(_o_cands, key=lambda p: haversine_km(anc[0], anc[1], p[0], p[1])) if anc else _o_cands[0]
+    if cd is None and _d_cands:
+        anc = (tuple(pts[-1]) if pts else co)
+        cd = min(_d_cands, key=lambda p: haversine_km(anc[0], anc[1], p[0], p[1])) if anc else _d_cands[0]
+    return co, cd
+
+
+def resolve_od_coords(origin, destination, stoppages=None):
+    """Resolve origin and destination coordinates using homonyms and optional corridor stoppages."""
+    pts = calculate_route_polyline(stoppages or [], origin=origin, destination=destination)
+    return _resolve_od(origin, destination, pts)
 
 
 def calculate_route_distance(stoppages, origin=None, destination=None):
     """Estimates road distance in km for a sequence of stops.
 
     Applies road tortuosity/winding factor (1.25) over geographic points.
-    Filters out outlier geocodes that stray far outside the origin-destination corridor.
+    Resolves multi-district homonyms and filters out outlier geocodes that stray far outside the corridor.
     Guarantees consistency against origin-destination baseline.
     """
-    pts = calculate_route_polyline(stoppages)
+    pts = calculate_route_polyline(stoppages, origin=origin, destination=destination)
 
-    co = get_stop_coords(origin) if origin else None
-    cd = get_stop_coords(destination) if destination else None
+    co, cd = _resolve_od(origin, destination, pts)
     od_road_km = None
     if co and cd:
         od_road_km = round(haversine_km(co[0], co[1], cd[0], cd[1]) * 1.25, 1)

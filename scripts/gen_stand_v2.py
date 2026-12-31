@@ -1654,7 +1654,7 @@ def generate_stand_page_v2(stand):
                   (disp, "/bus-time-table/" + filename),
               ]))
 
-    robots = "noindex, follow" if len(dest_groups) <= 2 else None
+    robots = "noindex, follow" if (len(dest_groups) <= 2 and count < 10) else None
     return filename, _head(title, description, canonical, robots=robots).replace("{schema}", schema) + body
 
 

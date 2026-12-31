@@ -36,6 +36,7 @@ from scripts.geo.route_geo import (
     format_duration,
     get_stop_coords,
     haversine_km,
+    resolve_od_coords,
 )
 from scripts.content.route_content import generate_about_route_html, generate_via_guide_html, _pick_guide_link, bn_place as _rc_bn_place
 
@@ -1568,8 +1569,8 @@ def generate_route_page(origin, destination, buses, robots=None):
     route_bn = f"{bn_orig} থেকে {bn_dest}"
 
     # Calibrate route distance first so route_stats rejects >68 km/h arrival artifacts
-    co = get_stop_coords(origin)
-    cd = get_stop_coords(destination)
+    _first_st = next(([s.get("name") if isinstance(s, dict) else str(s) for s in (b.get("stoppages") or [])] for b in (buses or []) if len(b.get("stoppages") or []) >= 2), [])
+    co, cd = resolve_od_coords(origin, destination, _first_st)
     od_km = round(haversine_km(co[0], co[1], cd[0], cd[1]) * 1.25, 1) if (co and cd) else None
 
     seq = None

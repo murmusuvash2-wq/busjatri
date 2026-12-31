@@ -553,11 +553,11 @@
     "source": "legacy"
   },
   "Boga": {
-    "lat": 25.07756,
-    "lon": 87.68794,
-    "confidence": "high",
-    "score": 80,
-    "source": "open-meteo"
+    "lat": 23.14915,
+    "lon": 86.86875,
+    "confidence": "medium",
+    "score": 88,
+    "source": "osm-baga-verified"
   },
   "Bolpur": {
     "lat": 23.66278,
@@ -2492,11 +2492,11 @@
     "source": "legacy"
   },
   "Poradih": {
-    "lat": 23.6144,
-    "lon": 86.45817,
+    "lat": 22.81579,
+    "lon": 86.49766,
     "confidence": "high",
-    "score": 150,
-    "source": "legacy"
+    "score": 100,
+    "source": "arcgis-xverified"
   },
   "Pratap Dighi": {
     "lat": 21.98123,
@@ -2870,11 +2870,11 @@
     "source": "legacy"
   },
   "Sealdah": {
-    "lat": 22.56263,
-    "lon": 88.36304,
+    "lat": 22.56712,
+    "lon": 88.37046,
     "confidence": "high",
-    "score": 150,
-    "source": "legacy"
+    "score": 100,
+    "source": "hub-split-arcgis"
   },
   "Sevoke": {
     "lat": 26.746431,
@@ -6832,13 +6832,6 @@
     "score": 110,
     "source": "variant-alias"
   },
-  "Bankura More": {
-    "lat": 23.23241,
-    "lon": 87.0716,
-    "confidence": "high",
-    "score": 110,
-    "source": "variant-alias"
-  },
   "Katwa Station": {
     "lat": 23.64558,
     "lon": 88.13258,
@@ -7148,11 +7141,11 @@
     "source": "variant-alias"
   },
   "Kolkata (Dharmatala)": {
-    "lat": 22.56263,
-    "lon": 88.36304,
+    "lat": 22.5645,
+    "lon": 88.351,
     "confidence": "high",
-    "score": 110,
-    "source": "variant-alias"
+    "score": 95,
+    "source": "hub-split-esplanade"
   },
   "Nrs Hospital": {
     "lat": 22.5649,
@@ -7164,13 +7157,6 @@
   "Guskara Bus Stand": {
     "lat": 23.489998,
     "lon": 87.733397,
-    "confidence": "high",
-    "score": 110,
-    "source": "variant-alias"
-  },
-  "Haldia More": {
-    "lat": 22.06046,
-    "lon": 88.10975,
     "confidence": "high",
     "score": 110,
     "source": "variant-alias"
@@ -7911,11 +7897,11 @@
     "source": "variant-alias"
   },
   "Kolkata (Karunamoyee)": {
-    "lat": 22.56263,
-    "lon": 88.36304,
+    "lat": 22.58638,
+    "lon": 88.421531,
     "confidence": "high",
-    "score": 110,
-    "source": "variant-alias"
+    "score": 95,
+    "source": "hub-split-nominatim"
   },
   "Guskara Station": {
     "lat": 23.489998,
@@ -8569,11 +8555,11 @@
     "source": "variant-alias"
   },
   "SEALDAH": {
-    "lat": 22.56263,
-    "lon": 88.36304,
+    "lat": 22.56712,
+    "lon": 88.37046,
     "confidence": "high",
-    "score": 90,
-    "source": "variant-alias"
+    "score": 100,
+    "source": "hub-split-arcgis"
   },
   "SHYAMBAZAR": {
     "lat": 22.601335,
@@ -8862,13 +8848,6 @@
     "score": 120,
     "source": "arcgis"
   },
-  "Shanpur": {
-    "lat": 22.862275,
-    "lon": 87.312889,
-    "confidence": "high",
-    "score": 100,
-    "source": "arcgis"
-  },
   "Dhulian": {
     "lat": 24.677401,
     "lon": 87.928703,
@@ -9100,13 +9079,6 @@
     "score": 117,
     "source": "arcgis"
   },
-  "Sarberia": {
-    "lat": 22.271932,
-    "lon": 88.449867,
-    "confidence": "high",
-    "score": 120,
-    "source": "arcgis"
-  },
   "Moregram": {
     "lat": 24.304025,
     "lon": 88.03028,
@@ -9184,13 +9156,6 @@
     "score": 112,
     "source": "arcgis-xverified"
   },
-  "Dakbangla": {
-    "lat": 25.22736,
-    "lon": 88.780391,
-    "confidence": "medium",
-    "score": 68,
-    "source": "arcgis"
-  },
   "Kandra": {
     "lat": 23.72879,
     "lon": 87.97036,
@@ -9246,13 +9211,6 @@
     "confidence": "high",
     "score": 116,
     "source": "poly-arcgis+osm"
-  },
-  "Natungram": {
-    "lat": 23.059855,
-    "lon": 88.816691,
-    "confidence": "high",
-    "score": 118,
-    "source": "arcgis"
   },
   "Lapahari": {
     "lat": 23.541835,
@@ -10542,13 +10500,6 @@
     "score": 120,
     "source": "arcgis"
   },
-  "Laghata": {
-    "lat": 22.628113,
-    "lon": 86.993305,
-    "confidence": "high",
-    "score": 70,
-    "source": "arcgis"
-  },
   "Gurusaday Road": {
     "lat": 22.534259,
     "lon": 88.363339,
@@ -10716,13 +10667,6 @@
     "confidence": "high",
     "score": 108,
     "source": "poly-arcgis"
-  },
-  "Hematpur More": {
-    "lat": 22.731636,
-    "lon": 87.60061,
-    "confidence": "high",
-    "score": 93,
-    "source": "arcgis"
   },
   "Orgram": {
     "lat": 23.441292,
@@ -14434,13 +14378,6 @@
     "score": 112,
     "source": "arcgis-xverified"
   },
-  "Nutangram": {
-    "lat": 22.734086,
-    "lon": 88.336176,
-    "confidence": "high",
-    "score": 112,
-    "source": "arcgis-xverified"
-  },
   "Raninagar": {
     "lat": 26.54466,
     "lon": 88.64829,
@@ -16528,11 +16465,11 @@
     "source": "poly-arcgis+geonames"
   },
   "City Center 1": {
-    "lat": 22.062903,
-    "lon": 88.083816,
+    "lat": 22.58995,
+    "lon": 88.40841,
     "confidence": "high",
-    "score": 108,
-    "source": "poly-osm"
+    "score": 95,
+    "source": "osm+arcgis-xverified"
   },
   "Lokenath Mandir": {
     "lat": 22.593032,
@@ -23422,5 +23359,159 @@
     "confidence": "high",
     "score": 70,
     "source": "preserved"
+  },
+  "EM Bypass": {
+    "lat": 22.474354,
+    "lon": 88.388691,
+    "confidence": "high",
+    "score": 92,
+    "source": "photon-verified"
+  },
+  "Dewandigh More": {
+    "lat": 23.2965,
+    "lon": 87.8809,
+    "confidence": "high",
+    "score": 92,
+    "source": "variant-alias"
+  },
+  "Katin": {
+    "lat": 22.95283,
+    "lon": 86.41954,
+    "confidence": "medium",
+    "score": 85,
+    "source": "osm-kating-verified"
+  },
+  "New/Old Digha": {
+    "lat": 21.62102,
+    "lon": 87.50215,
+    "confidence": "high",
+    "score": 92,
+    "source": "osm-verified"
+  },
+  "Airport Kolkata": {
+    "lat": 22.6409,
+    "lon": 88.4322,
+    "confidence": "high",
+    "score": 92,
+    "source": "variant-alias"
+  },
+  "Airport Gate 2.5": {
+    "lat": 22.648332,
+    "lon": 88.435827,
+    "confidence": "high",
+    "score": 90,
+    "source": "photon-verified"
+  },
+  "Pichabani": {
+    "lat": 21.71844,
+    "lon": 87.66233,
+    "confidence": "medium",
+    "score": 85,
+    "source": "osm-verified"
+  },
+  "DVC More": {
+    "lat": 23.538776,
+    "lon": 87.293811,
+    "confidence": "high",
+    "score": 90,
+    "source": "dgr-city-centre"
+  },
+  "Dvc": {
+    "lat": 23.538776,
+    "lon": 87.293811,
+    "confidence": "high",
+    "score": 90,
+    "source": "dgr-city-centre"
+  },
+  "Applo Hospital": {
+    "lat": 22.57442,
+    "lon": 88.40195,
+    "confidence": "high",
+    "score": 92,
+    "source": "arcgis-verified"
+  },
+  "Vivekanand Yuvabharati Stadium": {
+    "lat": 22.56876,
+    "lon": 88.40531,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis-verified"
+  },
+  "Sova Bazar Sutanuti Metro Station": {
+    "lat": 22.594414,
+    "lon": 88.363044,
+    "confidence": "high",
+    "score": 90,
+    "source": "arcgis-verified"
+  },
+  "Nazirpur": {
+    "lat": 23.875715,
+    "lon": 88.537312,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis-verified"
+  },
+  "Tinbatti More": {
+    "lat": 26.688458,
+    "lon": 88.415498,
+    "confidence": "high",
+    "score": 95,
+    "source": "photon-verified"
+  },
+  "NJP": {
+    "lat": 26.683025,
+    "lon": 88.443391,
+    "confidence": "high",
+    "score": 100,
+    "source": "rail-hub"
+  },
+  "Nirsa": {
+    "lat": 23.77957,
+    "lon": 86.71622,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis-verified"
+  },
+  "Bokaro": {
+    "lat": 23.652399,
+    "lon": 86.134585,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis-verified"
+  },
+  "Barhi": {
+    "lat": 24.305201,
+    "lon": 85.4179,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis-verified"
+  },
+  "Aurangabad Bihar": {
+    "lat": 24.753003,
+    "lon": 84.373314,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis-verified"
+  },
+  "Varanasi": {
+    "lat": 25.309692,
+    "lon": 83.005676,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis-verified"
+  },
+  "Prayagraj": {
+    "lat": 25.442188,
+    "lon": 81.84092,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis-verified"
+  },
+  "Cuttack": {
+    "lat": 20.465704,
+    "lon": 85.900193,
+    "confidence": "high",
+    "score": 100,
+    "source": "arcgis-verified"
   }
 }
