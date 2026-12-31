@@ -70,5 +70,69 @@
   "time": "",
   "source": "SBSTC Midnapore Depot (operator route chart)",
   "reason": "untimed copy of a timed service with same route+name"
+ },
+ {
+  "id": "sbstc-garhbhowanipur-kolkata-0",
+  "bus_name": "SBSTC Garhbhowanipur-Kolkata",
+  "route": "Garhbhowanipur - Kolkata",
+  "time": "8:15 AM",
+  "source": "SBSTC (govt)",
+  "reason": "duplicate 8:15 AM SBSTC Garhbhowanipur-Kolkata service matching sbstc-garh-bhowanipur-kolkata"
+ },
+ {
+  "id": "abhishek-benachity-to-nabadwip-4949",
+  "bus_name": "Abhishek",
+  "route": "Benachity - Nabadwip",
+  "time": "",
+  "source": "kolkata-travel-router (GitHub)",
+  "reason": "untimed kolkata-travel-router copy (reg 4949) matching timed 6:00 AM abhishek-benachity-nabadwip-11 (WB41G9349)"
+ },
+ {
+  "id": "abhishek-benachity-to-nabadwip-4949-1",
+  "bus_name": "Abhishek Benachity to Nabadwip",
+  "route": "Nabadwip - Benachity",
+  "time": "",
+  "source": "kolkata-travel-router (GitHub)",
+  "reason": "untimed return copy matching timed 12:20 PM abhishek-wb41g9349-benachity-nabadwip-1206-dn (WB41G9349)"
+ },
+ {
+  "id": "biswas-illambazar-to-nabadwip-2201",
+  "bus_name": "Biswas",
+  "route": "Illambazar - Nabadwip",
+  "time": "",
+  "source": "kolkata-travel-router (GitHub)",
+  "reason": "untimed copy matching timed 4:30 AM 29-stop biswas-travels-illambazar-nabadwip-4975"
+ },
+ {
+  "id": "debibala-travels-barakar-arambagh",
+  "bus_name": "Debibala Travels",
+  "route": "Barakar - Arambagh",
+  "time": "5:30 AM",
+  "source": "wbbustime.in",
+  "reason": "duplicate 5:30 AM Barakar-Arambagh service matching aniket-barakar-arambagh-28 (operator DEBIBALA TRAVELS, identical 15-stop schedule)"
+ },
+ {
+  "id": "kalna-to-nababhat-2-00pm",
+  "bus_name": "Kalna to Nababhat-2:00PM",
+  "route": "Kalna - Nababhat 2 00Pm",
+  "time": "2:00 PM",
+  "source": "whereismybus.in",
+  "reason": "duplicate 2:00 PM Kalna-Nababhat service matching ramkrishna-wb435284-second-trip-kalna-to-nababhat"
+ },
+ {
+  "id": "sbstc-digha-to-kalna",
+  "bus_name": "Sbstc",
+  "route": "Digha - Kalna",
+  "time": "",
+  "source": "whereismybus.in",
+  "reason": "untimed 0-stop SBSTC Digha-Kalna stub superseded by 3 timed SBSTC Digha-Kalna services"
+ },
+ {
+  "id": "sbstc-suri-to-digha",
+  "bus_name": "Sbstc",
+  "route": "Suri - Digha",
+  "time": "",
+  "source": "whereismybus.in",
+  "reason": "untimed SBSTC Suri-Digha copy superseded by 3 timed SBSTC Suri-Digha services"
  }
 ]
