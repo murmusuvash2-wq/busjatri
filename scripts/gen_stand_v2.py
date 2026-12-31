@@ -272,35 +272,64 @@ def faq_pairs_stand(stand, buses, dest_groups):
     en = []
     if first is not None and first_bus is not None:
         en.append(("What is the first bus from {}?".format(disp),
-                   "The first listed departure from {} is at {} — {}, to {}. Buses often leave once seats fill up, so arrive a little early.".format(
-                       disp, g.format_time(first), g.clean_text(first_bus.get("bus_name")) or "a bus service", dest_of(first_bus))))
+                   "The first listed departure from {} leaves at {} ({} towards {}). Arrive 10 to 15 minutes early if seats fill up at peak hours.".format(
+                       disp, g.format_time(first), g.clean_text(first_bus.get("bus_name")) or "bus service", dest_of(first_bus))))
     else:
         en.append(("What time do buses start from {}?".format(disp),
-                   "Departure times are not listed for buses from {} yet — the services are on this page without times. Ask at the stand for the current schedule.".format(disp)))
+                   "Departure times are not listed for buses from {} yet. The services appear on this page without timings; ask at the stand counter.".format(disp)))
     if last is not None and last_bus is not None:
         en.append(("What is the last bus from {}?".format(disp),
-                   "The last listed departure is {} — {}, to {}. More services may exist, so ask at the stand.".format(
-                       g.format_time(last), g.clean_text(last_bus.get("bus_name")) or "a bus service", dest_of(last_bus))))
+                   "The last listed departure leaves at {} ({} towards {}). Later local buses may run depending on passenger demand.".format(
+                       g.format_time(last), g.clean_text(last_bus.get("bus_name")) or "bus service", dest_of(last_bus))))
     else:
         en.append(("Till when do buses run from {}?".format(disp),
-                   "The last departure time is not listed yet — ask at the stand for the evening schedule. More services may exist.".format(disp)))
+                   "The last departure time is not listed yet. Ask at the stand counter for evening services.".format(disp)))
     en.append(("How many buses start from {} daily?".format(disp),
-               "{} buses are listed starting from {}, serving {} destinations. More services may exist — ask at the stand.".format(
+               "{} buses are listed starting from {}, serving {} destinations.".format(
                    count, disp, len(dest_groups))))
     if top:
         en.append(("Which places can I go from {} by bus?".format(disp),
-                   "From {} you can travel to {} — the full destination list with bus counts is on this page.".format(
-                       disp, ", ".join(top[:6]) + (" and others" if len(top) > 6 else ""))))
+                   "Direct buses from {} go to {} (listed with counts on this page).".format(
+                       disp, ", ".join(top[:6]) + (" and other towns" if len(top) > 6 else ""))))
     else:
         en.append(("Where does the bus from {} go?".format(disp),
                    "Destinations from {} are shown on this page with bus counts.".format(disp)))
+
+    # Detect which state transport corporations genuinely operate at this stand
+    gov_found = []
+    has_priv = False
+    for b in buses:
+        raw_op = "{} {} {}".format(b.get("bus_type") or "", b.get("operator") or "", b.get("bus_name") or "").upper()
+        matched_corp = False
+        for corp in ("SBSTC", "NBSTC", "WBTC", "CSTC"):
+            if corp in raw_op:
+                if corp not in gov_found:
+                    gov_found.append(corp)
+                matched_corp = True
+        if not matched_corp:
+            if "GOV" in raw_op:
+                if "State Govt" not in gov_found:
+                    gov_found.append("State Govt")
+            else:
+                has_priv = True
+
     if operators:
+        if gov_found and has_priv:
+            gov_note_en = " Both government ({}) and private buses depart from here.".format("/".join(gov_found))
+            gov_note_bn = " সরকারি ({}) ও বেসরকারি দুই ধরনের বাসই চলে।".format("/".join(gov_found))
+        elif gov_found:
+            gov_note_en = " Listed services are operated by {}.".format("/".join(gov_found))
+            gov_note_bn = " {} সংস্থার বাস এখান থেকে চলে।".format("/".join(gov_found))
+        else:
+            gov_note_en = " Listed trips are run by private stage-carriage operators."
+            gov_note_bn = " এখান থেকে মূলত বেসরকারি লাইন বাস চলে।"
         en.append(("Which operators run buses from {}?".format(disp),
-                   "Listed services include {}. Government (SBSTC/NBSTC/WBTC) and private buses both serve this stand.".format(
-                       ", ".join(operators[:4]) + (" and others" if len(operators) > 4 else ""))))
+                   "Listed services include {}.{}".format(
+                       ", ".join(operators[:4]) + (" and others" if len(operators) > 4 else ""),
+                       gov_note_en).replace("..", ".")))
     else:
         en.append(("Do government buses run from {}?".format(disp),
-                   "Operator details are not listed for every service. Ask at the stand for the latest SBSTC/NBSTC/WBTC and private bus information."))
+                   "Operator details are missing for some services here. Ask at the local stand counter for updated state and private bus schedules."))
 
     bn = []
     if first is not None and first_bus is not None:
@@ -329,8 +358,9 @@ def faq_pairs_stand(stand, buses, dest_groups):
                    "{} থেকে যাওয়া গন্তব্যগুলি বাসের সংখ্যাসহ এই পেজে দেওয়া আছে।".format(p_bn)))
     if operators:
         bn.append(("{} থেকে কোন কোন সংস্থার বাস চলে?".format(p_bn),
-                   "তালিকায় আছে {}। সরকারি (SBSTC/NBSTC/WBTC) ও বেসরকারি দুই ধরনের বাসই চলে।".format(
-                       ", ".join(operators[:4]) + (" প্রভৃতি" if len(operators) > 4 else ""))))
+                   "তালিকায় আছে {}।{}".format(
+                       ", ".join(operators[:4]) + (" প্রভৃতি" if len(operators) > 4 else ""),
+                       gov_note_bn)))
     else:
         bn.append(("{} থেকে সরকারি বাস আছে?".format(p_bn),
                    "সব বাসের অপারেটর তালিকাভুক্ত নয়। সাম্প্রতিক খবর স্ট্যান্ডে জেনে নিন।"))
@@ -1213,7 +1243,7 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--ink);line-hei
 .schip.hot{background:#fff;color:#6b4610}
 [data-theme="dark"] .schip.hot{background:rgba(21,18,29,.55);color:var(--amber-ink)}
 .sec{margin:22px 0 10px;display:flex;align-items:baseline;justify-content:space-between}
-.sec h3{font-size:17px;font-family:var(--font-display)}
+.sec h2,.sec h3{font-size:17px;font-family:var(--font-display)}
 .sec .cnt{font-size:12px;color:var(--ink-dim)}
 .dsearch{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius);box-shadow:var(--shadow-sm);margin:0 0 12px;animation:fadeUp .6s .15s ease both}
 .dsearch input{width:100%;border:none;background:transparent;color:var(--ink);border-radius:var(--radius);padding:13px 16px;font-size:15px;font-weight:600;outline:none;font-family:var(--font-body)}
@@ -1424,12 +1454,76 @@ def _guide_section(slug, disp):
                  when=L(g.esc(c["when"]), g.esc(c.get("when_bn", c["when"]))),
                  stay=stay_row))
     intro_en, intro_bn = guide["intro"]
-    return """<div class="sec"><h3>{tg} <span class="cnt">{intro}</span></h3></div>
+    return """<div class="sec"><h2>{tg} <span class="cnt">{intro}</span></h2></div>
 <div class="tg-grid">{cards}</div>
 <div class="tg-note">{note}</div>""".format(
         tg=L("Travel Guide", "ভ্রমণ গাইড"),
         intro=L(g.esc(intro_en), g.esc(intro_bn)),
         cards="".join(cards), note=_replace_guide_emojis(L(guide["note"], guide.get("note_bn", guide["note"]))))
+
+
+def _auto_stand_overview(stand, disp, buses, dest_groups, nst):
+    """Factual below-the-fold stand & rail overview for stands without a custom landmark guide."""
+    count = len(buses)
+    if count < 2:
+        return ""
+    stats = g.route_stats(buses)
+    first, last = stats["first"], stats["last"]
+    p_bn = v2.bnplace(stand)
+    morn, aft, eve = 0, 0, 0
+    corps = []
+    for b in buses:
+        t = g.parse_time(b.get("departure_time"))
+        if t is not None:
+            if t < 720:
+                morn += 1
+            elif t < 1020:
+                aft += 1
+            else:
+                eve += 1
+        raw_op = "{} {} {}".format(b.get("bus_type") or "", b.get("operator") or "", b.get("bus_name") or "").upper()
+        for c in ("SBSTC", "NBSTC", "WBTC", "CSTC"):
+            if c in raw_op and c not in corps:
+                corps.append(c)
+
+    top_dests = [grp["display"] for grp in dest_groups[:4]]
+    top_en = ", ".join(top_dests) if top_dests else "nearby towns"
+    top_bn = ", ".join(v2.bnplace(x) for x in top_dests) if top_dests else "নিকটবর্তী শহর"
+
+    p1_en = "<strong>{}</strong> lists {} scheduled bus departures serving {} direct destinations (busiest corridors: {}).".format(
+        g.esc(disp), count, len(dest_groups), g.esc(top_en))
+    p1_bn = "<strong>{}</strong> থেকে {}টি গন্তব্যে মোট {}টি বাসের সময়সূচি তালিকাভুক্ত আছে (প্রধান রুট: {})।".format(
+        g.esc(p_bn), bn_num(len(dest_groups)), bn_num(count), g.esc(top_bn))
+
+    if morn or aft or eve:
+        p1_en += " Departures break down into {} morning, {} afternoon, and {} evening or night trips".format(morn, aft, eve)
+        p1_bn += " এর মধ্যে সকালে {}টি, দুপুরে {}টি এবং বিকেল বা রাতে {}টি বাস ছাড়ে".format(bn_num(morn), bn_num(aft), bn_num(eve))
+        if first is not None and last is not None:
+            p1_en += " (first at {}, last at {}).".format(g.esc(g.format_time(first)), g.esc(g.format_time(last)))
+            p1_bn += " (প্রথম বাস {} এবং শেষ বাস {})।".format(v2.bn_time(first), v2.bn_time(last))
+        else:
+            p1_en += "."
+            p1_bn += "।"
+
+    if corps:
+        p2_en = "State operator services from {} run here alongside private line buses.".format("/".join(corps))
+        p2_bn = "এখানে {} সরকারি পরিষেবার পাশাপাশি বেসরকারি বাসও চলাচল করে।".format("/".join(corps))
+    else:
+        p2_en = "Private stage-carriage buses handle the direct routes starting from this stand; confirm counter bay numbers before boarding."
+        p2_bn = "এই স্ট্যান্ড থেকে মূলত বেসরকারি লাইন বাস চলে; ওঠার আগে নির্দিষ্ট কাউন্টার বা স্ট্যান্ডে সময় নিশ্চিত হন।"
+
+    if nst and nst.get("name") and (nst.get("km") is None or nst.get("km", 99) <= 20):
+        rn = str(nst["name"]).title() if str(nst["name"]).isupper() else str(nst["name"])
+        km_en = " (~{} km)".format(nst["km"]) if nst.get("km") is not None else ""
+        km_bn = " (~{} কিমি)".format(bn_num(nst["km"])) if nst.get("km") is not None else ""
+        p2_en += " For rail connections, the nearest railway station is <strong>{}{}</strong>.".format(g.esc(rn), g.esc(km_en))
+        p2_bn += " রেল যোগাযোগের জন্য নিকটতম স্টেশন হলো <strong>{}{}</strong>।".format(g.esc(rn), g.esc(km_bn))
+
+    return '<div class="sec"><h2>{}</h2></div><div class="note" style="background:var(--surface);color:var(--ink-dim);line-height:1.6"><p style="margin:0 0 8px">{}</p><p style="margin:0">{}</p></div>'.format(
+        L("About {} Stand &amp; Connections".format(g.esc(disp)), "{} স্ট্যান্ড ও যোগাযোগ তথ্য".format(g.esc(p_bn))),
+        L(p1_en, p1_bn),
+        L(p2_en, p2_bn),
+    )
 
 
 def generate_stand_page_v2(stand):
@@ -1481,15 +1575,15 @@ def generate_stand_page_v2(stand):
     cards_html = "".join(_popular_card(grp) for grp in popular)
     minis_html = "".join(_mini_card(grp) for grp in rest)
     if rest:
-        all_section = """<div class="sec"><h3>{h}</h3><span class="cnt" id="mcnt"></span></div>
+        all_section = """<div class="sec"><h2>{h}</h2><span class="cnt" id="mcnt"></span></div>
 <div class="dsearch"><input id="q" type="text" oninput="fil()" aria-label="Search destinations"></div>
 <div class="mgrid" id="minis">{minis}</div>
 <button class="morebtn" id="mmore" onclick="showMoreDest()"></button>""".format(
             h=L("All Destinations", "সব গন্তব্য"), minis=minis_html)
-        popular_section = """<div class="sec"><h3>{h}</h3></div>
+        popular_section = """<div class="sec"><h2>{h}</h2></div>
 <div class="dgrid" id="cards">{cards}</div>""".format(h=L("Popular Routes", "জনপ্রিয় রুট"), cards=cards_html)
     else:
-        popular_section = """<div class="sec"><h3>{h}</h3></div>
+        popular_section = """<div class="sec"><h2>{h}</h2></div>
 <div class="dgrid" id="cards">{cards}</div>
 <div class="dsearch"><input id="q" type="text" oninput="fil()" aria-label="Search destinations"></div>""".format(
             h=L("All Destinations", "সব গন্তব্য"), cards=cards_html)
@@ -1502,7 +1596,7 @@ def generate_stand_page_v2(stand):
     en, bn = faq_pairs_stand(stand, buses, dest_groups)
     faq_html = "".join('<details class="faq only-en"><summary>{}</summary><p>{}</p></details>'.format(g.esc(q), g.esc(a)) for q, a in en)
     faq_html += "".join('<details class="faq only-bn"><summary>{}</summary><p>{}</p></details>'.format(q, a) for q, a in bn)
-    faq_section = '<div class="sec"><h3>' + L("FAQ", "প্রশ্নোত্তর") + '</h3></div>' + faq_html
+    faq_section = '<div class="sec"><h2>' + L("FAQ", "প্রশ্নোত্তর") + '</h2></div>' + faq_html
 
     guide_link = _pick_guide_link(stand, stand)
     guide_pill = ""
@@ -1515,7 +1609,7 @@ def generate_stand_page_v2(stand):
             'font-weight:700;font-size:12.5px;text-decoration:none">'
             + svg_icon("compass", 14) + ' ' + L(g.esc(g_en) + " &rarr;", g.esc(g_bn) + " &rarr;") + '</a></div>'
         )
-    guide_section = _guide_section(g.slug(stand), disp)
+    guide_section = _guide_section(g.slug(stand), disp) or _auto_stand_overview(stand, disp, buses, dest_groups, _nst)
 
     body = """{header}
 <div class="wrap">

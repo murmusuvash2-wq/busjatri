@@ -35,7 +35,7 @@ except Exception:
     def bn_num(x): return str(x)
 from scripts.components.partner_links import stay_partner_section
 MIN_BUSES = 2
-MIN_INDEXABLE_BUSES = 5
+MIN_INDEXABLE_BUSES = 10
 MAX_ROWS = 1000
 MAX_CHIPS = 80
 TODAY = date.today().isoformat()
@@ -360,11 +360,11 @@ def faq_block(stop, n_buses, first, last, dests, night, n_routes=0, op_mix_en=""
     dests_txt = ", ".join(dests) if dests else ""
     bn_dests = ", ".join(bn_place(d) for d in dests) if dests else ""
     no_slot_msg = (
-        f"Buses at {stop} operate across {n_routes} route(s) ({op_mix_en}) on local frequency or unscheduled slots — check bus cards above or suggest an updated timing."
-        if n_routes else "Services at this stop operate on local frequency or unscheduled slots."
+        f"Buses at {stop} run across {n_routes} route(s) ({op_mix_en}) on local frequency or unlisted slots. Check the bus cards above or ask at the stand."
+        if n_routes else "Buses at this stop run on local frequency or unlisted slots."
     )
     no_slot_bn = (
-        f"{bn_stop} স্টপেজে {bn_num(n_routes)}টি রুটে নিয়মিত বা আনুমানিক সময়ের বাস চলে — উপরের কার্ডে বিস্তারিত দেখুন।"
+        f"{bn_stop} স্টপেজে {bn_num(n_routes)}টি রুটে নিয়মিত বা আনুমানিক সময়ের বাস চলে। উপরের কার্ডে বিস্তারিত দেখুন।"
         if n_routes else "এই স্টপেজে লোকাল ফ্রিকোয়েন্সি বা আনুমানিক সময়ে বাস চলে।"
     )
     qs = [
@@ -376,18 +376,18 @@ def faq_block(stop, n_buses, first, last, dests, night, n_routes=0, op_mix_en=""
         ),
         (
             f"What is the first bus from {stop}?",
-            (f"The earliest listed service at {stop} is {first[1]} ({first[3].get('bus_name')}) towards {first[2]}."
+            (f"The earliest listed service at {stop} is at {first[1]} ({first[3].get('bus_name')}) towards {first[2]}."
              if first else no_slot_msg),
             f"{bn_stop} থেকে প্রথম বাস কখন?",
-            (f"{bn_stop} থেকে প্রথম তালিকাভুক্ত বাস {first[1]} ({first[3].get('bus_name')}) — {bn_place(first[2])} মুখী।"
+            (f"{bn_stop} থেকে প্রথম তালিকাভুক্ত বাস {first[1]} ({first[3].get('bus_name')}), গন্তব্য {bn_place(first[2])}।"
              if first else no_slot_bn),
         ),
         (
             f"What is the last bus from {stop}?",
-            (f"The last listed service at {stop} is {last[1]} ({last[3].get('bus_name')}) towards {last[2]}."
+            (f"The last listed service at {stop} is at {last[1]} ({last[3].get('bus_name')}) towards {last[2]}."
              if last else no_slot_msg),
             f"{bn_stop} থেকে শেষ বাস কখন?",
-            (f"{bn_stop} থেকে শেষ তালিকাভুক্ত বাস {last[1]} ({last[3].get('bus_name')}) — {bn_place(last[2])} মুখী।"
+            (f"{bn_stop} থেকে শেষ তালিকাভুক্ত বাস {last[1]} ({last[3].get('bus_name')}), গন্তব্য {bn_place(last[2])}।"
              if last else no_slot_bn),
         ),
         (
@@ -400,10 +400,10 @@ def faq_block(stop, n_buses, first, last, dests, night, n_routes=0, op_mix_en=""
         ),
         (
             f"Is there a night bus at {stop}?",
-            (f"Yes — services are listed at {stop} between 10 PM and 5 AM." if night
-             else f"No night service is currently listed at {stop} in the 10 PM – 5 AM window."),
+            (f"Yes, buses stop at {stop} between 10 PM and 5 AM." if night
+             else f"No night service is currently listed at {stop} between 10 PM and 5 AM."),
             f"{bn_stop} হয়ে রাতের বাস আছে কি?",
-            (f"হ্যাঁ — {bn_stop} স্টপেজে রাত ১০টা থেকে ভোর ৫টার মধ্যে বাস আছে।" if night
+            (f"হ্যাঁ, {bn_stop} স্টপেজে রাত ১০টা থেকে ভোর ৫টার মধ্যে বাস আছে।" if night
              else f"বর্তমানে রাত ১০টা থেকে ভোর ৫টার মধ্যে {bn_stop} স্টপেজে কোনো বাস তালিকাভুক্ত নেই।"),
         ),
     ]

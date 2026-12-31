@@ -50,6 +50,7 @@ def main() -> None:
     run([py, "scripts/gen_reverse_routes.py", "--write"])
     run([py, "scripts/gen_stand_v2.py", "--all"])
     run([py, "scripts/gen_stop_network.py", "--write"])
+    run([py, "scripts/gen_guides.py"])
     run([py, "scripts/finalize_pages.py"])
     run([py, "scripts/verify_release.py"])
 

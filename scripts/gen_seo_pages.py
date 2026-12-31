@@ -2429,7 +2429,7 @@ def generate_via_page(origin, destination, via_stop, buses):
     body += '<h2 style="font-size:1.35rem;margin:36px 0 12px"><span class="label-en">Related Routes</span><span class="label-bn">সম্পর্কিত রুট</span></h2><div style="background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden">' + related_links + '</div>'
     body += '</section>'
     schema = faq_schema(faqs) + chr(10) + breadcrumb_schema([('Home', '/'), ('Bus Timetable', '/bus-time-table/'), (origin + ' to ' + destination + ' via ' + via_stop, '/bus-time-table/' + _clean_url(filename))])
-    return filename, shell(title, description, canonical, body, schema, robots="noindex, follow" if n <= 2 else None)
+    return filename, shell(title, description, canonical, body, schema, robots="noindex, follow" if n < 6 else None)
     return None
 
 os.makedirs(OUT, exist_ok=True)

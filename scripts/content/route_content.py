@@ -760,6 +760,43 @@ def _join_bn_en(items):
     return ", ".join(items[:-1]) + " & " + items[-1]
 
 
+_STOP_RAIL_CACHE = None
+
+
+def _get_stop_rail_map():
+    global _STOP_RAIL_CACHE
+    if _STOP_RAIL_CACHE is not None:
+        return _STOP_RAIL_CACHE
+    out = {}
+    p = ROOT / "data" / "busjatri_data.json"
+    if p.exists():
+        try:
+            raw = json.loads(p.read_text(encoding="utf-8"))
+            for k, v in (raw.get("stops") or {}).items():
+                if isinstance(v, dict) and v.get("nearest_station"):
+                    out[k.strip().lower()] = v["nearest_station"]
+        except Exception:
+            pass
+    _STOP_RAIL_CACHE = out
+    return out
+
+
+def _nearest_rail_for(place):
+    m = _get_stop_rail_map()
+    key = str(place or "").strip().lower()
+    st = m.get(key) or m.get(re.sub(r"\s*\([^)]*\)", "", key).strip())
+    if not st or not st.get("name"):
+        return None
+    km = st.get("km")
+    if km is not None and km > 20:
+        return None
+    nm = str(st["name"]).title() if str(st["name"]).isupper() else str(st["name"])
+    code = f" ({st['code']})" if st.get("code") else ""
+    km_txt = f" (~{km} km)" if km is not None else ""
+    km_bn = f" (~{bn_num(km)} কিমি)" if km is not None else ""
+    return (f"{nm}{code}{km_txt}", f"{nm}{km_bn}")
+
+
 def _analyze_route(buses):
     """Compute exact sorted departure bounds, waves, govt/private split, and through/direct split."""
     timed_pairs = []
@@ -999,13 +1036,13 @@ def generate_about_route_html(origin, destination, buses, stoppages=None, fare_i
             g_lbl = g_list or "State Transport"
             p_lbl = p_list or "regional private line buses"
             operators_en = (
-                f"Both <strong>government buses ({g_lbl} — {a['govt_n']} service{'s' if a['govt_n'] > 1 else ''})</strong> "
-                f"and <strong>private operators ({p_lbl} — {a['priv_n']} service{'s' if a['priv_n'] > 1 else ''})</strong> operate here."
+                f"Both <strong>government buses ({g_lbl}: {a['govt_n']} service{'s' if a['govt_n'] > 1 else ''})</strong> "
+                f"and <strong>private operators ({p_lbl}: {a['priv_n']} service{'s' if a['priv_n'] > 1 else ''})</strong> run on this route."
                 f"{ac_note_en}{fare_note_en}"
             )
             operators_bn = (
-                f"এই রুটে <strong>সরকারি বাস ({g_lbl} — {bn_num(a['govt_n'])}টি)</strong> এবং "
-                f"<strong>বেসরকারি অপারেটর ({p_lbl} — {bn_num(a['priv_n'])}টি)</strong> উভয়ই চলাচল করে।"
+                f"এই রুটে <strong>সরকারি বাস ({g_lbl}: {bn_num(a['govt_n'])}টি)</strong> এবং "
+                f"<strong>বেসরকারি অপারেটর ({p_lbl}: {bn_num(a['priv_n'])}টি)</strong> উভয়ই চলাচল করে।"
                 f"{ac_note_bn}{fare_note_bn}"
             )
         elif a["govt_n"]:
@@ -1094,7 +1131,7 @@ def generate_about_route_html(origin, destination, buses, stoppages=None, fare_i
     elif first_bus:
         bn_first = bn_time_phrase(first_m, first_bus)
         bn_last = bn_time_phrase(last_m, last_bus) if last_bus else ""
-        night_msg_en = " Night departures run on selected express coaches — verify boarding bay and pre-book on weekends." if w["night"] else " Arrive 15–20 minutes early during morning rush hours, Fridays, and holiday weekends."
+        night_msg_en = " Night coaches leave on selected departures, so check the bay number and book ahead on weekends." if w["night"] else " Reach the stand 15 to 20 minutes early during morning rush hours and holiday weekends."
         night_msg_bn = " রাতের দূরপাল্লার বাসের ক্ষেত্রে ছুটির দিনে আগে থেকে সিট নিশ্চিত করা ও স্ট্যান্ডে একটু আগে পৌঁছানো ভালো।" if w["night"] else " সকালের ব্যস্ত সময়ে এবং শুক্র-শনিবার ছুটির দিনে অন্তত ১৫–২০ মিনিট আগে বাস স্ট্যান্ডে পৌঁছানো সুবিধাজনক।"
         tip_en = (
             f"The earliest listed departure leaves around <strong>{first_bus}</strong>"
@@ -1109,6 +1146,38 @@ def generate_about_route_html(origin, destination, buses, stoppages=None, fare_i
     else:
         tip_en = "Departure slots on local/frequency corridors can vary based on traffic and passenger demand. Confirm current counter or conductor timings at the stand before starting."
         tip_bn = "লোকাল বা ফ্রিকোয়েন্সি রুটে যাত্রীচাপ ও রাস্তার পরিস্থিতির ওপর নির্ভর করে বাস ছাড়ার সময় কিছুটা বদলাতে পারে; যাত্রার আগে স্ট্যান্ড কাউন্টারে নিশ্চিত হন।"
+
+    # Nearest railway backup (computed from stops nearest_station data)
+    o_rail = _nearest_rail_for(origin)
+    d_rail = _nearest_rail_for(destination)
+    rail_html = ""
+    if o_rail or d_rail:
+        r_en_parts, r_bn_parts = [], []
+        if o_rail:
+            r_en_parts.append(f"near {esc(origin)}: {esc(o_rail[0])}")
+            r_bn_parts.append(f"{esc(bn_orig)}-এর কাছে {esc(o_rail[1])}")
+        if d_rail and (not o_rail or d_rail[0] != o_rail[0]):
+            r_en_parts.append(f"near {esc(destination)}: {esc(d_rail[0])}")
+            r_bn_parts.append(f"{esc(bn_dest)}-এর কাছে {esc(d_rail[1])}")
+        if r_en_parts:
+            rail_html = f"""<p style="margin:0 0 10px">
+        <span class="label-en"><strong>Railway backup:</strong> Nearest railway hubs are {'; '.join(r_en_parts)} if buses are full during peak hours.</span>
+        <span class="label-bn"><strong>ট্রেনের বিকল্প:</strong> বাসে ভিড় থাকলে নিকটতম রেল স্টেশন হলো {'; '.join(r_bn_parts)}।</span>
+      </p>"""
+
+    # Visible schedule source attribution (E-E-A-T trust signal)
+    srcs = []
+    for b in (buses or []):
+        s_txt = str(b.get("source") or "").strip()
+        if s_txt and s_txt not in srcs:
+            srcs.append(s_txt)
+    src_str = ", ".join(srcs[:4]) if srcs else "state transport charts and field timetables"
+    src_html = (
+        f'<div style="margin-top:8px;font-size:12px;color:var(--ink-dim,#665)">'
+        f'<span class="label-en">Timetable sources: {esc(src_str)}. Confirm final bay and departure at the counter before boarding.</span>'
+        f'<span class="label-bn">সময়সূচির সূত্র: {esc(src_str)}। ওঠার আগে কাউন্টারে নিশ্চিত হয়ে নিন।</span>'
+        f'</div>'
+    )
 
     # Contextual link to one matching Travel & Stand Guide
     guide_link = _pick_guide_link(origin, destination)
@@ -1164,11 +1233,13 @@ def generate_about_route_html(origin, destination, buses, stoppages=None, fare_i
         </p>
         {stoppages_html}
         {stand_html}
+        {rail_html}
         <div style="background:var(--surface-2,#f6f0e2);border-left:3px solid var(--amber,#b8791f);padding:10px 14px;border-radius:0 8px 8px 0;margin-top:12px;font-size:13px">
           <strong style="display:inline-flex;align-items:center;gap:5px;color:var(--ink,#211c16)">{svg_icon("lightbulb", 13)} <span class="label-en">Passenger Note:</span><span class="label-bn">যাত্রী পরামর্শ:</span></strong>
           <span class="label-en">{tip_en}</span>
           <span class="label-bn">{tip_bn}</span>
         </div>
+        {src_html}
         {guide_html}
       </div>
     </div>

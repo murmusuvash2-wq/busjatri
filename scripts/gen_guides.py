@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Generate BusJatri's dedicated Travel & Bus Stand Guides hub (/guides/) and 20 unique
-well-researched editorial guides (bilingual EN/BN, mobile-first, AdSense-ready).
+"""Generate BusJatri's dedicated Travel & Bus Stand Guides hub (/guides/) and 24
+editorial commuter guides (bilingual EN/BN, mobile-first, AdSense-ready).
 
 Also updates sitemap-extra.xml with clean /guides/ and /guides/<slug> URLs.
 """
@@ -73,27 +73,41 @@ GUIDES = [
         ],
         "sections": [
             (
-                "Two Adjoining Hubs — Which Stand Should You Walk To?",
-                "দুটি সংলগ্ন টার্মিনাস — কোন বাসের জন্য কোথায় যাবেন?",
-                "First-time passengers often confuse <strong>Esplanade (Dharmatala)</strong> with <strong>Babughat</strong> because they sit less than a 10-minute walk apart across Maidan. Use <strong>Esplanade (Shaheed Minar / L-20 / Rani Rashmoni Avenue bays)</strong> for most government corporation buses — SBSTC, NBSTC Rocket, and WBTC AC express shuttles to Digha, Burdwan, Durgapur, Asansol, Bakkhali, and Haldia. Walk toward <strong>Babughat (Strand Road beside Eden Gardens &amp; Outram Ghat)</strong> if you are boarding private night sleepers, North Bengal semi-sleepers, or interstate coaches.",
+                "Two Adjoining Hubs: Which Stand Should You Walk To?",
+                "দুটি সংলগ্ন টার্মিনাস: কোন বাসের জন্য কোথায় যাবেন?",
+                "First-time passengers often mix up <strong>Esplanade (Dharmatala)</strong> and <strong>Babughat</strong> because both sit within a 10-minute walk across Maidan. Use <strong>Esplanade (Shaheed Minar, L-20, and Rani Rashmoni Avenue bays)</strong> for most government corporation buses: SBSTC, NBSTC Rocket, and WBTC AC express shuttles to Digha, Burdwan, Durgapur, Asansol, Bakkhali, and Haldia. Walk toward <strong>Babughat (Strand Road beside Eden Gardens and Outram Ghat)</strong> if you are boarding private night sleepers, North Bengal semi-sleepers, or interstate coaches toward Jharkhand, Bihar, and Odisha.",
                 "প্রথমবার আসা যাত্রীরা অনেক সময় <strong>এসপ্ল্যানেড (ধর্মতলা)</strong> ও <strong>বাবুঘাট</strong> গুলিয়ে ফেলেন। মনে রাখবেন: <strong>এসপ্ল্যানেড (শহীদ মিনার ও রানি রাসমণি রোড সংলগ্ন)</strong> হলো SBSTC, NBSTC এবং WBTC সরকারি এসি ও এক্সপ্রেস বাসের মূল কেন্দ্র (দীঘা, বর্ধমান, দুর্গাপুর, হলদিয়া, বকখালি)। অন্যদিকে প্রাইভেট নাইট স্লিপার, উত্তরবঙ্গ ভলভো ও আন্তঃরাজ্য বাসের বড় অংশ <strong>বাবুঘাট (স্ট্র্যান্ড রোড, ইডেন গার্ডেন্সের পাশে)</strong> থেকে ছাড়ে।",
             ),
             (
                 "Nearest Metro Exits & Rail Connections",
                 "নিকটতম মেট্রো গেট ও রেল যোগাযোগ",
-                "<strong>Esplanade Metro Station</strong> sits directly on top of the Blue Line (Dakshineswar–Kavi Subhash) and Green Line interchange connecting Howrah Maidan and Sealdah. Taking the Shaheed Minar / Dorina Crossing exits puts you within 2–4 minutes of SBSTC reservation counters. From Howrah Railway Station, take the Green Line Metro (5–7 mins under the Hooghly) to Esplanade or hop a BBD Bag / Strand Road bus.",
-                "<strong>এসপ্ল্যানেড মেট্রো স্টেশন</strong> ব্লু লাইন ও গ্রিন লাইন (হাওড়া ময়দান–সেক্টর ফাইভ) মেট্রোর সংযোগস্থল। শহীদ মিনার বা ডোরিনা ক্রসিং গেট দিয়ে বেরোলে ২–৪ মিনিটেই SBSTC ও WBTC কাউন্টারে পৌঁছানো যায়। হাওড়া স্টেশন থেকে গ্রিন লাইন মেট্রোতে মাত্র ৫–৭ মিনিটে এসপ্ল্যানেড আসা সম্ভব।",
+                "<strong>Esplanade Metro Station</strong> sits directly on the Blue Line (Dakshineswar to Kavi Subhash) and Green Line interchange connecting Howrah Maidan and Sealdah. Taking the Shaheed Minar or Dorina Crossing exit puts you within 2 to 4 minutes of SBSTC reservation counters. From Howrah Railway Station, take the Green Line Metro under the Hooghly (around 6 minutes) to Esplanade or catch a BBD Bag / Strand Road bus.",
+                "<strong>এসপ্ল্যানেড মেট্রো স্টেশন</strong> ব্লু লাইন ও গ্রিন লাইন (হাওড়া ময়দান–শিয়ালদহ–সেক্টর ফাইভ) মেট্রোর সংযোগস্থল। শহীদ মিনার বা ডোরিনা ক্রসিং গেট দিয়ে বেরোলে ২ থেকে ৪ মিনিটেই SBSTC ও WBTC কাউন্টারে পৌঁছানো যায়। হাওড়া স্টেশন থেকে গ্রিন লাইন মেট্রোতে মাত্র ৬ মিনিটে এসপ্ল্যানেড আসা সম্ভব।",
+            ),
+            (
+                "Counter Queues, Waiting Bays & Luggage Checks",
+                "কাউন্টার লাইন, ওয়েটিং বে ও লাগেজ নিয়ম",
+                "State corporation counters around Shaheed Minar open early (around 4:30 AM) for same-day ordinary and non-AC express departures. Keep cash or UPI ready for conductors on unreserved runs, because network drops occasionally inside the crowded Strand Road parking lanes. Over at Babughat, private agents stand outside tin-roofed booking kiosks along Strand Road: always inspect the bus number plate and departure bay board before handing over bags.",
+                "শহীদ মিনার চত্বরের সরকারি কাউন্টার ভোর সাড়ে ৪টে নাগাদ খুলে যায়। সাধারণ বা আনরিজার্ভড বাসে ওঠার পর কন্ডাক্টরকেই ভাড়া দিতে হয়, তাই খুচরো টাকা সঙ্গে রাখা ভালো। বাবুঘাটে স্ট্র্যান্ড রোডের ধারের প্রাইভেট কাউন্টার থেকে টিকিট নিলে বাসের নম্বর প্লেট ও ছাড়ার সময় বোর্ডে মিলিয়ে তবেই লাগেজ তুলুন।",
+            ),
+            (
+                "Early Morning First Runs & Night Coach Cutoffs",
+                "ভোরের প্রথম বাস ও রাতের শেষ সময়",
+                "First departures for Digha, Arambagh, Burdwan, and Tarapith leave Esplanade between 4:45 AM and 5:30 AM, clearing Vidyasagar Setu and Dankuni before office traffic builds. North Bengal NBSTC Rocket and private Siliguri Volvos cluster heavily between 6:30 PM and 9:30 PM. After 10:00 PM, regular South Bengal district service winds down, leaving mostly overnight long-haul coaches.",
+                "দীঘা, আরামবাগ, বর্ধমান ও তারাপীঠের প্রথম বাস ভোর ৪:৪৫ থেকে ৫:৩০-এর মধ্যে ছাড়ে, ফলে শহরের জ্যাম ছাড়িয়ে দ্রুত বেরোনো যায়। শিলিগুড়ি ও উত্তরবঙ্গের NBSTC রকেট এবং প্রাইভেট ভলভো বাসগুলো মূলত সন্ধ্যা ৬:৩০ থেকে রাত ৯:৩০-এর মধ্যে ছাড়ে। রাত ১০টার পর দক্ষিণবঙ্গের লোকাল ও এক্সপ্রেস বাস কমে যায়।",
             ),
             (
                 "Peak Crowd Hours & Boarding Precautions",
                 "ভিড়ের সময় ও যাত্রী সতর্কতা",
-                "Friday evenings (5:00 PM–9:00 PM) and Saturday mornings (6:00 AM–8:30 AM) see long queues along Digha and North Bengal departure bays. Reach at least 25 minutes before departure, double-check the route board (especially whether an express stops at Santragachi or Kolaghat), and only purchase corporation tickets inside official SBSTC/NBSTC/WBTC booths or from uniformed conductors inside the bus.",
+                "Friday evenings (5:00 PM to 9:00 PM) and Saturday mornings (6:00 AM to 8:30 AM) see long queues along Digha and North Bengal departure bays. Reach at least 25 minutes before departure, verify the route board (especially whether an express stops at Santragachi or Kolaghat), and buy corporation tickets only inside official SBSTC/NBSTC/WBTC booths or from uniformed conductors inside the bus.",
                 "শুক্রবার সন্ধ্যা ও শনিবার ভোরের দিকে দীঘা ও উত্তরবঙ্গের বাসে সবচেয়ে বেশি ভিড় হয়। অন্তত ২৫ মিনিট আগে পৌঁছান এবং সরকারি বাসের টিকিট কেবল নির্দিষ্ট কাউন্টার বা বাসের ভেতরের কন্ডাক্টরের কাছ থেকেই কাটুন।",
             ),
         ],
         "faqs": [
-            ("How far is Babughat from Esplanade Metro Station?", "Babughat Strand Road stand is about 700–900 metres west of Esplanade Metro Gate (8–12 minutes on foot across Eden Gardens side).", "এসপ্ল্যানেড মেট্রো থেকে বাবুঘাটের দূরত্ব কত?", "এসপ্ল্যানেড মেট্রো গেট থেকে হেঁটে প্রায় ৮–১২ মিনিট (প্রায় ৮০০ মিটার পশ্চিমে স্ট্র্যান্ড রোডের ধারে)।"),
+            ("How far is Babughat from Esplanade Metro Station?", "Babughat Strand Road stand is about 700 to 900 metres west of Esplanade Metro Gate (8 to 12 minutes on foot across the Eden Gardens side).", "এসপ্ল্যানেড মেট্রো থেকে বাবুঘাটের দূরত্ব কত?", "এসপ্ল্যানেড মেট্রো গেট থেকে হেঁটে প্রায় ৮ থেকে ১২ মিনিট (প্রায় ৮০০ মিটার পশ্চিমে স্ট্র্যান্ড রোডের ধারে)।"),
             ("Do Kolkata to Digha buses leave from Esplanade?", "Yes, both SBSTC government buses and private morning/night AC coaches to Digha depart frequently from the Esplanade and Babughat bays.", "এসপ্ল্যানেড থেকে কি দীঘার বাস ছাড়ে?", "হ্যাঁ, SBSTC সরকারি এবং বহু প্রাইভেট এসি ও নন-এসি বাস এসপ্ল্যানেড ও বাবুঘাট থেকে ছাড়ে।"),
+            ("Which station is faster for reaching Esplanade Bus Stand: Howrah or Sealdah?", "Both connect directly via the Green Line Metro to Esplanade. From Howrah Station it takes around 6 minutes under the river; from Sealdah it takes around 5 minutes.", "হাওড়া না শিয়ালদহ — কোন স্টেশন থেকে এসপ্ল্যানেড যাওয়া সহজ?", "দুটো স্টেশন থেকেই গ্রিন লাইন মেট্রোতে সরাসরি ৫–৭ মিনিটে এসপ্ল্যানেড পৌঁছানো যায়।"),
+            ("Can I store luggage at Esplanade or Babughat before a night bus?", "Official cloakroom counters are inside Howrah and Sealdah railway stations rather than the open bus bays, so keep valuables with you if arriving hours early.", "রাতের বাসের আগে এসপ্ল্যানেড বা বাবুঘাটে লাগেজ রাখার জায়গা আছে কি?", "বাস স্ট্যান্ড চত্বরে আলাদা ক্লোকরুম নেই; বেশি সময় হাতে থাকলে হাওড়া বা শিয়ালদহ স্টেশনের ক্লোকরুম ব্যবহার করা নিরাপদ।"),
         ],
     },
     {
@@ -103,10 +117,10 @@ GUIDES = [
         "tag_bn": "সল্টলেক হাব",
         "title_en": "Karunamoyee (Salt Lake) Central Bus Terminus & Metro Guide",
         "title_bn": "করুণাময়ী (সল্টলেক) সেন্ট্রাল বাস টার্মিনাস ও মেট্রো গাইড",
-        "seo_title": "Karunamoyee Bus Stand Guide — Express & Volvo AC | BusJatri",
+        "seo_title": "Karunamoyee Bus Stand Guide: Express & Volvo AC | BusJatri",
         "desc": "Complete Karunamoyee Central Bus Terminus (Salt Lake) guide: Green Line Metro transfer, Sector V IT connections, Durgapur, Burdwan, Asansol & Digha buses.",
-        "summary_en": "Why Salt Lake, New Town & Sector V commuters prefer Karunamoyee over downtown Kolkata — Metro interchange, SBSTC AC Volvo bays & peak-hour tips.",
-        "summary_bn": "সল্টলেক, নিউটাউন ও সেক্টর ফাইভের যাত্রীরা কেন করুণাময়ী ব্যবহার করেন — মেট্রো সংযোগ, দুর্গাপুর-বর্ধমান-আসানসোল এসি বাস ও অফিস টাইম টিপস।",
+        "summary_en": "Why Salt Lake, New Town and Sector V commuters use Karunamoyee instead of downtown Kolkata: Metro interchange, SBSTC AC Volvo bays, and peak-hour tips.",
+        "summary_bn": "সল্টলেক, নিউটাউন ও সেক্টর ফাইভের যাত্রীরা কেন করুণাময়ী ব্যবহার করেন: মেট্রো সংযোগ, দুর্গাপুর-বর্ধমান-আসানসোল এসি বাস ও অফিস টাইম টিপস।",
         "routes": [
             ("../bus-time-table/karunamoyee-to-durgapur", "Karunamoyee → Durgapur", "করুণাময়ী → দুর্গাপুর"),
             ("../bus-time-table/karunamoyee-to-burdwan", "Karunamoyee → Burdwan", "করুণাময়ী → বর্ধমান"),
@@ -116,27 +130,40 @@ GUIDES = [
         ],
         "sections": [
             (
-                "Why Karunamoyee Beats Downtown Traffic for East Kolkata",
-                "পূর্ব কলকাতা ও সল্টলেকের জন্য কেন করুণাময়ী সেরা",
-                "Located next to Mayukh Bhavan in Salt Lake Sector II, <strong>Karunamoyee Central Bus Terminus (CSTC/SBSTC/NBSTC)</strong> lets eastern Kolkata, New Town, and Sector V passengers board highway coaches without battling central Esplanade traffic. North-bound and GT Road expresses exit quickly via Chingrighata/Ultadanga, Belghoria Expressway, and Bally Bridge onto NH-19.",
-                "সল্টলেক সেক্টর-২-এর ময়ূখ ভবনের পাশে অবস্থিত <strong>করুণাময়ী সেন্ট্রাল বাস টার্মিনাস</strong> থেকে উঠলে সেন্ট্রাল কলকাতার যানজট এড়িয়ে সহজেই বেলঘরিয়া এক্সপ্রেসওয়ে হয়ে NH-19 ধরা যায়।",
+                "Why Karunamoyee Saves Time for East Kolkata",
+                "পূর্ব কলকাতা ও সল্টলেকের জন্য কেন করুণাময়ী সুবিধাজনক",
+                "Located next to Mayukh Bhavan in Salt Lake Sector II, <strong>Karunamoyee Central Bus Terminus (CSTC/SBSTC/NBSTC)</strong> lets eastern Kolkata, New Town, and Sector V passengers board highway coaches without crossing central Esplanade traffic. North-bound and GT Road expresses exit quickly via Chingrighata, Ultadanga, Belghoria Expressway, and Bally Bridge onto NH-19.",
+                "সল্টলেক সেক্টর-২-এর ময়ূখ ভবনের পাশে অবস্থিত <strong>করুণাময়ী সেন্ট্রাল বাস টার্মিনাস</strong> থেকে উঠলে সেন্ট্রাল কলকাতার যানজট এড়িয়ে সহজেই বেলঘরিয়া এক্সপ্রেসওয়ে হয়ে NH-19 ধরা যায়।",
             ),
             (
                 "Green Line Metro & Sector V Connectivity",
                 "গ্রিন লাইন মেট্রো ও সেক্টর ফাইভ যোগাযোগ",
-                "<strong>Karunamoyee Metro Station</strong> on East–West Green Line opens right outside the bus terminal gates. Software professionals working in Webel More, College More, or New Town Action Area I can reach Karunamoyee within 10–15 minutes and step directly onto SBSTC Volvo, Burdwan, Durgapur, Asansol, Digha, or Siliguri expresses.",
-                "টার্মিনাসের ঠিক বাইরেই ইস্ট-ওয়েস্ট গ্রিন লাইনের <strong>করুণাময়ী মেট্রো স্টেশন</strong> রয়েছে। সেক্টর ফাইভ, টেকনোপলিস বা শিয়ালদহ থেকে মাত্র ১০–১৫ মিনিটে পৌঁছে দুর্গাপুর, বর্ধমান, আসানসোল বা দীঘার বাস ধরা যায়।",
+                "<strong>Karunamoyee Metro Station</strong> on the East-West Green Line opens right outside the bus terminal gates. Software staff working in Webel More, College More, or New Town Action Area I reach Karunamoyee within 10 to 15 minutes and step directly onto SBSTC Volvo, Burdwan, Durgapur, Asansol, Digha, or Siliguri expresses.",
+                "টার্মিনাসের ঠিক বাইরেই ইস্ট-ওয়েস্ট গ্রিন লাইনের <strong>করুণাময়ী মেট্রো স্টেশন</strong> রয়েছে। সেক্টর ফাইভ, টেকনোপলিস বা শিয়ালদহ থেকে মাত্র ১০ থেকে ১৫ মিনিটে পৌঁছে দুর্গাপুর, বর্ধমান, আসানসোল বা দীঘার বাস ধরা যায়।",
+            ),
+            (
+                "Terminus Bays, Booking Window & Luggage Waiting",
+                "টার্মিনাস বে, বুকিং উইন্ডো ও অপেক্ষার ব্যবস্থা",
+                "Inside the gated terminus yard, WBTC city shuttles park on the outer ring near the metro exit while outstation <strong>SBSTC, NBSTC, and Volvo</strong> buses line up along the inner shaded bays. The computerized reservation counter sits beside the main admin building; carry a digital or printed copy of your online ticket when boarding evening AC departures.",
+                "টার্মিনাসের ভেতরে মেট্রো গেটের কাছের অংশে সিটি বাস এবং ভেতরের শেডযুক্ত বে-তে দূরপাল্লার <strong>SBSTC, NBSTC ও ভলভো</strong> বাস দাঁড়ায়। সন্ধ্যার এসি বাসের জন্য অনলাইন টিকিটের কপি ফোনে তৈরি রাখুন।",
+            ),
+            (
+                "New Town, Howrah & Garia Feeder Buses",
+                "নিউটাউন, হাওড়া ও গড়িয়া সংযোগকারী বাস",
+                "Besides long-distance express coaches, Karunamoyee acts as a major interchange for AC city shuttles toward Howrah Station, Ballygunge, Jadavpur, Garia, and New Town Eco Park. Travelers landing at Netaji Subhas Chandra Bose International Airport can reach Karunamoyee via VIP Road or New Town MAR in 25 to 40 minutes.",
+                "দূরপাল্লার বাস ছাড়াও করুণাময়ী থেকে হাওড়া স্টেশন, বালিগঞ্জ, যাদবপুর, গড়িয়া ও নিউটাউনের প্রচুর সিটি এসি বাস চলে। এয়ারপোর্ট থেকে নিউটাউন বা ভিআইপি রোড হয়ে ২৫–৪০ মিনিটে এখানে পৌঁছানো যায়।",
             ),
             (
                 "Peak Office Rush & Advance Seat Booking",
                 "অফিস টাইমের ভিড় ও অগ্রিম সিট বুকিং",
-                "Every Friday evening (5:00 PM–8:30 PM) sees heavy weekend migration toward Burdwan, Durgapur, Asansol and Bankura, while Sunday nights bring high return arrivals from districts. Book SBSTC AC Volvo seats in advance on long weekends; on regular weekdays, non-AC express services run at steady intervals from early morning till night.",
+                "Every Friday evening (5:00 PM to 8:30 PM) sees heavy weekend travel toward Burdwan, Durgapur, Asansol, and Bankura, while Sunday nights bring high return arrivals from districts. Book SBSTC AC Volvo seats in advance on long weekends; on regular weekdays, non-AC express services run at steady intervals from early morning till night.",
                 "প্রতি শুক্রবার সন্ধ্যা ৫টা থেকে রাত ৮:৩০ অবধি বর্ধমান, দুর্গাপুর ও আসানসোলের বাসে প্রচণ্ড ভিড় থাকে। ছুটির দিনে ভলভো এসি বাসের সিট আগে বুক করে রাখা নিরাপদ।",
             ),
         ],
         "faqs": [
-            ("Can I walk from Karunamoyee Metro to Karunamoyee Bus Stand?", "Yes — the Karunamoyee Green Line Metro station sits right adjacent to the main bus terminal entrance (less than 2 minutes walk).", "করুণাময়ী মেট্রো থেকে বাস স্ট্যান্ড কতটা দূরে?", "মেট্রো স্টেশনের গেট থেকে মাত্র ১–২ মিনিট হাঁটা দূরত্বে করুণাময়ী সেন্ট্রাল বাস টার্মিনাস।"),
-            ("Are there late-night buses from Karunamoyee?", "Selected express services toward Durgapur, Asansol and Siliguri depart in the evening/night window; verify exact night timings before arriving late.", "করুণাময়ী থেকে কি রাতের বাস মেলে?", "হ্যাঁ, দুর্গাপুর, আসানসোল ও শিলিগুড়ির কিছু সান্ধ্য ও রাতের এক্সপ্রেস বাস এখান থেকে ছাড়ে।"),
+            ("Can I walk from Karunamoyee Metro to Karunamoyee Bus Stand?", "Yes, the Karunamoyee Green Line Metro station sits right adjacent to the main bus terminal entrance (less than 2 minutes on foot).", "করুণাময়ী মেট্রো থেকে বাস স্ট্যান্ড কতটা দূরে?", "মেট্রো স্টেশনের গেট থেকে মাত্র ১ থেকে ২ মিনিট হাঁটা দূরত্বে করুণাময়ী সেন্ট্রাল বাস টার্মিনাস।"),
+            ("Are there late-night buses from Karunamoyee?", "Selected express services toward Durgapur, Asansol, and Siliguri depart in the evening/night window; check departure timings before arriving late.", "করুণাময়ী থেকে কি রাতের বাস মেলে?", "হ্যাঁ, দুর্গাপুর, আসানসোল ও শিলিগুড়ির কিছু সান্ধ্য ও রাতের এক্সপ্রেস বাস এখান থেকে ছাড়ে।"),
+            ("Does Karunamoyee have direct buses to Digha?", "Yes, morning WBTC and SBSTC express coaches run directly from Karunamoyee to Digha via EM Bypass, Vidyasagar Setu, and NH-16.", "করুণাময়ী থেকে কি দীঘার সরাসরি বাস চলে?", "হ্যাঁ, সকালের দিকে বাইপাস ও বিদ্যাসাগর সেতু হয়ে করুণাময়ী থেকে দীঘার সরাসরি সরকারি বাস ছাড়ে।"),
         ],
     },
     {
@@ -146,9 +173,9 @@ GUIDES = [
         "tag_bn": "উপকূলীয় রুট",
         "title_en": "Kolkata to Digha, Mandarmani & Contai Bus Travel Guide",
         "title_bn": "কলকাতা থেকে দীঘা, মন্দারমণি ও কাঁথি বাস ভ্রমণ গাইড",
-        "seo_title": "Kolkata to Digha Bus Guide — Timings, Fare & AC | BusJatri",
+        "seo_title": "Kolkata to Digha Bus Guide: Timings, Fare & AC | BusJatri",
         "desc": "Kolkata to Digha bus guide (Esplanade, Barasat & Garia): Kolaghat halts, Old vs New Digha stops, SBSTC/Volvo AC timings & return tips.",
-        "summary_en": "Practical guide covering SBSTC & AC Volvo options, Esplanade vs Santragachi vs Barasat boarding, Kolaghat tea breaks, Mandarmani/Tajpur drop points, and Sunday returns.",
+        "summary_en": "Practical guide covering SBSTC and AC Volvo options, Esplanade vs Santragachi vs Barasat boarding, Kolaghat tea breaks, Mandarmani drop points, and Sunday returns.",
         "summary_bn": "এসপ্ল্যানেড, করুণাময়ী, গড়িয়া ও বারাসাত থেকে দীঘা যাওয়ার বাস, কোলাঘাট বিরতি, মন্দারমণি–তাজপুরের স্টপ এবং রবিবারে ফেরার কৌশল।",
         "routes": [
             ("../bus-time-table/kolkata-to-digha", "Kolkata → Digha", "কলকাতা → দীঘা"),
@@ -161,25 +188,38 @@ GUIDES = [
             (
                 "Choosing the Best Boarding Point Around Kolkata",
                 "কলকাতার কোন প্রান্ত থেকে দীঘার বাস ধরবেন",
-                "While <strong>Esplanade &amp; Babughat</strong> have the highest bus count, residents of North 24 Parganas and South Kolkata do not need to commute into central Dharmatala. Direct SBSTC and private coaches run from <strong>Barasat (via Airport &amp; Dunlop)</strong>, <strong>Habra</strong>, <strong>Karunamoyee (Salt Lake)</strong>, and <strong>Garia (EM Bypass)</strong>. Boarding at <strong>Santragachi</strong> saves roughly 35–45 minutes of city traffic.",
+                "While <strong>Esplanade and Babughat</strong> have the highest bus count, residents of North 24 Parganas and South Kolkata do not need to commute into central Dharmatala. Direct SBSTC and private coaches run from <strong>Barasat (via Airport and Dunlop)</strong>, <strong>Habra</strong>, <strong>Karunamoyee (Salt Lake)</strong>, and <strong>Garia (EM Bypass)</strong>. Boarding at <strong>Santragachi</strong> saves roughly 35 to 45 minutes of city traffic.",
                 "এসপ্ল্যানেড ছাড়াও উত্তর ২৪ পরগনার জন্য <strong>বারাসাত–এয়ারপোর্ট</strong>, হাবড়া, সল্টলেকের জন্য <strong>করুণাময়ী</strong> এবং দক্ষিণ কলকাতার জন্য <strong>গড়িয়া</strong> থেকে সরাসরি দীঘার বাস ছাড়ে।",
             ),
             (
                 "Highway Stoppages, Kolaghat Halt & Beach Drops",
                 "হাইওয়ে স্টপেজ, কোলাঘাট বিরতি ও সৈকত ড্রপ",
-                "Most buses cross Vidyasagar Setu and Kona Expressway onto <strong>NH-16 (Bombay Road)</strong>, making a short tea/breakfast halt near <strong>Kolaghat</strong> before turning south via Nandakumar onto <strong>NH-116B</strong> through Contai (Kanthi). Going to <strong>Mandarmani</strong> or <strong>Tajpur</strong>? Ask the conductor to drop you at <strong>Chawlkhola</strong> or <strong>Balisai</strong> crossing for local trekkers/totos. In Digha, coaches halt at both <strong>Old Digha</strong> and <strong>New Digha</strong> stands.",
+                "Most buses cross Vidyasagar Setu and Kona Expressway onto <strong>NH-16 (Bombay Road)</strong>, making a short 15-minute tea/breakfast halt near <strong>Kolaghat</strong> before turning south via Nandakumar onto <strong>NH-116B</strong> through Contai (Kanthi). Heading to <strong>Mandarmani</strong> or <strong>Tajpur</strong>? Tell the conductor early so you can step down at <strong>Chawlkhola</strong> or <strong>Balisai</strong> crossing for local trekkers and totos.",
                 "প্রায় সব বাস কোনা এক্সপ্রেসওয়ে ও NH-16 ধরে <strong>কোলাঘাট</strong>-এ চা-জলখাবারের বিরতি নিয়ে নন্দকুমার ও <strong>কাঁথি</strong> হয়ে যায়। <strong>মন্দারমণি</strong> বা <strong>তাজপুর</strong> যেতে চাইলে কন্ডাক্টরকে বলে <strong>চাউলখোলা</strong> বা <strong>বালিসাই</strong> মোড়ে নামুন।",
+            ),
+            (
+                "Old Digha vs New Digha Stands: Where Does the Bus End?",
+                "ওল্ড দীঘা বনাম নিউ দীঘা স্ট্যান্ড",
+                "Most Kolkata coaches drop passengers first along the <strong>Old Digha Sea Beach Gate / Depot</strong> road and then continue 2.5 km west to terminate at <strong>New Digha SBSTC Terminus</strong> near the railway station. Double-check your hotel zone beforehand: staying near Biswa Bangla Park or Amarabati means getting down at New Digha, while Old Digha stays are walkable from the depot stop.",
+                "বেশিরভাগ বাস প্রথমে <strong>ওল্ড দীঘা ডিপো ও সৈকত গেটের</strong> কাছে যাত্রী নামিয়ে তারপর প্রায় ২.৫ কিমি এগিয়ে <strong>নিউ দীঘা স্টেশন সংলগ্ন টার্মিনাসে</strong> শেষ হয়। আপনার হোটেল কোন দিকে তা দেখে আগে ঠিক করে নামুন।",
+            ),
+            (
+                "SBSTC Non-AC, Volvo AC & Private Sleeper Comparison",
+                "সরকারি নন-এসি, ভলভো এসি বনাম প্রাইভেট বাস",
+                "<strong>SBSTC Non-AC express coaches</strong> run every 30 to 45 minutes through the morning at economical state fares and take about 4.5 to 5 hours. <strong>WBTC and SBSTC AC Volvos</strong> cost more, keep fixed air-conditioned halts, and suit families with elderly travelers or summer midday runs. Private late-night coaches departing Babughat between 10:00 PM and 11:30 PM reach Digha right around sunrise.",
+                "<strong>SBSTC নন-এসি এক্সপ্রেস</strong> কম ভাড়ায় সকাল থেকেই নিয়মিত চলে (সময় লাগে প্রায় ৪.৫ থেকে ৫ ঘণ্টা)। গরমকালে বা পরিবারের বয়স্কদের সঙ্গে গেলে <strong>ভলভো এসি</strong> বেশি আরামদায়ক। বাবুঘাট থেকে রাত ১০টা–১১:৩০-এর প্রাইভেট বাস ভোরের দিকে দীঘা পৌঁছায়।",
             ),
             (
                 "Beating Sunday Return Crowds",
                 "রবিবার ফেরার ভিড় এড়ানোর উপায়",
-                "Between 12:30 PM and 4:30 PM on Sundays, NH-116B near Contai and Kolaghat Toll Plaza slows down considerably. Catching a morning 6:00 AM–9:30 AM return coach from New Digha gives smoother highway speeds, or pick an evening departure after 6:00 PM.",
+                "Between 12:30 PM and 4:30 PM on Sundays, NH-116B near Contai and Kolaghat Toll Plaza slows down considerably. Catching a morning 6:00 AM to 9:30 AM return coach from New Digha gives smoother highway speeds, or pick an evening departure after 6:00 PM.",
                 "রবিবার দুপুর ১২:৩০ থেকে বিকেল ৪:৩০ পর্যন্ত কাঁথি ও কোলাঘাট টোল প্লাজায় গাড়ির চাপ খুব বেশি থাকে; সকালের বাস বা সন্ধ্যা ৬টার পরের বাস তুলনামূলক স্বস্তিদায়ক।",
             ),
         ],
         "faqs": [
             ("Where should I get down for Mandarmani on a Kolkata–Digha bus?", "Get down at Chawlkhola junction (between Contai and Ramnagar); shared autos and trekkers run from Chawlkhola toward Mandarmani.", "মন্দারমণি যাওয়ার জন্য দীঘা বাসে কোথায় নামতে হয়?", "কাঁথির পরে চাউলখোলা মোড়ে নেমে অটো বা ট্রেকার করে মন্দারমণি যাওয়া যায়।"),
             ("How long does Kolkata to Digha take by bus?", "Typically 4.5 to 5.5 hours depending on Vidyasagar Setu / Kolaghat traffic and whether the service is a non-stop AC coach.", "বাসে কলকাতা থেকে দীঘা যেতে কতক্ষণ লাগে?", "সাধারণত ৪.৫ থেকে ৫.৫ ঘণ্টা সময় লাগে (যানজট ও বিরতির ওপর নির্ভর করে)।"),
+            ("Can I board a Digha bus from New Digha for my return trip?", "Yes, nearly all SBSTC and private Kolkata coaches start loading passengers at New Digha Terminus before stopping briefly at Old Digha.", "ফেরার সময় নিউ দীঘা থেকে বাসে ওঠা যায়?", "হ্যাঁ, প্রায় সব SBSTC এবং প্রাইভেট বাস নিউ দীঘা টার্মিনাস থেকেই যাত্রী তোলা শুরু করে, তারপর ওল্ড দীঘায় থামে।"),
         ],
     },
     {
@@ -202,27 +242,34 @@ GUIDES = [
         ],
         "sections": [
             (
-                "Howrah Station — Railway-to-Bus Bay Orientation",
-                "হাওড়া স্টেশন — ট্রেন থেকে নেমে কোথায় বাস পাবেন",
-                "As soon as you exit Howrah Old or New Complex, follow signage toward the main bus terminus beside the Hooghly riverfront. WBTC AC shuttles (including airport <strong>VS-1 / VS-2</strong>, Esplanade, Salt Lake, and Garia services) line up along numbered lanes, while inter-district Hooghly, Arambagh, Amta, and Bankura buses board on the adjacent regional bays.",
+                "Howrah Station: Railway-to-Bus Bay Orientation",
+                "হাওড়া স্টেশন: ট্রেন থেকে নেমে কোথায় বাস পাবেন",
+                "As soon as you exit Howrah Old or New Complex, follow signage toward the main bus terminus beside the Hooghly riverfront. WBTC AC shuttles (including airport <strong>VS-1 and VS-2</strong>, Esplanade, Salt Lake, and Garia services) line up along numbered lanes, while inter-district Hooghly, Arambagh, Amta, and Bankura buses board on the adjacent regional bays.",
                 "হাওড়া স্টেশনের পুরনো বা নতুন কমপ্লেক্স থেকে বেরোলেই গঙ্গার পাড় বরাবর প্রধান বাস টার্মিনাস দেখা যায়। এখান থেকে বিমানবন্দর (VS সিরিজ), সল্টলেক, গড়িয়া, আরামবাগ ও হুগলির প্রচুর বাস ছাড়ে।",
             ),
             (
-                "Santragachi Terminus — The Highway Shortcut",
-                "সাঁতরাগাছি টার্মিনাস — হাইওয়ে শর্টকাট",
-                "Positioned on Kona Expressway right off NH-16, <strong>Santragachi</strong> is a major pickup halt for Digha, Haldia, Kharagpur, and Medinipur buses as well as a fast feeder for South Eastern Railway passengers arriving on Santragachi/Shalimar bound trains.",
+                "Old Complex vs New Complex Subway Shortcuts",
+                "পুরনো কমপ্লেক্স বনাম নতুন কমপ্লেক্স সাবওয়ে পথ",
+                "Passengers arriving on Platforms 17 to 23 (New Complex, mostly South Eastern trains) should use the pedestrian subway rather than crossing the outer cab ramp with bags: the subway lets you surface directly across from the main CTC/WBTC bus bays and Green Line Metro entrance.",
+                "১৭ থেকে ২৩ নম্বর প্ল্যাটফর্মে (নিউ কমপ্লেক্স) নামলে বাইরে ক্যাব র‍্যাম্প না পেরিয়ে যাত্রী সাবওয়ে ব্যবহার করুন; এতে সরাসরি বাস স্ট্যান্ড ও গ্রিন লাইন মেট্রো গেটের সামনে ওঠা যায়।",
+            ),
+            (
+                "Santragachi Terminus: The Highway Shortcut",
+                "সাঁতরাগাছি টার্মিনাস: হাইওয়ে শর্টকাট",
+                "Positioned on Kona Expressway right off NH-16, <strong>Santragachi</strong> is a fast pickup halt for Digha, Haldia, Kharagpur, and Medinipur buses as well as a convenient feeder for South Eastern Railway passengers arriving on Santragachi or Shalimar trains.",
                 "কোনা এক্সপ্রেসওয়ের ওপর <strong>সাঁতরাগাছি</strong> সাউথ ইস্টার্ন রেলওয়ে যাত্রীদের জন্য দারুণ পয়েন্ট; এখান থেকে সরাসরি দীঘা, হলদিয়া ও মেদিনীপুরগামী বাস ধরা যায়।",
             ),
             (
                 "Kolkata Airport (CCU) WBTC VS & AC Bus Corridors",
                 "কলকাতা এয়ারপোর্ট WBTC ভিএস ও এসি বাস রুট",
-                "Outside the integrated terminal arrivals level, WBTC operates <strong>AC / VS airport coaches</strong> connecting New Town (Biswa Bangla Gate, Eco Space), Salt Lake (Karunamoyee, Sector V), Howrah Station, Esplanade, and Garia/Tollygunge via VIP Road &amp; EM Bypass. Passengers travelling northward toward Burdwan, Durgapur, or North Bengal can also reach Belghoria Expressway / Airport Gate 1 to catch passing expresses.",
+                "Outside the integrated terminal arrivals level, WBTC operates <strong>AC and VS airport coaches</strong> connecting New Town (Biswa Bangla Gate, Eco Space), Salt Lake (Karunamoyee, Sector V), Howrah Station, Esplanade, and Garia/Tollygunge via VIP Road and EM Bypass. Passengers travelling north toward Burdwan, Durgapur, or North Bengal can walk out to Belghoria Expressway / Airport Gate 1 to catch passing expresses.",
                 "বিমানবন্দরের অ্যারাইভাল গেটের বাইরে থেকেই নিউটাউন, সল্টলেক, হাওড়া, এসপ্ল্যানেড ও গড়িয়ার উদ্দেশ্যে WBTC-র এসি ও VS শাটল বাস ছাড়ে।",
             ),
         ],
         "faqs": [
-            ("Are there direct buses from Kolkata Airport to Howrah Station?", "Yes — WBTC VS series and AC airport coaches run directly from Kolkata Airport Gate area toward Howrah Station via VIP Road, Ultadanga and Esplanade/MG Road.", "কলকাতা এয়ারপোর্ট থেকে কি হাওড়া স্টেশনের সরাসরি বাস আছে?", "হ্যাঁ, WBTC-র VS সিরিজ ও এসি বাস ভিআইপি রোড ও উল্টোডাঙ্গা হয়ে হাওড়া স্টেশনে যায়।"),
-            ("Do long-distance Digha buses stop at Santragachi?", "Yes, many Kolkata–Digha, Haldia and Midnapore express coaches travel via Vidyasagar Setu and Kona Expressway past Santragachi.", "দীঘা বা হলদিয়ার বাস কি সাঁতরাগাছিতে দাঁড়ায়?", "হ্যাঁ, বিদ্যাসাগর সেতু ও কোনা এক্সপ্রেসওয়ে হয়ে যাওয়া বেশিরভাগ বাসই সাঁতরাগাছি হয়ে যায়।"),
+            ("Are there direct buses from Kolkata Airport to Howrah Station?", "Yes, WBTC VS series and AC airport coaches run directly from Kolkata Airport Gate toward Howrah Station via VIP Road, Ultadanga, and Esplanade/MG Road.", "কলকাতা এয়ারপোর্ট থেকে কি হাওড়া স্টেশনের সরাসরি বাস আছে?", "হ্যাঁ, WBTC-র VS সিরিজ ও এসি বাস ভিআইপি রোড ও উল্টোডাঙ্গা হয়ে হাওড়া স্টেশনে যায়।"),
+            ("Do long-distance Digha buses stop at Santragachi?", "Yes, many Kolkata to Digha, Haldia, and Midnapore express coaches travel via Vidyasagar Setu and Kona Expressway past Santragachi.", "দীঘা বা হলদিয়ার বাস কি সাঁতরাগাছিতে দাঁড়ায়?", "হ্যাঁ, বিদ্যাসাগর সেতু ও কোনা এক্সপ্রেসওয়ে হয়ে যাওয়া বেশিরভাগ বাসই সাঁতরাগাছি হয়ে যায়।"),
+            ("Does Howrah Bus Stand have night buses to Arambagh or Bankura?", "Regional district buses toward Arambagh, Tarakeswar, and Bankura largely stop departing after 8:30 PM to 9:00 PM; only long-distance mail/overnight services continue later.", "হাওড়া বাস স্ট্যান্ড থেকে রাতে আরামবাগ বা বাঁকুড়ার বাস পাওয়া যায়?", "সাধারণত রাত সাড়ে ৮টা থেকে ৯টার পর আরামবাগ বা বাঁকুড়ার আঞ্চলিক বাস কমতে থাকে।"),
         ],
     },
     {
@@ -288,27 +335,34 @@ GUIDES = [
         ],
         "sections": [
             (
-                "Burdwan: Nawabhat vs Alisha — Never Confuse the Two Stands",
-                "বর্ধমান: নবাহাট বনাম আলিশা — দুটি আলাদা স্ট্যান্ডের পার্থক্য",
-                "Burdwan operates two separate highway terminals miles apart: <strong>Nawabhat Bus Stand</strong> (north side) serves Suri, Bolpur, Rampurhat, Katwa, Berhampore, Nabadwip and Bankura routes, whereas <strong>Alisha / Ullhas More Bus Stand</strong> (along NH-19) handles Kolkata, Karunamoyee, Durgapur, Panskura and Arambagh express services. Always check which stand your timetable specifies before taking an auto from Burdwan Railway Station.",
+                "Burdwan: Nawabhat vs Alisha (Keep the Stands Clear)",
+                "বর্ধমান: নবাহাট বনাম আলিশা স্ট্যান্ডের পার্থক্য",
+                "Burdwan operates two separate highway terminals miles apart: <strong>Nawabhat Bus Stand</strong> (north side) serves Suri, Bolpur, Rampurhat, Katwa, Berhampore, Nabadwip, and Bankura routes, whereas <strong>Alisha / Ullhas More Bus Stand</strong> (along NH-19) handles Kolkata, Karunamoyee, Durgapur, Panskura, and Arambagh express services. Always check which stand your timetable specifies before taking an auto from Burdwan Railway Station.",
                 "বর্ধমানে দুটি প্রধান স্ট্যান্ড সম্পূর্ণ আলাদা দিকে অবস্থিত: উত্তর দিকের <strong>নবাহাট স্ট্যান্ড</strong> থেকে সিউড়ি, বোলপুর, বহরমপুর, কাটোয়া ও বাঁকুড়ার বাস ছাড়ে, আর NH-19 সংলগ্ন <strong>আলিশা/উল্লাস মোড়</strong> হলো কলকাতা, করুণাময়ী, দুর্গাপুর ও পাঁশকুড়ার কেন্দ্র।",
             ),
             (
                 "Durgapur: City Centre vs Prantika/Benachity vs Railway Station",
                 "দুর্গাপুর: সিটি সেন্টার বনাম প্রান্তিকা/বেনাচিটি বনাম স্টেশন",
-                "<strong>Durgapur City Centre / Gandhi More</strong> is the primary SBSTC depot &amp; AC Volvo bay for Kolkata, Karunamoyee, Burdwan and Siliguri. <strong>Benachity / Prantika</strong> is key for Katwa, Nabadwip, Krishnanagar, and Suri buses, while <strong>Durgapur Railway Station Stand</strong> handles frequent Damodar Barrage shuttles to Barjora, Beliatore, Bankura, and Purulia.",
+                "<strong>Durgapur City Centre / Gandhi More</strong> is the primary SBSTC depot and AC Volvo bay for Kolkata, Karunamoyee, Burdwan, and Siliguri. <strong>Benachity / Prantika</strong> is key for Katwa, Nabadwip, Krishnanagar, and Suri buses, while <strong>Durgapur Railway Station Stand</strong> handles frequent Damodar Barrage shuttles to Barjora, Beliatore, Bankura, and Purulia.",
                 "<strong>সিটি সেন্টার</strong> হলো কলকাতা ও করুণাময়ীগামী SBSTC ও ভলভো বাসের প্রধান ডিপো; <strong>বেনাচিটি/প্রান্তিকা</strong> থেকে কৃষ্ণনগর, নবদ্বীপ ও কাটোয়ার বাস ছাড়ে; আর <strong>দুর্গাপুর স্টেশন স্ট্যান্ড</strong> থেকে বাঁকুড়া ও বড়জোড়ার ঘন ঘন বাস মেলে।",
+            ),
+            (
+                "City Centre SBSTC Counter vs NH-19 Bypass Boarding",
+                "সিটি সেন্টার কাউন্টার বনাম NH-19 বাইপাস পয়েন্ট",
+                "Reserved SBSTC Volvo coaches originating at Durgapur City Centre make brief highway pickups along <strong>Muchipara, Bidhannagar, and Durgapur More</strong> before hitting express speeds on NH-19. Late-night Kolkata passengers boarding mid-town should wait near the lit Gandhi More shelter rather than unlit highway laybys.",
+                "সিটি সেন্টার থেকে ছাড়া সরকারি ভলভো ও এক্সপ্রেস বাসগুলো <strong>মুচিপাড়া ও বিধাননগর</strong> হয়ে NH-19 ধরে। রাতের দিকে বাস ধরলে অন্ধকার হাইওয়ে না দাঁড়িয়ে গান্ধী মোড়ের আলোকিত ছাউনির নিচে অপেক্ষা করাই নিরাপদ।",
             ),
             (
                 "Asansol & Raniganj Highway Pickups",
                 "আসানসোল ও রানিগঞ্জ হাইওয়ে পয়েন্ট",
-                "From Asansol City Bus Stand (GT Road), services branch west toward Chittaranjan, Dhanbad and Purulia, south across Raniganj Punjabi More toward Bankura, and east along NH-19 through Andal and Durgapur to Kolkata &amp; Nabadwip.",
+                "From Asansol City Bus Stand (GT Road), services branch west toward Chittaranjan, Dhanbad, and Purulia, south across Raniganj Punjabi More toward Bankura, and east along NH-19 through Andal and Durgapur to Kolkata and Nabadwip.",
                 "আসানসোল সিটি স্ট্যান্ড থেকে একদিকে চিত্তরঞ্জন, ধানবাদ ও পুরুলিয়া এবং অন্যদিকে রানিগঞ্জ পঞ্জাবি মোড় হয়ে বাঁকুড়া, দুর্গাপুর ও কলকাতার বাস চলে।",
             ),
         ],
         "faqs": [
-            ("Where do Berhampore and Suri buses leave from in Burdwan?", "Berhampore, Suri, Bolpur, Katwa and Kalna buses depart from Barddhaman Nawabhat Bus Stand, not Alisha.", "বর্ধমান থেকে বহরমপুর ও সিউড়ির বাস কোন স্ট্যান্ড থেকে ছাড়ে?", "বর্ধমান নবাহাট বাস স্ট্যান্ড থেকেই বহরমপুর, সিউড়ি, বোলপুর ও কাটোয়ার বাস ছাড়ে।"),
-            ("Where do I catch Bankura buses in Durgapur?", "Walk right outside Durgapur Railway Station Bus Stand — frequent Bankura buses via Barjora and Beliatore operate throughout the day.", "দুর্গাপুরে বাঁকুড়া যাওয়ার বাস কোথায় পাব?", "দুর্গাপুর রেল স্টেশনের বাইরের বাস স্ট্যান্ড থেকেই বড়জোড়া–বেলিয়াতোড় হয়ে বাঁকুড়ার ঘন ঘন বাস ছাড়ে।"),
+            ("Where do Berhampore and Suri buses leave from in Burdwan?", "Berhampore, Suri, Bolpur, Katwa, and Kalna buses depart from Barddhaman Nawabhat Bus Stand, not Alisha.", "বর্ধমান থেকে বহরমপুর ও সিউড়ির বাস কোন স্ট্যান্ড থেকে ছাড়ে?", "বর্ধমান নবাহাট বাস স্ট্যান্ড থেকেই বহরমপুর, সিউড়ি, বোলপুর ও কাটোয়ার বাস ছাড়ে।"),
+            ("Where do I catch Bankura buses in Durgapur?", "Walk right outside Durgapur Railway Station Bus Stand: frequent Bankura buses via Barjora and Beliatore operate throughout the day.", "দুর্গাপুরে বাঁকুড়া যাওয়ার বাস কোথায় পাব?", "দুর্গাপুর রেল স্টেশনের বাইরের বাস স্ট্যান্ড থেকেই বড়জোড়া ও বেলিয়াতোড় হয়ে বাঁকুড়ার ঘন ঘন বাস ছাড়ে।"),
+            ("How long does Burdwan Nawabhat to Berhampore take by bus?", "Around 3.5 to 4.5 hours via Katwa and Kandi depending on bridge and railway level-crossing waits.", "বর্ধমান নবাহাট থেকে বাসে বহরমপুর যেতে কতক্ষণ লাগে?", "কাটোয়া ও কান্দি হয়ে সাধারণত ৩.৫ থেকে ৪.৫ ঘণ্টা সময় লাগে।"),
         ],
     },
     {
@@ -363,7 +417,7 @@ GUIDES = [
         "title_bn": "পশ্চিমবঙ্গের বাস ও টিকিট গাইড: SBSTC, NBSTC, WBTC ও বেসরকারি কোচ",
         "seo_title": "SBSTC, NBSTC & WBTC Bus Booking, Fare & Types | BusJatri",
         "desc": "West Bengal bus types & online ticket booking guide: SBSTC, NBSTC Rocket, WBTC/CSTC AC shuttles vs Private Volvo & rural buses.",
-        "summary_en": "Clear comparison of South Bengal (SBSTC), North Bengal (NBSTC), Kolkata (WBTC/CSTC), and Private bus services — ticketing, luggage, concessions & timing rules.",
+        "summary_en": "Comparison of South Bengal (SBSTC), North Bengal (NBSTC), Kolkata (WBTC/CSTC), and Private bus services: ticketing, luggage, concessions, and timing rules.",
         "summary_bn": "দক্ষিণবঙ্গ (SBSTC), উত্তরবঙ্গ (NBSTC), কলকাতা (WBTC/CSTC) এবং বেসরকারি ভলভো/লাইন বাসের টিকিট, লাগেজ ও চলাচলের নিয়মাবলী।",
         "routes": [
             ("../bus-time-table/sbstc-buses", "All SBSTC Buses", "সব SBSTC বাস"),
@@ -376,7 +430,7 @@ GUIDES = [
             (
                 "1. State Corporations: SBSTC, NBSTC & WBTC",
                 "১. সরকারি পরিবহন সংস্থা: SBSTC, NBSTC ও WBTC",
-                "<strong>SBSTC (South Bengal State Transport Corporation)</strong> operates primary intercity expresses &amp; AC Volvos across Kolkata, Digha, Burdwan, Durgapur, Asansol, Bankura, Purulia and Midnapore. <strong>NBSTC (North Bengal State Transport)</strong> runs the north-south trunk network including Siliguri, Cooch Behar, Malda, Balurghat and Kolkata Rocket services. <strong>WBTC (incorporating CSTC)</strong> manages Kolkata metro/airport shuttles, AC city routes and short-range regional connects like Haldia or Habra.",
+                "<strong>SBSTC (South Bengal State Transport Corporation)</strong> operates primary intercity expresses and AC Volvos across Kolkata, Digha, Burdwan, Durgapur, Asansol, Bankura, Purulia, and Midnapore. <strong>NBSTC (North Bengal State Transport)</strong> runs the north-south trunk network including Siliguri, Cooch Behar, Malda, Balurghat, and Kolkata Rocket services. <strong>WBTC (incorporating CSTC)</strong> manages Kolkata metro/airport shuttles, AC city routes, and short-range regional connects like Haldia or Habra.",
                 "<strong>SBSTC</strong> মূলত দক্ষিণবঙ্গ (দীঘা, বর্ধমান, দুর্গাপুর, বাঁকুড়া, পুরুলিয়া), <strong>NBSTC</strong> উত্তরবঙ্গ ও রকেট বাস (শিলিগুড়ি, কোচবিহার, মালদা) এবং <strong>WBTC/CSTC</strong> কলকাতা সিটি, এয়ারপোর্ট ও হলদিয়া/বারাসাতের মতো কাছাকাছি রুটে চলে।",
             ),
             (
@@ -386,15 +440,22 @@ GUIDES = [
                 "দূরপাল্লার এসি ভলভো ও রাতের SBSTC/NBSTC বাসের টিকিট সরকারি পোর্টাল বা টার্মিনাস কাউন্টার থেকে আগে বুক করা যায়। তবে লোকাল এক্সপ্রেস, সিটি বাস ও সাধারণ জেলা বাসে বাসে ওঠার পর কন্ডাক্টরের কাছ থেকেই টিকিট কাটতে হয়।",
             ),
             (
-                "3. Luggage, Stoppage & Holiday Timing Etiquette",
-                "৩. লাগেজ, স্টপেজ ও ছুটির দিনের সতর্কতা",
-                "Stage-carriage private buses stop frequently along district markets and take slightly longer than limited-stop SBSTC/NBSTC expresses, though they cover interior village halts express buses skip. During Durga Puja, Gangasagar Mela, and long weekends, always confirm return departure bays at the destination stand upon arrival.",
-                "বেসরকারি লাইন বাস সাধারণত গ্রামীণ ও বাজার স্টপেজে থামে, অন্যদিকে সরকারি এক্সপ্রেস ও ভলভো কম স্টপেজে দ্রুত চলে। দুর্গাপূজা বা ছুটির দিনে গন্তব্যে পৌঁছেই ফেরার বাসের সময় ও প্ল্যাটফর্ম জেনে নেবেন।",
+                "3. Express vs Stage-Carriage Travel Times",
+                "৩. এক্সপ্রেস বনাম লোকাল লাইন বাসের সময়ের পার্থক্য",
+                "On identical highway mileage (such as Kolkata to Durgapur or Bankura to Burdwan), a limited-stop SBSTC express finishes 30 to 50 minutes ahead of a district stage-carriage private bus because private permits pick up and drop commuters at nearly every market crossing. Check the stopping pattern on your timetable card before choosing if you are catching a train connection.",
+                "একই রাস্তায় লিমিটেড-স্টপ সরকারি এক্সপ্রেস বাস সাধারণত প্রাইভেট লাইন বাসের চেয়ে ৩০ থেকে ৫০ মিনিট আগে গন্তব্যে পৌঁছায়, কারণ লাইন বাস প্রতিটি বাজার ও গ্রামীণ মোড়ে দাঁড়ায়। ট্রেন ধরার থাকলে এক্সপ্রেস বেছে নেওয়াই ভালো।",
+            ),
+            (
+                "4. Luggage, Stoppage & Holiday Timing Etiquette",
+                "৪. লাগেজ, স্টপেজ ও ছুটির দিনের সতর্কতা",
+                "Ordinary day buses carry medium suitcases inside the cabin beside the engine bay or rear racks at no extra fee, while heavy commercial cartons or rooftop loads attract separate freight charges. During Durga Puja, Gangasagar Mela, and long weekends, confirm return departure bays at the destination stand upon arrival.",
+                "সাধারণ ব্যাগ ও স্যুটকেস বাসের ভেতরে বা ডিকিতে কোনো বাড়তি চার্জ ছাড়াই নেওয়া যায়, তবে বড় ব্যবসায়িক কার্টনের জন্য আলাদা ভাড়া লাগতে পারে। দুর্গাপূজা বা ছুটির দিনে গন্তব্যে পৌঁছেই ফেরার বাসের সময় ও প্ল্যাটফর্ম জেনে নেবেন।",
             ),
         ],
         "faqs": [
-            ("Do Kolkata city buses like CSTC S-9A require advance booking?", "No — Kolkata intra-city WBTC/CSTC and private stage buses require no advance booking; buy tickets from the conductor onboard.", "কলকাতার CSTC বা সিটি বাসে কি আগে থেকে টিকিট কাটতে হয়?", "না, কলকাতা সিটি বাসে কোনো অগ্রিম বুকিং লাগে না; বাসে উঠে কন্ডাক্টরের কাছ থেকেই টিকিট পাওয়া যায়।"),
+            ("Do Kolkata city buses like CSTC S-9A require advance booking?", "No, Kolkata intra-city WBTC/CSTC and private stage buses require no advance booking; buy tickets from the conductor onboard.", "কলকাতার CSTC বা সিটি বাসে কি আগে থেকে টিকিট কাটতে হয়?", "না, কলকাতা সিটি বাসে কোনো অগ্রিম বুকিং লাগে না; বাসে উঠে কন্ডাক্টরের কাছ থেকেই টিকিট পাওয়া যায়।"),
             ("How do I book official SBSTC or NBSTC tickets?", "Use the respective official state corporation booking counters at Esplanade, Karunamoyee, TNCBT, Durgapur, or their official websites (sbstconline.co.in / nbstc.in).", "সরকারি SBSTC বা NBSTC বাসের টিকিট কীভাবে বুক করব?", "টার্মিনাস কাউন্টার অথবা অফিসিয়াল ওয়েবসাইট (sbstconline.co.in / nbstc.in) থেকে বুক করা যায়।"),
+            ("Are senior citizen concessions available on online SBSTC tickets?", "Standard SBSTC online portals generally issue full-fare seats; check the depot counter with valid West Bengal age/ID proof for any current concession scheme.", "অনলাইনে কি সিনিয়র সিটিজেন ছাড় পাওয়া যায়?", "সাধারণ অনলাইন বুকিংয়ে সাধারণত পুরো ভাড়াই লাগে; সরকারি ছাড়ের নিয়ম জানতে বয়স প্রমাণপত্রসহ ডিপো কাউন্টারে যোগাযোগ করুন।"),
         ],
     },
     {
@@ -404,9 +465,9 @@ GUIDES = [
         "tag_bn": "বাঁকুড়া স্ট্যান্ড",
         "title_en": "Bankura (Gobindanagar Central & Machantala) Bus Stand Guide",
         "title_bn": "বাঁকুড়া (গোবিন্দনগর সেন্ট্রাল ও মাচানতলা) বাস স্ট্যান্ড গাইড",
-        "seo_title": "Bankura Gobindanagar Bus Stand Guide — Routes & Tips | BusJatri",
+        "seo_title": "Bankura Gobindanagar Bus Stand Guide: Routes & Tips | BusJatri",
         "desc": "Bankura Gobindanagar Central Bus Stand & Machantala guide: SBSTC bays, Durgapur–Kolkata AC links, Digha & Purulia bus routes.",
-        "summary_en": "Where SBSTC expresses, private Durgapur shuttles, and Khatra–Mukutmanipur mofussil buses depart in Bankura town — Gobindanagar Stand vs Machantala.",
+        "summary_en": "Where SBSTC expresses, private Durgapur shuttles, and Khatra–Mukutmanipur mofussil buses depart in Bankura town: Gobindanagar Stand vs Machantala.",
         "summary_bn": "বাঁকুড়ার গোবিন্দনগর সেন্ট্রাল বাস স্ট্যান্ড বনাম মাচানতলা মোড়: কোথা থেকে কলকাতা, দুর্গাপুর, দীঘা, পুরুলিয়া ও খাতড়ার বাস ছাড়ে।",
         "routes": [
             ("../bus-time-table/buses-from-bankura", "All Buses from Bankura", "বাঁকুড়া থেকে সব বাস"),
@@ -419,25 +480,32 @@ GUIDES = [
             (
                 "Gobindanagar Central Bus Stand vs Machantala Pickups",
                 "গোবিন্দনগর সেন্ট্রাল স্ট্যান্ড বনাম মাচানতলা ও সতীঘাট",
-                "Nearly all originating long-distance coaches, SBSTC expresses, and rural mofussil lines depart from <strong>Bankura Central Bus Terminus (Gobindanagar / Lalbazar side)</strong> along NH-60. Passengers boarding Durgapur or Asansol transit expresses also wait near <strong>Satighat / Onda</strong> bypass points, whereas town commuters heading to Bishnupur or Khatra frequently board around <strong>Machantala / School Danga</strong> once buses pull out of the main terminus bays.",
+                "Nearly all originating long-distance coaches, SBSTC expresses, and rural mofussil lines depart from <strong>Bankura Central Bus Terminus (Gobindanagar / Lalbazar side)</strong> along NH-60. Passengers boarding Durgapur or Asansol transit expresses also wait near <strong>Satighat or Onda</strong> bypass points, whereas town commuters heading to Bishnupur or Khatra frequently board around <strong>Machantala / School Danga</strong> once buses pull out of the main terminus bays.",
                 "বাঁকুড়া শহরের <strong>গোবিন্দনগর সেন্ট্রাল বাস স্ট্যান্ড</strong> থেকেই প্রায় সব দূরপাল্লার SBSTC এক্সপ্রেস, কলকাতা, দীঘা ও গ্রামীণ লাইনের বাস ছাড়ে। দুর্গাপুর ও আসানসোলগামী যাত্রীরা সতীঘাট দিকের বাইপাস পয়েন্টেও বাস পান, আর বিষ্ণুপুর বা খাতড়ার লোকাল বাস মাচানতলা ও স্কুলডাঙ্গা হয়ে বেরোয়।",
+            ),
+            (
+                "Inside Gobindanagar: Which Wing Faces Your Route?",
+                "গোবিন্দনগর স্ট্যান্ডের ভেতরে কোন দিকের বাস কোথায়",
+                "Inside the wide open Gobindanagar yard, buses roughly cluster by outgoing highway direction: Durgapur, Raniganj, and Asansol coaches park toward the north lane beside the SBSTC depot building; Khatra, Taldangra, Simlapal, and Purulia buses line the western shed; and Bishnupur, Arambagh, Burdwan, and Kolkata buses align toward the east exit gate.",
+                "গোবিন্দনগর স্ট্যান্ডের ভেতরে উত্তর দিকের সারিতে (SBSTC ডিপো লাগোয়া) দুর্গাপুর ও আসানসোলের বাস দাঁড়ায়; পশ্চিম দিকে খাতড়া, তালডাংরা ও পুরুলিয়ার বাস এবং পূর্ব দিকের গেটের কাছে বিষ্ণুপুর, আরামবাগ ও কলকাতার বাস সারি দেয়।",
             ),
             (
                 "Key Corridors & Rail Transfer from Bankura Junction",
                 "প্রধান বাস রুট ও বাঁকুড়া জংশন সংযোগ",
-                "<strong>Bankura Railway Junction</strong> sits roughly 2.5–3 km from Gobindanagar Bus Stand (10 minutes via e-rickshaw / toto). Early morning travelers connect via Bankura–Mejia–Raniganj–Durgapur for GT Road steel-city jobs, while coastal expresses run south via Bishnupur, Joypur, Arambagh or Garhbeta–Midnapore toward Kharagpur and Digha. Afternoon private coaches also fan out toward Khatra, Ranibandh, Taldangra and Purulia.",
+                "<strong>Bankura Railway Junction</strong> sits roughly 2.5 to 3 km from Gobindanagar Bus Stand (about 10 minutes via e-rickshaw / toto). Early morning travelers connect via Bankura, Mejia, Raniganj, and Durgapur for GT Road steel-city jobs, while coastal expresses run south via Bishnupur, Joypur, Arambagh or Garhbeta–Midnapore toward Kharagpur and Digha.",
                 "<strong>বাঁকুড়া রেল জংশন</strong> থেকে গোবিন্দনগর বাস স্ট্যান্ড টোটো বা অটোয় মাত্র ১০ মিনিটের পথ। ভোর থেকেই মেজিয়া–রানিগঞ্জ হয়ে দুর্গাপুর, বিষ্ণুপুর–আরামবাগ হয়ে কলকাতা, এবং গড়বেতা–মেদিনীপুর–বেলদা হয়ে দীঘার বাস চালু হয়ে যায়।",
             ),
             (
                 "Summer Heat, Counter Etiquette & Weekend Return Buffers",
                 "গরমে ভ্রমণ, কাউন্টার ও ফেরার বাসের সময়",
-                "Rarh-Bengal summers push midday temperatures past 42°C, making morning departures (5:00 AM–8:30 AM) and late-evening express windows heavily preferred. For SBSTC AC/Non-AC Digha or Esplanade runs, confirm seat numbers at the Gobindanagar depot enquiry window 20 minutes early, as intermediate stops like Beliatore and Sonamukhi fill quickly during holidays.",
+                "Rarh-Bengal summers push midday temperatures past 42°C, making morning departures (5:00 AM to 8:30 AM) and late-evening express windows preferred. For SBSTC AC/Non-AC Digha or Esplanade runs, confirm seat numbers at the Gobindanagar depot enquiry window 20 minutes early, as intermediate stops like Beliatore and Sonamukhi fill quickly during holidays.",
                 "রাঢ় বাংলার তীব্র গরমে সকাল ৫টা থেকে সাড়ে ৮টার বাসে সবচেয়ে বেশি ভিড় থাকে। দীঘা বা কলকাতার SBSTC বাসের জন্য অন্তত ২০ মিনিট আগে গোবিন্দনগর ডিপো কাউন্টারে আসন নিশ্চিত করে নিন।",
             ),
         ],
         "faqs": [
-            ("How far is Gobindanagar Bus Stand from Bankura Railway Station?", "About 2.5–3 km (around 8–12 minutes by e-rickshaw/auto across Machantala).", "বাঁকুড়া স্টেশন থেকে গোবিন্দনগর বাস স্ট্যান্ড কত দূর?", "প্রায় ২.৫–৩ কিমি; স্টেশন থেকে টোটো বা অটোয় ৮–১২ মিনিটে মাচানতলা হয়ে স্ট্যান্ডে পৌঁছানো যায়।"),
-            ("Do Durgapur buses leave frequently from Bankura?", "Yes, high-frequency private expresses and SBSTC shuttles run every 15–25 minutes throughout the day via Barjora and Mejia.", "বাঁকুড়া থেকে দুর্গাপুরের বাস কত ঘন ঘন পাওয়া যায়?", "সারা দিন বড়জোড়া ও মেজিয়া হয়ে প্রতি ১৫–২৫ মিনিট অন্তর দুর্গাপুরের সরকারি ও বেসরকারি বাস চলে।"),
+            ("How far is Gobindanagar Bus Stand from Bankura Railway Station?", "About 2.5 to 3 km (around 8 to 12 minutes by e-rickshaw/auto across Machantala).", "বাঁকুড়া স্টেশন থেকে গোবিন্দনগর বাস স্ট্যান্ড কত দূর?", "প্রায় ২.৫–৩ কিমি; স্টেশন থেকে টোটো বা অটোয় ৮–১২ মিনিটে মাচানতলা হয়ে স্ট্যান্ডে পৌঁছানো যায়।"),
+            ("Do Durgapur buses leave frequently from Bankura?", "Yes, high-frequency private expresses and SBSTC shuttles run every 15 to 25 minutes throughout the day via Barjora and Mejia.", "বাঁকুড়া থেকে দুর্গাপুরের বাস কত ঘন ঘন পাওয়া যায়?", "সারা দিন বড়জোড়া ও মেজিয়া হয়ে প্রতি ১৫–২৫ মিনিট অন্তর দুর্গাপুরের সরকারি ও বেসরকারি বাস চলে।"),
+            ("What time is the last regular bus from Bankura to Khatra or Taldangra?", "Most interior Khatra, Ranibandh, and Taldangra routes wind down between 5:30 PM and 6:45 PM, so avoid relying on late evening connections.", "বাঁকুড়া থেকে খাতড়া বা তালডাংরার শেষ বাস কখন?", "অভ্যন্তরীণ রুটের বেশিরভাগ বাস সন্ধ্যা সাড়ে ৫টা থেকে পৌনে ৭টার মধ্যে বন্ধ হয়ে যায়।"),
         ],
     },
     {
@@ -912,6 +980,206 @@ GUIDES = [
             ("How do I get from New Town Bus Stand to Sector V or Karunamoyee?", "Multiple WBTC AC and private buses along MAR connect New Town Eco Park/Narkel Bagan straight to College More (Sector V) and Karunamoyee within 15–25 minutes.", "নিউটাউন থেকে সেক্টর ফাইভ বা করুণাময়ী যাওয়ার বাস কতক্ষণ লাগে?", "নারকেলবাগান/ইকো পার্ক থেকে ১৫–২৫ মিনিটেই সেক্টর ফাইভ ও করুণাময়ীগামী অসংখ্য বাস পাওয়া যায়।"),
         ],
     },
+    {
+        "slug": "howrah-sealdah-to-bus-terminals-transfer-guide",
+        "icon": "🚉",
+        "tag_en": "Rail-to-Bus Transfers",
+        "tag_bn": "হাওড়া ও শিয়ালদহ ট্রান্সফার",
+        "title_en": "Howrah & Sealdah Station to Esplanade, Babughat & Karunamoyee Guide",
+        "title_bn": "হাওড়া ও শিয়ালদহ স্টেশন থেকে এসপ্ল্যানেড, বাবুঘাট ও করুণাময়ী গাইড",
+        "seo_title": "Howrah & Sealdah to Bus Stand Metro Transfer | BusJatri",
+        "desc": "Step-by-step transfer guide from Howrah and Sealdah railway stations to Esplanade, Babughat, Karunamoyee & Santragachi bus stands by Metro and shuttle.",
+        "summary_en": "Step off your train at Howrah or Sealdah and reach Esplanade, Babughat, Karunamoyee, or Santragachi bus bays using Green Line Metro, ferry, or station shuttles.",
+        "summary_bn": "ট্রেন থেকে হাওড়া বা শিয়ালদহ স্টেশনে নেমে গ্রিন লাইন মেট্রো, ফেরি বা বাসে কীভাবে এসপ্ল্যানেড, বাবুঘাট ও করুণাময়ী টার্মিনাসে দ্রুত পৌঁছাবেন।",
+        "routes": [
+            ("../bus-time-table/buses-from-howrah-station", "Buses from Howrah", "হাওড়া স্টেশন থেকে বাস"),
+            ("../bus-time-table/buses-from-sealdah", "Buses from Sealdah", "শিয়ালদহ থেকে বাস"),
+            ("../bus-time-table/buses-from-esplanade", "Buses from Esplanade", "এসপ্ল্যানেড থেকে বাস"),
+            ("../bus-time-table/buses-from-karunamoyee", "Buses from Karunamoyee", "করুণাময়ী থেকে বাস"),
+            ("../bus-time-table/howrah-to-barasat", "Howrah → Barasat", "হাওড়া → বারাসাত"),
+        ],
+        "sections": [
+            (
+                "Howrah Station to Esplanade & Babughat in 10 Minutes",
+                "হাওড়া স্টেশন থেকে এসপ্ল্যানেড ও বাবুঘাট (১০ মিনিটে)",
+                "If your long-distance bus leaves from Esplanade or Babughat, the <strong>Green Line Metro</strong> inside Howrah Station complex is faster than road traffic across Howrah Bridge. Enter near the New Complex concourse, take one stop east under the Hooghly River to <strong>Esplanade Metro</strong> (about 6 minutes ride), and exit via Shaheed Minar Gate for SBSTC/NBSTC counters. For Babughat Strand Road private sleepers, either walk 10 minutes west from Esplanade or take a daytime launch ferry from Howrah Fairlie Ferry Ghat straight across to Babughat.",
+                "আপনার দূরপাল্লার বাস যদি এসপ্ল্যানেড বা বাবুঘাট থেকে হয়, তবে হাওড়া ব্রিজের জ্যাম এড়াতে স্টেশনের ভেতর থেকেই <strong>গ্রিন লাইন মেট্রো</strong> ধরুন। গঙ্গার নিচ দিয়ে মাত্র এক স্টপেজে (প্রায় ৬ মিনিট) <strong>এসপ্ল্যানেড</strong> পৌঁছে শহীদ মিনার গেট দিয়ে বেরোলেই সরকারি বাস স্ট্যান্ড। বাবুঘাটের ক্ষেত্রে দিনের বেলায় হাওড়া ফেরি ঘাট থেকে লঞ্চেও সরাসরি পার হওয়া যায়।",
+            ),
+            (
+                "Sealdah Station to Karunamoyee (Salt Lake) vs Esplanade",
+                "শিয়ালদহ স্টেশন থেকে করুণাময়ী ও এসপ্ল্যানেড",
+                "<strong>Sealdah Green Line Metro</strong> runs directly east toward Salt Lake Sector V and west toward Esplanade/Howrah. Heading to <strong>Karunamoyee Bus Terminus</strong> for Durgapur, Asansol, or Burdwan Volvo coaches takes around 15 to 18 minutes by metro with zero road bottlenecks. Avoid taking surface buses down crowded Mahatma Gandhi Road or Moulali during 9:30 AM to 11:30 AM office hours if carrying heavy suitcases.",
+                "শিয়ালদহ থেকে <strong>গ্রিন লাইন মেট্রো</strong> সরাসরি পূর্বে সল্টলেক এবং পশ্চিমে এসপ্ল্যানেড/হাওড়া যায়। করুণাময়ী টার্মিনাসে (দুর্গাপুর বা আসানসোল বাসের জন্য) মেট্রোতে পৌঁছাতে মাত্র ১৫ থেকে ১৮ মিনিট লাগে। অফিস টাইমে (সকাল সাড়ে ৯টা–সাড়ে ১১টা) ভারী লাগেজ নিয়ে এমজি রোড বা মৌলালি দিয়ে বাসের বদলে মেট্রোই সেরা।",
+            ),
+            (
+                "Which Highway Buses Start Directly Inside Howrah Terminus?",
+                "হাওড়া স্টেশন থেকেই সরাসরি কোন কোন বাস ছাড়ে?",
+                "You do not always need to travel to Esplanade. Inside <strong>Howrah Station Bus Terminus</strong> itself, regular daytime WBTC and private coaches depart directly for Arambagh, Tarakeswar, Furfura Sharif, Burdwan, Digha, Haldia, Midnapore, and Bankura via Kona Expressway and NH-16.",
+                "সব রুটের জন্য এসপ্ল্যানেড যাওয়ার দরকার হয় না। <strong>হাওড়া স্টেশন বাস টার্মিনাস</strong> থেকেই সরাসরি আরামবাগ, তারকেশ্বর, বর্ধমান, দীঘা, হলদিয়া, মেদিনীপুর ও বাঁকুড়ার অনেক বাস ছাড়ে।",
+            ),
+            (
+                "Late-Night Arrival Plan When Metro Gates Are Closed",
+                "রাতের বেলায় মেট্রো বন্ধ থাকলে কী করবেন?",
+                "Green Line trains wrap up around 9:45 PM to 10:15 PM depending on day-of-week schedules. If your train pulls in late at Howrah or Sealdah, use prepaid station taxi booths or app-cabs parked inside the station premises rather than negotiating unlit street corners, especially toward Babughat Strand Road.",
+                "রাত পৌনে ১০টা থেকে সোয়া ১০টার পর মেট্রো পরিষেবা বন্ধ হয়ে যায়। গভীর রাতে হাওড়া বা শিয়ালদহ নামলে স্টেশনের প্রিপেইড ট্যাক্সি কাউন্টার বা অ্যাপ-ক্যাব নিয়ে বাবুঘাট বা এসপ্ল্যানেডে যাওয়াই নিরাপদ।",
+            ),
+        ],
+        "faqs": [
+            ("How long does Howrah to Esplanade take by Green Line Metro?", "About 6 minutes on the train plus 4 to 5 minutes walking between the railway platform and the metro concourse.", "হাওড়া থেকে গ্রিন লাইন মেট্রোতে এসপ্ল্যানেড যেতে কতক্ষণ লাগে?", "ট্রেনে প্রায় ৬ মিনিট এবং স্টেশন থেকে মেট্রো গেটে হাঁটতে আরও ৪–৫ মিনিট লাগে।"),
+            ("Can I walk from Sealdah Station to Esplanade Bus Stand?", "It is around 2.5 km down Lenin Sarani or Bowbazar; taking two stops on Green Line Metro or a direct Dharmatala bus is far easier with bags.", "শিয়ালদহ স্টেশন থেকে এসপ্ল্যানেড কি হেঁটে যাওয়া যায়?", "দূরত্ব প্রায় ২.৫ কিমি; ব্যাগপত্র থাকলে গ্রিন লাইন মেট্রো বা ধর্মতলাগামী বাস নেওয়াই সুবিধাজনক।"),
+            ("Does Karunamoyee connect directly to Howrah by Metro?", "Yes, the East-West Green Line connects Howrah Maidan and Howrah Station straight through Sealdah to Karunamoyee.", "করুণাময়ী কি মেট্রোর মাধ্যমে সরাসরি হাওড়ার সাথে যুক্ত?", "হ্যাঁ, ইস্ট-ওয়েস্ট গ্রিন লাইন মেট্রোতে হাওড়া স্টেশন ও শিয়ালদহ হয়ে সরাসরি করুণাময়ী যাওয়া যায়।"),
+        ],
+    },
+    {
+        "slug": "sbstc-nbstc-wbtc-fare-concession-booking-rules-guide",
+        "icon": "🎫",
+        "tag_en": "Fares & Refunds",
+        "tag_bn": "ভাড়া, রিফান্ড ও নিয়ম",
+        "title_en": "SBSTC, NBSTC & WBTC Ticket Fare, Refund & Luggage Rules Guide",
+        "title_bn": "SBSTC, NBSTC ও WBTC বাসের ভাড়া, ক্যানসেল ও লাগেজ নিয়ম গাইড",
+        "seo_title": "SBSTC, NBSTC & WBTC Fare, Refund & Luggage Rules | BusJatri",
+        "desc": "Practical fare, online cancellation, student/senior concession, waiting-time and luggage rules for SBSTC, NBSTC, WBTC and West Bengal private coaches.",
+        "summary_en": "How online cancellation charges, counter refunds, luggage limits, AC vs Non-AC fare bands, and seat-hold rules work across WB state bus corporations.",
+        "summary_bn": "পশ্চিমবঙ্গের সরকারি SBSTC, NBSTC ও WBTC বাসের টিকিট ক্যানসেলেশন চার্জ, রিফান্ডের নিয়ম, লাগেজ সীমা এবং এসি ও নন-এসি ভাড়ার পার্থক্য।",
+        "routes": [
+            ("../bus-time-table/sbstc-buses", "All SBSTC Buses", "সব SBSTC বাস"),
+            ("../bus-time-table/nbstc-buses", "All NBSTC Buses", "সব NBSTC বাস"),
+            ("../bus-time-table/wbtc-buses", "All WBTC Buses", "সব WBTC বাস"),
+            ("../bus-time-table/kolkata-to-digha", "Kolkata → Digha", "কলকাতা → দীঘা"),
+            ("../bus-time-table/durgapur-to-kolkata", "Durgapur → Kolkata", "দুর্গাপুর → কলকাতা"),
+        ],
+        "sections": [
+            (
+                "AC Volvo vs Non-AC Express Fare Bands",
+                "এসি ভলভো বনাম নন-এসি এক্সপ্রেস ভাড়ার পার্থক্য",
+                "Across West Bengal state corporations, <strong>Non-AC ordinary and express</strong> routes keep regulated per-kilometre tariffs, making 170 to 200 km runs like Kolkata to Durgapur or Digha budget-friendly. <strong>AC Volvo and semi-deluxe coaches</strong> sit in a separate fare tier (typically 1.8x to 2.4x of non-AC fares depending on seasonal demand and corridor), plus nominal online portal convenience fees.",
+                "সরকারি নন-এসি এক্সপ্রেস বাসগুলো নির্দিষ্ট সরকারি হারে কম ভাড়ায় চলে। অন্যদিকে <strong>ভলভো এসি ও সেমি-ডিলাক্স কোচের</strong> ভাড়া সাধারণ নন-এসি বাসের তুলনায় প্রায় ১.৮ থেকে ২.৪ গুণ হয় এবং অনলাইন বুকিংয়ে সামান্য সার্ভিস চার্জ যোগ হয়।",
+            ),
+            (
+                "Online Cancellation & Counter Refund Windows",
+                "অনলাইন টিকিট ক্যানসেলেশন ও রিফান্ডের নিয়ম",
+                "Tickets booked online via official SBSTC or NBSTC portals follow slab-based deduction rules depending on how many hours before departure you cancel. Once a bus chart closes (often 2 hours prior to origin departure), online cancellation locks out. Keep booking reference IDs intact until the refund hits your source UPI/bank account.",
+                "অফিসিয়াল পোর্টালে বুক করা টিকিট বাতিল করলে ছাড়ার সময়ের ব্যবধান অনুযায়ী নির্দিষ্ট চার্জ কাটা হয়। বাস ছাড়ার চার্ট তৈরি হয়ে গেলে (সাধারণত ২ ঘণ্টা আগে) আর অনলাইনে টিকিট বাতিল করা যায় না।",
+            ),
+            (
+                "Missed-Bus Policy & En-Route Boarding Holds",
+                "বাস মিস করলে বা মাঝপথের স্টপেজ থেকে উঠলে",
+                "State drivers hold reserved seats up to the specific pickup point printed on your ticket, not indefinitely past scheduled departure. If you booked from Esplanade but decide to wait at Santragachi instead, inform the counter or conductor before the bus clears the terminal; otherwise unboarded seats may be released to waiting commuters.",
+                "টিকিটে লেখা বোর্ডিং পয়েন্ট থেকে বাস ছাড়ার পর রিজার্ভড সিট সাধারণত বেশিক্ষণ ফাঁকা রাখা হয় না। এসপ্ল্যানেডের টিকিট কেটে সাঁতরাগাছি বা দুর্গাপুর বাইপাস থেকে উঠতে চাইলে আগেই ডিপো বা কন্ডাক্টরকে জানিয়ে রাখা জরুরি।",
+            ),
+            (
+                "Luggage Weight, Pets & Child Ticket Norms",
+                "লাগেজের ওজন, পোষ্য ও শিশুদের টিকিট নিয়ম",
+                "Personal backpacks and medium trolleys travel without extra charge in AC under-floor boots or non-AC cabin racks. Unaccompanied parcels, large gunny sacks, or commercial electronics crates require a luggage slip from the conductor. Live animals are generally barred inside AC coaches and require explicit permit/cage conditions on non-AC buses.",
+                "ব্যক্তিগত ব্যাগ বা সাধারণ স্যুটকেস ভলভোর নিচের বক্সে বা বাসের ভেতরে বিনামূল্যে নেওয়া যায়। বড় বস্তা বা বাণিজ্যিক মালপত্রের জন্য কন্ডাক্টরের কাছ থেকে আলাদা লাগেজ রশিদ নিতে হয়।",
+            ),
+        ],
+        "faqs": [
+            ("Can I board a state express bus with an SMS or mobile PDF ticket?", "Yes, carry your SMS booking code or mobile e-ticket PDF along with a valid government photo ID matching the passenger name.", "এসএমএস বা মোবাইলের পিডিএফ টিকিট দেখিয়ে কি বাসে ওঠা যায়?", "হ্যাঁ, বুকিং এসএমএস বা পিডিএফ টিকিটের সাথে যাত্রীর বৈধ পরিচয়পত্র সঙ্গে রাখলেই চলবে।"),
+            ("Do WBTC Kolkata city buses offer daily passes or smart cards?", "Check official WBTC depot kiosks for current commuter cards; most passengers pay stage-wise cash or UPI directly to the conductor onboard.", "কলকাতা সিটি বাসে কি স্মার্ট কার্ড বা দৈনিক পাস চলে?", "বেশিরভাগ যাত্রী বাসের ভেতরে কন্ডাক্টরের কাছ থেকে নগদ বা ইউপিআই-তে স্টেজ অনুযায়ী টিকিট কাটেন; সরকারি ডিপোতে সাময়িক পাস সংক্রান্ত তথ্য মিলতে পারে।"),
+            ("Are children charged full fare on SBSTC and NBSTC buses?", "Children below a lower age/height slab travel without a separate seat, while older children occupying a full seat require a full ticket under corporation tariff rules.", "ছোট শিশুদের জন্য কি পুরো ভাড়া লাগে?", "নিয়ম অনুযায়ী নির্দিষ্ট বয়সের নিচে কোলে বসলে টিকিট লাগে না, তবে আলাদা আসন নিলে নির্ধারিত ভাড়া দিতে হয়।"),
+        ],
+    },
+    {
+        "slug": "tarapith-bakreshwar-mayapur-temple-bus-guide",
+        "icon": "🛕",
+        "tag_en": "Pilgrimage Routes",
+        "tag_bn": "তীর্থ ও মন্দির রুট",
+        "title_en": "Tarapith, Bakreshwar, Patharchapuri & Mayapur Bus Travel Guide",
+        "title_bn": "তারাপীঠ, বক্রেশ্বর, পাথরচাপুড়ি ও মায়াপুর বাস ভ্রমণ গাইড",
+        "seo_title": "Tarapith, Bakreshwar & Mayapur Bus Guide | BusJatri",
+        "desc": "Pilgrim bus travel guide across Bengal: Kolkata Esplanade/Burdwan routes to Tarapith, Bakreshwar hot springs, Patharchapuri & Mayapur ISKCON.",
+        "summary_en": "Direct buses, rail-plus-bus connectors, and festival crowd planning for Bengal's top pilgrimage circuits: Tarapith, Bakreshwar, Patharchapuri, Tarakeswar, and Mayapur.",
+        "summary_bn": "কলকাতা ও বর্ধমান থেকে তারাপীঠ, বক্রেশ্বর, পাথরচাপুড়ি, তারকেশ্বর ও মায়াপুর যাওয়ার সরাসরি বাস, স্টপ ও উৎসবের দিনের পরিকল্পনা।",
+        "routes": [
+            ("../bus-time-table/esplanade-to-tarapith", "Esplanade → Tarapith", "এসপ্ল্যানেড → তারাপীঠ"),
+            ("../bus-time-table/buses-from-tarapith", "All Buses from Tarapith", "তারাপীঠ থেকে সব বাস"),
+            ("../bus-time-table/esplanade-to-mayapur", "Esplanade → Mayapur", "এসপ্ল্যানেড → মায়াপুর"),
+            ("../bus-time-table/buses-from-mayapur", "All Buses from Mayapur", "মায়াপুর থেকে সব বাস"),
+            ("../bus-time-table/buses-from-patharchapuri", "Patharchapuri Buses", "পাথরচাপুড়ি বাস"),
+        ],
+        "sections": [
+            (
+                "Kolkata & Burdwan Direct Coaches to Tarapith",
+                "কলকাতা ও বর্ধমান থেকে তারাপীঠের সরাসরি বাস",
+                "Pilgrims skip Rampurhat train waitlists by taking direct <strong>Esplanade or Baruipur to Tarapith</strong> coaches via Burdwan, Panagarh/Ilambazar, and Suri. Morning and afternoon departures drop visitors near the main Tarapith temple stand; during heavy Amavasya or Kaushiki Amavasya nights, buses park outside the outer check-post and e-rickshaws cover the final 1 km.",
+                "রামপুরহাট ট্রেনের টিকিট না পেলে এসপ্ল্যানেড বা বারুইপুর থেকে বর্ধমান, ইলামবাজার ও সিউড়ি হয়ে সরাসরি <strong>তারাপীঠ</strong> যাওয়ার সরকারি ও প্রাইভেট বাস মেলে। অমাবস্যা ও কৌশিকী অমাবস্যার রাতে বাস কিছুটা বাইরে থামে, সেখান থেকে টোটোতে মন্দির চত্বর যাওয়া যায়।",
+            ),
+            (
+                "Connecting Bakreshwar Hot Springs & Patharchapuri via Suri",
+                "সিউড়ি হয়ে বক্রেশ্বর ও পাথরচাপুড়ি যাতায়াত",
+                "<strong>Bakreshwar</strong> (around 24 km west of Suri) and <strong>Patharchapuri</strong> (around 13 km north-west of Suri) both rely on <strong>Suri Central Bus Stand</strong> as their main feeder hub. Direct Suri to Dubrajpur/Bakreshwar buses and Sainthia–Suri–Patharchapuri lines run through daylight hours, while extra special services operate during Shivaratri and annual Urs/Chaitra fairs.",
+                "<strong>বক্রেশ্বর</strong> (সিউড়ি থেকে প্রায় ২৪ কিমি) এবং <strong>পাথরচাপুড়ি</strong> (সিউড়ি থেকে প্রায় ১৩ কিমি)—উভয় তীর্থস্থানেরই প্রধান সংযোগকেন্দ্র হলো সিউড়ি বাস স্ট্যান্ড। দিনের বেলায় নিয়মিত লোকাল ও জেলা বাস চলে এবং শিবরাত্রি বা ওরস মেলায় বাড়তি বাস দেওয়া হয়।",
+            ),
+            (
+                "Mayapur & Nabadwip: Bridge Buses vs Swarupganj Boat",
+                "মায়াপুর ও নবদ্বীপ: সেতু পেরিয়ে বাস বনাম খেয়া পারাপার",
+                "Direct <strong>Esplanade to Mayapur</strong> and <strong>Burdwan to Nabadwip/Mayapur</strong> buses run straight across Gauranga Bridge to Hulor Ghat / ISKCON Gate without needing a river transfer. If your bus only goes to Krishnanagar Stand, hop an auto/bus to Swarupganj Ghat (around 12 km) and cross the Jalangi river by motorized boat straight to Mayapur ghat.",
+                "এসপ্ল্যানেড ও বর্ধমান থেকে সরাসরি বাস গৌরাঙ্গ সেতু পেরিয়ে মায়াপুর ইসকন গেট বা হুলোর ঘাটে নামে। কৃষ্ণনগর পর্যন্ত বাসে এলে স্বরূপগঞ্জ ঘাট থেকে নৌকা পার হয়ে সহজেই মায়াপুর পৌঁছানো যায়।",
+            ),
+            (
+                "Early Return Discipline on Pilgrimage Weekends",
+                "উৎসব ও ছুটির দিনে ফেরার বাসের সময়সূচি",
+                "Unlike metro corridors, temple-town outbound coaches to Kolkata or Durgapur wrap up early. From Mayapur, Tarapith, or Bakreshwar, aim to board return highway buses before 3:30 PM to 4:00 PM; later travelers should first catch a shuttle to Krishnanagar, Rampurhat, or Suri where evening trains and NH-12/NH-14 traffic continue later.",
+                "মায়াপুর, তারাপীঠ বা বক্রেশ্বর থেকে কলকাতা বা দুর্গাপুরের সরাসরি ফেরার বাস সাধারণত বিকেল সাড়ে ৩টা–৪টের পর কমে আসে। দেরি হয়ে গেলে স্থানীয় গাড়িতে কৃষ্ণনগর, রামপুরহাট বা সিউড়ি চলে আসাই বুদ্ধিমানের কাজ।",
+            ),
+        ],
+        "faqs": [
+            ("How far is Tarapith Temple from Rampurhat Railway Station?", "Around 8 to 9 km; regular auto-rickshaws, totos, and local Suri/Rampurhat buses take 15 to 25 minutes.", "রামপুরহাট স্টেশন থেকে তারাপীঠ মন্দির কত দূর?", "প্রায় ৮–৯ কিমি; অটো, টোটো বা লোকাল বাসে ১৫ থেকে ২৫ মিনিট সময় লাগে।"),
+            ("Are there direct buses from Burdwan to Bakreshwar or Patharchapuri?", "Most travelers take frequent Burdwan Nawabhat to Suri buses first, then connect to Bakreshwar or Patharchapuri within 30 to 45 minutes.", "বর্ধমান থেকে কি বক্রেশ্বর বা পাথরচাপুড়ির বাস পাওয়া যায়?", "বর্ধমান নবাহাট থেকে সিউড়িগামী ঘন ঘন বাস ধরে সিউড়ি নেমে ৩০–৪৫ মিনিটে বক্রেশ্বর বা পাথরচাপুড়ি যাওয়া যায়।"),
+            ("Do Kolkata–Mayapur buses halt inside Mayapur ISKCON area?", "Yes, direct buses drop near Hulor Ghat / ISKCON Main Gate road before turning back toward Krishnanagar or Nabadwip.", "কলকাতা–মায়াপুর বাস কি ইসকন গেটের কাছে দাঁড়ায়?", "হ্যাঁ, সরাসরি বাসগুলো হুলোর ঘাট বা ইসকন মূল গেটের কাছাকাছি নামিয়ে দেয়।"),
+        ],
+    },
+    {
+        "slug": "gangasagar-bakkhali-sundarban-namkhana-bus-guide",
+        "icon": "🌊",
+        "tag_en": "Sundarbans & Coast",
+        "tag_bn": "সুন্দরবন, বকখালি ও সাগর",
+        "title_en": "Bakkhali, Namkhana, Gangasagar (Kakdwip) & Canning Bus Guide",
+        "title_bn": "বকখালি, নামখানা, গঙ্গাসাগর (কাকদ্বীপ) ও ক্যানিং বাস গাইড",
+        "seo_title": "Bakkhali, Namkhana & Gangasagar Bus Guide | BusJatri",
+        "desc": "South 24 Parganas coastal & Sundarban bus guide: Esplanade to Bakkhali, Namkhana bridge, Kakdwip Lot 8 Gangasagar ferry & Canning/Godkhali links.",
+        "summary_en": "How buses reach Bengal's southern delta coast: direct Esplanade–Bakkhali coaches, Kakdwip Lot 8 transfers for Gangasagar ferry, and Canning–Godkhali Sundarban links.",
+        "summary_bn": "এসপ্ল্যানেড থেকে বকখালি ও নামখানার সরাসরি বাস, গঙ্গাসাগরের জন্য কাকদ্বীপ লট ৮ ফেরি ঘাট এবং সুন্দরবনের ক্যানিং–গদখালি রুট গাইড।",
+        "routes": [
+            ("../bus-time-table/esplanade-to-bakkhali", "Esplanade → Bakkhali", "এসপ্ল্যানেড → বকখালি"),
+            ("../bus-time-table/buses-from-bakkhali", "All Buses from Bakkhali", "বকখালি থেকে সব বাস"),
+            ("../bus-time-table/esplanade-to-namkhana", "Esplanade → Namkhana", "এসপ্ল্যানেড → নামখানা"),
+            ("../bus-time-table/buses-from-namkhana", "All Buses from Namkhana", "নামখানা থেকে সব বাস"),
+            ("../bus-time-table/buses-from-canning", "All Buses from Canning", "ক্যানিং থেকে সব বাস"),
+        ],
+        "sections": [
+            (
+                "Esplanade to Namkhana & Bakkhali on NH-12",
+                "এসপ্ল্যানেড থেকে নামখানা ও বকখালি (NH-12)",
+                "Morning and afternoon <strong>WBTC, CSTC, and private coaches</strong> depart Esplanade (Dharmatala) south down Diamond Harbour Road (NH-12) via Thakurpukur, Amtala, Diamond Harbour, Kulpi, Kakdwip, and Namkhana straight to <strong>Bakkhali Sea Beach</strong>. Since the opening of the <strong>Hatania-Doania Bridge</strong> at Namkhana, buses no longer wait for vehicle barges, trimming total travel time down to roughly 4 to 4.5 hours.",
+                "এসপ্ল্যানেড থেকে ডায়মন্ড হারবার রোড (NH-12) ধরে আমতলা, ডায়মন্ড হারবার, কুলপি, কাকদ্বীপ ও নামখানা হয়ে সরাসরি <strong>বকখালি</strong> বাস যায়। নামখানায় হাতানিয়া-দোয়ানিয়া সেতু চালু হওয়ায় এখন আর ভেসেলের জন্য অপেক্ষা করতে হয় না—প্রায় ৪ থেকে ৪.৫ ঘণ্টায় পৌঁছানো যায়।",
+            ),
+            (
+                "Gangasagar Transfers via Kakdwip (Lot 8 / Harwood Point)",
+                "গঙ্গাসাগর যাতায়াত: কাকদ্বীপ লট ৮ ফেরি ঘাট",
+                "Buses cannot drive onto Sagar Island. To reach <strong>Gangasagar Kapil Muni Temple</strong>, take any Esplanade–Kakdwip, Esplanade–Namkhana, or Esplanade–Bakkhali bus and alight at <strong>Kakdwip Lot 8 crossing / Harwood Point</strong>. Walk or take a 5-minute toto down to Lot 8 Ferry Jetty, board the Muriganga river vessel to Kachuberia, and catch a local Sagar Island bus straight to the beach.",
+                "গঙ্গাসাগরে সরাসরি বাস যায় না। এসপ্ল্যানেড থেকে কাকদ্বীপ, নামখানা বা বকখালিগামী বাসে উঠে <strong>কাকদ্বীপ লট ৮ মোড়ে</strong> নামুন; সেখান থেকে হারউড পয়েন্ট জেটি হয়ে মুড়িগঙ্গা নদী পার হয়ে কচুবেড়িয়া নেমে সাগরদ্বীপের বাস ধরতে হয়।",
+            ),
+            (
+                "Sundarbans Entry via Canning, Sonakhali & Godkhali",
+                "সুন্দরবন প্রবেশপথ: ক্যানিং, সোনাখালি ও গদখালি",
+                "For <strong>Sundarbans National Park</strong> boat launches (Gosaba, Pakhiralay, Sajnekhali), travelers either ride Sealdah–Canning local trains or take buses along Baruipur and Basanti Highway toward <strong>Canning Stand</strong> and <strong>Sonakhali / Godkhali Ferry Ghat</strong>. During morning rush along Baruipur and Ghatakpukur, leave extra buffer if matching fixed-departure forest tour boats.",
+                "সুন্দরবনের গোসাবা বা পাখিরালয়ের লঞ্চ ধরতে বারুইপুর ও বাসন্তী হাইওয়ে ধরে <strong>ক্যানিং</strong> এবং সেখান থেকে <strong>সোনাখালি বা গদখালি ফেরি ঘাটের</strong> বাস বা ট্রেকার পাওয়া যায়।",
+            ),
+            (
+                "Makar Sankranti (Gangasagar Mela) & Tide Ferry Warnings",
+                "গঙ্গাসাগর মেলা ও জোয়ার-ভাটার সতর্কতা",
+                "Around <strong>10 to 16 January (Gangasagar Mela)</strong>, private vehicles face tight diversions south of Amtala and Kulpi, while special WBTC Mela buses run round the clock from Outram Ghat / Esplanade to Lot 8 and Namkhana. Outside festival week, Muriganga vessel frequency dips during extreme low tide, so aim to cross back to Kakdwip before sunset.",
+                "প্রতি বছর ১০ থেকে ১৬ জানুয়ারি <strong>গঙ্গাসাগর মেলার</strong> সময় আমতলার পর থেকে ট্রাফিক নিয়ন্ত্রণ থাকে এবং আউটরাম ঘাট/এসপ্ল্যানেড থেকে বিশেষ সরকারি মেলা বাস চলে। সাধারণ দিনে ভাটার সময় লঞ্চ কম থাকে, তাই সন্ধ্যার আগেই ফেরার চেষ্টা করা ভালো।",
+            ),
+        ],
+        "faqs": [
+            ("Do buses go straight from Kolkata to Bakkhali without ferry changes?", "Yes, since the Hatania-Doania Bridge opened at Namkhana, direct Esplanade to Bakkhali buses run all the way onto the beach terminus.", "কলকাতা থেকে বকখালি যেতে কি এখনও ফেরি পার হতে হয়?", "না, নামখানায় হাতানিয়া-দোয়ানিয়া সেতু চালু হওয়ার পর এসপ্ল্যানেড থেকে সরাসরি বাসেই বকখালি পৌঁছানো যায়।"),
+            ("Where do I get off a Kolkata–Namkhana bus for Gangasagar?", "Step down at Kakdwip (Harwood Point / Lot 8 turnoff) and take the river vessel across to Kachuberia on Sagar Island.", "গঙ্গাসাগর যেতে হলে নামখানা বাসে কোথায় নামতে হবে?", "কাকদ্বীপ (লট ৮ মোড় / হারউড পয়েন্ট)-এ নেমে মুড়িগঙ্গা নদী পার হয়ে কচুবেড়িয়া যেতে হয়।"),
+            ("When is the last afternoon return bus from Bakkhali to Esplanade?", "Most direct Bakkhali to Esplanade coaches leave before 3:30 PM to 4:30 PM; later passengers take a local shuttle to Kakdwip or Diamond Harbour rail station.", "বকখালি থেকে কলকাতা ফেরার শেষ বাস কখন?", "বেশিরভাগ সরাসরি বাস বিকেল সাড়ে ৩টা থেকে সাড়ে ৪টের মধ্যে ছাড়ে; দেরি হলে কাকদ্বীপ বা ডায়মন্ড হারবার হয়ে ট্রেন ধরা যায়।"),
+        ],
+    },
 ]
 
 
@@ -1004,20 +1272,24 @@ REGION_MAP = {
     "esplanade-babughat-bus-stand-guide": "kolkata",
     "karunamoyee-salt-lake-bus-stand-guide": "kolkata",
     "howrah-santragachi-airport-bus-guide": "kolkata",
+    "howrah-sealdah-to-bus-terminals-transfer-guide": "kolkata",
     "airport-newtown-ac-shuttle-bus-guide": "kolkata",
     "barasat-champadali-north-24parganas-guide": "kolkata",
     "kolkata-to-digha-bus-travel-guide": "south",
+    "gangasagar-bakkhali-sundarban-namkhana-bus-guide": "south",
     "haldia-contai-purba-medinipur-bus-guide": "south",
     "midnapore-kharagpur-bus-stand-guide": "south",
     "arambagh-tarakeswar-hooghly-bus-guide": "south",
     "durgapur-asansol-burdwan-gt-road-guide": "gtroad",
     "sbstc-nbstc-wbtc-bus-booking-guide": "gtroad",
+    "sbstc-nbstc-wbtc-fare-concession-booking-rules-guide": "gtroad",
     "bankura-purulia-jangalmahal-bus-guide": "west",
     "bankura-gobindanagar-bus-stand-guide": "west",
     "bishnupur-mukutmanipur-weekend-bus-guide": "west",
     "krishnanagar-mayapur-nadia-bus-guide": "central",
     "berhampore-mohana-murshidabad-bus-guide": "central",
     "bolpur-tarapith-suri-birbhum-bus-guide": "central",
+    "tarapith-bakreshwar-mayapur-temple-bus-guide": "central",
     "siliguri-tenzing-norgay-north-bengal-guide": "north",
     "malda-rathbari-gourkanya-bus-guide": "north",
     "cooch-behar-alipurduar-dooars-bus-guide": "north",
@@ -1044,6 +1316,10 @@ GUIDE_PLACE_IMG = {
     "krishnanagar-mayapur-nadia-bus-guide": ("places/mayapur.webp", "Nadia transit corridor — Krishnanagar to Mayapur & Nabadwip", "কৃষ্ণনগর থেকে মায়াপুর ও নবদ্বীপ বাস রুট"),
     "berhampore-mohana-murshidabad-bus-guide": ("places/berhampore.webp", "Berhampore Mohana & Murshidabad Hazarduari highway corridor", "বহরমপুর মোহনা ও মুর্শিদাবাদ বাস করিডোর"),
     "midnapore-kharagpur-bus-stand-guide": ("places/jhargram.webp", "Paschim Medinipur, Kharagpur & Jhargram highway links", "পশ্চিম মেদিনীপুর, খড়্গপুর ও ঝাড়গ্রাম রুট"),
+    "howrah-sealdah-to-bus-terminals-transfer-guide": ("places/howrah.webp", "Howrah and Sealdah railway station bus terminal connections", "হাওড়া ও শিয়ালদহ স্টেশন থেকে বাস টার্মিনাস সংযোগ"),
+    "sbstc-nbstc-wbtc-fare-concession-booking-rules-guide": ("ops/sbstc.webp", "SBSTC, NBSTC and WBTC fare structure and counter rules", "SBSTC, NBSTC এবং WBTC ভাড়া ও বুকিং নিয়ম"),
+    "tarapith-bakreshwar-mayapur-temple-bus-guide": ("places/tarapith.webp", "Tarapith, Mayapur and Birbhum pilgrimage bus routes", "তারাপীঠ, মায়াপুর, বক্রেশ্বর ও পাথরচাপুড়ি বাস রুট"),
+    "gangasagar-bakkhali-sundarban-namkhana-bus-guide": ("places/mandarmani.webp", "South 24 Parganas coastal highway to Namkhana, Bakkhali and Kakdwip", "দক্ষিণ ২৪ পরগনা উপকূল রুট: কাকদ্বীপ, নামখানা ও বকখালি"),
 }
 
 
@@ -1119,8 +1395,8 @@ def render_guide_visual(g):
     return (
         '<figure class="g-visual">'
         f'<div class="g-svg-box">{corridor_svg}</div>'
-        f'<figcaption><span class="label-en">{esc(g["title_en"])} — BusJatri route overview</span>'
-        f'<span class="label-bn">{esc(g["title_bn"])} — রুট সংযোগ চিত্র</span></figcaption>'
+        f'<figcaption><span class="label-en">{esc(g["title_en"])}: BusJatri route overview</span>'
+        f'<span class="label-bn">{esc(g["title_bn"])}: রুট সংযোগ চিত্র</span></figcaption>'
         '</figure>'
     )
 
@@ -1151,11 +1427,11 @@ def build_index():
 
     body = f"""<div class="g-crumb"><a href="../"><span class="label-en">Home</span><span class="label-bn">হোম</span></a> › <span class="label-en">Travel &amp; Bus Stand Guides</span><span class="label-bn">ভ্রমণ ও বাস স্ট্যান্ড গাইড</span></div>
 <section class="g-hero">
-  <span class="g-eyebrow">{svg_icon("compass", 14)} <span class="label-en">20 West Bengal Bus Stand &amp; Route Guides</span><span class="label-bn">পশ্চিমবঙ্গের ২০টি বাস স্ট্যান্ড ও ভ্রমণ গাইড</span></span>
+  <span class="g-eyebrow">{svg_icon("compass", 14)} <span class="label-en">{len(GUIDES)} West Bengal Bus Stand &amp; Route Guides</span><span class="label-bn">পশ্চিমবঙ্গের {len(GUIDES)}টি বাস স্ট্যান্ড ও ভ্রমণ গাইড</span></span>
   <h1><span class="label-en">Bus Stand, Highway &amp; Ticketing Guides</span><span class="label-bn">বাস স্ট্যান্ড, হাইওয়ে ও টিকিট গাইড</span></h1>
-  <p class="g-lead"><span class="label-en">Practical boarding bay maps, Metro &amp; railway station transfers, highway stoppages, and corporation rules across West Bengal — covering Kolkata hubs, South Bengal coast, GT Road, Jangalmahal, Nadia–Birbhum &amp; North Bengal.</span><span class="label-bn">কলকাতা, দক্ষিণবঙ্গ, জিটি রোড, জঙ্গলমহল, নদিয়া–মুর্শিদাবাদ–বীরভূম এবং উত্তরবঙ্গের প্রধান বাস টার্মিনাস, মেট্রো/রেল সংযোগ ও টিকিট নিয়মের সম্পূর্ণ ভ্রমণ সহায়িকা।</span></p>
+  <p class="g-lead"><span class="label-en">Practical boarding bay maps, Metro and railway station transfers, highway stoppages, and corporation rules across West Bengal (covering Kolkata hubs, South Bengal coast, GT Road, Jangalmahal, Nadia–Birbhum, and North Bengal).</span><span class="label-bn">কলকাতা, দক্ষিণবঙ্গ, জিটি রোড, জঙ্গলমহল, নদিয়া–মুর্শিদাবাদ–বীরভূম এবং উত্তরবঙ্গের প্রধান বাস টার্মিনাস, মেট্রো/রেল সংযোগ ও টিকিট নিয়মের সম্পূর্ণ ভ্রমণ সহায়িকা।</span></p>
   <div class="g-filters" id="gFilters" role="group" aria-label="Filter guides by region">
-    <button type="button" class="g-flt is-on" data-reg="all"><span class="label-en">All (20)</span><span class="label-bn">সব (২০)</span></button>
+    <button type="button" class="g-flt is-on" data-reg="all"><span class="label-en">All ({len(GUIDES)})</span><span class="label-bn">সব ({len(GUIDES)})</span></button>
     <button type="button" class="g-flt" data-reg="kolkata"><span class="label-en">Kolkata &amp; Suburbs</span><span class="label-bn">কলকাতা ও শহরতলি</span></button>
     <button type="button" class="g-flt" data-reg="south"><span class="label-en">Medinipur, Digha &amp; Hooghly</span><span class="label-bn">মেদিনীপুর, দীঘা ও হুগলি</span></button>
     <button type="button" class="g-flt" data-reg="west"><span class="label-en">Bankura, Purulia &amp; Bishnupur</span><span class="label-bn">বাঁকুড়া, পুরুলিয়া ও বিষ্ণুপুর</span></button>
@@ -1189,8 +1465,8 @@ def build_index():
     }, ensure_ascii=False)
 
     return render_shell(
-        "West Bengal Bus Stand & Travel Guides (20 Hubs) | BusJatri",
-        "Practical bus boarding guides for Esplanade, Karunamoyee, Howrah, Airport, Barasat, Digha, Haldia, Midnapore, Bankura, Siliguri, Malda, Berhampore & more.",
+        f"West Bengal Bus Stand & Travel Guides ({len(GUIDES)} Hubs) | BusJatri",
+        "Practical bus boarding guides for Esplanade, Karunamoyee, Howrah, Sealdah, Airport, Digha, Haldia, Tarapith, Gangasagar, Bankura, Siliguri, Malda & more.",
         f"{BASE}/guides/",
         body,
         schema,
@@ -1239,7 +1515,7 @@ def build_guide(g):
   <span class="g-eyebrow">{svg_icon(g['icon'], 14)} <span class="label-en">{esc(g['tag_en'])}</span><span class="label-bn">{esc(g['tag_bn'])}</span></span>
   <h1><span class="label-en">{esc(g['title_en'])}</span><span class="label-bn">{esc(g['title_bn'])}</span></h1>
   <p class="g-lead"><span class="label-en">{esc(g['summary_en'])}</span><span class="label-bn">{esc(g['summary_bn'])}</span></p>
-  <div class="g-meta"><span class="label-en">Updated {TODAY} · West Bengal commuter reference</span><span class="label-bn">আপডেট {TODAY} · পশ্চিমবঙ্গ যাত্রী নির্দেশিকা</span></div>
+  <div class="g-meta"><span class="label-en">By Suvash M · Compiled from WB depot boards &amp; field timetables · Updated {TODAY}</span><span class="label-bn">সংকলন: সুভাষ এম · ডিপো বোর্ড ও মাঠ পর্যায়ের সময়সূচি · আপডেট {TODAY}</span></div>
 </header>
 {visual_html}
 {''.join(sec_html)}
