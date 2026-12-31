@@ -1171,15 +1171,15 @@ function renderHome(el) {
       <div class="empty-search"><p>${icon('search')} <span class="label-en">Fill <strong>From</strong> + <strong>To</strong> for routes, or just a <strong>Stoppage</strong> to see every bus that halts there.</span><span class="label-bn"><strong>কোথা থেকে</strong> ও <strong>কোথায়</strong> লিখুন, অথবা শুধু একটি <strong>স্টপেজ</strong> লিখলে সেখানে থামা সব বাস দেখা যাবে।</span></p></div>
       <div class="stats-inline stats-strip" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--surface,#fffcf4);border:1px solid var(--line,rgba(33,28,22,.12));border-radius:12px;padding:9px 4px;margin:14px auto 0;max-width:460px;box-shadow:0 1px 4px rgba(0,0,0,.03);text-align:center;align-items:center">
         <div class="stat-col" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 2px">
-          <div class="stat-num">${((DATA && DATA.meta && DATA.meta.total_buses) || 6368).toLocaleString('en-IN')}+</div>
+          <div class="stat-num">${((DATA && DATA.meta && DATA.meta.total_buses) || 6590).toLocaleString('en-IN')}+</div>
           <div class="stat-lbl" style="font-size:11px;color:var(--ink-dim,#6f6653);margin-top:2px;font-weight:600;white-space:nowrap;letter-spacing:.02em"><span class="label-en">Buses</span><span class="label-bn">টি বাস</span></div>
         </div>
         <div class="stat-col" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 2px;border-left:1px solid var(--line,rgba(33,28,22,.15));border-right:1px solid var(--line,rgba(33,28,22,.15))">
-          <div class="stat-num">${((DATA && DATA.meta && DATA.meta.total_routes) || 3778).toLocaleString('en-IN')}+</div>
+          <div class="stat-num">${((DATA && DATA.meta && DATA.meta.total_routes) || 3909).toLocaleString('en-IN')}+</div>
           <div class="stat-lbl" style="font-size:11px;color:var(--ink-dim,#6f6653);margin-top:2px;font-weight:600;white-space:nowrap;letter-spacing:.02em"><span class="label-en">Routes</span><span class="label-bn">টি রুট</span></div>
         </div>
         <div class="stat-col" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 2px">
-          <div class="stat-num">${((DATA && DATA.meta && DATA.meta.total_stops) || 6367).toLocaleString('en-IN')}+</div>
+          <div class="stat-num">${((DATA && DATA.meta && DATA.meta.total_stops) || 6991).toLocaleString('en-IN')}+</div>
           <div class="stat-lbl" style="font-size:11px;color:var(--ink-dim,#6f6653);margin-top:2px;font-weight:600;white-space:nowrap;letter-spacing:.02em"><span class="label-en">Stoppages</span><span class="label-bn">টি স্টপেজ</span></div>
         </div>
       </div>
@@ -1211,7 +1211,7 @@ function renderHome(el) {
   <section id="bjHomeGuides" class="home-guides">
     <div class="hg-head">
       <h2><svg class="hg-ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg> <span class="label-en">West Bengal Bus &amp; Stand Guides</span><span class="label-bn">বাস স্ট্যান্ড ও ভ্রমণ গাইড</span></h2>
-      <a class="hg-all" href="guides/"><span class="label-en">All 20 Guides &rarr;</span><span class="label-bn">সব গাইড (২০টি) &rarr;</span></a>
+      <a class="hg-all" href="guides/"><span class="label-en">All 32 Guides &rarr;</span><span class="label-bn">সব গাইড (৩২টি) &rarr;</span></a>
     </div>
     <div class="hg-grid">
       <a class="hg-card" href="guides/esplanade-babughat-bus-stand-guide">

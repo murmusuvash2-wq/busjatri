@@ -1573,17 +1573,29 @@ def generate_route_page(origin, destination, buses, robots=None):
     od_km = round(haversine_km(co[0], co[1], cd[0], cd[1]) * 1.25, 1) if (co and cd) else None
 
     seq = None
+    cand_dists = []
     for b in (buses or []):
         st = b.get("stoppages") or []
         if len(st) >= 2:
-            seq = [s.get("name") if isinstance(s, dict) else str(s) for s in st]
-            break
+            s_names = [s.get("name") if isinstance(s, dict) else str(s) for s in st]
+            if seq is None:
+                seq = s_names
+            d_cand = calculate_route_distance(s_names, origin, destination)
+            if d_cand and (not od_km or d_cand >= od_km * 0.9):
+                cand_dists.append((d_cand, s_names))
 
-    dist_km = calculate_route_distance(seq or [], origin, destination)
+    if cand_dists:
+        cand_dists.sort(key=lambda x: x[0])
+        dist_km, best_seq = cand_dists[0]
+        if best_seq:
+            seq = best_seq
+    else:
+        dist_km = calculate_route_distance(seq or [], origin, destination)
+
     if od_km:
         if od_km < 10 and dist_km and dist_km > 50 and len(seq or []) >= 5:
             pass  # homonym stand coord (e.g. Barabazar): keep stoppage-chain road distance
-        elif not dist_km or dist_km > od_km * 1.6:
+        elif not dist_km or dist_km > od_km * 1.32:
             dist_km = round(od_km * 1.1, 1)
         elif dist_km < od_km:
             dist_km = od_km
@@ -1672,8 +1684,8 @@ def generate_route_page(origin, destination, buses, robots=None):
     _title_cands.append(f"{_t_base_full} ({_t_cnt}) | {SITE_NAME}")
     _title_cands.append(f"{_t_base_bt} ({_t_cnt}) | {SITE_NAME}")
     if _op_brand:
-        _title_cands.append(f"{_t_base_full} — {_op_brand} | {SITE_NAME}")
-        _title_cands.append(f"{_t_base_bt} — {_op_brand} | {SITE_NAME}")
+        _title_cands.append(f"{_t_base_full}: {_op_brand} | {SITE_NAME}")
+        _title_cands.append(f"{_t_base_bt}: {_op_brand} | {SITE_NAME}")
     if _op_short:
         _title_cands.append(f"{_t_base_full} ({_op_short}) | {SITE_NAME}")
         _title_cands.append(f"{_t_base_bt} ({_op_short}) | {SITE_NAME}")
@@ -1681,11 +1693,11 @@ def generate_route_page(origin, destination, buses, robots=None):
         _title_cands.append(f"{_t_base_full} ({count} Buses) | {SITE_NAME}")
         _title_cands.append(f"{_t_base_bt} ({count} Buses) | {SITE_NAME}")
     _title_cands.extend([
-        f"{_t_base_full} — Timings & Fare | {SITE_NAME}",
+        f"{_t_base_full}: Timings & Fare | {SITE_NAME}",
         f"{_t_base_full} | {SITE_NAME}",
         f"{_t_base_bt} | {SITE_NAME}",
     ])
-    title = next((c for c in _title_cands if len(c) <= 58), _title_cands[-1])
+    title = next((c for c in _title_cands if len(c) <= 62), _title_cands[-1])
 
     _desc_op = f" ({op_tag})" if op_tag else (f" ({', '.join(ops[:2])})" if ops else "")
     _desc_dist = f", ~{dist_km} km (~{dur_text})" if (dist_km and dur_text and dur_text != "—") else (f", ~{dist_km} km" if dist_km else "")
@@ -2072,7 +2084,7 @@ def generate_place_page(place, buses):
 
     filename = f"buses-from-{slug(place)}.html"
 
-    title = f"Buses from {place} 2026 — Routes, Timings & Operators | {SITE_NAME}"
+    title = f"Buses from {place} 2026: Routes, Timings & Operators | {SITE_NAME}"
 
     description = (
         f"Buses from {place}: {count} listed services with departure times, "
@@ -2409,7 +2421,7 @@ def generate_via_page(origin, destination, via_stop, buses):
     body += '<div style="font-size:13px;color:var(--ink-dim);margin-bottom:8px"><a href="../" style="color:var(--amber);text-decoration:none"><span class="label-en">Home</span><span class="label-bn">হোম</span></a> / <a href="./" style="color:var(--amber);text-decoration:none"><span class="label-en">Bus Timetable</span><span class="label-bn">বাস সময়সূচী</span></a> / <span class="label-en">' + esc(origin) + ' to ' + esc(destination) + ' via ' + esc(via_stop) + '</span><span class="label-bn">' + esc(bn_orig) + ' থেকে ' + esc(bn_dest) + ' (' + esc(via_bn) + ' হয়ে)</span></div>'
     body += '<h1 style="font-size:1.8rem;margin:0 0 6px"><span class="label-en">' + esc(origin) + ' to ' + esc(destination) + ' via ' + esc(via_stop) + ' Bus Time Table</span><span class="label-bn">' + esc(bn_orig) + ' থেকে ' + esc(bn_dest) + ' (' + esc(via_bn) + ' হয়ে) বাসের সময়সূচী</span></h1>'
     body += '<p style="color:var(--amber);font-weight:600;margin:0 0 4px"><span class="label-en">via ' + esc(via_stop) + '</span><span class="label-bn">' + esc(via_bn) + ' হয়ে</span></p>'
-    body += '<p style="color:var(--ink-dim);font-size:13px;margin:0 0 20px"><span class="label-en">Updated ' + LASTMOD + ' - ' + str(n) + ' of ' + str(ntot) + ' buses pass through ' + esc(via_stop) + '</span><span class="label-bn">আপডেট: ' + LASTMOD + ' — ' + bn_num(ntot) + 'টি বাসের মধ্যে ' + bn_num(n) + 'টি বাস ' + esc(via_bn) + ' হয়ে চলাচল করে</span></p>'
+    body += '<p style="color:var(--ink-dim);font-size:13px;margin:0 0 20px"><span class="label-en">Updated ' + LASTMOD + ' - ' + str(n) + ' of ' + str(ntot) + ' buses pass through ' + esc(via_stop) + '</span><span class="label-bn">আপডেট: ' + LASTMOD + ' · ' + bn_num(ntot) + 'টি বাসের মধ্যে ' + bn_num(n) + 'টি বাস ' + esc(via_bn) + ' হয়ে চলাচল করে</span></p>'
     body += '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:28px;font-size:13px">'
     body += '<div style="background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center"><div style="font-size:1.4rem;font-weight:700"><span class="label-en">' + str(n) + '</span><span class="label-bn">' + bn_num(n) + '</span></div><div style="color:var(--ink-dim)"><span class="label-en">Buses via ' + esc(via_stop) + '</span><span class="label-bn">' + esc(via_bn) + ' হয়ে বাস</span></div></div>'
     body += '<div style="background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center"><div style="font-size:1.4rem;font-weight:700"><span class="label-en">' + first + '</span><span class="label-bn">' + bn_time(first) + '</span></div><div style="color:var(--ink-dim)"><span class="label-en">First bus</span><span class="label-bn">প্রথম বাস</span></div></div>'
@@ -2891,7 +2903,7 @@ function doSearchNow(){
     rmc.innerHTML=routeChips.join("");
   }
   rm.style.display=routeChips.length?"":"none";
-  info.textContent=isBn?("“"+qRaw+"” — "+shown+"টি স্থান, "+routeChips.length+(routeChips.length>=24?"+":"")+"টি রুট"):("Showing "+shown+" places and "+routeChips.length+(routeChips.length>=24?"+":"")+" routes matching \\u201c"+qRaw+"\\u201d");
+  info.textContent=isBn?("“"+qRaw+"”: "+shown+"টি স্থান, "+routeChips.length+(routeChips.length>=24?"+":"")+"টি রুট"):("Showing "+shown+" places and "+routeChips.length+(routeChips.length>=24?"+":"")+" routes matching \\u201c"+qRaw+"\\u201d");
   info.style.display="block";
   if(!shown&&!routeChips.length){bjBusSearch(q,rm,rmc,info,empty);}else{empty.style.display="none";}
 }

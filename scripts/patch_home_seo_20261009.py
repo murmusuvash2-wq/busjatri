@@ -31,7 +31,7 @@ OLD_DESC_RAW = ("West Bengal's largest bus timetable. Search buses, routes & sto
                 "Digha, Kolkata, Mukutmanipur & more.")
 
 NEW_DESC = ("Search West Bengal bus timetables, routes and stoppages for SBSTC, WBTC, NBSTC and "
-            "private buses \u2014 departure times from Kolkata, Digha and more.")
+            "private buses: departure times from Kolkata, Digha and more.")
 
 POP_DIV_OPEN = ('<div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;'
                 'color:var(--amber-ink,#6b4610);font-weight:600;margin-bottom:10px">')

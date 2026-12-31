@@ -561,7 +561,7 @@ _RAW_CORRIDORS = [
     ("garia", "digha", "EM Bypass / Kona Expressway & NH-16/116B via Kolaghat & Contai", "ইএম বাইপাস ও কোনা এক্সপ্রেসওয়ে হয়ে কোলাঘাট-কাঁথি রুট"),
     ("karunamoyee", "digha", "EM Bypass / Vidyasagar Setu & NH-16/116B via Kolaghat", "সায়েন্স সিটি, দ্বিতীয় হুগলি সেতু ও কোলাঘাট হয়ে NH-16/116B"),
     ("kolkata", "haldia", "NH-16 & NH-116 via Kona Expressway, Kolaghat, Mecheda & Nandakumar", "NH-16 ও NH-116 (কোলাঘাট, মেছেদা ও নন্দকুমার হয়ে)"),
-    ("kolkata", "medinipur", "NH-16 (Bombay Road) via Kolaghat, Debra & Kharagpur bypass", "NH-16 (বোম্বাই রোড — কোলাঘাট ও ডেবরা হয়ে)"),
+    ("kolkata", "medinipur", "NH-16 (Bombay Road) via Kolaghat, Debra & Kharagpur bypass", "NH-16 (বোম্বাই রোড: কোলাঘাট ও ডেবরা হয়ে)"),
     ("medinipur", "digha", "NH-16 & NH-116B via Kharagpur, Belda, Egra & Contai", "খড়্গপুর, বেলদা, এগরা ও কাঁথি হয়ে উপকূলীয় রুট"),
     ("kolkata", "jhargram", "NH-16 (Bombay Road) & NH-49 via Kolaghat, Kharagpur & Lodhasuli", "NH-16 ও NH-49 (কোলাঘাট, খড়্গপুর ও লোধাশুলি হয়ে)"),
     ("jhargram", "medinipur", "Lodhasuli – Dherua – Midnapore Jangalmahal State Highway", "লোধাশুলি ও ধেরুয়া হয়ে জঙ্গলমহল রাজ্য সড়ক"),
@@ -876,14 +876,27 @@ def generate_about_route_html(origin, destination, buses, stoppages=None, fare_i
         cd = get_stop_coords(destination)
         od_km = round(haversine_km(co[0], co[1], cd[0], cd[1]) * 1.25, 1) if (co and cd) else None
         seq = None
+        cand_dists = []
         for b in (buses or []):
             st = b.get("stoppages") or []
             if len(st) >= 2:
-                seq = [s.get("name") if isinstance(s, dict) else str(s) for s in st]
-                break
-        dist_km = calculate_route_distance(seq or stoppages or [], origin, destination)
+                s_names = [s.get("name") if isinstance(s, dict) else str(s) for s in st]
+                if seq is None:
+                    seq = s_names
+                d_cand = calculate_route_distance(s_names, origin, destination)
+                if d_cand and (not od_km or d_cand >= od_km * 0.9):
+                    cand_dists.append((d_cand, s_names))
+        if cand_dists:
+            cand_dists.sort(key=lambda x: x[0])
+            dist_km, best_seq = cand_dists[0]
+            if best_seq:
+                seq = best_seq
+        else:
+            dist_km = calculate_route_distance(seq or stoppages or [], origin, destination)
         if od_km:
-            if not dist_km or dist_km > od_km * 1.6:
+            if od_km < 10 and dist_km and dist_km > 50 and len(seq or []) >= 5:
+                pass
+            elif not dist_km or dist_km > od_km * 1.32:
                 dist_km = round(od_km * 1.1, 1)
             elif dist_km < od_km:
                 dist_km = od_km
@@ -913,7 +926,18 @@ def generate_about_route_html(origin, destination, buses, stoppages=None, fare_i
     last_bus, last_m = a["last_t"], a["last_m"]
 
     key_stops = [s.get("name") if isinstance(s, dict) else str(s) for s in (stoppages or []) if s]
-    clean_stops = [s for s in key_stops if s.lower() not in (origin.lower(), destination.lower(), "—", "-")][:6]
+    _o_can, _d_can = canon_place(origin), canon_place(destination)
+    _o_slug, _d_slug = slug(origin), slug(destination)
+    def _same_endpoint(stp_name):
+        sc = canon_place(stp_name)
+        ss = slug(stp_name)
+        return (
+            sc in (_o_can, _d_can)
+            or ss in (_o_slug, _d_slug)
+            or ss.startswith(_o_slug + "-")
+            or ss.startswith(_d_slug + "-")
+        )
+    clean_stops = [s for s in key_stops if s not in ("—", "-") and not _same_endpoint(s)][:6]
     corridor_en, corridor_bn = _infer_corridor(origin, destination, clean_stops)
 
     o_prof = PLACE_PROFILES.get(canon_place(origin))
@@ -1371,8 +1395,8 @@ def render_faqs_html(faqs, origin, destination):
 
     return f"""<section class="bj-faq" aria-label="FAQ" style="margin:22px 0 10px">
   <h2 style="font-size:1.05rem;font-weight:700;margin:0 0 10px;color:var(--ink,#211c16)">
-    <span class="label-en">Frequently Asked Questions — {esc(origin)} to {esc(destination)}</span>
-    <span class="label-bn">প্রয়োজনীয় প্রশ্নোত্তর — {esc(bn_place(origin))} থেকে {esc(bn_place(destination))}</span>
+    <span class="label-en">Frequently Asked Questions: {esc(origin)} to {esc(destination)}</span>
+    <span class="label-bn">প্রয়োজনীয় প্রশ্নোত্তর: {esc(bn_place(origin))} থেকে {esc(bn_place(destination))}</span>
   </h2>
   {''.join(items)}
 </section>"""

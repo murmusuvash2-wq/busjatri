@@ -373,7 +373,7 @@ function doSearchNow(){
     rmc.innerHTML=routeChips.join("");
   }
   rm.style.display=routeChips.length?"":"none";
-  info.textContent=isBn?("“"+qRaw+"” — "+shown+"টি স্থান, "+routeChips.length+(routeChips.length>=24?"+":"")+"টি রুট"):("Showing "+shown+" places and "+routeChips.length+(routeChips.length>=24?"+":"")+" routes matching \u201c"+qRaw+"\u201d");
+  info.textContent=isBn?("“"+qRaw+"”: "+shown+"টি স্থান, "+routeChips.length+(routeChips.length>=24?"+":"")+"টি রুট"):("Showing "+shown+" places and "+routeChips.length+(routeChips.length>=24?"+":"")+" routes matching \u201c"+qRaw+"\u201d");
   info.style.display="block";
   if(!shown&&!routeChips.length){bjBusSearch(q,rm,rmc,info,empty);}else{empty.style.display="none";}
 }

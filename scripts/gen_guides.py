@@ -60,9 +60,9 @@ GUIDES = [
         "tag_bn": "কলকাতা টার্মিনাস",
         "title_en": "Esplanade (Dharmatala) & Babughat Bus Stand Boarding Guide",
         "title_bn": "এসপ্ল্যানেড (ধর্মতলা) ও বাবুঘাট বাস স্ট্যান্ড গাইড",
-        "seo_title": "Esplanade & Babughat Bus Stand Guide — Bays & Metro | BusJatri",
+        "seo_title": "Esplanade & Babughat Bus Stand Guide: Bays & Metro | BusJatri",
         "desc": "Practical boarding guide for Esplanade Dharmatala and Babughat bus stands in Kolkata: Metro gates, SBSTC/NBSTC/WBTC bays, highway routes & commuter tips.",
-        "summary_en": "Where SBSTC, NBSTC, WBTC and private coaches depart around Shaheed Minar, Rani Rashmoni Road and Babughat Strand Road — plus the quickest Metro exits.",
+        "summary_en": "Where SBSTC, NBSTC, WBTC and private coaches depart around Shaheed Minar, Rani Rashmoni Road and Babughat Strand Road, plus the quickest Metro exits.",
         "summary_bn": "শহীদ মিনার, রানি রাসমণি রোড ও বাবুঘাট স্ট্র্যান্ড রোড থেকে SBSTC, NBSTC, WBTC এবং বেসরকারি বাস ধরার সহজ নির্দেশিকা ও মেট্রো রুট।",
         "routes": [
             ("../bus-time-table/kolkata-to-digha", "Kolkata → Digha", "কলকাতা → দীঘা"),
@@ -106,7 +106,7 @@ GUIDES = [
         "faqs": [
             ("How far is Babughat from Esplanade Metro Station?", "Babughat Strand Road stand is about 700 to 900 metres west of Esplanade Metro Gate (8 to 12 minutes on foot across the Eden Gardens side).", "এসপ্ল্যানেড মেট্রো থেকে বাবুঘাটের দূরত্ব কত?", "এসপ্ল্যানেড মেট্রো গেট থেকে হেঁটে প্রায় ৮ থেকে ১২ মিনিট (প্রায় ৮০০ মিটার পশ্চিমে স্ট্র্যান্ড রোডের ধারে)।"),
             ("Do Kolkata to Digha buses leave from Esplanade?", "Yes, both SBSTC government buses and private morning/night AC coaches to Digha depart frequently from the Esplanade and Babughat bays.", "এসপ্ল্যানেড থেকে কি দীঘার বাস ছাড়ে?", "হ্যাঁ, SBSTC সরকারি এবং বহু প্রাইভেট এসি ও নন-এসি বাস এসপ্ল্যানেড ও বাবুঘাট থেকে ছাড়ে।"),
-            ("Which station is faster for reaching Esplanade Bus Stand: Howrah or Sealdah?", "Both connect directly via the Green Line Metro to Esplanade. From Howrah Station it takes around 6 minutes under the river; from Sealdah it takes around 5 minutes.", "হাওড়া না শিয়ালদহ — কোন স্টেশন থেকে এসপ্ল্যানেড যাওয়া সহজ?", "দুটো স্টেশন থেকেই গ্রিন লাইন মেট্রোতে সরাসরি ৫–৭ মিনিটে এসপ্ল্যানেড পৌঁছানো যায়।"),
+            ("Which station is faster for reaching Esplanade Bus Stand: Howrah or Sealdah?", "Both connect directly via the Green Line Metro to Esplanade. From Howrah Station it takes around 6 minutes under the river; from Sealdah it takes around 5 minutes.", "হাওড়া না শিয়ালদহ: কোন স্টেশন থেকে এসপ্ল্যানেড যাওয়া সহজ?", "দুটো স্টেশন থেকেই গ্রিন লাইন মেট্রোতে সরাসরি ৫–৭ মিনিটে এসপ্ল্যানেড পৌঁছানো যায়।"),
             ("Can I store luggage at Esplanade or Babughat before a night bus?", "Official cloakroom counters are inside Howrah and Sealdah railway stations rather than the open bus bays, so keep valuables with you if arriving hours early.", "রাতের বাসের আগে এসপ্ল্যানেড বা বাবুঘাটে লাগেজ রাখার জায়গা আছে কি?", "বাস স্ট্যান্ড চত্বরে আলাদা ক্লোকরুম নেই; বেশি সময় হাতে থাকলে হাওড়া বা শিয়ালদহ স্টেশনের ক্লোকরুম ব্যবহার করা নিরাপদ।"),
         ],
     },
@@ -281,7 +281,7 @@ GUIDES = [
         "title_bn": "শিলিগুড়ি তেনজিং নোরগে টার্মিনাস (TNCBT), ডুয়ার্স ও পাহাড় বাস গাইড",
         "seo_title": "Siliguri TNCBT & North Bengal NBSTC Bus Guide | BusJatri",
         "desc": "Siliguri bus hub guide: TNCBT vs Junction transfers, Cooch Behar/Alipurduar NBSTC expresses, Darjeeling/Kalimpong hills & Kolkata Volvos.",
-        "summary_en": "Navigating Siliguri's Tenzing Norgay Bus Terminus, Siliguri Junction hill stands, NJP railway links, Dooars NH-17 buses, and overnight NH-12 Kolkata sleepers.",
+        "summary_en": "Using Siliguri's Tenzing Norgay Bus Terminus, Siliguri Junction hill stands, NJP railway links, Dooars NH-17 buses, and overnight NH-12 Kolkata sleepers.",
         "summary_bn": "শিলিগুড়ি TNCBT ও জংশন স্ট্যান্ডের পার্থক্য, এনজেপি থেকে যাতায়াত, কোচবিহার–ডুয়ার্স রুট, দার্জিলিং–কালিম্পং পাহাড়ি পথ ও কলকাতা ভলভো গাইড।",
         "routes": [
             ("../bus-time-table/cooch-behar-to-siliguri", "Cooch Behar → Siliguri", "কোচবিহার → শিলিগুড়ি"),
@@ -292,8 +292,8 @@ GUIDES = [
         ],
         "sections": [
             (
-                "TNCBT vs Siliguri Junction vs NJP — Where to Board",
-                "TNCBT, শিলিগুড়ি জংশন ও এনজেপি — কোনটার কী ভূমিকা",
+                "TNCBT vs Siliguri Junction vs NJP: Where to Board",
+                "TNCBT, শিলিগুড়ি জংশন ও এনজেপি: কোনটার কী ভূমিকা",
                 "<strong>Tenzing Norgay Central Bus Terminus (TNCBT)</strong> on Hill Cart Road handles all major plain-land and intercity services: NBSTC Rocket &amp; express buses to Cooch Behar, Alipurduar, Jalpaiguri, Malda, Balurghat, Raiganj, and overnight Volvos to Kolkata. Adjacent <strong>Siliguri Junction</strong> stands host mountain buses &amp; shared Sumos climbing NH-110 to Darjeeling/Kurseong or NH-10 to Kalimpong &amp; Gangtok. Passengers disembarking at <strong>New Jalpaiguri (NJP)</strong> take a 15–20 minute e-rickshaw/auto across Darjeeling More or Sevoke Road to TNCBT.",
                 "<strong>তেনজিং নোরগে টার্মিনাস (TNCBT)</strong> থেকে কোচবিহার, আলিপুরদুয়ার, মালদা, রায়গঞ্জ ও কলকাতার বাস ছাড়ে। <strong>শিলিগুড়ি জংশন</strong> এলাকা পাহাড়ি রুটের (দার্জিলিং, কার্শিয়াং, কালিম্পং) কেন্দ্র। <strong>এনজেপি</strong> স্টেশন থেকে ১৫–২০ মিনিটেই অটো/টোটোতে TNCBT আসা যায়।",
             ),
@@ -324,8 +324,8 @@ GUIDES = [
         "title_bn": "বর্ধমান (নবাহাট / আলিশা), দুর্গাপুর ও আসানসোল বাস গাইড",
         "seo_title": "Burdwan, Durgapur & Asansol NH-19 Bus Guide | BusJatri",
         "desc": "Essential guide to Burdwan Nawabhat vs Alisha stands, Durgapur City Centre vs Station vs Benachity stops, and Asansol NH-19 bus routes.",
-        "summary_en": "Stop waiting at the wrong stand in Burdwan or Durgapur — clear guide to Nawabhat, Alisha, City Centre, Benachity/Prantika, and Asansol City Stand.",
-        "summary_bn": "বর্ধমান নবাহাট বনাম আলিশা এবং দুর্গাপুর সিটি সেন্টার বনাম স্টেশন ও বেনাচিটি — কোন স্ট্যান্ড থেকে কোন জেলার বাস ছাড়ে তার স্পষ্ট নির্দেশিকা।",
+        "summary_en": "Stop waiting at the wrong stand in Burdwan or Durgapur: clear guide to Nawabhat, Alisha, City Centre, Benachity/Prantika, and Asansol City Stand.",
+        "summary_bn": "বর্ধমান নবাহাট বনাম আলিশা এবং দুর্গাপুর সিটি সেন্টার বনাম স্টেশন ও বেনাচিটি: কোন স্ট্যান্ড থেকে কোন জেলার বাস ছাড়ে তার স্পষ্ট নির্দেশিকা।",
         "routes": [
             ("../bus-time-table/durgapur-to-kolkata", "Durgapur → Kolkata", "দুর্গাপুর → কলকাতা"),
             ("../bus-time-table/burdwan-to-kolkata", "Burdwan → Kolkata", "বর্ধমান → কলকাতা"),
@@ -385,8 +385,8 @@ GUIDES = [
         ],
         "sections": [
             (
-                "Bankura Gobindanagar — Central Hub of Western Bengal",
-                "বাঁকুড়া গোবিন্দনগর — পশ্চিম বাংলার প্রধান কেন্দ্র",
+                "Bankura Gobindanagar: Central Hub of Western Bengal",
+                "বাঁকুড়া গোবিন্দনগর: পশ্চিম বাংলার প্রধান কেন্দ্র",
                 "Most long-distance and district buses in Bankura operate from <strong>Gobindanagar Central Bus Stand</strong> (with frequent bypass/Satighat pickups). From here, commuters reach <strong>Durgapur Railway Station</strong> in ~75–90 mins across Barjora &amp; Beliatore for faster Howrah rail connections, or catch direct SBSTC/private expresses to Kolkata via Bishnupur &amp; Arambagh.",
                 "বাঁকুড়ার প্রায় সব জেলা ও দূরপাল্লার বাস <strong>গোবিন্দনগর সেন্ট্রাল বাস স্ট্যান্ড</strong> থেকে ছাড়ে। দ্রুত কলকাতা যেতে অনেকেই এখান থেকে দেড় ঘণ্টার বাসে দুর্গাপুর স্টেশন গিয়ে ট্রেন ধরেন অথবা বিষ্ণুপুর–আরামবাগ হয়ে সরাসরি কলকাতার বাস নেন।",
             ),
@@ -515,7 +515,7 @@ GUIDES = [
         "tag_bn": "মেদিনীপুর ও খড়্গপুর",
         "title_en": "Midnapore Central & Kharagpur Chowrangi Bus Stand Guide",
         "title_bn": "মেদিনীপুর সেন্ট্রাল ও খড়্গপুর চৌরঙ্গী বাস স্ট্যান্ড গাইড",
-        "seo_title": "Midnapore & Kharagpur Bus Stand Guide — NH-16 & Routes | BusJatri",
+        "seo_title": "Midnapore & Kharagpur Bus Stand Guide: NH-16 & Routes | BusJatri",
         "desc": "Boarding guide for Midnapore Central Bus Stand, Keranitola & Kharagpur Chowrangi NH-16 junction: Jhargram, Digha, Bankura, Garhbeta & Kolkata connections.",
         "summary_en": "How Midnapore Central Stand, Keranitola, and Kharagpur Chowrangi (NH-16) split district mofussil buses from long-distance coastal and Kolkata express coaches.",
         "summary_bn": "মেদিনীপুর সেন্ট্রাল বাস স্ট্যান্ড, কেরানিতলা ও খড়্গপুর চৌরঙ্গী মোড় (NH-16) থেকে ঝাড়গ্রাম, দীঘা, বাঁকুড়া ও কলকাতার বাস ধরার সম্পূর্ণ গাইড।",
@@ -536,7 +536,7 @@ GUIDES = [
             (
                 "Kharagpur Chowrangi & Station Highway Interchange",
                 "খড়্গপুর চৌরঙ্গী (NH-16) ও রেল স্টেশন সংযোগ",
-                "Ten kilometres south across the Kasai bridge lies <strong>Kharagpur Chowrangi</strong> on NH-16 — one of South Bengal's busiest expressway junctions. Here long-distance coaches between Kolkata, Durgapur, Asansol, Balasore, Jhargram and Belda–Digha stop without entering deep into town lanes. Passengers arriving by South Eastern Railway at <strong>Kharagpur Junction</strong> take autos via Kaushallya or Inda directly to Chowrangi in under 10 minutes.",
+                "Ten kilometres south across the Kasai bridge lies <strong>Kharagpur Chowrangi</strong> on NH-16, one of South Bengal's busiest expressway junctions. Here long-distance coaches between Kolkata, Durgapur, Asansol, Balasore, Jhargram and Belda–Digha stop without entering deep into town lanes. Passengers arriving by South Eastern Railway at <strong>Kharagpur Junction</strong> take autos via Kaushallya or Inda directly to Chowrangi in under 10 minutes.",
                 "খড়্গপুরের <strong>চৌরঙ্গী মোড় (NH-16)</strong> দক্ষিণবঙ্গের অন্যতম বড় হাইওয়ে জংশন। কলকাতা, দুর্গাপুর, ঝাড়গ্রাম, বেলদা ও ওড়িশা-সীমান্তের প্রায় সব এক্সপ্রেস কোচ চৌরঙ্গী হয়ে যায়। খড়্গপুর স্টেশন থেকে ১০ মিনিটেই চৌরঙ্গী মোড়ে আসা যায়।",
             ),
             (
@@ -558,9 +558,9 @@ GUIDES = [
         "tag_bn": "হলদিয়া ও কাঁথি",
         "title_en": "Haldia (Durgachak / Ranichak) & Contai (Kanthi) Bus Stand Guide",
         "title_bn": "হলদিয়া (দুর্গাচক / রানীচক) ও কাঁথি সেন্ট্রাল বাস স্ট্যান্ড গাইড",
-        "seo_title": "Haldia & Contai Bus Stand Guide — Digha NH-116 | BusJatri",
+        "seo_title": "Haldia & Contai Bus Stand Guide: Digha NH-116 | BusJatri",
         "desc": "Purba Medinipur bus guide for Haldia Durgachak, Nandakumar & Contai Central Stand: WBTC/SBSTC AC shuttles, Mecheda & Digha routes.",
-        "summary_en": "Navigating Purba Medinipur's busiest industrial and coastal bus points — Haldia Township, Durgachak, Nandakumar, and Contai (Kanthi) Central Stand.",
+        "summary_en": "Purba Medinipur's busiest industrial and coastal bus hubs: Haldia Township, Durgachak, Nandakumar, and Contai (Kanthi) Central Stand.",
         "summary_bn": "পূর্ব মেদিনীপুরের শিল্পনগরী হলদিয়া (দুর্গাচক ও রানীচক), নন্দকুমার মোড় এবং কাঁথি সেন্ট্রাল বাস স্ট্যান্ড থেকে কলকাতা ও দীঘার বাস ধরার গাইড।",
         "routes": [
             ("../bus-time-table/buses-from-haldia", "All Buses from Haldia", "হলদিয়া থেকে সব বাস"),
@@ -603,7 +603,7 @@ GUIDES = [
         "title_bn": "মালদা (রথবাড়ি ও গৌড়কন্যা) সেন্ট্রাল বাস টার্মিনাস গাইড",
         "seo_title": "Malda Rathbari & Gourkanya NH-12 Bus Guide | BusJatri",
         "desc": "Boarding guide for Malda Central Bus Terminus (Gourkanya / Rathbari) & Malda Town Station transfers: NBSTC Rocket, Siliguri, Balurghat & Kolkata Volvos.",
-        "summary_en": "North Bengal's central NH-12 transit gateway — Gourkanya Terminus, Rathbari More pickups, Malda Town Station e-rickshaws, and Farakka–Siliguri buses.",
+        "summary_en": "North Bengal's central NH-12 transit gateway: Gourkanya Terminus, Rathbari More pickups, Malda Town Station e-rickshaws, and Farakka–Siliguri buses.",
         "summary_bn": "উত্তরবঙ্গের প্রবেশদ্বার মালদা গৌড়কন্যা টার্মিনাস ও রথবাড়ি মোড়: মালদা টাউন স্টেশন থেকে যাতায়াত, NBSTC রকেট ও কলকাতা–শিলিগুড়ি বাসের তথ্য।",
         "routes": [
             ("../bus-time-table/buses-from-malda", "All Buses from Malda", "মালদা থেকে সব বাস"),
@@ -645,7 +645,7 @@ GUIDES = [
         "title_bn": "কোচবিহার ও আলিপুরদুয়ার NBSTC ডুয়ার্স বাস স্ট্যান্ড গাইড",
         "seo_title": "Cooch Behar & Alipurduar NBSTC Dooars Guide | BusJatri",
         "desc": "North Bengal NBSTC guide for Cooch Behar Terminus & Alipurduar stand: Siliguri expresses, Dooars NH-17 corridor & Kolkata Rockets.",
-        "summary_en": "How North Bengal State Transport's busiest Dooars depots operate — Cooch Behar to Siliguri expresses, Alipurduar forest corridors & overnight Kolkata Rockets.",
+        "summary_en": "How North Bengal State Transport's busiest Dooars depots operate: Cooch Behar to Siliguri expresses, Alipurduar forest corridors & overnight Kolkata Rockets.",
         "summary_bn": "উত্তরবঙ্গের অন্যতম ব্যস্ত NBSTC ডিপো কোচবিহার ও আলিপুরদুয়ার থেকে শিলিগুড়ি, ডুয়ার্স হাইওয়ে এবং কলকাতা রকেট বাসের পূর্ণাঙ্গ নির্দেশিকা।",
         "routes": [
             ("../bus-time-table/buses-from-cooch-behar", "All Buses from Cooch Behar", "কোচবিহার থেকে সব বাস"),
@@ -656,7 +656,7 @@ GUIDES = [
         ],
         "sections": [
             (
-                "Cooch Behar Central Terminus — NBSTC's Primary Depot",
+                "Cooch Behar Central Terminus: NBSTC's Primary Depot",
                 "কোচবিহার সেন্ট্রাল টার্মিনাস (NBSTC সদর)",
                 "Cooch Behar is the operational headquarters of <strong>NBSTC (North Bengal State Transport Corporation)</strong>. Early-morning non-stop and limited-stop expresses toward <strong>Siliguri TNCBT</strong> roll out from 4:30 AM onward via Falakata, Dhupguri and Mainaguri (or Mathabhanga–Jalpaiguri), giving commuters over 30 daily departures plus direct links to Dinhata, Tufanganj, and Boxirhat.",
                 "<strong>কোচবিহার সেন্ট্রাল বাস টার্মিনাস</strong> NBSTC-র মূল কেন্দ্র। ভোর সাড়ে ৪টা থেকেই ফালাকাটা–ধূপগুড়ি ও মাথাভাঙ্গা রুটে শিলিগুড়ির ত্রিশটির বেশি এক্সপ্রেস বাস ছাড়াও দিনহাটা ও তুফানগঞ্জের বাস চলে।",
@@ -688,7 +688,7 @@ GUIDES = [
         "title_bn": "কৃষ্ণনগর, নবদ্বীপ ও মায়াপুর (নদিয়া) বাস স্ট্যান্ড গাইড",
         "seo_title": "Krishnanagar, Nabadwip & Mayapur Bus Guide | BusJatri",
         "desc": "Practical Nadia transit guide for Krishnanagar Bus Terminus, Nabadwip Ghat & Mayapur Hulor Ghat: Barasat/Esplanade buses, Durgapur links & ferry transfers.",
-        "summary_en": "How buses serve Nadia's twin travel networks — NH-12 Krishnanagar–Ranaghat highway expresses plus west-bank Nabadwip & Mayapur pilgrimage coaches.",
+        "summary_en": "How buses serve Nadia's twin travel networks: NH-12 Krishnanagar–Ranaghat highway expresses plus west-bank Nabadwip & Mayapur pilgrimage coaches.",
         "summary_bn": "নদিয়া জেলার কৃষ্ণনগর বাস টার্মিনাস, রানাঘাট, নবদ্বীপ এবং মায়াপুর হুলোর ঘাট থেকে কলকাতা, দুর্গাপুর ও আসানসোল বাস ধরার সম্পূর্ণ গাইড।",
         "routes": [
             ("../bus-time-table/buses-from-krishnanagar", "All Buses from Krishnanagar", "কৃষ্ণনগর থেকে সব বাস"),
@@ -729,9 +729,9 @@ GUIDES = [
         "tag_bn": "বহরমপুর মোহনা",
         "title_en": "Berhampore (Mohona) Murshidabad Bus Terminus Guide",
         "title_bn": "বহরমপুর (মোহনা) মুর্শিদাবাদ সেন্ট্রাল বাস টার্মিনাস গাইড",
-        "seo_title": "Berhampore Mohona Bus Stand Guide — Murshidabad Routes | BusJatri",
+        "seo_title": "Berhampore Mohona Bus Stand Guide: Murshidabad | BusJatri",
         "desc": "Boarding guide for Berhampore Mohona Bus Terminus & Girija More in Murshidabad: Burdwan Nawabhat, Suri, Bolpur, Krishnanagar, Malda & Kolkata buses.",
-        "summary_en": "Murshidabad's mega NH-12 transit hub — Mohona Central Terminus bays, Girija More highway stops, Hazarduari/Lalbagh transfers & Kolkata–Burdwan links.",
+        "summary_en": "Murshidabad's mega NH-12 transit hub: Mohona Central Terminus bays, Girija More highway stops, Hazarduari/Lalbagh transfers & Kolkata–Burdwan links.",
         "summary_bn": "মুর্শিদাবাদের প্রধান বাস কেন্দ্র বহরমপুর মোহনা টার্মিনাস: বর্ধমান, সিউড়ি, বোলপুর, কৃষ্ণনগর, মালদা ও কলকাতার বাস ধরার সম্পূর্ণ তথ্য।",
         "routes": [
             ("../bus-time-table/buses-from-berhampore", "All Buses from Berhampore", "বহরমপুর থেকে সব বাস"),
@@ -742,7 +742,7 @@ GUIDES = [
         ],
         "sections": [
             (
-                "Mohona Central Terminus Bays — All Districts Under One Roof",
+                "Mohona Central Terminus Bays: All Districts Under One Roof",
                 "বহরমপুর মোহনা সেন্ট্রাল টার্মিনাস",
                 "<strong>Berhampore Mohona Bus Terminus</strong> along NH-12 is the main transit hub of Murshidabad. Originating SBSTC, NBSTC and private coaches line up in organized bays heading south via Bethuadahari–Krishnanagar–Barasat to Kolkata, southwest via Kandi–Katwa to Burdwan Nawabhat and Durgapur, and west via Kandi–Sainthia to Suri and Bolpur.",
                 "NH-12 সংলগ্ন <strong>বহরমপুর মোহনা টার্মিনাস</strong> মুর্শিদাবাদের মূল কেন্দ্র। এখান থেকেই কৃষ্ণনগর–বারাসাত হয়ে কলকাতা, কান্দি–কাটোয়া হয়ে বর্ধমান/দুর্গাপুর এবং সাঁইথিয়া হয়ে সিউড়ি ও বোলপুরের বাস ছাড়ে।",
@@ -757,7 +757,7 @@ GUIDES = [
                 "Bypass Coaches vs City Terminus Pickups",
                 "বাইপাস কোচ বনাম মোহনা স্ট্যান্ড বোর্ডিং",
                 "Note that several overnight <strong>Malda / Siliguri → Kolkata</strong> AC Volvos use the new NH-12 Berhampore Bypass rather than entering Mohona town. Always check whether your ticket says <em>Mohona Terminus</em> or <em>Berhampore Bypass More</em> before waiting at night.",
-                "রাতের বহু শিলিগুড়ি/মালদা–কলকাতা এসি ভলভো বাস শহরের ভেতর মোহনা স্ট্যান্ডে না ঢুকে বাইপাস দিয়ে যায় — তাই রাতের টিকিটে বোর্ডিং পয়েন্ট আগে নিশ্চিত করে নিন।",
+                "রাতের বহু শিলিগুড়ি/মালদা–কলকাতা এসি ভলভো বাস শহরের ভেতর মোহনা স্ট্যান্ডে না ঢুকে বাইপাস দিয়ে যায়, তাই রাতের টিকিটে বোর্ডিং পয়েন্ট আগে নিশ্চিত করে নিন।",
             ),
         ],
         "faqs": [
@@ -774,8 +774,8 @@ GUIDES = [
         "title_bn": "বোলপুর–শান্তিনিকেতন, সিউড়ি ও তারাপীঠ (বীরভূম) বাস গাইড",
         "seo_title": "Bolpur, Suri & Tarapith Birbhum Bus Guide | BusJatri",
         "desc": "Birbhum bus travel guide covering Bolpur Santiniketan stand, Suri HQ & Tarapith/Rampurhat links: Burdwan Nawabhat, Asansol, Durgapur & Kolkata coaches.",
-        "summary_en": "Getting around Birbhum by bus — Bolpur–Ilambazar–Panagarh connectors, Suri central bays, and direct Esplanade/Rampurhat pilgrimage coaches to Tarapith.",
-        "summary_bn": "বীরভূমের তিনটি প্রধান কেন্দ্র — বোলপুর (শান্তিনিকেতন), সিউড়ি এবং তারাপীঠ/রামপুরহাট থেকে বর্ধমান, দুর্গাপুর ও কলকাতার বাস ধরার গাইড।",
+        "summary_en": "Getting around Birbhum by bus: Bolpur–Ilambazar–Panagarh connectors, Suri central bays, and direct Esplanade/Rampurhat pilgrimage coaches to Tarapith.",
+        "summary_bn": "বীরভূমের তিনটি প্রধান কেন্দ্র (বোলপুর শান্তিনিকেতন, সিউড়ি এবং তারাপীঠ/রামপুরহাট) থেকে বর্ধমান, দুর্গাপুর ও কলকাতার বাস ধরার গাইড।",
         "routes": [
             ("../bus-time-table/buses-from-bolpur", "All Buses from Bolpur", "বোলপুর থেকে সব বাস"),
             ("../bus-time-table/buses-from-suri", "All Buses from Suri", "সিউড়ি থেকে সব বাস"),
@@ -817,7 +817,7 @@ GUIDES = [
         "title_bn": "বারাসাত (চম্পাদালি ও কলোনি মোড়) উত্তর ২৪ পরগনা বাস গাইড",
         "seo_title": "Barasat Champadali & Colony More Bus Guide | BusJatri",
         "desc": "Commuter guide for Barasat Champadali More & Colony More in North 24 Parganas: Krishnanagar, Berhampore, Digha AC, Basirhat, Habra & Airport connectors.",
-        "summary_en": "Navigating North 24 Parganas' mega three-highway fork — Colony More (NH-12 north/south), Champadali More (Taki Road & Jessore Road), and Duckbungalow crossings.",
+        "summary_en": "Using North 24 Parganas' three-highway fork: Colony More (NH-12 north/south), Champadali More (Taki Road & Jessore Road), and Duckbungalow crossings.",
         "summary_bn": "উত্তর ২৪ পরগনার ব্যস্ততম জংশন বারাসাত চম্পাদালি মোড়, কলোনি মোড় ও ডাকবাংলো মোড় থেকে কৃষ্ণনগর, বহরমপুর, দীঘা, বসিরহাট ও এয়ারপোর্টের বাস গাইড।",
         "routes": [
             ("../bus-time-table/buses-from-barasat", "All Buses from Barasat", "বারাসাত থেকে সব বাস"),
@@ -828,8 +828,8 @@ GUIDES = [
         ],
         "sections": [
             (
-                "Colony More vs Champadali More vs Duckbungalow — Know Your Corner",
-                "কলোনি মোড়, চম্পাদালি ও ডাকবাংলো — কোন দিকের বাস কোথায়?",
+                "Colony More vs Champadali More vs Duckbungalow: Know Your Corner",
+                "কলোনি মোড়, চম্পাদালি ও ডাকবাংলো: কোন দিকের বাস কোথায়?",
                 "Because three state corridors meet at Barasat, boarding at the wrong crossing wastes 20 minutes in traffic. Wait at <strong>Colony More (NH-12)</strong> for north-bound expresses toward Ranaghat, Krishnanagar, Berhampore, and North Bengal night buses; stand at <strong>Champadali More / Kacharimoidan</strong> for Basirhat, Hasnabad (Taki Road), Habra, Bangaon (Jessore Road), and central Kolkata AC/CSTC shuttles; and check <strong>Barasat Depot / Duckbungalow</strong> for WBTC/SBSTC morning Digha & Midnapore runs.",
                 "বারাসাতে তিনটি বড় হাইওয়ে মেলায় সঠিক মোড় চেনা জরুরি: কৃষ্ণনগর ও বহরমপুর রুট <strong>কলোনি মোড় (NH-12)</strong>; বসিরহাট, হাসনাবাদ, হাবড়া ও বনগাঁ রুট <strong>চম্পাদালি মোড়</strong>; এবং দীঘা/মেদিনীপুরের সরকারি বাস <strong>বারাসাত ডিপো ও ডাকবাংলো মোড়</strong> থেকে ধরা সবচেয়ে সুবিধাজনক।",
             ),
@@ -843,7 +843,7 @@ GUIDES = [
                 "Peak Traffic Windows Around Colony More",
                 "কলোনি মোড় ও চাঁপাডালি ট্রাফিক সতর্কতা",
                 "Morning rush (8:30 AM–11:00 AM) and evening office peaks (5:30 PM–8:30 PM) slow down Jessore Road between Airport Gate 1, Madhyamgram and Barasat. For morning Digha or outstation WBTC departures, arrive 20 minutes ahead at the Barasat depot bay before seats fill.",
-                "সকাল সাড়ে ৮টা–১১টা এবং সন্ধ্যা সাড়ে ৫টা–সাড়ে ৮টায় যশোর রোডে (এয়ারপোর্ট–মধ্যমগ্রাম–বারাসাত) যথেষ্ট জ্যাম থাকে — তাই হাতে সময় নিয়ে বেরোন।",
+                "সকাল সাড়ে ৮টা–১১টা এবং সন্ধ্যা সাড়ে ৫টা–সাড়ে ৮টায় যশোর রোডে (এয়ারপোর্ট–মধ্যমগ্রাম–বারাসাত) যথেষ্ট জ্যাম থাকে, তাই হাতে সময় নিয়ে বেরোন।",
             ),
         ],
         "faqs": [
@@ -858,9 +858,9 @@ GUIDES = [
         "tag_bn": "আরামবাগ ও তারকেশ্বর",
         "title_en": "Arambagh & Tarakeswar Hooghly Rural–Suburban Bus Guide",
         "title_bn": "আরামবাগ ও তারকেশ্বর হুগলি গ্রামীণ ও শহরতলি বাস স্ট্যান্ড গাইড",
-        "seo_title": "Arambagh & Tarakeswar Bus Stand Guide — Hooghly Routes | BusJatri",
+        "seo_title": "Arambagh & Tarakeswar Bus Stand Guide: Hooghly Routes | BusJatri",
         "desc": "Hooghly rural & temple transit guide for Arambagh Central Stand & Tarakeswar Stand: Kolkata Esplanade, Burdwan, Bishnupur, Ghatal & Kamarpukur buses.",
-        "summary_en": "Crossing Hooghly's agricultural and pilgrimage heartland — Arambagh's 4-district hub, Kamarpukur/Jayrambati connectors, and Tarakeswar Rail-to-Bus transfers.",
+        "summary_en": "Hooghly's agricultural and pilgrimage heartland: Arambagh's 4-district hub, Kamarpukur/Jayrambati connectors, and Tarakeswar Rail-to-Bus transfers.",
         "summary_bn": "হুগলি জেলার আরামবাগ সেন্ট্রাল স্ট্যান্ড ও তারকেশ্বর মন্দির সংলগ্ন স্ট্যান্ড থেকে কলকাতা, বর্ধমান, বিষ্ণুপুর, কামারপুকুর ও ঘাটালের বাস গাইড।",
         "routes": [
             ("../bus-time-table/buses-from-arambagh", "All Buses from Arambagh", "আরামবাগ থেকে সব বাস"),
@@ -871,7 +871,7 @@ GUIDES = [
         ],
         "sections": [
             (
-                "Arambagh Bus Stand — Bridging Four Bengal Districts",
+                "Arambagh Bus Stand: Bridging Four Bengal Districts",
                 "আরামবাগ বাস স্ট্যান্ড: চার জেলার সংযোগস্থল",
                 "<strong>Arambagh Central Bus Terminus</strong> along the Dwarakeswar river sits right where Hooghly meets Bankura, Purba Bardhaman, and Paschim Medinipur. High-frequency private and SBSTC expresses connect Kolkata (via Champadanga–Dankuni and Tarakeswar–Baidyabati), Burdwan (via Uchalan–Seharabazar), Kamarpukur–Kotulpur–Bishnupur, and Ghatal–Midnapore.",
                 "দ্বারকেশ্বর নদের তীরে <strong>আরামবাগ বাস স্ট্যান্ড</strong> হুগলি, বাঁকুড়া, পূর্ব বর্ধমান ও পশ্চিম মেদিনীপুরের মিলনকেন্দ্র। এখান থেকে চাঁপাডাঙ্গা–ডানকুনি হয়ে কলকাতা, সেহারাবাজার হয়ে বর্ধমান, কামারপুকুর–বিষ্ণুপুর এবং ঘাটাল–মেদিনীপুরের বাস সারা দিন চলে।",
@@ -879,7 +879,7 @@ GUIDES = [
             (
                 "Tarakeswar Temple Terminus & Howrah Train Transfers",
                 "তারকেশ্বর স্ট্যান্ড ও হাওড়া লোকাল ট্রেন সংযোগ",
-                "Located just steps from Tarakeswar Railway Terminus (Sheoraphuli–Tarakeswar EMU line), <strong>Tarakeswar Bus Stand</strong> transfers thousands of rail commuters daily onto rural buses toward Champadanga, Arambagh, Khanakul, Ghatal, Bankura, and Khatra — skipping highway congestion inside Kolkata.",
+                "Located just steps from Tarakeswar Railway Terminus (Sheoraphuli–Tarakeswar EMU line), <strong>Tarakeswar Bus Stand</strong> transfers thousands of rail commuters daily onto rural buses toward Champadanga, Arambagh, Khanakul, Ghatal, Bankura, and Khatra, skipping highway congestion inside Kolkata.",
                 "হাওড়া–তারকেশ্বর লোকাল ট্রেনের শেষ স্টেশনের ঠিক পাশেই <strong>তারকেশ্বর বাস স্ট্যান্ড</strong>। ট্রেন থেকে নেমে যাত্রীরা সহজেই আরামবাগ, খানাকুল, ঘাটাল ও বাঁকুড়ার গ্রামীণ বাস ধরতে পারেন।",
             ),
             (
@@ -903,7 +903,7 @@ GUIDES = [
         "title_bn": "বিষ্ণুপুর পোড়ামাটি ও মুকুটমণিপুর ড্যাম ভ্রমণ বাস গাইড",
         "seo_title": "Bishnupur & Mukutmanipur Weekend Bus Guide | BusJatri",
         "desc": "Traveler bus guide for Bishnupur Bus Stand & Khatra–Mukutmanipur Dam in Bankura district: SH-2 Kolkata buses, Digha coaches & last-mile auto transfers.",
-        "summary_en": "Planning a heritage or dam weekend by bus — Bishnupur terracotta circuit stops, Kolkata/Arambagh SH-2 timings, and Khatra transfers to Mukutmanipur Dam.",
+        "summary_en": "Planning a heritage or dam weekend by bus: Bishnupur terracotta circuit stops, Kolkata/Arambagh SH-2 timings, and Khatra transfers to Mukutmanipur Dam.",
         "summary_bn": "বিষ্ণুপুরের পোড়ামাটির মন্দির ও মুকুটমণিপুর ড্যাম ভ্রমণের সহজ বাস গাইড: আরামবাগ–কলকাতা SH-2 রুট এবং খাতড়া থেকে ড্যাম যাতায়াত।",
         "routes": [
             ("../bus-time-table/buses-from-bishnupur", "All Buses from Bishnupur", "বিষ্ণুপুর থেকে সব বাস"),
@@ -914,9 +914,9 @@ GUIDES = [
         ],
         "sections": [
             (
-                "Bishnupur Bus Stand — SH-2 Highway & Terracotta Temple Circuit",
+                "Bishnupur Bus Stand: SH-2 Highway & Terracotta Temple Circuit",
                 "বিষ্ণুপুর বাস স্ট্যান্ড ও মন্দির পরিক্রমা",
-                "Sitting along State Highway 2 between Kotulpur and Bankura, <strong>Bishnupur Bus Stand (Rasmancha / College Road belt)</strong> receives frequent expresses from Kolkata Esplanade (via Arambagh–Kamarpukur), Burdwan, Durgapur and Midnapore. All major terracotta monuments — Rasmancha, Jor Bangla, Shyamrai, and Baluchari weaving clusters — lie within a 10-minute toto ride from the stand.",
+                "Sitting along State Highway 2 between Kotulpur and Bankura, <strong>Bishnupur Bus Stand (Rasmancha / College Road belt)</strong> receives frequent expresses from Kolkata Esplanade (via Arambagh–Kamarpukur), Burdwan, Durgapur and Midnapore. Major terracotta sites (Rasmancha, Jor Bangla, Shyamrai, and Baluchari weaving clusters) lie within a 10-minute toto ride from the stand.",
                 "SH-2-এর ওপর অবস্থিত <strong>বিষ্ণুপুর বাস স্ট্যান্ড</strong> থেকে আরামবাগ–কামারপুকুর হয়ে কলকাতা, মেদিনীপুর ও বাঁকুড়ার নিয়মিত বাস চলে। স্ট্যান্ড থেকেই রাসমঞ্চ, জোড়বাংলা ও শ্যামরায় মন্দিরে ১০ মিনিটে টোটোয় পৌঁছানো যায়।",
             ),
             (
@@ -929,7 +929,7 @@ GUIDES = [
                 "Winter Picnic Rush & Afternoon Return Windows",
                 "শীতের পিকনিক ও বিকেলে ফেরার সময়",
                 "Between November and February, Bishnupur Mela and Mukutmanipur weekend tourism peak heavily. Notice that direct long-distance departures back to Kolkata or Burdwan wrap up earlier than metro corridors (typically between 2:00 PM and 4:30 PM, plus overnight coaches from Bankura town).",
-                "নভেম্বর থেকে ফেব্রুয়ারি পর্যটনের মরসুমে প্রচুর ভিড় থাকে। মুকুটমণিপুর ও বিষ্ণুপুর থেকে ফেরার দূরপাল্লার সরাসরি বাস সাধারণত বিকেল ২টা থেকে সাড়ে ৪টের মধ্যেই ছাড়ে — তাই আগে থেকে সময় মিলিয়ে নিন।",
+                "নভেম্বর থেকে ফেব্রুয়ারি পর্যটনের মরসুমে প্রচুর ভিড় থাকে। মুকুটমণিপুর ও বিষ্ণুপুর থেকে ফেরার দূরপাল্লার সরাসরি বাস সাধারণত বিকেল ২টা থেকে সাড়ে ৪টের মধ্যেই ছাড়ে, তাই আগে থেকে সময় মিলিয়ে নিন।",
             ),
         ],
         "faqs": [
@@ -946,7 +946,7 @@ GUIDES = [
         "title_bn": "কলকাতা এয়ারপোর্ট (১ নং গেট ও টার্মিনাল) ও নিউটাউন এসি বাস গাইড",
         "seo_title": "Kolkata Airport & New Town VS/AC Shuttle Guide | BusJatri",
         "desc": "Airport & New Town bus boarding guide: Terminal AC VS shuttles vs Airport Gate 1 highway bays on VIP Road, Belghoria Expy, Sector V, Garia & Howrah links.",
-        "summary_en": "Knowing when to wait at Airport Terminal Arrivals vs walking out to Jessore Road Gate 1 — plus New Town Biswa Bangla Gate & Eco Park AC bus links.",
+        "summary_en": "Knowing when to wait at Airport Terminal Arrivals vs walking out to Jessore Road Gate 1, plus New Town Biswa Bangla Gate & Eco Park AC bus links.",
         "summary_bn": "দমদম এয়ারপোর্ট টার্মিনাল এসি শাটল বনাম ১ নং গেট ভিআইপি/যশোর রোডের বাস, এবং নিউটাউন বিশ্ব বাংলা গেট ও ইকো পার্ক বাস গাইড।",
         "routes": [
             ("../bus-time-table/buses-from-airport", "All Buses from Airport", "এয়ারপোর্ট থেকে সব বাস"),
@@ -1109,7 +1109,7 @@ GUIDES = [
                 "Connecting Bakreshwar Hot Springs & Patharchapuri via Suri",
                 "সিউড়ি হয়ে বক্রেশ্বর ও পাথরচাপুড়ি যাতায়াত",
                 "<strong>Bakreshwar</strong> (around 24 km west of Suri) and <strong>Patharchapuri</strong> (around 13 km north-west of Suri) both rely on <strong>Suri Central Bus Stand</strong> as their main feeder hub. Direct Suri to Dubrajpur/Bakreshwar buses and Sainthia–Suri–Patharchapuri lines run through daylight hours, while extra special services operate during Shivaratri and annual Urs/Chaitra fairs.",
-                "<strong>বক্রেশ্বর</strong> (সিউড়ি থেকে প্রায় ২৪ কিমি) এবং <strong>পাথরচাপুড়ি</strong> (সিউড়ি থেকে প্রায় ১৩ কিমি)—উভয় তীর্থস্থানেরই প্রধান সংযোগকেন্দ্র হলো সিউড়ি বাস স্ট্যান্ড। দিনের বেলায় নিয়মিত লোকাল ও জেলা বাস চলে এবং শিবরাত্রি বা ওরস মেলায় বাড়তি বাস দেওয়া হয়।",
+                "<strong>বক্রেশ্বর</strong> (সিউড়ি থেকে প্রায় ২৪ কিমি) এবং <strong>পাথরচাপুড়ি</strong> (সিউড়ি থেকে প্রায় ১৩ কিমি): উভয় তীর্থস্থানেরই প্রধান সংযোগকেন্দ্র হলো সিউড়ি বাস স্ট্যান্ড। দিনের বেলায় নিয়মিত লোকাল ও জেলা বাস চলে এবং শিবরাত্রি বা ওরস মেলায় বাড়তি বাস দেওয়া হয়।",
             ),
             (
                 "Mayapur & Nabadwip: Bridge Buses vs Swarupganj Boat",
@@ -1153,7 +1153,7 @@ GUIDES = [
                 "Esplanade to Namkhana & Bakkhali on NH-12",
                 "এসপ্ল্যানেড থেকে নামখানা ও বকখালি (NH-12)",
                 "Morning and afternoon <strong>WBTC, CSTC, and private coaches</strong> depart Esplanade (Dharmatala) south down Diamond Harbour Road (NH-12) via Thakurpukur, Amtala, Diamond Harbour, Kulpi, Kakdwip, and Namkhana straight to <strong>Bakkhali Sea Beach</strong>. Since the opening of the <strong>Hatania-Doania Bridge</strong> at Namkhana, buses no longer wait for vehicle barges, trimming total travel time down to roughly 4 to 4.5 hours.",
-                "এসপ্ল্যানেড থেকে ডায়মন্ড হারবার রোড (NH-12) ধরে আমতলা, ডায়মন্ড হারবার, কুলপি, কাকদ্বীপ ও নামখানা হয়ে সরাসরি <strong>বকখালি</strong> বাস যায়। নামখানায় হাতানিয়া-দোয়ানিয়া সেতু চালু হওয়ায় এখন আর ভেসেলের জন্য অপেক্ষা করতে হয় না—প্রায় ৪ থেকে ৪.৫ ঘণ্টায় পৌঁছানো যায়।",
+                "এসপ্ল্যানেড থেকে ডায়মন্ড হারবার রোড (NH-12) ধরে আমতলা, ডায়মন্ড হারবার, কুলপি, কাকদ্বীপ ও নামখানা হয়ে সরাসরি <strong>বকখালি</strong> বাস যায়। নামখানায় হাতানিয়া-দোয়ানিয়া সেতু চালু হওয়ায় এখন আর ভেসেলের জন্য অপেক্ষা করতে হয় না; প্রায় ৪ থেকে ৪.৫ ঘণ্টায় পৌঁছানো যায়।",
             ),
             (
                 "Gangasagar Transfers via Kakdwip (Lot 8 / Harwood Point)",
@@ -1237,7 +1237,7 @@ GUIDES = [
         "tag_bn": "ঝাড়গ্রাম ও বেলপাহাড়ি",
         "title_en": "Jhargram, Belpahari & Gopiballavpur Forest Corridor Bus Guide",
         "title_bn": "ঝাড়গ্রাম, বেলপাহাড়ি, চিল্কিগড় ও গোপীবল্লভপুর বাস গাইড",
-        "seo_title": "Jhargram & Belpahari Bus Guide — Jangalmahal | BusJatri",
+        "seo_title": "Jhargram & Belpahari Bus Guide: Jangalmahal | BusJatri",
         "desc": "Practical Jangalmahal bus guide for Jhargram Central Stand, Belpahari, Kankrajhor, Chilkigarh & Gopiballavpur: Digha, Bankura, Durgapur & Kolkata buses.",
         "summary_en": "How buses connect Jhargram town with Belpahari, Silda, Gopiballavpur, Lodhasuli NH-16 bypass, Durgapur, and Digha across West Bengal's Sal forest belt.",
         "summary_bn": "ঝাড়গ্রাম সেন্ট্রাল বাস স্ট্যান্ড থেকে বেলপাহাড়ি, শিলদা, চিল্কিগড়, গোপীবল্লভপুর, দুর্গাপুর ও দীঘা যাওয়ার বাস ও লোধাশুলি হাইওয়ে পয়েন্ট গাইড।",
@@ -1287,9 +1287,9 @@ GUIDES = [
         "tag_bn": "কালনা ও কাটোয়া",
         "title_en": "Kalna & Katwa (Purba Bardhaman Ganga Belt) Bus & Ferry Guide",
         "title_bn": "কালনা ও কাটোয়া (পূর্ব বর্ধমান) বাস স্ট্যান্ড ও ফেরি গাইড",
-        "seo_title": "Kalna & Katwa Bus Stand Guide — Burdwan & Kolkata | BusJatri",
+        "seo_title": "Kalna & Katwa Bus Stand Guide: Burdwan & Kolkata | BusJatri",
         "desc": "Commuter bus guide for Kalna and Katwa stands in Purba Bardhaman: Nababhat expresses, Karunamoyee AC buses, Berhampore, Durgapur & Nabadwip boat links.",
-        "summary_en": "Navigating the Hooghly-side agricultural towns of Kalna and Katwa: direct buses to Bardhaman Nababhat, Kolkata Karunamoyee, Durgapur, and Nadia ferries.",
+        "summary_en": "Hooghly-side agricultural transit hubs of Kalna and Katwa: direct buses to Bardhaman Nababhat, Kolkata Karunamoyee, Durgapur, and Nadia ferries.",
         "summary_bn": "পূর্ব বর্ধমানের কালনা ও কাটোয়া বাস স্ট্যান্ড থেকে বর্ধমান নবাহাট, কলকাতা করুণাময়ী, দুর্গাপুর, বহরমপুর এবং নদী পারাপারের ফেরি সংযোগ গাইড।",
         "routes": [
             ("../bus-time-table/buses-from-kalna", "All Buses from Kalna", "কালনা থেকে সব বাস"),
@@ -1337,9 +1337,9 @@ GUIDES = [
         "tag_bn": "রায়গঞ্জ ও বালুরঘাট",
         "title_en": "Raiganj & Balurghat (Uttar & Dakshin Dinajpur) NBSTC Bus Guide",
         "title_bn": "রায়গঞ্জ ও বালুরঘাট (উত্তর ও দক্ষিণ দিনাজপুর) NBSTC বাস গাইড",
-        "seo_title": "Raiganj & Balurghat Bus Stand Guide — Dinajpur | BusJatri",
+        "seo_title": "Raiganj & Balurghat Bus Stand Guide: Dinajpur | BusJatri",
         "desc": "Dinajpur NBSTC & private bus stand guide for Raiganj Siliguri More, Balurghat Terminus, Islampur, Buniadpur & Kaliyaganj: Malda, Siliguri & Kolkata Rockets.",
-        "summary_en": "Navigating the twin Dinajpur transit districts: Raiganj NH-12 bypass pickups vs Balurghat central NBSTC depot, Hili/Islampur border links & Kolkata night Volvos.",
+        "summary_en": "Twin Dinajpur transit districts: Raiganj NH-12 bypass pickups vs Balurghat central NBSTC depot, Hili/Islampur border links & Kolkata night Volvos.",
         "summary_bn": "উত্তর ও দক্ষিণ দিনাজপুরের রায়গঞ্জ (শিলিগুড়ি মোড়), বালুরঘাট টার্মিনাস, বুনিয়াদপুর, ইসলামপুর ও হিলি থেকে মালদা, শিলিগুড়ি ও কলকাতার বাস গাইড।",
         "routes": [
             ("../bus-time-table/buses-from-raiganj", "All Buses from Raiganj", "রায়গঞ্জ থেকে সব বাস"),
@@ -1389,7 +1389,7 @@ GUIDES = [
         "title_bn": "হাবড়া, বনগাঁ, বসিরহাট ও টাকি রোড সীমান্ত বাস গাইড",
         "seo_title": "Habra, Bangaon & Basirhat Taki Bus Guide | BusJatri",
         "desc": "North 24 Parganas border corridor bus guide for Habra, Bangaon (Petrapole), Basirhat, Hasnabad & Taki: Kolkata, Barasat, Digha & Bakkhali direct buses.",
-        "summary_en": "Navigating the Jessore Road (Habra–Bangaon) and Taki Road (Basirhat–Hasnabad) networks: direct WBTC coastal expresses plus Bangladesh border connectors.",
+        "summary_en": "Jessore Road (Habra–Bangaon) and Taki Road (Basirhat–Hasnabad) bus networks: direct WBTC coastal expresses plus Bangladesh border connectors.",
         "summary_bn": "উত্তর ২৪ পরগনার যশোর রোড (হাবড়া–বনগাঁ–পেট্রাপোল) এবং টাকি রোড (বসিরহাট–টাকি–হাসনাবাদ) রুটে কলকাতা, বারাসাত ও দীঘার সরাসরি বাস গাইড।",
         "routes": [
             ("../bus-time-table/buses-from-habra", "All Buses from Habra", "হাবড়া থেকে সব বাস"),
@@ -1402,7 +1402,7 @@ GUIDES = [
             (
                 "Habra Terminus: Bypassing Kolkata for Digha & Durgapur",
                 "হাবড়া স্ট্যান্ড: কলকাতা না ঢুকেই দীঘা ও দুর্গাপুর",
-                "<strong>Habra Bus Stand</strong> on Jessore Road connects Sealdah–Bangaon rail commuters directly with long-distance WBTC and private coaches. Morning AC/Non-AC expresses roll straight from Habra via Barasat, Belghoria Expressway, and Kona Expressway to <strong>Digha, Durgapur, Karunamoyee, and Bakkhali</strong> — saving riders the extra trip into Esplanade.",
+                "<strong>Habra Bus Stand</strong> on Jessore Road connects Sealdah–Bangaon rail commuters directly with long-distance WBTC and private coaches. Morning AC/Non-AC expresses roll straight from Habra via Barasat, Belghoria Expressway, and Kona Expressway to <strong>Digha, Durgapur, Karunamoyee, and Bakkhali</strong>, saving riders the extra trip into Esplanade.",
                 "<strong>হাবড়া বাস স্ট্যান্ড</strong> থেকে শিয়ালদহ–বনগাঁ লাইনের যাত্রীরা কলকাতা না গিয়েই সরাসরি বারাসাত ও বেলঘরিয়া এক্সপ্রেসওয়ে হয়ে <strong>দীঘা, দুর্গাপুর, করুণাময়ী ও বকখালির</strong> বাস ধরতে পারেন।",
             ),
             (
@@ -1710,18 +1710,18 @@ GUIDE_PLACE_IMG = {
     "airport-newtown-ac-shuttle-bus-guide": ("places/airport-newtown.webp", "Kolkata Airport & New Town Biswa Bangla Gate AC shuttle corridor", "কলকাতা এয়ারপোর্ট ও নিউটাউন বিশ্ব বাংলা গেট এসি বাস রুট"),
     "barasat-champadali-north-24parganas-guide": ("places/barasat.webp", "Barasat Champadali & North 24 Parganas highway bus gateway", "বারাসাত চম্পাদালি ও উত্তর ২৪ পরগনা বাস রুট"),
     "kolkata-to-digha-bus-travel-guide": ("places/digha.webp", "Kolkata to Digha coastal route via Kolaghat & Contai", "কলকাতা থেকে দীঘা উপকূলীয় বাস রুট"),
-    "haldia-contai-purba-medinipur-bus-guide": ("places/mandarmani.webp", "Purba Medinipur coastal highway — Haldia, Contai & Mandarmani", "পূর্ব মেদিনীপুর উপকূলীয় হাইওয়ে"),
+    "haldia-contai-purba-medinipur-bus-guide": ("places/mandarmani.webp", "Purba Medinipur coastal highway: Haldia, Contai & Mandarmani", "পূর্ব মেদিনীপুর উপকূলীয় হাইওয়ে"),
     "arambagh-tarakeswar-hooghly-bus-guide": ("places/arambagh.webp", "Arambagh, Tarakeswar & Hooghly rural Bengal bus corridor", "আরামবাগ, তারকেশ্বর ও হুগলি গ্রামীণ বাস রুট"),
     "durgapur-asansol-burdwan-gt-road-guide": ("places/durgapur.webp", "Durgapur, Asansol & Burdwan NH-19 GT Road express corridor", "দুর্গাপুর, আসানসোল ও বর্ধমান জিটি রোড এক্সপ্রেস রুট"),
-    "sbstc-nbstc-wbtc-bus-booking-guide": ("ops/sbstc.webp", "West Bengal state corporation buses — SBSTC, NBSTC & WBTC booking", "পশ্চিমবঙ্গ সরকারি বাস (SBSTC, NBSTC, WBTC) বুকিং"),
-    "siliguri-tenzing-norgay-north-bengal-guide": ("places/darjeeling.webp", "North Bengal foothills — Siliguri TNCBT to Darjeeling & Dooars", "শিলিগুড়ি TNCBT থেকে দার্জিলিং ও ডুয়ার্স রুট"),
+    "sbstc-nbstc-wbtc-bus-booking-guide": ("ops/sbstc.webp", "West Bengal state corporation buses: SBSTC, NBSTC & WBTC booking", "পশ্চিমবঙ্গ সরকারি বাস (SBSTC, NBSTC, WBTC) বুকিং"),
+    "siliguri-tenzing-norgay-north-bengal-guide": ("places/darjeeling.webp", "North Bengal foothills: Siliguri TNCBT to Darjeeling & Dooars", "শিলিগুড়ি TNCBT থেকে দার্জিলিং ও ডুয়ার্স রুট"),
     "malda-rathbari-gourkanya-bus-guide": ("places/malda.webp", "Malda Rathbari & Gourkanya highway hub on NH-12", "মালদা রথবাড়ি ও গৌড়কন্যা NH-12 বাস হাব"),
     "cooch-behar-alipurduar-dooars-bus-guide": ("places/cooch-behar.webp", "Cooch Behar, Alipurduar & Dooars North Bengal bus network", "কোচবিহার, আলিপুরদুয়ার ও ডুয়ার্স বাস নেটওয়ার্ক"),
     "bankura-gobindanagar-bus-stand-guide": ("places/bankura.webp", "Bankura Gobindanagar bus hub connecting Durgapur & Rarh Bengal", "বাঁকুড়া গোবিন্দনগর বাস স্ট্যান্ড ও রুট"),
     "bankura-purulia-jangalmahal-bus-guide": ("places/purulia.webp", "Purulia & Jangalmahal bus corridor across Ajodhya foothills", "পুরুলিয়া ও জঙ্গলমহল বাস করিডোর"),
     "bishnupur-mukutmanipur-weekend-bus-guide": ("places/bishnupur.webp", "Bishnupur terracotta heritage & Mukutmanipur weekend route", "বিষ্ণুপুর ও মুকুটমণিপুর ভ্রমণ রুট"),
     "bolpur-tarapith-suri-birbhum-bus-guide": ("places/bolpur.webp", "Bolpur Santiniketan, Suri & Tarapith Birbhum bus belt", "বোলপুর শান্তিনিকেতন, সিউড়ি ও তারাপীঠ রুট"),
-    "krishnanagar-mayapur-nadia-bus-guide": ("places/mayapur.webp", "Nadia transit corridor — Krishnanagar to Mayapur & Nabadwip", "কৃষ্ণনগর থেকে মায়াপুর ও নবদ্বীপ বাস রুট"),
+    "krishnanagar-mayapur-nadia-bus-guide": ("places/mayapur.webp", "Nadia transit corridor: Krishnanagar to Mayapur & Nabadwip", "কৃষ্ণনগর থেকে মায়াপুর ও নবদ্বীপ বাস রুট"),
     "berhampore-mohana-murshidabad-bus-guide": ("places/berhampore.webp", "Berhampore Mohana & Murshidabad Hazarduari highway corridor", "বহরমপুর মোহনা ও মুর্শিদাবাদ বাস করিডোর"),
     "midnapore-kharagpur-bus-stand-guide": ("places/jhargram.webp", "Paschim Medinipur, Kharagpur & Jhargram highway links", "পশ্চিম মেদিনীপুর, খড়্গপুর ও ঝাড়গ্রাম রুট"),
     "howrah-sealdah-to-bus-terminals-transfer-guide": ("places/howrah.webp", "Howrah and Sealdah railway station bus terminal connections", "হাওড়া ও শিয়ালদহ স্টেশন থেকে বাস টার্মিনাস সংযোগ"),

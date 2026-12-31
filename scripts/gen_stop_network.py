@@ -419,8 +419,8 @@ def faq_block(stop, n_buses, first, last, dests, night, n_routes=0, op_mix_en=""
         for q, a, qb, ab in qs
     )
     visible = (
-        f'<div class="bj-faq"><h2><span class="label-en">FAQs — buses via {esc(stop)}</span>'
-        f'<span class="label-bn">সাধারণ প্রশ্নোত্তর — {esc(bn_stop)} বাস স্টপ</span></h2>{items}</div>'
+        f'<div class="bj-faq"><h2><span class="label-en">FAQs: Buses via {esc(stop)}</span>'
+        f'<span class="label-bn">সাধারণ প্রশ্নোত্তর: {esc(bn_stop)} বাস স্টপ</span></h2>{items}</div>'
     )
     return visible, ld
 
@@ -662,13 +662,19 @@ def stop_page(stop, e, route_pages, noindex_pages=None, nearest_rail=None):
         {"@type": "ListItem", "position": 3, "name": stop}
     ]})
 
-    _t_long = f"Buses via {stop} — Bus Time & Routes | BusJatri"
-    _t_med = f"Buses via {stop} Bus Time | BusJatri"
-    _t_short = f"Buses via {stop} | BusJatri"
-    title = _t_long if len(_t_long) <= 58 else (_t_med if len(_t_med) <= 58 else _t_short)
-    _desc_long = f"Buses via {stop}: {n_buses} bus services across {len(routes)} routes with stop timings in West Bengal on BusJatri."
-    _desc_short = f"{n_buses} buses via {stop} across {len(routes)} routes with stop timings on BusJatri."
-    desc = _desc_long if len(_desc_long) <= 148 else (_desc_short if len(_desc_short) <= 148 else (_desc_short[:147].rsplit(" ", 1)[0].rstrip(" ,;:-&") + "."))
+    _t_xlong = f"Buses via {stop} Bus Time Table ({n_buses} Buses) | BusJatri"
+    _t_long = f"Buses via {stop} Bus Time & Routes ({n_buses}) | BusJatri"
+    _t_med = f"Buses via {stop} Bus Time & Routes | BusJatri"
+    _t_short = f"Buses via {stop} Bus Time | BusJatri"
+    _t_min = f"Buses via {stop} | BusJatri"
+    title = next((t for t in (_t_xlong, _t_long, _t_med, _t_short, _t_min) if len(t) <= 60), _t_min)
+    _td_en = ", ".join(top_dest_list[:3])
+    _to_part = f" to {_td_en}" if _td_en else ""
+    _win = f" First {first[1]}, last {last[1]}." if (first and last and first[1] != last[1]) else (f" At {first[1]}." if first else "")
+    _desc_rich = f"Buses via {stop}: {n_buses} bus services across {len(routes)} routes{_to_part}.{_win} Stop timings & links on BusJatri."
+    _desc_med = f"Buses via {stop}: {n_buses} bus services across {len(routes)} routes{_to_part}.{_win} Full timings on BusJatri."
+    _desc_short = f"{n_buses} buses via {stop} across {len(routes)} routes{_to_part} with stop timings and destinations on BusJatri."
+    desc = next((d for d in (_desc_rich, _desc_med, _desc_short) if len(d) <= 152), (_desc_short[:149].rsplit(" ", 1)[0].rstrip(" ,;:-&") + "."))
     is_indexable = (n_buses >= MIN_INDEXABLE_BUSES and len(times) > 0)
     s = f"""<!DOCTYPE html>
 <html lang="en">
@@ -794,7 +800,7 @@ def index_page(entries, indexable_keys=None, hub_stats=None, total_buses=0):
     bus_ic = svg_icon("bus", 13)
     clk_ic = svg_icon("clock", 13)
     idx_cnt = len(indexable_keys) if indexable_keys is not None else len(visible_entries)
-    title = "West Bengal Bus Stops A–Z — First & Last Timings | BusJatri"
+    title = "West Bengal Bus Stops A–Z: First & Last Timings | BusJatri"
     desc = f"Check passing SBSTC, NBSTC, WBTC & private buses at {len(visible_entries):,} West Bengal bus stops (A–Z) with first-last timings & routes on BusJatri."
     idx_schema = json.dumps({
         "@context": "https://schema.org",
@@ -871,7 +877,7 @@ function run(){{
   if(anav)anav.style.display=q?"none":"";
   chips.forEach(function(c){{var ok=!q||c.textContent.toLowerCase().indexOf(q)>-1;c.style.display=ok?"":"none";if(ok)shown++;}});
   secs.forEach(function(s){{if(!q){{s.style.display="";return;}}var ch=s.querySelectorAll(".via-idx-chip"),any=false;for(var i=0;i<ch.length;i++){{if(ch[i].style.display!=="none"){{any=true;break;}}}}s.style.display=any?"":"none";}});
-  if(stat){{if(q){{stat.style.display="";stat.textContent=shown?("Showing "+shown+" matching stop"+(shown===1?"":"s")):"No bus stops matched that name — try a nearby town.";}}else{{stat.style.display="none";}}}}
+  if(stat){{if(q){{stat.style.display="";stat.textContent=shown?("Showing "+shown+" matching stop"+(shown===1?"":"s")):"No bus stops matched that name; try a nearby town.";}}else{{stat.style.display="none";}}}}
 }}
 if(inp)inp.addEventListener("input",run);
 if(clr&&inp)clr.addEventListener("click",function(){{inp.value="";run();inp.focus();}});

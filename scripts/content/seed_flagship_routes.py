@@ -15,8 +15,8 @@ ROUTES = {
         "overview_bn": "<strong>কলকাতা থেকে দীঘা বাস রুট</strong> পশ্চিমবঙ্গের সবচেয়ে ব্যস্ত সমুদ্র-ভ্রমণ করিডোর (~১৮৫ কিমি), যা বিদ্যাসাগর সেতু, কোনা এক্সপ্রেসওয়ে, NH-16 ও NH-116B হয়ে প্রায় ৪.৫ থেকে ৫ ঘণ্টায় পৌঁছায়।",
         "boarding_en": "SBSTC Non-AC & AC buses originate from Esplanade (Shaheed Minar / Rani Rashmoni side) and Howrah/Santragachi; private AC Volvos also depart from Babughat and Karunamoyee (Salt Lake). Most morning coaches make a 15–20 minute tea halt near Kolaghat.",
         "boarding_bn": "SBSTC সরকারি বাস এসপ্ল্যানেড, হাওড়া ও সাঁতরাগাছি থেকে ছাড়ে; প্রাইভেট এসি ভলভো বাস বাবুঘাট ও করুণাময়ী থেকেও মেলে। প্রায় সব সকালের বাস কোলাঘাটে ১৫–২০ মিনিটের বিরতি দেয়।",
-        "tip_en": "Friday evenings, Saturday mornings, and long holiday weekends see heavy Esplanade demand — reach 25–30 minutes early or board from Santragachi to skip central Kolkata traffic.",
-        "tip_bn": "শুক্রবার সন্ধ্যা, শনিবার সকাল এবং ছুটির দিনে এসপ্ল্যানেডে প্রবল ভিড় হয় — ২৫–৩০ মিনিট আগে পৌঁছান অথবা শহরের যানজট এড়াতে সাঁতরাগাছি থেকে বাস ধরুন।",
+        "tip_en": "Friday evenings, Saturday mornings, and long holiday weekends see heavy Esplanade demand, reach 25–30 minutes early or board from Santragachi to skip central Kolkata traffic.",
+        "tip_bn": "শুক্রবার সন্ধ্যা, শনিবার সকাল এবং ছুটির দিনে এসপ্ল্যানেডে প্রবল ভিড় হয়, ২৫–৩০ মিনিট আগে পৌঁছান অথবা শহরের যানজট এড়াতে সাঁতরাগাছি থেকে বাস ধরুন।",
     },
     "digha-to-kolkata": {
         "overview_en": "Return <strong>Digha to Kolkata buses</strong> cover ~185 km along NH-116B, Contai, Nandakumar and NH-16 across Rupnarayan Bridge (Kolaghat), reaching Esplanade, Howrah, Barasat, Garia or Karunamoyee in 4.5–5.5 hours.",
@@ -107,7 +107,7 @@ ROUTES = {
         "tip_bn": "সোমবার সকাল ও শুক্রবার সন্ধ্যায় অফিস যাত্রীদের চাপে এসি বাসে ভিড় বেশি থাকে; দুর্গাচক থেকে আগে উঠলে সিট সহজে মেলে।",
     },
     "cooch-behar-to-siliguri": {
-        "overview_en": "North Bengal's busiest express corridor — <strong>Cooch Behar to Siliguri buses</strong> (~140–160 km) run across Alipurduar/Mathabhanga, Falakata, Dhupguri, Mainaguri and Jalpaiguri/Fulbari along NH-17/NH-27 in 3.5 to 4.5 hours.",
+        "overview_en": "North Bengal's busiest express corridor, <strong>Cooch Behar to Siliguri buses</strong> (~140–160 km) run across Alipurduar/Mathabhanga, Falakata, Dhupguri, Mainaguri and Jalpaiguri/Fulbari along NH-17/NH-27 in 3.5 to 4.5 hours.",
         "overview_bn": "উত্তরবঙ্গের অন্যতম ব্যস্ত রুট <strong>কোচবিহার থেকে শিলিগুড়ি বাস</strong> (~১৫০ কিমি) ফালাকাটা, ধূপগুড়ি, ময়নাগুড়ি ও ডুয়ার্স হাইওয়ে ধরে ৩.৫ থেকে ৪.৫ ঘণ্টায় পৌঁছায়।",
         "boarding_en": "NBSTC operates high-frequency Rocket/Express departures from Cooch Behar Central Terminus alongside private coaches stopping at Siliguri TNCBT and Junction.",
         "boarding_bn": "কোচবিহার কেন্দ্রীয় বাস টার্মিনাস থেকে NBSTC রকেট ও এক্সপ্রেস বাসের পাশাপাশি প্রাইভেট বাস শিলিগুড়ি TNCBT ও জংশন পর্যন্ত চলে।",
@@ -127,7 +127,7 @@ ROUTES = {
         "overview_bn": "<strong>কলকাতা থেকে শিলিগুড়ি বাস</strong> (~৫৬০ কিমি) NH-12 ধরে কৃষ্ণনগর, বহরমপুর, ফারাক্কা, মালদা ও রায়গঞ্জ হয়ে সাধারণত ১১ থেকে ১৩ ঘণ্টায় পৌঁছায়।",
         "boarding_en": "NBSTC Rocket, SBSTC and luxury private Volvos depart mainly in the evening (5:00 PM–9:30 PM) from Esplanade, Babughat, Karunamoyee and Barasat Chapadali toward Siliguri TNCBT.",
         "boarding_bn": "NBSTC রকেট, SBSTC ও প্রাইভেট ভলভো বাস প্রধানত বিকেল ৫টা থেকে রাত ৯:৩০-এর মধ্যে এসপ্ল্যানেড, বাবুঘাট ও করুণাময়ী থেকে ছাড়ে।",
-        "tip_en": "Overnight Volvos reach Siliguri early next morning — ideal for catching shared Darjeeling/Kalimpong/Sikkim cabs right outside TNCBT & Junction.",
+        "tip_en": "Overnight Volvos reach Siliguri early next morning, ideal for catching shared Darjeeling/Kalimpong/Sikkim cabs right outside TNCBT & Junction.",
         "tip_bn": "রাতের ভলভো ভোর/সকালে শিলিগুড়ি পৌঁছায়, ফলে TNCBT বা জংশন থেকেই সরাসরি দার্জিলিং, কালিম্পং বা সিকিমের গাড়ি সহজে পাওয়া যায়।",
     },
     "siliguri-to-kolkata": {
@@ -155,10 +155,10 @@ ROUTES = {
         "tip_bn": "শীতকালে অযোধ্যা পাহাড়ে পর্যটকের ভিড়ের কারণে ফেরার রাতের বাসের টিকিট আগে বুক করা ভালো।",
     },
     "bankura-to-durgapur-station": {
-        "overview_en": "One of Rarh Bengal's busiest daily commuter routes — <strong>Bankura to Durgapur (Station) buses</strong> run ~48 km across Beliatore, Barjora and Durgapur Damodar Barrage in ~1h 15m to 1h 30m.",
+        "overview_en": "One of Rarh Bengal's busiest daily commuter routes, <strong>Bankura to Durgapur (Station) buses</strong> run ~48 km across Beliatore, Barjora and Durgapur Damodar Barrage in ~1h 15m to 1h 30m.",
         "overview_bn": "রাঢ় বাংলার অন্যতম ব্যস্ত রুট <strong>বাঁকুড়া থেকে দুর্গাপুর স্টেশন বাস</strong> (~৪৮ কিমি) বেলিয়াতোড়, বড়জোড়া ও দামোদর ব্যারাজ পেরিয়ে প্রায় ১ ঘণ্টা ১৫–৩০ মিনিটে পৌঁছায়।",
         "boarding_en": "Frequent buses depart Bankura Gobindanagar Stand every 10–20 minutes through the day, dropping right outside Durgapur Railway Station for Kolkata/Howrah train transfers.",
-        "boarding_bn": "বাঁকুড়া গোবিন্দনগর স্ট্যান্ড থেকে সারাদিন ঘন ঘন বাস ছাড়ে এবং সরাসরি দুর্গাপুর স্টেশনের বাইরে নামায় — যেখান থেকে কলকাতা/হাওড়ার ট্রেন ধরা খুব সহজ।",
+        "boarding_bn": "বাঁকুড়া গোবিন্দনগর স্ট্যান্ড থেকে সারাদিন ঘন ঘন বাস ছাড়ে এবং সরাসরি দুর্গাপুর স্টেশনের বাইরে নামায়, যেখান থেকে কলকাতা/হাওড়ার ট্রেন ধরা খুব সহজ।",
         "tip_en": "Allow an extra 15 minutes during afternoon bridge crossings over Durgapur Barrage if catching an express train at Durgapur Station.",
         "tip_bn": "দুর্গাপুর স্টেশন থেকে ট্রেন ধরার থাকলে দুর্গাপুর ব্যারাজে যানজটের কথা ভেবে ১৫ মিনিট বাড়তি সময় হাতে রাখুন।",
     },
@@ -183,7 +183,7 @@ ROUTES = {
         "overview_bn": "SH-2 ধরে বিষ্ণুপুর, জয়পুর, কোতুলপুর ও আরামবাগ হয়ে <strong>বাঁকুড়া থেকে তারকেশ্বর বাস</strong> (~১২৫ কিমি) প্রায় ৩.৫–৪ ঘণ্টায় পৌঁছায়।",
         "boarding_en": "Buses depart Bankura Gobindanagar and pick up at Bishnupur and Arambagh before terminating near Tarakeswar temple & railway station.",
         "boarding_bn": "গোবিন্দনগর স্ট্যান্ড থেকে ছেড়ে বিষ্ণুপুর ও আরামবাগ হয়ে তারকেশ্বর মন্দির ও স্টেশনের কাছে পৌঁছায়।",
-        "tip_en": "Shravan Mondays and Shivaratri bring heavy pilgrim demand — board at Bankura or Bishnupur early in the morning.",
+        "tip_en": "Shravan Mondays and Shivaratri bring heavy pilgrim demand, board at Bankura or Bishnupur early in the morning.",
         "tip_bn": "শ্রাবণ মাসের সোমবার ও শিবরাত্রিতে যাত্রীচাপ অনেক বেশি থাকে; সকালের দিকেই বাস ধরা শ্রেয়।",
     },
     "tarkeshwar-to-bankura": {
@@ -231,7 +231,7 @@ ROUTES = {
         "overview_bn": "পশ্চিম মেদিনীপুর সদর থেকে সমুদ্র সৈকতে যাওয়ার <strong>মেদিনীপুর থেকে দীঘা বাস</strong> (~১২৫ কিমি) খড়্গপুর, বেলদা, এগরা ও কাঁথি হয়ে ৩–৩.৫ ঘণ্টায় পৌঁছায়।",
         "boarding_en": "Both direct Medinipur Central Bus Stand buses and Bankura/Asansol through-coaches serve Kharagpur Chowrangi, Belda and Egra.",
         "boarding_bn": "মেদিনীপুর সেন্ট্রাল বাস স্ট্যান্ডের পাশাপাশি বাঁকুড়া/আসানসোল থেকে আসা বাসও খড়্গপুর, বেলদা ও এগরা হয়ে দীঘা যায়।",
-        "tip_en": "High frequency throughout the day — an easy half-day trip via Kharagpur & Belda.",
+        "tip_en": "High frequency throughout the day, an easy half-day trip via Kharagpur & Belda.",
         "tip_bn": "সারাদিন ঘন ঘন বাস মেলায় মেদিনীপুর ও খড়্গপুর থেকে দীঘা যাতায়াত অত্যন্ত সহজ।",
     },
     "digha-to-medinipur": {
@@ -277,7 +277,7 @@ ROUTES = {
     "nababhat-to-baharampur": {
         "overview_en": "Connecting Purba Bardhaman with Murshidabad HQ (~125 km), <strong>Barddhaman Nawabhat to Berhampore buses</strong> travel via Guskara/Katwa, Salar and Kandi (or Palashi) in 3 to 3.5 hours.",
         "overview_bn": "<strong>বর্ধমান নবাহাট থেকে বহরমপুর বাস</strong> (~১২৫ কিমি) গুসকরা/কাটোয়া, সালার ও কান্দি হয়ে প্রায় ৩ থেকে ৩.৫ ঘণ্টায় মুর্শিদাবাদের মোহনা টার্মিনাস পৌঁছায়।",
-        "boarding_en": "Do not wait at Alisha for Murshidabad buses — all Berhampore services depart from Barddhaman Nawabhat Bus Stand on the north edge of town.",
+        "boarding_en": "Do not wait at Alisha for Murshidabad buses, all Berhampore services depart from Barddhaman Nawabhat Bus Stand on the north edge of town.",
         "boarding_bn": "মুর্শিদাবাদগামী বাস আলিশায় নয়, বর্ধমান নবাহাট বাস স্ট্যান্ড থেকেই ছাড়ে।",
         "tip_en": "SBSTC and private line buses alternate frequently from morning till afternoon along Nawabhat.",
         "tip_bn": "নবাহাট থেকে সকাল থেকে বিকেল অবধি নিয়মিত SBSTC ও বেসরকারি বাস পাওয়া যায়।",
@@ -287,7 +287,7 @@ ROUTES = {
         "overview_bn": "<strong>বহরমপুর থেকে বর্ধমান নবাহাট বাস</strong> কান্দি, সালার ও কাটোয়া/গুসকরা হয়ে ~১২৫ কিমি পথ ৩–৩.৫ ঘণ্টায় অতিক্রম করে।",
         "boarding_en": "Board at Berhampore Mohana Bus Terminus; on arrival at Nawabhat, take local toto/auto toward Alisha bypass or Burdwan Station.",
         "boarding_bn": "বহরমপুর মোহনা টার্মিনাস থেকে বাস ছাড়ে; নবাহাট নেমে সহজেই বর্ধমান স্টেশন বা আলিশা যাওয়া যায়।",
-        "tip_en": "Kandi and Salar road traffic peaks on local haat days — allow 15 minutes extra.",
+        "tip_en": "Kandi and Salar road traffic peaks on local haat days, allow 15 minutes extra.",
         "tip_bn": "কান্দি ও সালার বাজারে হাটের দিনগুলোতে সামান্য বেশি সময় লাগতে পারে।",
     },
     "nababhat-to-suri": {
@@ -295,8 +295,8 @@ ROUTES = {
         "overview_bn": "<strong>বর্ধমান নবাহাট থেকে সিউড়ি বাস</strong> (~৮৮ কিমি) গুসকরা, ভেদিয়া ও বোলপুর/ইলামবাজার হয়ে প্রায় ২.৫ ঘণ্টায় বীরভূম সদরে পৌঁছায়।",
         "boarding_en": "All Suri, Bolpur, and Rampurhat departures leave from Nawabhat Bus Stand (not Alisha) and halt near Ajay River bridge at Ilambazar.",
         "boarding_bn": "সিউড়ি, বোলপুর ও রামপুরহাটের সব বাস বর্ধমান নবাহাট স্ট্যান্ড থেকে ছাড়ে ও ইলামবাজার অজয় সেতু পেরিয়ে যায়।",
-        "tip_en": "Two alignments exist (via Bolpur–Sainthia vs via Ilambazar–Dubrajpur) — ask the conductor which matches your intermediate stop.",
-        "tip_bn": "বোলপুর–সাঁইথিয়া এবং ইলামবাজার–দুবরাজপুর—এই দুই পথে বাস চলে; ওঠার আগে রুট জেনে নিন।",
+        "tip_en": "Two alignments exist (via Bolpur–Sainthia vs via Ilambazar–Dubrajpur), ask the conductor which matches your intermediate stop.",
+        "tip_bn": "বোলপুর–সাঁইথিয়া এবং ইলামবাজার–দুবরাজপুর, এই দুই পথে বাস চলে; ওঠার আগে রুট জেনে নিন।",
     },
     "suri-to-nababhat": {
         "overview_en": "Frequent <strong>Suri to Barddhaman Nawabhat buses</strong> travel ~88 km south across Ajay River via Ilambazar/Bolpur and Guskara in roughly 2.5 hours.",
@@ -398,15 +398,15 @@ ROUTES["burdwan-to-karunamoyee"] = {
     "tip_bn": "করুণাময়ী নেমেই পাশের গ্রিন লাইন মেট্রোতে করে সেক্টর ফাইভ, শিয়ালদহ বা হাওড়া ময়দান যাওয়া যায়।",
 }
 ROUTES["karunamoyee-to-durgapur"] = {
-    "overview_en": "A flagship IT-to-steel-city express corridor — <strong>Karunamoyee to Durgapur buses</strong> cover ~170 km along Belghoria Expressway and NH-19 via Shaktigarh, Burdwan bypass and Panagarh in 3.5–4 hours.",
+    "overview_en": "A flagship IT-to-steel-city express corridor, <strong>Karunamoyee to Durgapur buses</strong> cover ~170 km along Belghoria Expressway and NH-19 via Shaktigarh, Burdwan bypass and Panagarh in 3.5–4 hours.",
     "overview_bn": "<strong>করুণাময়ী থেকে দুর্গাপুর বাস</strong> বেলঘরিয়া এক্সপ্রেসওয়ে ও NH-19 হয়ে শক্তিগড়, বর্ধমান ও পানাগড় পেরিয়ে ৩.৫–৪ ঘণ্টায় সিটি সেন্টার পৌঁছায়।",
     "boarding_en": "Frequent SBSTC AC Volvo and private coaches depart Karunamoyee Central Bus Terminus from early morning through late night.",
     "boarding_bn": "করুণাময়ী সেন্ট্রাল টার্মিনাস থেকে ভোর থেকে রাত অবধি প্রচুর SBSTC এসি ভলভো ও নন-এসি বাস ছাড়ে।",
-    "tip_en": "Friday evenings see heavy Salt Lake IT rush — book advance SBSTC seats online or arrive early at the Karunamoyee bay.",
+    "tip_en": "Friday evenings see heavy Salt Lake IT rush, book advance SBSTC seats online or arrive early at the Karunamoyee bay.",
     "tip_bn": "শুক্রবার সন্ধ্যায় সল্টলেক আইটি হাবের যাত্রীচাপে প্রবল ভিড় হয়; আগে থেকেই টিকিট বুক করা ভালো।",
 }
 ROUTES["durgapur-to-karunamoyee"] = {
-    "overview_en": "One of the busiest intercity runs in West Bengal — <strong>Durgapur to Karunamoyee (Salt Lake) buses</strong> cruise ~170 km via NH-19 and Belghoria Expressway in 3.5–4 hours.",
+    "overview_en": "One of the busiest intercity runs in West Bengal, <strong>Durgapur to Karunamoyee (Salt Lake) buses</strong> cruise ~170 km via NH-19 and Belghoria Expressway in 3.5–4 hours.",
     "overview_bn": "পশ্চিমবঙ্গের অন্যতম জনপ্রিয় রুট <strong>দুর্গাপুর থেকে করুণাময়ী বাস</strong> NH-19 ও বেলঘরিয়া এক্সপ্রেসওয়ে হয়ে ৩.৫–৪ ঘণ্টায় সল্টলেক পৌঁছায়।",
     "boarding_en": "SBSTC AC & Non-AC coaches originate at Durgapur City Centre / Prantika and pick up at Muchipara and Panagarh.",
     "boarding_bn": "দুর্গাপুর সিটি সেন্টার ও প্রান্তিকা থেকে ছেড়ে মুচিপাড়া ও পানাগড় হয়ে করুণাময়ী যায়।",

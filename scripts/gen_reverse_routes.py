@@ -264,7 +264,7 @@ def main():
             },
         ], ensure_ascii=False)
         items = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq)
-        faq_visible = f'<div class="bj-faq"><h2>FAQs — {esc(dd)} to {esc(o)}</h2>{items}</div>'
+        faq_visible = f'<div class="bj-faq"><h2>FAQs: {esc(dd)} to {esc(o)}</h2>{items}</div>'
 
         rev_buses = []
         rev_stops = []

@@ -184,7 +184,7 @@ def build_qa(fr, to, buses, est_fare=None, from_dom=False):
         night = sorted(d for d in deps if d >= 20 * 60 or d < 5 * 60)
         if night:
             qa.append((f"Is there any night bus from {fr_t} to {to_t}?",
-                       "Yes — late-night / early-morning services depart at " +
+                       "Late-night and early-morning buses depart at " +
                        ", ".join(fmt(d) for d in night[:5]) + "."))
         else:
             qa.append((f"Is there any night bus from {fr_t} to {to_t}?",
@@ -195,7 +195,7 @@ def build_qa(fr, to, buses, est_fare=None, from_dom=False):
                      or "wbbustime" in (b.get("source") or "").lower()) for b in pool)
         if _city:
             qa.append((f"What is the bus timing from {fr_t} to {to_t}?",
-                       f"{fr_t} to {to_t} is a Kolkata city/suburban route — these buses run to frequency and have no fixed departure times. Check the route and stoppages above, and confirm at the stop."))
+                       f"{fr_t} to {to_t} is a Kolkata city or suburban route where buses run by frequency rather than fixed departure times. Check the route and stoppages above, and confirm at the stop."))
         else:
             qa.append((f"What is the bus timing from {fr_t} to {to_t}?",
                        "Timings for this route are still being collected. Please check the timetable above for any listed services, or ask at the bus stand."))
@@ -206,10 +206,35 @@ def build_qa(fr, to, buses, est_fare=None, from_dom=False):
         avg = sum(durs) // len(durs)
         qa.append((f"How long does the bus take from {fr_t} to {to_t}?",
                    f"The journey takes roughly {avg // 60} hour{'s' if avg // 60 != 1 else ''} {avg % 60} minute{'s' if avg % 60 != 1 else ''}, depending on traffic and stoppages."))
-    ops = sorted({('Government' if 'government' in (b.get('bus_type') or '').lower() else 'Private') for b in pool})
+    ops = sorted({
+        ('Government' if (b.get('is_government') or any(k in ((b.get('bus_type') or '') + ' ' + (b.get('operator') or '') + ' ' + (b.get('bus_name') or '')).lower()
+                                                        for k in ('gov', 'sbstc', 'nbstc', 'wbtc', 'cstc')))
+         else 'Private')
+        for b in pool
+    })
     if ops:
-        names = sorted({(b.get('bus_name') or '').strip() for b in pool if b.get('bus_name') and len(b.get('bus_name','')) < 26})
-        sample = ", ".join(names[:3])
+        op_names = []
+        op_seen = set()
+        for b in pool:
+            raw_op = (b.get('operator') or '').strip()
+            raw_bn = (b.get('bus_name') or '').strip()
+            up_all = f"{raw_op} {raw_bn}".upper()
+            cand = None
+            for corp in ('SBSTC', 'NBSTC', 'WBTC', 'CSTC'):
+                if corp in up_all:
+                    cand = corp
+                    break
+            if not cand:
+                if raw_op and raw_op.lower() not in ('private', 'government', '-', '—', 'n/a'):
+                    cand = raw_op
+                elif raw_bn and len(raw_bn) < 26 and raw_bn.lower() not in ('bus service', 'private', 'government'):
+                    cand = raw_bn
+            if cand:
+                k = cand.lower()
+                if k not in op_seen:
+                    op_seen.add(k)
+                    op_names.append(cand)
+        sample = ", ".join(op_names[:4])
         qa.append((f"Which operators run buses on the {fr_t} to {to_t} route?",
                    f"Services include {' and '.join(ops).lower()} operators" + (f" such as {sample}." if sample else ".")))
     # via stoppages from the bus with the most stops
@@ -233,19 +258,19 @@ def build_qa(fr, to, buses, est_fare=None, from_dom=False):
     fare = FARE.get(slug(f"{fr_t}-to-{to_t}"))
     if fare:
         qa.append((f"What is the bus fare from {fr_t} to {to_t}?",
-                   f"The listed SBSTC fare for this route is {fare}. Private bus fares may differ — confirm with the conductor."))
+                   f"The listed SBSTC fare for this route is {fare}. Private bus fares may differ; confirm with the conductor."))
     else:
         bus_fare = next(((b.get('fare') or '').strip() for b in pool
                          if (b.get('fare') or '').strip()), None)
         if bus_fare:
             qa.append((f"What is the bus fare from {fr_t} to {to_t}?",
-                       f"The listed fare for this route is {bus_fare}. Fares vary by bus type and are approximate — confirm with the conductor."))
+                       f"The listed fare for this route is {bus_fare}. Fares vary by bus type and are approximate; confirm with the conductor."))
         elif est_fare:
             qa.append((f"What is the bus fare from {fr_t} to {to_t}?",
                        f"Estimated bus fare for this route is around {est_fare} depending on bus type (non-AC/AC). Confirm exact fare with the conductor."))
         else:
             qa.append((f"What is the bus fare from {fr_t} to {to_t}?",
-                       "Fares for this route are not listed yet. West Bengal bus fares depend on distance and bus type — confirm the exact fare with the conductor or the bus stand counter."))
+                       "Fares for this route are not listed yet. West Bengal bus fares depend on distance and bus type. Confirm the exact fare with the conductor or at the bus stand counter."))
     return qa
 
 def render(qa, fr_t, to_t):
@@ -253,7 +278,7 @@ def render(qa, fr_t, to_t):
         f'<details class="faq-item"><summary>{esc(q)}</summary><div class="bjfa">{esc(a)}</div></details>'
         for q, a in qa)
     sec = (f'{FAQ_CSS}\n<section class="bj-faq" aria-label="FAQ">'
-           f'<h2>Frequently Asked Questions — {esc(fr_t)} to {esc(to_t)}</h2>{items}</section>')
+           f'<h2>Frequently Asked Questions: {esc(fr_t)} to {esc(to_t)}</h2>{items}</section>')
     mainentity = json.dumps([
         {"@type": "Question", "name": q,
          "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa],
