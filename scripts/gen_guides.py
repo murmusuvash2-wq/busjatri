@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate BusJatri's dedicated Travel & Bus Stand Guides hub (/guides/) and 24
+"""Generate BusJatri's dedicated Travel & Bus Stand Guides hub (/guides/) and 32
 editorial commuter guides (bilingual EN/BN, mobile-first, AdSense-ready).
 
 Also updates sitemap-extra.xml with clean /guides/ and /guides/<slug> URLs.
@@ -1180,6 +1180,406 @@ GUIDES = [
             ("When is the last afternoon return bus from Bakkhali to Esplanade?", "Most direct Bakkhali to Esplanade coaches leave before 3:30 PM to 4:30 PM; later passengers take a local shuttle to Kakdwip or Diamond Harbour rail station.", "বকখালি থেকে কলকাতা ফেরার শেষ বাস কখন?", "বেশিরভাগ সরাসরি বাস বিকেল সাড়ে ৩টা থেকে সাড়ে ৪টের মধ্যে ছাড়ে; দেরি হলে কাকদ্বীপ বা ডায়মন্ড হারবার হয়ে ট্রেন ধরা যায়।"),
         ],
     },
+    {
+        "slug": "purulia-adra-joychandi-bus-stand-guide",
+        "icon": "⛰️",
+        "tag_en": "Purulia & Hills",
+        "tag_bn": "পুরুলিয়া ও অযোধ্যা",
+        "title_en": "Purulia Central Terminus, Adra & Ajodhya Hills Bus Guide",
+        "title_bn": "পুরুলিয়া সেন্ট্রাল স্ট্যান্ড, আদ্রা ও অযোধ্যা পাহাড় বাস গাইড",
+        "seo_title": "Purulia Bus Stand & Ajodhya Hills Route Guide | BusJatri",
+        "desc": "Boarding guide for Purulia Central Bus Stand, Adra Junction, Joychandi Pahar & Baghmundi links: Kolkata, Bankura, Asansol & Tata routes.",
+        "summary_en": "Where buses start in Purulia town, how to connect from Purulia or Adra railway platforms to Ajodhya foothills, and Tata–Ranchi–Asansol links.",
+        "summary_bn": "পুরুলিয়া সেন্ট্রাল বাস স্ট্যান্ড, আদ্রা, জয়চণ্ডী পাহাড় এবং বাঘমুন্ডি/অযোধ্যা পাহাড় যাওয়ার বাস ও দূরপাল্লার রুট গাইড।",
+        "routes": [
+            ("../bus-time-table/buses-from-purulia", "All Buses from Purulia", "পুরুলিয়া থেকে সব বাস"),
+            ("../bus-time-table/purulia-to-kolkata", "Purulia → Kolkata", "পুরুলিয়া → কলকাতা"),
+            ("../bus-time-table/purulia-to-bankura", "Purulia → Bankura", "পুরুলিয়া → বাঁকুড়া"),
+            ("../bus-time-table/purulia-to-asansol", "Purulia → Asansol", "পুরুলিয়া → আসানসোল"),
+            ("../bus-time-table/bankura-to-purulia", "Bankura → Purulia", "বাঁকুড়া → পুরুলিয়া"),
+        ],
+        "sections": [
+            (
+                "Purulia Central Terminus & Taxi Stand Split",
+                "পুরুলিয়া সেন্ট্রাল টার্মিনাস ও স্ট্যান্ড পরিচিতি",
+                "Most originating SBSTC expresses, night coaches to Kolkata Esplanade, and inter-district lines toward Bankura, Asansol, Durgapur, and Jhalda pull out from <strong>Purulia Central Bus Stand (near Court / Ranchi Road side)</strong>. Local block shuttles serving Barabazar, Manbazar, Balarampur, and Hura line up along separate southern bays inside the same yard.",
+                "<strong>পুরুলিয়া সেন্ট্রাল বাস স্ট্যান্ড</strong> (কোর্ট / রাঁচি রোড সংলগ্ন) থেকে কলকাতাগামী SBSTC ও রাতের কোচ এবং বাঁকুড়া, আসানসোল, দুর্গাপুর ও ঝালদার বাস ছাড়ে। মানবাজার, বড়বাজার, বলরামপুর ও হুড়ার গ্রামীণ বাস দক্ষিণ দিকের সারিতে দাঁড়ায়।",
+            ),
+            (
+                "Reaching Ajodhya Hills, Charida & Murguma Dam by Bus",
+                "অযোধ্যা পাহাড়, চড়িদা ও মুরগুমা ড্যাম যাতায়াত",
+                "No heavy highway bus climbs the steep Ajodhya hairpin bends directly every hour. Board any <strong>Purulia to Baghmundi</strong> or <strong>Balarampur</strong> daytime bus down to <strong>Sirkabad</strong> or <strong>Baghmundi market</strong>, then take a shared trekker or Bolero up to Hilltop, Upper Dam, or Charida Mukhosh Gram.",
+                "বড় বাস সরাসরি অযোধ্যা পাহাড়ের ওপর ওঠে না। পুরুলিয়া থেকে বাঘমুন্ডি বা বলরামপুরগামী বাসে <strong>সিরকাবাদ</strong> বা <strong>বাঘমুন্ডি বাজারে</strong> নেমে স্থানীয় ট্রেকার বা গাড়িতে পাহাড়ের ওপর ও চড়িদা মুখোশ গ্রামে যাওয়া যায়।",
+            ),
+            (
+                "Adra, Raghunathpur & Joychandi Pahar Cross-Corridors",
+                "আদ্রা, রঘুনাথপুর ও জয়চণ্ডী পাহাড় সংযোগ",
+                "Visitors stepping off South Eastern Railway trains at <strong>Adra Junction</strong> walk outside the station road for frequent buses running east to Bankura (via Chhatna or Kashipur), north to Barakar and Asansol (via Raghunathpur and Santuri), and west into Purulia town. Stop right at Raghunathpur/Adra crossing for <strong>Joychandi Pahar</strong> and Baranti trekkers.",
+                "<strong>আদ্রা জংশন</strong> স্টেশন থেকে বেরিয়েই কাশীপুর/ছাতনা হয়ে বাঁকুড়া, রঘুনাথপুর–সাঁতুড়ি হয়ে আসানসোল এবং পুরুলিয়া শহরের বাস মেলে। জয়চণ্ডী পাহাড় ও বড়ন্তি যেতে রঘুনাথপুর বা আদ্রা মোড়ে নামুন।",
+            ),
+            (
+                "Tatanagar, Ranchi & Overnight Kolkata Cutoff Windows",
+                "টাটানগর, রাঁচি ও রাতের কলকাতা বাস",
+                "Cross-border Jharkhand buses connect Purulia directly with <strong>Tatanagar (Jamshedpur via Chandil), Dhanbad, and Ranchi (via Jhalda and Silli)</strong>. Keep in mind that rural Purulia corridors wind down around 5:00 PM to 5:45 PM, while overnight Kolkata SBSTC and private sleeper buses depart between 8:00 PM and 10:00 PM.",
+                "পুরুলিয়া থেকে চান্ডিল হয়ে টাটানগর, ঝালদা হয়ে রাঁচি এবং ধানবাদের নিয়মিত বাস চলে। গ্রামীণ রুটের বাস বিকেল ৫টা থেকে ৫:৪৫-এর পর কমে গেলেও রাত ৮টা–১০টার মধ্যে কলকাতার নাইট কোচ পাওয়া যায়।",
+            ),
+        ],
+        "faqs": [
+            ("How do I go from Purulia Railway Station to Central Bus Stand?", "E-rickshaws (totos) run continuously along Station Road across Chaibasa More in 8 to 12 minutes.", "পুরুলিয়া রেল স্টেশন থেকে বাস স্ট্যান্ড কত দূরে?", "স্টেশন রোড ও চাইবাসা মোড় হয়ে টোটোতে ৮ থেকে ১২ মিনিট লাগে।"),
+            ("Are there direct buses from Purulia to Digha?", "Yes, early-morning coaches (around 4:30 AM to 6:00 AM) connect Purulia to Digha via Bankura, Bishnupur, Midnapore, and Contai.", "পুরুলিয়া থেকে কি দীঘার সরাসরি বাস ছাড়ে?", "হ্যাঁ, ভোর ৪:৩০ থেকে ৬টার মধ্যে বাঁকুড়া, মেদিনীপুর ও কাঁথি হয়ে দীঘার বাস ছাড়ে।"),
+            ("What time is the last regular bus from Baghmundi or Manbazar back to Purulia?", "Most afternoon return runs leave before 5:00 PM to 5:30 PM; travelers staying later may need hired vehicles back to Purulia or Barakar.", "বাঘমুন্ডি বা মানবাজার থেকে পুরুলিয়া ফেরার শেষ বাস কখন?", "বেশিরভাগ শেষ বাস বিকেল ৫টা থেকে সাড়ে ৫টার মধ্যে ছাড়ে।"),
+        ],
+    },
+    {
+        "slug": "jhargram-belpahari-chilkigarh-bus-guide",
+        "icon": "🌳",
+        "tag_en": "Jhargram Forests",
+        "tag_bn": "ঝাড়গ্রাম ও বেলপাহাড়ি",
+        "title_en": "Jhargram, Belpahari & Gopiballavpur Forest Corridor Bus Guide",
+        "title_bn": "ঝাড়গ্রাম, বেলপাহাড়ি, চিল্কিগড় ও গোপীবল্লভপুর বাস গাইড",
+        "seo_title": "Jhargram & Belpahari Bus Guide — Jangalmahal | BusJatri",
+        "desc": "Practical Jangalmahal bus guide for Jhargram Central Stand, Belpahari, Kankrajhor, Chilkigarh & Gopiballavpur: Digha, Bankura, Durgapur & Kolkata buses.",
+        "summary_en": "How buses connect Jhargram town with Belpahari, Silda, Gopiballavpur, Lodhasuli NH-16 bypass, Durgapur, and Digha across West Bengal's Sal forest belt.",
+        "summary_bn": "ঝাড়গ্রাম সেন্ট্রাল বাস স্ট্যান্ড থেকে বেলপাহাড়ি, শিলদা, চিল্কিগড়, গোপীবল্লভপুর, দুর্গাপুর ও দীঘা যাওয়ার বাস ও লোধাশুলি হাইওয়ে পয়েন্ট গাইড।",
+        "routes": [
+            ("../bus-time-table/buses-from-jhargram", "All Buses from Jhargram", "ঝাড়গ্রাম থেকে সব বাস"),
+            ("../bus-time-table/jhargram-to-kolkata", "Jhargram → Kolkata", "ঝাড়গ্রাম → কলকাতা"),
+            ("../bus-time-table/jhargram-to-digha", "Jhargram → Digha", "ঝাড়গ্রাম → দীঘা"),
+            ("../bus-time-table/jhargram-to-bankura", "Jhargram → Bankura", "ঝাড়গ্রাম → বাঁকুড়া"),
+            ("../bus-time-table/belpahari-to-jhargram", "Belpahari → Jhargram", "বেলপাহাড়ি → ঝাড়গ্রাম"),
+        ],
+        "sections": [
+            (
+                "Jhargram Central Bus Stand vs Lodhasuli NH-16 Highway",
+                "ঝাড়গ্রাম স্ট্যান্ড বনাম লোধাশুলি (NH-16) মোড়",
+                "<strong>Jhargram Bus Stand</strong> near Raghunathpur / Five Point Crossing sits under 1 km from Jhargram Railway Station and hosts originating SBSTC expresses to Kolkata, Durgapur, and Digha plus rural buses to Silda, Belpahari, Binpur, and Jamboni. Passengers catching Odisha-bound or fast Kharagpur highway coaches often wait 12 km east at <strong>Lodhasuli More on NH-16</strong>.",
+                "রেল স্টেশন থেকে ১ কিমির কম দূরত্বে <strong>ঝাড়গ্রাম বাস স্ট্যান্ড</strong> অবস্থিত, যেখান থেকে কলকাতা, দুর্গাপুর ও দীঘার SBSTC এবং শিলদা ও বেলপাহাড়ির গ্রামীণ বাস ছাড়ে। তবে NH-16-এর দূরপাল্লার এক্সপ্রেস কোচ ধরতে অনেকে ১২ কিমি পূর্বে <strong>লোধাশুলি মোড়ে</strong> যান।",
+            ),
+            (
+                "Belpahari, Banspahari & Chilkigarh Tourist Access",
+                "বেলপাহাড়ি, কাঁকড়াঝোর ও চিল্কিগড়ের বাস রুট",
+                "To visit <strong>Belpahari, Ghagra falls, Tarafeni barrage, or Khandarani lake</strong>, catch regular morning-to-afternoon buses from Jhargram toward <strong>Belpahari, Silda, or Banspahari</strong> (~1.5 hours). For <strong>Chilkigarh Rajbari and Kanak Durga Temple</strong>, board Jhargram–Jamboni/Gidhni local buses or hire a toto from Jhargram town (~14 km).",
+                "<strong>বেলপাহাড়ি, ঘাঘরা জলপ্রপাত বা তারাফেনী</strong> যেতে ঝাড়গ্রাম স্ট্যান্ড থেকে শিলদা–বেলপাহাড়ি–বাঁশপাহাড়ি রুটের বাস ধরুন। <strong>চিল্কিগড় কনকদুর্গা মন্দিরের</strong> জন্য জামবনি বা গিধনি মুখী বাস বা টোটো পাওয়া যায়।",
+            ),
+            (
+                "Subarnarekha Crossing: Nayagram, Gopiballavpur & Baripada",
+                "সুবর্ণরেখা পার: গোপীবল্লভপুর, নয়াগ্রাম ও ওড়িশা সীমান্ত",
+                "South of the Subarnarekha river bridge, private and SBSTC services run via Hatibari and <strong>Gopiballavpur</strong> toward Nayagram, Kutki, and neighboring <strong>Baripada / Bhubaneswar (Odisha)</strong>. Direct morning buses from Midnapore, Kharagpur, and Durgapur also pass straight through Jhargram into Gopiballavpur.",
+                "সুবর্ণরেখা সেতু পেরিয়ে হাতিবাড়ী ও <strong>গোপীবল্লভপুর</strong> হয়ে নয়াগ্রাম এবং ওড়িশার <strong>বারিপদা ও ভুবনেশ্বরের</strong> বাস চলাচল করে। মেদিনীপুর ও দুর্গাপুর থেকেও সরাসরি বাস আসে।",
+            ),
+            (
+                "Strict Daylight Cutoff on Rural Sal-Forest Lines",
+                "জঙ্গলপথে সন্ধ্যার পর বাস কমে যাওয়ার সতর্কতা",
+                "Forest stretches near Belpahari, Silda, and Lalgarh carry virtually zero public buses after 5:30 PM. Always confirm your last afternoon bus timing before heading toward Kankrajhor or Jhilli Pakhiralaya so you make it back to Jhargram or Kharagpur trains comfortably.",
+                "বেলপাহাড়ি, শিলদা ও লালগড়ের জঙ্গলপথে বিকেল সাড়ে ৫টার পর সাধারণত বাস চলে না। কাঁকড়াঝোর বা ঝিল্লি পাখিরালয়ে গেলে বিকেল ৪টের আগেই ফেরার গাড়ি ধরে নেওয়া নিরাপদ।",
+            ),
+        ],
+        "faqs": [
+            ("How long does Jhargram to Belpahari take by bus?", "About 1.5 hours (around 42 km via Binpur and Silda) depending on village market stops.", "ঝাড়গ্রাম থেকে বাসে বেলপাহাড়ি যেতে কতক্ষণ লাগে?", "বিনপুর ও শিলদা হয়ে প্রায় দেড় ঘণ্টা সময় লাগে।"),
+            ("Are there direct buses from Jhargram to Durgapur?", "Yes, morning SBSTC expresses depart Jhargram Stand directly toward Durgapur Station and City Centre via Lalgarh, Pirakata, and Bishnupur.", "ঝাড়গ্রাম থেকে কি দুর্গাপুরের সরাসরি বাস আছে?", "হ্যাঁ, সকালের দিকে লালগড় ও বিষ্ণুপুর হয়ে দুর্গাপুর স্টেশন ও সিটি সেন্টারগামী সরাসরি SBSTC বাস ছাড়ে।"),
+            ("Which highway exit serves Kolkata–Jhargram buses?", "Buses leave NH-16 at Lodhasuli crossing and turn north for 12 km straight into Jhargram town.", "কলকাতা–ঝাড়গ্রাম বাস হাইওয়ের কোন মোড় থেকে ঘোরে?", "NH-16-এর লোধাশুলি মোড় থেকে ১২ কিমি ভেতরে ঢুকে ঝাড়গ্রাম শহরে যায়।"),
+        ],
+    },
+    {
+        "slug": "kalna-katwa-purba-bardhaman-bus-guide",
+        "icon": "🚌",
+        "tag_en": "Kalna & Katwa",
+        "tag_bn": "কালনা ও কাটোয়া",
+        "title_en": "Kalna & Katwa (Purba Bardhaman Ganga Belt) Bus & Ferry Guide",
+        "title_bn": "কালনা ও কাটোয়া (পূর্ব বর্ধমান) বাস স্ট্যান্ড ও ফেরি গাইড",
+        "seo_title": "Kalna & Katwa Bus Stand Guide — Burdwan & Kolkata | BusJatri",
+        "desc": "Commuter bus guide for Kalna and Katwa stands in Purba Bardhaman: Nababhat expresses, Karunamoyee AC buses, Berhampore, Durgapur & Nabadwip boat links.",
+        "summary_en": "Navigating the Hooghly-side agricultural towns of Kalna and Katwa: direct buses to Bardhaman Nababhat, Kolkata Karunamoyee, Durgapur, and Nadia ferries.",
+        "summary_bn": "পূর্ব বর্ধমানের কালনা ও কাটোয়া বাস স্ট্যান্ড থেকে বর্ধমান নবাহাট, কলকাতা করুণাময়ী, দুর্গাপুর, বহরমপুর এবং নদী পারাপারের ফেরি সংযোগ গাইড।",
+        "routes": [
+            ("../bus-time-table/buses-from-kalna", "All Buses from Kalna", "কালনা থেকে সব বাস"),
+            ("../bus-time-table/kalna-to-nababhat", "Kalna → Nababhat", "কালনা → নবাহাট"),
+            ("../bus-time-table/kalna-to-karunamoyee", "Kalna → Karunamoyee", "কালনা → করুণাময়ী"),
+            ("../bus-time-table/buses-from-katwa", "All Buses from Katwa", "কাটোয়া থেকে সব বাস"),
+            ("../bus-time-table/katwa-to-bardhaman", "Katwa → Bardhaman", "কাটোয়া → বর্ধমান"),
+        ],
+        "sections": [
+            (
+                "Kalna STKK Road Corridor: Burdwan, Digha & Karunamoyee",
+                "কালনা STKK রোড রুট: বর্ধমান, দীঘা ও করুণাময়ী",
+                "<strong>Kalna Bus Stand</strong> sits along the Bandel–Katwa railway belt and State Highway 6 (STKK Road). Private expresses run nearly every 20 to 30 minutes west toward <strong>Bardhaman (Nababhat Bus Stand) via Satgachia and Hatgobindopur</strong>, while morning WBTC/SBSTC coaches head south via Tribeni, Bandel bypass, and Dunlop directly to <strong>Karunamoyee, Esplanade, and Digha</strong>.",
+                "<strong>কালনা বাস স্ট্যান্ড</strong> থেকে সাতগেছিয়া ও হাটগোবিন্দপুর হয়ে প্রতি ২০–৩০ মিনিট অন্তর বর্ধমান নবাহাটের বাস ছাড়ে। এ ছাড়া সকালে ত্রিবেণী ও ডানলপ হয়ে কলকাতা করুণাময়ী, এসপ্ল্যানেড এবং দীঘার সরকারি বাস পাওয়া যায়।",
+            ),
+            (
+                "Katwa Central Stand: Murshidabad, Durgapur & Bolpur Links",
+                "কাটোয়া স্ট্যান্ড: বহরমপুর, দুর্গাপুর ও বোলপুর সংযোগ",
+                "Further north beside the Ajay–Bhagirathi confluence, <strong>Katwa Bus Stand</strong> channels dense district traffic linking Bardhaman Nababhat (via Kaichar and Bhatar), Durgapur City Centre/Benachity (via Guskara and Panagarh), Bolpur (via Kirnahar), and Berhampore Mohona (via Salar and Kandi).",
+                "<strong>কাটোয়া বাস স্ট্যান্ড</strong> থেকে ভাতার হয়ে বর্ধমান নবাহাট, গুসকরা ও পানাগড় হয়ে দুর্গাপুর/বেনাচিটি, কীর্ণাহার হয়ে বোলপুর এবং সালার–কান্দি হয়ে বহরমপুরের প্রচুর বাস চলে।",
+            ),
+            (
+                "Ganga Ferry Shortcuts to Shantipur, Nabadwip & Bethuadahari",
+                "শান্তিপুর ও বেথুয়াডহরীর জন্য গঙ্গা ফেরি শর্টকাট",
+                "To cross straight into Nadia without looping south via Bandel or north via Gauranga Bridge, take a short motorized launch/barge from <strong>Kalna Ferry Ghat</strong> (toward Nrisinhapur / Shantipur for NH-12 buses) or <strong>Katwa / Ballavpara Ghat</strong> (toward Plassey / Bethuadahari).",
+                "লম্বা রাস্তা না ঘুরে নদিয়া যেতে চাইলে <strong>কালনা ফেরি ঘাট</strong> থেকে নৃসিংহপুর/শান্তিপুর অথবা <strong>কাটোয়া ঘাট</strong> থেকে বল্লভপাড়া/বেথুয়াডহরী রুটে লঞ্চ পারাপার সবচেয়ে দ্রুত।",
+            ),
+            (
+                "Railway Line Closures & Harvest Season Traffic",
+                "রেল ক্রসিং ও চাষের মরসুমে যানজট সতর্কতা",
+                "On the Kalna–Nababhat and Katwa–Burdwan roads, multiple Bandel–Katwa railway level crossings plus potato/paddy tractor movement can add 20 minutes during peak mornings (8:30 AM to 10:30 AM). Keep extra margin when catching a connecting train at Bardhaman Junction.",
+                "সকাল সাড়ে ৮টা থেকে সাড়ে ১০টার মধ্যে রেলগেট ও কৃষিপণ্যের গাড়ির কারণে কালনা বা কাটোয়া থেকে বর্ধমান যেতে কিছুটা বাড়তি সময় লাগতে পারে।",
+            ),
+        ],
+        "faqs": [
+            ("How often do buses run from Kalna to Bardhaman Nababhat?", "Frequent private line buses depart every 15 to 30 minutes from early morning (around 5:30 AM) until late afternoon/evening via Satgachia.", "কালনা থেকে বর্ধমান নবাহাটের বাস কতক্ষণ পরপর মেলে?", "ভোর সাড়ে ৫টা থেকে সন্ধ্যা পর্যন্ত সাতগেছিয়া হয়ে প্রতি ১৫–৩০ মিনিটে বাস ছাড়ে।"),
+            ("Are there direct buses from Katwa to Durgapur?", "Yes, morning and daytime express coaches link Katwa with Durgapur Benachity and City Centre via Guskara and Panagarh.", "কাটোয়া থেকে কি দুর্গাপুরের সরাসরি বাস পাওয়া যায়?", "হ্যাঁ, গুসকরা ও পানাগড় হয়ে কাটোয়া থেকে দুর্গাপুর বেনাচিটি ও সিটি সেন্টারের নিয়মিত বাস চলে।"),
+            ("Does Kalna have direct buses to Digha or Esplanade?", "Yes, SBSTC and WBTC scheduled coaches connect Kalna with both Kolkata (Esplanade/Karunamoyee) and Digha.", "কালনা থেকে কি দীঘা বা এসপ্ল্যানেডের সরাসরি বাস আছে?", "হ্যাঁ, সরকারি ও প্রাইভেট রুটের মাধ্যমে কলকাতা ও দীঘার বাস চলাচল করে।"),
+        ],
+    },
+    {
+        "slug": "raiganj-balurghat-dinajpur-nbstc-bus-guide",
+        "icon": "🚌",
+        "tag_en": "Dinajpur & NBSTC",
+        "tag_bn": "রায়গঞ্জ ও বালুরঘাট",
+        "title_en": "Raiganj & Balurghat (Uttar & Dakshin Dinajpur) NBSTC Bus Guide",
+        "title_bn": "রায়গঞ্জ ও বালুরঘাট (উত্তর ও দক্ষিণ দিনাজপুর) NBSTC বাস গাইড",
+        "seo_title": "Raiganj & Balurghat Bus Stand Guide — Dinajpur | BusJatri",
+        "desc": "Dinajpur NBSTC & private bus stand guide for Raiganj Siliguri More, Balurghat Terminus, Islampur, Buniadpur & Kaliyaganj: Malda, Siliguri & Kolkata Rockets.",
+        "summary_en": "Navigating the twin Dinajpur transit districts: Raiganj NH-12 bypass pickups vs Balurghat central NBSTC depot, Hili/Islampur border links & Kolkata night Volvos.",
+        "summary_bn": "উত্তর ও দক্ষিণ দিনাজপুরের রায়গঞ্জ (শিলিগুড়ি মোড়), বালুরঘাট টার্মিনাস, বুনিয়াদপুর, ইসলামপুর ও হিলি থেকে মালদা, শিলিগুড়ি ও কলকাতার বাস গাইড।",
+        "routes": [
+            ("../bus-time-table/buses-from-raiganj", "All Buses from Raiganj", "রায়গঞ্জ থেকে সব বাস"),
+            ("../bus-time-table/buses-from-balurghat", "All Buses from Balurghat", "বালুরঘাট থেকে সব বাস"),
+            ("../bus-time-table/raiganj-to-siliguri", "Raiganj → Siliguri", "রায়গঞ্জ → শিলিগুড়ি"),
+            ("../bus-time-table/balurghat-to-malda", "Balurghat → Malda", "বালুরঘাট → মালদা"),
+            ("../bus-time-table/malda-to-raiganj", "Malda → Raiganj", "মালদা → রায়গঞ্জ"),
+        ],
+        "sections": [
+            (
+                "Raiganj NBSTC Depot vs Siliguri More (NH-12 Highway)",
+                "রায়গঞ্জ NBSTC ডিপো বনাম শিলিগুড়ি মোড় (NH-12)",
+                "In Uttar Dinajpur's headquarters, <strong>Raiganj NBSTC Depot / Central Bus Stand</strong> dispatches regular state buses to Balurghat, Malda, Kaliyaganj, Itahar, Islampur, and Kolkata. However, fast passing coaches traveling between Siliguri/Cooch Behar and Kolkata/Berhampore stop primarily around <strong>Siliguri More</strong> along the NH-12 / NH-27 junction without pulling inside town lanes.",
+                "<strong>রায়গঞ্জ NBSTC ডিপো ও বাস স্ট্যান্ড</strong> থেকে বালুরঘাট, মালদা, কালিয়াগঞ্জ ও ইসলামপুরের বাস ছাড়ে। তবে শিলিগুড়ি–কলকাতা হাইওয়ের বহু দ্রুতগামী পাসিং বাস <strong>শিলিগুড়ি মোড়ে</strong> দাঁড়ায়।",
+            ),
+            (
+                "Balurghat Terminus: Gangarampur, Buniadpur & Hili Border",
+                "বালুরঘাট টার্মিনাস: গঙ্গারামপুর, বুনিয়াদপুর ও হিলি",
+                "Sitting at the eastern tip of Dakshin Dinajpur, <strong>Balurghat Central Bus Terminus</strong> operates dense corridor traffic through Patiram, Gangarampur, and <strong>Buniadpur</strong> toward Malda (via Gajole) and Raiganj (via Kushmandi/Itahar), plus frequent half-hour local shuttles east to <strong>Hili check-post</strong> and morning NBSTC Rockets to Esplanade.",
+                "দক্ষিণ দিনাজপুরের <strong>বালুরঘাট টার্মিনাস</strong> থেকে গঙ্গারামপুর ও বুনিয়াদপুর হয়ে গাজোল দিয়ে মালদা এবং কালিয়াগঞ্জ/ইটাহার হয়ে রায়গঞ্জের নিয়মিত বাস চলে। পূর্ব দিকে হিলি সীমান্তের বাসও সারাদিন মেলে।",
+            ),
+            (
+                "Islampur & Dalkhola Transit Connections",
+                "ইসলামপুর ও ডালখোলা উত্তরবঙ্গ সংযোগ",
+                "At the narrow northern corridor above Raiganj, <strong>Dalkhola</strong> connects NH-12 (from Malda) onto NH-27 (from Purnia/Bihar) straight up through <strong>Islampur, Panjipara, and Chopra</strong> to Bagdogra and Siliguri TNCBT. Frequent private expresses cover Raiganj to Siliguri in about 4 to 4.5 hours.",
+                "রায়গঞ্জ ছাড়িয়ে <strong>ডালখোলা ও ইসলামপুর</strong> হয়ে বাসগুলো বাগডোগরা ও শিলিগুড়ি TNCBT পৌঁছায় (রায়গঞ্জ থেকে শিলিগুড়ি সাধারণত ৪ থেকে ৪.৫ ঘণ্টা)।",
+            ),
+            (
+                "Dalkhola Crossing Delays & Overnight Rocket Bookings",
+                "ডালখোলা ট্রাফিক ও রাতের কলকাতা রকেট বুকিং",
+                "Reserve NBSTC Rocket / AC sleeper tickets from Balurghat and Raiganj in advance for evening slots (6:30 PM to 9:30 PM), because daytime train seats on the Balurghat–Malda/Howrah line fill up days ahead. Watch for truck queues at Kishanganj/Dalkhola bypass junctions during foggy winter nights.",
+                "রাতের কলকাতাগামী NBSTC রকেট বা এসি স্লিপার বাসের সিট আগে বুক করে রাখা ভালো। শীতের কুয়াশায় ডালখোলা ও কিষাণগঞ্জ হাইওয়েতে সামান্য বাড়তি সময় ধরুন।",
+            ),
+        ],
+        "faqs": [
+            ("How long does Raiganj to Siliguri take by bus?", "Typically 4 to 4.5 hours via Dalkhola, Islampur, and Bagdogra along NH-27.", "রায়গঞ্জ থেকে বাসে শিলিগুড়ি যেতে কতক্ষণ লাগে?", "ডালখোলা ও ইসলামপুর হয়ে সাধারণত ৪ থেকে ৪.৫ ঘণ্টা সময় লাগে।"),
+            ("Are there direct overnight buses from Balurghat to Kolkata Esplanade?", "Yes, NBSTC Rocket services and private overnight AC/Non-AC sleepers depart Balurghat every evening via Buniadpur, Malda, and Berhampore.", "বালুরঘাট থেকে কলকাতার সরাসরি রাতের বাস আছে?", "হ্যাঁ, প্রতিদিন সন্ধ্যা ও রাতে বুনিয়াদপুর ও মালদা হয়ে NBSTC রকেট এবং প্রাইভেট স্লিপার বাস ছাড়ে।"),
+            ("Can I travel directly from Balurghat to Siliguri without changing at Malda?", "Yes, direct morning and daytime buses run via Buniadpur, Raiganj (or Kushmandi), and Islampur straight to Siliguri.", "বালুরঘাট থেকে মালদা না গিয়ে সরাসরি শিলিগুড়ির বাস পাওয়া যায়?", "হ্যাঁ, বুনিয়াদপুর ও রায়গঞ্জ হয়ে সরাসরি শিলিগুড়ির বাস চলে।"),
+        ],
+    },
+    {
+        "slug": "habra-bangaon-basirhat-taki-bus-guide",
+        "icon": "🧭",
+        "tag_en": "Habra, Bangaon & Taki",
+        "tag_bn": "হাবড়া, বনগাঁ ও টাকি",
+        "title_en": "Habra, Bangaon, Basirhat & Taki Road Border Bus Stand Guide",
+        "title_bn": "হাবড়া, বনগাঁ, বসিরহাট ও টাকি রোড সীমান্ত বাস গাইড",
+        "seo_title": "Habra, Bangaon & Basirhat Taki Bus Guide | BusJatri",
+        "desc": "North 24 Parganas border corridor bus guide for Habra, Bangaon (Petrapole), Basirhat, Hasnabad & Taki: Kolkata, Barasat, Digha & Bakkhali direct buses.",
+        "summary_en": "Navigating the Jessore Road (Habra–Bangaon) and Taki Road (Basirhat–Hasnabad) networks: direct WBTC coastal expresses plus Bangladesh border connectors.",
+        "summary_bn": "উত্তর ২৪ পরগনার যশোর রোড (হাবড়া–বনগাঁ–পেট্রাপোল) এবং টাকি রোড (বসিরহাট–টাকি–হাসনাবাদ) রুটে কলকাতা, বারাসাত ও দীঘার সরাসরি বাস গাইড।",
+        "routes": [
+            ("../bus-time-table/buses-from-habra", "All Buses from Habra", "হাবড়া থেকে সব বাস"),
+            ("../bus-time-table/buses-from-bangaon", "All Buses from Bangaon", "বনগাঁ থেকে সব বাস"),
+            ("../bus-time-table/buses-from-basirhat", "All Buses from Basirhat", "বসিরহাট থেকে সব বাস"),
+            ("../bus-time-table/habra-to-digha", "Habra → Digha", "হাবড়া → দীঘা"),
+            ("../bus-time-table/buses-from-barasat", "All Buses from Barasat", "বারাসাত → সব বাস"),
+        ],
+        "sections": [
+            (
+                "Habra Terminus: Bypassing Kolkata for Digha & Durgapur",
+                "হাবড়া স্ট্যান্ড: কলকাতা না ঢুকেই দীঘা ও দুর্গাপুর",
+                "<strong>Habra Bus Stand</strong> on Jessore Road connects Sealdah–Bangaon rail commuters directly with long-distance WBTC and private coaches. Morning AC/Non-AC expresses roll straight from Habra via Barasat, Belghoria Expressway, and Kona Expressway to <strong>Digha, Durgapur, Karunamoyee, and Bakkhali</strong> — saving riders the extra trip into Esplanade.",
+                "<strong>হাবড়া বাস স্ট্যান্ড</strong> থেকে শিয়ালদহ–বনগাঁ লাইনের যাত্রীরা কলকাতা না গিয়েই সরাসরি বারাসাত ও বেলঘরিয়া এক্সপ্রেসওয়ে হয়ে <strong>দীঘা, দুর্গাপুর, করুণাময়ী ও বকখালির</strong> বাস ধরতে পারেন।",
+            ),
+            (
+                "Bangaon Motiganj Stand & Petrapole International Border",
+                "বনগাঁ মতিগঞ্জ স্ট্যান্ড ও পেট্রাপোল সীমান্ত",
+                "Along NH-112, <strong>Bangaon Stand / Motiganj</strong> handles busy private routes connecting Chakdaha, Krishnanagar (via Bagdah and Duttafulia), Gobardanga, Barasat, and Howrah. Cross-border Bangladesh travelers heading to <strong>Petrapole ICP (Benapole gate)</strong> take continuous 15-minute local buses or autos from Bangaon Station/Motiganj (~6 km east).",
+                "<strong>বনগাঁ (মতিগঞ্জ)</strong> থেকে চাকদহ, বাগদা হয়ে কৃষ্ণনগর, হাবড়া এবং বারাসাত–হাওড়ার প্রচুর বাস চলে। <strong>পেট্রাপোল সীমান্তে (বেনাপোল গেট)</strong> যাওয়ার জন্য বনগাঁ থেকে সারাদিন অটো ও লোকাল বাস পাওয়া যায়।",
+            ),
+            (
+                "Basirhat, Taki & Hasnabad on State Highway 2 (Taki Road)",
+                "বসিরহাট, টাকি ও হাসনাবাদ (টাকি রোড)",
+                "Branching east from Barasat Champadali along Taki Road, <strong>Basirhat Chowmatha</strong> and <strong>Hasnabad</strong> serve commuters reaching <strong>Ichamati riverfront (Taki)</strong>, Hingalganj/Lebukhali ferry ghats, and Kolkata Esplanade/Science City via Barasat or Malancha–Bantala–IT Park.",
+                "বারাসাত চম্পাদালি থেকে টাকি রোড ধরে <strong>বসিরহাট, টাকি (ইছামতী তীর)</strong> ও <strong>হাসনাবাদ</strong> রুটের বাস চলে। মিনাখাঁ–মালঞ্চ–বানতলা হয়ে দ্রুত কলকাতা সাইন্স সিটি ও এসপ্ল্যানেডের বাসও পাওয়া যায়।",
+            ),
+            (
+                "Jessore Road Rail Gate Congestion Windows",
+                "যশোর রোডের রেলগেট ট্রাফিক ও সময় বাঁচানোর টিপস",
+                "Between Madhyamgram, Barasat, Habra, and Ashoknagar, busy suburban rail gates and narrow highway bottlenecks peak between 8:30 AM and 11:00 AM. When catching long-distance trains at Howrah or Sealdah, use the EMU local train to Dum Dum or Barasat rather than relying solely on road speed.",
+                "মধ্যমগ্রাম, বারাসাত ও অশোকনগরের রেলগেটগুলোতে অফিস টাইমে (সকাল সাড়ে ৮টা–১১টা) যথেষ্ট জ্যাম হয়; হাওড়া বা শিয়ালদহে জরুরি ট্রেন থাকলে লোকাল ট্রেন বেছে নেওয়াই ভালো।",
+            ),
+        ],
+        "faqs": [
+            ("Are there direct buses from Habra to Digha and Bakkhali?", "Yes, daily morning WBTC/private coaches depart Habra via Barasat and Belghoria Expy to Digha and South 24 Parganas coastal stops.", "হাবড়া থেকে কি দীঘা ও বকখালির সরাসরি বাস আছে?", "হ্যাঁ, প্রতিদিন সকালে বারাসাত ও বেলঘরিয়া এক্সপ্রেসওয়ে হয়ে দীঘা ও বকখালির বাস ছাড়ে।"),
+            ("How do I get from Barasat or Esplanade to Basirhat and Taki by bus?", "Catch direct Taki Road buses (via Deganga and Berachampa) at Barasat Champadali More, or Basirhat/Hasnabad coaches from Esplanade/Science City.", "এসপ্ল্যানেড বা বারাসাত থেকে বসিরহাট ও টাকি কীভাবে যাব?", "বারাসাত চম্পাদালি থেকে বেড়াচাঁপা হয়ে সরাসরি টাকি রোডের বাস মেলে, অথবা এসপ্ল্যানেড/সাইন্স সিটি থেকে মালঞ্চ হয়ে বাস ধরা যায়।"),
+            ("How far is Petrapole border from Bangaon Bus Stand?", "Around 6 km east of Bangaon town (15 to 20 minutes by auto or local shuttle).", "বনগাঁ থেকে পেট্রাপোল সীমান্ত কত দূরে?", "প্রায় ৬ কিমি পূর্ব দিকে; অটো বা লোকাল বাসে ১৫–২০ মিনিট লাগে।"),
+        ],
+    },
+    {
+        "slug": "garia-baruipur-em-bypass-bus-guide",
+        "icon": "🚇",
+        "tag_en": "Garia & EM Bypass",
+        "tag_bn": "গড়িয়া ও বাইপাস",
+        "title_en": "Garia, Baruipur & EM Bypass Highway Boarding Bus Guide",
+        "title_bn": "গড়িয়া, বারুইপুর ও ইএম বাইপাস হাইওয়ে বাস বোর্ডিং গাইড",
+        "seo_title": "Garia, Baruipur & EM Bypass Bus Stand Guide | BusJatri",
+        "desc": "South Kolkata commuter bus guide for Garia 6-No Stand, Kavi Subhash/Kavi Nazrul Metro, Ruby/Science City Bypass & Baruipur: Digha, Canning & Barasat buses.",
+        "summary_en": "How South Kolkata commuters board Digha, Barasat, Airport, Howrah, and Canning/Sundarban buses from Garia 6-No Stand, Baruipur Terminus, and EM Bypass crossings.",
+        "summary_bn": "দক্ষিণ কলকাতার গড়িয়া ৬ নং স্ট্যান্ড, কবি সুভাষ মেট্রো, রুবি–সাইন্স সিটি বাইপাস ও বারুইপুর টার্মিনাস থেকে দীঘা, এয়ারপোর্ট, বারাসাত ও ক্যানিংয়ের বাস গাইড।",
+        "routes": [
+            ("../bus-time-table/buses-from-garia", "All Buses from Garia", "গড়িয়া থেকে সব বাস"),
+            ("../bus-time-table/garia-to-digha", "Garia → Digha", "গড়িয়া → দীঘা"),
+            ("../bus-time-table/garia-to-howrah", "Garia → Howrah", "গড়িয়া → হাওড়া"),
+            ("../bus-time-table/buses-from-baruipur", "All Buses from Baruipur", "বারুইপুর থেকে সব বাস"),
+            ("../bus-time-table/barasat-to-garia", "Barasat → Garia", "বারাসাত → গড়িয়া"),
+        ],
+        "sections": [
+            (
+                "Garia 6-No Stand, 5-No (Station) & Kavi Subhash Metro Fork",
+                "গড়িয়া ৬ নং স্ট্যান্ড, ৫ নং ও কবি সুভাষ মেট্রো মোড়",
+                "South Kolkata's Garia has three close boarding zones: <strong>Garia 6-No WBTC Terminus</strong> (along NSC Bose Road) starts WBTC AC/Non-AC Digha, Airport, Barasat, and Howrah services; <strong>Garia Station / Kavi Subhash (Blue + Orange Line Metro interchange)</strong> connects Sealdah–Sonarpur local train commuters onto EM Bypass shuttles toward Ruby, Science City, Sector V, and New Town; while <strong>Kamalgazi Bypass</strong> acts as the main express pickup toward Baruipur and Canning.",
+                "গড়িয়ায় তিনটি কাছাকাছি বোর্ডিং পয়েন্ট আছে: <strong>গড়িয়া ৬ নং ডিপো</strong> থেকে দীঘা, এয়ারপোর্ট, বারাসাত ও হাওড়ার সরকারি বাস ছাড়ে; <strong>গড়িয়া স্টেশন (কবি সুভাষ মেট্রো)</strong> থেকে বাইপাস–সেক্টর ফাইভ ও নিউটাউনের শাটল মেলে; আর <strong>কামালগাজি মোড়</strong> হলো বারুইপুর ও ক্যানিংয়ের হাইওয়ে পয়েন্ট।",
+            ),
+            (
+                "Science City, Ruby More & Chingrighata Bypass Corridors",
+                "সাইন্স সিটি, রুবি মোড় ও চিংড়িঘাটা বাইপাস সংযোগ",
+                "<strong>EM Bypass</strong> lets travelers jump north to Ultadanga/Airport or east onto Bantala/Basanti Highway without entering central Kolkata. Long-distance Digha and Midnapore AC buses starting from Barasat/Karunamoyee/Garia frequently cross Science City or Maa Flyover onto Vidyasagar Setu.",
+                "ইএম বাইপাস (রুবি, সাইন্স সিটি, চিংড়িঘাটা) ব্যবহার করে মধ্য কলকাতার ভিড় এড়িয়ে দ্রুত এয়ারপোর্ট, সল্টলেক, বাসন্তী হাইওয়ে এবং মা ফ্লাইওভার হয়ে বিদ্যাসাগর সেতু ধরা যায়।",
+            ),
+            (
+                "Baruipur New Terminus: Canning, Diamond Harbour & Joynagar",
+                "বারুইপুর নতুন টার্মিনাস: ক্যানিং, ডায়মন্ড হারবার ও জয়নগর",
+                "Further south, <strong>Baruipur New Bus Terminus (near Bypass / Station Link)</strong> connects rural South 24 Parganas via frequent buses to <strong>Canning (for Sundarbans), Diamond Harbour, Amtala, Joynagar–Majilpur, and Kultali</strong>, alongside direct WBTC AC-14/C-26 city shuttles to Karunamoyee and Howrah.",
+                "<strong>বারুইপুর নতুন বাস টার্মিনাস</strong> থেকে ক্যানিং (সুন্দরবন রুট), ডায়মন্ড হারবার, আমতলা ও জয়নগরের ঘন ঘন বাস ছাড়ে, পাশাপাশি করুণাময়ী ও হাওড়ার সরকারি এসি বাসও মেলে।",
+            ),
+            (
+                "Late-Evening Orange Line Metro & Bypass Waiting Tips",
+                "রাতের বাইপাস ও মেট্রো ট্রান্সফার পরামর্শ",
+                "Since Orange Line trains between Kavi Subhash and Ruby/Hemanta Mukhopadhyay follow shorter weekday hours than Blue Line trains, evening commuters traveling after 8:00 PM rely heavily on EM Bypass WBTC AC buses and Barasat–Garia express routes running down the main carriageway.",
+                "কবি সুভাষ–রুবি অরেঞ্জ লাইন মেট্রো তুলনামূলক আগে বন্ধ হওয়ায় রাত ৮টার পর ইএম বাইপাসের এসি ও বারাসাত–গড়িয়া এক্সপ্রেস বাসগুলোই সবচেয়ে নির্ভরযোগ্য মাধ্যম।",
+            ),
+        ],
+        "faqs": [
+            ("Do direct Kolkata–Digha buses start from Garia?", "Yes, morning WBTC AC and Non-AC coaches originate at Garia and run via EM Bypass / Vidyasagar Setu to Digha.", "গড়িয়া থেকে কি দীঘার সরাসরি বাস ছাড়ে?", "হ্যাঁ, সকালের দিকে গড়িয়া থেকে বাইপাস ও বিদ্যাসাগর সেতু হয়ে দীঘার এসি এবং নন-এসি সরকারি বাস ছাড়ে।"),
+            ("How do I go from Garia Station Metro to Science City or Sector V?", "Take any Orange Line metro toward Ruby or hop EM Bypass WBTC shuttles directly outside Kavi Subhash / Kamalgazi Bypass.", "গড়িয়া স্টেশন (কবি সুভাষ) থেকে সাইন্স সিটি বা সেক্টর ফাইভ কীভাবে যাব?", "অরেঞ্জ লাইন মেট্রো অথবা বাইপাসের সরকারি এসি/নন-এসি বাস ধরেই সরাসরি যাওয়া যায়।"),
+            ("Where do Canning and Amtala buses leave from near Baruipur?", "Regular local buses depart Baruipur Stand and Kamalgazi crossing toward Amtala, Diamond Harbour, and Canning.", "বারুইপুর থেকে ক্যানিং ও আমতলার বাস কোথায় পাওয়া যায়?", "বারুইপুর বাস টার্মিনাস এবং কামালগাজি মোড় থেকে ক্যানিং ও আমতলার ঘন ঘন বাস ছাড়ে।"),
+        ],
+    },
+    {
+        "slug": "jalpaiguri-mainaguri-lataguri-dooars-bus-guide",
+        "icon": "🐘",
+        "tag_en": "Jalpaiguri & Dooars",
+        "tag_bn": "জলপাইগুড়ি ও লাটাগুড়ি",
+        "title_en": "Jalpaiguri Town, Mainaguri & Lataguri (Gorumara) Dooars Bus Guide",
+        "title_bn": "জলপাইগুড়ি টাউন, ময়নাগুড়ি ও লাটাগুড়ি (গোরুমারা) ডুয়ার্স বাস গাইড",
+        "seo_title": "Jalpaiguri, Mainaguri & Lataguri Dooars Bus Guide | BusJatri",
+        "desc": "Dooars bus guide for Jalpaiguri Town Stand, Mainaguri, Dhupguri, Malbazar & Lataguri (Gorumara National Park): Siliguri, Cooch Behar & Haldibari links.",
+        "summary_en": "Getting around Dooars towns between Siliguri and Cooch Behar: Jalpaiguri Santipara Stand vs Bypass, Mainaguri–Lataguri Gorumara access & Kolkata night buses.",
+        "summary_bn": "শিলিগুড়ি ও কোচবিহারের মাঝে জলপাইগুড়ি শান্তিপাড়া স্ট্যান্ড, ময়নাগুড়ি, ধূপগুড়ি, মালবাজার ও লাটাগুড়ি (গোরুমারা) ডুয়ার্স বাস গাইড।",
+        "routes": [
+            ("../bus-time-table/buses-from-jalpaiguri", "All Buses from Jalpaiguri", "জলপাইগুড়ি থেকে সব বাস"),
+            ("../bus-time-table/jalpaiguri-to-siliguri", "Jalpaiguri → Siliguri", "জলপাইগুড়ি → শিলিগুড়ি"),
+            ("../bus-time-table/siliguri-to-jalpaiguri", "Siliguri → Jalpaiguri", "শিলিগুড়ি → জলপাইগুড়ি"),
+            ("../bus-time-table/mainaguri-to-siliguri", "Mainaguri → Siliguri", "ময়নাগুড়ি → শিলিগুড়ি"),
+            ("../bus-time-table/cooch-behar-to-jalpaiguri", "Cooch Behar → Jalpaiguri", "কোচবিহার → জলপাইগুড়ি"),
+        ],
+        "sections": [
+            (
+                "Jalpaiguri Town Terminus vs NH-27 Bypass Highway Pickups",
+                "জলপাইগুড়ি টাউন স্ট্যান্ড বনাম এনএইচ-২৭ বাইপাস",
+                "<strong>Jalpaiguri Central Bus Terminus (Santipara / Kadamtala side)</strong> originates frequent NBSTC and private coaches running northwest every 15 to 20 minutes to <strong>Siliguri (via Ambari/Fulbari or Gajoldoba canal road)</strong>, south to <strong>Haldibari (Bangladesh border)</strong>, and east across the Teesta bridge toward Mainaguri and Dhupguri. Notice that super-fast Alipurduar–Siliguri buses sometimes keep to the outer <strong>Jalpaiguri NH-27 Bypass (Goshalimore)</strong> instead of entering town.",
+                "<strong>জলপাইগুড়ি টাউন বাস স্ট্যান্ড (শান্তিপাড়া/কদমতলা)</strong> থেকে আমবাড়ি–ফুলবাড়ি হয়ে প্রতি ১৫–২০ মিনিটে শিলিগুড়ি, দক্ষিণে হলদিবাড়ি এবং তিস্তা সেতু পেরিয়ে ময়নাগুড়ি ও ধূপগুড়ির বাস ছাড়ে। তবে কিছু হাইওয়ে এক্সপ্রেস ভেতরে না ঢুকে <strong>গোশালা মোড় বাইপাস</strong> দিয়ে চলে যায়।",
+            ),
+            (
+                "Lataguri (Gorumara) & Murti Resort Connections via Mainaguri",
+                "ময়নাগুড়ি ও মালবাজার হয়ে লাটাগুড়ি (গোরুমারা) যাতায়াত",
+                "Traveling to <strong>Gorumara National Park (Lataguri)</strong> or <strong>Murti</strong>? Board either a Siliguri–Malbazar–Chalsa–Alipurduar bus straight down NH-17 past Lataguri forest gate, or take any NBSTC/private bus to <strong>Mainaguri</strong> (or Kranti/Domohani) and ride 25 minutes north into Lataguri.",
+                "<strong>গোরুমারা (লাটাগুড়ি)</strong> বা মূর্তি যেতে হলে শিলিগুড়ি–মালবাজার–চালসা রুটের বাসে সরাসরি লাটাগুড়ি নামা যায়, অথবা <strong>ময়নাগুড়ি</strong> নেমে ২৫ মিনিটের উত্তরে লাটাগুড়ি পৌঁছানো যায়।",
+            ),
+            (
+                "Dhupguri & Falakata: Central Dooars Interchanges",
+                "ধূপগুড়ি ও ফালাকাটা: মধ্য ডুয়ার্সের সংযোগস্থল",
+                "Further east along NH-27, <strong>Dhupguri</strong> and <strong>Falakata</strong> split traffic between plains expresses to Cooch Behar/Alipurduar and north-heading feeders up to Nathua, Gairkata, Banarhat, Birpara, and Jaldapara (Madarihat).",
+                "<strong>ধূপগুড়ি ও ফালাকাটা</strong> মধ্য ডুয়ার্সের বড় জংশন: এখান থেকে কোচবিহার/আলিপুরদুয়ার ছাড়াও বানারহাট, বীরপাড়া ও জলদাপাড়ার সংযোগ মেলে।",
+            ),
+            (
+                "Monsoon Elephant Crossings & Night Coach Tips",
+                "বর্ষার জঙ্গল রাস্তা ও রাতের কলকাতা বাস",
+                "Because parts of NH-17 pass straight through Chapramari and Gorumara wildlife corridors, heavy fog and elephant-crossing traffic halts slow night traffic down. Morning and daytime travel works best for scenic Dooars transfers, while Kolkata-bound NBSTC Rockets and sleepers leave Jalpaiguri around 5:00 PM to 8:00 PM.",
+                "গোরুমারা ও চাপড়ামারি বনাঞ্চলে অনেক সময় বন্যহাতি বা কুয়াশার কারণে গাড়ি থামতে হয়। রাতের কলকাতাগামী বাস সাধারণত বিকেল ৫টা থেকে রাত ৮টার মধ্যে ছাড়ে।",
+            ),
+        ],
+        "faqs": [
+            ("How long does Siliguri to Jalpaiguri take by bus?", "About 1 to 1.5 hours (~45 km via Fulbari Canal Road and Ambari).", "শিলিগুড়ি থেকে বাসে জলপাইগুড়ি যেতে কত সময় লাগে?", "ফুলবাড়ি ও আমবাড়ি হয়ে সাধারণত ১ থেকে ১.৫ ঘণ্টা সময় লাগে।"),
+            ("Which buses pass directly through Lataguri (Gorumara National Park)?", "Siliguri–Chalsa–Malbazar–Birpara and Siliguri–Alipurduar (via Sevoke/NH-17) buses halt directly at Lataguri.", "লাটাগুড়ি (গোরুমারা) যাওয়ার বাস কোনগুলো?", "সেবক ও মালবাজার হয়ে চালসা/আলিপুরদুয়ারগামী NH-17 রুটের সব বাসই লাটাগুড়ি হয়ে যায়।"),
+            ("Where do Haldibari buses start in Jalpaiguri?", "Regular daytime local buses toward Haldibari depart from Jalpaiguri Town Stand via Dewanganj.", "জলপাইগুড়ি থেকে হলদিবাড়ির বাস কোথা থেকে ছাড়ে?", "জলপাইগুড়ি টাউন স্ট্যান্ড থেকে দেওয়ানগঞ্জ হয়ে হলদিবাড়ির নিয়মিত বাস চলে।"),
+        ],
+    },
+    {
+        "slug": "interstate-bengal-jharkhand-odisha-sikkim-bus-guide",
+        "icon": "🗺️",
+        "tag_en": "Interstate Routes",
+        "tag_bn": "ভিনরাজ্য ও সীমান্ত রুট",
+        "title_en": "West Bengal Interstate Buses: Jharkhand, Odisha, Bihar, Sikkim & Bhutan",
+        "title_bn": "পশ্চিমবঙ্গ থেকে ভিনরাজ্য ও সীমান্ত বাস: ঝাড়খণ্ড, ওড়িশা, বিহার ও সিকিম গাইড",
+        "seo_title": "WB Interstate Bus Guide: Ranchi, Puri, Gangtok, Delhi | BusJatri",
+        "desc": "Interstate bus guide from West Bengal to Jharkhand (Tata, Ranchi, Dhanbad), Odisha (Puri, Bhubaneswar), Bihar, Sikkim (Gangtok), Assam & Phuentsholing.",
+        "summary_en": "Where to catch long-distance and cross-border coaches linking West Bengal hubs (Babughat, Asansol, Durgapur, Jhargram, Siliguri) with neighboring states.",
+        "summary_bn": "কলকাতা বাবুঘাট, আসানসোল, দুর্গাপুর, ঝাড়গ্রাম ও শিলিগুড়ি থেকে টাটানগর, রাঁচি, পুরী, ভুবনেশ্বর, গ্যাংটক, ইটানগর ও ফুন্টশোলিং যাওয়ার বাস গাইড।",
+        "routes": [
+            ("../bus-time-table/babughat-to-puri", "Babughat → Puri", "বাবুঘাট → পুরী"),
+            ("../bus-time-table/durgapur-to-dhanbad", "Durgapur → Dhanbad", "দুর্গাপুর → ধানবাদ"),
+            ("../bus-time-table/bankura-to-tatanagar", "Bankura → Tatanagar", "বাঁকুড়া → টাটানগর"),
+            ("../bus-time-table/siliguri-to-gangtok", "Siliguri → Gangtok", "শিলিগুড়ি → গ্যাংটক"),
+            ("../bus-time-table/phuentsholing-to-kolkata", "Phuentsholing → Kolkata", "ফুন্টশোলিং → কলকাতা"),
+        ],
+        "sections": [
+            (
+                "Jharkhand Links: Tatanagar, Dhanbad, Bokaro, Ranchi & Dumka",
+                "ঝাড়খণ্ড রুট: টাটানগর, ধানবাদ, বোকারো, রাঁচি ও দুমকা",
+                "Western Bengal's borders with Jharkhand stay busy from 4:30 AM onward. <strong>SBSTC, private day expresses, and Jharkhand coaches</strong> link Bankura, Purulia, and Durgapur directly to <strong>Tatanagar (Jamshedpur)</strong> via Chandil or Ghatshila; Asansol and Durgapur send frequent services west up NH-19 to <strong>Chirkunda, Dhanbad, and Bokaro</strong>; while Bolpur and Suri run regular buses northwest across Masanjore to <strong>Dumka and Deoghar</strong>.",
+                "পশ্চিম বাংলার বাঁকুড়া, পুরুলিয়া ও দুর্গাপুর থেকে চান্ডিল ও ঘাটশিলা হয়ে <strong>টাটানগরের</strong> নিয়মিত সরকারি ও বেসরকারি বাস চলে। আসানসোল–দুর্গাপুর থেকে NH-19 ধরে <strong>চিরকুন্ডা, ধানবাদ ও বোকারো</strong> এবং বোলপুর–সিউড়ি থেকে মসানজোড় হয়ে <strong>দুমকা ও দেওঘরের</strong> বাস পাওয়া যায়।",
+            ),
+            (
+                "Odisha Night Coaches: Puri, Bhubaneswar, Cuttack & Baripada",
+                "ওড়িশা রুট: পুরী, ভুবনেশ্বর, কটক ও বারিপদা",
+                "Overnight luxury AC sleepers and semi-sleepers to <strong>Puri, Bhubaneswar, and Cuttack</strong> depart <strong>Kolkata Babughat (Strand Road)</strong> mostly between 7:30 PM and 10:30 PM, picking up along Vidyasagar Setu, Santragachi, Kharagpur NH-16 bypass, and Jaleswar (with select coaches originating as far inland as Mayapur). Regional daytime coaches also link <strong>Jhargram and Bankura directly with Baripada</strong> via Gopiballavpur.",
+                "<strong>পুরী, ভুবনেশ্বর ও কটক</strong> রুটের রাতের এসি স্লিপার ও কোচ মূলত রাত ৭:৩০ থেকে ১০:৩০-এর মধ্যে <strong>কলকাতা বাবুঘাট</strong> থেকে ছেড়ে সাঁতরাগাছি ও খড়্গপুর বাইপাস হয়ে যায়। দিনের বেলায় ঝাড়গ্রাম ও বাঁকুড়া থেকে <strong>বারিপদার</strong> বাসও চলে।",
+            ),
+            (
+                "North Bengal Gateway: Gangtok (Sikkim), Phuentsholing & Northeast",
+                "উত্তরবঙ্গ সীমান্ত: গ্যাংটক (সিকিম), ফুন্টশোলিং (ভুটান) ও আসাম",
+                "<strong>Siliguri TNCBT and Junction stands</strong> anchor Himalayan and North-East interstate buses: <strong>NBSTC and SNT (Sikkim)</strong> run morning coaches climbing NH-10 to <strong>Rangpo, Singtam, and Gangtok</strong>; evening sleepers head east across the Dooars through Bongaigaon toward <strong>Guwahati, Borapani, and Itanagar (APSTS)</strong>; while border coaches connect <strong>Jaigaon / Phuentsholing (Bhutan Gate)</strong> and Panitanki (Nepal gate) straight to Siliguri and Kolkata.",
+                "<strong>শিলিগুড়ি (TNCBT ও জংশন)</strong> থেকে NBSTC ও SNT বাস NH-10 ধরে রংপো–সিংতাম হয়ে <strong>গ্যাংটক</strong> যায়। এ ছাড়া সন্ধ্যা ও রাতে আসামের <strong>গুয়াহাটি, বড়পানি ও ইটানগর (APSTS)</strong> এবং ভুটান সীমান্ত <strong>জয়গাঁ/ফুন্টশোলিং ও পানিট্যাঙ্কি</strong> রুটের সরাসরি বাস মেলে।",
+            ),
+            (
+                "State Check-Posts, Permits & ID Rules on Cross-Border Coaches",
+                "ভিনরাজ্য ও সীমান্ত বাসে পরিচয়পত্র ও চেকপোস্ট নিয়ম",
+                "Carrying a physical government photo ID (Aadhaar / Voter ID / Passport) is helpful at state toll plazas and mandatory near Indo-Nepal (Panitanki) or Indo-Bhutan (Jaigaon/Phuentsholing) checkpoints. On 15-hour+ interstate runs (such as Kolkata–Delhi, Siliguri–Itanagar, or Siliguri–Bokaro), re-confirm pickup bay numbers 30 minutes prior as long-haul coaches load luggage early.",
+                "আন্তঃরাজ্য এবং বিশেষত পানিট্যাঙ্কি বা জয়গাঁ–ফুন্টশোলিং সীমান্ত রুটে ভ্রমণের সময় বৈধ সচিত্র সরকারি পরিচয়পত্র (আধার/ভোটার কার্ড) সঙ্গে রাখা বাধ্যতামূলক। দূরপাল্লার নাইট বাসে অন্তত ৩০ মিনিট আগে স্ট্যান্ডে পৌঁছান।",
+            ),
+        ],
+        "faqs": [
+            ("Where do Kolkata to Puri night buses leave from?", "Most overnight Odisha AC sleepers and Dolphin/Shyamoli/OD-registered coaches depart from Babughat (Strand Road), stopping at Santragachi and Kharagpur bypass.", "কলকাতা থেকে পুরী যাওয়ার রাতের বাস কোথা থেকে ছাড়ে?", "বেশিরভাগ এসি স্লিপার ও ওড়িশা রুটের নাইট বাস বাবুঘাট (স্ট্র্যান্ড রোড) থেকে ছেড়ে সাঁতরাগাছি ও খড়্গপুর বাইপাসে যাত্রী তোলে।"),
+            ("Can I get a bus from Bankura or Durgapur to Tatanagar?", "Yes, early-morning private and SBSTC coaches connect Bankura (via Purulia/Manbazar) and Durgapur directly to Tatanagar.", "বাঁকুড়া বা দুর্গাপুর থেকে কি টাটানগরের সরাসরি বাস আছে?", "হ্যাঁ, সকাল থেকেই বাঁকুড়া এবং দুর্গাপুর থেকে টাটানগরের নিয়মিত বাস পাওয়া যায়।"),
+            ("Are there direct buses from Kolkata to Bhutan Gate (Phuentsholing/Jaigaon)?", "Yes, afternoon/evening coaches run overnight along NH-12 and Dooars linking Kolkata directly with Jaigaon / Phuentsholing.", "কলকাতা থেকে কি জয়গাঁ বা ফুন্টশোলিং (ভুটান গেট)-এর সরাসরি বাস আছে?", "হ্যাঁ, বিকেলে ও সন্ধ্যায় NH-12 ও ডুয়ার্স হয়ে জয়গাঁ/ফুন্টশোলিংয়ের সরাসরি রাতের বাস চলে।"),
+        ],
+    },
 ]
 
 
@@ -1293,6 +1693,14 @@ REGION_MAP = {
     "siliguri-tenzing-norgay-north-bengal-guide": "north",
     "malda-rathbari-gourkanya-bus-guide": "north",
     "cooch-behar-alipurduar-dooars-bus-guide": "north",
+    "purulia-adra-joychandi-bus-stand-guide": "west",
+    "jhargram-belpahari-chilkigarh-bus-guide": "south",
+    "kalna-katwa-purba-bardhaman-bus-guide": "central",
+    "raiganj-balurghat-dinajpur-nbstc-bus-guide": "north",
+    "habra-bangaon-basirhat-taki-bus-guide": "kolkata",
+    "garia-baruipur-em-bypass-bus-guide": "kolkata",
+    "jalpaiguri-mainaguri-lataguri-dooars-bus-guide": "north",
+    "interstate-bengal-jharkhand-odisha-sikkim-bus-guide": "gtroad",
 }
 
 GUIDE_PLACE_IMG = {
@@ -1320,6 +1728,14 @@ GUIDE_PLACE_IMG = {
     "sbstc-nbstc-wbtc-fare-concession-booking-rules-guide": ("ops/sbstc.webp", "SBSTC, NBSTC and WBTC fare structure and counter rules", "SBSTC, NBSTC এবং WBTC ভাড়া ও বুকিং নিয়ম"),
     "tarapith-bakreshwar-mayapur-temple-bus-guide": ("places/tarapith.webp", "Tarapith, Mayapur and Birbhum pilgrimage bus routes", "তারাপীঠ, মায়াপুর, বক্রেশ্বর ও পাথরচাপুড়ি বাস রুট"),
     "gangasagar-bakkhali-sundarban-namkhana-bus-guide": ("places/mandarmani.webp", "South 24 Parganas coastal highway to Namkhana, Bakkhali and Kakdwip", "দক্ষিণ ২৪ পরগনা উপকূল রুট: কাকদ্বীপ, নামখানা ও বকখালি"),
+    "purulia-adra-joychandi-bus-stand-guide": ("places/purulia.webp", "Purulia Central Bus Stand, Adra & Ajodhya Hills foothills", "পুরুলিয়া সেন্ট্রাল বাস স্ট্যান্ড, আদ্রা ও অযোধ্যা পাহাড়"),
+    "jhargram-belpahari-chilkigarh-bus-guide": ("places/jhargram.webp", "Jhargram, Belpahari and Sal forest bus corridor", "ঝাড়গ্রাম, বেলপাহাড়ি ও জঙ্গলমহল বাস করিডোর"),
+    "kalna-katwa-purba-bardhaman-bus-guide": ("places/mayapur.webp", "Kalna, Katwa and Bhagirathi river belt transit connections", "কালনা ও কাটোয়া বাস এবং নদী পারাপার সংযোগ"),
+    "raiganj-balurghat-dinajpur-nbstc-bus-guide": ("places/malda.webp", "Raiganj NH-12, Balurghat and Dinajpur NBSTC depot hubs", "রায়গঞ্জ, বালুরঘাট ও দিনাজপুর NBSTC বাস হাব"),
+    "habra-bangaon-basirhat-taki-bus-guide": ("places/barasat.webp", "Habra, Bangaon and Basirhat border highway bus corridor", "হাবড়া, বনগাঁ ও বসিরহাট সীমান্ত বাস রুট"),
+    "garia-baruipur-em-bypass-bus-guide": ("places/kolkata.webp", "Garia 6-No Stand, EM Bypass and Baruipur South Kolkata hubs", "গড়িয়া ৬ নং, ইএম বাইপাস ও বারুইপুর বাস হাব"),
+    "jalpaiguri-mainaguri-lataguri-dooars-bus-guide": ("places/cooch-behar.webp", "Jalpaiguri, Mainaguri and Lataguri Gorumara Dooars road links", "জলপাইগুড়ি, ময়নাগুড়ি ও লাটাগুড়ি ডুয়ার্স বাস রুট"),
+    "interstate-bengal-jharkhand-odisha-sikkim-bus-guide": ("ops/sbstc.webp", "Interstate and cross-border buses linking West Bengal with neighboring states", "ভিনরাজ্য (ঝাড়খণ্ড, ওড়িশা, বিহার, সিকিম) ও সীমান্ত বাস রুট"),
 }
 
 
@@ -1427,7 +1843,7 @@ def build_index():
 
     body = f"""<div class="g-crumb"><a href="../"><span class="label-en">Home</span><span class="label-bn">হোম</span></a> › <span class="label-en">Travel &amp; Bus Stand Guides</span><span class="label-bn">ভ্রমণ ও বাস স্ট্যান্ড গাইড</span></div>
 <section class="g-hero">
-  <span class="g-eyebrow">{svg_icon("compass", 14)} <span class="label-en">{len(GUIDES)} West Bengal Bus Stand &amp; Route Guides</span><span class="label-bn">পশ্চিমবঙ্গের {len(GUIDES)}টি বাস স্ট্যান্ড ও ভ্রমণ গাইড</span></span>
+  <span class="g-eyebrow">{svg_icon("compass", 14)} <span class="label-en">{len(GUIDES)} West Bengal Bus Stand &amp; Route Guides</span><span class="label-bn">পশ্চিমবঙ্গের ৩২টি বাস স্ট্যান্ড ও ভ্রমণ গাইড</span></span>
   <h1><span class="label-en">Bus Stand, Highway &amp; Ticketing Guides</span><span class="label-bn">বাস স্ট্যান্ড, হাইওয়ে ও টিকিট গাইড</span></h1>
   <p class="g-lead"><span class="label-en">Practical boarding bay maps, Metro and railway station transfers, highway stoppages, and corporation rules across West Bengal (covering Kolkata hubs, South Bengal coast, GT Road, Jangalmahal, Nadia–Birbhum, and North Bengal).</span><span class="label-bn">কলকাতা, দক্ষিণবঙ্গ, জিটি রোড, জঙ্গলমহল, নদিয়া–মুর্শিদাবাদ–বীরভূম এবং উত্তরবঙ্গের প্রধান বাস টার্মিনাস, মেট্রো/রেল সংযোগ ও টিকিট নিয়মের সম্পূর্ণ ভ্রমণ সহায়িকা।</span></p>
   <div class="g-filters" id="gFilters" role="group" aria-label="Filter guides by region">
