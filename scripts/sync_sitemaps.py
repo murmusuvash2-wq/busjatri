@@ -134,6 +134,11 @@ def main():
         if u.rstrip("/") not in extra_urls and is_indexable_html(gp, u, redirects):
             extra_urls.add(u.rstrip("/"))
             extra_blocks.append(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod><priority>0.8</priority></url>")
+    if (ROOT / "updates.html").exists():
+        u = f"{BASE}/updates"
+        if u.rstrip("/") not in extra_urls and is_indexable_html(ROOT / "updates.html", u, redirects):
+            extra_urls.add(u.rstrip("/"))
+            extra_blocks.append(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod><priority>0.8</priority></url>")
     write_urlset(ROOT / "sitemap-extra.xml", extra_blocks)
 
     covered = (
@@ -200,9 +205,18 @@ def main():
             added_btt += 1
     write_urlset(ROOT / "sitemap.xml", main_blocks)
 
+    # 3b. Sync sitemap-buses.xml with verified /bus/*.html profiles
+    bus_blocks = []
+    if (ROOT / "bus").exists():
+        for bp in sorted((ROOT / "bus").glob("*.html")):
+            u = f"{BASE}/bus/{bp.stem}"
+            if is_indexable_html(bp, u, redirects):
+                bus_blocks.append(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod><priority>0.6</priority></url>")
+        write_urlset(ROOT / "sitemap-buses.xml", bus_blocks)
+
     # 4. Update sitemap-index.xml lastmod dates
     sm_idx = ROOT / "sitemap-index.xml"
-    children = ["sitemap.xml", "sitemap-city.xml", "sitemap-popular.xml", "sitemap-via.xml", "sitemap-extra.xml"]
+    children = ["sitemap.xml", "sitemap-city.xml", "sitemap-popular.xml", "sitemap-via.xml", "sitemap-buses.xml", "sitemap-extra.xml"]
     idx_lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for name in children:
         if (ROOT / name).exists():
@@ -210,10 +224,10 @@ def main():
     idx_lines.append("</sitemapindex>\n")
     sm_idx.write_text("\n".join(idx_lines), encoding="utf-8")
 
-    total = len(main_blocks) + len(city_items) + len(pop_items) + len(via_blocks) + len(extra_blocks)
+    total = len(main_blocks) + len(city_items) + len(pop_items) + len(via_blocks) + len(bus_blocks) + len(extra_blocks)
     print(
         f"sync_sitemaps: main={len(main_blocks)} (+{added_btt}), city={len(city_items)}, "
-        f"popular={len(pop_items)}, via={len(via_blocks)} (+{added_via}), extra={len(extra_blocks)} | total={total}"
+        f"popular={len(pop_items)}, via={len(via_blocks)} (+{added_via}), buses={len(bus_blocks)}, extra={len(extra_blocks)} | total={total}"
     )
 
 

@@ -1,7 +1,7 @@
 {
   "name": "BusJatri - West Bengal Bus Timetable",
   "short_name": "BusJatri",
-  "description": "West Bengal bus timetables: routes, stops and departure times for 6,465+ buses. Works offline.",
+  "description": "West Bengal bus timetables: routes, stops and departure times for 6,580+ buses. Works offline.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -11,6 +11,12 @@
   "lang": "en",
   "dir": "ltr",
   "categories": ["travel", "navigation"],
+  "shortcuts": [
+    { "name": "SBSTC Timetable", "short_name": "SBSTC", "url": "/bus-time-table/sbstc-buses", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "NBSTC Timetable", "short_name": "NBSTC", "url": "/bus-time-table/nbstc-buses", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Kolkata City Buses", "short_name": "City Bus", "url": "/kolkata-city-bus-timetable", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Verified Updates", "short_name": "Updates", "url": "/updates", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ],
   "icons": [
     { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

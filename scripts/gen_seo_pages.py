@@ -14,6 +14,7 @@ Data source:
 """
 
 import json
+import math
 import re
 import os
 import html
@@ -30,6 +31,7 @@ from scripts.components.icons import svg_icon
 from scripts.components.brand_icons import brand_icon
 from scripts.components.partner_links import stay_partner_section
 from scripts.geo.route_geo import (
+    _cand_coords,
     calculate_route_distance,
     calculate_fare,
     calculate_approx_time,
@@ -1064,42 +1066,164 @@ def _svg_stop_lines(lbl, max_chars=15):
     return out
 
 
-def render_route_visual(d_origin, d_destination, major_stops=None):
-    nodes = [d_origin]
-    for s in (major_stops or [])[:2]:
-        if s and s not in nodes and s != d_destination:
-            nodes.append(s)
-    if d_destination and d_destination != d_origin:
-        nodes.append(d_destination)
-    n_len = len(nodes)
-    pts_x = [280] if n_len == 1 else [82 + round(i * (396 / (n_len - 1))) for i in range(n_len)]
-    svg_nodes = []
-    if len(pts_x) >= 2:
-        svg_nodes.append(
-            f'<line x1="{pts_x[0]}" y1="48" x2="{pts_x[-1]}" y2="48" '
-            'stroke="var(--amber,#b8791f)" stroke-width="3" stroke-dasharray="6 5" opacity="0.72"/>'
-        )
-    for idx, (x, lbl) in enumerate(zip(pts_x, nodes)):
-        is_end = (idx == 0 or idx == len(pts_x) - 1)
-        fill = "var(--amber,#b8791f)" if idx == 0 else ("var(--maroon,#a13b2e)" if idx == len(pts_x) - 1 else "var(--surface,#fffcf4)")
-        lines = _svg_stop_lines(lbl, 15)
-        tspans = "".join(
-            f'<tspan x="{x}" dy="{"0" if i == 0 else "13"}">{esc(ln)}</tspan>'
-            for i, ln in enumerate(lines)
-        )
-        svg_nodes.append(
-            f'<circle cx="{x}" cy="48" r="{6 if is_end else 4.5}" fill="{fill}" stroke="var(--amber-ink,#6b4610)" stroke-width="2"/>'
-            f'<text x="{x}" y="72" text-anchor="middle" font-size="10.5" font-weight="{"700" if is_end else "600"}" fill="var(--ink,#211c16)">{tspans}</text>'
-        )
-    corridor_svg = (
-        '<svg viewBox="0 0 560 112" role="img" aria-label="Route corridor schematic">'
-        f'<text x="14" y="20" font-size="10.5" font-weight="700" letter-spacing="1" fill="var(--amber-ink,#6b4610)">ROUTE CORRIDOR · {esc(d_origin.upper())} → {esc(d_destination.upper())}</text>'
-        + "".join(svg_nodes)
-        + "</svg>"
-    )
+def _corridor_geo_points(d_origin, d_destination, stops_seq):
+    """Resolve ordered (stop_name, (lat, lon)) pairs clipped strictly to the corridor bbox."""
+    seq = [s for s in (stops_seq or []) if s]
+    if len(seq) < 3:
+        return []
+    co, cd = resolve_od_coords(d_origin, d_destination, seq)
+    if not (co and cd):
+        return []
+    od_km = haversine_km(co[0], co[1], cd[0], cd[1])
+    if od_km < 8.0:
+        return []
+    min_lat, max_lat = min(co[0], cd[0]) - 0.4, max(co[0], cd[0]) + 0.4
+    min_lon, max_lon = min(co[1], cd[1]) - 0.4, max(co[1], cd[1]) + 0.4
+    max_step = max(65.0, od_km * 1.15)
+    pts = [(d_origin, co)]
+    for s in seq[1:-1]:
+        cands = _cand_coords(s)
+        if not cands:
+            continue
+        prev_pt = pts[-1][1]
+        in_box = [c for c in cands if min_lat <= c[0] <= max_lat and min_lon <= c[1] <= max_lon]
+        if not in_box:
+            continue
+        best = min(in_box, key=lambda c: haversine_km(prev_pt[0], prev_pt[1], c[0], c[1]) + 0.35 * haversine_km(c[0], c[1], cd[0], cd[1]))
+        if haversine_km(prev_pt[0], prev_pt[1], best[0], best[1]) > max_step:
+            continue
+        if haversine_km(prev_pt[0], prev_pt[1], best[0], best[1]) >= 2.0 and haversine_km(best[0], best[1], cd[0], cd[1]) >= 2.0:
+            pts.append((s, best))
+    pts.append((d_destination, cd))
+    return pts if len(pts) >= 3 else []
+
+
+def _short_map_label(name, limit=13):
+    s = re.sub(r"\s*\([^)]*\)", "", str(name or "")).strip() or str(name or "").strip()
+    if len(s) <= limit:
+        return s
+    return s[: limit - 1].rstrip() + "…"
+
+
+def render_route_visual(d_origin, d_destination, major_stops=None, timeline_stops=None, dist_km=None):
+    geo_pts = _corridor_geo_points(d_origin, d_destination, timeline_stops or ([d_origin] + (major_stops or []) + [d_destination]))
     poster = pick_place_poster(d_destination, d_origin)
-    cap_en = f"{d_origin} to {d_destination} highway corridor &amp; key halts"
-    cap_bn = f"{bn_place(d_origin)} থেকে {bn_place(d_destination)} বাস রুট ও প্রধান স্টপেজ"
+    is_geo = len(geo_pts) >= 3
+
+    if is_geo:
+        lats = [p[1][0] for p in geo_pts]
+        lons = [p[1][1] for p in geo_pts]
+        min_lat, max_lat = min(lats), max(lats)
+        min_lon, max_lon = min(lons), max(lons)
+        cos_lat = math.cos(math.radians((min_lat + max_lat) / 2.0)) or 1.0
+        raw_xy = [((lon - min_lon) * cos_lat, max_lat - lat) for (_, (lat, lon)) in geo_pts]
+        max_rx = max(x for x, _ in raw_xy) or 1e-4
+        max_ry = max(y for _, y in raw_xy) or 1e-4
+        # Preserve geography without collapsing pure E-W or N-S corridors into flat lines
+        eff_rx = max(max_rx, max_ry * 0.42)
+        eff_ry = max(max_ry, max_rx * 0.42)
+        W, H = 432.0, 90.0
+        ox = 64.0 + (W - (max_rx / eff_rx) * W) * 0.5
+        oy = 40.0 + (H - (max_ry / eff_ry) * H) * 0.5
+        xy_pts = [
+            (
+                geo_pts[i][0],
+                round(ox + (rx / eff_rx) * W, 1),
+                round(oy + (ry / eff_ry) * H, 1),
+            )
+            for i, (rx, ry) in enumerate(raw_xy)
+        ]
+        # Smooth path string along actual lat/lon corridor
+        path_cmds = [f"M {xy_pts[0][1]} {xy_pts[0][2]}"]
+        for i in range(1, len(xy_pts)):
+            path_cmds.append(f"L {xy_pts[i][1]} {xy_pts[i][2]}")
+        path_d = " ".join(path_cmds)
+
+        # Pick non-overlapping label indices: endpoints + evenly spaced major interior stops
+        lbl_idxs = [0, len(xy_pts) - 1]
+        interior = []
+        for idx in range(1, len(xy_pts) - 1):
+            _, x, y = xy_pts[idx]
+            if all(math.hypot(x - xy_pts[k][1], y - xy_pts[k][2]) >= 66.0 for k in lbl_idxs + interior):
+                interior.append(idx)
+                if len(interior) >= 3:
+                    break
+        lbl_set = set(lbl_idxs + interior)
+
+        svg_parts = [
+            '<g opacity="0.26" stroke="var(--amber-ink,#6b4610)" stroke-width="0.7" stroke-dasharray="3 4">',
+            '<line x1="24" y1="54" x2="536" y2="54"/><line x1="24" y1="98" x2="536" y2="98"/>',
+            '<line x1="150" y1="30" x2="150" y2="146"/><line x1="280" y1="30" x2="280" y2="146"/><line x1="410" y1="30" x2="410" y2="146"/>',
+            '</g>',
+            f'<text x="14" y="19" font-size="10" font-weight="700" letter-spacing="0.9" fill="var(--amber-ink,#6b4610)">CORRIDOR MAP · {esc(d_origin.upper())} → {esc(d_destination.upper())}</text>',
+            (f'<text x="514" y="19" text-anchor="end" font-size="10" font-weight="700" fill="var(--maroon,#a13b2e)">~{round(dist_km)} KM</text>' if dist_km else ''),
+            '<text x="542" y="19" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--ink-dim,#5e5645)">N ▲</text>',
+            f'<path d="{path_d}" fill="none" stroke="var(--amber-soft,#f6e7c6)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>',
+            f'<path d="{path_d}" fill="none" stroke="var(--amber,#b8791f)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+        ]
+        placed_boxes = []
+        for idx, (lbl, x, y) in enumerate(xy_pts):
+            is_end = (idx == 0 or idx == len(xy_pts) - 1)
+            fill = "var(--amber,#b8791f)" if idx == 0 else ("var(--maroon,#a13b2e)" if idx == len(xy_pts) - 1 else "var(--surface,#fffcf4)")
+            r = 5.5 if is_end else (4.0 if idx in lbl_set else 2.5)
+            sw = 2 if (is_end or idx in lbl_set) else 1.3
+            svg_parts.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{fill}" stroke="var(--amber-ink,#6b4610)" stroke-width="{sw}"/>')
+            if idx in lbl_set:
+                short_l = _short_map_label(lbl, 14)
+                anchor = "start" if x < 98 else ("end" if x > 462 else "middle")
+                # Try placing below first unless close to bottom edge or colliding with existing label box
+                cand_ys = [y + 16, y - 10] if y < 114 else [y - 10, y + 16]
+                ly = cand_ys[0]
+                for ty in cand_ys:
+                    if 36 <= ty <= 156 and not any(abs(ty - by) < 13 and abs(x - bx) < 78 for bx, by in placed_boxes):
+                        ly = ty
+                        break
+                placed_boxes.append((x, ly))
+                svg_parts.append(
+                    f'<text x="{x}" y="{ly}" text-anchor="{anchor}" font-size="10.5" font-weight="{"700" if is_end else "600"}" fill="var(--ink,#211c16)">{esc(short_l)}</text>'
+                )
+        corridor_svg = (
+            '<svg viewBox="0 0 560 164" role="img" aria-label="Geo-mapped West Bengal bus corridor">'
+            + "".join(svg_parts)
+            + "</svg>"
+        )
+        cap_en = f"Geo-mapped {d_origin} to {d_destination} bus corridor" + (f" (~{round(dist_km)} km by road)" if dist_km else "") + " &amp; key halts"
+        cap_bn = f"{bn_place(d_origin)} থেকে {bn_place(d_destination)} ভৌগোলিক বাস রুট ও প্রধান স্টপেজ"
+    else:
+        nodes = [d_origin]
+        for s in (major_stops or [])[:2]:
+            if s and s not in nodes and s != d_destination:
+                nodes.append(s)
+        if d_destination and d_destination != d_origin:
+            nodes.append(d_destination)
+        n_len = len(nodes)
+        pts_x = [280] if n_len == 1 else [82 + round(i * (396 / (n_len - 1))) for i in range(n_len)]
+        svg_nodes = []
+        if len(pts_x) >= 2:
+            svg_nodes.append(
+                f'<line x1="{pts_x[0]}" y1="48" x2="{pts_x[-1]}" y2="48" '
+                'stroke="var(--amber,#b8791f)" stroke-width="3" stroke-dasharray="6 5" opacity="0.72"/>'
+            )
+        for idx, (x, lbl) in enumerate(zip(pts_x, nodes)):
+            is_end = (idx == 0 or idx == len(pts_x) - 1)
+            fill = "var(--amber,#b8791f)" if idx == 0 else ("var(--maroon,#a13b2e)" if idx == len(pts_x) - 1 else "var(--surface,#fffcf4)")
+            lines = _svg_stop_lines(lbl, 15)
+            tspans = "".join(
+                f'<tspan x="{x}" dy="{"0" if i == 0 else "13"}">{esc(ln)}</tspan>'
+                for i, ln in enumerate(lines)
+            )
+            svg_nodes.append(
+                f'<circle cx="{x}" cy="48" r="{6 if is_end else 4.5}" fill="{fill}" stroke="var(--amber-ink,#6b4610)" stroke-width="2"/>'
+                f'<text x="{x}" y="72" text-anchor="middle" font-size="10.5" font-weight="{"700" if is_end else "600"}" fill="var(--ink,#211c16)">{tspans}</text>'
+            )
+        corridor_svg = (
+            '<svg viewBox="0 0 560 112" role="img" aria-label="Route corridor schematic">'
+            f'<text x="14" y="20" font-size="10.5" font-weight="700" letter-spacing="1" fill="var(--amber-ink,#6b4610)">ROUTE CORRIDOR · {esc(d_origin.upper())} → {esc(d_destination.upper())}</text>'
+            + "".join(svg_nodes)
+            + "</svg>"
+        )
+        cap_en = f"{d_origin} to {d_destination} highway corridor &amp; key halts"
+        cap_bn = f"{bn_place(d_origin)} থেকে {bn_place(d_destination)} বাস রুট ও প্রধান স্টপেজ"
     if poster:
         return (
             '<figure class="bj-route-visual">'
@@ -1892,7 +2016,11 @@ def generate_route_page(origin, destination, buses, robots=None):
         if oi is not None and di is not None and di > oi:
             timeline_stops = seq[oi:di + 1]
         else:
-            timeline_stops = seq
+            timeline_stops = list(seq)
+            if timeline_stops and not _hit(timeline_stops[0], origin):
+                timeline_stops.insert(0, d_origin)
+            if timeline_stops and not _hit(timeline_stops[-1], destination):
+                timeline_stops.append(d_destination)
     elif major_stops:
         clean_maj = [s for s in major_stops if s and not _hit(s, origin) and not _hit(s, destination)]
         if clean_maj:
@@ -2071,7 +2199,13 @@ def generate_route_page(origin, destination, buses, robots=None):
         if _book_links else ""
     )
 
-    route_visual = render_route_visual(d_origin, d_destination, major_stops)
+    route_visual = render_route_visual(
+        d_origin,
+        d_destination,
+        major_stops,
+        timeline_stops=timeline_stops,
+        dist_km=dist_km,
+    )
     route_poster = pick_place_poster(d_destination, d_origin)
     route_og_img = f"{BASE}/img/places/{route_poster}" if route_poster else None
     stay_section = stay_partner_section(

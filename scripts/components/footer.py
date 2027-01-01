@@ -16,6 +16,7 @@ GROUPS = [
         ("Bus Stops A–Z",        "{p}via/",                True),
         ("Kolkata City Routes",  "{p}kolkata-city-routes", True),
         ("Travel Guides",        "{p}guides/",             True),
+        ("Verified Updates",     "{p}updates",             True),
         ("Bus Contribution",     "{p}contribute",          True),
     ]),
     ("Company", [
@@ -42,6 +43,7 @@ BN = {
     "Bus Stops A–Z": "সব বাস স্টপ",
     "Kolkata City Routes": "কলকাতা সিটি রুট",
     "Travel Guides": "ভ্রমণ গাইড",
+    "Verified Updates": "সাম্প্রতিক আপডেট",
     "Blog": "ব্লগ",
     "Bus Contribution": "বাস তথ্য যোগ করুন",
     "About Us": "আমাদের সম্পর্কে",
