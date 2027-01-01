@@ -800,8 +800,8 @@ def index_page(entries, indexable_keys=None, hub_stats=None, total_buses=0):
     bus_ic = svg_icon("bus", 13)
     clk_ic = svg_icon("clock", 13)
     idx_cnt = len(indexable_keys) if indexable_keys is not None else len(visible_entries)
-    title = "West Bengal Bus Stops A–Z: First & Last Timings | BusJatri"
-    desc = f"Check passing SBSTC, NBSTC, WBTC & private buses at {len(visible_entries):,} West Bengal bus stops (A–Z) with first-last timings & routes on BusJatri."
+    title = "West Bengal Bus Stops A–Z: Live Pass-Through Times | BusJatri"
+    desc = f"Find passing SBSTC, NBSTC, WBTC & private buses across {len(visible_entries):,} West Bengal bus stops — Bankura, Burdwan, Midnapore, Siliguri & rural stands."
     idx_schema = json.dumps({
         "@context": "https://schema.org",
         "@graph": [

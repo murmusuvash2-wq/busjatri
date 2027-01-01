@@ -1330,6 +1330,14 @@ def bustrip_schema(origin, destination, buses, limit=5):
 # ROUTE DATA
 # ------------------------------------------------------------
 
+def _svc_first_last(times):
+    if not times:
+        return None, None
+    has_daytime = any(t >= 240 for t in times)
+    key = (lambda t: (t + 1440) if (has_daytime and t < 240) else t)
+    return min(times, key=key), max(times, key=key)
+
+
 def route_stats(buses, dist_km=None):
     times = [
         parse_time(bus.get("departure_time"))
@@ -1337,8 +1345,7 @@ def route_stats(buses, dist_km=None):
     ]
     times = [time for time in times if time is not None]
 
-    first = min(times) if times else None
-    last = max(times) if times else None
+    first, last = _svc_first_last(times)
 
     durations = [
         calculate_duration(bus, dist_km=dist_km)
@@ -2365,8 +2372,9 @@ def generate_via_page(origin, destination, via_stop, buses):
         return None, None
     dep_times = [r['dep'] for r in rows if r['dep'] is not None]
     via_mins = sorted(m for m in (_t2m(r['via']) for r in rows) if m is not None)
-    first = format_time(min(dep_times)) if dep_times else '—'
-    last = format_time(max(dep_times)) if dep_times else '—'
+    _vf, _vl = _svc_first_last(dep_times)
+    first = format_time(_vf) if _vf is not None else '—'
+    last = format_time(_vl) if _vl is not None else '—'
     ntot = len(buses)
     _t_via_bt = f'{origin} to {destination} via {via_stop} Bus Time ({n}) | {SITE_NAME}'
     _t_via_bt_s = f'{origin} to {destination} via {via_stop} Bus Time | {SITE_NAME}'
@@ -3107,10 +3115,10 @@ with open(
 ) as f:
     f.write(
         shell(
-            f"West Bengal Bus Time Table \u2014 SBSTC, NBSTC & WBTC | {SITE_NAME}",
+            f"West Bengal Bus Time Table ({_total_buses:,}+ Buses & Stands) | {SITE_NAME}",
             (
-                f"West Bengal bus time table: {_total_buses:,}+ daily buses across {_total_routes:,} routes "
-                "(SBSTC, NBSTC, WBTC & Private). Check first-last timings, stops & near-me buses."
+                f"West Bengal bus time table: {_total_buses:,}+ buses across {_total_routes:,} routes "
+                "& 500+ stands (SBSTC, NBSTC, WBTC, Pvt). Check first–last times & stops."
             ),
             f"{BASE}/bus-time-table/",
             _index_body,
