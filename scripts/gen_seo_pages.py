@@ -1763,12 +1763,40 @@ def generate_route_page(origin, destination, buses, robots=None):
             f"বাসে {bn_orig} থেকে {bn_dest}-এর দূরত্ব কত?",
             f"{bn_orig} থেকে {bn_dest}-এর আনুমানিক সড়ক দূরত্ব প্রায় {bn_num(dist_km)} কিমি।",
         ))
+    govt_n = sum(1 for b in buses if any(k in ((b.get("bus_type") or "") + " " + (b.get("operator") or "")).lower() for k in ("gov", "sbstc", "nbstc", "wbtc", "cstc")))
+    priv_n = max(0, count - govt_n)
+    ac_n = sum(1 for b in buses if "ac" in (b.get("bus_type") or "").lower() and "non" not in (b.get("bus_type") or "").lower())
+    fare_exp = calculate_fare(dist_km, "Express") if (dist_km and (govt_n > 0 or has_volvo or "express" in op_lower)) else None
+    fare_ac = calculate_fare(dist_km, "AC") if (dist_km and (ac_n > 0 or has_ac)) else None
     if fare_info:
+        _f_parts_en = [f"Ord {fare_info['label_en']}"]
+        _f_parts_bn = [f"সাধারণ {fare_info['label_bn']}"]
+        if fare_exp and fare_exp["label_en"] != fare_info["label_en"]:
+            _f_parts_en.append(f"Exp {fare_exp['label_en']}")
+            _f_parts_bn.append(f"এক্সপ্রেস {fare_exp['label_bn']}")
+        if fare_ac:
+            _f_parts_en.append(f"AC {fare_ac['label_en']}")
+            _f_parts_bn.append(f"এসি {fare_ac['label_bn']}")
+        fare_tier_en = " · ".join(_f_parts_en)
+        fare_tier_bn = " · ".join(_f_parts_bn)
+    else:
+        fare_tier_en = "Confirm at stand"
+        fare_tier_bn = "কাউন্টারে জানুন"
+
+    if fare_info:
+        _faq_f_en = f"Estimated West Bengal stage-carriage fare from {d_origin} to {d_destination} (~{dist_km} km): Ordinary {fare_info['label_en']}"
+        _faq_f_bn = f"{bn_orig} থেকে {bn_dest} (~{bn_num(dist_km)} কিমি) বাসের আনুমানিক ভাড়া: সাধারণ বাস {fare_info['label_bn']}"
+        if fare_exp:
+            _faq_f_en += f", Express/Govt {fare_exp['label_en']}"
+            _faq_f_bn += f", এক্সপ্রেস/সরকারি {fare_exp['label_bn']}"
+        if fare_ac:
+            _faq_f_en += f", AC/Volvo {fare_ac['label_en']}"
+            _faq_f_bn += f", এসি/ভলভো {fare_ac['label_bn']}"
         faqs.append((
             f"What is the bus fare from {d_origin} to {d_destination}?",
-            f"The estimated bus fare from {d_origin} to {d_destination} is {fare_info['label_en']} (Ordinary/Express stage carriage).",
+            _faq_f_en + ".",
             f"{bn_orig} থেকে {bn_dest} বাসের ভাড়া কত?",
-            f"{bn_orig} থেকে {bn_dest} বাসের আনুমানিক ভাড়া {fare_info['label_bn']} (সাধারণ/এক্সপ্রেস বাস)।",
+            _faq_f_bn + "।",
         ))
 
     schips = [f'<span class="schip">{svg_icon("bus", 13)} <span class="label-en">{count} bus{"es" if count != 1 else ""}</span><span class="label-bn">{bn_num(count)}টি বাস</span></span>']
@@ -1790,7 +1818,7 @@ def generate_route_page(origin, destination, buses, robots=None):
     _voice_dur = f" Travel time is ~{dur_text}." if (dur_text and dur_text != "—") else ""
     _voice_en = f"{d_origin} to {d_destination} has {count} daily {bus_word}{_voice_op}. {_voice_tm}{_voice_dur}"
     _voice_tm_bn = f"প্রথম বাস {bn_time(first)}-এ এবং শেষ বাস {bn_time(last)}-এ ছাড়ে।" if (stats["first"] is not None and stats["last"] is not None) else "নিচে সময়সূচি দেখুন।"
-    _voice_bn = f"{bn_orig} থেকে {bn_dest} রুটে প্রতিদিন {bn_num(count)}টি বাস চলে। {_voice_tm_bn}"
+    _voice_bn = f"{bn_orig} থেকে {bn_dest} বাসের সময়সূচি (টাইম টেবিল): প্রতিদিন {bn_num(count)}টি বাস চলে। {_voice_tm_bn}"
 
     hero = f"""<div class="crumbs"><a href="../"><span class="label-en">Home</span><span class="label-bn">হোম</span></a> › <a href="./"><span class="label-en">Bus Timetable</span><span class="label-bn">বাস সময়সূচী</span></a> › <span><span class="label-en">{esc(d_origin)} → {esc(d_destination)}</span><span class="label-bn">{esc(bn_orig)} → {esc(bn_dest)}</span></span></div>
 <div class="seo-hero">
@@ -1800,9 +1828,11 @@ def generate_route_page(origin, destination, buses, robots=None):
   </div>
 </div>"""
 
+    _dep_vals = [parse_time(b.get("departure_time")) for b in buses]
+    _has_day = any(t is not None and t >= 240 for t in _dep_vals)
     sorted_buses = sorted(
         buses,
-        key=lambda b: (lambda t: (0, t) if t is not None else (1, 9999))(parse_time(b.get("departure_time"))),
+        key=lambda b: (lambda t: (0, (t + 1440) if (_has_day and t < 240) else t) if t is not None else (1, 9999))(parse_time(b.get("departure_time"))),
     )
     _page_limit = 20
     _cards_html = []
@@ -1942,13 +1972,10 @@ def generate_route_page(origin, destination, buses, robots=None):
         d_origin, d_destination, sorted_buses, seq, fare_info=fare_info, dist_km=dist_km, dur_text=dur_text
     )
 
-    govt_n = sum(1 for b in buses if any(k in ((b.get("bus_type") or "") + " " + (b.get("operator") or "")).lower() for k in ("gov", "sbstc", "nbstc", "wbtc", "cstc")))
-    priv_n = max(0, count - govt_n)
-    ac_n = sum(1 for b in buses if "ac" in (b.get("bus_type") or "").lower() and "non" not in (b.get("bus_type") or "").lower())
     mix_en = f"{govt_n} Govt · {priv_n} Private" + (f" ({ac_n} AC)" if ac_n else "")
     mix_bn = f"{bn_num(govt_n)}টি সরকারি · {bn_num(priv_n)}টি প্রাইভেট" + (f" ({bn_num(ac_n)}টি এসি)" if ac_n else "")
-    fare_en = fare_info["label_en"] if fare_info else "Confirm at stand"
-    fare_bn = fare_info["label_bn"] if fare_info else "কাউন্টারে জানুন"
+    fare_en = fare_tier_en
+    fare_bn = fare_tier_bn
     time_span_en = f"{first} – {last}" if stats["first"] is not None else "Check list below"
     time_span_bn = f"{bn_time(first)} – {bn_time(last)}" if stats["first"] is not None else "নিচে তালিকা দেখুন"
     dist_dur_en = f"~{dur_text}" + (f" · ~{dist_km} km" if dist_km else "")
@@ -1962,7 +1989,8 @@ def generate_route_page(origin, destination, buses, robots=None):
         ts = [parse_time(b.get("departure_time")) for b in sub]
         ts = [t for t in ts if t is not None]
         if ts:
-            return len(sub), format_time(min(ts)), format_time(max(ts))
+            _f0, _l0 = _svc_first_last(ts)
+            return len(sub), format_time(_f0), format_time(_l0)
         return len(sub), None, None
 
     _sb_st = _op_times(lambda b: "sbstc" in ((b.get("source") or "") + " " + (b.get("bus_type") or "") + " " + (b.get("operator") or "")).lower())
