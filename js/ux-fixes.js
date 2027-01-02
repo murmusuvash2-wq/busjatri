@@ -578,7 +578,8 @@
             var agoM = n.t != null ? ((nowM - (n.t % 1440) + 1440) % 1440) : null;
             var isRec = agoM != null && agoM > 0 && agoM <= GRACE;
             var rm = n.t != null ? relM(n.t) : null;
-            var status = n.arriving ? '' : (isRec ? ' · <span style="color:var(--ink-dim)">' + agoM + 'm ago</span>' : (rm != null && rm >= 0 && rm <= 180 ? ' · <b style="color:var(--amber)">' + countdownText(rm) + '</b>' : ''));
+            var liveDot = (rm != null && rm >= 0 && rm <= 60) ? '<span class="bj-live-dot" aria-hidden="true"></span>' : '';
+            var status = n.arriving ? '' : (isRec ? ' · <span style="color:var(--ink-dim)">' + agoM + 'm ago</span>' : (rm != null && rm >= 0 && rm <= 180 ? ' · ' + liveDot + '<b style="color:var(--amber)">' + countdownText(rm) + '</b>' : ''));
             var btStr = String(((n.b && n.b.bus_type) || '') + ' ' + ((n.b && n.b.operator) || '') + ' ' + ((n.b && n.b.bus_name) || '')).toLowerCase();
             var isGovt = btStr.indexOf('gov') > -1 || btStr.indexOf('sbstc') > -1 || btStr.indexOf('nbstc') > -1 || btStr.indexOf('wbtc') > -1 || btStr.indexOf('cstc') > -1;
             var cTag = isGovt

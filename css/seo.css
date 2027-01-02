@@ -47,23 +47,23 @@ body.lang-bn .uppercase-text,body.lang-bn .lv-clock-label,body.lang-bn .eyebrow,
 
 /* hero */
 .hero{position:relative;padding:40px 0 12px}
-.hero-route-line{position:absolute;top:14px;left:0;width:100%;height:3px;border-top:3px dashed var(--line-strong);opacity:.5;pointer-events:none}
+.hero-route-line{position:absolute;top:14px;left:0;width:100%;height:3px;border-top:3px dashed var(--line-strong);opacity:.5;pointer-events:none;container-type:inline-size}
 .hero-route-line::before,.hero-route-line::after{content:"";position:absolute;top:-5.5px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2.5px solid var(--line-strong);box-sizing:border-box}
 .hero-route-line::before{left:22%}
 .hero-route-line::after{left:76%}
-.hero-route-line .icon{position:absolute;top:-17px;left:0;color:var(--amber);opacity:.75;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:driftBus 15s ease-in-out infinite}
-.eyebrow{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-ink);background:var(--amber-soft);border:1px solid color-mix(in srgb,var(--amber) 40%,transparent);padding:4px 11px;border-radius:999px;margin-bottom:14px;animation:fadeUp .5s ease both}
+.hero-route-line .icon{position:absolute;top:-17px;left:0;color:var(--amber);opacity:.75;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:driftBus 15s linear infinite;will-change:transform}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-ink);background:var(--amber-soft);border:1px solid color-mix(in srgb,var(--amber) 40%,transparent);padding:4px 11px;border-radius:999px;margin-bottom:14px}
 .eyebrow svg{width:13px;height:13px}
-.hero h1{font-family:var(--font-display);font-size:clamp(1.45rem,5vw,2rem);font-weight:700;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em;animation:fadeUp .6s .05s ease both}
+.hero h1{font-family:var(--font-display);font-size:clamp(1.45rem,5vw,2rem);font-weight:700;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
 .hero h1 .arrow{color:var(--amber);font-family:var(--font-mono);margin:0 4px;font-weight:400}
 .hero h1 .accent{color:var(--amber)}
-.tagline{font-size:14px;color:var(--ink-dim);margin-bottom:14px;animation:fadeUp .6s .1s ease both}
-.stat-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;animation:fadeUp .6s .12s ease both}
+.tagline{font-size:14px;color:var(--ink-dim);margin-bottom:14px}
+.stat-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .stat-chip{display:inline-flex;align-items:center;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12px;font-weight:600;color:var(--ink-dim)}
 .stat-chip strong{color:var(--ink);font-family:var(--font-mono)}
 
 /* search box */
-.search-box{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:14px 16px;margin:10px 0 16px;animation:fadeUp .6s .15s ease both}
+.search-box{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:14px 16px;margin:10px 0 16px}
 .search-row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
 .search-field{flex:1;min-width:130px}
 .search-field label{display:flex;align-items:center;gap:4px;font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-dim);margin-bottom:5px}
@@ -105,12 +105,12 @@ body.lang-bn .uppercase-text,body.lang-bn .lv-clock-label,body.lang-bn .eyebrow,
 
 /* sections */
 .section{padding:14px 0 22px}
-.section-title{font-family:var(--font-display);font-size:1.1rem;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:14px;animation:fadeUp .5s ease both}
+.section-title{font-family:var(--font-display);font-size:1.1rem;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:14px}
 .section-title svg{width:20px;height:20px;color:var(--amber)}
 
 /* bus accordion */
 .bus-list{display:flex;flex-direction:column;gap:10px}
-.bus-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:border-color .2s;animation:fadeUp .4s ease both;animation-delay:calc(var(--i,0)*30ms)}
+.bus-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:border-color .16s cubic-bezier(.2,0,0,1);animation:fadeUp .18s cubic-bezier(.2,0,0,1) both;animation-delay:calc(min(var(--i,0),5)*18ms)}
 .bus-card:hover{border-color:var(--amber)}
 .bus-head{display:flex;align-items:center;gap:12px;padding:11px 14px;cursor:pointer;user-select:none}
 .bus-head .bus-info{flex:1;min-width:0}
@@ -167,12 +167,13 @@ body.lang-bn .badge{text-transform:none;letter-spacing:0}
 
 /* via chips */
 .chip-row,.via-chips{display:flex;flex-wrap:wrap;gap:8px}
-.via-chip,.rel-chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;text-decoration:none;transition:all .15s;min-height:40px;max-width:100%;overflow-wrap:anywhere;display:inline-flex;align-items:center;animation:fadeUp .4s ease both;animation-delay:calc(var(--i,0)*35ms)}
+.via-chip,.rel-chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;text-decoration:none;transition:transform .14s cubic-bezier(.2,0,0,1),border-color .15s,background-color .15s,color .15s;min-height:40px;max-width:100%;overflow-wrap:anywhere;display:inline-flex;align-items:center;animation:fadeUp .18s cubic-bezier(.2,0,0,1) both;animation-delay:calc(min(var(--i,0),5)*18ms)}
+.via-chip:active,.rel-chip:active{transform:scale(.96)}
 .via-chip:hover,.rel-chip:hover{border-color:var(--amber);background:var(--amber-soft);color:var(--amber)}
 
 /* FAQ */
 .faq-list{display:flex;flex-direction:column;gap:10px}
-.faq-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;animation:fadeUp .4s ease both;animation-delay:calc(var(--i,0)*30ms)}
+.faq-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;animation:fadeUp .18s cubic-bezier(.2,0,0,1) both;animation-delay:calc(min(var(--i,0),5)*18ms)}
 .faq-q{padding:14px 16px;font-size:14px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;user-select:none;min-height:44px}
 .faq-q .chev{color:var(--ink-dim);transition:transform .25s;flex-shrink:0}
 .faq-item.open .chev{transform:rotate(180deg)}
@@ -192,8 +193,8 @@ body.lang-bn .badge{text-transform:none;letter-spacing:0}
 .footer-links a:hover{color:var(--amber);background:var(--amber-soft)}
 
 /* animations */
-@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-@keyframes driftBus{0%{left:-7%;transform:translateY(0)}6%{transform:translateY(-2px)}12%{transform:translateY(0)}18%{left:20%;transform:translateY(-1px)}24%{left:20%;transform:translateY(0)}30%{transform:translateY(-2px)}36%{transform:translateY(0)}55%{left:74%;transform:translateY(-1px)}61%{left:74%;transform:translateY(0)}67%{transform:translateY(-2px)}73%{transform:translateY(0)}100%{left:107%;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes driftBus{0%{transform:translate(-32px,0)}18%{transform:translate(20cqi,-1px)}24%{transform:translate(20cqi,0)}55%{transform:translate(74cqi,-1px)}61%{transform:translate(74cqi,0)}100%{transform:translate(calc(100cqi + 32px),0)}}
 @keyframes lvIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @keyframes lvPulse{50%{opacity:.25}}
 @media(prefers-reduced-motion:reduce){.hero-route-line .icon,.eyebrow,.hero h1,.tagline,.stat-chips,.search-box,.lv-wrap,.bus-card,.section-title,.faq-item,.via-chip,.rel-chip{animation:none!important}}

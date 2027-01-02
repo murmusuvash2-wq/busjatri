@@ -1160,6 +1160,7 @@ def render_route_visual(d_origin, d_destination, major_stops=None, timeline_stop
             '<text x="542" y="19" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--ink-dim,#5e5645)">N ▲</text>',
             f'<path d="{path_d}" fill="none" stroke="var(--amber-soft,#f6e7c6)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>',
             f'<path d="{path_d}" fill="none" stroke="var(--amber,#b8791f)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+            f'<path d="{path_d}" class="bj-geo-flow" fill="none" stroke="var(--surface,#fffcf4)" stroke-width="1.5" stroke-dasharray="5 9" stroke-linecap="round" opacity="0.65"/>',
         ]
         placed_boxes = []
         for idx, (lbl, x, y) in enumerate(xy_pts):

@@ -715,6 +715,9 @@ const f = document.getElementById('fromInput');
 const t = document.getElementById('toInput');
 if (!f || !t) return;
 const tmp = f.value; f.value = t.value; t.value = tmp;
+document.querySelectorAll('.swap-btn').forEach(function (btn) {
+btn.classList.toggle('is-swapped');
+});
 bjSyncClearBtns();
 }
 function quickSearch(name) {
@@ -3551,7 +3554,8 @@ var tail = isRet ? n.b.destination : n.b.origin;
 var agoM = n.t != null ? ((nowM - (n.t % 1440) + 1440) % 1440) : null;
 var isRec = agoM != null && agoM > 0 && agoM <= GRACE;
 var rm = n.t != null ? relM(n.t) : null;
-var status = n.arriving ? '' : (isRec ? ' · <span style="color:var(--ink-dim)">' + agoM + 'm ago</span>' : (rm != null && rm >= 0 && rm <= 180 ? ' · <b style="color:var(--amber)">' + countdownText(rm) + '</b>' : ''));
+var liveDot = (rm != null && rm >= 0 && rm <= 60) ? '<span class="bj-live-dot" aria-hidden="true"></span>' : '';
+var status = n.arriving ? '' : (isRec ? ' · <span style="color:var(--ink-dim)">' + agoM + 'm ago</span>' : (rm != null && rm >= 0 && rm <= 180 ? ' · ' + liveDot + '<b style="color:var(--amber)">' + countdownText(rm) + '</b>' : ''));
 var btStr = String(((n.b && n.b.bus_type) || '') + ' ' + ((n.b && n.b.operator) || '') + ' ' + ((n.b && n.b.bus_name) || '')).toLowerCase();
 var isGovt = btStr.indexOf('gov') > -1 || btStr.indexOf('sbstc') > -1 || btStr.indexOf('nbstc') > -1 || btStr.indexOf('wbtc') > -1 || btStr.indexOf('cstc') > -1;
 var cTag = isGovt
@@ -5136,9 +5140,10 @@ var startHint = (!isFreq && b && b.departure_time && !placeMatches(b.origin, r.a
 var noTimeText = isFreq ? '<span class="label-en">Frequent (~10-15m)</span><span class="label-bn">ঘন ঘন (১০-১৫ মি.)</span>' : '<span class="label-en">Time not listed</span><span class="label-bn">সময় জানা নেই</span>' + startHint;
 var arrPrefix = r.arriving ? '<span style="font-size:11px;font-weight:700;color:var(--ink-dim);margin-right:3px"><span class="label-en">Arrives</span><span class="label-bn">পৌঁছায়</span></span> ' : '';
 var tMain = r.depMin != null ? (arrPrefix + (r.approx ? '~' : '') + fmtTime(r.depMin) + (r.approx ? ' <span class="est-badge" style="font-size:11px;opacity:.85;font-weight:700">(Est.)</span>' : '')) : '';
+var liveDot = (r.depMin != null && isTodayDep(r.depMin) && rel(r.depMin) <= 60 && !r.arriving) ? '<span class="bj-live-dot" aria-hidden="true"></span>' : '';
 var tSubStatus = isRecent
 ? ' · <span style="color:var(--ink-dim);font-weight:600"><span class="label-en">' + agoMin + 'm ago</span><span class="label-bn">' + bnD(agoMin) + ' মি. আগে</span></span>'
-: ((!isTodayDep(r.depMin) && !r.arriving) ? ' · <span class="label-en">tomorrow</span><span class="label-bn">আগামীকাল</span>' : ((isNear && !r.arriving) ? ' · <b style="color:var(--amber-ink)">' + countdownText(rel(r.depMin)) + '</b>' : ''));
+: ((!isTodayDep(r.depMin) && !r.arriving) ? ' · <span class="label-en">tomorrow</span><span class="label-bn">আগামীকাল</span>' : ((isNear && !r.arriving) ? ' · ' + liveDot + '<b style="color:var(--amber-ink)">' + countdownText(rel(r.depMin)) + '</b>' : ''));
 var tPill = r.depMin != null ? '<span class="time-pill">' + icon('clock') + ' ' + tMain + tSubStatus + '</span>' + stopTag : '<span class="time-pill" style="opacity:' + (isFreq ? '.85' : '.55') + ';font-weight:500">' + icon('clock') + ' ' + noTimeText + '</span>';
 var seatBtn = bookChip(b, ro, rd, r.depMin != null && !isTodayDep(r.depMin));
 return '<div class="result-item rc bj-c ' + (govt ? 'bj-c-govt' : 'bj-c-pvt') + (isNear ? ' near' : '') + '" style="--i:' + (i % RC_BATCH) + '" onclick="location.hash=' + String.fromCharCode(39) + '#/bus/' + encodeURIComponent(b.id) + String.fromCharCode(39) + '">' +

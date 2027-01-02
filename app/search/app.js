@@ -380,6 +380,9 @@ function swapFromTo() {
   const t = document.getElementById('toInput');
   if (!f || !t) return;
   const tmp = f.value; f.value = t.value; t.value = tmp;
+  document.querySelectorAll('.swap-btn').forEach(function (btn) {
+    btn.classList.toggle('is-swapped');
+  });
   bjSyncClearBtns();
 }
 

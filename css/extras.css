@@ -2,14 +2,14 @@
 html,body{max-width:100%;overflow-x:clip}
 
 /* Bus Route Animation — simple transit style */
-.bus-anim{position:relative;height:52px;overflow:hidden;background:var(--amber-soft);border-radius:0 0 14px 14px}
+.bus-anim{position:relative;height:52px;overflow:hidden;background:var(--amber-soft);border-radius:0 0 14px 14px;container-type:inline-size}
 @media(max-width:480px){.bus-anim{height:46px;border-radius:0 0 12px 12px}}
 .bus-anim .route-line{position:absolute;top:50%;left:20px;right:20px;border-top:2px dashed rgba(184,121,31,.22)}
 .bus-anim .stop-dot{position:absolute;top:50%;width:8px;height:8px;border-radius:50%;background:var(--surface);border:2px solid var(--amber);transform:translate(-50%,-50%);z-index:1}
 .bus-anim .d1{left:15%}.bus-anim .d2{left:50%}.bus-anim .d3{left:85%;background:var(--maroon);border-color:var(--maroon)}
-.bus-anim .bus-slide{position:absolute;top:50%;left:-30px;width:24px;height:24px;color:var(--amber);transform:translateY(-50%);animation:busSlide 12s ease-in-out infinite;z-index:2}
-@keyframes busSlide{0%{left:-30px}100%{left:calc(100% + 30px)}}
-@media(prefers-reduced-motion:reduce){.bus-anim .bus-slide{animation:none;left:50%}}
+.bus-anim .bus-slide{position:absolute;top:50%;left:0;width:24px;height:24px;color:var(--amber);transform:translate(-30px,-50%);animation:busSlide 12s linear infinite;will-change:transform;z-index:2}
+@keyframes busSlide{0%{transform:translate(-30px,-50%)}100%{transform:translate(calc(100cqi + 30px),-50%)}}
+@media(prefers-reduced-motion:reduce){.bus-anim .bus-slide{animation:none;transform:translate(50cqi,-50%)}}
 
 /* Bigger Search */
 .search-box{padding:22px;max-width:580px}
@@ -916,7 +916,7 @@ body.lang-bn .bj-ctag{text-transform:none;letter-spacing:0}
 .bus-row.bj-c .dep{min-width:74px;max-width:92px;align-items:flex-start}
 .bus-row.bj-c .dep>svg{display:none}
 .bus-row.bj-c .depcol{line-height:1.15;min-width:0}
-.bus-row.bj-c .dep-t{font-size:15px;font-weight:800;color:var(--amber-ink,#6b4610);white-space:nowrap;display:block}
+.bus-row.bj-c .dep-t{font-size:15px;font-weight:800;color:var(--amber-ink,#6b4610);white-space:nowrap;display:block;font-variant-numeric:tabular-nums}
 .bus-row.bj-c .dep small{font-size:10.5px;font-weight:600;color:var(--ink-dim,#5e5645);margin-top:2px;max-width:86px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bus-row.bj-c .bmid{border-left:1px dashed var(--line-strong,rgba(33,28,22,.2));padding-left:11px;flex:1;min-width:0}
 .bus-row.bj-c .op{display:block;font-size:14px;font-weight:700;color:var(--op-ink,#7c2319);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:unset;-webkit-box-orient:unset;line-height:1.25}
@@ -929,3 +929,9 @@ body.lang-bn .bj-ctag{text-transform:none;letter-spacing:0}
 .result-item.rc.bj-c .route{color:var(--ink-deep,#0b0a08);font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
 .result-item.rc.bj-c .bj-tstop{font-size:11px;font-weight:600;color:var(--ink-dim,#5e5645);white-space:nowrap}
 @media(max-width:480px){.bus-row.bj-c .dep{min-width:68px;max-width:82px}.bus-row.bj-c .dep-t{font-size:14px}.bus-row.bj-c .bmid{padding-left:9px}}
+
+.bj-live-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green,#3f6b42);margin-right:4px;vertical-align:1px;animation:bjLivePulse 1.8s ease-in-out infinite}
+@keyframes bjLivePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+.bj-geo-flow{animation:bjGeoFlow 2.8s linear infinite}
+@keyframes bjGeoFlow{to{stroke-dashoffset:-28}}
+@media(prefers-reduced-motion:reduce){.bj-live-dot,.bj-geo-flow{animation:none!important}}
