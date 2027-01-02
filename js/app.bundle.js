@@ -3557,7 +3557,7 @@ var isGovt = btStr.indexOf('gov') > -1 || btStr.indexOf('sbstc') > -1 || btStr.i
 var cTag = isGovt
 ? '<span class="bj-ctag bj-ctag-govt"><span class="label-en">Govt</span><span class="label-bn">সরকারি</span></span>'
 : '<span class="bj-ctag bj-ctag-pvt"><span class="label-en">Pvt</span><span class="label-bn">বেসরকারি</span></span>';
-var retTag = isRet ? '<span class="bj-ctag bj-ctag-ret"><span class="label-en">&#8617; RETURN</span><span class="label-bn">&#8617; ফেরত</span></span>' : '';
+var retTag = isRet ? '<span class="bj-ctag bj-ctag-ret"><span class="label-en">RETURN</span><span class="label-bn">ফেরত</span></span>' : '';
 var cornerTags = retTag ? '<span class="bj-ctags">' + cTag + retTag + '</span>' : cTag;
 var tShow = n.t == null ? '<span class="label-en">Time not listed</span><span class="label-bn">সময় জানা নেই</span>' : ((n.arriving ? 'Arrives ' : '') + (n.approx ? '~' : '') + fmtTime(n.t) + (n.approx ? ' (Est.)' : ''));
 return '<div class="result-item rc bj-c ' + (isGovt ? 'bj-c-govt' : 'bj-c-pvt') + '" style="--i:' + i + '" onclick="location.hash=' + String.fromCharCode(39) + '#/bus/' + encodeURIComponent(n.b.id) + String.fromCharCode(39) + '">' +
@@ -5128,7 +5128,7 @@ var govt = isGovtRow(b);
 var cTag = govt
 ? '<span class="bj-ctag bj-ctag-govt"><span class="label-en">Govt</span><span class="label-bn">সরকারি</span></span>'
 : '<span class="bj-ctag bj-ctag-pvt"><span class="label-en">Pvt</span><span class="label-bn">বেসরকারি</span></span>';
-var retTag = isRet ? '<span class="bj-ctag bj-ctag-ret"><span class="label-en">&#8617; RETURN</span><span class="label-bn">&#8617; ফেরত</span></span>' : '';
+var retTag = isRet ? '<span class="bj-ctag bj-ctag-ret"><span class="label-en">RETURN</span><span class="label-bn">ফেরত</span></span>' : '';
 var cornerTags = retTag ? '<span class="bj-ctags">' + cTag + retTag + '</span>' : cTag;
 var stopTag = (r.atStop && r.depMin != null && (!routeMode || !rowStart(r))) ? (' <span class="bj-tstop">@ ' + esc(pn(dispName(r.atStop, b.operator))) + '</span>') : '';
 var isFreq = isFreqBus(b);

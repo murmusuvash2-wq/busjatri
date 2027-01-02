@@ -1094,7 +1094,7 @@
           var cTag = govt
             ? '<span class="bj-ctag bj-ctag-govt"><span class="label-en">Govt</span><span class="label-bn">সরকারি</span></span>'
             : '<span class="bj-ctag bj-ctag-pvt"><span class="label-en">Pvt</span><span class="label-bn">বেসরকারি</span></span>';
-          var retTag = isRet ? '<span class="bj-ctag bj-ctag-ret"><span class="label-en">&#8617; RETURN</span><span class="label-bn">&#8617; ফেরত</span></span>' : '';
+          var retTag = isRet ? '<span class="bj-ctag bj-ctag-ret"><span class="label-en">RETURN</span><span class="label-bn">ফেরত</span></span>' : '';
           var cornerTags = retTag ? '<span class="bj-ctags">' + cTag + retTag + '</span>' : cTag;
           var stopTag = (r.atStop && r.depMin != null && (!routeMode || !rowStart(r))) ? (' <span class="bj-tstop">@ ' + esc(pn(dispName(r.atStop, b.operator))) + '</span>') : '';
           var isFreq = isFreqBus(b);
